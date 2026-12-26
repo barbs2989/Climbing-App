@@ -277,6 +277,36 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   through `resolve_area_warning`; the climber is told either way. Counted in `useAdminQueueCounts().warnings`. Warnings are
   NOT in the nightly AI export (`scripts/review-queue-export.mjs` reads `field`, `new_route` and `new_area` only) or the
   autopilot: whether the AI should judge them is left to the owner.
+- **The AI suggests on a safety report; it never decides (0693, owner 2026-12-26)**: each open report in
+  *Waiting* carries an *AI suggestion — you decide* box (`Suggestion` in `review/SafetySection.jsx`,
+  `useSafetySuggestions`): a summary, the rule it thinks applies, what it would do with the content and the account,
+  and why; a red line when it reads the report as urgent. `scripts/review-autopilot.mjs` writes one row per report to
+  `safety_ai_suggestions` (admin read, service-key write) at the start of each hourly run (`--safety-limit`, default
+  10; `--no-safety`). The model is given NO tools (no web, no files) and only what the report holds: the kind of
+  thing, the reason, the reporter's note and the server's copy of the reported TEXT — no names, ids or images
+  (`scripts/lib/safety-ai.mjs` `safetyPrompt`). A report that may concern a child or sexual content is NEVER sent
+  (`neverSend`; the desk's written rule), and its card says it is the owner's alone. Nothing reads the table to act:
+  content and accounts change only through the desk's own buttons. The written rules moved to `lib/safetyRules.js`,
+  one copy for the desk's *How to decide* and the prompt. The Privacy Policy discloses it (`POLICY_VERSION`
+  2026-12-26, so every account is asked once to accept). An unreported message is never read by anyone or anything
+  but the prohibited-terms check.
+  Tried on 22 made-up reports of every kind before it went live (`scripts/oneoff/try-safety-suggestions.mjs`, real
+  model, no database). The first run sent a report saying "she is 15": an AGE under 18, however written, now holds
+  a report back, as do son / daughter / girl / boy and school words, while a grade or a measure does not. It also
+  taught the prompt that *urgent* means a person in the report may come to harm soon (not bad advice), that *hide*
+  is for content that could hurt someone while a fact is checked (else *keep*), that a profile cannot be hidden,
+  and that an unverifiable claim gets the reversible step first. A person who may harm themselves is a person in
+  crisis: call emergency services, no suspension or ban (now a written rule too).
+  Then a wider set of 65 (`scripts/oneoff/safety-examples.json`, run with `--file`): 56 inside what a careful
+  moderator would accept on the first pass, and the real misses fixed (several reports about one climber make a
+  repeat likely; something in person that is already over is asked about, not suspended). The written rules
+  (`lib/safetyRules.js`) grew from what comparable apps publish: how to weigh a report, following and turning up,
+  told-to-stop as the harassment test, honest advertising apart from scams, verify before banning for
+  impersonation, things that happened in person, closed areas and stolen gear. `neverSend` matches whole words.
+  **App Store (Apple 5.1.2(i): disclose sharing with a third-party AI and get explicit permission)**: the Privacy
+  Policy names the service and its provider; the notice that asks an existing account to accept the new version
+  says what changed (`POLICY_CHANGE_NOTE` in `lib/policy.js`, `PolicyUpdateNotice`); and the report sheet says an
+  AI service may read the report's text before it is sent (`lib/ReportContentSheet.jsx`).
 - **Safety reports on the desk (2026-11-26, `review.html#safety`, `review/SafetySection.jsx`, admin only)**: the owner
   asked for reports to be "pushed to my admin dashboard". The in-app queues #2727 removed come back here, not in the app:
   *Waiting* (`useSafetyReports`: `user_reports` open/reviewing, severe reasons first then oldest, red from 20 h, the

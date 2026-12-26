@@ -7,6 +7,7 @@
 //   node scripts/review-autopilot.mjs --limit 10      # at most 10 items researched this run (default 15)
 //   node scripts/review-autopilot.mjs --deep-limit 3  # at most 3 one-source items given deeper research (default 5)
 //   node scripts/review-autopilot.mjs --no-deep       # skip the deeper phase this run
+//   node scripts/review-autopilot.mjs --no-safety     # skip the suggestions on safety reports this run
 //   node scripts/review-autopilot.mjs --no-research   # only act on verdicts already stored
 //   node scripts/review-autopilot.mjs --no-apply      # only research (store verdicts, act on nothing)
 //   node scripts/review-autopilot.mjs --dry           # research nothing, write nothing: print what it WOULD do
@@ -32,6 +33,13 @@
 // sources now: it is decided like any other. Still one: the first verdict is kept, stamped "deep", and only then
 // marked Needs you, with "even after a deeper search". A deep pass that returned nothing is tried again next run.
 //
+// SAFETY REPORTS GET A SUGGESTION, NEVER A DECISION (owner 2026-12-26; scripts/lib/safety-ai.mjs, table 0693). Each
+// open report about a climber or what they posted is read ONCE by the model with NO tools at all (no web, no
+// files): the reason, the reporter's note and the server's copy of the reported text, no names, no images. It
+// answers with a summary, the rule it thinks applies and what it would do; that is stored for the desk's Safety
+// section to show beside the report. Nothing in this script acts on a report. A report that may be about a child
+// or sexual content is never sent (neverSend), and the desk says that one is the owner's alone.
+//
 // DATABASE MANNERS (owner's throttle rule). It takes a slot from ~/dev/db-throttle/dbslot.mjs when that
 // tool exists, reads by status filters and id lists only, and spaces its writes a second apart.
 
@@ -43,6 +51,7 @@ import { fileURLToPath } from "url";
 import { SUPABASE_URL, anonKey, requireServiceKey, headers, loadEnv } from "./lib/supabase-env.mjs";
 import { decide, checkVerdict, researchPrompt, skepticPrompt, deepPrompt, isDeep, VERDICT_SCHEMA, isProposal } from "./lib/review-ai.mjs";
 import { gradeNumFor } from "../lib/grade.js";
+import { safetyPrompt, checkSuggestion, neverSend, reportHash, SUGGESTION_SCHEMA } from "./lib/safety-ai.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -53,6 +62,7 @@ const LIMIT = Number(opt("--limit", 15));
 const DRY = has("--dry");
 const MODEL = opt("--model", "sonnet");
 const DEEP_MODEL = opt("--deep-model", "opus"), DEEP_LIMIT = Number(opt("--deep-limit", 5));
+const SAFETY_LIMIT = Number(opt("--safety-limit", 10));
 // --only id,id: research and decide just these items (a test, or one item the owner wants checked now).
 const ONLY = opt("--only", "") ? new Set(opt("--only", "").split(",").map((x) => x.trim()).filter(Boolean)) : null;
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace("T", " "), ...a);
@@ -99,10 +109,12 @@ function exportQueue(all) {
 }
 
 // ── research ──
-function askClaude(prompt, model = MODEL) {
+// web: true = the research tools (WebSearch, WebFetch) and nothing else; false = no tool at all (a safety report is
+// judged on its own words, and a private message must not become a search query).
+function askClaude(prompt, model = MODEL, { schema = VERDICT_SCHEMA, web = true } = {}) {
   return new Promise((resolve) => {
-    const p = spawn("claude", ["-p", "--model", model, "--output-format", "json", "--json-schema", JSON.stringify(VERDICT_SCHEMA),
-      "--allowed-tools", "WebSearch,WebFetch", "--disallowed-tools", "Bash,Edit,Write,NotebookEdit,Agent,Task",
+    const p = spawn("claude", ["-p", "--model", model, "--output-format", "json", "--json-schema", JSON.stringify(schema),
+      ...(web ? ["--allowed-tools", "WebSearch,WebFetch"] : []), "--disallowed-tools", "Bash,Edit,Write,NotebookEdit,Agent,Task,Read,Glob,Grep" + (web ? "" : ",WebSearch,WebFetch"),
       "--permission-mode", "dontAsk", "--strict-mcp-config"], { cwd: TMP, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
     const timer = setTimeout(() => p.kill("SIGTERM"), (model === MODEL ? 15 : 25) * 60 * 1000);
@@ -148,6 +160,43 @@ async function research(items) {
   await Promise.all([worker(), worker()]); // two at a time
   return verdicts;
 }
+// ── safety reports: a suggestion beside each, for the owner to read ──
+async function safetySuggestions() {
+  let open, have;
+  try {
+    open = await rest("GET", "user_reports?select=id,reported_id,reason,detail,status,created_at,target_kind,snapshot&status=in.(open,reviewing)&order=created_at.asc&limit=300");
+    have = await rest("GET", "safety_ai_suggestions?select=report_id,report_hash&limit=1000");
+  } catch (e) {
+    // 0693 not applied yet, or the read failed: say so and leave the reports as they are (the owner reads them unaided)
+    log("safety suggestions: skipped —", String(e.message || e).slice(0, 160)); return;
+  }
+  const hashBy = Object.fromEntries(have.map((s) => [s.report_id, s.report_hash]));
+  const due = open.filter((r) => hashBy[r.id] !== reportHash(r));
+  const kept = due.filter(neverSend), ask = due.filter((r) => !neverSend(r)).slice(0, SAFETY_LIMIT);
+  if (kept.length) log(`safety suggestions: ${kept.length} report(s) not sent to the AI (they may concern a child or sexual content); they are the owner's alone.`);
+  if (!ask.length) { log("safety suggestions: nothing due."); return; }
+  // how many reports there are about each reported account, and where that account stands
+  const ids = [...new Set(ask.map((r) => r.reported_id).filter((x) => /^[0-9a-f-]{36}$/i.test(String(x || ""))))];
+  const about = {}, standing = {};
+  if (ids.length) {
+    (await rest("GET", `user_reports?select=reported_id&reported_id=in.(${ids.join(",")})&limit=5000`)).forEach((x) => { about[x.reported_id] = (about[x.reported_id] || 0) + 1; });
+    (await rest("GET", `account_standing?select=user_id,status&user_id=in.(${ids.join(",")})`)).forEach((x) => { standing[x.user_id] = x.status; });
+  }
+  let wrote = 0;
+  for (const r of ask) {
+    if (!slotHealthy()) { log("database slot check failed; the rest of the safety reports wait for the next run."); break; }
+    const s = await askClaude(safetyPrompt(r, { reportsAbout: about[r.reported_id] || 1, standing: standing[r.reported_id] && standing[r.reported_id] !== "active" ? standing[r.reported_id] : null }), MODEL, { schema: SUGGESTION_SCHEMA, web: false });
+    const bad = checkSuggestion(s);
+    if (bad.length) { log("  safety suggestion not usable (" + bad.join("; ") + "); tried again next run."); continue; }
+    await rest("POST", "safety_ai_suggestions?on_conflict=report_id", [{ report_id: r.id, report_hash: reportHash(r), summary: s.summary.trim(), rule: s.rule, content_action: s.content_action, account_action: s.account_action,
+      urgent: s.urgent, reasoning: s.reasoning.trim(), model: "claude " + MODEL + " (review-autopilot, no tools)", checked_at: new Date().toISOString() }], KEY, { Prefer: "resolution=merge-duplicates,return=minimal" });
+    wrote++;
+    log(`safety suggestion: ${r.target_kind || "account"} · ${s.rule}${s.urgent ? " · URGENT" : ""} → content ${s.content_action}, account ${s.account_action}`);
+    await sleep(1000);
+  }
+  log(`safety suggestions: wrote ${wrote} of ${ask.length} due.`);
+}
+
 // ── phase 2: deeper research on what phase 1 found one source for ──
 const labelOf = (it) => `${(it.route && it.route.name) || (it.suggested_value && it.suggested_value.name) || (it.area && it.area.name) || it.item_id} · ${it.field_label || it.field}`;
 async function deepCandidates() {
@@ -318,6 +367,8 @@ async function apply() {
 async function main() {
   await acquireSlot();
   try {
+    // Safety first: those reports have a 24-hour clock, and a suggestion costs one short call each.
+    if (!has("--no-safety") && !DRY && !ONLY) await safetySuggestions();
     if (!has("--no-research") && !DRY) {
       const q = exportQueue(!!ONLY);
       const due = (q.items || []).filter((it) => !ONLY || ONLY.has(it.item_id));
@@ -386,8 +437,29 @@ async function selftest() {
     [{ item_kind: "flag", item_id: "00000000-0000-0000-0000-000000000000", item_hash: "h", verdict: "agree", confidence: "2-source", sources: [{ url: "https://www.fs.usda.gov/x", quote: "abc" }], reasoning: "r" }, true],
     [{ item_kind: "flag", item_id: "00000000-0000-0000-0000-000000000000", item_hash: "h", verdict: "agree", confidence: "2-source", sources: [{ url: "https://a.com/x", quote: "abc" }, { url: "https://b.org/y", quote: "abc" }], reasoning: "r" }, true],
   ];
+  // safety reports: what is never sent, what a usable suggestion is, and that no name or image reaches the prompt
+  const rep0 = { id: "r", reported_id: "0a1b2c3d-1111-4222-8333-444455556666", reported_name: "PROBE-NAME", reason: "Harassment", detail: "keeps messaging me", target_kind: "message", snapshot: "you are useless, quit climbing", snapshot_media: ["https://x.example/secret.jpg"] };
+  const good = { summary: "One climber sent another an insulting message.", rule: "harassment_hate_or_private_info", content_action: "remove", account_action: "suspend", urgent: false, reasoning: "A direct insult; first report." };
+  const pr = safetyPrompt(rep0, { reportsAbout: 2 });
+  const safety = [
+    ["an ordinary report is sent", !neverSend(rep0)],
+    ["a report naming a minor is never sent", neverSend({ ...rep0, detail: "she says she is underage" })],
+    ["a report with sexual content is never sent", neverSend({ ...rep0, snapshot: "send nudes" })],
+    ["a reason about a child is never sent", neverSend({ ...rep0, reason: "A child at risk" })],
+    ["an age under 18 is never sent, however it is written", ["She told me she is 15", "he's 16 and", "a 14-year-old", "I'm 17", "aged 13", "my daughter uses this app", "9 yo"].every((d) => neverSend({ ...rep0, detail: d }))],
+    ["a grade, a length or a time is not an age", ["the route is 5.10 and he lied", "the rap is 15 m", "it is 12 pitches", "he was 15 minutes late", "meet is 7 am", "the fee is 10$", "I'm 34 and he is 41"].every((d) => !neverSend({ ...rep0, detail: d }))],
+    ["the prompt carries the reported text and the reason", pr.includes("you are useless") && pr.includes("Harassment")],
+    ["the prompt carries no name, id or image address", !pr.includes("PROBE-NAME") && !pr.includes(rep0.reported_id) && !pr.includes("secret.jpg")],
+    ["the prompt leaves the child-safety rule out (those reports never reach it)", !/NCMEC|minor/i.test(pr)],
+    ["a complete suggestion is usable", !checkSuggestion(good).length],
+    ["an action outside the list is refused", checkSuggestion({ ...good, account_action: "delete" }).length > 0],
+    ["a suggestion with no reasoning is refused", checkSuggestion({ ...good, reasoning: "" }).length > 0],
+    ["no answer is refused", checkSuggestion(null).length > 0],
+    ["the fingerprint follows the text", reportHash(rep0) !== reportHash({ ...rep0, snapshot: "edited" }) && reportHash(rep0) === reportHash({ ...rep0, reported_name: "x" })],
+  ];
+  safety.forEach(([name, ok]) => { if (!ok) { bad++; console.log(`✗ safety: ${name}`); } else console.log(`✓ safety: ${name}`); });
   ledger.forEach(([v2, ok], i) => { const pass = !checkVerdict(v2).length; if (pass !== ok) { bad++; console.log(`✗ ledger #${i}`); } else console.log(`✓ ledger #${i}`); });
-  console.log(bad ? `review-autopilot selftest: ${bad} FAILED` : `review-autopilot selftest: all ${cases.length + ledger.length} passed`);
+  console.log(bad ? `review-autopilot selftest: ${bad} FAILED` : `review-autopilot selftest: all ${cases.length + ledger.length + safety.length} passed`);
   if (bad) process.exit(1);
 }
 

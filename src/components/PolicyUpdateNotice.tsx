@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
 import { C } from "../../ClimbMatchCore.jsx";
-import { POLICY_VERSION, policyVersionLabel } from "../../lib/policy";
+import { POLICY_VERSION, POLICY_CHANGE_NOTE, policyVersionLabel } from "../../lib/policy";
 
 export interface PolicyUpdateNoticeProps {
   /** The policy version this account accepted before, when it accepted one; absent, the account predates the published version. */
@@ -54,6 +54,7 @@ export default function PolicyUpdateNotice({previous,busy,onRead,onAccept,z,onHe
     <div style={{fontSize:13,color:C.textSub,lineHeight:1.5,marginBottom:12}}>
       {previous?"You accepted the "+policyVersionLabel(previous)+" version. ":"Your account predates the version we now publish. "}
       {"The current one is dated "+policyVersionLabel(POLICY_VERSION)+". Carrying on using ClimbMatch means accepting it."}
+      {previous&&POLICY_CHANGE_NOTE?<span data-policy-change style={{display:"block",marginTop:4,color:C.text}}>{POLICY_CHANGE_NOTE}</span>:null}
       {/* THE 18+ GATE FOR ACCOUNTS THE SIGN-UP FORM NEVER SAW. The email form asks "18 or older" before it creates
           an account, but Google/Apple sign-in creates one from either tab and sends no acceptance (0145's column
           comment: "null ... through a path that sends no metadata (OAuth)"), so the Terms' 18+ was asserted by
