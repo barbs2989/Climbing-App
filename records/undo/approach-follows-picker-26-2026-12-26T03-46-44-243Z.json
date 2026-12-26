@@ -1,0 +1,193 @@
+{
+ "job": "approach-follows-picker-26",
+ "table": "routes",
+ "at": "2026-12-26T03:46:44.245Z",
+ "rows": [
+  {
+   "id": "ak_cassin_ridge",
+   "before": {
+    "approach": "After flying to the Kahiltna Glacier, most parties leave the southeast fork near 7,750 feet and head up the northeast fork to the foot of the route, a bergschrund at about 12,200 feet beneath the Japanese Couloir. The climb from the fork to the base is roughly 4,450 feet, and the first stretch is shared with West Rib parties, so a boot track may exist. Travel in the cool hours, when seracs and snow bridges are steadier. A second option is to climb the West Rib cutoff from Genet Basin, join the rib, and descend it to the base.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "After flying to the Kahiltna Glacier, most parties leave the southeast fork near 7,750 feet and head up the northeast fork to the foot of the route, a bergschrund at about 12,200 feet beneath the Japanese Couloir. The climb from the fork to the base is roughly 4,450 feet, and the first stretch is shared with West Rib parties, so a boot track may exist. Travel in the cool hours, when seracs and snow bridges are steadier.",
+    "approach_variants": [
+     {
+      "name": "Up the northeast fork of the Kahiltna Glacier",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Down the West Rib from Genet Basin",
+      "notes": "Climb the West Rib cutoff from Genet Basin, join the rib, and descend it to the base of the route.",
+      "whyThisWay": "Consider it to stay off the lower northeast fork and its glacier hazards.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "az_endless_edge",
+   "before": {
+    "approach": "One option is to rappel to the ledge with two ropes, leaving a second rope for the climb. Alternatively reach the ledge from the gully below after descending past the turn to the ledge; access involves slabs and a short overhanging section.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "One option is to rappel to the ledge with two ropes, leaving a second rope for the climb.",
+    "approach_variants": [
+     {
+      "name": "Rappel in to the ledge from above",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the gully below, up slabs to the ledge",
+      "notes": "Descend past the turn to the ledge and reach it from the gully below. Access involves slabs and a short overhanging section.",
+      "whyThisWay": "Take it if you would rather not rappel in to the ledge.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bc_the_camel_the_head",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "From Grouse Mountain by the Grouse Grind and Crown Pass",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Hanes Valley trail from Lynn Headwaters",
+      "notes": "Hike up the Hanes Valley trail from Lynn Headwaters Regional Park and carry on toward Crown Mountain. Shortly before Crown's summit, veer left and contour round the peak's north flank, then go down a fixed line to the foot of the Camel.",
+      "whyThisWay": "Take it to start from Lynn Valley instead of Grouse Mountain.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Lynn Headwaters Regional Park entrance, Lynn Valley Road",
+        "trailheadLat": 49.35971,
+        "trailheadLng": -123.02787
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_spring_lake_wall_angels_and_demons",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "By Monarch Lake and over Glacier Pass",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over Timber Gap and up Cliff Creek",
+      "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+      "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_spring_lake_wall_friends",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "By Monarch Lake and over Glacier Pass",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over Timber Gap and up Cliff Creek",
+      "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+      "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_spring_lake_wall_spring_roll",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "By Monarch Lake and over Glacier Pass",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over Timber Gap and up Cliff Creek",
+      "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+      "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_regular_northwest_face_of_half_dome",
+   "before": {
+    "approach": "Two ways from Happy Isles. The standard approach hikes the Mist Trail through Little Yosemite Valley, about eight miles to the shoulder of Half Dome, then descends along the face to the start. The faster option goes past Mirror Lake and up the slabs, but needs skilled route finding, very steep hiking and fixed lines.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The standard approach hikes the Mist Trail through Little Yosemite Valley, about eight miles to the shoulder of Half Dome, then descends along the face to the start.",
+    "approach_variants": [
+     {
+      "name": "Mist Trail through Little Yosemite Valley",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Up the slabs past Mirror Lake",
+      "notes": "From Happy Isles, go past Mirror Lake and up the slabs. It needs skilled route finding, very steep hiking and fixed lines.",
+      "whyThisWay": "Take it to get to the face faster, if the party is solid on very steep ground.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_tinker_knob_via_the_pacific_crest_trail",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Granite Chief Trail from Olympic Valley",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Along the crest trail from Donner Pass",
+      "notes": "A longer, easier approach follows the Pacific Crest Trail from Donner Pass. The trail switchbacks up to the saddle just southeast of the peak, and a short final stretch of about a quarter mile leads to the summit.",
+      "whyThisWay": "Take it for easier walking when you can spare the extra distance.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Pacific Crest Trail trailhead on Old Highway 40, Donner Pass",
+        "trailheadLat": 39.31466,
+        "trailheadLng": -120.3272
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

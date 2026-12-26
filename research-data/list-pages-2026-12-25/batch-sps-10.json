@@ -1,0 +1,197 @@
+{
+  "ca_colosseum_mountain_standard_route": {
+    "area": "ca_colosseum_mountain",
+    "set": {
+      "overview": "A Class 1 walk up the southwest side of Colosseum Mountain, reached over Sawmill Pass from the Owens Valley. The difficulty is in the distance and the height gained from the desert, not in the final sandy slope. The west summit is the true high point, a little above the eastern top that maps mark.",
+      "approach": "Start at the Sawmill Pass trailhead, about 4,600 ft, off Division Creek Road north of Independence. The trail climbs hot desert slopes, then passes Sawmill Meadow and Sawmill Lake to Sawmill Pass, roughly 9 miles in. Continue west toward Woods Lake, dropping about 300 ft, then leave the trail and head north to the southwest base of the peak.",
+      "descent_text": "Go back down the southwest slope, taking care on the loose, sandy ground near the top, then return to the Sawmill Pass Trail, recross the pass and follow it down to the trailhead. The last miles cross open desert, so save water for them.",
+      "gain_ft": 8500,
+      "dist_km": 19.31,
+      "hazards": [
+        "No shade or water for the first several miles above the desert trailhead, which can be extremely hot",
+        "Snow and ice can block the Sawmill Pass Trail into mid or late June",
+        "Loose, sandy footing on the upper slope of the peak",
+        "The trail is faint near the trailhead and easy to lose in the dark"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 8500, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "http://exploreabitmore.blogspot.com/2014/10/colosseum-mountain-day-hike-september.html", "retrieved_at": "2026-12-25", "fact": "about 5,500 ft to Sawmill Lake plus about 3,000 ft on to the summit" } ] },
+      { "field": "dist_km", "value": 19.31, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "http://exploreabitmore.blogspot.com/2014/10/colosseum-mountain-day-hike-september.html", "retrieved_at": "2026-12-25", "fact": "summit about 12 miles from the trailhead, one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Colosseum_Mountain",
+        "http://exploreabitmore.blogspot.com/2014/10/colosseum-mountain-day-hike-september.html",
+        "https://thehikingviking.tumblr.com/ColosseumCedricWright",
+        "https://nearbyadventure.com/uncategorized/sawmill-pass-trail/",
+        "https://hikefordays.com/2019/02/18/sawmill-pass/",
+        "https://flyfishingthesierra.com/sawmill-pass/"
+      ],
+      "confidence": "medium",
+      "notes": "Season skipped: no page that opened fixes both ends of a window (one says the trail is usually blocked until mid-late June; the forest service pages refused). Gain and distance come from one day-hiker's running estimates."
+    }
+  },
+  "ca_mount_perkins_west_slope": {
+    "area": "ca_mount_perkins",
+    "set": {
+      "overview": "A straightforward Class 2 line on the west side of Mount Perkins, a 12,566-foot summit on the Sierra crest south of Pinchot Pass. It starts just south of the summit and angles up the west face into a broad gully. The climbing is simple scrambling; getting to this remote base is most of the work.",
+      "approach": "The usual way to the west side is by the John Muir Trail, which passes below the peak on its way south from Pinchot Pass. Coming from the Owens Valley, hike the Taboose Pass Trail to the crest, join the John Muir Trail and go south over Pinchot Pass. Leave it north of Twin Lakes and head up the west side of the peak.",
+      "descent_text": "Come back down the Class 2 west slopes to the John Muir Trail and retrace the approach. If you follow the crest at all, stay a short way below it on the west side, where the going is easier than on the top.",
+      "hazards": [
+        "Loose third class bumps along the very top of the crest; a line a little below on the west side avoids them",
+        "A long, remote approach over high passes, with a long way back to any road"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Perkins_(California)",
+        "https://www.climber.org/reports/2007/1580.html",
+        "https://drdirtbag.com/2016/08/19/wynne-pinchot-south-striped/"
+      ],
+      "confidence": "low",
+      "notes": "The west-face line itself is from the existing row; no page opened describes the broad gully. Taboose/Pinchot Pass access is assembled from the Wikipedia JMT note and a report of that trail to Pinchot Pass. Season, gain and distance skipped: no page gives them for this line."
+    }
+  },
+  "ca_mount_wynne_standard_route": {
+    "area": "ca_mount_wynne",
+    "set": {
+      "overview": "Mount Wynne is a 13,179-foot summit just south of Mount Pinchot and close to Pinchot Pass on the Sierra crest. The usual outing is a Class 2 scramble from the John Muir Trail on the west side, on rock that is looser than the typical High Sierra granite. The long approach over Taboose Pass is the bigger part of the effort.",
+      "approach": "Start at the Taboose Pass trailhead, reached by a rough dirt road off US 395 between Big Pine and Independence. Climb about 6,000 ft to Taboose Pass, then follow the John Muir Trail south past Lake Marjorie toward Pinchot Pass. Leave the trail near the pass, or at the highest stream crossing beyond the lake, and scramble up the west side to the summit.",
+      "descent_text": "Return the way you climbed to the John Muir Trail, then go back north past Lake Marjorie, over Taboose Pass and down the long trail to the trailhead. Test holds on the upper part, where the rock is friable.",
+      "hazards": [
+        "Brittle, loose rock on the upper mountain",
+        "The ridge toward Mount Pinchot has Class 3 terrain and is a harder outing than the Class 2 line",
+        "The Taboose Pass Trail is steep, rocky and hot low down"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Wynne",
+        "https://drdirtbag.com/2016/08/19/wynne-pinchot-south-striped/",
+        "https://climber.org/reports/1999/532.html",
+        "https://www.snwburd.com/bob/trip_reports/pinchot_1.html",
+        "https://www.climber.org/driving/TaboosePass.html"
+      ],
+      "confidence": "medium",
+      "notes": "Standard route taken as the Class 2 west side from the Pinchot Pass area. Another report climbs a Class 2 east ridge from the Armstrong Canyon side. Season, gain and distance skipped: nothing states them for this peak alone (the only totals are three-peak loops)."
+    }
+  },
+  "ca_mount_pinchot_east_ridge_from_armstrong_canyon": {
+    "area": "ca_mount_pinchot",
+    "set": {
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://mountainfieldguide.com/mount-pinchot-california/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak guide page for Mount Pinchot names July through September as the most dependable period (snow on passes in May-June, unsettled from October); it is not specific to Armstrong Canyon. A 2007 trip report prefers early season with some snow, without months. Gain and distance skipped: the only Armstrong Canyon figures (13.5 miles, 8,000+ ft) cover Perkins, Wynne and Pinchot together."
+    }
+  },
+  "ca_pyramid_peak_south_standard_route": {
+    "area": "ca_pyramid_peak_south",
+    "set": {
+      "overview": "Pyramid Peak is a remote 12,779-foot summit in Kings Canyon National Park, west of the Sierra crest and south of Arrow Peak. A mostly Class 2 line climbs sand, scree and talus from the upper Arrow Creek side to the west ridge and follows the ridge to the top. Reaching it usually takes a backpack to Bench Lake and a crossing of Arrow Pass.",
+      "approach": "From the Taboose Pass trailhead off US 395, climb about 6,000 ft to the pass and continue down to Bench Lake to camp. Head up the valley cross-country to Arrow Pass, drop west, and turn south toward upper Arrow Creek. Climb a sandy slope, traverse south under the cliffs and take a sand and scree gully to the west ridge. The gully is hidden until you are low in the valley.",
+      "descent_text": "Reverse the climb: down the west ridge and the scree gully to upper Arrow Creek, back over Arrow Pass to Bench Lake, then out over Taboose Pass. Allow plenty of time, because the pass is slow going in both directions.",
+      "hazards": [
+        "Arrow Pass has large blocks and sliding scree and sand",
+        "The summit ridge is exposed to lightning and hail when afternoon storms build",
+        "Finding the right gully to the west ridge takes care"
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://www.sierrapeaks.org/archives/sps02070boltonbrownsplit.htm",
+        "https://hikingwithtj.com/mount-ruskin-arrow-peak-and-pyramid-peak-07-15-2022-07-17-2022/",
+        "https://climber.org/reports/2016/1872.html",
+        "https://www.snwburd.com/bob/trip_reports/pyramid_s_1.html",
+        "https://en.wikipedia.org/wiki/Pyramid_Peak_(Fresno_County,_California)"
+      ],
+      "confidence": "medium",
+      "notes": "Which line is 'standard' is not settled: Wikipedia names a Class 2 south ridge, one report calls a west-side route standard, and the Bench Lake parties use the west ridge (written here). Season, gain and distance skipped: no page gives them from a trailhead."
+    }
+  },
+  "ca_northeast_spur": {
+    "area": "ca_arrow_peak",
+    "set": {
+      "overview": "The Northeast Spur is a long third class ridge on Arrow Peak, rising more than 2,700 ft from its base above Bench Lake. Low, tangled pines crowd the lower part, while the upper half is mostly clean rock scrambling. The crest has cliffs on both sides, steep steps and a few narrow knife edges.",
+      "descent_text": "A common way down avoids reversing the spur: drop the sandy west-southwest slopes, cross talus and slabs to Arrow Pass, and go over it into the drainage east of the peak. Return through the forest to Bench Lake, then hike back over Taboose Pass to the trailhead."
+    },
+    "review": {
+      "sources": [
+        "https://pantilat.wordpress.com/2014/08/05/arrow-peak-bench-lake/"
+      ],
+      "confidence": "medium",
+      "notes": "The page calls it the Northeast Ridge; same line from Bench Lake. Season skipped: no page fixes months for this peak. Gain and distance skipped: the only figure found (28 miles round trip, 10,500 ft) is round-trip climbing and not tied to the spur."
+    }
+  },
+  "ca_striped_mountain_standard_route": {
+    "area": "ca_striped_mountain",
+    "set": {
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://mountainfieldguide.com/striped-mountain/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak guide page for Striped Mountain says July through September usually gives the best chance of mostly snow-free ground, with snow and autumn storms outside it. Gain skipped: pages give only the net height above the trailhead or multi-peak totals."
+    }
+  },
+  "ca_goodale_mountain_west_side_from_taboose_pass": {
+    "area": "ca_goodale_mountain",
+    "set": {
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://mountainfieldguide.com/goodale-mountain/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak guide page for Goodale Mountain calls mid-July through September the most practical window (high ground usually free of continuous snow; early October possible but stormy). Gain skipped: only 'more than 6,000 ft' to the pass and traverse totals."
+    }
+  },
+  "ca_cardinal_mountain_via_taboose_pass": {
+    "area": "ca_cardinal_mountain",
+    "set": {
+      "gain_ft": 8000
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 8000, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://bryanfeller.com/adventure/cardinal-mountain/", "retrieved_at": "2026-12-25", "fact": "about 8,000 ft gain for the Taboose Pass trailhead outing" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://bryanfeller.com/adventure/cardinal-mountain/"
+      ],
+      "confidence": "medium",
+      "notes": "Gain agrees with summit minus trailhead (13,396 - about 5,430). Season skipped: no page opened fixes months for Cardinal or its trailhead road."
+    }
+  },
+  "ca_mount_ruskin_east_ridge": {
+    "area": "ca_mount_ruskin",
+    "set": {
+      "approach": "From the Taboose Pass trailhead off US 395, climb to the pass and descend the west side to the John Muir Trail. Go north on it, cross the South Fork Kings River and head up cross-country through open woods and slabs into the basins below the peak. The toe of the east ridge is blocky and steep, so pass it on the south side and climb broken ground to the crest.",
+      "descent_text": "Reverse the ridge to the false summit, then descend a steep Class 2 slope or chute on the south side, working around small cliffs. Curve back past the foot of the east ridge, follow the drainage down to the John Muir Trail and return over Taboose Pass.",
+      "hazards": [
+        "Serious exposure where the ridge narrows, including a crux step that some rate harder than Class 3",
+        "The blocky toe of the ridge can force a party without ropes to traverse onto the south side",
+        "Loose rock in the south-side descent chute can hit climbers below",
+        "Strong wind on the crest"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2006/1532.html",
+        "https://drdirtbag.com/2020/07/05/twice-the-taboose/",
+        "https://climber.org/reports/1999/532.html"
+      ],
+      "confidence": "medium",
+      "notes": "The row grades Class 3; one report puts the crux at 4th class or easy 5th. Season, gain and distance skipped: no page gives months, and the only mileage found is for a different line (southwest face)."
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "job": "approach-follows-picker-18",
+ "table": "routes",
+ "at": "2026-12-26T03:46:03.681Z",
+ "rows": [
+  {
+   "id": "ut_upper_wall_lake_tier_rockapulco",
+   "before": {
+    "approach": "There are two ways in. From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. Alternatively continue to the Crystal Lake trailhead and take the Wall Lake trail, the first on the right (east), which has better parking. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Rockapulco is right of State of Shock.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Rockapulco is right of State of Shock.",
+    "approach_variants": [
+     {
+      "name": "Across the Trial Lake dam and north along the lake",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Wall Lake trail from the Crystal Lake trailhead",
+      "notes": "Continue past the Trial Lake turnoff to the Crystal Lake trailhead, which has better parking, and take the Wall Lake trail, the first on the right (east). From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing.",
+      "whyThisWay": "Take it when you want the better parking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Crystal Lake Trailhead",
+        "trailheadLat": 40.68162,
+        "trailheadLng": -110.96342
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_upper_wall_lake_tier_state_of_shock",
+   "before": {
+    "approach": "There are two ways in. From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. Alternatively continue to the Crystal Lake trailhead and take the Wall Lake trail, the first on the right (east), which has better parking. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. State of Shock is right of Confetti and around the corner from it.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. State of Shock is right of Confetti and around the corner from it.",
+    "approach_variants": [
+     {
+      "name": "Across the Trial Lake dam and north along the lake",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Wall Lake trail from the Crystal Lake trailhead",
+      "notes": "Continue past the Trial Lake turnoff to the Crystal Lake trailhead, which has better parking, and take the Wall Lake trail, the first on the right (east). From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing.",
+      "whyThisWay": "Take it when you want the better parking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Crystal Lake Trailhead",
+        "trailheadLat": 40.68162,
+        "trailheadLng": -110.96342
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_upper_wall_lake_tier_thin_ice",
+   "before": {
+    "approach": "There are two ways in. From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. Alternatively continue to the Crystal Lake trailhead and take the Wall Lake trail, the first on the right (east), which has better parking. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Thin Ice is right of Upside Surprise.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Thin Ice is right of Upside Surprise.",
+    "approach_variants": [
+     {
+      "name": "Across the Trial Lake dam and north along the lake",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Wall Lake trail from the Crystal Lake trailhead",
+      "notes": "Continue past the Trial Lake turnoff to the Crystal Lake trailhead, which has better parking, and take the Wall Lake trail, the first on the right (east). From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing.",
+      "whyThisWay": "Take it when you want the better parking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Crystal Lake Trailhead",
+        "trailheadLat": 40.68162,
+        "trailheadLng": -110.96342
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_upper_wall_lake_tier_upside_surprise",
+   "before": {
+    "approach": "There are two ways in. From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. Alternatively continue to the Crystal Lake trailhead and take the Wall Lake trail, the first on the right (east), which has better parking. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Upside Surprise is right of Rockapulco.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Trial Lake turnoff, park near the dam, cross it heading west and follow the trail north along the lake to Wall Lake, where the upper tier comes into view. From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing. Upside Surprise is right of Rockapulco.",
+    "approach_variants": [
+     {
+      "name": "Across the Trial Lake dam and north along the lake",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Wall Lake trail from the Crystal Lake trailhead",
+      "notes": "Continue past the Trial Lake turnoff to the Crystal Lake trailhead, which has better parking, and take the Wall Lake trail, the first on the right (east). From Wall Lake scramble to the left side, past the main lower tier near the cliff-jumping spot, and cross a short meadow to the climbing.",
+      "whyThisWay": "Take it when you want the better parking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Crystal Lake Trailhead",
+        "trailheadLat": 40.68162,
+        "trailheadLng": -110.96342
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_boston_peak_west_face",
+   "before": {
+    "approach": "Winter approach: Cascade River Road to the Eldorado Trailhead gate, then bike/ski up Cascade Pass trail to the highest switchback, angle up to about 6,400 ft and drop into the Soldier Boy drainage, then rising-traverse to the Quien Sabe Glacier's NW corner and rope up for the glacier crossing. Summer access would follow the standard Boston Basin approach to the base of the west face.",
+    "approach_variants": [
+     {
+      "name": "The Quien Sabe's northwest corner to the lower of the two gullies",
+      "notes": "In winter the recorded approach is Cascade River Road to the Eldorado trailhead gate, then bike or ski up the Cascade Pass trail to the highest switchback, angling up to about 6,400 ft and dropping into the Soldier Boy drainage, then a rising traverse to the Quien Sabe Glacier's northwest corner. Rope up for the glacier crossing. In summer the standard Boston Basin approach reaches the same ground.\n\nThe face is used deliberately as the lower-consequence alternative to the Southeast Face when that side is too icy and too unprotected — which is worth knowing, because it means a party may arrive here having changed its mind rather than having planned it.\n\nFive pitches: two of steep snow heading northeast, a large gully east on the third, a fourth to about 200 ft north of the summit, and a fifth across an exposed ridge with a short rock step to the true top.",
+      "season": "Condition-dependent rather than calendar-dependent — documented ascents span a September first ascent on steep snow and a February first winter ascent",
+      "hazards": [
+       "A bergschrund near the base of the face",
+       "Crevasses on the Quien Sabe Glacier approach",
+       "Rime ice needing removal before anything can be climbed or protected, on the winter ascent",
+       "Rock bands between the gullies that are poor rock and poor protection — the gullies themselves protect better than the face between them",
+       "Loose rock characteristic of this peak, especially on the summit rock step"
+      ],
+      "baseFinding": "Count the gullies: there are two prominent ones on this face and the route takes the lower. That is the one countable fact published about the start and it is the one to carry. A party at the base of the other gully is on a different piece of the face, with the rock band between them as the divider.\n\nThe first-move test is the schrund, and its solution is directional: the bergschrund at the base is turned by climbing to climber's right. If your way past the schrund went left, re-examine which gully you are under.\n\nCount the first two belays, which are described by what they sit under rather than by height: two pitches of steep snow head northeast, the first belay under a bulge and the second where a gully opens to the east. If your second stance is not at a place where a gully opens away east, the line is wrong.\n\nAnd you are on the wrong side of the mountain if you crossed a col. The Southeast Face — the standard route — is reached over the Sahale-Boston col at about 8,200 ft and shares that saddle with the Sahale trade route. This face is climbed straight off the northwest corner of the Quien Sabe with no col crossed at all. If you walked over a saddle to get where you are standing, you are under the standard route, not this one.\n\nThe finish confirms it: pitch four tops out about 200 ft north of the summit and the last pitch crosses an exposed ridge with a short rock step to the true top. A route that deposits you on the summit directly has not been this one."
+     }
+    ]
+   },
+   "wrote": {
+    "approach": "Winter approach: Cascade River Road to the Eldorado Trailhead gate, then bike/ski up Cascade Pass trail to the highest switchback, angle up to about 6,400 ft and drop into the Soldier Boy drainage, then rising-traverse to the Quien Sabe Glacier's NW corner and rope up for the glacier crossing.",
+    "approach_variants": [
+     {
+      "name": "The Quien Sabe's northwest corner to the lower of the two gullies",
+      "notes": "In winter the recorded approach is Cascade River Road to the Eldorado trailhead gate, then bike or ski up the Cascade Pass trail to the highest switchback, angling up to about 6,400 ft and dropping into the Soldier Boy drainage, then a rising traverse to the Quien Sabe Glacier's northwest corner. Rope up for the glacier crossing.\n\nThe face is used deliberately as the lower-consequence alternative to the Southeast Face when that side is too icy and too unprotected — which is worth knowing, because it means a party may arrive here having changed its mind rather than having planned it.\n\nFive pitches: two of steep snow heading northeast, a large gully east on the third, a fourth to about 200 ft north of the summit, and a fifth across an exposed ridge with a short rock step to the true top.",
+      "season": "Condition-dependent rather than calendar-dependent — documented ascents span a September first ascent on steep snow and a February first winter ascent",
+      "hazards": [
+       "A bergschrund near the base of the face",
+       "Crevasses on the Quien Sabe Glacier approach",
+       "Rime ice needing removal before anything can be climbed or protected, on the winter ascent",
+       "Rock bands between the gullies that are poor rock and poor protection — the gullies themselves protect better than the face between them",
+       "Loose rock characteristic of this peak, especially on the summit rock step"
+      ],
+      "baseFinding": "Count the gullies: there are two prominent ones on this face and the route takes the lower. That is the one countable fact published about the start and it is the one to carry. A party at the base of the other gully is on a different piece of the face, with the rock band between them as the divider.\n\nThe first-move test is the schrund, and its solution is directional: the bergschrund at the base is turned by climbing to climber's right. If your way past the schrund went left, re-examine which gully you are under.\n\nCount the first two belays, which are described by what they sit under rather than by height: two pitches of steep snow head northeast, the first belay under a bulge and the second where a gully opens to the east. If your second stance is not at a place where a gully opens away east, the line is wrong.\n\nAnd you are on the wrong side of the mountain if you crossed a col. The Southeast Face — the standard route — is reached over the Sahale-Boston col at about 8,200 ft and shares that saddle with the Sahale trade route. This face is climbed straight off the northwest corner of the Quien Sabe with no col crossed at all. If you walked over a saddle to get where you are standing, you are under the standard route, not this one.\n\nThe finish confirms it: pitch four tops out about 200 ft north of the summit and the last pitch crosses an exposed ridge with a short rock step to the true top. A route that deposits you on the summit directly has not been this one.",
+      "primary": true
+     },
+     {
+      "name": "Summer, by the Boston Basin approach",
+      "notes": "In summer, start at the Boston Basin climbers' trailhead on Cascade River Road and follow the standard Boston Basin approach to the base of the west face.",
+      "whyThisWay": "Take it in summer.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+        "trailheadLat": 48.48055,
+        "trailheadLng": -121.07979
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_crooked_thumb_peak_east_face",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Hannegan Pass, Whatcom Pass and the Challenger Glacier",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Big Beaver, Wiley Ridge and the Challenger Arm",
+      "notes": "Start at the Ross Dam Trailhead and walk about 6 mi along Ross Lake to Big Beaver, or go there by boat. From the Big Beaver side, approach by Wiley Ridge and the Challenger Arm.",
+      "whyThisWay": "Take it to come in from Ross Lake instead of over Hannegan Pass.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+        "trailheadLat": 48.7278,
+        "trailheadLng": -121.0628
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

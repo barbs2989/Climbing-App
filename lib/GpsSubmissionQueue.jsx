@@ -35,7 +35,7 @@ function SubmissionCard({ r, notify, onOpenRoute }) {
   const btn = { padding: "8px 12px", borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: busy ? "default" : "pointer" };
   return <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
     <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-      <span style={{ fontSize: 12, fontWeight: 800, color: C.blue, textTransform: "uppercase", letterSpacing: 0.3 }}>{traced ? "Traced on the map" : "Recorded" + (r.device_type ? " · " + r.device_type : "")}</span>
+      <span style={{ fontSize: 12, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.3 }}>{traced ? "Traced on the map" : "Recorded" + (r.device_type ? " · " + r.device_type : "")}</span>
       <span style={{ fontSize: 12, color: C.textMuted, marginLeft: "auto" }}>{WAITED(r.submitted_at)}</span>
     </div>
     <button onClick={() => onOpenRoute && onOpenRoute(r.route_id, r.route_name)} style={{ display: "block", background: "none", border: "none", padding: "4px 0 0", minHeight: 44, textAlign: "left", fontSize: 14, fontWeight: 700, color: C.text, cursor: "pointer" }}>{(r.route_name || "A climb") + (r.area_name ? " · " + r.area_name : "")}</button>

@@ -1,0 +1,370 @@
+[
+ {
+  "list": "sps",
+  "peak": "Wheel Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_wheel_mountain_standard_route",
+   "area_id": "ca_wheel_mountain",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0467,
+    "lng": -118.6294,
+    "name": "Wheel Mountain",
+    "elevation_ft": 12774
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount McDuffie",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_mcduffie_standard_route",
+   "area_id": "ca_mount_mcduffie",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 8870,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0735,
+    "lng": -118.644,
+    "name": "Mount McDuffie",
+    "elevation_ft": 13282
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Black Giant",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_black_giant_west_slope_from_black_giant_pass",
+   "area_id": "ca_black_giant",
+   "name": "West Slope from Black Giant Pass",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "From Black Giant Pass, cross loose rock for roughly half a mile to the summit; the alternate east-side approach adds Class 3 terrain and possible snow.",
+   "description": "A remote peak reached off the John Muir Trail near Muir Pass; leave the trail for Black Giant Pass, then walk up about half a mile of loose rock to the summit. The east-side approach over Echo Col from Lake Sabrina adds class 3 and possible snow.",
+   "approach": "Leave the John Muir Trail somewhere between Helen Lake and Muir Pass, then walk south to the prominent saddle west of the peak, Black Giant Pass. The west slope is climbed from that pass.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13330,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1023,
+    "lng": -118.6486,
+    "name": "Black Giant",
+    "elevation_ft": 13330
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Charybdis",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_charybdis_northeast_ridge",
+   "area_id": "ca_charybdis",
+   "name": "Northeast Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "From high camp, climb snow patches and rock along the south side of the northeast ridge, then traverse to a narrow chute below the summit monolith.",
+   "description": "From a high camp, follow the south side of the northeast ridge, crossing snow patches and then rock. Near the top a traverse leads to a narrow chute and a notch below the summit monolith.",
+   "approach": "Between Helen Lake and Muir Pass, leave the John Muir Trail and walk south to Black Giant Pass (class 2), the saddle west of Black Giant. Descend to the lake south of the pass, then travel cross-country through the Ionian Basin to the foot of the northeast ridge.",
+   "descent_text": "Go back down the northeast ridge, the same line as the ascent.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13091,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0867,
+    "lng": -118.6682,
+    "name": "Charybdis",
+    "elevation_ft": 13096
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Scylla",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_scylla_northwest_slope",
+   "area_id": "ca_scylla",
+   "name": "Northwest Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A nontechnical Class 2 ascent from the northwest, reached by a long approach via Lamarck Col and Ionian Basin.",
+   "description": "A non-technical class 2 ascent from the northwest; long approach via Lamarck Col, the John Muir Trail and Ionian Basin.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.08,
+    "lng": -118.6897,
+    "name": "Scylla",
+    "elevation_ft": 12956
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Goddard",
+  "fill": [
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_goddard_standard_route",
+   "area_id": "ca_mount_goddard",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Reaches the summit from the north. Starting at the lakes below the mountain, climb the northern ridge of the lesser peak just east of the top, then work up the talus of the east ridge to finish. Talus makes up most of the summit cone on most sides.",
+   "description": null,
+   "approach": "Reaches the summit from the north. Starting at the lakes below the mountain, climb the northern ridge of the lesser peak just east of the top, then work up the talus of the east ridge to finish. Talus makes up most of the summit cone on most sides.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 7960,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1035,
+    "lng": -118.7195,
+    "name": "Mount Goddard",
+    "elevation_ft": 13568
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Reinstein",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_reinstein_standard_route",
+   "area_id": "ca_mount_reinstein",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The mountain's south side, reached from Blackcap Basin, gives the easy route at Class 2. A step up in difficulty, the southeast ridge goes at Class 3.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0794,
+    "lng": -118.7384,
+    "name": "Mount Reinstein",
+    "elevation_ft": 12586
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Finger Peak",
+  "fill": [
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_finger_peak_standard_route",
+   "area_id": "ca_finger_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The gentlest way onto this peak is its southeast slope, a Class 2 walk. The other lines are steeper: the south ridge and southwest couloir are Class 3, and the northwest ridge is also Class 3, with the east ridge looking harder still.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 7485,
+   "dist_km": null,
+   "high_point_ft": 12404,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.02998,
+    "lng": -118.73035,
+    "name": "Finger Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Tunemah Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_tunemah_peak_east_ridge_via_dykeman_pass",
+   "area_id": "ca_tunemah_peak",
+   "name": "East Ridge via Dykeman Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "From Dykeman Pass, cross into Alpine Creek drainage and climb talus to the East Ridge, which has some Class 3 scrambling.",
+   "description": "Take the Blue Canyon Trail to its north end, continue up to Dykeman Pass, drop into the Alpine Creek drainage and climb talus to the east ridge. The ridge has some class 3 scrambling.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.9954,
+    "lng": -118.6883,
+    "name": "Tunemah Peak",
+    "elevation_ft": 11894
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Temple Crag",
+  "fill": [
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_sun_ribbon_arete",
+   "area_id": "ca_temple_crag",
+   "name": "Sun Ribbon Arete",
+   "grade": "5.10a",
+   "discipline": "alpine",
+   "overview": "Rock is mostly solid but loose blocks are plentiful and could kill. Lightning is a concern on Temple, so go early and look at the weather. A Tyrolean traverse is among its features, and variations are many. Contact Pass makes the descent unpleasant.",
+   "description": null,
+   "approach": "Start at the Glacier Lodge trailhead at the end of Crocker Street west of Big Pine, and follow the North Fork of Big Pine Creek trail past First Lake. Second Lake is the usual camp. In the afternoon, climb to the base of the route in soft snow, which hardens by morning; light aluminum crampons help on a car-to-car day early in the season. The common start is a crack in a left-facing dihedral beside a large grey scar, well above the foot of the Dark Star buttress.",
+   "descent_text": "The usual way down is through Contact Pass, which is unpleasant however you reach it. Reach the pass and rappel once, on a single rope, from the station furthest right, which puts you on scree; then slog back down to the snowfield and your camp, or to the trail and the car. Start early, as the descent needs attention and the crag is exposed to electrical storms. A way to avoid the pass is to traverse along the crest toward Gayley and Sill instead.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Second Lake",
+     "type": "Water",
+     "distMi": 4.3
+    }
+   ],
+   "areas": {
+    "lat": 37.1096,
+    "lng": -118.491,
+    "name": "Temple Crag",
+    "elevation_ft": null
+   }
+  }
+ }
+]

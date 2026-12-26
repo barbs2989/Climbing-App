@@ -1,0 +1,414 @@
+[
+ {
+  "list": "sps",
+  "peak": "Mount Gayley",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_south_west_ridge_aka_yellow_brick_road",
+   "area_id": "ca_mt_gayley",
+   "name": "South West Ridge (aka Yellow Brick Road)",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Second Lake",
+     "type": "Water",
+     "distMi": 4.3
+    }
+   ],
+   "areas": {
+    "lat": 37.1031,
+    "lng": -118.499,
+    "name": "Mt. Gayley",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Sill",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_swiss_arete",
+   "area_id": "ca_mt_sill",
+   "name": "Swiss Arete",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Granite cracks carry about 6 moderate pitches on steep steps. The rock beats the Matterhorn namesake's, in a remoter setting. Sam Mack Meadow is the approach point; the Glacier Notch couloir and then the L-Shaped Couloir lead to the ridge. P4 holds the crux, an impasse that forces a sideways step right across a slab with exposure; a further two pitches reach the summit.",
+   "description": null,
+   "approach": "Park at the Glacier Lodge hiker lot above Big Pine and follow the North Fork of Big Pine Creek trail about 8.5 miles, passing the lakes and Temple Crag, to the Glacier Trail turnoff toward Sam Mack Meadows. Cross the meadow stream, follow cairns up the moraine to the glacier camp, then cross the Palisade Glacier to Glacier Notch. A short gully and the L-shaped couloir lead to the foot of the arete.",
+   "descent_text": "Descend Sill's west ridge over class 2 blocks, following cairns to angle onto the west face. Downclimb or rappel a steep class 4 half-pitch, then traverse class 3 ledges toward the notch between Apex Peak and Sill and drop the L-shaped couloir to Glacier Notch. Rappel stations are in place. Cross the glacier and hike out the way you came in.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Early-season snow on the descent ledges, which makes rappelling the safer choice",
+    "Exposed step-around crux about halfway up the arete",
+    "The return route down the west face is hard to find",
+    "Blocky terrain at the start and high altitude from the long approach"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0959,
+    "lng": -118.503,
+    "name": "Mt. Sill",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "North Palisade",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_palisade_clyde_couloir",
+   "area_id": "ca_north_palisade",
+   "name": "Clyde Couloir",
+   "grade": "Class 4-5",
+   "discipline": "alpine",
+   "overview": "A narrow snow and ice gully on the east side of the peak that ends at the notch beside the neighbouring summit. Early in the year it is a long steep snow climb; later it thins to a shorter ice pitch between loose walls, and it ranks among the riskier gullies in the range.",
+   "description": null,
+   "approach": "Drive from Big Pine up to the old Glacier Lodge site in the North Fork of Big Pine Creek and park in the paved lot. Hike the trail past the ranger cabin and the lakes, then take the left fork toward Sam Mack Meadows. Continue to the high camp near the glacier edge, then cross the Palisade Glacier to the base of the couloir, where the bergschrund guards the start.",
+   "descent_text": "Go back the way you came: from the top, rappel from the stations on the north side of the couloir's rock, using caution with old slings, and continue down to the glacier and the trail. Leave the couloir as early as possible to reduce exposure to falling debris.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Bergschrund at the base, often wider and steeper than on neighbouring couloirs, needing steep ice climbing in some years",
+    "Rockfall funnelled by the narrow couloir; leave it early",
+    "Icefall from meltwater freezing on the left wall overnight and breaking off in the day",
+    "Fatal accidents on this route in the past from rockfall, icefall and rotten ice"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0942,
+    "lng": -118.514,
+    "name": "North Palisade",
+    "elevation_ft": 14242
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Thunderbolt Peak",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_southwest_buttress_2",
+   "area_id": "ca_thunderbolt_peak",
+   "name": "Southwest Buttress",
+   "grade": "5.7+",
+   "discipline": "alpine",
+   "overview": "A striking line rising from Thunderbolt Col. Seven pitches of 5.7 (about 1050 ft) on a sharp ridge crest with solid rock and decent gear end at a single 100 ft rappel left into a chute. Before reaching the chute's middle, ascend one step of 4th class; the chute itself is mostly 3rd with some 4th class and trends up-left for 1000+ ft to Thunderbolt Peak's northwest summit. From there descend, or traverse over to either the main summit or the Lightning Rod. Quiet until the main summit.",
+   "description": null,
+   "approach": "Take the Bishop Pass trail from South Lake over the pass into Dusy Basin. Leave the trail near 11,400 ft at the upper end of the basin, head east to the 11,393-ft lake, and follow its inlet stream up to Thunderbolt Pass (class 2, large boulders near the top). The buttress crest starts from the pass.",
+   "descent_text": "Summiting the Lightning Rod means leaving some nuts and cord behind on the descent. One 60 m rope is right for the rappels.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The obvious chute from Dusy Basin that skips the guard tower to reach the first notch is very loose and dangerous",
+    "A long way down after the climb: a rappel, then over 1,000 ft of 3rd and 4th class chute before the summit descent"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 14003,
+   "waypoints": [
+    {
+     "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Second Lake",
+     "type": "Water",
+     "distMi": 4.3
+    }
+   ],
+   "areas": {
+    "lat": 37.098,
+    "lng": -118.5176,
+    "name": "Thunderbolt Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Winchell",
+  "fill": [
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mt_winchell_silver_linings_arete",
+   "area_id": "ca_mt_winchell",
+   "name": "Silver Linings Arete",
+   "grade": "5.10c",
+   "discipline": "alpine",
+   "overview": "A bolted arete line that merges with the West Arete for its last 1100 ft or so; the rock is surprisingly good. The walk in from South Lake takes 3-5 hours over Bishop Pass, traversing beneath Agassiz and losing a little height rather than sidehilling talus. P1 5.10a (170'), P2 5.9 (120'), P3 5.9 (120', bolt), P4 5.10c (120'; the follower needs protecting on the leftward traverse), P5 5.10b (180', 2 bolts), P6 5.10c (180', 1 bolt) to a huge ledge, then the knife-edge. Descend the east arete and the south chute, left at the fork, with one rappel.",
+   "description": null,
+   "approach": "From South Lake, follow the Bishop Pass trail over the pass, then contour beneath Mt. Agassiz toward Mt. Winchell, staying at roughly the same elevation. Dropping slightly is easier than sidehilling the talus. Camping is possible at Dusy Basin or at the lakes by Isosceles Peak. The route starts to the right of the initial scrambling of the West Arete, and it joins the West Arete near the knife-edge section.",
+   "descent_text": "From the summit, descend the east arete (third class), dropping to the second chute on that side and following it down, then traverse to Winchell Col without losing elevation. West of the col, take the left of the two forks and downclimb a loose gully at third to fourth class. A rappel station on the left side of the gully serves the drop-off partway down, and easier ground lies below it. The chutes on the west face are poor ways down.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "South Lake Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Bishop Pass",
+     "type": "Junction",
+     "elev": 11972,
+     "distMi": 5.5
+    }
+   ],
+   "areas": {
+    "lat": 37.1047,
+    "lng": -118.526,
+    "name": "Mt. Winchell",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Agassiz",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mt_agassiz_standard_route",
+   "area_id": "ca_mt_agassiz",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The Standard Route on Mt Agassiz is a class 2 scramble approached from Dusy Basin, climbing the largest chute between Winchell and Agassiz to Agassiz Col.",
+   "description": null,
+   "approach": "From Dusy Basin, climb the largest chute between Mount Winchell and Mount Agassiz to the top of Agassiz Col.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 4100,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.11087,
+    "lng": -118.53122,
+    "name": "Mt Agassiz",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Goode",
+  "fill": [
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mt_goode_goode_earth",
+   "area_id": "ca_mt_goode",
+   "name": "Goode Earth",
+   "grade": "5.10-",
+   "discipline": "alpine",
+   "overview": "A line of clean dihedrals on a subsidiary buttress of the north face. Thin cracks dominate; protection is awkward in spots but always available, and the crux is short. Alpine hazards include loose blocks and ledges covered in scree. For the summit, scramble the 2nd class east ridge. The walk-off goes down 2nd class slopes to the southeast, joining the trail over Bishop Pass.",
+   "description": null,
+   "approach": "Use the standard North Buttress approach from the South Lake trailhead along the Bishop Pass trail. The route is on the buttress just east of the North Buttress, and the start is reached by scrambling over snow, talus and third class ledges.",
+   "descent_text": "The buttress tops out on the ridge below the summit. A second-class scramble along the east ridge reaches the summit if wanted. Descend the southeast slopes, second class, back to the Bishop Pass trail near Saddlerock Lake.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "South Lake Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Long Lake (inlet)",
+     "type": "Water",
+     "distMi": 2.5
+    }
+   ],
+   "areas": {
+    "lat": 37.1231,
+    "lng": -118.568,
+    "name": "Mt. Goode",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Cloudripper",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_west_chute",
+   "area_id": "ca_cloudripper",
+   "name": "West Chute",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "A third-class alpine chute; choose the right branch partway up, then trend left as it broadens.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "South Lake Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Chocolate Lakes trail junction",
+     "type": "Junction",
+     "distMi": 2.9
+    }
+   ],
+   "areas": {
+    "lat": 37.14262,
+    "lng": -118.53056,
+    "name": "Cloudripper",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Johnson",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_northwest_ridge_3",
+   "area_id": "ca_mt_johnson",
+   "name": "Northwest Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.12884,
+    "lng": -118.58594,
+    "name": "Mt. Johnson",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Gilbert",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_south_east_slope_2",
+   "area_id": "ca_mt_gilbert",
+   "name": "South East Slope",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "An easy walk-up on the peak's southeast side with no technical climbing, normally reached from the Treasure Lakes basin. An ice ax is needed for the col that leads to the slope, and the slope itself is simple ground to the top.",
+   "description": null,
+   "approach": "Usually begun at Treasure Lakes: climb to the top of Treasure Col, where an ice ax is needed, and the easy southeast slope lies beyond. Big Pete Meadow also gives access to the same slope.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.13742,
+    "lng": -118.59774,
+    "name": "Mt. Gilbert",
+    "elevation_ft": null
+   }
+  }
+ }
+]

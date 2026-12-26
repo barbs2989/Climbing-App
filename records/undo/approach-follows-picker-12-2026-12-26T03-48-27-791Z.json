@@ -1,0 +1,452 @@
+{
+ "job": "approach-follows-picker-12",
+ "table": "routes",
+ "at": "2026-12-26T03:48:27.792Z",
+ "rows": [
+  {
+   "id": "co_missouri_mountain_northwest_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Missouri Gulch trail to the northwest ridge",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "From Mount Oxford via Belford (link-up)",
+      "notes": "The big day starts from the gulch trailhead, climbing Belford by its northwest ridge and then walking the tundra ridge to Oxford. Plan for one very long day: about 15 miles and 7,600 ft round trip, so start before dawn and be off the ridges by early afternoon.\n\nFrom Oxford, backtrack toward Belford or drop to the tundra saddle between Belford and Missouri, then climb Missouri by its normal ridge. Avoid the direct east ridge of Missouri from the pass, which is loose and rotten.\n\nThe descent is Missouri's standard route into the gulch and out to the car, instead of retracing the approach trail you took in the morning.",
+      "hazards": [
+       "Huge total gain on class 2 ground",
+       "Loose, rotten east ridge of Missouri (avoid it)",
+       "Afternoon weather on the exposed ridges"
+      ],
+      "viaRouteId": "co_mount_oxford_via_mount_belford",
+      "whyThisWay": "Take it when you are adding Missouri to Belford and Oxford in a single outing rather than doing it as its own trip."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Missouri Gulch trail to the northwest ridge",
+      "storedRow": true
+     },
+     {
+      "name": "Missouri Gulch trail to the northwest ridge",
+      "primary": true,
+      "storedRow": true,
+      "viaRouteId": "co_mount_oxford_via_mount_belford"
+     },
+     {
+      "name": "From Mount Oxford via Belford (link-up)",
+      "notes": "The big day starts from the gulch trailhead, climbing Belford by its northwest ridge and then walking the tundra ridge to Oxford. Plan for one very long day: about 15 miles and 7,600 ft round trip, so start before dawn and be off the ridges by early afternoon.\n\nFrom Oxford, backtrack toward Belford or drop to the tundra saddle between Belford and Missouri, then climb Missouri by its normal ridge. Avoid the direct east ridge of Missouri from the pass, which is loose and rotten.\n\nThe descent is Missouri's standard route into the gulch and out to the car, instead of retracing the approach trail you took in the morning.",
+      "hazards": [
+       "Huge total gain on class 2 ground",
+       "Loose, rotten east ridge of Missouri (avoid it)",
+       "Afternoon weather on the exposed ridges"
+      ],
+      "viaRouteId": "co_mount_oxford_via_mount_belford",
+      "whyThisWay": "Take it when you are adding Missouri to Belford and Oxford in a single outing rather than doing it as its own trip."
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_mount_columbia_west_slopes",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "North Cottonwood Creek and Horn Fork Basin trail",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Along the ridge from Mount Harvard (link-up)",
+      "notes": "Start at the North Cottonwood Creek trailhead and climb Mount Harvard first, by the standard trail and then the south slopes. Many parties base in Horn Fork basin so each day is shorter; as a single outing it is about 15 miles and 6,000 ft.\n\nFrom Harvard, follow the high ridge south-east, dropping into the basin and re-climbing about 1,500 ft over boulders to Columbia's summit. Cairns are sparse, so navigation matters more than technical skill. A bypass hugging the crest adds class 3 scrambling for those who want to stay high.\n\nYou come down Columbia's trail to the trailhead, so the day is a loop and not a retrace.",
+      "hazards": [
+       "Slow boulder fields in the basin",
+       "Sparse cairns on the ridge",
+       "Large loss and regain of height"
+      ],
+      "viaRouteId": "co_mount_harvard_south_slopes",
+      "whyThisWay": "Take it when you want Columbia and Harvard together as a loop rather than a second up-and-back from the trailhead."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "North Cottonwood Creek and Horn Fork Basin trail",
+      "storedRow": true
+     },
+     {
+      "name": "North Cottonwood Creek and Horn Fork Basin trail",
+      "primary": true,
+      "storedRow": true,
+      "viaRouteId": "co_mount_harvard_south_slopes"
+     },
+     {
+      "name": "Along the ridge from Mount Harvard (link-up)",
+      "notes": "Start at the North Cottonwood Creek trailhead and climb Mount Harvard first, by the standard trail and then the south slopes. Many parties base in Horn Fork basin so each day is shorter; as a single outing it is about 15 miles and 6,000 ft.\n\nFrom Harvard, follow the high ridge south-east, dropping into the basin and re-climbing about 1,500 ft over boulders to Columbia's summit. Cairns are sparse, so navigation matters more than technical skill. A bypass hugging the crest adds class 3 scrambling for those who want to stay high.\n\nYou come down Columbia's trail to the trailhead, so the day is a loop and not a retrace.",
+      "hazards": [
+       "Slow boulder fields in the basin",
+       "Sparse cairns on the ridge",
+       "Large loss and regain of height"
+      ],
+      "viaRouteId": "co_mount_harvard_south_slopes",
+      "whyThisWay": "Take it when you want Columbia and Harvard together as a loop rather than a second up-and-back from the trailhead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_mount_toll_south_face",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Mitchell Lake and Blue Lake trail to the south face",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Over Pawnee Peak (link-up)",
+      "notes": "Start in the Brainard Lake area and climb the Pawnee ridge. It is class 3 with a few short class 4 moves if you also take Little Pawnee first.\n\nFrom Pawnee, drop to the Toll–Pawnee saddle by an easy descent and walk up the class 2 south slope to Toll.\n\nCompared with the direct approach, you leave Toll by its southeast slopes to Blue Lake (snow early in the season) and walk the lake trail out, or return to Pawnee Pass, making a loop instead of an out-and-back.",
+      "hazards": [
+       "Class 3 with short class 4 moves on the Pawnee ridge",
+       "Early-season snow on the Blue Lake descent",
+       "Timed-entry or day-use fee at the Brainard Lake area"
+      ],
+      "whyThisWay": "Take it when you want Pawnee as well and prefer a loop over retracing the Toll approach."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Mitchell Lake and Blue Lake trail to the south face",
+      "storedRow": true
+     },
+     {
+      "name": "Mitchell Lake and Blue Lake trail to the south face",
+      "primary": true,
+      "storedRow": true,
+      "sameStart": true
+     },
+     {
+      "name": "Over Pawnee Peak (link-up)",
+      "notes": "Start in the Brainard Lake area and climb the Pawnee ridge. It is class 3 with a few short class 4 moves if you also take Little Pawnee first.\n\nFrom Pawnee, drop to the Toll–Pawnee saddle by an easy descent and walk up the class 2 south slope to Toll.\n\nCompared with the direct approach, you leave Toll by its southeast slopes to Blue Lake (snow early in the season) and walk the lake trail out, or return to Pawnee Pass, making a loop instead of an out-and-back.",
+      "hazards": [
+       "Class 3 with short class 4 moves on the Pawnee ridge",
+       "Early-season snow on the Blue Lake descent",
+       "Timed-entry or day-use fee at the Brainard Lake area"
+      ],
+      "whyThisWay": "Take it when you want Pawnee as well and prefer a loop over retracing the Toll approach."
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_uncompahgre_peak_south_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Nellie Creek road and trail",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "From Wetterhorn Peak (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Matterhorn Creek Trailhead (upper 4WD lot)",
+        "trailheadLat": 38.03063,
+        "trailheadLng": -107.49128,
+        "trailheadElevFt": 10720
+       }
+      },
+      "notes": "Start at the Matterhorn Creek trailhead and climb Wetterhorn by its southeast ridge, which has the harder class 3 headwall and ledges, so it is done first.\n\nFrom Wetterhorn, descend its trail to the boulder field and cross the stream on a faint stock trail. Follow the stock driveway toward the Matterhorn saddle, cross the Cimarron headwaters, and join the Uncompahgre trail. The finish is class 2 ridge scrambling with a few false summits.\n\nCompared with the direct approach, you skip the Nellie Creek road and return by the high stock trail to the Matterhorn saddle and the trailhead. There is no loop.",
+      "distMi": 9,
+      "season": "Jul-Sep",
+      "hazards": [
+       "Long cross-country stretch between the summits",
+       "Faint stock trail and easy-to-miss line at the boulder field",
+       "False summits on the final ridge",
+       "Afternoon storms"
+      ],
+      "whyThisWay": "Take it when you want both peaks from one trailhead and can manage a very long day."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Nellie Creek road and trail",
+      "storedRow": true
+     },
+     {
+      "name": "Nellie Creek road and trail",
+      "primary": true,
+      "storedRow": true,
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Matterhorn Creek Trailhead (upper 4WD lot)",
+        "trailheadLat": 38.03063,
+        "trailheadLng": -107.49128,
+        "trailheadElevFt": 10720
+       }
+      }
+     },
+     {
+      "name": "From Wetterhorn Peak (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Matterhorn Creek Trailhead (upper 4WD lot)",
+        "trailheadLat": 38.03063,
+        "trailheadLng": -107.49128,
+        "trailheadElevFt": 10720
+       }
+      },
+      "notes": "Start at the Matterhorn Creek trailhead and climb Wetterhorn by its southeast ridge, which has the harder class 3 headwall and ledges, so it is done first.\n\nFrom Wetterhorn, descend its trail to the boulder field and cross the stream on a faint stock trail. Follow the stock driveway toward the Matterhorn saddle, cross the Cimarron headwaters, and join the Uncompahgre trail. The finish is class 2 ridge scrambling with a few false summits.\n\nCompared with the direct approach, you skip the Nellie Creek road and return by the high stock trail to the Matterhorn saddle and the trailhead. There is no loop.",
+      "distMi": 9,
+      "season": "Jul-Sep",
+      "hazards": [
+       "Long cross-country stretch between the summits",
+       "Faint stock trail and easy-to-miss line at the boulder field",
+       "False summits on the final ridge",
+       "Afternoon storms"
+      ],
+      "whyThisWay": "Take it when you want both peaks from one trailhead and can manage a very long day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_vestal_peak_south_face",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Vestal Creek trail from Elk Creek",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "From Arrow Peak over the saddle (link-up)",
+      "notes": "The traverse works from a camp in Vestal Basin, with Arrow Peak first by its northeast ramp. Most parties spend two or three days; a very fit party can do the whole line in one long day.\n\nFrom Arrow's summit cross the saddle to Vestal and take the south gully. The traverse then continues west to east over the three Trinities, where bailing becomes very hard once past West Trinity.\n\nThe day ends by descending East Trinity's east ridge, then scree to the upper lake and back to camp, with willow bashing and no clear trail. A saved track helps.",
+      "hazards": [
+       "Class 3 to 4 rock",
+       "High exposure to weather",
+       "Few bail options farther along the line"
+      ],
+      "sameStart": true,
+      "whyThisWay": "Take it when you are linking Arrow, Vestal and the Trinities from a basin camp rather than climbing Vestal alone."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Vestal Creek trail from Elk Creek",
+      "storedRow": true
+     },
+     {
+      "name": "Vestal Creek trail from Elk Creek",
+      "primary": true,
+      "storedRow": true,
+      "sameStart": true
+     },
+     {
+      "name": "From Arrow Peak over the saddle (link-up)",
+      "notes": "The traverse works from a camp in Vestal Basin, with Arrow Peak first by its northeast ramp. Most parties spend two or three days; a very fit party can do the whole line in one long day.\n\nFrom Arrow's summit cross the saddle to Vestal and take the south gully. The traverse then continues west to east over the three Trinities, where bailing becomes very hard once past West Trinity.\n\nThe day ends by descending East Trinity's east ridge, then scree to the upper lake and back to camp, with willow bashing and no clear trail. A saved track helps.",
+      "hazards": [
+       "Class 3 to 4 rock",
+       "High exposure to weather",
+       "Few bail options farther along the line"
+      ],
+      "sameStart": true,
+      "whyThisWay": "Take it when you are linking Arrow, Vestal and the Trinities from a basin camp rather than climbing Vestal alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ny_algonquin_van_hoevenberg_and_macintyre_range_trails",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Van Hoevenberg Trail from Adirondak Loj",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Over Wright Peak (link-up)",
+      "notes": "Start from the trailhead and follow the main Algonquin trail to the short spur for Wright Peak, a very steep slab marked with paint and cairns. Most parties take this spur first.\n\nFrom Wright, drop back down the spur to the junction, then climb the steep upper trail to Algonquin, the second highest peak in the state. It is steep hiking with scrambling, not roped climbing.\n\nCompared with the direct approach, you can then continue along the ridge to Iroquois and return over Algonquin, or drop through the pass to the lake basin and out the valley for a loop.",
+      "hazards": [
+       "Very steep slab on the Wright spur",
+       "More than a mile above treeline in wind and storms",
+       "Muddy stretches on the ridge"
+      ],
+      "sameStart": true,
+      "whyThisWay": "Take it when you want Wright (and perhaps Iroquois) on the same day as Algonquin, starting early before the ridge storms."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Van Hoevenberg Trail from Adirondak Loj",
+      "storedRow": true
+     },
+     {
+      "name": "Van Hoevenberg Trail from Adirondak Loj",
+      "primary": true,
+      "storedRow": true,
+      "sameStart": true
+     },
+     {
+      "name": "Over Wright Peak (link-up)",
+      "notes": "Start from the trailhead and follow the main Algonquin trail to the short spur for Wright Peak, a very steep slab marked with paint and cairns. Most parties take this spur first.\n\nFrom Wright, drop back down the spur to the junction, then climb the steep upper trail to Algonquin, the second highest peak in the state. It is steep hiking with scrambling, not roped climbing.\n\nCompared with the direct approach, you can then continue along the ridge to Iroquois and return over Algonquin, or drop through the pass to the lake basin and out the valley for a loop.",
+      "hazards": [
+       "Very steep slab on the Wright spur",
+       "More than a mile above treeline in wind and storms",
+       "Muddy stretches on the ridge"
+      ],
+      "sameStart": true,
+      "whyThisWay": "Take it when you want Wright (and perhaps Iroquois) on the same day as Algonquin, starting early before the ridge storms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ny_gothics_beaver_meadow_falls_trail_to_the_range_trail",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Beaver Meadow Falls trail from St. Huberts",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Along the ridge from Armstrong (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      },
+      "notes": "The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws and Armstrong.\n\nFrom Armstrong, the Range Trail climbs the steep, exposed southeast face of Gothics, which has a cabled section. Expect slabs and exposure.\n\nCompared with the direct approach, you come to Gothics from the ridge and keep going toward Saddleback, Basin, Haystack and Marcy, ending with a long valley trail of about nine miles instead of a return down the approach.",
+      "hazards": [
+       "Steep, exposed cabled face",
+       "Slabs that are slow in wet weather",
+       "Few places to filter water"
+      ],
+      "whyThisWay": "Take it when Gothics is one summit of the full ridge walk rather than the end of a valley climb."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Beaver Meadow Falls trail from St. Huberts",
+      "storedRow": true
+     },
+     {
+      "name": "Beaver Meadow Falls trail from St. Huberts",
+      "primary": true,
+      "storedRow": true,
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      }
+     },
+     {
+      "name": "Along the ridge from Armstrong (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      },
+      "notes": "The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws and Armstrong.\n\nFrom Armstrong, the Range Trail climbs the steep, exposed southeast face of Gothics, which has a cabled section. Expect slabs and exposure.\n\nCompared with the direct approach, you come to Gothics from the ridge and keep going toward Saddleback, Basin, Haystack and Marcy, ending with a long valley trail of about nine miles instead of a return down the approach.",
+      "hazards": [
+       "Steep, exposed cabled face",
+       "Slabs that are slow in wet weather",
+       "Few places to filter water"
+      ],
+      "whyThisWay": "Take it when Gothics is one summit of the full ridge walk rather than the end of a valley climb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ny_lower_wolfjaw_wedge_brook_and_range_trail_from_st_huberts",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Wedge Brook and Range Trail from St. Huberts",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Along the ridge from Hedgehog (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      },
+      "notes": "The traverse starts from the Rooster Comb trailhead on the Keene Valley side, and the Range Trail leads over Hedgehog first. Rooster Comb is only a short optional spur.\n\nFrom Hedgehog, follow the ridge trail over steep ups and downs to Lower Wolfjaw. Expect steep, slow trail with some scrambling and few places to filter water.\n\nCompared with the direct approach, this is a point-to-point day: you do not come back to this trailhead and arrange a second car or ride at the far end.",
+      "hazards": [
+       "Steep ups and downs between summits",
+       "Little water to filter along the ridge",
+       "Slow pace and false summits"
+      ],
+      "whyThisWay": "Take it when Lower Wolfjaw is one stop on the full ridge walk rather than a valley out-and-back."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Wedge Brook and Range Trail from St. Huberts",
+      "storedRow": true
+     },
+     {
+      "name": "Wedge Brook and Range Trail from St. Huberts",
+      "primary": true,
+      "storedRow": true,
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      }
+     },
+     {
+      "name": "Along the ridge from Hedgehog (link-up)",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      },
+      "notes": "The traverse starts from the Rooster Comb trailhead on the Keene Valley side, and the Range Trail leads over Hedgehog first. Rooster Comb is only a short optional spur.\n\nFrom Hedgehog, follow the ridge trail over steep ups and downs to Lower Wolfjaw. Expect steep, slow trail with some scrambling and few places to filter water.\n\nCompared with the direct approach, this is a point-to-point day: you do not come back to this trailhead and arrange a second car or ride at the far end.",
+      "hazards": [
+       "Steep ups and downs between summits",
+       "Little water to filter along the ridge",
+       "Slow pace and false summits"
+      ],
+      "whyThisWay": "Take it when Lower Wolfjaw is one stop on the full ridge walk rather than a valley out-and-back."
+     }
+    ]
+   }
+  }
+ ]
+}

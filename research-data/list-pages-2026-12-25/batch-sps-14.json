@@ -1,0 +1,223 @@
+{
+  "ca_south_west_ridge_aka_yellow_brick_road": {
+    "area": "ca_mt_gayley",
+    "set": {
+      "overview": "A short class 3 ridge on the southwest side of Mount Gayley, begun at Glacier Notch between Gayley and Mount Sill. Solid, pale rock gives ledge scrambling just right of the crest for under 500 vertical feet. Reaching the notch means a long walk up the North Fork of Big Pine Creek and a glacier crossing, so bring an ice axe and crampons.",
+      "descent_text": "Downclimb the ridge the way you came to Glacier Notch. Descend the notch gully to the Palisade Glacier, cross to the moraine and follow it back toward Sam Mack Meadow, then take the North Fork of Big Pine Creek trail out to Glacier Lodge.",
+      "hazards": [
+        "The gully below Glacier Notch turns loose when there is little snow",
+        "Snow below the notch can be icy enough to need crampons, with a poor chance of stopping a slip",
+        "Rockfall onto partners below in the notch gully",
+        "Watch for bergschrunds if glissading on the way down"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/105804402/south-west-ridge-aka-yellow-brick-road",
+        "https://www.snwburd.com/bob/trip_reports/sill_1.html",
+        "https://www.climber.org/reports/1991/3.html",
+        "https://peaksforfreaks.blogspot.com/2012/06/mt-sill-apex-peak-mt-gayley.html",
+        "https://thehikingviking.tumblr.com/SillGayley",
+        "https://www.scaruffi.com/travel/gayley.html",
+        "https://sites.google.com/view/wacziarg-climbing/2016-06-mount-winchell-starlight-peak-mount-gayley"
+      ],
+      "confidence": "high",
+      "notes": "Season skipped: no opened page gives months for Gayley or the Big Pine trailhead road (pages only say 'early summer to late fall'). Gain skipped: the only figure (about 5,960 ft) is summit minus trailhead elevation for the South Fork approach, not this row's North Fork line."
+    }
+  },
+  "ca_swiss_arete": {
+    "area": "ca_mt_sill",
+    "set": { "season": "Jun-Sep", "gain_ft": 6500, "dist_km": 16.09 },
+    "ledger": [
+      { "field": "gain_ft", "value": 6500, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://sierramountaincenter.com/programs/swiss-arete-on-mt-sill-sierra-nevada/", "retrieved_at": "2026-12-25", "fact": "4,700 ft trailhead to high camp plus 1,800 ft camp to summit" } ] },
+      { "field": "dist_km", "value": 16.09, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://sierramountaincenter.com/programs/swiss-arete-on-mt-sill-sierra-nevada/", "retrieved_at": "2026-12-25", "fact": "9 mi to high camp, 2 mi camp-summit round trip: 10 mi one way" },
+          { "url": "https://tourofcalifornia.org/2016/09/mount-sill.html", "retrieved_at": "2026-12-25", "fact": "about 20 mi round trip from Glacier Lodge: 10 mi one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.explore-share.com/trip/climb-the-swiss-arete-of-mt-sill-in-the-palisade-range-of-california/",
+        "https://sierramountaincenter.com/programs/swiss-arete-on-mt-sill-sierra-nevada/",
+        "https://tourofcalifornia.org/2016/09/mount-sill.html",
+        "https://www.alpineinstitute.com/route-profile-mt-sill-swiss-ar-te-5-7/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a guide-trip listing (explore-share) for the Swiss Arete gives June through September. Gain: another guide page says 6,100 ft, below the net climb of about 6,350 ft from Glacier Lodge, so not used as agreement."
+    }
+  },
+  "ca_north_palisade_clyde_couloir": {
+    "area": "ca_north_palisade",
+    "set": { "season": "Jun-Sep" },
+    "ledger": [],
+    "review": {
+      "sources": [ "https://www.mountain-forecast.com/peaks/North-Palisade" ],
+      "confidence": "low",
+      "notes": "Season: mountain-forecast's peak page lists June, July, August, September for North Palisade (peak-level, not couloir-specific). Gain and distance skipped: the only figures found (21 mi round trip, 6,565 ft) are for the U-Notch line."
+    }
+  },
+  "ca_southwest_buttress_2": {
+    "area": "ca_thunderbolt_peak",
+    "set": { "season": "Jul-Sep" },
+    "ledger": [],
+    "review": {
+      "sources": [ "https://www.internationalalpineguides.com/palisades" ],
+      "confidence": "medium",
+      "notes": "Season: a guide service's Palisades west-side trip page, naming Thunderbolt, offers dates July through September. Gain skipped: no published figure from South Lake for this line."
+    }
+  },
+  "ca_mt_winchell_silver_linings_arete": {
+    "area": "ca_mt_winchell",
+    "set": {
+      "season": "Jun-Sep",
+      "hazards": [
+        "Bolts are sparse on the steep pitches, with a single one on pitch 6",
+        "The leftward traverse on pitch 4 can swing the follower unless it is protected for them",
+        "Loose gully on the way down from the col",
+        "A long knife-edge finish on the upper arete, far from the trailhead"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountain-forecast.com/peaks/Mount-Winchell",
+        "https://www.mountainproject.com/route/201712046/silver-linings-arete"
+      ],
+      "confidence": "medium",
+      "notes": "Season: mountain-forecast's peak page lists June to September. The loose gully and knife-edge come from the row's own stored text. Gain skipped: only the route length (1,900 ft) is published."
+    }
+  },
+  "ca_mt_agassiz_standard_route": {
+    "area": "ca_mt_agassiz",
+    "set": {
+      "season": "Jun-Sep",
+      "hazards": [
+        "Shifting talus and loose scree in the chutes, worst on the way down",
+        "Picking the wrong chute can lead onto more technical ground than class 2",
+        "Rain or fresh snow makes the summit boulders very slick"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountain-forecast.com/peaks/Mount-Agassiz",
+        "https://en.wikipedia.org/wiki/Mount_Agassiz_(California)",
+        "https://hiking-scientist.weebly.com/mt-agassiz.html",
+        "https://themtsarecalling.com/agassiz/",
+        "https://www.snwburd.com/bob/trip_reports/agassiz_1.html"
+      ],
+      "confidence": "low",
+      "notes": "Season: mountain-forecast's peak page lists June to September. PROSE AND DISTANCE SKIPPED: the common line in pages is the west slope from Bishop Pass, but the row's stored text describes a Dusy Basin chute to Agassiz Col; the Sierra Peaks Section archive pages opened (sps01816, sps00073) do not say which line they used. Row needs an owner/lead decision. Hazards are peak/west-side ones. If the row is the west slope, one-way distance is 6.2 to 6.75 mi (two pages)."
+    }
+  },
+  "ca_mt_goode_goode_earth": {
+    "area": "ca_mt_goode",
+    "set": {
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose blocks on this alpine wall",
+        "Ledges covered in scree that is easy to knock onto a partner",
+        "Thin cracks make protection awkward in places",
+        "Snow can lie on the scramble to the base"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://cdn.shopify.com/s/files/1/0021/2749/5214/files/South_Lake_to_Bishop_Pass.pdf",
+        "https://www.mountainproject.com/route/117650645/goode-earth"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a South Lake to Bishop Pass trail handout (the approach trail) gives mid June to mid October, with snow toward the pass until late July. Gain skipped: the only figure found (3,317 ft) is a ski line on the south face."
+    }
+  },
+  "ca_west_chute": {
+    "area": "ca_cloudripper",
+    "set": {
+      "overview": "A class 3 gully on the west side of Cloudripper, the high point of the Inconsolable Range, reached from South Lake by way of the Chocolate Lakes. The climbing is talus, short rock steps and a slabby finish. Route-finding is the real difficulty: the easiest line keeps to the right at the main fork, and straying from it quickly leads to harder ground.",
+      "approach": "Start at the South Lake trailhead at the end of South Lake Road above Bishop and follow the Bishop Pass trail to the Chocolate Lakes turnoff. Pass Bull Lake and the Chocolate Lakes, leave the path near the third lake, skirt its shore and cross the talus to the foot of the chute, marked by pale streaks in the rock. It is about 4 miles to the base.",
+      "descent_text": "Downclimb the chute, staying with the line you came up. The usual alternative avoids its loose rock: go north over Vagabond Peak, cross talus down to Green Lake, and follow the trails past Brown Lake back toward South Lake. That side can hold snow and hard ice.",
+      "gain_ft": 3700,
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose talus and blocks in the chute and on the slopes below it",
+        "The forks are easy to misread, and the wrong branch leads to harder climbing",
+        "Snow or ice can linger on the north side and in shaded parts of the route",
+        "The narrow chute funnels water and debris in an afternoon storm"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3700, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://peakfever.com/hike-info-21.php", "retrieved_at": "2026-12-25", "fact": "3,692 ft parking to summit via West Chute" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/106842277/west-chute",
+        "https://www.mountainproject.com/area/106842267/cloudripper",
+        "https://www.huangyizhou.com/2024/07/25/20240725cloudripper/",
+        "https://alpinebound.weebly.com/bishop-ca---cloudripper-class-34.html",
+        "https://www.rangergupta.com/p/cloudripper-via-west-chute-loop",
+        "https://peakfever.com/hike-info-21.php",
+        "https://themtsarecalling.com/cloudripper/",
+        "https://cdn.shopify.com/s/files/1/0021/2749/5214/files/South_Lake_to_Bishop_Pass.pdf"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the South Lake to Bishop Pass trail handout (approach trail) gives mid June to mid October. Gain 3,700 is essentially the net rise, so a floor. Distance to the Chocolate Lakes turnoff differs between pages (2.9 mi vs about 1.8 mi), so it was left out of the text."
+    }
+  },
+  "ca_northwest_ridge_3": {
+    "area": "ca_mt_johnson",
+    "set": {
+      "overview": "The class 3 ridge of Mount Johnson that rises from Treasure Col, above the Treasure Lakes on the Sierra crest south of South Lake. It starts on steep blocky ground, passes a gendarme on its exposed right side and finishes along a narrow catwalk to a small summit. The line takes some route-finding, and snow can make the approach and upper slabs much more serious.",
+      "approach": "From the South Lake trailhead above Bishop, take the Bishop Pass trail for about a mile and turn onto the Treasure Lakes trail, which ends at the lakes. Continue up the drainage to a tarn near 11,300 feet, then take the slope or gully on the right to Treasure Col. Drop roughly 50 feet into a steep chute just west of the ridge, where the class 3 climbing begins.",
+      "descent_text": "The usual way off is the southeast slope, mostly class 2 with loose sandy stretches and some class 3 rock beside the chute when it holds snow. Drop into the drainage between Johnson and Goode, rejoin the approach near the upper Treasure Lakes, and follow the trail back to South Lake.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "Loose blocks on the lower ridge",
+        "Serious exposure at the gendarme bypass and on the narrow summit ridge",
+        "Snow below Treasure Col may call for an ice axe and crampons",
+        "The chute to the col is loose once the snow has gone"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/gilbert_1.html",
+        "https://sites.google.com/view/wacziarg-climbing/2019-07-18-mount-gilbert-mount-johnson",
+        "https://peaksforfreaks.blogspot.com/2013/07/peak-12640-mt-gilbert-peak-12148-mt.html",
+        "https://themtsarecalling.com/gilbert/",
+        "https://www.mountainproject.com/area/110997580/mount-johnson",
+        "https://www.10adventures.com/hikes/inyo-national-forest/treasure-lakes-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a Treasure Lakes trail guide page (the approach trail, not the peak) gives July through October. Pages call this line the North Ridge; one names it as North Ridge, also called Northwest Ridge. Gain and distance skipped: only multi-peak totals found."
+    }
+  },
+  "ca_south_east_slope_2": {
+    "area": "ca_mt_gilbert",
+    "set": {
+      "descent_text": "Go back down the southeast slope and cross to the foot of Treasure Col. Climb to the col, keeping low enough on the way across to stay clear of cliffs, then descend the north chute to the upper Treasure Lakes and follow the Treasure Lakes and Bishop Pass trails to South Lake.",
+      "season": "Jun-Sep",
+      "hazards": [
+        "Hard snow below Treasure Col can require an ice axe or crampons",
+        "Loose rock in the col chute, especially along its sides or once the snow is gone",
+        "Traversing too high on the south side of the col runs into cliffs",
+        "Steep drop-offs on the north and east sides of the summit"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps00735.htm",
+        "https://www.snwburd.com/bob/trip_reports/gilbert_1.html",
+        "https://sites.google.com/view/wacziarg-climbing/2019-07-18-mount-gilbert-mount-johnson",
+        "https://peaksforfreaks.blogspot.com/2013/07/peak-12640-mt-gilbert-peak-12148-mt.html",
+        "https://www.mountain-forecast.com/peaks/Mount-Gilbert"
+      ],
+      "confidence": "medium",
+      "notes": "Season: mountain-forecast's peak page lists June to September. This is the line the Sierra Peaks Section used in 1999 (Treasure Col then southeast side). Gain and distance skipped: only multi-peak totals found."
+    }
+  }
+}

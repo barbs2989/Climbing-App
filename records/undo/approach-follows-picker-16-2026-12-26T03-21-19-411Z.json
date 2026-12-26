@@ -1,0 +1,122 @@
+{
+ "job": "approach-follows-picker-16",
+ "table": "routes",
+ "at": "2026-12-26T03:21:19.412Z",
+ "rows": [
+  {
+   "id": "mt_bear_creek_ice_the_kraken",
+   "before": {
+    "approach": "Two ways in. On foot, hike the Bear Creek trail beneath the Morning Thunder Wall and its big rounded granite slab, cross the creek, and go up the largest couloir; the climb is at the top. In winter, when the overlook road allows, you can park at the first right-hand switchback, ski uphill and sidehill across to the rim above the Morning Thunder Wall, and rappel in to the climb from there. The walking route is the more straightforward. The route faces south over smooth granite, so it needs cold weather.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "On foot, hike the Bear Creek trail beneath the Morning Thunder Wall and its big rounded granite slab, cross the creek, and go up the largest couloir; the climb is at the top. The route faces south over smooth granite, so it needs cold weather.",
+    "approach_variants": [
+     {
+      "name": "On foot by the Bear Creek trail and the largest couloir",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Winter ski to the rim from the overlook road, then rappel in",
+      "notes": "In winter, when the overlook road allows, park at the first right-hand switchback. Ski uphill and sidehill across to the rim above the Morning Thunder Wall, then rappel in to the climb.",
+      "whyThisWay": "It is an option in winter when the overlook road can be driven, though the walk is the more straightforward way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mt_granite_peak_granite_glacier",
+   "before": {
+    "approach": "The glacier lies above the south end of Avalanche Lake, below the north face of Granite Peak. Two approaches exist. One goes via Mystic Lake and Huckleberry Creek, with bushwhacking, talus, a possible creek ford or marsh, and camping on the lake's west shore, then talus and grassy ledges up to the glacier. The other climbs the Phantom Creek trail, reached from either the East or West Rosebud trailheads, to the Froze-to-Death plateau near Tempest Mountain, or drops from the col between Tempest and Granite to a camp above Avalanche Lake.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The glacier lies above the south end of Avalanche Lake, below the north face of Granite Peak. One goes via Mystic Lake and Huckleberry Creek, with bushwhacking, talus, a possible creek ford or marsh, and camping on the lake's west shore, then talus and grassy ledges up to the glacier.",
+    "approach_variants": [
+     {
+      "name": "Mystic Lake and Huckleberry Creek",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Phantom Creek trail to the Froze-to-Death plateau",
+      "notes": "Climb the Phantom Creek trail to the Froze-to-Death plateau near Tempest Mountain, or drop from the col between Tempest and Granite to a camp above Avalanche Lake. The trail can also be reached from the West Rosebud trailhead.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Phantom Creek Trailhead (East Rosebud Road)",
+        "trailheadLat": 45.2083,
+        "trailheadLng": -109.6427
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mt_granite_peak_southwest_couloir",
+   "before": {
+    "approach": "From the Lady of the Lake (Aero Lakes) trailhead, the trail reaches the south end of Lady of the Lake at 8,750 ft after 1.5 miles. It passes the lake and a cairned junction after another mile, then reaches the Tri-Creek junction. The official trail ends 5.4 miles from the trailhead. Two approaches reach the south face: Aero Lakes, 8.7 miles to a camp tarn at 10,330 ft, or Sky Top Creek, 9 miles to the Upper Sky Top Lake camp at 10,480 ft. From Sky Top Lakes, go by talus past a green tarn to the slab, staying right near the saddle with Cairn Mountain.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Lady of the Lake (Aero Lakes) trailhead, the trail reaches the south end of Lady of the Lake at 8,750 ft after 1.5 miles. It passes the lake and a cairned junction after another mile, then reaches the Tri-Creek junction. The official trail ends 5.4 miles from the trailhead. From Sky Top Lakes, go by talus past a green tarn to the slab, staying right near the saddle with Cairn Mountain.",
+    "approach_variants": [
+     {
+      "name": "Sky Top Creek to the Upper Sky Top Lake camp",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Aero Lakes from the Lady of the Lake trailhead",
+      "notes": "From the Lady of the Lake trailhead, this way reaches the south face by Aero Lakes. It is 8.7 miles to a camp tarn at 10,330 ft.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "or_north_side_eliot_glacier_headwall",
+   "before": {
+    "approach": "From the Cloud Cap and Tilly Jane side, follow the trail past the Tilly Jane cabin to the Cooper Spur trail, then watch for a large cairn marking a use trail that drops to the Eliot Glacier. Cross the lower moraine to the west side of the glacier, then work up to the foot of the headwall, crossing crevasses on bridges where you can. Another way in is from the summit side by the Sunshine route to Queen's Chair, then a traverse into the headwall.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the Cloud Cap and Tilly Jane side, follow the trail past the Tilly Jane cabin to the Cooper Spur trail, then watch for a large cairn marking a use trail that drops to the Eliot Glacier. Cross the lower moraine to the west side of the glacier, then work up to the foot of the headwall, crossing crevasses on bridges where you can.",
+    "approach_variants": [
+     {
+      "name": "Tilly Jane and Cooper Spur trails, then across the Eliot Glacier",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the summit side by the Sunshine route and Queen's Chair",
+      "notes": "Take the Sunshine route to Queen's Chair, then traverse into the headwall.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_reids_peak_ice_98_pounds",
+   "before": {
+    "approach": "The trailhead is Pass Lake. The trail leaving the loop road loops far around to the peak's right-hand side and only then turns back left beneath the north face, so leave it early and head directly uphill to the notch separating Reids Peak from Bald Mountain. The ice and mixed lines are on the north and northeast side of that notch. The routes can also be approached from the shoulder pullout on Highway 150 just north of the Mirror Lake campground entrance. The area is within a national forest fee area. 98 Pounds sits in a small alcove off to the left of both Golden Spike and The One Who Knocks.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The trailhead is Pass Lake. The trail leaving the loop road loops far around to the peak's right-hand side and only then turns back left beneath the north face, so leave it early and head directly uphill to the notch separating Reids Peak from Bald Mountain. The ice and mixed lines are on the north and northeast side of that notch. The area is within a national forest fee area. 98 Pounds sits in a small alcove off to the left of both Golden Spike and The One Who Knocks.",
+    "approach_variants": [
+     {
+      "name": "From the Pass Lake trailhead up to the notch beside Bald Mountain",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the Highway 150 pullout north of Mirror Lake campground",
+      "notes": "Start from the shoulder pullout on Highway 150 just north of the Mirror Lake campground entrance. The ice and mixed lines are on the north and northeast side of the notch between Reids Peak and Bald Mountain."
+     }
+    ]
+   }
+  }
+ ]
+}

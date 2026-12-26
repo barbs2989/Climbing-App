@@ -1,0 +1,148 @@
+{
+  "ca_black_hawk_mountain_via_summit_creek_and_mosquito_pass": {
+    "area": "ca_black_hawk_mountain",
+    "set": {
+      "descent_text": "Head back the way you climbed: drop from the summit to the east ridge, take care on any hard snow lying just under it, and follow the grassy valley down to Summit Creek. Pick up the trail there and walk it out past Relief Reservoir to Kennedy Meadows. The walk out is long, so leave the top early enough to finish in daylight."
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://climber.org/reports/1999/414.html", "https://themtsarecalling.com/blackhawk/"],
+      "confidence": "medium",
+      "notes": "Gain skipped: the only figure for this line (about 4,800 ft, climber.org 1999) is a whole round-trip total, not trailhead to summit. Season skipped: no opened page fixes months."
+    }
+  },
+  "ca_leavitt_peak_pacific_crest_trail_and_east_shoulder": {
+    "area": "ca_leavitt_peak",
+    "set": {
+      "season": "Jul-Oct",
+      "hazards": [
+        "Snowfields can lie across the crest trail well into summer",
+        "Strong wind, cold and fast-building thunderstorms on the high ridge",
+        "Loose volcanic soil and talus on the climb off the crest trail",
+        "Cliff bands block the direct ridge line, so stay with the trail route"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://mountainfieldguide.com/leavitt-peak/", "https://stavislost.com/hikes/trail/leavitt-peak/"],
+      "confidence": "medium",
+      "notes": "Season from a peak guide page (mountainfieldguide): it gives July to early October as generally the most favourable conditions."
+    }
+  },
+  "ca_stanislaus_peak_southeast_face_from_st_marys_pass": {
+    "area": "ca_stanislaus_peak",
+    "set": { "season": "Jul-Sep" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://mountainfieldguide.com/stanislaus-peak/"],
+      "confidence": "medium",
+      "notes": "Season from a peak guide page (mountainfieldguide): July to September is the most reliable snow-free window once Highway 108 is open. Gain skipped: published figures are round-trip totals or include Sonora Peak."
+    }
+  },
+  "ca_disaster_peak_southwest_ridge": {
+    "area": "ca_disaster_peak",
+    "set": {
+      "descent_text": "Reverse the climb. Come down the steep summit talus to the ridge, then drop across the sandy sage slope to find the faint side trail again. It is easy to lose in the forest, so note where you joined it on the way up. Once back on the Disaster Creek trail, follow it south to the trailhead on Clark Fork Road.",
+      "dist_km": 7.89
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 7.89, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://climber.org/reports/2007/1647.html", "retrieved_at": "2026-12-25", "fact": "Iceberg Meadow trailhead to summit 4.9 miles one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://climber.org/reports/2007/1647.html"],
+      "confidence": "medium",
+      "notes": "The report follows the same Disaster Creek trail, faint side trail and sage slope as the row. Gain skipped: its 3,500 ft is less than summit 10,047 minus its stated trailhead 6,309. Season skipped: none fixed."
+    }
+  },
+  "ca_highland_peak_via_noble_lake": {
+    "area": "ca_highland_peak",
+    "set": {
+      "descent_text": "Return by the same line: go down the loose volcanic sand to the saddle, take the steep use trail to Noble Lake, then follow the Pacific Crest Trail north to Ebbetts Pass. Save some energy and water, because the trail climbs back out of Noble Canyon and adds a good deal of uphill to the way home.",
+      "gain_ft": 3200,
+      "dist_km": 9.66,
+      "season": "Jul-Sep"
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3200, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://mountainfieldguide.com/highland-peak-california/", "retrieved_at": "2026-12-25", "fact": "over 3,200 ft gain on the way to the summit" } ] },
+      { "field": "dist_km", "value": 9.66, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://themtsarecalling.com/highland/", "retrieved_at": "2026-12-25", "fact": "12 miles round trip; 6 one way" },
+                      { "url": "https://mountainfieldguide.com/highland-peak-california/", "retrieved_at": "2026-12-25", "fact": "about 6.5 miles trailhead to summit" } ] }
+    ],
+    "review": {
+      "sources": ["https://mountainfieldguide.com/highland-peak-california/", "https://themtsarecalling.com/highland/"],
+      "confidence": "medium",
+      "notes": "Season from a peak guide page (mountainfieldguide): July, August and September named as the most reliable months, June snow and winter pass closure. That page quotes its distance and gain as an estimate from elsewhere."
+    }
+  },
+  "ca_mokelumne_peak_standard_route": {
+    "area": "ca_mokelumne_peak",
+    "set": {
+      "descent_text": "Go back the way you came: follow the summit ridge to the saddle, work down through the brush and forest to rejoin the Tanglefoot Trail, and hike it out past the small lake. The climb back up the far side of Tanglefoot Canyon comes late in the day and can be hot, so keep water in reserve for it."
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://hikingmetalmaniac.blogspot.com/2020/06/mokelumne-peak.html", "https://climber.org/reports/2001/793.html"],
+      "confidence": "high",
+      "notes": "Row is named only 'Standard route'; both pages follow the same Tanglefoot line as the row. Season skipped: pages say summer or year-round, no months."
+    }
+  },
+  "ca_round_top_north_ridge": {
+    "area": "ca_round_top",
+    "set": {
+      "approach": "Park at Carson Pass on Highway 88, where winter visitors need a sno-park permit. Take the Pacific Crest Trail south toward Frog Lake, then turn toward Winnemucca Lake. Leave the trail beyond Winnemucca and head up toward the Crescent Moon Couloir on the north face, roughly 2 to 2.5 miles from the car, and work onto the North Ridge from the lower slopes.",
+      "descent_text": "Leave the summit by the West Ridge, then work back around toward Winnemucca Lake and follow the trail out to Carson Pass. The upper slopes are loose scree when bare and can offer a glissade when snow remains.",
+      "dist_km": 4.83,
+      "hazards": [
+        "Without good snow cover the rock band is loose and may be unsafe to climb",
+        "The rock takes little protection",
+        "Snow softens later in the day and can turn the approach into deep wading"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 4.83, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.mountainproject.com/area/113022095/round-top", "retrieved_at": "2026-12-25", "fact": "about 6 miles car to summit to car from Carson Pass; 3 one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://www.mountainproject.com/route/123814267/north-ridge", "https://www.mountainproject.com/area/113022095/round-top", "https://trailspotting.com/2021/07/round-top-at-kit-carson-pass.html"],
+      "confidence": "medium",
+      "notes": "Distance is the area page's round trip for the Crescent Couloir outing, which shares this approach, halved. Gain skipped: published gains are for the hiking trail, not this line. Season skipped: only 'winter, spring' stated."
+    }
+  },
+  "ca_freel_peak_south_ridge_via_tahoe_rim_trail": {
+    "area": "ca_freel_peak",
+    "set": { "season": "Jul-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://blog.komoot.de/smarttour/e1394673169/armstrong-pass-and-tahoe-rim-trail-loop"],
+      "confidence": "medium",
+      "notes": "Season from a trail-guide page (komoot) for the Armstrong Pass and Tahoe Rim Trail loop: best July to mid-October, snow can linger into summer."
+    }
+  },
+  "ca_pyramid_peak_north_rocky_canyon": {
+    "area": "ca_pyramid_peak_north",
+    "set": {
+      "overview": "Pyramid Peak is the high point of the Desolation Wilderness, and Rocky Canyon is its short, very steep way up from Highway 50. A use trail climbs the canyon to the broad ground below the south side ridge, which leads over talus and granite boulders to the summit. The hardest part is the class 2 scrambling near the top, and lingering snow can make the path hard to follow.",
+      "approach": "Park at a small pullout on Highway 50 near Twin Bridges, just east of the creek that drains Rocky Canyon. There is no signed trailhead: scramble up the steep bank on the uphill side of the road to find the use trail. It climbs hard for about 1.5 miles up the canyon, then crosses the creek to gain the ridge that leads to the summit. A Desolation Wilderness permit is required.",
+      "descent_text": "Return by the same route. Pick your way down the boulders and talus at the top, follow the ridge to where the trail crosses the creek, and descend the canyon to Highway 50. The path is easy to lose and the lower slope is steep on the knees.",
+      "dist_km": 5.23,
+      "hazards": [
+        "The use trail is faint in places and easy to lose",
+        "Loose talus and boulders on the final scramble",
+        "Little or no water after about the first 2 miles",
+        "Strong summit wind and summer thunderstorms"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 5.23, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://hikingproject.com/trail/7024997/pyramid-peak-rocky-canyon-trail", "retrieved_at": "2026-12-25", "fact": "6.5 miles out and back; 3.25 one way" },
+                      { "url": "https://www.theoutbound.com/lake-tahoe/backpacking/hike-pyramid-peak-via-rocky-canyon", "retrieved_at": "2026-12-25", "fact": "6.31 miles out and back; 3.16 one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://hikingproject.com/trail/7024997/pyramid-peak-rocky-canyon-trail", "https://www.theoutbound.com/lake-tahoe/backpacking/hike-pyramid-peak-via-rocky-canyon"],
+      "confidence": "medium",
+      "notes": "The two pages disagree on which side of Highway 50 the path starts (one says north, one south); 'uphill side' used. One calls the ridge southeast, the row says south. Season skipped: no opened page fixes months."
+    }
+  }
+}

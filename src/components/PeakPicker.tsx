@@ -31,7 +31,7 @@ export default function PeakPicker({ C, value, onPick, savedPeaks, label }: Peak
   const hits = seedHits.concat(dbHits.filter((d) => !seedHits.some((x) => (x.name || "").toLowerCase() === (d.name || "").toLowerCase())));
   const chip = (on: boolean) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", maxWidth: "100%", overflowWrap: "anywhere" as const });
   if (value) return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, background: C.blueBg, border: "1px solid " + C.blueDim, borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 8, background:C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 700, color: C.blue, overflowWrap: "anywhere" }}>{"Searching " + value.name}</span>
       <button type="button" onClick={() => { onPick(null); setQ(""); }} style={{ minHeight: 36, background: C.surface, border: "1px solid " + C.border, color: C.textSub, borderRadius: 8, padding: "8px 12px", fontSize: 13, cursor: "pointer", flexShrink: 0 }}>Change</button>
     </div>

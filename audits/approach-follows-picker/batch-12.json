@@ -1,0 +1,220 @@
+[
+ {
+  "id": "co_missouri_mountain_northwest_ridge",
+  "single": false,
+  "why": "Paragraph is the direct way; link-up does Belford and Oxford first from the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "via",
+    "viaRouteId": "co_mount_oxford_via_mount_belford",
+    "sources": [
+     "catalog index: co_mount_oxford_via_mount_belford",
+     "card text: climb Belford then Oxford from the gulch trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Missouri Gulch trail to the northwest ridge"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_mount_columbia_west_slopes",
+  "single": false,
+  "why": "Paragraph is the direct way; link-up climbs Harvard first from the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "via",
+    "viaRouteId": "co_mount_harvard_south_slopes",
+    "sources": [
+     "catalog index: co_mount_harvard_south_slopes",
+     "card text: Harvard first by the standard trail and south slopes"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "North Cottonwood Creek and Horn Fork Basin trail"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_mount_toll_south_face",
+  "single": false,
+  "why": "Card says only 'Brainard Lake area'. Parties usually start the Pawnee ridge at Long Lake trailhead, not the row's Mitchell Lake, but the card does not name it, so left unplaced. [second pass: The Pawnee east ridge can be started from Mitchell Lake Trailhead (Blue Lake trail about 1.5 mi, then a gully to the ridge), that start still crosses Little Pawnee, and it is given as the best choice when continuing to Toll and descending to Blue Lake. Long Lake is the other common start. Row has no stored coordinates (OSM Mitchell Lake lot 40.08328,-105.58134).]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "https://www.summitpost.org/east-ridge/200258",
+     "row approach text: Mitchell Lake trailhead",
+     "card text: walk the lake trail out, making a loop"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Mitchell Lake and Blue Lake trail to the south face"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_west_ridge_bypass",
+  "single": true,
+  "why": "Row has no stored trailhead or paragraph; the rim traverse is the only way described."
+ },
+ {
+  "id": "co_uncompahgre_peak_south_ridge",
+  "single": false,
+  "why": "Link-up starts at Matterhorn Creek, not Nellie Creek. Wetterhorn rows store no trailhead, so not 'via'. 2WD vehicles stop 0.6 mi below.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Matterhorn Creek Trailhead (upper 4WD lot)",
+     "lat": 38.03063,
+     "lng": -107.49128,
+     "elevFt": 10720
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap node 3871131508 (38.03063,-107.49128)",
+     "https://trails.colorado.gov/trailheads/matterhorn-creek-2506 (38.030676,-107.491333)",
+     "https://summitpost.org/matterhorn-creek-trailhead/646714 (4WD 38.03067,-107.49118; 2WD lot 0.6 mi below)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Nellie Creek road and trail"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_vestal_peak_south_face",
+  "single": false,
+  "why": "Both ways are based in Vestal Basin reached by the same trail; the card names no other start. Arrow Peak rows store no trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: works from a camp in Vestal Basin, the same basin the row paragraph walks to"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Vestal Creek trail from Elk Creek"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_algonquin_van_hoevenberg_and_macintyre_range_trails",
+  "single": false,
+  "why": "Same Loj trail with a side summit. The Wright spur row stores no trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: start from the trailhead and follow the main Algonquin trail"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Van Hoevenberg Trail from Adirondak Loj"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_donaldson_mountain_seward_range_herd_path",
+  "single": true,
+  "why": "The row paragraph walks to the Seward herd path, which is how the card goes over Seward to Donaldson: one way in, not a separate direct one."
+ },
+ {
+  "id": "ny_gothics_beaver_meadow_falls_trail_to_the_range_trail",
+  "single": false,
+  "why": "Ridge traverse starts at Rooster Comb. The Armstrong row starts at St. Huberts, so not 'via'.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+     "lat": 44.1855,
+     "lng": -73.78671
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap way 419336783 'Roostercomb Parking Area' (44.18550,-73.78671)",
+     "https://www.backpacker.com/trips/adirondack-park-rooster-comb-snow-mountain-loop?scope=anon (44.185411,-73.786981)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Beaver Meadow Falls trail from St. Huberts"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_lower_wolfjaw_wedge_brook_and_range_trail_from_st_huberts",
+  "single": false,
+  "why": "Ridge traverse starts at Rooster Comb; no catalog Hedgehog route.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+     "lat": 44.1855,
+     "lng": -73.78671
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap way 419336783 'Roostercomb Parking Area' (44.18550,-73.78671)",
+     "https://www.backpacker.com/trips/adirondack-park-rooster-comb-snow-mountain-loop?scope=anon (44.185411,-73.786981)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Wedge Brook and Range Trail from St. Huberts"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_mount_emmons_seward_range_herd_path",
+  "single": true,
+  "why": "The row paragraph itself goes over Seward and Donaldson to Emmons, the same way the card describes."
+ }
+]

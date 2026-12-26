@@ -1,0 +1,400 @@
+{
+ "wy_beyer_east_face_i": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,000 ft, trailhead to summit"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit"
+     },
+     {
+      "url": "https://exumguides.com/our-grand-experience/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,038 ft gain to the summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/105843454/beyer-east-face-i",
+      "retrieved_at": "2026-12-25",
+      "fact": "approached from the Lower Saddle; continues to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://exumguides.com/our-grand-experience/",
+    "https://www.mountainproject.com/route/105843454/beyer-east-face-i",
+    "https://mountainproject.com/area/105803123/grand-teton"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: the route page starts it from the Lower Saddle (reached from Lupine Meadows per the area page) and takes it to the summit, so the summit gain from that trailhead applies. A Teepe Glacier approach also exists, from the same trailhead canyon. Lead: stored as the 7,000 ft the other Grand Teton routes from this trailhead already carry (published figures run 7,000 / 7,038 / 7,100), so one peak page does not print two gains for the same trailhead and summit."
+  }
+ },
+ "wy_grand_teton_petzoldt_ridge": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,000 ft, trailhead to summit"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit"
+     },
+     {
+      "url": "https://exumguides.com/our-grand-experience/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,038 ft gain to the summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/123019817/petzoldt-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "Black Dike approach; joins the Exum Ridge above the Golden Stair"
+     },
+     {
+      "url": "https://summitpost.org/direct-petzoldt-ridge/816713",
+      "retrieved_at": "2026-12-25",
+      "fact": "after the Petzoldt Ridge most parties summit by the Upper Exum; approach from Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://exumguides.com/our-grand-experience/",
+    "https://www.mountainproject.com/route/123019817/petzoldt-ridge",
+    "https://summitpost.org/direct-petzoldt-ridge/816713",
+    "https://mountainproject.com/area/105803123/grand-teton"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the route joins the Upper Exum, and the SummitPost page for the neighbouring Direct Petzoldt says that is how most parties continue to the summit from the ridge top. Lead: stored as the 7,000 ft the other Grand Teton routes from this trailhead already carry (published figures run 7,000 / 7,038 / 7,100), so one peak page does not print two gains for the same trailhead and summit."
+  }
+ },
+ "wy_lower_exum_ridge": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,000 ft, trailhead to summit"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit"
+     },
+     {
+      "url": "https://exumguides.com/our-grand-experience/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,038 ft gain to the summit"
+     },
+     {
+      "url": "https://www.summitpost.org/direct-exum/157644",
+      "retrieved_at": "2026-12-25",
+      "fact": "from the Lower Saddle to the Lower Exum, then the Upper Exum to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://exumguides.com/our-grand-experience/",
+    "https://www.summitpost.org/direct-exum/157644",
+    "https://mountainproject.com/area/105803123/grand-teton"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the Direct Exum page takes the Lower Exum from the Lower Saddle on up the Upper Exum to the summit; the Lower Saddle is reached from Lupine Meadows (area page). Some parties leave at Wall Street. Lead: stored as the 7,000 ft the other Grand Teton routes from this trailhead already carry (published figures run 7,000 / 7,038 / 7,100), so one peak page does not print two gains for the same trailhead and summit."
+  }
+ },
+ "wy_underhill_ridge_original_direct": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,000 ft, trailhead to summit"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit"
+     },
+     {
+      "url": "https://exumguides.com/our-grand-experience/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,038 ft gain to the summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106526616/underhill-ridge-originaldirect",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach via the Lower Saddle and Black Dike, or the Teepe Glacier; scramble to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://exumguides.com/our-grand-experience/",
+    "https://www.mountainproject.com/route/106526616/underhill-ridge-originaldirect",
+    "https://mountainproject.com/area/105803123/grand-teton"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: the route page finishes it on the summit, and both its approaches come up from Lupine Meadows (area page: most approaches). Lead: stored as the 7,000 ft the other Grand Teton routes from this trailhead already carry (published figures run 7,000 / 7,038 / 7,100), so one peak page does not print two gains for the same trailhead and summit."
+  }
+ },
+ "wy_owen_spalding": {
+  "area": "wy_grand_teton",
+  "set": {
+   "dist_km": 11.91
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.91,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.4 mi one way to the summit = 11.91 km"
+     },
+     {
+      "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+      "retrieved_at": "2026-12-25",
+      "fact": "7 mi trailhead to summit"
+     },
+     {
+      "url": "https://exumguides.com/our-grand-experience/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 mi to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://exumguides.com/our-grand-experience/",
+    "https://exumguides.com/grand-teton-training/",
+    "https://exumguides.com/ublminxportfolios/grand-teton-one-day-private-climb/",
+    "https://www.theoutbound.com/wyoming/rock-climbing/summit-the-grand-teton-via-the-owen-spalding-route"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: a guide service (Exum) gives about 7 mi to the summit, within 10% of 7.4 mi, so The Outbound's 8.15 mi is the outlier. Exum's own pages also say about 8 mi for the descent and 7 + 2 mi on the training page, so the guide figures are loose."
+  }
+ },
+ "wy_pownall_gilkey": {
+  "area": "wy_grand_teton",
+  "set": {
+   "dist_km": 11.59
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.59,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: Upper Saddle 7.2 mi = 11.59 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://www.summitpost.org/pownall-gilkey/162574"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the route's own page ties it to the Owen-Spalding approach as far as the Upper Saddle, and a second publisher's trailhead-to-summit 7 mi agrees with the 7.2 mi to that saddle. No second publisher prints a mileage to the Upper Saddle itself. Lead: one publisher prints a mileage to the Upper Saddle, so it is kept as unconfirmed."
+  }
+ },
+ "wy_ellingwood_couloir": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108626679/ellingwood-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "trailhead to summit about 6,000 ft, 2,000 ft of it climbing"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,000 ft elevation gain, one-day ascents, from Lupine Meadows"
+     },
+     {
+      "url": "https://tornadocyclone.blogspot.com/2021/09/middle-teton-grand-teton-national-park.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 6,000 ft total gain from Lupine Meadows to Middle Teton"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108626679/ellingwood-couloir",
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://tornadocyclone.blogspot.com/2021/09/middle-teton-grand-teton-national-park.html"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the same publisher's area page calls the 6,000 ft an elevation gain, and an independent trip report agrees. It is a rounded figure (12,804 ft summit less a 6,732 ft trailhead is 6,072)."
+  }
+ },
+ "wy_northwest_ice_couloir": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,000 ft elevation gain, one-day ascents, from Lupine Meadows"
+     },
+     {
+      "url": "https://tornadocyclone.blogspot.com/2021/09/middle-teton-grand-teton-national-park.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 6,000 ft total gain from Lupine Meadows to Middle Teton"
+     },
+     {
+      "url": "https://summitpost.org/nw-ice-couloir/157646",
+      "retrieved_at": "2026-12-25",
+      "fact": "starts at Lupine Meadows; from the couloir top scramble to the summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106875717/northwest-ice-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "approached from the Lower Saddle; tops out a few yards from the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://tornadocyclone.blogspot.com/2021/09/middle-teton-grand-teton-national-park.html",
+    "https://summitpost.org/nw-ice-couloir/157646",
+    "https://www.mountainproject.com/route/106875717/northwest-ice-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: SummitPost's page for this line starts it at Lupine Meadows and finishes on the summit, so the peak's trailhead-to-summit gain applies. It is a rounded figure (6,072 by elevation difference)."
+  }
+ },
+ "wy_direct_north_ridge": {
+  "area": "wy_teewinot",
+  "set": {
+   "gain_ft": 5600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/teewinot-mountain/151742",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Face rises 5,600 ft above Lupine Meadows"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/teewinot-mountain-east-face-wy",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,930 ft vertical gain, East Face from Lupine Meadows"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "follows the East Face trail until below the technical ground; finishes on the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/teewinot-mountain/151742",
+    "https://fastestknowntime.com/route/teewinot-mountain-east-face-wy",
+    "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+    "https://summitpost.org/east-face/165438",
+    "https://www.mountainproject.com/area/105843608/teewinot"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the route page follows the East Face trail, then traverses while climbing about 1,000 ft toward the Crooked Thumb Col and finishes on the summit, so this is the borrowed same-summit, same-trailhead gain; any small dips on the ridge are not counted. 5,550 ft on the East Face page is under the elevation difference, so the peak page's 5,600 is stored."
+  }
+ },
+ "_skipped": {
+  "wy_dike_route": "Closed: the route page says many parties descend from Dike Pinnacle without going on to the summit, so no summit gain is set, and no gain to the pinnacle is published."
+ }
+}

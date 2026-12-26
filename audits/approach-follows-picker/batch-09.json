@@ -1,0 +1,285 @@
+[
+ {
+  "id": "wa_sinister_peak_north_face",
+  "single": false,
+  "why": "The west-col line is a traverse leg with no new trailhead by its own text.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'it involves no new trailhead'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "single": false,
+  "why": "Camp choice only; same walk in.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: two camps on the same approach"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_diamond_in_the_rough",
+  "single": false,
+  "why": "Card 1 starts on FR 49 at the Sloan Peak Trail #648 trailhead (ford of the North Fork Sauk, Cougar Creek crossing), not at Bedal Creek.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Sloan Peak Trailhead (Trail #648, FR 49)",
+     "lat": 48.0863,
+     "lng": -121.3084
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/sloan-peak (48.0863,-121.3084)",
+     "OpenStreetMap node 3778356942 Sloan Peak Trailhead 48.08680,-121.30853"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_snowfield_peak_neve_glacier",
+  "single": false,
+  "why": "Card 1 is a camp choice. Card 2 is a traverse from the Eldorado trailhead; no Isolation Peak (WA) route is in the catalog, so trailhead rather than via.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: carries over from the same moraine approach"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+     "lat": 48.4926,
+     "lng": -121.1222,
+     "elevFt": 2100
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_eldorado_peak_east_ridge thLat/thLng",
+     "OpenStreetMap parking way 1110149578 48.49275,-121.12231, at the start of the Eldorado Basin Trail",
+     "card text: traverse begins at the Eldorado trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_east_ridge_2",
+  "single": false,
+  "why": "Camp choice only.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: camp on the same approach"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_snowking_mountain_standard",
+  "single": false,
+  "why": "Camp choice only.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: camps on the same approach"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_south_arete",
+  "single": false,
+  "why": "Early-season version of the same line from Blue Lake.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'the same line in from Blue Lake'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_south_early_winter_spire_direct_east_buttress",
+  "single": false,
+  "why": "Early-season version from the same hairpin pullout.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'same line from the hairpin'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_southeast_mox_peak_se_rib",
+  "single": false,
+  "why": "Camp choice only.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: two camps on the Depot Creek approach"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_sperry_peak_standard",
+  "single": false,
+  "why": "Card 1 climbs Vesper first from Sunrise Mine; Vesper's standard route is in the catalog with that trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_vesper_peak_standard_route",
+    "sources": [
+     "catalog index: Standard Route (Headlee Pass), Sunrise Mine Trailhead 48.02464,-121.47791",
+     "card text: start at Sunrise Mine, climb Vesper first"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_summit_chief_mountain_south_route",
+  "single": false,
+  "why": "A cut across the PCT switchbacks on the same walk in.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: leaves the PCT partway up, from the same Pete Lake approach"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

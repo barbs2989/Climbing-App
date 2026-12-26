@@ -1,0 +1,293 @@
+[
+ {
+  "id": "wa_tenpeak_mountain_southeast",
+  "single": false,
+  "why": "Card 1 starts at the North Fork Sauk trailhead on FR 49.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "North Fork Sauk Trailhead (Trail #649, FR 49)",
+     "lat": 48.0579,
+     "lng": -121.2882
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_kololo_peaks_standard thLat/thLng",
+     "https://www.wta.org/go-hiking/hikes/north-fork-sauk-river (48.0584,-121.2866)",
+     "OpenStreetMap node 50625380 48.05834,-121.28793"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_the_brothers_south_couloir",
+  "single": false,
+  "why": "Row paragraph and card 0 describe the same general walk in, so card 0 is main (the app currently treats card 1, the snow-season card, as main). Both leave from Lena Lake Trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'the approach is the same'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_the_tooth_south_face",
+  "single": false,
+  "why": "Winter line from the same Alpental lot.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: winter line up the Alpental valley from the same road end"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_three_fingers_south_peak_lookout",
+  "single": false,
+  "why": "The row describes the walk or ride along closed FR 41, which is card 1. Card 0 is the same Tupso Pass trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: Tupso Pass trailhead, identical to stored trailhead"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_trapper_mountain_north_couloir",
+  "single": false,
+  "why": "Card 1 starts with a boat or floatplane to Stehekin, so the start is the landing.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Stehekin Landing (boat and floatplane arrival)",
+     "lat": 48.30878,
+     "lng": -120.65748
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap node 3747031634 (Stehekin ferry terminal) 48.30878,-120.65748",
+     "https://en.wikipedia.org/wiki/Stehekin,_Washington (48.30944,-120.65528), within about 180 m",
+     "card text: valley reached by ferry or floatplane"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_trapper_mountain_south_slopes",
+  "single": false,
+  "why": "Row describes the Cascade Pass way (card 1). Card 0 starts at Stehekin.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Stehekin Landing (boat and floatplane arrival)",
+     "lat": 48.30878,
+     "lng": -120.65748
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap node 3747031634 (Stehekin ferry terminal) 48.30878,-120.65748",
+     "https://en.wikipedia.org/wiki/Stehekin,_Washington (48.30944,-120.65528), within about 180 m",
+     "card text: valley reached by ferry or floatplane"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_warrior_peak_standard",
+  "single": false,
+  "why": "Card 1 is a Home Lake basecamp reached from the stored Upper Dungeness Trailhead. It also mentions coming from the Dosewallips side as a second option.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: north up the trail from the Upper Dungeness Trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_wild_wild_west",
+  "single": false,
+  "why": "Same pullout, walking round the East Face. The row stores no trailhead at all.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'from the same pullout'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_south_spur",
+  "single": false,
+  "why": "The card's walk is from the Hannegan Pass Trailhead (it also mentions Little Beaver from Ross Lake).",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'From the Hannegan Pass Trailhead'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_whitehorse_mountain_nw_shoulder",
+  "single": false,
+  "why": "Snow Gulch leaves from the Niederprum trailhead area, same parking.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'from the Niederprum trailhead area'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wy_koven_route",
+  "single": false,
+  "why": "Row has no trailhead or paragraph; both cards are Teewinot-to-East-Prong link-ups sharing one start. Card 0 kept as main as today; neither is a direct way to Owen. No catalog Teewinot route stores a trailhead, so via would add nothing. [second pass: The card starts the traverse on Teewinot, which is climbed from Lupine Meadows. The row has no stored trailhead, so 'same' would show nothing. Card 0 (kept as main) starts there too.]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "sources": [
+     "OpenStreetMap node 13122765355 'Lupine Meadows Trailhead' 43.73458,-110.74153",
+     "https://globalsummitguide.com/?p=14594 (43.734657,-110.741532; Teewinot start)",
+     "https://www.summitpost.org/trailhead/171433/lupine-meadows.html (Teewinot reached from here)"
+    ],
+    "confidence": "high",
+    "trailhead": {
+     "name": "Lupine Meadows Trailhead",
+     "lat": 43.73458,
+     "lng": -110.74153,
+     "elevFt": 6732
+    }
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

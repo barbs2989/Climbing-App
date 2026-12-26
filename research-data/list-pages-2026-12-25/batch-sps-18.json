@@ -1,0 +1,247 @@
+{
+ "ca_north_arete_4": {
+  "area": "ca_bear_creek_spire",
+  "set": {
+   "overview": "The north arete is a granite alpine climb straight up to the 13,700 ft summit of Bear Creek Spire. Steep 5.7 and 5.8 pitches, broken up by easier ground, lead to a long exposed ridge of 4th and low 5th class. The hardest climbing is a flake-filled chimney that is awkward with a pack, and the summit block takes one last unprotected 5.6 move.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Flakes on the first pitch may flex or expand, and parties below the crux are exposed to knocked-off rock.",
+    "Steep snow can cover the approach to the toe and the descent early in the season.",
+    "The north face stays shaded and can be very cold on the hands.",
+    "The upper ridge is long and exposed with nowhere quick to escape lightning.",
+    "The final move onto the summit block cannot be protected."
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.alpineinstitute.com/route-profile-north-ar-te-of-bear-creek-spire-5-8-iii/",
+    "https://stephabegg.com/?p=6504",
+    "https://climberkyle.com/2018/07/03/bear-creek-spire-north-arete-5-8/",
+    "https://mountain-forecast.com/peaks/Bear-Creek-Spire",
+    "https://keri-davis-njwr.squarespace.com/bear-creek-spire-climb"
+   ],
+   "confidence": "high",
+   "notes": "Season: a mountain-forecast peak page lists best months June to September for Bear Creek Spire. A guide-service page offers dates July to October, which overlaps. The lightning hazard on the ridge is drawn from the exposure both route pages describe plus the guide school's lightning caution for the area."
+  }
+ },
+ "ca_north_face_18": {
+  "area": "ca_mount_dade",
+  "set": {
+   "overview": "The north face of Mount Dade is the more alpine way up a peak usually climbed from its south side. From the glacial cirque below Mounts Mills, Abbot and Dade, snow leads to a bergschrund and then to rock that is very loose low down and turns solid higher, with blocks, clean cracks and knobby faces. Grade is easy 5th class, so carry a rope, a small rack, an axe and crampons.",
+   "descent_text": "Go down the south side by the Hourglass, the couloir between Dade and Pipsqueak Spire, which holds snow and can be glissaded when conditions allow. From Treasure Lakes, follow the use trail down the drainage toward Long Lake and take the main trail back to Mosquito Flat.",
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://climber.org/reports/1997/190.html",
+    "https://climber.org/reports/2004/1294.html",
+    "https://www.snwburd.com/bob/trip_reports/dade_1.html",
+    "https://www.mountainproject.com/area/114186811/mount-dade?print=1",
+    "https://mountain-forecast.com/peaks/Mount-Dade"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a mountain-forecast peak page lists best months June to September for Mount Dade. Gain and distance skipped: no page gives a figure for the north face from Mosquito Flat (the only totals are a three-peak loop). The 2004 party was unsure it was on the standard line and hit a 5.7 gendarme, so that was left out."
+  }
+ },
+ "ca_north_couloir": {
+  "area": "ca_mount_abbot",
+  "set": {
+   "gain_ft": 4070,
+   "dist_km": 8.05,
+   "season": "Jun-Sep"
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {"url": "https://www.snwburd.com/bob/emblem/peaks/abbot.html", "retrieved_at": "2026-12-25", "fact": "10.0 mi round trip, North Couloir from Mosquito Flat (5.0 mi one way)"},
+     {"url": "https://themtsarecalling.com/abbot/", "retrieved_at": "2026-12-25", "fact": "10.2 mi, North Couloir from Mosquito Flat (5.1 mi one way)"}
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4070,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {"url": "https://themtsarecalling.com/abbot/", "retrieved_at": "2026-12-25", "fact": "4,070 ft gain"}
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/emblem/peaks/abbot.html",
+    "https://themtsarecalling.com/abbot/",
+    "https://mountain-forecast.com/peaks/Mount-Abbot"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a mountain-forecast peak page lists best months June to September for Mount Abbot. Gain: the other figure (3,464 ft) equals summit minus trailhead elevation, so it looks like net rise; 4,070 ft (with ups and downs) is kept as unconfirmed."
+  }
+ },
+ "ca_sw_ridge_direct": {
+  "area": "ca_mt_morgan_south",
+  "set": {
+   "overview": "A long ridge of fractured granite up the southwest side of Mount Morgan (South), mostly 3rd and 4th class with short stretches of 5th. Staying on the crest and going directly over two or three large towers brings in moves around 5.5, perhaps 5.6, while most of them can be bypassed. The ridge sees little traffic, so test holds, and bring a light rack with long slings for horns.",
+   "approach": "From Toms Place on US 395, drive about 10.5 miles up Rock Creek Road to the Mosquito Flat trailhead (10,240 ft). Hike the Morgan Pass trail about 1.5 miles. Just south of Box Lake, leave it heading east, cross the creek, go around the lake and climb southeast through open forest to the north-northwest ridge of Little Lakes Peak. Follow it south-southeast to the col near 12,350 ft where the climbing starts, about 2.8 miles from the car.",
+   "gain_ft": 3750
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3750,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {"url": "https://www.mountainproject.com/route/113454968/sw-ridge-direct", "retrieved_at": "2026-12-25", "fact": "approach +2,250 ft from Mosquito Flat, climb about +1,500 ft"}
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/113454968/sw-ridge-direct",
+    "https://climber.org/reports/2003/1159.html",
+    "https://www.mountainproject.com/area/113454909/mount-morgan-south"
+   ],
+   "confidence": "medium",
+   "notes": "Distance skipped: the page gives approach miles but no ridge length. Season skipped: nothing fixes months. The approach ends at the col below the ridge (the bottom of Little Lakes Peak's NE ridge)."
+  }
+ },
+ "ca_silver_peak_standard_route": {
+  "area": "ca_silver_peak",
+  "set": {
+   "overview": "The usual way up Silver Peak (11,878 ft) goes from Lake Edison past Devil's Bathtub, over a pass in the Silver Divide and up the class 2 southwest flank. Most of the day is trail and cross-country travel over meadow, granite slab, gullies and talus. The crossing of the divide is the crux: a steep loose chute or ramp, with a few hundred feet of height lost and regained on the far side.",
+   "approach": "Drive over Kaiser Pass to Lake Thomas A. Edison and start at the trailhead just past Vermilion Valley Resort, about 7,500 ft. Take the trail to Devil's Bathtub, then go cross-country around the lake and up the valley north of it through trees, meadow and slabs. Climb a ramp or chute through the cliffs to a pass near 11,000 ft on the divide, drop to the basin beyond, and go up the southwest side to the summit.",
+   "descent_text": "Return the same way. Drop off the southwest flank to the basin, climb back to the pass, and go down the loose chute one at a time before following the valley to Devil's Bathtub and the trail to Lake Edison. Save energy for the climb back up to the divide.",
+   "hazards": [
+    "Loose rock and a chockstone in the chute up to the divide; move one at a time.",
+    "Steep snow with a poor runout can linger below the pass into early summer and needs an axe.",
+    "Loose talus and boulders on the upper peak.",
+    "Afternoon thunderstorms can build quickly on the exposed divide."
+   ],
+   "dist_km": 13.84
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.84,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {"url": "https://themtsarecalling.com/silverpeak/", "retrieved_at": "2026-12-25", "fact": "17.2 mi total via Devil's Bathtub (8.6 mi one way)"}
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://climber.org/reports/2013/1835.html",
+    "https://www.climber.org/reports/1997/219.html",
+    "https://www.snwburd.com/bob/trip_reports/silver_s_1.html",
+    "https://themtsarecalling.com/silverpeak/"
+   ],
+   "confidence": "medium",
+   "notes": "Line chosen: southwest flank via Devil's Bathtub, used by three independent write-ups (one a planned SPS outing run privately). Gain skipped: only figure read was 7,000 ft from one outing with a wrong turn, implausibly high. Season skipped: no page fixes months. Trail length to Devil's Bathtub conflicts (about 4 vs 7 mi), so left out."
+  }
+ },
+ "ca_mount_izaak_walton_east_face": {
+  "area": "ca_mount_izaak_walton",
+  "set": {
+   "overview": "The east face of Mount Izaak Walton (12,077 ft) rises above the basin around Bighorn Lake, south of the Silver Divide. It is a class 2 scramble with several workable lines up mostly solid rock, with sand and loose stones collecting on the ledges. The long approach from Lake Edison past Mott Lake makes this an overnight or a very full day with the ferry.",
+   "approach": "From Lake Thomas A. Edison, take the ferry across or walk the shore trail to the Mono Creek trail. Ford the North Fork of Mono Creek, follow the John Muir Trail north toward Silver Divide, and above Pocket Meadow turn up the unmaintained side trail to Mott Lake. A use path rounds Mott Lake; continue cross-country about 45 minutes to Bighorn Lake and start up the east face above it.",
+   "descent_text": "Go down the sandy south face, which is easier than it looks. Head southwest down a shallow alpine valley, bear left through wooded slopes and meet the Silver Pass trail just above the Mott Lake junction, then retrace the Mono Creek trail to the ferry landing. Check the last boat time before setting out.",
+   "hazards": [
+    "The North Fork of Mono Creek ford can be swift and thigh deep after a snowy winter.",
+    "Sand and loose rock sit on the ledges of the face.",
+    "Missing the ferry back adds several miles of shoreline walking."
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/trip_reports/izaak_walton_1.html",
+    "https://www.climber.org/reports/2005/1431.html",
+    "https://climber.org/reports/1998/344.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: the only figures (about 8 mi, 4,400 ft) are for an outing that does not say it climbed the east face. Season skipped: no page fixes months."
+  }
+ },
+ "ca_red_slate_mountain_standard_route": {
+  "area": "ca_red_slate_mountain",
+  "set": {
+   "approach": "From US 395 between Mammoth and Toms Place, drive McGee Creek Road to the trailhead at its end, about 7,850 ft. Follow the McGee Pass trail up the canyon, with creek crossings in the lower miles, stay right for Big McGee Lake at the fork, and pass Big and Little McGee Lakes to McGee Pass, about 9 miles. From the pass a climbers' path climbs northwest up the slope to the summit, about 0.7 mile more.",
+   "descent_text": "Come down the southeast slope to McGee Pass, taking care on the loose scree and keeping to the path where it skirts small cliffs near the top. From the pass, follow the McGee Pass trail past Little and Big McGee Lakes and back down the canyon to the trailhead. The lower canyon is hot and exposed in the afternoon.",
+   "hazards": [
+    "Loose scree and rubble near the summit, worst on the way down.",
+    "Creek crossings on the approach run high in early season, and a damaged bridge may be out.",
+    "Snowfields can linger near McGee Pass well into summer, some of them steep to traverse."
+   ],
+   "gain_ft": 5440,
+   "dist_km": 15.53
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 15.53,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {"url": "https://themtsarecalling.com/redslate/", "retrieved_at": "2026-12-25", "fact": "19.6 mi round trip from McGee Creek trailhead (9.8 mi one way)"},
+     {"url": "https://www.theoutbound.com/yosemite/backpacking/backpack-to-red-slate-mountain", "retrieved_at": "2026-12-25", "fact": "about 19 mi out and back (9.5 mi one way)"}
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 5440,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {"url": "https://www.theoutbound.com/yosemite/backpacking/backpack-to-red-slate-mountain", "retrieved_at": "2026-12-25", "fact": "about 5,440 ft elevation gain"}
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://themtsarecalling.com/redslate/",
+    "https://www.theoutbound.com/yosemite/backpacking/backpack-to-red-slate-mountain",
+    "https://hikingwalking.com/destinations/ca/ca_ses/mammoth_lakes/mcgee_creek/mcgee_creek_detail",
+    "https://eastsidesports.com/blogs/adventures-trip-reports/23-jun-26-trip-conditions-report-mcgee-pass-red-slate-mountain",
+    "https://www.hikingproject.com/trail/7024836/red-slate-mountain-trail",
+    "https://stavislost.com/hikes/trail/red-slate-mountain-and-red-and-white-mountain/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain: the other figure read was 6,500 ft (more than 10% apart). Season skipped: the only months read were trailhead opening (May to November) and an auto-written trail FAQ, neither a season for this peak. The stored overview mentions a class 3 step on the NW ridge; this text follows the SE slope from McGee Pass."
+  }
+ },
+ "ca_mount_stanford_north_standard_route": {
+  "area": "ca_mount_stanford_north",
+  "set": {
+   "overview": "The east slope is the usual way up this Mount Stanford, the one above Rock Creek. A trail leads to the Hilton Lakes, then open country, a headwall and a saddle give access to a long slope of scree and talus. It is mostly class 2, with a little easy class 3 if you keep right near the top, and the true summit lies beyond a false one.",
+   "approach": "Start at the Hilton Lakes trailhead across the road from Rock Creek Lake. Follow the trail to the Hilton Creek Lakes and on to the lake at about 10,350 ft, roughly 5.5 miles. Leave the trail and follow the drainage northwest past small ponds to the headwall, climb to the saddle on its right side, then cross past the small tarn above Stanford Lake to the foot of the east slope.",
+   "descent_text": "Reverse the route: down the east slope to the saddle, down the headwall into the drainage, then past the lake at 10,350 ft and out on the Hilton Lakes trail. The headwall snow may be firm early and soft later. Avoid dropping into the Lake Stanford drainage, which is steep, loose and brushy.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Steep snow on the headwall below the saddle, icy in the morning; carry an axe and crampons early in summer.",
+    "Loose scree and talus on the east slope.",
+    "A false summit sits before the true top.",
+    "The Lake Stanford drainage is a poor way down, with loose ground, talus and cliffs."
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://sites.google.com/view/wacziarg-climbing/2019-11-05-mount-stanford-mount-morgan",
+    "https://climber.org/reports/2011/1788.html",
+    "https://climber.org/reports/2004/1252.html",
+    "https://www.climber.org/reports/2010/1762.html",
+    "https://www.americansouthwest.net/california/eastern-sierra/hilton-creek-lakes-trail.html"
+   ],
+   "confidence": "medium",
+   "notes": "Line chosen: east slope from the Hilton Lakes, the class 2 line most write-ups use; no write-up read was labelled as an SPS trip. Season: a trail page for Hilton Creek Lakes (the approach) says early summer to early fall, roughly June through September. Gain and distance skipped: only loop or partial figures."
+  }
+ }
+}

@@ -26,7 +26,7 @@ export default function Questionnaire({onComplete,startRisk}: QuestionnaireProps
   usePaneTop(null,step);
   const total=PRE_QS.length+1,pct=Math.round((step/total)*100);
   if(step===0)return <div>
-    <div style={{background:C.blueBg,borderRadius:12,padding:"12px 16px",marginBottom:16,border:`1px solid ${C.blueDim}`}}><div style={{fontSize:14,fontWeight:700,color:C.blue,marginBottom:4}}>Pre-climb questionnaire</div><div style={{fontSize:12,color:C.textSub,lineHeight:1.6}}>Your answers are shared anonymously with the group to surface alignment issues. No one sees your exact answers — only group-level flags. This removes social pressure.</div></div>
+    <div style={{background:C.card,borderRadius:12,padding:"12px 16px",marginBottom:16,border:`1px solid ${C.border}`}}><div style={{fontSize:14,fontWeight:700,color:C.blue,marginBottom:4}}>Pre-climb questionnaire</div><div style={{fontSize:12,color:C.textSub,lineHeight:1.6}}>Your answers are shared anonymously with the group to surface alignment issues. No one sees your exact answers — only group-level flags. This removes social pressure.</div></div>
     <div style={{marginBottom:12,background:C.surface,borderRadius:8,overflow:"hidden",height:6}}><div style={{width:`${pct}%`,height:"100%",background:C.actionSolid}}/></div>
     <div style={{fontSize:12,color:C.textMuted,marginBottom:16}}>Step {step+1} of {total}</div>
     <div style={{fontSize:16,fontWeight:700,marginBottom:4}}>What is your risk tolerance?</div>

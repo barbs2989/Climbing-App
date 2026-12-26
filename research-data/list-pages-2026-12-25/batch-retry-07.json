@@ -1,0 +1,94 @@
+{
+  "nh_east_osceola_mount_osceola_trail": {
+    "area": "nh_east_osceola",
+    "set": { "gain_ft": 2476 },
+    "ledger": [
+      { "field": "gain_ft", "value": 2476, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtosceola-2009-0817.php", "retrieved_at": "2026-12-25", "fact": "2,090 ft to the main summit plus 386 ft on the leg to East Peak (one way, one outing)" },
+          { "url": "https://hiiker.app/trails/new-hampshire/grafton-county/mount-osceola-and-east-peak-via-mount-osceola-trail", "retrieved_at": "2026-12-25", "fact": "722 m (2,369 ft) ascent, point to point, endpoint not stated, 9.9 km" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.franklinsites.com/hikephotos/NewHampshire/mtosceola-2009-0817.php",
+        "https://hiiker.app/trails/new-hampshire/grafton-county/mount-osceola-and-east-peak-via-mount-osceola-trail"
+      ],
+      "confidence": "medium",
+      "notes": "2,476 is the sum of the two legs one trip page states. The other page is 4% lower but its 9.9 km length is longer than this line, so it is only support. Round-trip figures (2,840 to 2,950 ft) include the climb back over the main summit and were not used."
+    }
+  },
+  "nh_middle_tripyramid_mount_tripyramid_trail": {
+    "area": "nh_middle_tripyramid",
+    "set": { "season": "Jun-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.thevirtualsherpa.com/tripyramid-peak-loop-hike-trail-guide/",
+        "https://hikene.com/peaks/nh/middle-tripyramid"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a hiking-guide page for the slide loop gives late June through early December with snow outside that; a peak-guide page rates June through November excellent (also says June through September is prime) and March to May poor. Jun-Oct is the overlap, stopping before ice on the North Slide. Gain skipped: only whole-loop totals (2,550 to 3,110 ft) and figures for other trails, none trailhead to Middle Peak."
+    }
+  },
+  "vt_mount_ellen_long_trail_from_appalachian_gap": {
+    "area": "vt_mount_ellen",
+    "set": { "gain_ft": 1896, "season": "Jun-Oct" },
+    "ledger": [
+      { "field": "gain_ft", "value": 1896, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://blog.komoot.de/smarttour/e2813503132/long-trail-stark-mountain-and-mount-ellen", "retrieved_at": "2026-12-25", "fact": "about 580 m ascent over a 7.52 km track from Appalachian Gap" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://blog.komoot.de/smarttour/e2813503132/long-trail-stark-mountain-and-mount-ellen",
+        "https://www.greenmountainclub.org/protect-the-trails-vermont-spring-mud-season/",
+        "https://hikene.com/peaks/vt/mount-ellen"
+      ],
+      "confidence": "low",
+      "notes": "Season: a route-planning page for this line gives May to October; the trail club page says mud season, when high trails should be avoided, lasts to about Memorial Day; a peak-guide page rates spring poor and June to November good. Hence Jun-Oct. Gain: round-trip figures elsewhere conflict (2,200 vs about 2,800 ft), so check the 1,896 before trusting it; it is above the 1,718 ft net climb."
+    }
+  },
+  "nh_wildcat_d_wildcat_ridge_trail": {
+    "area": "nh_wildcat_d",
+    "set": { "dist_km": 3.04, "season": "Jun-Oct" },
+    "ledger": [
+      { "field": "dist_km", "value": 3.04, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://blog.komoot.de/smarttour/e2813381371/wildcat-ridge-trail-to-nineteen-mile-brook-trail", "retrieved_at": "2026-12-25", "fact": "Wildcat D at 3.04 km from the Glen Ellis start" },
+          { "url": "https://hiiker.app/hikes/new-hampshire/coos-county/wildcat-d-via-wildcat-ridge-trail", "retrieved_at": "2026-12-25", "fact": "5.7 km out and back, so 2.85 km one way" },
+          { "url": "https://couchto4kblog.github.io/summits/Wildcats", "retrieved_at": "2026-12-25", "fact": "around 2 miles to Wildcat D" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://blog.komoot.de/smarttour/e2813381371/wildcat-ridge-trail-to-nineteen-mile-brook-trail",
+        "https://hiiker.app/hikes/new-hampshire/coos-county/wildcat-d-via-wildcat-ridge-trail",
+        "https://couchto4kblog.github.io/summits/Wildcats"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a route-planning page for the Wildcat Ridge Trail from Glen Ellis gives June to October. Distance left unconfirmed because the two app tracks may share map data. Other pages give longer figures that look like round trips or include the Lost Pond Trail."
+    }
+  },
+  "me_mount_redington_logging_road_route": {
+    "area": "me_mount_redington",
+    "set": { "dist_km": 7.4, "season": "Jun-Oct" },
+    "ledger": [
+      { "field": "dist_km", "value": 7.4, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://hikene.com/peaks/me/redington-peak", "retrieved_at": "2026-12-25", "fact": "4.6 mi one way on the road and herd path line from the Caribou Valley Road barricade" },
+          { "url": "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1", "retrieved_at": "2026-12-25", "fact": "listed legs add to about 5 miles from the gate, final path length not stated" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://hikene.com/peaks/me/redington-peak",
+        "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1",
+        "https://blog.komoot.de/smarttour/e1380307610/mount-redington-via-appalachian-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak-guide page rates June through November good and March to May poor; a route-planning page for this peak (via the Appalachian Trail, not this line) gives May through October. Jun-Oct is the overlap. Gain skipped: only a round-trip figure (3,210 ft) and figures for loops or the South Crocker line. A shorter 3.3 mi figure found is via South Crocker, a different line."
+    }
+  }
+}

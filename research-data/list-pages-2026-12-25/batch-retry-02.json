@@ -1,0 +1,83 @@
+{
+  "or_mt_jefferson_whitewater_glacier": {
+    "area": "or_mt_jefferson",
+    "set": { "dist_km": 13.68 },
+    "ledger": [
+      { "field": "dist_km", "value": 13.68, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.willhiteweb.com/oregon_climbing/mount_jefferson/whitewater_glacier_266.htm", "retrieved_at": "2026-12-25", "fact": "8.5 miles, Whitewater Trailhead route (read as one way)" } ] }
+    ],
+    "review": {
+      "sources": ["https://www.willhiteweb.com/oregon_climbing/mount_jefferson/whitewater_glacier_266.htm"],
+      "confidence": "low",
+      "notes": "The page does not say one way; read as one way because Jefferson Park alone is about 4.5 miles in, so 8.5 cannot be a round trip. No second page opened (Mountaineers, Mazamas, Peakery refused; Ski Mountaineer had a certificate error)."
+    }
+  },
+  "or_south_ridge": {
+    "area": "or_north_sister",
+    "set": {
+      "descent_text": "Go down largely the way you came up. From the summit pinnacle, rappel or downclimb the Bowling Alley gully, then recross the exposed traverse on the west side of the ridge, which some parties protect with a fixed rope. Work back past the gendarmes along the ridge, drop off it to your approach line, and hike out from camp to the Pole Creek trailhead."
+    },
+    "review": {
+      "sources": ["http://mikessummits.blogspot.com/2008/08/north-sister-august-16-17-2008.html"],
+      "confidence": "medium",
+      "notes": "Descent comes from one outing that reached the South Ridge by the southeast spur; the upper ridge, traverse and Bowling Alley are shared with the row's line. Rope lengths left out. Distance skipped: no opened page gives a Pole Creek to summit figure for this line."
+    }
+  },
+  "or_middle_sister_north_ridge_hayden_glacier": {
+    "area": "or_middle_sister",
+    "set": {
+      "descent_text": "Reverse the climb: come down the steep snow of the north ridge to the saddle, pass back under Prouty Point, and descend the Hayden Glacier with axe and crampons, watching for crevasses. From the foot of the glacier, return to camp and follow the climbers' route back to the Pole Creek trail and trailhead.",
+      "season": "Jun-Aug"
+    },
+    "review": {
+      "sources": [
+        "https://timberlinemtguides.com/trip/north-ridge-of-middle-sister/",
+        "https://www.splitboardoregon.com/2012/07/30/hayden-glacier/",
+        "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a guide company's trip page for this route offers dates in June, July and August; a ski-mountaineering blog post says the best snow on the Hayden is May and June. Descent: the guide itinerary returns to camp from the summit and hikes out, and the blog descends the north ridge and Hayden."
+    }
+  },
+  "or_mt_bachelor_trail": {
+    "area": "or_mt_bachelor",
+    "set": {
+      "hazards": [
+        "Snowfields can linger for weeks after the ski season and hide the path partway up, so watch for cairns",
+        "Loose talus and scree on the upper mountain on both sides of the path",
+        "The summit can be bitterly cold and very windy even when the base is mild"
+      ]
+    },
+    "review": {
+      "sources": ["https://socalhiker.net/hiking-mount-bachelor/"],
+      "confidence": "medium",
+      "notes": "The page describes the Sunrise side of the same peak's summit trail for the lower part; the upper talus, snow and summit wind apply to the West Village start too."
+    }
+  },
+  "ny_nipple_top_elk_pass_trail": {
+    "area": "ny_nipple_top",
+    "set": { "gain_ft": 3550 },
+    "ledger": [
+      { "field": "gain_ft", "value": 3550, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://adk.org/hiking-adirondack-46-high-peaks/", "retrieved_at": "2026-12-25", "fact": "Nippletop out and back via Elk Pass: 6.45 mi one way, 3,550 ft elevation gain" } ] }
+    ],
+    "review": {
+      "sources": ["https://adk.org/hiking-adirondack-46-high-peaks/"],
+      "confidence": "medium",
+      "notes": "Table is for the out-and-back via Elk Pass and does not label the gain as ascent to the summit or for the whole outing. The row's text describes a loop descending over Dial; this figure is for the Elk Pass way up only."
+    }
+  },
+  "ny_rocky_peak_ridge_via_giant_mountain": {
+    "area": "ny_rocky_peak_ridge",
+    "set": { "dist_km": 8.05 },
+    "ledger": [
+      { "field": "dist_km", "value": 8.05, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://adktrailtalesandtails.com/2016/09/11/giant-mountain-12-and-rocky-peak-ridge-20/", "retrieved_at": "2026-12-25", "fact": "Roaring Brook over Giant to Rocky Peak Ridge and back about 10 miles; 5 miles one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://adktrailtalesandtails.com/2016/09/11/giant-mountain-12-and-rocky-peak-ridge-20/"],
+      "confidence": "low",
+      "notes": "Halved from one outing's rounded round trip, which may include short spurs to the falls. Gain skipped: pages give only separate segment figures or round-trip totals."
+    }
+  }
+}

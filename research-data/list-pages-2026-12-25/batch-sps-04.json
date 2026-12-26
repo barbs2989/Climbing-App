@@ -1,0 +1,209 @@
+{
+  "ca_mount_leconte_northwest_chute": {
+    "area": "ca_mount_leconte",
+    "set": {
+      "descent_text": "Go back the way you came. Scramble down the summit blocks into the chute to the chockstone step, the hardest part of the way down, where a short rappel or handline is worth having. Below it, regain the plateau toward Mount Mallory, then drop down the talus and chute to Meysan Lake and follow the Meysan Lakes Trail out to Whitney Portal Road."
+    },
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/leconte_1.html",
+        "https://www.climber.org/reports/2009/1710.html",
+        "https://climber.org/reports/2001/783.html"
+      ],
+      "confidence": "medium",
+      "notes": "Gain and distance skipped: only figures found run to Meysan Lake, not the summit. Season skipped: no page fixes months."
+    }
+  },
+  "ca_mount_mallory_east_slopes_from_meysan_lake": {
+    "area": "ca_mount_mallory",
+    "set": {
+      "overview": "A Class 2 scramble up the Meysan Lake side of Mount Mallory. From the lake, a steep gully near the south side of the east ridge leads up to the plateau and the summit blocks. The ground is loose scree, sand and talus, so the work is mostly in the footing, and snow can linger in the chutes well into summer.",
+      "descent_text": "Come back down the same chute you climbed; it goes much faster than on the way up, but the loose rock still needs care. Pick out the line carefully from the top, because neighbouring chutes can run into cliffs or cost hours. At the bottom, pass around Meysan Lake, easier along its east shore, and follow the Meysan Lakes Trail to Whitney Portal Road."
+    },
+    "review": {
+      "sources": [
+        "http://www.firstchurchofthemasochist.com/2018/07/mount-mallory-and-lone-pine-peak-from.html",
+        "https://www.snwburd.com/bob/trip_reports/leconte_1.html",
+        "https://www.climber.org/reports/2009/1710.html",
+        "https://climber.org/reports/2012/1806.html"
+      ],
+      "confidence": "medium",
+      "notes": "Gain/distance skipped: the one summit-trip figure appeared only in a search summary and was not on the opened page; other figures are split by camp. Season skipped."
+    }
+  },
+  "ca_mt_irvine_stone_meysan": {
+    "area": "ca_mt_irvine",
+    "set": {
+      "hazards": [
+        "A loose ledge and a blocky, loose crack on the first pitch",
+        "The finishing ridge is blocky third to low fifth class terrain",
+        "The descent by way of Green Pass is strenuous, more so with heavy packs"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/127363035/stone-meysan"
+      ],
+      "confidence": "medium",
+      "notes": "Gain, distance and season skipped: no page gives them (the May-Oct note is an access rule, not a season)."
+    }
+  },
+  "ca_mount_mcadie_via_arc_pass": {
+    "area": "ca_mount_mcadie",
+    "set": {
+      "descent_text": "Reverse the climb. Follow the ramp back to the notch and climb the steep Class 3 step up to the south summit, then work down the talus and scree to Arc Pass. Descend the loose pass to Consultation Lake and walk the Mount Whitney Trail down to Whitney Portal. Note the way across the summit ridge on the way in, as it is harder to find going back.",
+      "hazards": [
+        "Steep, exposed Class 3 downclimb into the summit notch; some parties will want a rope",
+        "Arc Pass is a steep slope of loose rock and scree",
+        "A broad snowfield can lie below Arc Pass above Consultation Lake",
+        "The line near the summit is hard to follow, especially on the way down"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2001/783.html",
+        "https://climber.org/reports/2009/1715.html",
+        "https://www.scaruffi.com/travel/mcadie.html"
+      ],
+      "confidence": "medium",
+      "notes": "Gain, distance and season skipped: none found. Pages differ in naming the summits (south/middle); the row's naming was kept."
+    }
+  },
+  "ca_the_stemwinder": {
+    "area": "ca_thor_peak",
+    "set": {
+      "gain_ft": 4000,
+      "dist_km": 5.63
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 4000,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://cpinthebackcountry.blogspot.com/2008/05/thor-peaks-stemwinder.html", "retrieved_at": "2026-12-25", "fact": "Stemwinder outing: mileage/gain 7 / 4,000" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 5.63,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://cpinthebackcountry.blogspot.com/2008/05/thor-peaks-stemwinder.html", "retrieved_at": "2026-12-25", "fact": "7 miles for the outing, read as round trip; halved to 3.5 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://cpinthebackcountry.blogspot.com/2008/05/thor-peaks-stemwinder.html"
+      ],
+      "confidence": "low",
+      "notes": "The page gives '7/4,000' without saying round trip; halving assumes it is (the approach is stated elsewhere as 1.5-2 hours, so 7 miles one way is implausible). Drop dist_km if that inference is not acceptable. Season skipped."
+    }
+  },
+  "ca_mount_young_standard_route": {
+    "area": "ca_mount_young",
+    "set": {
+      "overview": "Mount Young is a granite summit just southwest of Mount Hale, west of the Mount Whitney group. The standard line is a Class 1 walk up its south side on sand, scree and small talus, with no real climbing moves. The John Muir Trail passes below the mountain, and Young is easily paired with neighbouring Hale.",
+      "approach": "Reach the John Muir Trail on the west side of Mount Whitney, either from Whitney Portal over Trail Crest or from the Crabtree Meadow side, and head for the Guitar Lake and Timberline Lake area below the peak. Leave the trail there and climb the broad chute and talus slopes that lead up toward Mount Young and Mount Hale.",
+      "descent_text": "Walk back down the sand and talus slopes you came up to the John Muir Trail, then follow the trail back to camp or out the way you came in. If you are continuing to Mount Hale, cross the saddle between the two and come down from there.",
+      "hazards": [
+        "Thunderstorms can build fast enough to force a retreat from the open slopes",
+        "Snow on the upper slopes can be very hard in the morning and soft by afternoon early in the season"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Young_(California)",
+        "https://www.ethangoldblum.com/posts/jmt/week3/",
+        "https://www.trailnamebackstroke.com/guyot-young-hale-2018/",
+        "https://www.climber.org/TripReports/1998/373.html"
+      ],
+      "confidence": "low",
+      "notes": "Wikipedia rates the south slope Class 2 while the row says Class 1. Gain, distance and season skipped: no trailhead-to-summit figure or months."
+    }
+  },
+  "ca_mount_hale_standard_route": {
+    "area": "ca_mount_hale",
+    "set": {
+      "overview": "Mount Hale is a granite summit west of the Sierra crest near Mount Russell and Mount Whitney. Its easiest line climbs the south side from the John Muir Trail, a Class 1 hike over sandy ground between large boulders. The north side is far steeper, and Mount Young sits close by to the southwest for an easy second summit.",
+      "approach": "Get to the John Muir Trail on the west side of Mount Whitney, from Whitney Portal over Trail Crest or from Crabtree Meadow, and make for Guitar Lake. From near the lake, cross the low ridge to the foot of Hale's south slopes and climb the sandy, bouldery ground to the summit.",
+      "descent_text": "Return down the south slopes; the sand makes for a quick descent to the trail, then cross the low rise back to Guitar Lake. Parties adding Mount Young drop a few hundred feet and climb to it over easy ground before heading down.",
+      "hazards": [
+        "Afternoon thunderstorms can force a retreat from the open upper slopes",
+        "Early in the season snow can be hard in the morning and soft later in the day"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Hale_(California)",
+        "http://www.sierrapeaks.org/archives/sps01739.htm",
+        "https://www.snwburd.com/bob/trip_reports/hale_1.html",
+        "https://www.climber.org/TripReports/1998/373.html",
+        "https://www.ethangoldblum.com/posts/jmt/week3/"
+      ],
+      "confidence": "low",
+      "notes": "Wikipedia rates the south slope Class 2 while the row says Class 1. Distance and season skipped: none found for this line."
+    }
+  },
+  "ca_west_ridge_direct": {
+    "area": "ca_mt_carillon",
+    "set": {
+      "approach": "From Whitney Portal, start up the Mount Whitney Trail and turn off onto the unofficial North Fork of Lone Pine Creek track, which involves some Class 3 scrambling on the way to Lower Boy Scout Lake. Continue up past talus and slabs toward Clyde Meadow, turn off before Upper Boy Scout Lake, and climb sandy slopes to the Russell-Carillon col at about 13,250 feet, where the ridge begins.",
+      "descent_text": "From the summit, scramble a short way down the south or southwest side until you reach talus and sand, then head south down the sandy slopes to rejoin the approach. Follow the North Fork of Lone Pine Creek past the Boy Scout Lakes and back down to Whitney Portal.",
+      "hazards": [
+        "Long, loose talus and sand on the climb to the Russell-Carillon col",
+        "Class 3 ledges on the North Fork approach need care, especially with packs",
+        "Exposure on the ridge crest when the difficulties are taken head-on",
+        "No fixed anchors on the ridge"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/112086512/west-ridge-indirect",
+        "https://mountainproject.com/area/109359907/mt-carillon",
+        "https://climber.org/reports/1996/96.html"
+      ],
+      "confidence": "medium",
+      "notes": "Approach and descent come from the Indirect route page, which shares the same col start and finish as the Direct. Gain and season skipped: none found."
+    }
+  },
+  "ca_tunnabora_peak_south_slope_from_tulainyo_lake": {
+    "area": "ca_tunnabora_peak",
+    "set": {
+      "overview": "Tunnabora is a 13,563-foot granite peak on the Sierra crest north of Mount Russell. This line approaches from Whitney Portal over the Russell-Carillon pass, drops to Tulainyo Lake and finishes up the sandy south slopes. The final climb is an easy but tedious slog in loose footing; the harder ground is on the way in, at the pass.",
+      "approach": "From Whitney Portal, take the North Fork of Lone Pine Creek track off the Mount Whitney Trail to Lower Boy Scout Lake and on past Clyde Meadow. Climb the sandy slopes to the Russell-Carillon pass, drop about 500 feet on its north side to Tulainyo Lake, and go around the shore to the foot of the south slopes. Staying left on the slope gives slightly firmer footing.",
+      "descent_text": "Go down the sandy south slopes to Tulainyo Lake and climb the roughly 500 feet back to the Russell-Carillon pass. From there descend the loose slopes toward Upper Boy Scout Lake and follow the North Fork of Lone Pine Creek back to Whitney Portal.",
+      "hazards": [
+        "Class 3 ground on the north side of the Russell-Carillon pass",
+        "Loose sand and sidehill rock around Tulainyo Lake and on the climb back to the ridge",
+        "Creek crossings on the North Fork can be iced over late in the season",
+        "The climb back to the pass comes late in a long day above 13,000 feet"
+      ],
+      "dist_km": 10.46
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 10.46,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://mtnmouse.com/california/sn00t0314p124tunnabora_peak1976.html", "retrieved_at": "2026-12-25", "fact": "13 miles round trip from Whitney Portal via the Russell-Carillon saddle; halved to 6.5 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://mtnmouse.com/california/sn00t0314p124tunnabora_peak1976.html",
+        "https://en.wikipedia.org/wiki/Tunnabora_Peak",
+        "https://thehikingviking.tumblr.com/TunnaboraCarillon",
+        "https://www.scaruffi.com/travel/tunnabor.html"
+      ],
+      "confidence": "medium",
+      "notes": "Class 3 on the north side of the pass is taken from the row's own description. Gain skipped: the only total found (7,750 ft) is a round trip over Cleaver Col, a different line. Season skipped."
+    }
+  }
+}

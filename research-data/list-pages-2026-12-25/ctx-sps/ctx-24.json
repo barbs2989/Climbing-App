@@ -1,0 +1,393 @@
+[
+ {
+  "list": "sps",
+  "peak": "Dicks Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_dicks_peak_standard_route",
+   "area_id": "ca_dicks_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.9006,
+    "lng": -120.1509,
+    "name": "Dicks Peak",
+    "elevation_ft": 9974
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Tallac",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_tallac_trail_mount_tallac_trail",
+   "area_id": "ca_mount_tallac_trail",
+   "name": "Mount Tallac Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "The standard walk to the summit of Mount Tallac at 9,735 feet, entirely on trail inside Desolation Wilderness. It passes through forest and above Fallen Leaf Lake, goes by Floating Island Lake and Cathedral Lake, then crosses fully exposed boulders and a talus bowl to the ridge and a summit with all-round views.",
+   "description": null,
+   "approach": "Drive Highway 89 about four miles north of the Y in South Lake Tahoe and turn west onto Mount Tallac Road, opposite the entrance to Baldwin Beach. Follow it about a mile, bearing left at a T-junction, to the trailhead at the road's end. A kiosk there issues the day-use wilderness pass. The road gate is locked from November through May, which adds about a mile of walking. The trail climbs through forest and along a ridge above Fallen Leaf Lake, then drops to Floating Island Lake and continues to Cathedral Lake, from which the summit is roughly 2.5 miles farther.",
+   "descent_text": "Return the way you came, down the talus bowl and past Cathedral and Floating Island lakes to the trailhead. On the back side there is a signed junction where a tired party can miss the turn and head toward Gilmore Lake, so watch for it and keep to the trail you climbed.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Long stretches are fully exposed, so afternoon heat and summit wind and cold both matter.",
+    "Talus and scree on the upper trail give unstable footing.",
+    "Summer thunderstorms can arrive, and the trail has few markers above the lakes.",
+    "Snow can linger from late spring into early summer and may call for microspikes or an ice axe.",
+    "A signed junction on the descent can send a tired party toward Gilmore Lake."
+   ],
+   "gain_ft": 3500,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Mount Tallac Trailhead",
+     "type": "Trailhead"
+    },
+    {
+     "name": "Mount Tallac Trail summit",
+     "type": "Summit",
+     "elev": 9735,
+     "distMi": 5
+    }
+   ],
+   "areas": {
+    "lat": 38.906,
+    "lng": -120.0989,
+    "name": "Mount Tallac Trail",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Granite Chief",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_granite_chief_granite_chief_trail_from_olympic_valley",
+   "area_id": "ca_granite_chief",
+   "name": "Granite Chief Trail from Olympic Valley",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A trail from Olympic Valley reaches the Pacific Crest Trail, then follows the northeast ridge to the summit.",
+   "description": "Take the trail from behind the fire station along the ski area boundary to the Pacific Crest Trail, then follow the northeast ridge to the summit.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.1982,
+    "lng": -120.2871,
+    "name": "Granite Chief",
+    "elevation_ft": 9006
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Tinker Knob",
+  "fill": [
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_tinker_knob_via_the_pacific_crest_trail",
+   "area_id": "ca_tinker_knob",
+   "name": "Via the Pacific Crest Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "An easy ridge-top walk on the Pacific Crest Trail to the summit of Tinker Knob, at about 8,950 feet. The trail runs at a gentle grade with one dip followed by a short climb, then switchbacks to a saddle, and a final quarter mile reaches the top. Views take in Lake Tahoe, Donner Lake and the canyon of the American River.",
+   "description": "Reach the Pacific Crest Trail and follow it to the saddle just southeast of the peak, then walk a short distance to the summit. A longer, easier approach comes along the crest trail from Donner Pass.",
+   "approach": "Two ways reach the crest trail. From Olympic Valley, climb the Granite Chief Trail about 3.5 miles and 2,000 feet to the Pacific Crest Trail, then turn north along the crest about 3.5 miles toward the knob. A longer, easier approach comes along the crest trail from Donner Pass. Either way, the trail switchbacks up to the saddle just southeast of the peak, and a short final stretch of about a quarter mile leads to the summit.",
+   "descent_text": "Walk back down the short summit spur to the saddle, then follow the Pacific Crest Trail the way you came, to Olympic Valley by the Granite Chief Trail or to Donner Pass, depending on where you started.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Tinker Knob summit",
+     "type": "Summit",
+     "elev": 8949
+    }
+   ],
+   "areas": {
+    "lat": 39.2447,
+    "lng": -120.2851,
+    "name": "Tinker Knob",
+    "elevation_ft": 8949
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Rose",
+  "fill": [
+   "hazards"
+  ],
+  "row": {
+   "id": "nv_mount_rose_mount_rose_trail",
+   "area_id": "nv_mount_rose",
+   "name": "Mount Rose Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Mount Rose is the high point of the range above Reno and Lake Tahoe, at 10,776 feet. The standard trail is a walk, not a scramble: it leaves the highway pass, passes the north side of Tamarack Peak and a waterfall, crosses a valley to a saddle, and makes an easy last push to the top. Volcanic rock pillars line parts of the route, and the summit looks over Lake Tahoe.",
+   "description": "A well-defined trail from the highway pass climbs about 2,000 feet over roughly five miles to a saddle and the summit.",
+   "approach": "Start at the Mount Rose Summit parking area on Nevada State Route 431, the Mount Rose Highway, at about 8,900 feet. The lot is large and has restrooms; the trail begins just behind them. Take the right-hand branch, which is the most direct way to the summit, and follow it past Tamarack Peak and the waterfall to the saddle below the top.",
+   "descent_text": "Go back down the same trail to the parking area. For a slightly longer and more scenic return, take the Tahoe Rim Trail around Tamarack Peak's southern flank, which adds about half a mile.",
+   "season": "Jun-Nov",
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Mount Rose Summit trailhead",
+     "type": "Trailhead",
+     "elev": 8911,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Rose summit",
+     "type": "Summit",
+     "elev": 10776,
+     "distMi": 5.2
+    }
+   ],
+   "areas": {
+    "lat": 39.3437,
+    "lng": -119.9177,
+    "name": "Mount Rose",
+    "elevation_ft": 10776
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Lola",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_lola_lola_trail",
+   "area_id": "ca_mount_lola",
+   "name": "Lola Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A well-defined, nontechnical trail climbs through forest and meadow to the south ridge and summit.",
+   "description": "A well-defined trail climbs through forest and Cold Stream Meadow toward the south ridge and summit. Easy and non-technical.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 1405,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.4329,
+    "lng": -120.3647,
+    "name": "Mount Lola",
+    "elevation_ft": 9148
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "English Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_english_mountain_standard_route",
+   "area_id": "ca_english_mountain",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 2200,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.4465,
+    "lng": -120.5512,
+    "name": "English Mountain",
+    "elevation_ft": 8373
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Sierra Buttes",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_sierra_buttes_lookout_trail",
+   "area_id": "ca_sierra_buttes",
+   "name": "Lookout Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "The Sierra Buttes lookout trail is a steady walk to a historic fire lookout perched on a jagged butte at 8,591 feet. Most of the route is ordinary trail, crossing the Pacific Crest Trail and a closed four-wheel-drive road, but the end is unusual: about 180 metal stairs climb the rock to the tower. The summit gives views over the Lakes Basin and surrounding ridges.",
+   "description": "A steady trail climbs about 1,500 ft in 2.5 miles, crossing the Pacific Crest Trail. It ends with a long metal staircase up to the lookout.",
+   "approach": "From Highway 49, take Gold Lake Highway north, then Packer Lake Road past the Sardine and Packer Lake turnoffs, up the steep paved grade to Packer Lake Saddle. A short dirt road beyond the saddle, passable in a regular car, reaches a small parking area at roughly 7,000 feet with a Sierra Buttes sign and Pacific Crest Trail markers. The trail climbs from the lot, levels briefly along the ridge, then steepens, switchbacks, and joins a closed 4WD road to the saddle below the stairs.",
+   "descent_text": "Descend the stairs, then walk back down the same trail and the closed road to the parking area. The steep sections near the top are the slowest part, and an early start avoids crowds on the way down.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Exposed metal stairs with open air below, hard on anyone uneasy with heights",
+    "A grated floor at the lookout looks down about 300 feet to rock",
+    "In winter the stairs can be drifted or iced over and need crampons and an ice axe"
+   ],
+   "gain_ft": 1590,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Sierra Buttes summit",
+     "type": "Summit",
+     "elev": 8591,
+     "distMi": 2.3
+    }
+   ],
+   "areas": {
+    "lat": 39.5936,
+    "lng": -120.6468,
+    "name": "Sierra Buttes",
+    "elevation_ft": 8591
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Elwell",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ca_mount_elwell_mt_elwell_trail",
+   "area_id": "ca_mount_elwell",
+   "name": "Mt. Elwell Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Mount Elwell rises to 7,818 feet above the Lakes Basin in the northern Sierra and is a trail hike with a short scramble at the end. The route climbs through forest, with views of Long Lake on one approach and Maiden Lake on another, and finishes over craggy boulders to a summit with a former lookout site and a sign-in scroll. Views reach Mount Shasta, Lassen and the Sierra Buttes lookout.",
+   "description": "A trail leads up from the Lakes Basin to the summit. Other access points also exist.",
+   "approach": "Two ways in. The shorter starts from the trailhead at the end of Lakes Basin Campground: walk about three quarters of a mile, turn right on the Long Lake Connector, and join the Long Lake Trail toward the Elwell trail. The longer start is near Gray Eagle Lodge, on the Smith Lake Trail, and climbs the Elwell trail about 3 miles through sugar pine forest. Both are in the Lakes Basin Recreation Area near Clio.",
+   "descent_text": "The shorter approach is retraced the way you came. After the longer route, drop down the Long Lake Trail to return to the car as a loop. Take the final boulders slowly on the way down.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Final stretch is a scramble over craggy boulders; cairns mark the route on the south side",
+    "Hard to follow if you wander off the cairns, so go slowly and use caution"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.7082,
+    "lng": -120.6891,
+    "name": "Mount Elwell",
+    "elevation_ft": 7818
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Adams Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_adams_peak_standard_route",
+   "area_id": "ca_adams_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Adams Peak is the northernmost summit on the Sierra Peaks list, a forested, brushy bump of 8,197 feet in the northern Sierra near Frenchman Lake. The climb is a walk on old dirt roads and a use trail through meadows, ending among trees and a twin-topped summit that holds the remains of an old sighting tower. Navigation, not technical difficulty, is the challenge, especially when the roads are buried in snow.",
+   "description": null,
+   "approach": "Drive to Frenchman Lake from Chilcoot, then follow a dirt forest road up the Spring Creek drainage; signs along it count down the distance to the peak. Low-clearance cars usually stop partway, and an eroded, rutted stretch farther on needs more clearance. Park where your vehicle is comfortable and walk the road, which decays into a trail and then a use trail through meadows to the base of the summit bumps. Where snow covers the roads, the open north ridge is gentler than the south shoulder.",
+   "descent_text": "Return the way you came: walk down from the twin summits along the use trail, then follow the old dirt road back to your vehicle. In snow, follow your own tracks or a compass bearing, because the roads are hard to see among the trees.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rough, rutted forest roads that can scrape or strand a low-clearance car",
+    "Route-finding in forest on buried logging roads when snow covers the ground",
+    "Brushy summit area with two bumps close in height",
+    "Strong wind on the summit"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.9106,
+    "lng": -120.1003,
+    "name": "Adams Peak",
+    "elevation_ft": 8197
+   }
+  }
+ }
+]

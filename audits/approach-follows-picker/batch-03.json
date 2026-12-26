@@ -1,0 +1,344 @@
+[
+ {
+  "id": "wa_crater_mountain_standard_route",
+  "single": false,
+  "why": "Card 1 starts at the East Bank trailhead; catalog pin agrees with OpenStreetMap.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "East Bank Trailhead (SR 20 near milepost 138)",
+     "lat": 48.708,
+     "lng": -120.9779
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_jack_mountain_north_ridge thLat/thLng",
+     "OpenStreetMap trailhead node 48.70814,-120.97810"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_dark_peak_dark_glacier_route",
+  "single": false,
+  "why": "Both cards leave from High Bridge up the Agnes Creek trail; Hemlock Camp only branches farther south.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text and row paragraph: Hemlock Camp variant continues south from High Bridge on the same trail"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_dome_peak_dome_glacier",
+  "single": false,
+  "why": "Card 1 is the whole Ptarmigan Traverse, a catalog route starting at Cascade Pass; card 2 comes off Le Conte, whose catalog route also starts at Cascade Pass.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_ptarmigan_traverse",
+    "sources": [
+     "catalog index: trailhead Cascade Pass 48.475497,-121.075031",
+     "OpenStreetMap Cascade Pass Trailhead node 48.47549,-121.07516"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "via",
+    "viaRouteId": "wa_le_conte_mountain_northern_aspect",
+    "sources": [
+     "card text: starts at Cascade Pass, from Le Conte",
+     "catalog index: trailhead Cascade Pass"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_northwest_ridge",
+  "single": false,
+  "why": "Link-up starts at Thunder Creek. The catalog Klawatti routes start at Eldorado Creek, so via would show the wrong trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Thunder Creek Trailhead (Colonial Creek Campground)",
+     "lat": 48.6855,
+     "lng": -121.0925
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_east_slope / wa_booker_mountain_northeast_face thLat/thLng",
+     "OpenStreetMap Colonial Creek South Campground 48.68660,-121.09438 (Thunder Creek trail start)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_dragontail_peak_r3",
+  "single": false,
+  "why": "Card 1 climbs Colchuck first from the same lot. Card 2 starts at Esmeralda Basin with Mount Stuart; it does not say which Stuart route, and the last summit's routes start at Stuart Lake, so it is given as a trailhead rather than via.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_colchuck_peak_colchuck_glacier",
+    "sources": [
+     "card text",
+     "catalog index: trailhead Stuart Lake 47.5282,-120.82036"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Esmeralda Basin Trailhead (FR-9737)",
+     "lat": 47.43656,
+     "lng": -120.93697
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_mount_stuart_west_ridge thLat/thLng",
+     "OpenStreetMap Esmeralda Trailhead parking 47.43679,-120.93716"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_dumbell_mountain_west",
+  "single": false,
+  "why": "Card 1 starts from Holden Village (reached by boat and bus), not Phelps Creek. The card itself says it is not used as a way in.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Holden Village (Railroad Creek)",
+     "lat": 48.1993,
+     "lng": -120.7741
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_bonanza_peak_mary_green_glacier thLat/thLng",
+     "OpenStreetMap Holden Village node 48.19974,-120.77505"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_scramble_route",
+  "single": false,
+  "why": "Tatoosh traverse starts at the Snow Lake trailhead; no Chutla or Wahpenayo route in the catalog index.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Snow Lake Trailhead (Stevens Canyon Road, Mount Rainier NP)",
+     "lat": 46.7678,
+     "lng": -121.7076
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_classic_route_2 thLat/thLng",
+     "OpenStreetMap Snow and Bench Lake Trailhead node 46.76779,-121.70815"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_enchantment_peak_east_ridge",
+  "single": false,
+  "why": "Row has no stored trailhead; card 0 matches the paragraph. Card 1 starts at the Eightmile Road end (Stuart Lake lot). Catalog Cannon NE ridge has no stored trailhead, so via would show none.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Stuart Lake Trailhead (end of Eightmile Road)",
+     "lat": 47.5282,
+     "lng": -120.82036
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_colchuck_peak_colchuck_glacier thLat/thLng",
+     "OpenStreetMap Stuart Lake Trailhead node 47.52775,-120.82087",
+     "stored card of wa_cannon_mountain_northeast_ridge: starts from the Stuart Lake lot at the road end"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_forbidden_peak_west_ridge",
+  "single": false,
+  "why": "Cat Scratch is a finish variant from the same basin; the traverse climbs Torment's South Ridge first, same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: gullies beside the couloir above the same camp"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "via",
+    "viaRouteId": "wa_mount_torment_south_ridge",
+    "sources": [
+     "card text: Torment comes first by its south ridge",
+     "catalog index: trailhead Boston Basin 48.48055,-121.07979"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_fortress_mountain_east_ridge",
+  "single": false,
+  "why": "Red Mountain Trail option also starts at Trinity.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'Start at Trinity as for the main way'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_glacier_peak_cool_glacier_gerdine",
+  "single": false,
+  "why": "Link-up over Kololo from the same North Fork Sauk start.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_kololo_peaks_standard",
+    "sources": [
+     "card text",
+     "catalog index: trailhead North Fork Sauk 48.0579,-121.2882"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

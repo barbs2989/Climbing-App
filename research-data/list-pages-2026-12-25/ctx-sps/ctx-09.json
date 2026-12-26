@@ -1,0 +1,382 @@
+[
+ {
+  "list": "sps",
+  "peak": "Mount Gould",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_south_ridge_7",
+   "area_id": "ca_mt_gould",
+   "name": "South Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "South Ridge is a third-class alpine route on Mt Gould, beginning at the top of Kearsarge Pass and following the ridge north to the summit.",
+   "description": null,
+   "approach": "Start from the top of Kearsarge Pass and follow the south ridge north to the summit.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13005,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.77983,
+    "lng": -118.3782,
+    "name": "Mt. Gould",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Rixford",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_rixford_south_slope",
+   "area_id": "ca_mount_rixford",
+   "name": "South Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "From the Bullfrog Lake area, climb loose scree and talus to the summit ridge, with steeper scrambling near the top.",
+   "description": "Hike over Kearsarge Pass to the Bullfrog Lake area, then climb the loose scree and talus slopes to the summit ridge. The last few hundred feet are steeper, with a few easy moves on dark rock near the top.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.7848,
+    "lng": -118.3989,
+    "name": "Mount Rixford",
+    "elevation_ft": 12887
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Bago",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_bago_north_ridge",
+   "area_id": "ca_mount_bago",
+   "name": "North Ridge",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "From the Kearsarge Pass area, climb a chute to the easy north ridge and follow it to the summit.",
+   "description": "Cross Kearsarge Pass, leave the trail near the Charlotte Lake junction, and go west cross-country into the cirque below the peak. Climb a chute to the easy north ridge and follow it to the summit.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.77,
+    "lng": -118.438,
+    "name": "Mount Bago",
+    "elevation_ft": 11870
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Gardiner",
+  "fill": [
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_the_golden_bear_tower_polemonium",
+   "area_id": "ca_mt_gardiner",
+   "name": "The Golden Bear Tower - Polemonium",
+   "grade": "5.10a",
+   "discipline": "alpine",
+   "overview": "Sustained moderate climbing, mostly 5.8-5.9 with some cruxes at 5.9+ to 5.10-, ending on a summit with big views. P1 5.9 (180 ft): cracks over overhangs from the buttress's low point. P2 5.8 (190 ft): a corner and overhang, then 4th-5th class on the crest. P3 5.8 (140 ft): cracks and corners. P4 5.10- (180 ft): finger-crack corner, a bulge, an overhang. P5 5.10- (180 ft): cracks to a dark corner with a splitter. P6 5.9+ (130 ft): big corner, left over an overhang. P7 5.9: thin cracks, a chimney, the crest. P8 5.9 (200+ ft): simul or pitch out to a splitter at the summit.",
+   "description": null,
+   "approach": "From the east, start at Onion Valley, cross Kearsarge Pass, descend Charlotte Creek and hike over Gardiner Pass to reach the northwest face. From the west the same pass is reached from Road's End in Kings Canyon by walking up Bubbs Creek and turning north up Charlotte Creek.",
+   "descent_text": "From the summit, scramble or simul-climb the exposed fourth-class ridge for a few hundred feet, then follow the ridgeline along its south side toward Gardiner Pass and drop back down to camp.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Onion Valley Trailhead",
+     "type": "Trailhead",
+     "elev": 9200,
+     "distMi": 0
+    },
+    {
+     "name": "Gilbert Lake",
+     "type": "Water",
+     "elev": 10400,
+     "distMi": 2.2
+    },
+    {
+     "name": "Kearsarge Pass",
+     "type": "Junction",
+     "elev": 11800,
+     "distMi": 4.5
+    }
+   ],
+   "areas": {
+    "lat": 36.80498,
+    "lng": -118.46043,
+    "name": "Mt. Gardiner",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Cotter",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_northeast_buttress_2",
+   "area_id": "ca_mount_cotter",
+   "name": "Northeast Buttress",
+   "grade": "5.4",
+   "discipline": "alpine",
+   "overview": "Reaches the peak's lower, north summit via a buttress crest gained through a notch. Above the notch the climbing stays on the north side of the buttress. Many pitches have thin protection, but the holds are excellent.",
+   "description": null,
+   "approach": "From Sixty Lake Basin, work onto the ledges along the right (north) side of the buttress's lower section and follow them to a notch on the crest.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Protection is scarce on many leads."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.81873,
+    "lng": -118.44176,
+    "name": "Mount Cotter",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Clarence King",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mt_clarence_king_south_face",
+   "area_id": "ca_mt_clarence_king",
+   "name": "South Face",
+   "grade": "5.4",
+   "discipline": "alpine",
+   "overview": "Cross blocks to ledges of Class 2 on the saddle's right-hand side. Beyond that, the South Ridge is a broad slope of talus and sand that steepens into Class 3 scrambling beneath the summit block. The crux is that block: a jam crack and a squeeze chimney lead to it, then use the crack along its eastern side to reach a lower neighboring block and step across, easy but bold, onto the top. Descend the route.",
+   "description": null,
+   "approach": "The easiest approach is from Onion Valley: cross Kearsarge Pass, pass Charlotte Lake and cross Glen Pass into the Sixty Lakes Basin, then camp near the basin's upper lakes below Fin Dome. A shorter line through Gardiner Creek saves miles but costs more in brush than it saves.",
+   "descent_text": "This is the standard route on the peak and also the way down: downclimb the same line from the summit block.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Class 4 climbing leads to the summit block, with a few tricky moves to reach the pinnacle",
+    "A rope is advisable for less experienced parties",
+    "Early-summer snow on the passes slows the long approach",
+    "Remote setting a long way from the trailhead"
+   ],
+   "gain_ft": null,
+   "dist_km": 26.56,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.8333,
+    "lng": -118.4465,
+    "name": "Mt. Clarence King",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Dragon Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_south_ridge_via_south_chute",
+   "area_id": "ca_dragon_peak",
+   "name": "South Ridge via South Chute",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "Dragon Peak is a sharp, dark summit on the Sierra crest just north of Mount Gould. The south ridge is reached through a narrow chute and ends in a summit pinnacle, where steep class 3 rock on the west side leads to an exposed but easy foot traverse.",
+   "description": null,
+   "approach": "From the Onion Valley trailhead take the Golden Trout Lakes trail, a steep, unmaintained path that takes nearly two hours to reach the lake near 11,400 feet below the peak's east side. Climb the talus bowl to the Sierra crest, using a narrow chute on the right to get past cliffs at the top of the bowl.",
+   "descent_text": "Reverse the route: down the south ridge to the crest, down the chute and talus bowl to the lake near 11,400 feet, then back along the steep trail to Onion Valley.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "A tedious loose talus bowl below the crest",
+    "Steep cliffs at the top of the bowl; the narrow chute has an awkward class 3 chockstone",
+    "Exposure on the foot traverse near the summit pinnacle",
+    "Clouds building overhead can bring afternoon weather"
+   ],
+   "gain_ft": 3800,
+   "dist_km": 6.84,
+   "high_point_ft": 12955,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.79138,
+    "lng": -118.3777,
+    "name": "Dragon Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Black Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_black_mountain_sierra_standard_route",
+   "area_id": "ca_black_mountain_sierra",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13289,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.809,
+    "lng": -118.3783,
+    "name": "Black Mountain",
+    "elevation_ft": 13291
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Diamond Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_diamond_peak_standard_route",
+   "area_id": "ca_diamond_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 8860,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.8263,
+    "lng": -118.3903,
+    "name": "Diamond Peak",
+    "elevation_ft": 13127
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Baxter",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_baxter_standard_route",
+   "area_id": "ca_mount_baxter",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 8355,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.8614,
+    "lng": -118.362,
+    "name": "Mount Baxter",
+    "elevation_ft": 13136
+   }
+  }
+ }
+]

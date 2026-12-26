@@ -1,0 +1,91 @@
+{
+  "co_sunshine_peak_via_redcloud_peak": {
+    "area": "co_sunshine_peak",
+    "set": { "gain_ft": 4240 },
+    "ledger": [
+      { "field": "gain_ft", "value": 4240, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://trails.colorado.gov/routes/164846", "retrieved_at": "2026-12-25", "fact": "Sunshine via Redcloud: 5.8 mi, 4,240 ft" },
+          { "url": "https://followtiffsjourney.com/redcloud-peak-sunshine-peak/", "retrieved_at": "2026-12-25", "fact": "summed from segment elevations, about 4,100 ft to Sunshine (support only, derived)" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://trails.colorado.gov/routes/164846", "https://followtiffsjourney.com/redcloud-peak-sunshine-peak/", "https://www.14ers.com/route.php?route=suns2"],
+      "confidence": "medium",
+      "notes": "14ers lists 4,800 ft round trip, which includes the regain over Redcloud. The state trails page names two different trailheads (Silver Creek in text, Burrows Park in its timeline); its 5.8 mi matches the row's distance."
+    }
+  },
+  "ca_swiss_arete": {
+    "area": "ca_mt_sill",
+    "set": { "gain_ft": 7000, "dist_km": 16.09, "season": "Jul-Sep" },
+    "ledger": [
+      { "field": "gain_ft", "value": 7000, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://summitborn.com/mount-sill-mountain-guide-palisades-sentinel-sierra-nevada/", "retrieved_at": "2026-12-25", "fact": "Swiss Arete about 7,000-7,300 ft gain" },
+          { "url": "https://sierramountaincenter.com/programs/sierra-nevada-california-alpine-rock-climbs/swiss-arete-on-mt-sill-sierra-nevada/", "retrieved_at": "2026-12-25", "fact": "4,700 ft to camp plus 1,800 ft on summit day (support only, summed)" }
+        ] },
+      { "field": "dist_km", "value": 16.09, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.tourofcalifornia.org/2016/09/mount-sill.html", "retrieved_at": "2026-12-25", "fact": "20 mi round trip, so 10 mi one way" },
+          { "url": "https://summitborn.com/mount-sill-mountain-guide-palisades-sentinel-sierra-nevada/", "retrieved_at": "2026-12-25", "fact": "18-20 mi round trip, so 9-10 mi one way" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://summitborn.com/mount-sill-mountain-guide-palisades-sentinel-sierra-nevada/", "https://mountainfieldguide.com/mount-sill/", "https://sierramountaincenter.com/programs/sierra-nevada-california-alpine-rock-climbs/swiss-arete-on-mt-sill-sierra-nevada/", "https://www.tourofcalifornia.org/2016/09/mount-sill.html"],
+      "confidence": "medium",
+      "notes": "Season: a Sill mountain guide page gives mid-July through September as the best window, and a second guide page says July through September is usually best for alpine rock on Sill. Gain: two other pages give 5,500 and 6,100 ft, both below the net climb from the trailhead, so they were not used."
+    }
+  },
+  "ca_traverse_from_mt_sill": {
+    "area": "ca_polemonium_peak",
+    "set": { "season": "Jul-Sep" },
+    "review": {
+      "sources": ["https://summitborn.com/mount-sill-mountain-guide-palisades-sentinel-sierra-nevada/", "https://mountainfieldguide.com/mount-sill/"],
+      "confidence": "low",
+      "notes": "Season is taken from the two Mount Sill guide pages (mid-July or July through September), since the traverse starts on Sill's summit. No page fixing months for Polemonium itself was opened. Gain and distance skipped: no figure for Sill plus the traverse."
+    }
+  },
+  "ca_st_jeans_couloir": {
+    "area": "ca_split_mountain",
+    "set": { "season": "Apr-Jun" },
+    "review": {
+      "sources": ["https://summitborn.com/split-mountain-guide/"],
+      "confidence": "low",
+      "notes": "Season: a Split Mountain guide page says the couloirs and north face come into condition in spring, late April into June in good years. It is not specific to St. Jean. Distance skipped: the only St. Jean figure is that page's own estimate (13-14 mi round trip), and the 5.76 mi figure elsewhere is for the North Slope."
+    }
+  },
+  "ca_atop_the_northwest_ridge": {
+    "area": "ca_mt_tyndall",
+    "set": { "gain_ft": 8650, "season": "Jul-Oct" },
+    "ledger": [
+      { "field": "gain_ft", "value": 8650, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://sierramountaincenter.com/programs/williamson-tyndall-ascents/", "retrieved_at": "2026-12-25", "fact": "6,550 ft trailhead to camp plus 2,100 ft on the Tyndall leg" },
+          { "url": "https://arturo.crespoweb.com/Pictures/Tyndall03/", "retrieved_at": "2026-12-25", "fact": "about 8,700 ft gain on a North Rib day trip from Shepherd Pass trailhead (support only, different line and round trip)" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://sierramountaincenter.com/programs/williamson-tyndall-ascents/", "https://arturo.crespoweb.com/Pictures/Tyndall03/", "https://summitborn.com/mount-tyndall-mountain-guide/"],
+      "confidence": "medium",
+      "notes": "Season: a Tyndall mountain guide page gives mid-July through early October. Gain is a sum of guide-program legs and may include the Williamson-side camp approach; published 7,700 ft figures are only the net climb and ignore the drop past Symmes Creek saddle."
+    }
+  },
+  "ca_starlight_peak_piper_at_the_gates_of_dawn": {
+    "area": "ca_starlight_peak",
+    "set": { "season": "Jul-Sep" },
+    "review": {
+      "sources": ["https://mountainfieldguide.com/starlight-peak/"],
+      "confidence": "medium",
+      "notes": "Season: a Starlight Peak guide page says July through September usually suits the rock climbs. The row notes the first pitch often holds ice. No opened page describes this line, so descent, gain and distance were skipped."
+    }
+  },
+  "ca_southwest_buttress_2": {
+    "area": "ca_thunderbolt_peak",
+    "set": { "season": "Jun-Sep" },
+    "review": {
+      "sources": ["https://mountainfieldguide.com/thunderbolt-peak/"],
+      "confidence": "medium",
+      "notes": "Season: a Thunderbolt Peak guide page gives roughly June through September as the main climbing season (peak level, not this route). Gain skipped: no figure to the summit for this line. The row's waypoints start at Glacier Lodge but its approach text starts at South Lake; worth a check."
+    }
+  }
+}

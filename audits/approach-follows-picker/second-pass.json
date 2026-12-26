@@ -1,0 +1,300 @@
+[
+ {
+  "batch": "02",
+  "id": "wa_chikamin_peak_southeast_slopes",
+  "which": "card 2",
+  "kind": "trailhead",
+  "trailhead": {
+   "name": "Mineral Creek Trailhead",
+   "lat": 47.4176,
+   "lng": -121.2373
+  },
+  "confidence": "high",
+  "sources": [
+   "https://trailcatjim.com/lemah-thumb-chikamin-peak-via-glacier-lake-chikamin-lake/",
+   "catalog: wa_four_brothers_southwest_route thLat/thLng",
+   "OpenStreetMap way 379042576 'Mineral Creek Trailhead' 47.41929,-121.23915"
+  ],
+  "why": "The card camps at Chikamin Lake, came in over the east col (it leaves 'rather than reversing' that gully) and walks out by Glacier Lake and the saddle above Mineral Creek. The trip account opened does exactly this from Mineral Creek Trailhead. Catalog and OSM pins are about 235 m apart. The card does not name the start outright."
+ },
+ {
+  "batch": "05",
+  "id": "wa_le_conte_mountain_northern_aspect",
+  "which": "card 1",
+  "kind": "same",
+  "confidence": "high",
+  "sources": [
+   "card text: the route 'starts at Cascade Pass'",
+   "stored approach_logistics: Cascade Pass Trailhead"
+  ],
+  "why": "The card's own notes start the traverse at Cascade Pass, the stored trailhead. It passes the Spider area but never says Spider Mountain's summit is climbed, so 'via' is not supported."
+ },
+ {
+  "batch": "05",
+  "id": "wa_mount_challenger_challenger_glacier",
+  "which": "card 2",
+  "kind": "trailhead",
+  "trailhead": {
+   "name": "Ross Dam Trailhead (water taxi to Little Beaver)",
+   "lat": 48.7278,
+   "lng": -121.0628
+  },
+  "confidence": "high",
+  "sources": [
+   "catalog: wa_mount_fury_east_direct_east_ridge thLat/thLng",
+   "OpenStreetMap node 4308362696 trailhead 48.72777,-121.06260",
+   "https://www.nps.gov/places/ross-lake-resort.htm"
+  ],
+  "why": "The card starts with a water taxi to Little Beaver. The taxi is Ross Lake Resort's; the resort has no road and is walked to in about 1 mi from SR 20 (Ross Dam Trailhead). Inference: the card does not name Ross Dam, and a Diablo ferry or Hozomeen pickup is also conceivable."
+ },
+ {
+  "batch": "06",
+  "id": "wa_mount_shuksan_north_face",
+  "which": "card 1",
+  "kind": "same",
+  "confidence": "low",
+  "sources": [
+   "card text: starts at the base of Chair 8 in the ski area",
+   "stored approach_logistics: White Salmon Day-Lodge Area, ski area lot",
+   "OpenStreetMap: White Salmon Day Lodge 48.86196,-121.65385; Chair 8 bottom station 48.85176,-121.64871"
+  ],
+  "why": "The stored trailhead record is the White Salmon day-lodge ski lot, which is where a party heading to Chair 8 parks. Caveat: the row's map pin is the road hairpin (48.8589,-121.6591), about 500 m from the lodge, and no second coordinate for the lodge lot was found."
+ },
+ {
+  "batch": "07",
+  "id": "wa_mount_stuart_ice_cliff_glacier",
+  "which": "card 1",
+  "kind": "same",
+  "confidence": "high",
+  "sources": [
+   "card text: added road before the trail proper, then the Stuart Lake trail",
+   "stored approach_logistics: Stuart Lake Trailhead"
+  ],
+  "why": "Same road and same trail: a gated Eightmile Road only means parking lower and walking through the stored trailhead. Data oddity: the card says about 2.5 mi of added road, while the first pass put the usual gate near Bridge Creek, roughly 4 road miles below; not verified."
+ },
+ {
+  "batch": "10",
+  "id": "wy_koven_route",
+  "which": "card 1",
+  "kind": "trailhead",
+  "trailhead": {
+   "name": "Lupine Meadows Trailhead",
+   "lat": 43.73458,
+   "lng": -110.74153,
+   "elevFt": 6732
+  },
+  "confidence": "high",
+  "sources": [
+   "OpenStreetMap node 13122765355 'Lupine Meadows Trailhead' 43.73458,-110.74153",
+   "https://globalsummitguide.com/?p=14594 (43.734657,-110.741532; Teewinot start)",
+   "https://www.summitpost.org/trailhead/171433/lupine-meadows.html (Teewinot reached from here)"
+  ],
+  "why": "The card starts the traverse on Teewinot, which is climbed from Lupine Meadows. The row has no stored trailhead, so 'same' would show nothing. Card 0 (kept as main) starts there too."
+ },
+ {
+  "batch": "12",
+  "id": "co_mount_toll_south_face",
+  "which": "card 0",
+  "kind": "same",
+  "confidence": "high",
+  "sources": [
+   "https://www.summitpost.org/east-ridge/200258",
+   "row approach text: Mitchell Lake trailhead",
+   "card text: walk the lake trail out, making a loop"
+  ],
+  "why": "The Pawnee east ridge can be started from Mitchell Lake Trailhead (Blue Lake trail about 1.5 mi, then a gully to the ridge), that start still crosses Little Pawnee, and it is given as the best choice when continuing to Toll and descending to Blue Lake. Long Lake is the other common start. Row has no stored coordinates (OSM Mitchell Lake lot 40.08328,-105.58134)."
+ },
+ {
+  "batch": "15",
+  "id": "ca_on_the_water_fingers_and_blades",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/121131302/on-the-water",
+   "https://mountainproject.com/area/121131162/spicer-sport-crag",
+   "OpenStreetMap way 128931644 New Spicer Meadow Dam 38.39343,-119.99990"
+  ],
+  "why": "Both pages say to park near the dam and cross it, but neither gives a parking coordinate, and OSM maps no parking or trailhead within 1.5 km of the dam (the nearest lots are at the boat launch)."
+ },
+ {
+  "batch": "16",
+  "id": "mt_bear_creek_ice_the_kraken",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "row approach text",
+   "web search for the route, the wall and the overlook road: nothing"
+  ],
+  "why": "No outside source found for the winter switchback parking on the overlook road."
+ },
+ {
+  "batch": "16",
+  "id": "ut_reids_peak_ice_98_pounds",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_bathos",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_golden_spike",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_higher_grounds",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_rainbow_frontier",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_root_canal",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_scum_couloir",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_sub_elite_all_arounder",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_sunshine_chimney",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "17",
+  "id": "ut_reids_peak_ice_the_one_who_knocks",
+  "which": "newCard 0",
+  "kind": "unplaced",
+  "confidence": "low",
+  "sources": [
+   "https://www.mountainproject.com/area/115432830/reids-peak-ice (Pass Lake start only)",
+   "https://www.mountainproject.com/route/124424567/southeast-ridge-direct (highway parking between Pass Lake and Mirror Lake, no coordinate)",
+   "https://www.summitpost.org/reids-peak/151804",
+   "https://www.roadtripryan.com/go/t/utah/northern-utah/reids-peak",
+   "OpenStreetMap parking around Mirror Lake"
+  ],
+  "why": "Highway 150 roadside parking between Pass Lake and Mirror Lake is mentioned once, without a coordinate. No source places the shoulder pullout just north of the campground entrance, and OSM's unnamed lots there cannot be identified as it."
+ },
+ {
+  "batch": "21",
+  "id": "wa_mount_fairchild_standard",
+  "which": "newCard 0",
+  "kind": "trailhead",
+  "trailhead": {
+   "name": "Madison Falls Trailhead",
+   "lat": 48.0423,
+   "lng": -123.5887
+  },
+  "confidence": "high",
+  "sources": [
+   "catalog: wa_mount_queets_south thLat/thLng",
+   "OpenStreetMap node 4960560052 'Madison Falls trailhead' 48.04103,-123.59006",
+   "https://www.nps.gov/olym/planyourvisit/current-road-conditions.htm"
+  ],
+  "why": "The card parks at Madison Falls; NPS confirms Olympic Hot Springs Road is closed to vehicles there, and catalog and OSM pins are under 200 m apart. The line over Mount Fitzhenry itself was not independently confirmed."
+ }
+]

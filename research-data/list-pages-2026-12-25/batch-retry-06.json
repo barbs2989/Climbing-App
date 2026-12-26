@@ -1,0 +1,171 @@
+{
+  "nh_south_carter_mountain_imp_trail_and_carter_moriah_trail": {
+    "area": "nh_south_carter_mountain",
+    "set": {
+      "descent_text": "To finish at your car, turn back north over Middle Carter, drop down the North Carter Trail and follow the Imp Trail to NH 16, saving energy for the rocky ground on the way down. With a second car, you can carry on south to Zeta Pass and go out by the Carter Dome and Nineteen Mile Brook trails.",
+      "gain_ft": 3700,
+      "dist_km": 9.25
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3700, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://myoutdoorbasecamp.com/south-carter-mountain/", "retrieved_at": "2026-12-25", "fact": "3,700 ft; Imp Trail up, over Middle and South Carter, exit by Zeta Pass" },
+          { "url": "https://kathyeager.com/2023/08/18/middle-carter-south-carter-and-imp-face/", "retrieved_at": "2026-12-25", "fact": "3,750 ft on the same line" },
+          { "url": "http://tomhikesthewhites.blogspot.com/2015/06/south-carter-4430-middle-carter-4610.html", "retrieved_at": "2026-12-25", "fact": "3,500 ft, same trails walked the other way round" }
+        ] },
+      { "field": "dist_km", "value": 9.25, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://hiiker.app/hikes/new-hampshire/coos-county/south-carter-mountain-via-imp-trail", "retrieved_at": "2026-12-25", "fact": "18.5 km out and back, halved" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://myoutdoorbasecamp.com/south-carter-mountain/",
+        "https://kathyeager.com/2023/08/18/middle-carter-south-carter-and-imp-face/",
+        "http://tomhikesthewhites.blogspot.com/2015/06/south-carter-4430-middle-carter-4610.html",
+        "https://hiiker.app/hikes/new-hampshire/coos-county/south-carter-mountain-via-imp-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Gain figures come from traverses that go up this line and leave by Zeta Pass, so they are effectively the climb from the road to South Carter. Distance is one source that does not name which Imp trailhead it uses. Season skipped: the only opened guide pages say late spring through fall or warmer months, which fixes no months."
+    }
+  },
+  "nh_wildcat_mountain_wildcat_ridge_trail": {
+    "area": "nh_wildcat_mountain",
+    "set": { "gain_ft": 3150, "season": "May-Oct" },
+    "ledger": [
+      { "field": "gain_ft", "value": 3150, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "http://tomhikesthewhites.blogspot.com/2014/06/wildcat-mountain-peak-4422-wildcat.html", "retrieved_at": "2026-12-25", "fact": "3,150 ft; up Wildcat Ridge Trail from Glen Ellis to A, down Nineteen Mile Brook" },
+          { "url": "https://chasingadvntr.com/wildcat-ridge-trail-nh/", "retrieved_at": "2026-12-25", "fact": "3,200 ft; Glen Ellis over the ridge to Nineteen Mile Brook" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "http://tomhikesthewhites.blogspot.com/2014/06/wildcat-mountain-peak-4422-wildcat.html",
+        "https://chasingadvntr.com/wildcat-ridge-trail-nh/"
+      ],
+      "confidence": "medium",
+      "notes": "Season May-Oct: a hiking-guide blog page on the Wildcat Ridge Trail said the best time is the warmer months, May to October. Gain figures are for traverses, but the climbing ends at Wildcat A and the way out is downhill."
+    }
+  },
+  "nh_mount_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+    "area": "nh_mount_hancock",
+    "set": { "gain_ft": 2500 },
+    "ledger": [
+      { "field": "gain_ft", "value": 2500, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://myoutdoorbasecamp.com/north-and-south-hancock/", "retrieved_at": "2026-12-25", "fact": "North Hancock alone: 8.6 miles round trip, 2,500 ft" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://myoutdoorbasecamp.com/north-and-south-hancock/"],
+      "confidence": "medium",
+      "notes": "Season skipped: guide pages (komoot, nh48) give only summer and fall or no months; one conditions site rates months from machine-made report summaries, not used."
+    }
+  },
+  "nh_south_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+    "area": "nh_south_hancock",
+    "set": { "gain_ft": 2200 },
+    "ledger": [
+      { "field": "gain_ft", "value": 2200, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://myoutdoorbasecamp.com/north-and-south-hancock/", "retrieved_at": "2026-12-25", "fact": "South Hancock alone: 8.2 miles round trip, 2,200 ft" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://myoutdoorbasecamp.com/north-and-south-hancock/"],
+      "confidence": "medium",
+      "notes": "Season skipped for the same reason as North Hancock."
+    }
+  },
+  "nh_south_kinsman_mountain_fishin_jimmy_trail_and_kinsman_ridge_trail": {
+    "area": "nh_south_kinsman_mountain",
+    "set": { "gain_ft": 3550, "season": "May-Oct" },
+    "ledger": [
+      { "field": "gain_ft", "value": 3550, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://bmhatfield.github.io/white-mountains/kinsman.html", "retrieved_at": "2026-12-25", "fact": "3,550 ft for the 10.0 mile round trip on these trails" },
+          { "url": "https://hiiker.app/hikes/new-hampshire/grafton-county/north-and-south-peak-kinsman-mountain-trail-via-lonesome-lake", "retrieved_at": "2026-12-25", "fact": "1,064 m (3,490 ft) over 14.9 km" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://bmhatfield.github.io/white-mountains/kinsman.html",
+        "https://hiiker.app/hikes/new-hampshire/grafton-county/north-and-south-peak-kinsman-mountain-trail-via-lonesome-lake",
+        "https://blog.komoot.it/smarttour/e2813439917/kinsman-loop-via-at-and-cascade-brook-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season May-Oct: a route-guide page (komoot Kinsman loop via the AT and Cascade Brook Trail) said late spring through early fall, roughly May to October. It is a neighbouring loop rather than this exact line. Gain is a whole out-and-back total, so it includes a few hundred feet of re-climbing North Kinsman on the return; left unconfirmed for that reason although two pages agree within 2%."
+    }
+  },
+  "nh_mount_field_a_z_trail_and_willey_range_trail": {
+    "area": "nh_mount_field",
+    "set": { "season": "May-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://chasingadvntr.com/tom-field-and-mt-avalon-nh/",
+        "https://blog.komoot.de/smarttour/e2813348927/mount-willey-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season May-Oct: a hiking blog's guide to the Tom, Field and Avalon loop from Crawford Depot said non-winter hikers should go between April and October; a route-guide page for neighbouring Mount Willey said May through October when clear of snow and ice. Took the narrower overlap. Gain and distance skipped: the figures found (5.6 miles round trip, about 2,400 ft) are for the Avalon Trail over Mount Avalon, not the A-Z line this row names, and A-Z figures all include Mount Tom or Willey."
+    }
+  },
+  "nh_north_kinsman_mountain_fishin_jimmy_trail_and_kinsman_ridge_trail": {
+    "area": "nh_north_kinsman_mountain",
+    "set": { "gain_ft": 2818, "season": "May-Oct" },
+    "ledger": [
+      { "field": "gain_ft", "value": 2818, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://hiiker.app/hikes/new-hampshire/grafton-county/north-peak-kinsman-mountain-via-lonesome-lake-trail", "retrieved_at": "2026-12-25", "fact": "859 m over 11.7 km out and back" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://hiiker.app/hikes/new-hampshire/grafton-county/north-peak-kinsman-mountain-via-lonesome-lake-trail",
+        "https://blog.komoot.it/smarttour/e2813439917/kinsman-loop-via-at-and-cascade-brook-trail"
+      ],
+      "confidence": "low",
+      "notes": "Season May-Oct: the same route-guide page as South Kinsman (komoot Kinsman loop) said roughly May to October. Gain: the app page does not list its trail segments, and its 11.7 km round trip is shorter than this row implies (it does match a mileage table for the Fishin' Jimmy line). Another guide page gives 3,550 ft for North Kinsman, but that looks like the both-summits figure, so it was not used."
+    }
+  },
+  "nh_mount_willey_a_z_trail_and_willey_range_trail": {
+    "area": "nh_mount_willey",
+    "set": { "season": "May-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://blog.komoot.de/smarttour/e2813348927/mount-willey-trail"],
+      "confidence": "medium",
+      "notes": "Season May-Oct: a route-guide page for Mount Willey said May through October, when the trail is typically free of snow and ice (its line is a shorter one up the same peak). The row's hazards mention snow into mid-May. Gain and distance skipped: no figure found for the A-Z line to Willey without Mount Tom."
+    }
+  },
+  "nh_007": {
+    "area": "nh_bondcliff",
+    "set": {
+      "approach": "Start at the Lincoln Woods visitor center on the Kancamagus Highway (Route 112), east of I-93 exit 32. Walk Lincoln Woods Trail about 2.6 miles to the Franconia Brook footbridge, continue about 1.8 miles on the Wilderness Trail, then climb Bondcliff Trail to the summit area. The climb sits on the main Bondcliff buttress: from its northwest corner, rappel toward the Great Choss Glacier, working roughly 90 degrees to climber's left about halfway down.",
+      "descent_text": "The climb ends up the chimney at the northwest corner of the buttress. From the top, hike out the long way you came: Bondcliff Trail down to the Wilderness Trail, then Lincoln Woods Trail back to the visitor center.",
+      "gain_ft": 3100,
+      "dist_km": 14.16
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3100, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.mountainproject.com/area/107894067/bondcliff", "retrieved_at": "2026-12-25", "fact": "about 3,100 ft from the Kancamagus trailhead" }
+        ] },
+      { "field": "dist_km", "value": 14.16, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.northeasthikes.com/winter-hike-bondcliff-trail/", "retrieved_at": "2026-12-25", "fact": "17.6 miles round trip, halved to 8.8" },
+          { "url": "https://www.mountainproject.com/area/107894067/bondcliff", "retrieved_at": "2026-12-25", "fact": "about 9.1 miles one way" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/107894079/007",
+        "https://www.mountainproject.com/area/107894067/bondcliff",
+        "https://www.northeasthikes.com/winter-hike-bondcliff-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Same line as the row. No page gives a descent from the climb itself: the finish at the northwest corner is inferred from the location text (the final chimney seen at your feet there), and the hike out is the reverse of the approach. Rope length for the rappel not stated, so none given. Season skipped: the climbing page's season chart did not come through."
+    }
+  }
+}

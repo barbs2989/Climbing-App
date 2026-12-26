@@ -12,6 +12,9 @@ import { NPX, NPX_PRE } from "./lib/npx.mjs";
 // the variant marked `primary:true`, else index 0.
 //
 // What this pins, rendering the real RouteDetail with react-dom/server:
+//   0. ONE WAY IN AT A TIME (owner, 2026-12-25): with two or more ways in the section draws ONLY the one
+//      picked under HOW YOU GET THERE, the picker offers every one of them, and picking another swaps the
+//      card. Sections 2-4 below therefore pick a way in (`_linkApproach`) to read its card.
 //   1. Exactly ONE APPROACH heading on the Plan tab, and no "APPROACHES ·" heading beside it.
 //   2. On a route with both columns, the paragraph renders INSIDE the main card — not after the
 //      last card, which is where a sibling section would put it.
@@ -106,15 +109,31 @@ try {
 }
 if (!text(both).includes("APPROACH")) dead("the Plan tab renders no APPROACH heading at all — ANCHOR LOST");
 
+const K1 = "probe-south-gully"; // V1's key (lib/approaches.js approachKeyOf)
+const picked = (extra) => render(ROUTE(Object.assign({ _linkApproach: K1 }, extra || {})), "planner");
+console.log("0. one way in at a time, and every way in is offered");
+{
+  const d = cards(both), p = cards(picked({ approachVariants: [Object.assign({}, V0, { primary: true }), V1] }));
+  check(d.length === 1 && d[0].text.includes(V0.name) && !d[0].text.includes(V1.notes), "two ways in: only the picked one's card is drawn (the most used, by default)");
+  check(p.length === 1 && p[0].text.includes(V1.name) && !p[0].text.includes(V0.notes), "picking the other way in swaps the card");
+  const radios = (both.match(/role="radio"/g) || []).length;
+  check(/data-approach-picker/.test(both) && radios === 2, "HOW YOU GET THERE offers every way in, linked or not (got " + radios + " of 2)");
+  check(/data-approach-one-of="2"/.test(both), "the section says it shows 1 of 2 and where to pick another");
+  check(/data-approach-described="unplaced"/.test(picked()) && text(picked()).includes("no trailhead of its own on file"), "a way in with no trailhead on file says whose trailhead the page shows");
+  const same = picked({ approachVariants: [V0, Object.assign({}, V1, { sameStart: true })] });
+  check(/data-approach-described="same"/.test(same) && !text(same).includes("no trailhead of its own on file"), "a way in marked sameStart says it shares the main trailhead");
+  check(!/data-approach-picker/.test(single) && cards(single).length === 1, "one way in: no picker, its card as before");
+}
+
 console.log("1. one section");
 check(count(text(both), "APPROACH ") - count(text(both), "APPROACH ·") >= 1 && !text(both).includes("APPROACHES"), "no second \"APPROACHES\" heading beside APPROACH");
 check((both.match(/>APPROACH</g) || []).length === 1, "exactly one APPROACH heading on the Plan tab");
 
 console.log("2. the paragraph lives inside the main card");
 const bc = cards(both);
-check(bc.length === 2, "two ways in render as two cards (got " + bc.length + ")");
+const bcOther = cards(picked({ approachVariants: [Object.assign({}, V0, { primary: true }), V1] }));
 check(bc[0] && bc[0].kind === "main" && bc[0].text.includes(PROSE), "the paragraph renders inside the MAIN card");
-check(bc.slice(1).every((c) => !c.text.includes(PROSE)), "...and in no other card");
+check(bcOther.length === 1 && !bcOther[0].text.includes(PROSE), "...and not in the other way in's card when that one is picked");
 check(count(text(both), PROSE) === 1, "...exactly once on the tab");
 
 console.log("3. most used");
@@ -124,40 +143,45 @@ const uc = cards(unmarked);
 check(uc[0] && uc[0].text.includes(V0.name) && !text(unmarked).includes("Most used"), "with NO recorded mark the first way in is drawn first but NOT badged — order is not a claim");
 check(uc[0] && uc[0].text.includes(PROSE), "...and the paragraph still hangs under it");
 const pc = cards(prim1);
-check(pc[0] && pc[0].text.includes(V1.name) && pc[0].text.includes("Most used"), "primary:true on index 1 draws it FIRST, badged Most used");
-check(pc[1] && pc[1].text.includes(V0.name) && !pc[1].text.includes("Most used"), "...and the unmarked one loses the badge");
+check(pc[0] && pc[0].text.includes(V1.name) && pc[0].text.includes("Most used"), "primary:true on index 1 is the card the page opens on, badged Most used");
+const pcOther = cards(render(ROUTE({ approachVariants: [V0, Object.assign({}, V1, { primary: true })], _linkApproach: "probe-north-trail" }), "planner"));
+check(pcOther[0] && pcOther[0].text.includes(V0.name) && !pcOther[0].text.includes("Most used"), "...and the unmarked one, picked, carries no badge");
 check(pc[0] && pc[0].text.includes(PROSE), "...and the paragraph follows the main way in");
 check(!text(single).includes("Most used"), "a single way in carries no badge — there is no choice to rank");
 
 console.log("3c. why go this way");
 const WHY = "Probe reason: take the gully early season while it still holds snow.";
 const W1 = Object.assign({}, V1, { whyThisWay: WHY });
-const wc = cards(render(ROUTE({ approachVariants: [Object.assign({}, V0, { primary: true, whyThisWay: "Probe primary reason." }), W1] }), "planner"));
-check(wc[1] && wc[1].text.includes("Why go this way") && wc[1].text.includes(WHY), "an alternative's whyThisWay renders on ITS card, labelled Why go this way");
+const WV = [Object.assign({}, V0, { primary: true, whyThisWay: "Probe primary reason." }), W1];
+const wc = cards(render(ROUTE({ approachVariants: WV }), "planner")), wcOther = cards(picked({ approachVariants: WV }));
+check(wcOther[0] && wcOther[0].text.includes("Why go this way") && wcOther[0].text.includes(WHY), "an alternative's whyThisWay renders on ITS card, labelled Why go this way");
 check(wc[0] && !wc[0].text.includes("Why go this way") && !wc[0].text.includes("Probe primary reason."), "...and never on the Most used card");
-check(!text(render(ROUTE({ approachVariants: [V0, W1] }), "planner")).includes(WHY), "...nor with no recorded Most used way in to be an alternative TO");
+check(!text(picked({ approachVariants: [V0, W1] })).includes(WHY), "...nor with no recorded Most used way in to be an alternative TO");
 
 console.log("3b. the paragraph follows longForm");
-const lf = render(ROUTE({ gainFt: 1200, discipline: "trad", areaType: "peak", approachVariants: [Object.assign({}, V0, { primary: true }), Object.assign({}, V1, { longForm: true })] }), "planner");
-const lc = cards(lf);
+const LF0 = { gainFt: 1200, discipline: "trad", areaType: "peak", approachVariants: [Object.assign({}, V0, { primary: true }), Object.assign({}, V1, { longForm: true })] };
+const lc = cards(render(ROUTE(LF0), "planner")), lcOther = cards(picked(LF0));
 check(lc[0] && lc[0].text.includes(V0.name) && lc[0].text.includes("Most used") && !lc[0].text.includes(PROSE), "longForm on another way in: the Most used card does NOT carry the paragraph");
-check(lc[1] && lc[1].text.includes(PROSE), "...the way in it describes does");
-check(lc[1] && /approach gain/.test(lc[1].text) && !(lc[0] && /approach gain/.test(lc[0].text)), "...and so do the route-level numbers, which measure the same approach");
+check(lcOther[0] && lcOther[0].text.includes(V1.name) && lcOther[0].text.includes(PROSE), "...the way in it describes does, when picked");
+check(lc[0] && /approach gain/.test(lc[0].text) && !/approach gain/.test(lcOther[0].text), "...while the row's own numbers stay with the way in the row stores");
+const plainOther = cards(picked({ gainFt: 1200, discipline: "trad", areaType: "peak" }));
+check(plainOther[0] && plainOther[0].text.includes(V1.name) && !plainOther[0].text.includes(PROSE) && !/approach gain/.test(plainOther[0].text), "with no longForm mark, a described way in picked does not take the main way in's paragraph or numbers");
 console.log("3d. ...and with a way in picked (HOW YOU GET THERE)");
 const LFV = [Object.assign({}, V0, { primary: true }), Object.assign({}, V1, { longForm: true, trip: { approachLogistics: { trailhead: "Probe south lot", trailheadLat: 1, trailheadLng: 1 } } })];
 const pk = (extra) => cards(render(ROUTE({ gainFt: 1200, discipline: "trad", areaType: "peak", approachVariants: LFV, ...extra }), "planner"));
 const pd = pk({}), ps = pk({ _linkApproach: "probe-south-gully" });
-check(pd.length === 2 && pd[0].text.includes(V0.name) && !pd[0].text.includes(PROSE) && pd[1].text.includes(PROSE), "the stored way in picked: a paragraph marked as the other way in's stays on that card");
-check(pd[0] && /approach gain/.test(pd[0].text) && !/approach gain/.test(pd[1].text), "...while the row's own numbers stay with the way in the row stores");
+check(pd.length === 1 && pd[0].text.includes(V0.name) && !pd[0].text.includes(PROSE), "the stored way in picked: a paragraph marked as the other way in's is not drawn under it");
+check(pd[0] && /approach gain/.test(pd[0].text), "...while the row's own numbers stay with the way in the row stores");
 check(ps[0] && ps[0].text.includes(V1.name) && ps[0].text.includes(PROSE), "the way in the paragraph describes picked: it leads and keeps the paragraph");
 
 console.log("3e. base finding and hours");
-const bf = render(ROUTE({ approachVariants: [Object.assign({}, V0, { baseFinding: "Probe base one.\n\nProbe base two.", hours: "About 25 minutes from the notch" }), Object.assign({}, V1, { hours: "3-4" })] }), "planner");
+const BFV = { approachVariants: [Object.assign({}, V0, { baseFinding: "Probe base one.\n\nProbe base two.", hours: "About 25 minutes from the notch" }), Object.assign({}, V1, { hours: "3-4" })] };
+const bf = render(ROUTE(BFV), "planner");
 check(/<p[^>]*>Probe base one\.<\/p><p[^>]*>Probe base two\.<\/p>/.test(bf.replace(/<\/?span[^>]*>/g, "")), "Finding the base keeps its paragraphs");
-check(text(bf).includes("About 25 minutes from the notch") && text(bf).includes("3-4 hr"), "hours that name minutes are left alone; a bare range gets its unit");
+check(text(bf).includes("About 25 minutes from the notch") && text(picked(BFV)).includes("3-4 hr"), "hours that name minutes are left alone; a bare range gets its unit");
 
 console.log("4. stream crossing reads hazards only");
-check(bc[1] && bc[1].text.includes("Stream crossing"), "a ford in the hazards shows the chip");
+check(bcOther[0] && bcOther[0].text.includes("Stream crossing"), "a ford in the hazards shows the chip");
 check(bc[0] && !bc[0].text.includes("Stream crossing"), "a way in with no crossing hazard does not");
 check(approachHasCrossing(["Ford the river"]) && approachHasCrossing(["Cross Mountaineer Creek on a log"]) && approachHasCrossing(["Creek crossing can be high"]), "the matcher recognises ford / cross X creek / creek crossing");
 check(approachHasCrossing(["Slick or partly submerged log bridges over Mountaineer Creek early season"]) && approachHasCrossing(["A Terror Creek log crossing that can be submerged"]), "a log bridge or log crossing over named water is a crossing");
@@ -168,7 +192,7 @@ check(!text(nameOnly).includes("Stream crossing"), "a crossing in the NOTES or N
 
 console.log("5. every shape reaches a screen");
 check(text(proseOnly).includes(PROSE) && (proseOnly.match(/>APPROACH</g) || []).length === 1, "paragraph only: one APPROACH, with the paragraph");
-check(text(varsOnly).includes(V0.name) && text(varsOnly).includes(V1.name) && !text(varsOnly).includes("Full description"), "ways in only: every way in, no empty Full description");
+check(text(varsOnly).includes(V0.name) && text(varsOnly).includes(V1.name) && !text(varsOnly).includes("Full description"), "ways in only: every way in named (the picked one's card, the other in the picker), no empty Full description");
 check(text(none).includes("No approach description"), "neither: the GapNote says the walk is not written down");
 
 console.log("6. a crag's ways in render on its Plan tab (every crag has one since 2026-12-02; on Overview 2026-10-07 to 2026-12-02)");

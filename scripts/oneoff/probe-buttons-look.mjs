@@ -126,7 +126,30 @@ const rehead = () => page.evaluate(look => {
     else if (!caps && size >= 14 && size <= 17 && parseInt(st.fontWeight) >= 700 && /^Your (crews|groups)|^Groups to join|^Upcoming/i.test((n.innerText || "").trim())) set(n, { "font-family": '"Barlow Condensed","Arial Narrow",sans-serif', "font-size": "18px", "font-weight": "600", "letter-spacing": "0.7px", "text-transform": "uppercase", color: T.text });
   }
 }, LOOK);
-const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } if (LOOK === "da" || LOOK === "db") { await reon(); await page.waitForTimeout(300); } if (LOOK === "ha" || LOOK === "hb") { await rehead(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
+// THE WEBSITE'S RIGHT-HAND PANEL (LOOK=ra|rb). ra: its boxes become open sections with a rule between. rb: the same,
+// and Coming up is left out, since Home's Your next climb already says it.
+const rerail = () => page.evaluate(look => {
+  const set = (b, st) => Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important"));
+  const aside = document.querySelector('aside[aria-label="Highlights"]'); if (!aside) return;
+  [...aside.children].forEach((sec, i) => { set(sec, { background: "none", border: "none", "border-radius": "0", padding: "0 0 16px", "border-bottom": "1px solid #433e37" }); if (look === "rb" && sec.querySelector("#rail-upcoming")) set(sec, { display: "none" }); });
+}, LOOK);
+// BOXES INSIDE BOXES (LOOK=na|nb). A box is a div with an edge or a fill and rounded corners, wide enough to hold text.
+// na: a box that sits inside another box loses its edge and fill. nb: the outer box goes instead, leaving a rule under it.
+const renest = () => page.evaluate(look => {
+  const set = (b, st) => Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important"));
+  const clear = c => !c || c === "transparent" || /rgba\(.*, 0\)$/.test(c);
+  const isBox = el => { if (!/^(DIV|SECTION|ARTICLE|LI)$/.test(el.tagName)) return false; if (el.closest("button,a,nav,header,footer,aside,[role=dialog]")) return false;
+    const r = el.getBoundingClientRect(); if (r.width < 200 || r.height < 40) return false; const cs = getComputedStyle(el);
+    if (cs.position === "fixed" || cs.position === "sticky") return false; if (parseFloat(cs.borderTopLeftRadius) < 6) return false;
+    const edged = ["Top", "Left", "Right", "Bottom"].every(k => parseFloat(cs["border" + k + "Width"]) >= 1 && !clear(cs["border" + k + "Color"]));
+    return edged || !clear(cs.backgroundColor) || cs.backgroundImage !== "none"; };
+  const boxes = [...document.querySelectorAll("div,section,article,li")].filter(isBox);
+  const inner = boxes.filter(b => boxes.some(o => o !== b && o.contains(b)));
+  const outer = boxes.filter(b => !inner.includes(b) && boxes.some(i => i !== b && b.contains(i)));
+  if (look === "na") inner.forEach(b => set(b, { background: "none", "background-image": "none", border: "none", "border-radius": "0", "padding-left": "0", "padding-right": "0", "box-shadow": "none" }));
+  else outer.forEach(b => set(b, { background: "none", border: "none", "border-bottom": "1px solid #433e37", "border-radius": "0", "padding-left": "0", "padding-right": "0", "box-shadow": "none" }));
+}, LOOK);
+const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } if (LOOK === "da" || LOOK === "db") { await reon(); await page.waitForTimeout(300); } if (LOOK === "ha" || LOOK === "hb") { await rehead(); await page.waitForTimeout(300); } if (LOOK === "ra" || LOOK === "rb") { await rerail(); await page.waitForTimeout(300); } if (LOOK === "na" || LOOK === "nb") { await renest(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
 const census = async name => { const m = await page.evaluate(() => { const bs = [...document.querySelectorAll("main button, [role=dialog] button, #root button")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); const kind = b => { const s = getComputedStyle(b), bg = s.backgroundColor, bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopColor !== "rgba(0, 0, 0, 0)"; const solid = bg !== "rgba(0, 0, 0, 0)" && !/^rgb\((1[0-9]|2[0-9]|3[0-9]), /.test(bg) && !/^rgba?\(5[01], 4[0-9]/.test(bg); return solid ? "solid " + bg : bd ? "outlined" : bg !== "rgba(0, 0, 0, 0)" ? "filled-dark" : "text"; }; const c = {}; bs.forEach(b => { const k = kind(b); c[k] = (c[k] || 0) + 1; }); const radii = {}; bs.forEach(b => { const r = getComputedStyle(b).borderTopLeftRadius; radii[r] = (radii[r] || 0) + 1; }); return { buttons: bs.length, kinds: c, radii }; }); log("     ", name, JSON.stringify(m)); };
 try {
   for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
@@ -176,6 +199,7 @@ try {
       await go(""); await page.getByRole("button", { name: "Profile", exact: true }).last().click(); await page.getByRole("button", { name: /Edit profile/ }).first().click({ timeout: 60000 }).catch(e => log("no Edit profile", e.message.slice(0, 80)));
       want(await until(/Climbing since|Disciplines/i), `editprofile at ${width}: drawn`); await page.evaluate(() => { const n = [...document.querySelectorAll("div,span")].filter(x => /^climbing since$/i.test((x.innerText || "").trim())).pop(); if (n) n.scrollIntoView({ block: "start" }); }); await page.waitForTimeout(500); await shot("editprofile-" + width);
     }
+    if (doing("home")) { await go(""); want(await until(/Your next climb|Good (morning|afternoon|evening)/i), `home at ${width}: drawn`); await page.waitForTimeout(2500); await shot("home-" + width); }
     if (doing("logbook")) {
       await go(""); await page.getByRole("button", { name: "Logbook", exact: true }).last().click();
       want(await until(/Objectives/), `logbook at ${width}: drawn`); await shot("logbook-" + width);
@@ -184,6 +208,7 @@ try {
     if (doing("route")) {
       await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), `route at ${width}: drawn`); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await shot("route-" + width); await census("route-" + width);
       const find = page.locator("[data-cm-route-tabs] button", { hasText: /^Find/ }); if (await find.count()) { await find.first().click(); await page.waitForTimeout(1500); await shot("route-find-" + width); await census("route-find-" + width); }
+      for (const [re, nm] of [[/^Plan/, "plan"], [/^Conditions/, "cond"], [/^Safet/, "safety"]]) { const t = page.locator("[data-cm-route-tabs] button", { hasText: re }); if (await t.count()) { await t.first().click(); await page.waitForTimeout(2500); await shot("route-" + nm + "-" + width); } }
     }
     await ctx.close();
   }

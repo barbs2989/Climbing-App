@@ -38,7 +38,7 @@ const route = {
   ],
 };
 const opts = approachOptions(route);
-check(opts.length === 2, `picker should offer the linked way in + the stored main one (got ${opts.length})`);
+check(opts.length === 3 && opts[2].described, `picker should offer every way in: the stored main one, the linked one and the described one (got ${opts.length})`);
 check(opts[0] && opts[0].stored && defaultApproachKey(opts) === opts[0].key, "the default pick must be the stored main way in");
 const a = applyApproach(route, opts[0], null);
 check(a.gainFt === 6000 && a.waypoints.length === 3, "picking the stored main way in must change nothing");
@@ -87,9 +87,18 @@ const rc = { ...route, bivy: [{ name: "A camp" }, { name: "B camp" }, { name: "S
 const ac = applyApproach(rc, approachOptions(rc)[0], null);
 check(ac.bivy.map((c) => c.name).join() === "A camp,Shared camp", "the stored way in must show only the camps it names — not the other way in's");
 const so = approachOptions({ approachVariants: [{ name: "Most used", primary: true, trip: { approachLogistics: { trailhead: "P" } } }, { name: "Row's own", storedRow: true }, { name: "Card only" }] });
-check(so.length === 2 && so.find((o) => o.stored) && so.find((o) => o.stored).variant.name === "Row's own", "storedRow must name the way in whose data the row holds, even when another is primary");
+check(so.length === 3 && so.find((o) => o.stored) && so.find((o) => o.stored).variant.name === "Row's own", "storedRow must name the way in whose data the row holds, even when another is primary");
 check(defaultApproachKey(so) === so.find((o) => !o.stored).key, "the page must still open on the most-used way in");
-check(approachOptions({ approachVariants: [{ name: "x" }, { name: "y" }] }).length === 0, "prose-only ways in must get no picker — it would change nothing");
+// EVERY way in is an option (owner, 2026-12-25): the APPROACH section draws only the picked one, so a way in
+// the picker did not offer would be unreachable.
+const po = approachOptions({ approachVariants: [{ name: "x" }, { name: "y" }, { name: "z", sameStart: true }] });
+check(po.length === 3 && po[0].stored && po[1].described && !po[1].sameStart && po[2].described && po[2].sameStart && po[1].mainIndex === 0, "ways in with no data of their own are all offered: the main one stored, the rest described");
+check(so.length === 3 && so.find((o) => o.described) && so.find((o) => o.described).variant.name === "Card only", "...also beside linked ones");
+check(approachOptions({ approachVariants: [{ name: "only" }] }).length === 0, "one way in and nothing linked is still no picker");
+const pr = { id: "p", approach: "row text", gainFt: 100, approachLogistics: { trailhead: "Row TH" }, bivy: [{ name: "Camp A" }, { name: "Camp B" }], hazards: ["row hazard"], approachVariants: [{ name: "x" }, { name: "y", camps: ["Camp B"], hazards: ["y hazard"] }] };
+const pd2 = applyApproach(pr, approachOptions(pr)[1], null);
+check(pd2._approach.described && pd2._approach.mainIndex === 0 && pd2.approachLogistics.trailhead === "Row TH" && pd2.gainFt === 100, "a described way in keeps the row's data and is labelled as described");
+check(pd2.bivy.length === 1 && pd2.bivy[0].name === "Camp B" && pd2.hazards[0] === "y hazard", "...with its own camps and hazards");
 const sib = { name: "Sib", gainFt: 5100, waypoints: [{ type: "Trailhead", name: "S TH", lat: 9, lng: 9 }], timing: { approachTimeHrs: 7.5, summitTimeHrs: 14.5, totalHrs: 22 } };
 const rv = { ...route, approachVariants: [{ name: "via Sib", viaRouteId: "sib" }] };
 const vo = approachOptions(rv)[0];

@@ -377,7 +377,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
             onDragEnter={(e) => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
             onDrop={handleDrop}
-            style={{ ...S.drop, ...(dragOver ? { borderColor: C.blue, background: C.blueBg } : {}) }}
+            style={{ ...S.drop, ...(dragOver ? { borderColor: C.blue, background:C.card } : {}) }}
           >
             <input aria-label="Upload GPX file"
               type="file"

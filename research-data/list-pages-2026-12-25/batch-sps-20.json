@@ -1,0 +1,227 @@
+{
+  "ca_foerster_peak_standard_route": {
+    "area": "ca_foerster_peak",
+    "set": {
+      "overview": "Foerster Peak is a remote summit on the southeast edge of Yosemite. The usual line comes in from Blue Lake, southeast of the peak, and finishes up grassy ramps and talus to the saddle on the east ridge, then along the ridge to the top. The scrambling is Class 2; the long approach over trail and granite is the larger part of the job.",
+      "approach": "Start at the Isberg Trailhead near Granite Creek Campground, north of the Clover Meadow Ranger Station. Follow the Isberg Pass trail north through the Niche toward Sadler Lake, about 8 miles in and a usual base camp. Continue cross-country past Long Canyon and Rockbound Lake, cross into Bench Canyon and drop to Blue Lake. From the east side of the lake, climb a grassy ramp on the southeast side of the peak, keeping right of the talus, to the saddle just east of the summit.",
+      "descent_text": "Reverse the route: drop from the east ridge saddle to Blue Lake, then climb back out of Bench Canyon and retrace the cross-country line to the Isberg Pass trail. Snow on the north-facing slopes of Bench Canyon can make this leg slow and awkward.",
+      "hazards": [
+        "Trail junctions on the approach are poorly signed or unsigned, and the path fades out in places.",
+        "Snow lingering or returning on north-facing slopes in Bench Canyon can make the way down to Blue Lake tricky.",
+        "Cutting around the snow near Blue Lake by the cliffs to the east involves Class 3 rock."
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://sierrapeaks.org/archives/sps01667.htm",
+        "http://sierrapeaks.org/archives/sps00707.htm",
+        "https://snwburd.com/bob/trip_reports/foerster_1.html",
+        "https://climber.org/reports/1999/442.html"
+      ],
+      "confidence": "medium",
+      "notes": "Row is 'Standard route'. SPS write-ups: two (1999 loop, 2004 Isberg trip) climb from Blue Lake on the southeast side; one (1999 Lyell Fork) uses the northwest ridge. Chose the Blue Lake line. Season skipped: no page fixes months. Gain and distance skipped: no figure for this line (the 27 mi / 7,000 ft found is a different ridge line)."
+    }
+  },
+  "ca_san_joaquin_mountain_san_joaquin_ridge": {
+    "area": "ca_san_joaquin_mountain",
+    "set": {
+      "overview": "San Joaquin Ridge leads north from Minaret Summit above Mammoth Lakes to the top of San Joaquin Mountain. A rough jeep road and then a use trail follow the crest over Deadman Pass and past the Two Teats. Navigation is easy and the ground is mostly walking, but the ridge rolls up and down, with loose gravel, some talus and no shelter.",
+      "approach": "From Mammoth Lakes take Minaret Road (CA-203) past the ski area and turn right for Minaret Vista just before the Devils Postpile entrance station. Walk the San Joaquin Ridge jeep road north for about 2.4 miles to its end, then take the steep use trail down to Deadman Pass and follow the ridge past the Two Teats to the summit, about 6 miles from the vista. With a high-clearance four-wheel-drive vehicle you can drive to the road's end.",
+      "descent_text": "Return along the ridge to Deadman Pass, climb back up the use trail to the end of the jeep road and follow the road to Minaret Vista. Watch for the unmarked spot where the trail meets the road, and take care on the dusty, loose stretches.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "The whole ridge is exposed to wind and lightning, with nowhere to shelter.",
+        "There is no water along the route.",
+        "Steep sections of loose gravel and rock make for poor footing, especially on the way down.",
+        "The path grows faint in talus and among whitebark pine on the upper ridge."
+      ],
+      "dist_km": 9.82
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 9.82,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://www.annestravels.net/san-joaquin-mountain/", "retrieved_at": "2026-12-25", "fact": "summit at mile 6.1 from Minaret Vista" },
+          { "url": "https://pantilat.wordpress.com/2016/10/31/san-joaquin-mountain/", "retrieved_at": "2026-12-25", "fact": "a little over 6 miles each way from Minaret Summit" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.annestravels.net/san-joaquin-mountain/",
+        "https://sites.google.com/site/zbjohnsonadventures/hikes/california-nevada/san-joaquin-mountain",
+        "https://pantilat.wordpress.com/2016/10/31/san-joaquin-mountain/",
+        "https://thehuntindaddy.com/index.php/peak-bagging/san-joaquin-mountain/",
+        "https://sierrapeaks.org/archives/sps00148.htm"
+      ],
+      "confidence": "high",
+      "notes": "Season: a personal hike-guide page (zbjohnson adventures, a hike listing, not a single outing) gives July to October as the season. Stored values to check: the old overview says 'little elevation gain' and gain_ft is 2600, but pages give about 3,400 to 3,700 ft from Minaret Vista (about 2,400 from the road's end), so the 'little gain' claim was dropped from the new overview."
+    }
+  },
+  "ca_merced_peak_standard_route": {
+    "area": "ca_merced_peak",
+    "set": {
+      "overview": "Merced Peak is the high point of the Clark Range in southern Yosemite. The usual climb starts from the Ottoway Lakes, goes past the upper lake to the saddle between Ottoway Peak and Merced Peak, and finishes up blocky talus and rock to the summit. The top section is around Class 2, with harder moves if you stick to the ridge crest.",
+      "approach": "From the Quartz Mountain Trailhead in Sierra National Forest, cross Chiquito Pass into Yosemite, head north through Moraine Meadows and over Merced Pass, then take the trail to Lower Ottoway Lake, about 13 miles in. The Mono Meadow trailhead on Glacier Point Road also reaches the lakes by the Illilouette Creek trail. From the lower lake, pass Upper Ottoway Lake and climb to the saddle between Ottoway Peak and Merced Peak.",
+      "descent_text": "Come back down to the saddle north of the summit, then drop past Upper Ottoway Lake to camp at the lower lake and hike out the way you came in. Snow under the west ridge can speed the return but needs care.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose, blocky talus on the summit slopes and ridge.",
+        "Polished slabs near the saddle give little friction.",
+        "Snow can linger into summer on the slopes around the Ottoway Lakes."
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps01502.htm",
+        "https://sierrapeaks.org/archives/sps00117.htm",
+        "https://www.climber.org/TripReports/1998/343.html",
+        "https://www.snwburd.com/bob/trip_reports/merced_1.html",
+        "https://www.climber.org/reports/2007/1612.html",
+        "https://socalhiker.net/hikes/backpacking-the-red-peak-pass-loop-in-yosemite-national-park/"
+      ],
+      "confidence": "medium",
+      "notes": "Row is 'Standard route'. Both SPS write-ups climb via the Ottoway Peak / Merced Peak saddle. Season: a backpacking trail guide page for the Red Peak Pass loop (same lake basin and Merced Pass) gives mid-July to September. One SPS write-up calls the final ridge low Class 3; others Class 2. Distance skipped: no trailhead-to-summit figure."
+    }
+  },
+  "ca_red_peak_standard_route": {
+    "area": "ca_red_peak",
+    "set": {
+      "overview": "Red Peak stands in the Clark Range of southern Yosemite, just beside Red Peak Pass. The usual climb leaves the pass trail above the Ottoway Lakes and goes straight up talus and scree west of a line of prominent rock pinnacles. It is a Class 2 scramble, short from a lake camp but on very loose, broken rock.",
+      "approach": "Reach Lower Ottoway Lake by the Illilouette Creek trail from the Mono Meadow trailhead on Glacier Point Road (about 16 miles to the upper lake), or from the Quartz Mountain Trailhead over Chiquito Pass and Merced Pass. Follow the Red Peak Pass trail above the lakes. Just below the pass, leave the trail, stay west of the pinnacles and climb directly up the talus to the summit.",
+      "descent_text": "Go back down the talus and scree on the line of ascent to the Red Peak Pass trail and follow it to the lakes. A more direct drop toward Lower Ottoway Lake is very unstable, with blocks that move easily.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Very loose talus with large fractured blocks that shift underfoot; keep the party out of each other's fall line.",
+        "Direct descent lines toward Lower Ottoway Lake are especially unstable.",
+        "Snow can linger into summer on the north side of Red Peak Pass."
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps01502.htm",
+        "https://sierrapeaks.org/archives/sps00117.htm",
+        "https://www.climber.org/TripReports/1998/343.html",
+        "https://www.climber.org/reports/2007/1612.html",
+        "https://socalhiker.net/hikes/backpacking-the-red-peak-pass-loop-in-yosemite-national-park/"
+      ],
+      "confidence": "medium",
+      "notes": "Row is 'Standard route'. SPS write-ups go up from near Red Peak Pass, below/west of the gendarmes. Season from a trail guide page for the Red Peak Pass loop (mid-July to September). Gain and distance skipped: no trailhead-to-summit figure."
+    }
+  },
+  "ca_gray_peak_standard_route": {
+    "area": "ca_gray_peak",
+    "set": {
+      "overview": "Gray Peak is a Clark Range summit in Yosemite between Mount Clark and Red Peak. The easiest line climbs its broad southwest side from the Illilouette drainage over forest, then slabs and loose talus. It is mostly Class 2, and the northwest summit is the true high point, not the one marked on the map.",
+      "approach": "Start at the Mono Meadow trailhead on Glacier Point Road, cross Illilouette Creek and follow the trails into the basin below the Clark Range. Leave the trail and travel cross-country east up the Gray Creek and Red Creek country to a camp below the peak. From there, climb the southwest slope through forest to the rocky upper mountain.",
+      "descent_text": "Return down the southwest slope to the Illilouette side and retrace the cross-country line to the trail and Mono Meadow. Slabs, loose talus and dense forest make it worth noting your way on the climb up.",
+      "hazards": [
+        "Loose talus and sandy gullies between the slabs on the upper slopes.",
+        "Illilouette Creek and the snowmelt streams can run cold, deep and fast in early season.",
+        "Cross-country route-finding through forest and deadfall is not obvious."
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://sierrapeaks.org/archives/sps00158.htm",
+        "https://sierrapeaks.org/archives/sps01639.htm",
+        "https://sierrapeaks.org/archives/sps02059.htm",
+        "https://www.climber.org/TripReports/1998/343.html",
+        "https://www.climber.org/reports/2007/1612.html",
+        "https://en.wikipedia.org/wiki/Gray_Peak_(California)"
+      ],
+      "confidence": "low",
+      "notes": "Row is 'Standard route'. Chose the southwest slope: listed as the easiest line, and the 1995 SPS write-up climbs east from a Gray Creek camp. Other SPS write-ups come from between Clark and Gray (easy Class 3 near the top) or from Clark's summit. Review this one. Season, gain and distance skipped: nothing fixes them for this line."
+    }
+  },
+  "ca_northwest_arete_2": {
+    "area": "ca_mt_clark",
+    "set": {
+      "overview": "The Northwest Arete of Mount Clark is a long, sweeping and exposed ridge of solid, featured granite in Yosemite's Clark Range. Much of it is Class 3 to 4, with the steepest ground on the arete just below the summit, where some moves feel like low fifth class. Old pitons and rappel stations are in place.",
+      "descent_text": "Most parties either downclimb the arete or descend the Class 2 to 3 northeast face, which can hold snow. The southeast arete, Class 3 to 4, is a third option. Rappel stations on the arete can shorten a descent of the route. From the foot of the northwest ridge, swing west to avoid the worst brush, then return down Clark Canyon to the Merced Lake trail and Happy Isles."
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/111866548/northwest-arete",
+        "https://themtsarecalling.com/clark/",
+        "https://www.snwburd.com/bob/trip_reports/clark_2.html"
+      ],
+      "confidence": "medium",
+      "notes": "Season skipped: no page fixes months. A peregrine closure (Mar 1 to Jul 15) is mentioned on one page and was not written. Descending the northeast face ends on a different side from the stored approach, so parties with a camp should plan for it."
+    }
+  },
+  "ca_mount_starr_king_climbs_east_face": {
+    "area": "ca_mount_starr_king_climbs",
+    "set": {
+      "approach": "Start at the Mono Meadow trailhead on Glacier Point Road, about 10 miles from Highway 41. Follow the trail down through the meadow to Illilouette Creek, roughly an hour, and cross on logs or rocks. Continue about a mile, then head cross-country through forest, manzanita and broken slabs to the domes; Starr King is the northernmost and highest of the three. Work round to its east side for the start of the East Face, beside a tree next to an obvious dihedral.",
+      "descent_text": "Rappel from the south side of the summit, the usual way off the dome, to the saddle below. Plan on three rappels with a single 70 m rope. Then cross or skirt the middle dome, descend the slabs and brush to Illilouette Creek and climb back to Mono Meadow.",
+      "hazards": [
+        "Dense manzanita and buckthorn on the cross-country approach and descent.",
+        "Illilouette Creek can be deep and dangerous to cross in spring and early summer.",
+        "Little or no reliable water above Illilouette Creek later in the year.",
+        "Sparse protection and fixed anchors of uncertain age on the dome."
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps00191.htm",
+        "https://themtsarecalling.com/starrking/",
+        "https://thehikingviking.tumblr.com/StarrKing",
+        "https://sepwww.stanford.edu/sep/morgan/adventures/yosemite/trips2002/starr_king.html"
+      ],
+      "confidence": "low",
+      "notes": "No page opened describes the East Face itself; the start (tree by a dihedral) and the three rappels on 70 m come from the row's own overview, and the approach and descent from Southeast Face accounts. Season, gain and distance skipped: no month window, and the only figures found (12.6 mi round trip, 4,750 ft; about 10 mi round trip) are for the Southeast Face and disagree."
+    }
+  },
+  "ca_d_half_dome_cables_route_cables_route": {
+    "area": "ca_d_half_dome_cables_route",
+    "set": {
+      "overview": "The Cables Route is the hikers' way up Half Dome in Yosemite Valley. A long trail climbs past Vernal and Nevada Falls, then a steep granite stairway crosses the subdome to the final 400 feet, where two steel cables and wooden footboards lead up bare slab to the summit. A permit is required while the cables are up.",
+      "approach": "Start at Happy Isles, about half a mile from the trailhead parking beyond Curry Village. Take the Mist Trail past Vernal and Nevada Falls, or the longer and gentler John Muir Trail. Above Nevada Fall, follow the trail through Little Yosemite Valley and up through forest, pass the Clouds Rest junction and turn off for Half Dome. Switchbacks up the subdome lead to the foot of the cables. The round trip is 14 to 16 miles.",
+      "descent_text": "Go back down the cables, facing whichever way feels secure and leaving room for others, then reverse the trail over the subdome to Little Yosemite Valley. At Nevada Fall, the John Muir Trail is longer than the Mist Trail but drier and easier on the knees. Carry a headlamp.",
+      "season": "May-Oct",
+      "hazards": [
+        "Wet rock turns the cable slab very slippery; turn back if it is damp or storm clouds are building.",
+        "The summit and cables are a lightning target during afternoon thunderstorms.",
+        "Crowding on the cables slows movement in both directions.",
+        "Heat, dehydration and altitude can catch up with hikers on the long climb and late descent."
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.nps.gov/yose/planyourvisit/halfdome.htm",
+        "https://www.citrusmilo.com/yosemiteguide/halfdome.php"
+      ],
+      "confidence": "high",
+      "notes": "Season: the park page says the cables usually go up the Friday before Memorial Day and come down after the second Monday in October."
+    }
+  },
+  "ca_a_clouds_rest_trail_clouds_rest_trail": {
+    "area": "ca_a_clouds_rest_trail",
+    "set": {
+      "overview": "Clouds Rest is a long granite crest above Tenaya Canyon with a wide view down to Half Dome. The trail from Tenaya Lake is a strenuous Class 1 day hike through forest, with two main climbs and a dip between them. It ends on a narrow slab ridge with steep drops on both sides.",
+      "approach": "Start at the Sunrise Lakes Trailhead on Tioga Road at the southwest end of Tenaya Lake, about 1.4 miles east of Olmsted Point. Cross the Tenaya Lake outlet and follow signs for Clouds Rest and Sunrise. Climb the switchbacks to the Sunrise Lakes junction, where you continue toward Clouds Rest, drop into a forested basin, then climb again to the summit ridge. The hike is about 13 to 14 miles round trip.",
+      "descent_text": "Return by the same trail to Tenaya Lake. Use the same care on the narrow ridge going down, and save energy for the climb back up to the Sunrise Lakes junction before the final switchbacks.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "The bare summit ridge is a bad place in a thunderstorm; turn back if storms are building.",
+        "The last stretch is narrow with long drops, and is slick when wet or snowy.",
+        "The crossing at the Tenaya Lake outlet can be deep during heavy snowmelt.",
+        "Water along the trail is unreliable, especially late in the season."
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.citrusmilo.com/yosemiteguide/cloudsrest.php",
+        "https://noahlangphotography.com/blog/clouds-rest-trail-yosemite-national-park",
+        "https://mountainfieldguide.com/clouds-rest/",
+        "https://www.shedreamsofalpine.com/blog/clouds-rest-hike-yosemite"
+      ],
+      "confidence": "high",
+      "notes": "Season: a hiking guide blog page gives the usual window as June through October, set by Tioga Road."
+    }
+  }
+}
