@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Objectives: *Show N more climbs* is the table's last row (2026-12-26)**: it sits inside the table in the rows' own layout, not in a box below it. → [logbook-crews-home.md](docs/features/logbook-crews-home.md)
 - **The profile top wears Home’s look (2026-12-26)**: on your Profile tab on a phone the contour band runs edge to edge with no box; the name is in the display face, the counts are figures (climbed, vouches, showed up), and the four tabs are orange-underlined words, on another climber’s profile too; owner picked look B. → [profile-and-settings](docs/features/profile-and-settings.md)
 - **Groups’ top wears Home’s look (2026-12-26)**: the contour band on a phone, and figures (your groups, next event) in place of the opening sentence, beside *+ Create group*; owner picked look B. → [groups](docs/features/groups.md)
 - **A peak list opens on its skyline** (owner, 2026-12-26: "do rest", from the "alive and interactive" mock-ups): the top of a peak list's page draws one peak per summit, dashed until you have stood on it and inked in once you have; a finished list turns green and says so. `src/components/ListSkyline.tsx`. → [logbook-crews-home.md](docs/features/logbook-crews-home.md)
