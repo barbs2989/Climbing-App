@@ -1,3 +1,4 @@
+import FirstFew from "../src/components/FirstFew.tsx";
 // MY LISTED AREAS — the screen where a climber lists themselves as an available partner at the areas
 // they climb (0300). Lazy, like the other sheets: rendered from App behind React.lazy + Suspense, and
 // opened from the Menu's "Listed areas" tile as well as from Partners, Crews and an area page.
@@ -241,14 +242,14 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
             <SL>{"Climbs you’re listed on · " + routeListings.length}</SL>
             <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.5 }}>Climbers who open one of these can find you on its Find tab. {onOpenRouteFind ? tx("Tap a climb to change its dates or note on its Find tab.") : "To change the dates or note, open the climb and go to Find."}</div>
             <SwipeHint text="Swipe left to take yourself off a climb." />
-            {routeListings.map((l) => <SwipeRow key={l.routeId} radius={12} action="remove" onDelete={() => removeRoute(l)}><div style={{ ...card, display: "flex", alignItems: "center", gap: 8, padding: "4px 8px 4px 4px" }}>
+            <FirstFew items={routeListings} first={4} noun="climbs">{(l) => <SwipeRow key={l.routeId} radius={12} action="remove" onDelete={() => removeRoute(l)}><div style={{ ...card, display: "flex", alignItems: "center", gap: 8, padding: "4px 8px 4px 4px" }}>
               <div {...(onOpenRouteFind ? clickable(() => onOpenRouteFind(l.routeId)) : {})} style={{ flex: 1, minWidth: 0, padding: "8px 12px", cursor: onOpenRouteFind ? "pointer" : undefined }}>
                 <span style={{ display: "block", fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{l.name}{l.grade ? <span style={{ fontSize: 12, fontWeight: 700, color: C.textMuted, marginLeft: 8 }}>{l.grade}</span> : null}</span>
                 <span style={{ display: "block", fontSize: 13, color: C.textSub, marginTop: 2 }}>{l.freeTo && l.freeTo < today ? "Dates ended " + fmtDay(l.freeTo) : windowText(l)}</span>
                 {l.note ? <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, fontStyle: "italic", overflowWrap: "anywhere" }}>{l.note}</span> : null}
               </div>
               <button onClick={() => removeRoute(l)} aria-label={"Remove your listing on " + l.name} className={px.className} style={{ ...POP_REMOVE, ...px.style }}>✕</button>
-            </div></SwipeRow>)}
+            </div></SwipeRow>}</FirstFew>
           </div> : null}
           <div aria-hidden="true" style={{ height: 10 }} />
           {/* SUGGESTED FROM YOUR CLIMBS, folded (owner note 2026-11-26: "it is confusing to me what that means. It should also be a
