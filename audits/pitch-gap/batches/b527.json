@@ -1,0 +1,508 @@
+{
+ "bc_mt_arrowsmith_scottish_soup_kitchen": {
+  "area": "bc_mt_arrowsmith",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short, thin step of ice leads to a snow ramp that slants slightly left, then a harder ice step that took stubby screws and a brief mixed traverse. Belay at the foot of the next steep ice, or link this with pitch 2."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the vertical ice for about two body lengths facing right, then dig out a stein pull and traverse carefully left to a short snow section. A tight, awkward squeeze chimney follows, protected with a bulldog and two equalized nuts; above, step left around a bulge and go up snow to a rock belay under the mixed crux."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "A nut and a tricam just off the belay cover the first crux moves, with no protection after that. Climb the tight, slightly overhanging step straight above, after about 8 m traverse back right, then trend rightward and upward through delicate mixed moves onto easier but badly run-out ground. A cornice top-out comes with the last gear about 15 m below; the tree belay is 2 m to the left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112836279"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112836279": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_arrowsmith_scottish_soup_kitchen.txt"
+   },
+   "changed": "Three pitches written; no rappel line, since the text only says to go down a gully.",
+   "pitch_count_found": 3
+  }
+ },
+ "bc_mt_stephen_massey_s": {
+  "area": "bc_mt_stephen",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "The crux ice pitch, with several lines; the sustained vertical one on the left is probably harder. Where the angle eases you can belay, or carry on up more ice to a snowfield, skirt the snow on its left and anchor in good ice. A 70 m rope is needed to do it all in one lead."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easier ice leads to an anchor in a wooded area."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120467577"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120467577": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_stephen_massey_s.txt"
+   },
+   "changed": "Two pitches written of 3 stored; descent_text left out because the descent needs two ropes. Review: two leads as the text divides them; optional belay is not counted.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; using the early optional belay on pitch 1 would make three."
+  }
+ },
+ "bc_nisleheim_east_ridge": {
+  "area": "bc_nisleheim",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "From the ramp, gain the eastern shoulder, move onto the airy north face and take its crack line up to a big ledge."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "Two more pitches go along the wide ridge to the summit, of mostly 3rd class with a few easy 5th class steps."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122991158"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122991158": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_nisleheim_east_ridge.txt"
+   },
+   "changed": "Pitch 1 and a grouped 2-3 written. Review: pitch 1 wording: starts from the ramp.",
+   "pitch_count_found": 3
+  }
+ },
+ "bc_tycho_ledge_agent_of_entropy": {
+  "area": "bc_tycho_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 28,
+    "bolts": 10,
+    "notes": "Slab climbing to a belay ledge; the hard part is the move across to reach the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 34,
+    "bolts": 11,
+    "notes": "A hard spot at the second bolt, then a few more difficult sections separated by good stances and ledges."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11d",
+    "lengthM": 20,
+    "notes": "The steep orange headwall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel from the ring anchors; a 70 m rope is needed to rappel the second pitch.",
+   "descent_text": "Rappel from the bolted ring anchors. A 70 m rope is needed for the drop down the second pitch."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120549702"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120549702": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_tycho_ledge_agent_of_entropy.txt"
+   },
+   "changed": "Three pitches and a short rappel line written.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_3_east_ledges_east_ledge_traverse": {
+  "area": "ca_3_east_ledges",
+  "set": {
+   "descent_text": "One standard way down is the fixed ropes at the eastern end of East Ledges, which begin a little east of a big slung tree."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124735994"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124735994": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_3_east_ledges_east_ledge_traverse.txt"
+   },
+   "changed": "descent_text only. No pitch table: the lower section is one to two pitches of vegetation, so numbering is unclear. No rappel line because the fixed-rope option is an alternative to long rappels. Review: worded as one of the standard descents; long-rappel alternative stays out."
+  }
+ },
+ "ca_big_sleep_insomnia": {
+  "area": "ca_big_sleep",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "ring anchor",
+    "crux": true,
+    "notes": "Begin on the left side of a gray groove, clip two bolts going straight up, then angle up and right across the groove, minding some slick spots, past bolts three and four. Reaching the fifth bolt is the crux; go straight up past a sixth to a ring anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 6,
+    "anchor": "ring anchor",
+    "notes": "Go up and slightly left, linking dimples on darker rock past three bolts, then easier ribs and knobs past three more to a ring anchor."
+   },
+   {
+    "pitch": "3",
+    "notes": "A brief lead with sparse but decent gear goes to another anchor, from which 3rd class terrain leads over to the final lead of Mustache Brigade."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122008900"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122008900": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_big_sleep_insomnia.txt"
+   },
+   "changed": "Three pitches written; no rappel line since the text does not say the descent with one rope reaches. Review: dropped the rappel-from-pitch-2 sentence (one rope reach not clear; two ropes listed).",
+   "pitch_count_found": 3,
+   "other_findings": "Gear list names two 70 m ropes."
+  }
+ },
+ "ca_breeze_way_squeezeway": {
+  "area": "ca_breeze_way",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 24,
+    "notes": "Follow the bolt line, squeezed between Sleeping Giant and Breezeway, to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 24,
+    "notes": "Several bolts and dirt clumps lead to a stubby block that takes a cam at the bottom, then a bolt and the Sleeping Giant rappel anchor. An optional 30 ft extension up a grassy ramp reaches a little cave with an anchor, where pitch 3 starts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 24,
+    "notes": "Face climbing along the bolt line to the top anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Lower from the top to the lower Sleeping Giant rappel anchor. A 35 m rappel from there needs a 70 m rope and only just reaches the ground; otherwise make 2 rappels.",
+   "descent_text": "Climbers can be lowered from the top to Sleeping Giant's lower rappel station. The 35 m rappel from there needs a 70 m rope and only just reaches the ground; with less rope, make two rappels."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125426371"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125426371": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_breeze_way_squeezeway.txt"
+   },
+   "changed": "Three pitches, rappel line and descent written. Review: added the 70 m requirement for the 35 m drop to both descent lines.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_conrad_s_corner": {
+  "area": "ca_upper_boy_scout_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "notes": "Follow the flake crack that arches from left to right to the foot of the main corner, watching for some loose blocks."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 24,
+    "notes": "Go straight up the right-facing corner; protection and moves are good, though the rock is suspect in places."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 24,
+    "notes": "Carry on up the corner to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117802452"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117802452": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_conrad_s_corner.txt"
+   },
+   "changed": "Three pitches written.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_foolish_pleasures": {
+  "area": "ca_stately_pleasure_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short bolted lead starts at the ledge's right side and ends at a belay station."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up over a roof and stop at the ledge above to belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "The last lead trends rightward and upward, ending in a hanging sling belay under a roof."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118992719"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118992719": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_foolish_pleasures.txt"
+   },
+   "changed": "Three leads numbered from running prose. Review: each of the three sentences ends at a stated belay; kept.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_swooped_land_animal": {
+  "area": "ca_swooped",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 29,
+    "notes": "Pass the roof on its right, the hard part, to a bolt just above, then follow ledges and the continuing crack to an anchor on a vertical panel. Take wires and small gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Begin to the anchor's left, gain the crack and keep working leftward toward a little roof. Follow the corner to a large bush, then traverse right, with a move of perhaps 5.9, over ledges to the anchor shared with Rain Shadow. A 60 m rope only just reaches the anchor below, so rappelling Rain Shadow is better."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 24,
+    "bolts": 5,
+    "notes": "Move leftward to the corner and take its crack about 30 ft to the arete, then bolts on the arete lead to a crack and more bolts up to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122686979"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122686979": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_swooped_land_animal.txt"
+   },
+   "changed": "Three pitches written.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_uber": {
+  "area": "ca_hinterland_corridor",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Starting below a small roof, angle right to a left-facing dihedral and finish at a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Follow cracks right of the arete, then angle right to the obvious ramp, ending on a little ledge with an anchor of one bolt plus gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 27,
+    "crux": true,
+    "notes": "Good jams up the main crack to a final rest below steeper rock. Harder jamming reaches the bolt-protected crux, and strenuous hand jams finish at a ledge with an anchor of one bolt plus gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top ledge, move 10 ft left to the rappel anchor of Opticom and make three 90 ft rappels to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118075029"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118075029": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_uber.txt"
+   },
+   "changed": "Three pitches and descent_text written.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_upper_poison_dome_south_face_industrial_civilization": {
+  "area": "ca_upper_poison_dome_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Three bolts protect an overhanging pair of overlaps leading to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Five bolts lead into a corner facing right, with chances to place small cams, to the second two-bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "anchor": "2 bolts",
+    "notes": "Go up and right past five bolts to a two-bolt anchor, clip its left bolt and keep going. Steep, sustained climbing straight up past five more bolts ends at another two-bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122732406"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122732406": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_upper_poison_dome_south_face_industrial_civilization.txt"
+   },
+   "changed": "Three pitches written; the third passes an intermediate anchor. Review: text says to clip the middle anchor and continue, so one lead; kept.",
+   "pitch_count_found": 3
+  }
+ },
+ "co_5_8_chimney_choss_garden": {
+  "area": "co_turret_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 49,
+    "notes": "Climb mossy cracks with reasonable protection for about 60 ft into the main chimney. A #3 Camalot in doubtful rock protects the hardest chimney moves below a chockstone, where gear is good; pass a second, bigger chockstone on the left then easy scrambling in a gently angled chimney leads to the belay. The rock is very poor throughout."
+   },
+   {
+    "pitch": "2",
+    "grade": "4th class",
+    "notes": "Untie, follow a corridor southward and tunnel leftward to the rock's eastern side. A rightward scramble gains a plateau facing the two summit blocks. Belay with a long sling around a large knob."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Downclimb to the notch, stride over the gap and mantle a large loose flake, then pick a careful way up further rotten flakes onto the top. It is effectively unprotected, about 60 to 70 ft."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106185176"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106185176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_5_8_chimney_choss_garden.txt"
+   },
+   "changed": "Three pitches and the one-rope sentence written; descent_text left out because the rappel is 160 ft. Review: flake described as loose; middle lead kept as pitch 2 (ends at a stated belay, final pitch follows, count matches).",
+   "pitch_count_found": 3
+  }
+ },
+ "co_across_from_cenotaph_aka_sea_of_tranquility_weekend_obscurity": {
+  "area": "co_across_from_cenotaph_aka_sea_of_tranquility",
+  "set": {
+   "rappels": "None. Scramble off to the right and get down to the right-hand side of the main slab.",
+   "descent_text": "From the top, head rightward and scramble down beside the main slab on its right."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122463237"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122463237": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_across_from_cenotaph_aka_sea_of_tranquility_weekend_obscurity.txt"
+   },
+   "changed": "Two pitches, rappel line and descent written. Review: pitch table removed (stored 3 pitches; where the second lead ends is not stated); descent lines kept.",
+   "other_findings": "Stored 3 pitches; the text divides the climb into two."
+  }
+ },
+ "co_andrews_creek_the_gash_wham_couloir": {
+  "area": "co_andrews_creek_the_gash",
+  "set": {
+   "rappels": "None. Walk east to a south-facing slope with trees near its top, follow them down toward Andrews Creek, then bend right to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106354242"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106354242": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_andrews_creek_the_gash_wham_couloir.txt"
+   },
+   "changed": "Rappel line only; only the first pitch is divided out in the text, so no table."
+  }
+ },
+ "co_full_metal_jacket": {
+  "area": "co_arrowhead",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "notes": "Two options from Ledge 1. On the right, a crack and slot lead through a short squeeze into the main crack, with fist and hand jams to a stance behind the pinnacle called the Bullet. On the left, climb the wide crack of Inside East Buttress, then trend rightward to finish atop the Bullet."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Stay with the crack, largely hand jamming, until it becomes an overhanging offwidth up to 12 inches, which is the crux. Stemming and jamming gain a stance on the right where you can belay, or finish up a last 5.9 hand crack to Ledge 2; then relocate the belay into a slot under the obvious left-facing dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "notes": "Stem up through the slot and continue up the dihedral with jams and stemming, finishing on Ledge 3, close to the buttress top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "To get down without rappelling, cross the top of the East Buttress going north and west, then scramble until you meet the South Ramp."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106024339"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106024339": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_full_metal_jacket.txt"
+   },
+   "changed": "Three pitches (two options for the first) and descent_text written. Review: rappel removed from descent_text (one-rope reach from the Ledge 2 anchor not clear); walk-off only.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored rappels line may need two ropes: anchors are stated only at Ledges 2 and 3, and the lower two pitches total 180 ft."
+  }
+ },
+ "skip_reasons": {
+  "bc_tottering_pillar_born_to_be_wild_extended": "first pitch is another route and the upper pitches are not described",
+  "ca_parker_bluff_antithesis": "only the first of 3 pitches described; no descent",
+  "ca_the_slack_to_west_buttress_la_escuela_aid": "no per-pitch text",
+  "ca_west_face_17_crotch_rocket_joy_ride": "no per-pitch text",
+  "co_long_s_peak_mt_meeker_cirque_north_chimney": "no per-pitch text; descent already stored",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_lazy_is_as_lazy_does": "stored table already covers both described pitches; no descent in text",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_crag": "text is three separate single-pitch climbs; no descent stated",
+  "ca_5_manure_pile_buttress_aka_ranger_rock_easy_wind": "text numbers the leads from a traverse part-way up, after an opening Nutcracker pitch; no descent",
+  "ca_ham_sandwich": "route described as erased (bolts smashed or removed); second lead may not end at the top; no descent"
+ }
+}

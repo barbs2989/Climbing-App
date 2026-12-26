@@ -5,7 +5,7 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-const CTX = path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext/ctx");
+const CTX = path.join(process.env.PITCH_TEXT_DIR || path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext"), "ctx");
 const RESTORE = process.argv.includes("--restore");
 const KEYS = ["grade", "lengthM", "bolts", "anchor"];
 for (const f of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {

@@ -1,0 +1,63 @@
+{
+ "nv_aeolian_wall_the_wind_god_tower": {
+  "area": "nv_aeolian_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-5",
+    "notes": "Begin with the first five pitches of Woman of Mountain Dreams, then split off."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9+",
+    "lengthM": 43,
+    "notes": "From the bolted anchor on Woman of Mountain Dreams, angle up and right in a big left-facing corner to a ledge under a varnished slot."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9+",
+    "notes": "A flare leads to a fine crack and the top of the tower. The lead is 100 ft or more."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10a",
+    "lengthM": 46,
+    "notes": "Face climb leftward to a crack at the far left side of the tower and belay at a fair stance near its top."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.10a",
+    "lengthM": 46,
+    "notes": "Move right to another small crack and follow it into the bigger one on the right. Continue to a chimney hole and belay at a fair stance just above."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.9+",
+    "lengthM": 46,
+    "notes": "Go up the wide crack past a roof to a big bush, move right and scramble the easy face to a loose corner that reaches a ledge on the north side; belaying there or just below is awkward. Then rappel 80 ft off a nut to a ledge on the north face."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.10",
+    "lengthM": 46,
+    "notes": "A superb hand crack on the north face, with some brushy scrambling after it to the tower top. Afterwards scramble down to climber's left to a smaller tower under the headwall."
+   },
+   {
+    "pitch": "12-13",
+    "grade": "5.10",
+    "notes": "Finish with the last two pitches of Salami, about 400 ft together."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200805158"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200805158": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_aeolian_wall_the_wind_god_tower.txt"
+   },
+   "changed": "Entries for the shared start and pitches 6 to 13; mid-route rappel noted in pitch 10. No top descent is given. Review: WOMD kept: it is the neighbouring route's name as an abbreviation, not shouting. Final review: the neighbouring route is named in full.",
+   "pitch_count_found": 13
+  }
+ }
+}

@@ -6,7 +6,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { requireServiceKey, selectAllIn } from "../../scripts/lib/supabase-env.mjs";
-const CTX = path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext/ctx");
+const CTX = path.join(process.env.PITCH_TEXT_DIR || path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext"), "ctx");
 const key = requireServiceKey();
 const blank = (v) => v == null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
 for (const f of process.argv.slice(2)) {
