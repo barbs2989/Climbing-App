@@ -33,8 +33,8 @@ export default function RappelRow({r}: RappelRowProps){
   const more=!!(r.station||_haz.length||r.pull||r.notes);
   const len=r.lengthM!=null?uLen(r.lengthM):"—";
   const label="Rappel "+r._n+", "+len+(r.anchor?", "+r.anchor:"")+(_haz.length?", "+_haz.length+(_haz.length===1?" hazard":" hazards"):"");
-  return <div style={{border:"1px solid "+(open&&more?C.red+"55":C.border),borderRadius:12,marginBottom:8,overflow:"hidden"}}>
-    <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} aria-label={more?((open?"Hide":"Show")+" detail for "+label):undefined} style={{minHeight:44,boxSizing:"border-box",display:"flex",gap:12,padding:"8px 12px",alignItems:"center",cursor:more?"pointer":"default"}}>
+  return <div style={{borderBottom:"1px solid "+(open&&more?C.red+"55":C.borderLight)}}>
+    <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} aria-label={more?((open?"Hide":"Show")+" detail for "+label):undefined} style={{minHeight:44,boxSizing:"border-box",display:"flex",gap:12,padding:"8px 0",alignItems:"center",cursor:more?"pointer":"default"}}>
       <div style={{width:26,height:26,borderRadius:8,background:C.surface,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:12,fontWeight:700,color:C.textSub}}>{"R"+r._n}</div>
       <div style={{flex:1,minWidth:0}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}><span style={{fontSize:13,fontWeight:700,color:C.red,flexShrink:0,whiteSpace:"nowrap"}}>{len}</span><span style={{fontSize:12,fontWeight:600,color:/bolt/i.test(r.anchor||"")?C.green:C.blue,textAlign:"right",minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{r.anchor||"—"}</span></div>

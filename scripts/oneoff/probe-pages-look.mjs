@@ -180,7 +180,7 @@ try {
   await pop("area-warning", areaPg, /Raise a warning|Raise an access/);
   await pop("wall-order", areaPg, /Add the wall order|Suggest a different order/);
   await pop("add-area", wash, /Add an area to Washington/);
-  await pop("area-tree", wash, /Area tree of/);
+  await pop("area-tree", wash, /^Area tree/);
   await pop("new-list", () => bar("Logbook"), /Create custom list/);
   await pop("share-list", () => bar("Logbook"), /^Share Index weekend|^Share…/);
   await pop("challenges-all", () => bar("Logbook"), /^Challenges/, /Browse all/);
@@ -202,10 +202,10 @@ try {
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.includes("wide")) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
-    await wide("home", () => go("")); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
-    await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Profile$/); });
-    await wide("settings", async () => { await go(""); await tap(/menu/i); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/menu/i); await tap(/^Settings/); await tap(/^Privacy & safety/); });
-    await wide("edit-profile", async () => { await go(""); await tap(/^Profile$/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
+    await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
+    await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); });
+    await wide("settings", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/^Climbs$/); await tap(/Manage areas/); });
+    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
     await page.setViewportSize({ width: 390, height: 844 });
   }
   await ctx.close();

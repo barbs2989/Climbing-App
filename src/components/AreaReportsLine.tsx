@@ -32,7 +32,7 @@ export default function AreaReportsLine({ area, onJump, C }: AreaReportsLineProp
   const sub = haz ? "Hazards in the last " + RECENT_DAYS + " days: " + tags.slice(0, 3).map(t => t[0]).join(", ") + (tags.length > 3 ? " and " + (tags.length - 3) + " more" : "")
     : newest ? "Newest: " + shortDate(newest) : "";
   return (
-    <button onClick={onJump} style={{ width: "100%", minHeight: 52, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, marginBottom: 12, padding: "8px 16px", borderRadius: 12, border: "1px solid " + (haz ? C.red + "55" : C.border), background: haz ? C.redBg : C.card, color: C.text, textAlign: "left", cursor: "pointer" }}>
+    <button onClick={onJump} style={{ width: "100%", minHeight: 52, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, marginBottom: 12, padding: "8px 16px", borderRadius: 12, border: "1px solid " + (haz ? C.red + "55" : "transparent"), background: haz ? C.redBg : C.card, color: C.text, textAlign: "left", cursor: "pointer" }}>
       {haz ? <span aria-hidden="true" style={{ display: "flex", flexShrink: 0, color: C.red }}><ActionIcon name="alert" size={17} color="currentColor" /></span> : null}
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "block", fontSize: 14, fontWeight: 700, lineHeight: 1.35 }}>{all ? "All reports from this area" : "Hazards reported in this area"}</span>

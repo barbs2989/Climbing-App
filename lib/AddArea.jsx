@@ -68,7 +68,7 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color:C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ minHeight: 0, padding: 16, overflowY: "auto", overscrollBehavior: "contain", flex: 1 }}>
         <MyContributionStandingNotice />
-        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>{"A new crag, peak or area inside "}<b>{p.name || "this area"}</b>{". It’s checked before it shows on the page."}</div>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55,    padding: "12px 0 16px", marginBottom: 16,borderBottom:"1px solid "+C.borderLight }}>{"A new crag, peak or area inside "}<b>{p.name || "this area"}</b>{". It’s checked before it shows on the page."}</div>
 
         <div style={{ marginBottom: 16 }}>
           <div style={lbl}>Name</div>

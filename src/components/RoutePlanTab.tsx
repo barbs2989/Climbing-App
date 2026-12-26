@@ -265,7 +265,7 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
      account and never in place of its headline count. Shown even where the catalog says
      there are no rappels: a party that rapped is evidence the catalog should hear. */
   const crep=rappelReportsOf(condActivity||activity);
-  const crepCard=crep?<div style={{background:C.card,borderRadius:12,padding:"12px 12px",border:`1px solid ${C.border}`,marginTop:8}}><div style={{...SUB_LABEL,marginBottom:4}}>{"CLIMBERS REPORTED · "+crep.n+(crep.n===1?" report":" reports")}</div><div style={{fontSize:13,color:C.text,lineHeight:1.6}}>{[(crep.min===crep.max?crep.min:((crep.count as NonNullable<typeof crep.count>).value+" most often ("+crep.min+"–"+crep.max+")"))+" rappel"+(crep.min===crep.max&&crep.min===1?"":"s"),crep.longestM?"longest "+uLenN(crep.longestM)+" "+uLenUnit():null,crep.rope?crep.rope.value+(crep.rope.n>1?" ("+crep.rope.n+")":""):null].filter(Boolean).join(" · ")}</div>{crep.latest?<div style={{fontSize:12,color:isRecent(crep.latest)?C.textMuted:C.amber,marginTop:3}}>{"latest "+ago(crep.latest)}</div>:null}</div>:null;
+  const crepCard=crep?<div style={{background:C.card,borderRadius:12,padding:"12px 12px",marginTop:8}}><div style={{...SUB_LABEL,marginBottom:4}}>{"CLIMBERS REPORTED · "+crep.n+(crep.n===1?" report":" reports")}</div><div style={{fontSize:13,color:C.text,lineHeight:1.6}}>{[(crep.min===crep.max?crep.min:((crep.count as NonNullable<typeof crep.count>).value+" most often ("+crep.min+"–"+crep.max+")"))+" rappel"+(crep.min===crep.max&&crep.min===1?"":"s"),crep.longestM?"longest "+uLenN(crep.longestM)+" "+uLenUnit():null,crep.rope?crep.rope.value+(crep.rope.n>1?" ("+crep.rope.n+")":""):null].filter(Boolean).join(" · ")}</div>{crep.latest?<div style={{fontSize:12,color:isRecent(crep.latest)?C.textMuted:C.amber,marginTop:3}}>{"latest "+ago(crep.latest)}</div>:null}</div>:null;
   if(rappelsAreNone(route))return crepCard?<div style={{marginBottom:ROUTE_GAP}}><SL>RAPPELS</SL>{crepCard}</div>:null;
   const hasTable=!!(route.rappelDetail&&route.rappelDetail.length);
   const note=rappelNoteText(route);
@@ -284,7 +284,7 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
       <SL action={<EditIconButton onClick={openEdit} title="Edit rappel information"/>}>{"RAPPELS"+(heading?" · "+heading:"")}</SL>
       <div style={{background:C.card,borderRadius:12,padding:"12px 12px",border:`1px solid ${C.border}`}}><div style={{fontSize:13,color:C.textSub,lineHeight:1.7}}>{prose||"No per-rappel breakdown on file yet. The anchors, individual lengths and rope requirement are unrecorded."}</div></div>
     </>}
-    {(hasTable&&note)?<div style={{background:C.card,borderRadius:12,padding:"12px 12px",border:`1px solid ${C.border}`,marginTop:ROUTE_GAP}}><div style={{fontSize:13,color:C.textSub,lineHeight:1.7}}>{note}</div></div>:null}
+    {(hasTable&&note)?<div style={{background:C.card,borderRadius:12,padding:"12px 12px",marginTop:ROUTE_GAP}}><div style={{fontSize:13,color:C.textSub,lineHeight:1.7}}>{note}</div></div>:null}
     {crepCard}
   </div>;
 })()}</>;
