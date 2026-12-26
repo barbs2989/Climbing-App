@@ -2074,7 +2074,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   filed second, no exit trailhead, Dome Peak typed Landmark so no summit pin). Its Dome Peak pin was RIGHT
   (8,913 ft of ground; Wikipedia's coordinate stands on 8,800).
 
-- **`check:map-kit`** (2026-12-25, the maps audit). Four faults the maps shared, each read off the source of every file that
+- **`check:map-kit`** (2026-12-25, the maps audit). Five faults the maps shared, each read off the source of every file that
   loads Leaflet or MapLibre, so a new map is covered the day it is added:
   1. **A read cached under a rounded box must ask for that box** (`snapBox`, `lib/geo.js`). `useNearbyAreas` and the four Fire map
      reads keyed on 0.01 degrees and read the exact view. At zoom 16 a phone's view is 0.004 degrees tall, so two views side by
@@ -2082,6 +2082,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   2. A full-screen map pads with `FULL_PAD` (or the safe-area insets), never a flat 12px, which sits under a phone's status bar.
   3. `bindTooltip` draws HTML, so its text goes through `tipText`.
   4. `loadLeaflet` removes a script tag that failed and tries again; it used to answer "failed" for the rest of the session.
+  5. **A MapLibre pin sets no inline `position` and is never faded** (2026-12-25, owner note: "The 3d map doesn't always show
+     all the areas"). `Route3DView` gave each pin `position: relative` so its name could hang under it (#4552). That overrides
+     `.maplibregl-marker { position: absolute }`: every pin went back into the page's flow, 24px below the one before, and a map
+     of 612 areas showed about 15. Nothing failed and no check mounts the 3D view, so it stood eight days. The rule reads the
+     element handed to `new ml.Marker({ element })` and fails on `el.style.position =` or a `position:` in its `cssText`; and
+     every Marker must pass `opacityWhenCovered`, because MapLibre draws a pin it judges covered by the ground at 20%
+     (measured: 531 of 740 pins after one pan). **Cannot see:** a class or a parent's rule that moves the pin, or whether
+     the areas on screen have pins at all: `scripts/oneoff/probe-3d-areas.mjs` (no database) opens the 3D area map, moves it
+     seven ways and counts pins out of place, faded, and areas on the near ground with no pin.
   **Cannot see:** whether a map renders. `scripts/oneoff/probe-maps-audit.mjs near|fail|route` walks a running app for that.
   `useNearbyPeaks` and `useBackupPeakAreas` still key on a rounded box over an exact read, on purpose: their boxes are
   fixed round an area and tens of miles wide, so a rounded edge changes nothing.

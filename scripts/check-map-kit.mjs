@@ -36,5 +36,19 @@ for (const f of maps) {
 // 3. One failed download does not end every map until a reload.
 const kit = read("lib/mapKit.jsx"), ll = kit.slice(kit.indexOf("export function loadLeaflet"), kit.indexOf("export const tipText"));
 ok(/dataset\.state !== "loading"/.test(ll) && /old\.remove\(\)/.test(ll), "loadLeaflet tries again after a failed load");
+// 4. A MapLibre pin keeps the position MapLibre gives it, and is never faded out. `.maplibregl-marker` is absolute; an
+//    inline `position` on the pin (2026-12-17 to 12-25: "relative", for the name under it) put every pin in the page's
+//    flow, 24px below the one before, so a map of 600 areas showed a dozen. And MapLibre draws a pin it judges covered by
+//    the ground at 20% unless told otherwise.
+for (const f of files.filter((x) => /new ml\.Marker\(|maplibregl\.Marker\(/.test(read(x)))) {
+  const src = read(f);
+  const els = [...src.matchAll(/Marker\(\{\s*element:\s*(\w+)/g)].map((m) => m[1]);
+  ok(els.length > 0, f + ": its MapLibre pins are found (new ml.Marker({ element: ... }))");
+  for (const el of new Set(els)) {
+    const css = [...src.matchAll(new RegExp("\\b" + el + "\\.style\\.cssText\\s*\\+?=\\s*([^\\n]*)", "g"))].map((m) => m[1]).join(" ");
+    ok(!new RegExp("\\b" + el + "\\.style\\.position\\s*=").test(src) && !/(^|[";\s])position\s*:/.test(css), f + ": the pin `" + el + "` sets no inline position (MapLibre positions it)");
+  }
+  ok(!/Marker\(\{(?![^}]*opacityWhenCovered)[^}]*\}/.test(src), f + ": every pin is drawn in full behind terrain (opacityWhenCovered)");
+}
 if (bad) { console.error("\ncheck:map-kit: " + bad + " failure(s)"); process.exit(1); }
 console.log("\ncheck:map-kit ok");
