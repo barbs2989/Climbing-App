@@ -30,7 +30,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { scoreForecast, WEIGHTS, CRAG_SCORE_DISCIPLINES, aspectBearing, sunPosition, starsLabel, frictionOf, aqiCategory, seepRisk, WET_BANDS, DRY_RATE, mergeMeasuredRain, monthFit, TEMP_BANDS } from "../lib/conditionsScore.js";
+import { localFn, localDayStart, scoreForecast, WEIGHTS, CRAG_SCORE_DISCIPLINES, aspectBearing, sunPosition, starsLabel, frictionOf, aqiCategory, seepRisk, WET_BANDS, DRY_RATE, mergeMeasuredRain, monthFit, TEMP_BANDS } from "../lib/conditionsScore.js";
 import { routeRock, rockName, DRY_HOURS } from "../lib/rockType.js";
 import { readAppFile } from "./lib/guard-sources.mjs";
 
@@ -595,6 +595,16 @@ console.log("check:conditions-score");
   const sm = fs.readFileSync(path.join(ROOT, "lib/ShadeMap.jsx"), "utf8");
   if (/IntersectionObserver/.test(sm) && /Couldn’t load the terrain/.test(sm) && /aria-label="Time of day for the shade"/.test(sm)) ok("the shade map loads only near the screen, and says when it failed");
   else fail("the shade map lost its lazy load, its failure state or its slider's name");
+  // Owner, 2026-12-25: the slider stopped at sunset (4:39 PM in December) and read as cut short. It runs the whole local day.
+  if (/<input type="range" min=\{from\} max=\{to\}/.test(sm) && /localDayStart\(local, dayKey, rise\)/.test(sm) && /local=\{score\.local\}/.test(card) && /local=\{function \(u\) \{ return localAt\(fc, u \/ 1000\); \}\}/.test(fs.readFileSync(path.join(ROOT, "src/components/SunShadeSection.tsx"), "utf8"))) ok("the shade map's slider runs midnight to midnight at the crag, on crag and alpine routes");
+  else fail("the shade map's slider no longer runs the whole day: it must go from local midnight to the next (min={from} max={to}), and both cards must hand it local");
+  {
+    const lf = localFn("America/Los_Angeles", -8 * 3600e3), iso = (d, g) => new Date(localDayStart(lf, d, Date.parse(g))).toISOString();
+    const got = [iso("2026-12-25", "2026-12-25T15:55:00Z"), iso("2026-03-09", "2026-03-08T14:30:00Z"), iso("2026-11-01", "2026-11-01T14:40:00Z"), iso("2026-11-02", "2026-11-02T14:40:00Z")];
+    const want = ["2026-12-25T08:00:00.000Z", "2026-03-09T07:00:00.000Z", "2026-11-01T07:00:00.000Z", "2026-11-02T08:00:00.000Z"];
+    if (got.join() === want.join()) ok("a local day's midnight is found on both sides of a clock change (a 23 and a 25 hour day)");
+    else fail("localDayStart found the wrong midnight: " + got.join(" ") + " (want " + want.join(" ") + ")");
+  }
   // The score reads route.aspect, then the crag's areas.aspect. The ASPECT & SUN card must read the same two, or a crag whose
   // wall facing came from the area says "No aspect recorded" directly under a score that used one.
   const sunPanel = fs.readFileSync(path.join(ROOT, "src/components/AspectSunPanel.tsx"), "utf8");
