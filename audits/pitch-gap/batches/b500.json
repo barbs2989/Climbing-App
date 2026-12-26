@@ -1,0 +1,76 @@
+{
+  "wy_table_mountain_east_face_south_buttress": {
+    "area": "wy_table_mountain",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.5",
+        "lengthM": 30,
+        "notes": "Start in broken, featureless rock and aim for a clear corner that angles right and holds some plants in its crack. Where the ground steepens and gets harder, anchor to a tree just left of the corner, outside it."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.6",
+        "lengthM": 50,
+        "notes": "Stay with the right-slanting weakness for almost a whole rope of hard-working chimneys, stems and squeezes. Gear gets sparse in places but is mostly sufficient. The belay is a big ledge below three clumps of trees."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.1",
+        "lengthM": 20,
+        "notes": "Short and blocky: pass to the left of a big boulder and stop on another spacious ledge that has a tree."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.9+",
+        "lengthM": 35,
+        "crux": true,
+        "notes": "Relocate to the left end of the ledge, then head up easy 5.7 to the big left-facing corner and off-width. The original line takes the corner crack at once as a squeeze; a 5.7+ alternative goes left of it, up parallel cracks beside large blocks that sound hollow but seem solid. A little shelf offers a breather and a spot for hauling packs. From there fight up the steep crux off-width past a roof and an old ring piton, using a face crack or flake too. After another rest, one last bulge (thin hands or wide crack) leads to a grassy ledge; protection is plentiful on clean rock."
+      },
+      {
+        "pitch": "5",
+        "notes": "A short pitch with two options. The clean low-angle crack directly left of the belay climbs up and hard left, with tricky balance on shallow jams at about 5.8. The easier 5.5 way starts from the far left end of the ledge, where there may be a fixed piton, and goes up and right on easy ground to the top of that crack. A stubby, block-filled chimney then gains a ledge with adequate belay spots; this can likely be linked with the next pitch."
+      },
+      {
+        "pitch": "6",
+        "notes": "Very short, bouldery step to a huge ledge holding a detached flake the size of a house. Either make a 4 m layback up a flake in coarse orange rock (5.8+) or look to the left for a 5.6 ramp to the same ledge."
+      },
+      {
+        "pitch": "7",
+        "notes": "A sideways, ungraded pitch to reach the south side of the giant flake without tackling the steep rock above. One option is to go behind the flake to a fixed piton and belay a down-climb around it, though that way is not obvious. The other is to lower a rope length, passing outside the flake, over lichen-covered rock of about 5.5, then continue roughly 10 m farther south along the same ledge. Locate the next corner before building the anchor."
+      },
+      {
+        "pitch": "8",
+        "grade": "5.7+",
+        "lengthM": 45,
+        "notes": "Set up toward the ledge's left end, a bit short of the edge. Easier ground leads into a long right-facing corner barely right of the ridge crest and trends gently rightward. Follow it through a small roof with good jams and then a chimney to a roomy, boulder-strewn ledge. Expect some dirt on otherwise sound rock."
+      },
+      {
+        "pitch": "9",
+        "grade": "5.7+",
+        "lengthM": 55,
+        "notes": "A nearly rope-length lead up a huge left-facing corner system, with easy face moves alongside it. Some loose blocks sit at the entrance and can be dodged. Near the top, step out left onto easy face climbing to reach the summit ridge."
+      },
+      {
+        "pitch": "10",
+        "grade": "5.8",
+        "lengthM": 40,
+        "notes": "Here the route meets Heartbreak Ridge. Stay on the crest: climb a 4 m chimney on its east edge, capped by an overhanging chockstone, run the rope about 10 m up very easy slabs, then take a short 5.7 face, where the well-protected option is a tidy corner facing right, close to the ridge top. Be gentle with detached blocks, and finish over third-class boulders onto the ridge."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/126433765"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126433765": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_table_mountain_east_face_south_buttress.txt"
+      },
+      "changed": "Wrote pitches 1-10. No grade on 5 and 6 (two variations each, given in notes) or 7 (ungraded). No length on 5-7. 4th class summit scramble after pitch 10 left out of the table. No rappel table: descent is a walk-off.",
+      "pitch_count_found": 10,
+      "other_findings": "After the 10th pitch there is a 4th class summit scramble to the west, then walking to the summit pyramid, not counted as a pitch. Descent is by trail (Face or Huckleberry Trail to Teton Canyon); stored descent_text is empty."
+    }
+  },
+  "skip_reasons": {}
+}
