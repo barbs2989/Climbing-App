@@ -58,6 +58,19 @@ room for side-panel ads later. The phone app keeps its own look.
     page (a vouch, a content report, an appeal, editing your topo line, a profile over a group or event) leave it
     open, which also keeps its scroll; a page that has to reopen opens at its top. Not covered: an area page opened
     from an event's place, and lists held in a component's own state (a photo viewer's *Open climb*).
+  - **Only Home keeps the four icons; off Home the phone's bar is Back, a centred title and the Menu** (owner
+    2026-12-25: "Let's only leave all of the top right icon buttons on the Home Screen ... I don't like how it changes
+    when you are on route pages ... have the name of the route and its area centered ... make the menu icon bigger").
+    This REVERSES the 2026-12-16 choice below to keep all five on route pages. `_slim` in `ClimbMatch.jsx`
+    (`!wide&&tab!=="today"`): Saved, Notifications, Calendar and Messages are not drawn; the Back arrow sits in a 44px
+    slot at the left (drawn even with no Back) and the Menu, 44px with a 26px icon and no box, at the right, so the
+    title between them is centred on the screen. On a route or area page the title is the name with its area under it
+    (`_rtHead`, fitted as before); on every other screen it is the small ClimbMatch mark. The bar is 52px on all of
+    them, so it no longer changes shape between screens. The Menu button counts new notifications plus unread
+    messages there (`_menuBtn(n)`; its name becomes "Menu, 3 new"), and on a phone the Menu's first group,
+    *Inbox & plans*, holds Notifications, Messages, Calendar and Objectives with the counts their icons carry on Home,
+    opened by the same handlers (`openAllNotifs`, `_openMsgs`, `_openCal`, `_openSaved`). Home's bar and the
+    website's header are unchanged. Probe, no database: `node scripts/oneoff/probe-slim-top-bar.mjs`.
   - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
     specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
     right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
