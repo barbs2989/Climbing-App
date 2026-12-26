@@ -1,0 +1,321 @@
+{
+ "mt_reynolds_mountain_southwestern_talus_slope": {
+  "area": "mt_reynolds_mountain",
+  "set": {
+   "gain_ft": 2500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/montana/hiking/hike-reynolds-mountain-glacier-np",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,500 ft gain from Logan Pass to summit, around the south side"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/southwestern-talus-slope-route/221032",
+    "https://www.theoutbound.com/montana/hiking/hike-reynolds-mountain-glacier-np"
+   ],
+   "confidence": "medium",
+   "notes": "Logan Pass. Doubt answered: the figure is from the page for the route of this exact name and a second publisher agrees; it is our 5.9+ grade that looks wrong."
+  }
+ },
+ "nh_mount_monadnock_white_cross_trail": {
+  "area": "nh_mount_monadnock",
+  "set": {
+   "gain_ft": 1800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/hiking/hike-the-white-dot-white-cross-loop-at-mount-monadnock",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,686 ft, White Dot / White Cross loop from park headquarters"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/white-cross-trail/167816",
+    "https://www.theoutbound.com/new-hampshire/hiking/hike-the-white-dot-white-cross-loop-at-mount-monadnock",
+    "https://www.onxmaps.com/hiking/d7861mvvd6lm/mount-monadnock-white-dot-white-cross-loop"
+   ],
+   "confidence": "medium",
+   "notes": "Park headquarters. Doubt answered: a second publisher naming headquarters is within 7% (onX gives 1,843 ft for the same loop)."
+  }
+ },
+ "or_middle_sister_north_ridge_hayden_glacier": {
+  "area": "or_middle_sister",
+  "set": {
+   "gain_ft": 5000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier",
+      "retrieved_at": "2026-12-25",
+      "fact": "5k feet of gain, about 7 miles one way, Pole Creek Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier"
+   ],
+   "confidence": "medium",
+   "notes": "Pole Creek trailhead. Doubt answered: the page was reopened and its text states the 5k ft gain."
+  }
+ },
+ "or_south_ridge_2": {
+  "area": "or_mt_jefferson",
+  "set": {
+   "gain_ft": 7800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7800,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,400 ft gain, SW ridge standard route, Pamelia Lake Trailhead"
+     },
+     {
+      "url": "https://www.theoutbound.com/oregon/hiking/hike-up-the-south-slopes-of-mount-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,400 ft gain, south slopes from Pamelia Lake Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/south-ridge/155790",
+    "https://fastestknowntime.com/route/mt-jefferson",
+    "https://www.theoutbound.com/oregon/hiking/hike-up-the-south-slopes-of-mount-jefferson",
+    "https://www.mountainproject.com/route/111622435/south-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Pamelia Lake trailhead (Mountain Project also starts there). Doubt answered: other publishers agree within 5%; Mountain Project's 4,500 ft is not labelled as gain."
+  }
+ },
+ "or_north_sister_2_thayer_glacier_headwall": {
+  "area": "or_north_sister",
+  "set": {
+   "gain_ft": 5000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,000+ ft to North Sister summit, Pole Creek (5,290 ft) or Obsidian trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+    "https://pathprojects.com/blogs/news/new-article-running-volcanic-peaks-with-kyle-long",
+    "https://www.mountainproject.com/route/111939240/thayer-glacier-headwall"
+   ],
+   "confidence": "medium",
+   "notes": "Pole Creek. Doubt answered: two publishers give North Sister's own summit gain from Pole Creek and the route page starts there and tops out. The earlier North Ridge figure was for Middle Sister and is dropped."
+  }
+ },
+ "or_north_sister_southeast_ridge": {
+  "area": "or_north_sister",
+  "set": {
+   "gain_ft": 5000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,000+ ft to North Sister summit, Pole Creek (5,290 ft) or Obsidian trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+    "https://pathprojects.com/blogs/news/new-article-running-volcanic-peaks-with-kyle-long",
+    "http://traditionalmountaineering.org/Trip_NoSister_SE_Ridge.html",
+    "https://www.snwburd.com/bob/trip_reports/north_sister_2.html"
+   ],
+   "confidence": "medium",
+   "notes": "Pole Creek. Doubt answered: two publishers give the summit gain from Pole Creek and two reports show this ridge starting there and summiting. The earlier North Ridge figure was for Middle Sister and is dropped."
+  }
+ },
+ "wa_ingalls_peak_friends_in_high_places": {
+  "area": "wa_ingalls_peak",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft gain, road-end trailhead to 7,662 ft summit"
+     },
+     {
+      "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft total, Esmeralda Trailhead, South Ridge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+    "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+    "https://www.mountainproject.com/route/126665510/friends-in-high-places"
+   ],
+   "confidence": "high",
+   "notes": "Esmeralda trailhead. Doubt answered: the route page says the line continues to the summit."
+  }
+ },
+ "wa_mount_adams_northwest_ridge": {
+  "area": "wa_mount_adams",
+  "set": {
+   "gain_ft": 7800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/washington/backpacking/climb-mount-adams-north-cleaver-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7,800 ft gain, Killen Creek TH to summit (North Cleaver)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/washington/backpacking/climb-mount-adams-north-cleaver-route",
+    "https://www.mountainwerks.org/cma/2026/adams.html",
+    "https://www.mountainproject.com/route/119565020/north-ridge-west-face",
+    "https://www.mountainproject.com/route/107223000/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Killen Creek. Doubt answered: two publishers give the summit gain from Killen Creek and Mountain Project ties this line to that approach and summit. Mountainwerks' narrative also mentions 6,300 ft, contradicting its own header."
+  }
+ },
+ "wa_mount_baker_boulder_park_cleaver": {
+  "area": "wa_mount_baker",
+  "set": {
+   "dist_km": 10.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.48,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://nextadventure.net/blogs/blog/trip-report-mount-baker",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.51 mi to summit from Boulder Ridge trailhead = 10.48 km"
+     },
+     {
+      "url": "https://trailcatjim.com/mount-baker-via-boulder-park-cleaver-boulder-glacier-2001/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 13 mi round trip, Boulder/Park Cleaver, summit = 6.5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://nextadventure.net/blogs/blog/trip-report-mount-baker",
+    "https://trailcatjim.com/mount-baker-via-boulder-park-cleaver-boulder-glacier-2001/",
+    "http://ericsbasecamp.net/trips/Boulder-Park/Boulder-Park.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Boulder Ridge trailhead. Doubt answered: an independent Boulder/Park Cleaver report agrees; a third (ericsbasecamp, about 16 mi round trip) is higher. The SummitPost report held earlier carries the same 6.51 and is not counted separately."
+  }
+ },
+ "wa_mount_ellinor_southeast_chute": {
+  "area": "wa_mount_ellinor",
+  "set": {
+   "gain_ft": 3300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.wta.org/go-hiking/hikes/mount-ellinor",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,300 ft gain, lower trailhead (2,600 ft), 6.2 mi round trip, winter route"
+     },
+     {
+      "url": "https://www.komoot.com/highlight/6304697",
+      "retrieved_at": "2026-12-25",
+      "fact": "lower trailhead about 3,300 ft, 6.6 mi round trip, winter snow chute"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/mount-ellinor",
+    "https://www.komoot.com/highlight/6304697"
+   ],
+   "confidence": "medium",
+   "notes": "Lower Trailhead. Doubt answered: the chute is the snow-season line, when our approach text sends parties to the lower lot, and it matches our stored 4.99 km (3.1 mi)."
+  }
+ }
+}
