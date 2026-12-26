@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import OverlaySkeleton from "./OverlaySkeleton.tsx";
-import { C, MOUNTAINS, pubFirst, ME } from "../../ClimbMatchCore.jsx";
+import { C, MOUNTAINS, pubFirst, ME, summitedLog } from "../../ClimbMatchCore.jsx";
 import { LogAscent } from "../../lib/lazyScreens.js";
 import { deleteLogEntry } from "../../lib/deleteLogEntry.js";
 import { giveVouch, updateVouch, deleteClimbLog } from "../../lib/db";
 
 /* logModal&& — the body of that branch of App, lifted verbatim by extract-from-parent.mjs (branch mode);
    every binding it read from App is a prop of the same name. */
-interface LogClimbSheetArea { lat?: number | null; lng?: number | null; name?: string }
+interface LogClimbSheetArea { lat?: number | null; lng?: number | null; name?: string; areaType?: string | null }
 /** A route as the log form opens it: a catalog row or a thin database one. */
 interface LogClimbSheetRoute { id: string | number; name?: string; mountainId?: string; _dbArea?: LogClimbSheetArea | null; [k: string]: unknown }
 /** A logged climb or a conditions report. */
@@ -38,6 +38,8 @@ export interface LogClimbSheetProps {
   logModal: LogClimbSheetRoute;
   logModalFocus: unknown;
   logs: LogClimbSheetEntry[];
+  /** The climber's logbook could not be read, so the summit moment says nothing about which entry this is. */
+  logsUnavailable?: boolean;
   routeById: (id: string | number) => LogClimbSheetRoute | undefined;
   setBadgeAt: Dispatch<SetStateAction<number>>;
   setCondReports: Dispatch<SetStateAction<LogClimbSheetEntry[]>>;
@@ -65,7 +67,7 @@ export interface LogClimbSheetProps {
   /** The form's "Climb with them again" row. */
   onClimbAgain: (people: LogClimbSheetPerson[], route: LogClimbSheetRoute, date: string) => void;
 }
-export default function LogClimbSheet({addGpxTrack,withdrawLogTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,logDbIdOf,logDeleted,onSuggestFix,onClimbAgain}: LogClimbSheetProps){
+export default function LogClimbSheet({logsUnavailable,addGpxTrack,withdrawLogTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,logDbIdOf,logDeleted,onSuggestFix,onClimbAgain}: LogClimbSheetProps){
 
   /* ONE-TAP VOUCHES FROM THE LOG FORM, one path for a new log and an edit (owner 2026-12-09, fourth review).
      Who to vouch for is decided ONCE, here, against the vouches that are LIVE now (givenVouches), not inside a state
@@ -176,5 +178,15 @@ export default function LogClimbSheet({addGpxTrack,withdrawLogTrack,addLogTopo,a
     /* Told about every delete of a log made in this visit, so a save still uploading cannot write it back. Its row is deleted once known; and because the save's own re-read of the account may have listed that row again in the meantime, it is taken out of both lists when the delete lands. */
     if(id!=null){const settled=logDeleted(id);if(uid&&!had)settled.then(function(d){if(d==null)return;return deleteClimbLog(d).then(function(){const drop=function(p: LogClimbSheetEntry[]){return p.filter(function(y){return !(y&&y._dbId===d);});};setLogs(drop);setCondReports(drop);});}).catch(function(){showToast("Couldn’t delete that from your account. It may come back when the app reloads; delete it again from Completed.");});}
   };
-  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onWithdrawGpxTrack={(pts: unknown)=>withdrawLogTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} onDelete={onDelete} onSave={onSave} onSuggestFix={onSuggestFix} onClimbAgain={onClimbAgain}/></Suspense>;
+  /* THE CLIMBER'S SUMMITS SO FAR, for the summit moment's register: how many, and the latest by the day climbed. Null when the logbook could not be read: an outage is not "your first summit". */
+  const summitBook=logsUnavailable?null:(function(){
+    const mine=logs.filter(function(l){return !l.scoutOnly&&summitedLog(l)&&typeof l.date==="string";});
+    let last: LogClimbSheetEntry | null=null;
+    mine.forEach(function(l){if(!last||String(l.date)>String(last.date))last=l;});
+    const lr=last?routeById((last as LogClimbSheetEntry).routeId as string):undefined;
+    const area=lr&&lr._dbArea;
+    const name=lr?((area&&area.areaType==="peak"&&area.name)||lr.name||""):"";
+    return {count:mine.length,last:last&&name?{name:name,date:String((last as LogClimbSheetEntry).date)}:null};
+  })();
+  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent summitBook={summitBook} liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onWithdrawGpxTrack={(pts: unknown)=>withdrawLogTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} onDelete={onDelete} onSave={onSave} onSuggestFix={onSuggestFix} onClimbAgain={onClimbAgain}/></Suspense>;
 }
