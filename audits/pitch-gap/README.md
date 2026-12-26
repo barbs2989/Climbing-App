@@ -209,7 +209,14 @@ older rows, which are not from this job).
 Trip profile: only 12 of the 312 routes are alpine, and their texts give an approach time at most (no distance or
 height for a named point), so nothing could be written to a trip profile from this source.
 
-Left for a later pass: the route-breakdown session built a round 4 (lists b487-b500, 261 routes whose text says "pitch
-one / first pitch"); it writes tables only. Their descent lines can be filled the same way once those batches are
-applied: one agent per two lists under `descent/BRIEF.md`, drafts to `descent/drafts/d487.json` .., then review,
-`live-guard.mjs`, `descent/apply.sh`.
+**Descent lines for round 4 (lists b487-b500): 96 of 261 routes written and re-read** (`descent/batches/d487.json` ..
+`d499.json`): 86 `rappels` lines and 69 descent notes, same brief, same checks; none is among `audit:rappel-one-rope`'s
+findings. With that, every route in rounds 3 and 4 has had its saved text read for all three sections.
+
+Stored values the texts contradict were reported, never changed (apart from Thin Ice): they are in each batch's
+`review.other_findings`. Two worth a reader's look: Poon Limp or Eat Crust (`ut_devil_s_castle_poon_limp_or_eat_crust`)
+stores a walk-off while its text gives three rappels on one 60 m rope, and The Seventh Rifle
+(`bc_north_howser_tower_the_seventh_rifle`) stores rappel lines that leave out the text's four 60 m rappels.
+
+What is left for these sections is what section "Round 4" says: the remaining gap routes either have saved text that
+does not go pitch by pitch, or no saved text at all, so each would need its own web research.
