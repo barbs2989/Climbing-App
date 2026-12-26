@@ -858,3 +858,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   track* sends null (`merged.gpxTrack` is tested against `undefined`: testing for any empty value put the removed track
   back), and the three logbook reads page past PostgREST's 1000 rows. **Cannot see:** the flow in a browser. For that
   run `node scripts/oneoff/probe-log-save-queue.mjs` (sections F to I), which answers the network itself and needs no database.
+- **`check:report-leads`** (2026-12-25) guards two things from the owner's log-form note. (1) `lib/reportLeads.js`,
+  bundled with the app's own functions and run over made-up reports: a lead is raised only where the page is blank on
+  that fact; a camp name, a plan, gear notes and a write-up come only from a PUBLIC report, while a private one counts
+  toward rappels and a hazard chip; two partners logging one day, or one climber logging twice, are one party; no lead
+  carries a sentence a climber wrote. (2) The form's wiring, by reading the source: the short ropes, the glacier chips
+  (and that no chip already stored on logs was renamed), the open-at-top scroll, a saved log opening on The climb, the
+  people picker in Your party, the Edit on every Completed row, the desk section, the plan picker. It cannot see a
+  screen: whether a section really lands at the top is the probe's job
+  (`scripts/oneoff/probe-log-form-sections-and-attachments.mjs`, a built copy and a quiet box). It does NOT yet check
+  that a private report's short rope is handed on: `route_private_conditions` still lists the old four ropes, and that
+  check returns with migration 0691 (branch `log-form-0691-db`).

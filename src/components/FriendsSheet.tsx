@@ -60,7 +60,7 @@ export default function FriendsSheet({_connRow,_isUid,connections,connectionsUna
     const _row=_connRow(c.id);const _first=pubFirst(c);
     setConnections(p=>p.filter(x=>x.id!==c.id));
     /* No row for a real friend: they already ended it. Saying "removed from friends" would claim a write. */
-    if(uid&&_isUid(c.id)&&!(_row&&_row._dbId)){if(myConnQ.refetch)myConnQ.refetch();showToast(_first+" is no longer on your friends list");return;}
-    if(uid&&_row&&_row._dbId){removeConnection(_row._dbId).then(function(){if(myConnQ.refetch)myConnQ.refetch();showToast(_first+" removed from friends");}).catch(function(){setConnections(p=>p.find(x=>x.id===c.id)?p:[...p,c]);showToast("Couldn’t remove that connection — try again.");});}
-    else showToast(_first+" removed from friends"+(uid?"":" on this device — sign in to keep it"));}}/></Suspense>;
+    if(uid&&_isUid(c.id)&&!(_row&&_row._dbId)){if(myConnQ.refetch)myConnQ.refetch();return;}
+    if(uid&&_row&&_row._dbId){removeConnection(_row._dbId).then(function(){if(myConnQ.refetch)myConnQ.refetch();}).catch(function(){setConnections(p=>p.find(x=>x.id===c.id)?p:[...p,c]);showToast("Couldn’t remove that connection — try again.");});}
+    else if(!uid)showToast(_first+" removed from friends on this device — sign in to keep it");}}/></Suspense>;
 }

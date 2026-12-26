@@ -140,7 +140,7 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
       const saved=sync(merged,tgtCond,dbId);
       /* A vouch rests on THIS log (0640) and is posted once it has reached the account. Only when the climber finishes: a save made in the background gives none. */
       if(!stay)giveLogVouches(e.vouchFor||[],routeName,e.date||"",saved);
-      if(!stay)showToast(uid?(tgtCond?"Report updated ✓":"Log updated ✓"):(tgtCond?"Report updated on this device — sign in to keep it":"Log updated on this device — sign in to keep it"));
+      if(!stay&&!uid)showToast(tgtCond?"Report updated on this device — sign in to keep it":"Log updated on this device — sign in to keep it");
       return k;
     }
     if(e.scoutOnly){

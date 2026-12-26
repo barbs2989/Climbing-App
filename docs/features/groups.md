@@ -336,4 +336,4 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 
 ## Creating a group (audit 2026-12-17)
 
-The Create sheet (`groupForm` in `ClimbMatch.jsx`, `submit`) is one form with Group settings. Signed in, it stays open with `busy` set and a "Creating…" button until `createGroupRow` resolves; only then is the group listed and "Group created and saved to your account" shown. A refused insert leaves the draft in place with the error in the form. Signed out, the group lives on this device and says so. `createGroupRow` writes every column the form collects, including `rules`, `invite_policy` and `area_region`.
+The Create sheet (`groupForm` in `ClimbMatch.jsx`, `submit`) is one form with Group settings. Signed in, it stays open with `busy` set and a "Creating…" button until `createGroupRow` resolves; only then is the group listed (no toast since 2026-12-26: the new group is on screen). A refused insert leaves the draft in place with the error in the form. Signed out, the group lives on this device and says so. `createGroupRow` writes every column the form collects, including `rules`, `invite_policy` and `area_region`.
