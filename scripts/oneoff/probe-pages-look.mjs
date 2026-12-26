@@ -46,7 +46,7 @@ const CREWS = [
 const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending", note: "We met at Index last month.", created_at: "2026-12-20T00:00:00Z", responded_at: null }, { id: id("f2"), requester: UID, addressee: MATE, status: "accepted", note: null, created_at: "2026-11-01T00:00:00Z", responded_at: "2026-11-02T00:00:00Z" }, { id: id("f3"), requester: OTHER, addressee: UID, status: "accepted", note: null, created_at: "2026-10-01T00:00:00Z", responded_at: "2026-10-02T00:00:00Z" }];
 const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
 const STATES = [{ id: "us_washington", name: "Washington", path: "usa.washington", parent_id: "usa", area_type: "state", route_count: 14620 }];
-let EXTRA = {}; try { EXTRA = (await import("./probe-pages-look-fixture.mjs")).default({ id, UID, MATE, OTHER, REQ, ymd, area, PEOPLE }); } catch { /* no extra answers yet */ }
+let EXTRA = {}; try { EXTRA = (await import("./probe-pages-look-fixture.mjs")).default({ id, UID, MATE, OTHER, REQ, ymd, area, PEOPLE }); } catch (e) { console.log("no extra answers:", e.message); }
 const ONLY = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2].split(",") : null;
 const asked = {}; let screen = "boot";
 let browser, page;
@@ -94,7 +94,7 @@ try {
     for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; }
     want(await until(/Godzilla/), "crews drawn"); await shot("crews-mine");
     const c = page.locator(`[id="crewcard-db_${CREW}"]`); const b = c.locator('[data-crew-step="day"]'); if (await b.count()) { await b.first().click().catch(() => {}); await page.waitForTimeout(900); await shot("crews-mine-day"); }
-    await page.getByRole("button", { name: /^Find/ }).first().click(); await page.waitForTimeout(3000); await shot("crews-find");
+    await page.locator("button:visible", { hasText: /^Find$/i }).first().click(); await page.waitForTimeout(4000); await shot("crews-find");
   });
   await step("requests", async () => { await menu(/^Requests/); want(await until(/Dana/), "requests drawn"); await shot("requests"); });
   await step("friends", async () => { await menu(/^Friends/); want(await until(/River|Find more friends/), "friends drawn"); await shot("friends"); });
@@ -105,8 +105,8 @@ try {
   await step("group", async () => { await menu(/^Groups/); await until(/Create group|Start a group|Discover/); const g = page.getByText("Index Dawn Patrol").first(); if (await g.count()) { await g.click(); await page.waitForTimeout(3000); await shot("group-open"); } else log("no group to open"); });
   await step("logbook", async () => {
     await bar("Logbook"); want(await until(/Objectives/), "logbook drawn"); await shot("logbook");
-    const words = await page.evaluate(() => { const o = [...document.querySelectorAll("button")].find(b => /^Objectives/.test((b.innerText || "").trim())); return o ? [...o.parentElement.children].filter(n => n.tagName === "BUTTON").map(n => (n.innerText || "").trim().split("\n")[0]) : []; }); log("logbook words", JSON.stringify(words));
-    for (const w of words.slice(1)) { await page.getByRole("button", { name: new RegExp("^" + w.replace(/[^A-Za-z ]/g, "")) }).first().click().catch(() => {}); await page.waitForTimeout(2000); await shot("logbook-" + w.toLowerCase().replace(/[^a-z]+/g, "-")); }
+    const words = await page.evaluate(() => { const o = [...document.querySelectorAll("button")].find(b => /^Objectives/i.test((b.innerText || "").trim())); return o ? [...o.parentElement.children].filter(n => n.tagName === "BUTTON").map(n => (n.innerText || "").trim().split("\n")[0]) : []; }); log("logbook words", JSON.stringify(words));
+    for (const w of words.slice(1)) { await page.locator("button:visible", { hasText: new RegExp("^" + w.replace(/[^A-Za-z ]/g, ""), "i") }).first().click().catch(() => {}); await page.waitForTimeout(2000); await shot("logbook-" + w.toLowerCase().replace(/[^a-z]+/g, "-")); }
   });
   await step("profile", async () => { await bar("Profile"); want(await until(/Edit profile/), "profile drawn"); await page.waitForTimeout(2000); await shot("profile"); });
   await step("ranks", async () => { await bar("Ranks"); await page.waitForTimeout(4000); await shot("ranks"); });
@@ -118,7 +118,7 @@ try {
   await step("route", async () => {
     await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), "route drawn"); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2500); await shot("route-overview");
     const tabs = await page.locator("[data-cm-route-tabs] button").allInnerTexts(); log("route tabs", JSON.stringify(tabs));
-    for (let i = 1; i < tabs.length; i++) { await page.locator("[data-cm-route-tabs] button").nth(i).click(); await page.waitForTimeout(3000); await shot("route-" + tabs[i].trim().split("\n")[0].toLowerCase().replace(/[^a-z]+/g, "-")); }
+    for (let i = 1; i < tabs.length; i++) { if (!/[a-z]/i.test(tabs[i])) continue; await page.locator("[data-cm-route-tabs] button").nth(i).click(); await page.waitForTimeout(3000); await shot("route-" + tabs[i].trim().split("\n")[0].toLowerCase().replace(/[^a-z]+/g, "")); }
   });
   await step("log", async () => { await go("?route=r1"); await until(/Godzilla/); await page.waitForTimeout(2500); await page.getByRole("button", { name: /^Log/ }).first().click(); await page.waitForTimeout(2500); await shot("log-a-climb"); });
   await ctx.close();
