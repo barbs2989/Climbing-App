@@ -98,7 +98,7 @@ export function useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly
 export function TracksEmpty({ reportsFailed, tracksLoading, tracksFailed, loggedOnly, onLog }) {
   if (reportsFailed) return <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5 }}>Trip reports couldn’t load. Pull to refresh, or try again later.</div>;
   if (tracksLoading) return <LoadingRows C={C} label={loggedOnly ? "Loading recent logged climbs…" : "Loading recent tracks and trip reports…"}/>;
-  return <div style={{ fontSize: 13, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet. Log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 8 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
+  return <div style={{ fontSize: 13, color: C.textSub, background: C.card, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet. Log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 8 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
 }
 
 /* The failed-read lines above a list that still has rows. */
@@ -137,7 +137,7 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
   const rowLabel = [r.who, shortDate(r.date) + (a && a.stars ? " (" + a.stars + " of 5 stars)" : ""), outcome, c2c, trackFacts ? trackFacts + (on ? " · on the map" : "") : null, sn].filter(Boolean).join(", ");
   const canRead = !!(a && onOpenReport && !r.seedOnly);
   return (
-    <div style={{ background: C.card, border: `1px solid ${on && col ? col : C.border}`, borderRadius: 12, marginBottom: 8, overflow: "hidden" }}>
+    <div style={{ background: C.card, border: `1px solid ${on && col ? col : "transparent"}`, borderRadius: 12, marginBottom: 8, overflow: "hidden" }}>
       <div {...clickable(onOpen)} aria-expanded={op} aria-label={rowLabel} style={{ minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", cursor: "pointer" }}>
         <Av src={r.avatar} size={30}/>
         <div style={{ flex: 1, minWidth: 0 }}>

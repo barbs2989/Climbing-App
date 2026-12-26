@@ -17,7 +17,7 @@ const port = 20000 + Math.floor(Math.random() * 20000), base = `http://127.0.0.1
 const DIR = process.env.OUT || (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/pages-look"; mkdirSync(DIR, { recursive: true });
 let bad = 0; const want = (ok, what) => { if (!ok) bad++; log(ok ? "ok   " : "FAIL ", what); };
 const server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false", VITE_USE_DB: "true", VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL || "https://probe.supabase.co", VITE_SUPABASE_ANON_KEY: process.env.VITE_SUPABASE_ANON_KEY || "probe" } });
-const id = n => "00000000-0000-4000-8000-0000000000" + n, UID = id("aa"), MATE = id("bb"), OTHER = id("cc"), REQ = id("ee"), CREW = id("d1"), CREW2 = id("d2"), CREW3 = id("d3");
+const id = n => "00000000-0000-4000-8000-0000000000" + n, UID = id("aa"), MATE = id("bb"), OTHER = id("cc"), REQ = id("ee"), CREW = id("d1"), CREW2 = id("d2"), CREW3 = id("d3"), CREW4 = id("d4");
 const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 86400;
 const user = { id: UID, aud: "authenticated", role: "authenticated", email: "probe@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
 const session = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, role: "authenticated", exp }) + ".x", refresh_token: "x", token_type: "bearer", expires_in: 86400, expires_at: exp, user };
@@ -54,6 +54,8 @@ const CREWS = [
   crew(CREW, "r1", [ymd(5), ymd(6)], { crew_day_acks: [ack(UID, ymd(5))], crew_members: [member(UID, { gear_extras: ["Rope"] }), member(MATE, { gear_claims: ["Rope"] }), member(REQ, { status: "pending", note: "I have a 70m rope and a double rack." })] }),
   crew(CREW2, "r2", [ymd(12)], { agreed_date: ymd(12), crew_day_acks: [ack(UID, ymd(12)), ack(MATE, ymd(12))] }),
   crew(CREW3, "r2", [ymd(20)], { created_by: OTHER, crew_members: [member(OTHER), member(UID, { status: "invited" })] }),
+  // A crew whose day has passed, so Past crews has a row (third pass, 2026-12-26).
+  crew(CREW4, "r2", [ymd(-6)], { agreed_date: ymd(-6), crew_day_acks: [ack(UID, ymd(-6)), ack(MATE, ymd(-6))], crew_members: [member(UID), member(MATE), member(OTHER)] }),
 ];
 const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending", note: "We met at Index last month.", created_at: "2026-12-20T00:00:00Z", responded_at: null }, { id: id("f2"), requester: UID, addressee: MATE, status: "accepted", note: null, created_at: "2026-11-01T00:00:00Z", responded_at: "2026-11-02T00:00:00Z" }, { id: id("f3"), requester: OTHER, addressee: UID, status: "accepted", note: null, created_at: "2026-10-01T00:00:00Z", responded_at: "2026-10-02T00:00:00Z" }];
 const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
@@ -199,6 +201,14 @@ try {
   await pop("event", groups, /^Events/, /Lower Wall laps/);
   await pop("event-form", groups, /Cascade Alpine Starts/, /^Events/, /Create event/);
   await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
+  // ---- THIRD PASS (2026-12-26): the pop-ups the second pass could not open. Their boxes were read from the source
+  // (list-boxes-in-source.mjs); these steps photograph the ones sample data can reach.
+  // Tried and NOT reached on the 2026-12-26 run: the Create crew sheet, a shared list (?list=), the full tracks page (needs more
+  // rows than the Plan tab shows), Your places (needs two places) and the wall order sheet. Trip recap and Your side need a real crew.
+  const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
+  await pop("past-crews", mineCrews, /^Past crews/);
+  await pop("all-crews", mineCrews, /All crews/);
+  await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.includes("wide")) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });

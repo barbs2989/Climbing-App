@@ -95,7 +95,7 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
   else if (!data || !data.tripDate) body = <div style={{ fontSize: 14, color: C.textSub, lineHeight: 1.5, padding: "16px 2px" }}>There’s nobody to mark for this trip. It covers climbers who were on the crew by the end of its day, and only they can say how it went.</div>;
   else {
     body = <>
-      {!open ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
+      {!open ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginBottom: 12 }}>
         {tripToday() < String(data.tripDate).slice(0, 10) ? "Reports for this trip open on its day — later today if that is today where you are." : "Trip reports closed 14 days after the trip. What you said is shown below."}
       </div> : null}
       <button onClick={toggleCallOff} disabled={!open || busy || anyPending} aria-pressed={calledOff}
@@ -109,7 +109,7 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
           const cur = m.id in mine ? mine[m.id] : m.outcome;
           const nm = nameOf(m.id);
           const opts = TRIP_OUTCOMES;
-          return <div key={m.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
+          return <div key={m.id} style={{ borderBottom: "1px solid " + C.borderLight, padding: "12px 0 16px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
               <Av src={profs[m.id] ? profs[m.id].avatar : null} size={32} />
               <div style={{ minWidth: 0, flex: 1 }}>

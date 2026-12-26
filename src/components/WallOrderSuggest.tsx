@@ -107,7 +107,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
         <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each suggested order, and you get a notification either way."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
-        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>
           {"Put the climbs on "}<b>{name}</b>{" in the order they sit on the wall as you face it: 1 is the climb furthest left. Nothing on the page changes until ClimbMatch has checked it."}
         </div>
         {order.length > 1 ? <button {...hold} onClick={() => act(o => o.slice().reverse())} style={{ ...BTN, width: "100%", minHeight: 44, background: C.surface, color: C.text, border: "1px solid " + C.border, marginBottom: 12 }}>{"Listed backwards? Reverse the whole order"}</button> : null}
