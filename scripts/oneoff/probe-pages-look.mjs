@@ -8,7 +8,7 @@
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
 if (!process.env.CI) assertQuietBox("probe-pages-look.mjs");
@@ -47,6 +47,10 @@ const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending"
 const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
 const STATES = [{ id: "us_washington", name: "Washington", path: "usa.washington", parent_id: "usa", area_type: "state", route_count: 14620 }];
 let EXTRA = {}; try { EXTRA = (await import("./probe-pages-look-fixture.mjs")).default({ id, UID, MATE, OTHER, REQ, ymd, area, PEOPLE }); } catch (e) { console.log("no extra answers:", e.message); }
+// The look the owner chose for each screen (2026-12-25, "do all that you recommend but leave log a climb alone"): a = open rows, b = quiet cards.
+// Home, Climbs and Log a climb are protected: a source line that draws a box there is never changed for another screen.
+const LOOKS = { friends: "a", requests: "b", "crews-mine": "b", "crews-mine-day": "b", "crews-find": "a", groups: "a", "groups-events": "a", "groups-discover": "a", "group-open": "a", logbook: "a", "logbook-completed": "a", "logbook-challenges": "a", "logbook-saved": "a", profile: "a", climber: "a", ranks: "a", notifications: "a", menu: "b", settings: "a", area: "b", "route-overview": "b", "route-plan": "b", "route-conditions": "b", "route-reports": "a", "route-safety": "b", "route-find": "a", "route-photos": "a", home: "keep", climbs: "keep", "log-a-climb": "keep" };
+const RESTYLE = readFileSync(new URL("./pages-look-restyle.js", import.meta.url), "utf8"), marks = {};
 const ONLY = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2].split(",") : null;
 const asked = {}; let screen = "boot";
 let browser, page;
@@ -54,7 +58,7 @@ const text = () => page.evaluate(() => document.body.innerText);
 const until = async (re, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (re.test(await text())) return true; await page.waitForTimeout(250); } return false; };
 const snap = async name => { const html = await page.evaluate(() => { const d = document.documentElement.cloneNode(true); d.querySelectorAll("script,link[rel=modulepreload],link[rel=manifest],#cm-boot,#cm-splash,vite-error-overlay").forEach(n => n.remove()); const b = document.createElement("base"); b.href = "https://barbs2989.github.io/Climbing-App/"; d.querySelector("head").prepend(b); return "<!DOCTYPE html>" + d.outerHTML; }); writeFileSync(`${DIR}/${name}.html`, html); };
 // tall: grow the window to the page's height so one picture holds the whole screen. A pop-up is fixed to the window, so it is photographed as the phone shows it.
-const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); await page.setViewportSize(vp); log("shot ", name); };
+const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); if (LOOKS[name]) { await page.addScriptTag({ content: RESTYLE }); marks[name] = { look: LOOKS[name], marks: await page.evaluate(l => window.__restyle(l === "keep" ? "a" : l, { dry: true }), LOOKS[name]) }; } await page.setViewportSize(vp); log("shot ", name); };
 try {
   for (let i = 0; i < 240; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 60000 });
@@ -125,5 +129,6 @@ try {
   await ctx.close();
 } catch (e) { bad++; log("threw", e.message.slice(0, 400)); }
 finally { if (browser) await browser.close().catch(() => {}); server.kill(); }
+writeFileSync(`${DIR}/marks.json`, JSON.stringify(marks));
 writeFileSync(`${DIR}/asked.json`, JSON.stringify(asked, null, 1));
 log(bad ? bad + " failed" : "all ok"); process.exit(0);

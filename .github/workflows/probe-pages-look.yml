@@ -16,7 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: google-chrome --version
-      - run: node scripts/oneoff/probe-pages-look.mjs find
+      - run: node scripts/oneoff/probe-pages-look.mjs
         env:
           OUT: pages-look
           CI: "true"
