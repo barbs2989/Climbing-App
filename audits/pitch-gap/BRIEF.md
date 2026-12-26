@@ -65,9 +65,21 @@ Read the row, then the source text file (Description / Protection / Location sec
 - First-ascent history and opinions about quality are left out; write for a climber at the belay.
 
 ## Before you reply: the copy check (required)
-From /Users/nathanbarber/dev/wt-pitchgap2 run
+From /Users/nathanbarber/dev/Climbing-App/.claude/worktrees/pitchgap3 run
 `npm run -s audit:copied-prose -- <OUT_FILE>` and rewrite every flagged string (restructure; do not just swap
 one word) until it reports 0 strings. The first two batches failed this on 94 strings: write fresh sentences
 from the facts, do not paraphrase the source sentence by sentence. This is the ONLY npm script you may run.
 
 Reply with: the file path, one line per route (pitches written, rappels written, confidence), and the skips.
+
+## Rules added in round 3 (2026-12-26), all binding
+- Never renumber or shift pitches so the count matches the stored count.
+- Several pitches the text describes TOGETHER ("P4-P6: follow the dike...") are ONE entry labelled "4-6"; do not
+  split them into separate entries with invented per-pitch notes.
+- A terse listing of only grades and bolt counts per pitch (no description of the climbing) is a skip.
+- Joke grades or ratings ("PG-15", "5.9c+") are dropped: write only a real grade token, else omit.
+- Rappel tables describe ONE rope: none if any drop is over 35 m, the text needs two ropes, or the rappel is only an
+  optional alternative to a walk-off or scramble. If any drop is 31-35 m, say in that entry's notes that a 70 m rope
+  is needed. `lengthM` only when stated.
+- No "low" confidence route in the file: put it in skip_reasons.
+- Write to `audits/pitch-gap/drafts/`, never `batches/` (a file in batches/ is treated as reviewed).

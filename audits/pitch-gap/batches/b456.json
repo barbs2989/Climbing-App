@@ -1,0 +1,913 @@
+{
+  "nm_bac_crack": {
+    "area": "nm_hole_in_the_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "anchor": "gear",
+        "notes": "Ledges step up and rightward, about 30 feet of it, to a chimney. Go up the chimney, leave it on its left side, then work over two more ledges to the foot of the crack and set a belay with your own gear."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10",
+        "anchor": "large tree",
+        "crux": true,
+        "notes": "Smear and step on both flanks of the crack. A #3 or #4 cam goes in low before it flares, and another a few feet higher where it returns to fist width. Hands narrow to fingers below the roof, with good footholds. Place a #6 high at the overhang or a #1 beneath it. A solid hand jam and a hard pull to a big shelf hold get you through; a #5 protects just above. Follow the wandering hand crack over broken ledges to a large tree."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117026518"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117026518": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_bac_crack.txt"
+      },
+      "changed": "Both pitches written; no lengths given per pitch. No rappel table: the one rappel is optional and the normal way off is a scramble.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored descent only gives the scramble off; the text also describes a rappel from the belay tree with a 70 m rope."
+    }
+  },
+  "nm_cry_for_merlin": {
+    "area": "nm_watchtower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "bolts",
+        "notes": "Shared with the opening pitch of Excalibur. Two bolted anchors sit at the top; take the right-hand one and leave the other free for Excalibur parties. Anchor hardware is new as of July 2025."
+      },
+      {
+        "pitch": "2",
+        "notes": "Protect as high as possible in the corner before moving over to bolt one; this bit is PG13. Good holds lead to a first hard section on the arete, a rest below a roof, and a second hard section ending at a good stance. Do not drift left into Crybaby: keep to the right side of the arete through more balance moves, place a cam and mantle onto the ledge."
+      },
+      {
+        "pitch": "3",
+        "notes": "Two finishes. The preferred line follows the Alchemy bolts straight up the face above the belay. The original exit instead heads right and climbs the approach-rappel corner at 5.9, using a standard Sandia rack."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106060211"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106060211": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_cry_for_merlin.txt"
+      },
+      "changed": "Three pitches written; no per-pitch grades given apart from the 5.9 alternative finish.",
+      "pitch_count_found": 3,
+      "other_findings": ""
+    }
+  },
+  "nm_dr_jeckle": {
+    "area": "nm_hole_in_the_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "crux": true,
+        "notes": "Climb up into thin cracks. They fade out shortly below the belay, and that is where the hardest climbing is."
+      },
+      {
+        "pitch": "2",
+        "anchor": "rappel anchor",
+        "notes": "Hard moves leave the belay, then the angle of difficulty relents somewhat. Trend slightly right to finish at the rappel anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106220452"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106220452": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_dr_jeckle.txt"
+      },
+      "changed": "Both pitches written from brief descriptions; no grades or lengths per pitch. No rappel table: only a count of two raps with a 60 m rope is given.",
+      "pitch_count_found": 2,
+      "other_findings": ""
+    }
+  },
+  "nm_excalibur": {
+    "area": "nm_watchtower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10a",
+        "bolts": 1,
+        "anchor": "bolted",
+        "notes": "Jugs off the ground lead into an obtuse dihedral. Fiddle in small gear such as RPs or ballnuts to reach the bolt (added September 2025 in place of an old piton). Go either side of it; both lines rejoin at a rappel anchor. Clip that, continue up and left over slab, and belay at the station on the far side from Cry for Merlin's, to its left. PG13, roughly 100 feet."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10d",
+        "bolts": 1,
+        "crux": true,
+        "notes": "Face climb to the bolt, with a slung flake and a small nut available, then 5.10b climbing gains a comfortable spot below an overhang. A tricky traverse left reaches the principal corner, which faces left. Small gear protects up to a second roof; layback around it at 5.10d, then cruise about 40 more feet to the belay. Cams from .75 to #1 suit the anchor, and Seventh Sojourn's bolt can be used too. Roughly 140 feet."
+      },
+      {
+        "pitch": "3",
+        "lengthM": 30,
+        "bolts": 1,
+        "notes": "Two choices. The 5.10a option goes left past a bolt to a ledge anchor (sometimes used for rappelling Seventh Sojourn), then finishes rightward over blocky, easier terrain. The 5.9 option heads up and right into a chimney, angles right and follows the ridge to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106014546"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106014546": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_excalibur.txt"
+      },
+      "changed": "Three pitches written. Approximate lengths of pitches 1 and 2 kept in notes; pitch 3 grade (5.10a or 5.9) left in notes.",
+      "pitch_count_found": 3,
+      "other_findings": ""
+    }
+  },
+  "nm_seventh_sojourn": {
+    "area": "nm_watchtower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7+",
+        "anchor": "bolted",
+        "notes": "Follow the main line of weakness straight up on face and crack holds. The hardest bit is a short chimney just under the belay."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9",
+        "anchor": "bolted",
+        "crux": true,
+        "notes": "From the anchor, a couple of heady moves rightward reach the corner, with only small protection. Go up the face and flake for around 10 feet, then take a leftward-rising corner to a roomy, comfortable belay."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.8+",
+        "bolts": 1,
+        "anchor": "gear",
+        "notes": "Rather than going straight up, leave by walking the grubby ledge around the bend. Once barely out of the belayer's sight, climb the face up and slightly right aiming for an arete bolt that is hard to spot from below (replaced October 2024). Place gear whenever possible. Pull the hard moves past the bolt and climb about 20 feet more to a little flat stance that has a stubby upright crack. Hold a .5 and a #1 in reserve for anchoring there."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.8+",
+        "anchor": "gear or tree",
+        "notes": "Go up through the visible chimney and roof; the rock and protection are better than they appear. Staying too deep in the chimney can force you to haul your pack. Once past it, step rightward to the face higher up and take the ridge's left flank to the summit, then anchor on gear, a block or a tree. The chimney can be skirted on the face to its left. Variation: from the pitch 3 belay, a bolt about 15 feet higher to the left protects some 5.10 moves over a bulge, then easier ground passes a rappel anchor to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106018148"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106018148": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_seventh_sojourn.txt"
+      },
+      "changed": "Four pitches written, with the pitch 4 variation folded into pitch 4 notes.",
+      "pitch_count_found": 4,
+      "other_findings": ""
+    }
+  },
+  "nm_southwest_ridge": {
+    "area": "nm_needle_the",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 46,
+        "notes": "Start at the very toe of the ridge and easy cracks lead to a fine ledge below the point where the ridge rears up. It can also be gained by 5.6 to 5.7 cracks on the right side. A long pitch."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7",
+        "notes": "Go up the arete for about 20 feet, make an airy step left and continue to a big cave-like alcove. Belay on its left side beneath a finger crack. PG13."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.8",
+        "notes": "Escape leftward from the cave via the finger crack, passing an old ring piton, after which it eases. PG13. A 50 m rope means belaying on a ledge; 60 m of rope gets to a tree with scrambling terrain. If linking that far, relocate to where the next 5.7 crack starts."
+      },
+      {
+        "pitch": "4",
+        "notes": "If not already there, climb to the tree (perhaps 5.6), then cross easy shelves (3rd class) to a gap under the next steep step. A two-rope rappel west is said to offer an escape from these ledges. A brief finger crack at 5.7 leads to another tree, but stopping at the notch and joining that crack to pitch 5 works well; most or all of pitch 5 fits in one 60 m lead from there."
+      },
+      {
+        "pitch": "5",
+        "grade": "5.8",
+        "notes": "Follow a brushy gully up finger cracks, with one well-protected bulge move. Stop on a little shelf below a gently angled corner that faces right. A piton may be hidden off to the right, but do not rely on it."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105887973"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105887973": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_southwest_ridge.txt"
+      },
+      "changed": "Wrote pitches 1-5 only; the per-pitch text stops there though 10 are stored.",
+      "pitch_count_found": 5,
+      "other_findings": "Stored 10 pitches but only 5 described. The protection notes mention a fixed pin at the crux on the last pitch."
+    }
+  },
+  "nm_watchman_s_secret": {
+    "area": "nm_watchtower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin about 15 feet right of Seventh Sojourn, a little left of Excalibur's opening pitch. Steep face with sparse gear reaches the first bolt; the bolt line has some puzzling sections before exiting rightward to the belay, roughly 100 feet up. Toward its finish this pitch passes over Excalibur."
+      },
+      {
+        "pitch": "2",
+        "anchor": "bolted",
+        "notes": "Step up and right off the belay and short cracks access the protection bolts heading to a steep left-facing corner. The hard section there involves wild stemming and very small gear. Continue to a big ledge."
+      },
+      {
+        "pitch": "3",
+        "notes": "Step right and follow bolts up the featured headwall. All bolt protected."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107171052"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107171052": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_watchman_s_secret.txt"
+      },
+      "changed": "Three pitches written; no per-pitch grades given. Rope/rappel remarks give no station list.",
+      "pitch_count_found": 3,
+      "other_findings": ""
+    }
+  },
+  "ny_california_flake": {
+    "area": "ny_mt_colden",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9-",
+        "anchor": "fixed",
+        "notes": "From a small grassy patch over the lake, climb roughly 10 feet in a little corner that faces right, traverse left on small edges past an old pin, and make delicate moves onto a left-rising ramp with two more pitons. Follow it up and left to a pin with rotten webbing, climb straight up past it and take the face to the main flake. Stem the clean corner, with #4 and #5 Camalots in the wide crack, to a good ledge. PG."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9+",
+        "anchor": "fixed",
+        "notes": "Jam the flake above the belay until the cracks pinch down at a large pale scar. Follow the corner to the left end of the roof, then traverse right beneath it using little edges, or undercling it. Gear is plentiful but pumpy to set. Pass the overhang at its right end and climb flakes to the next belay. G. Many parties rappel from here."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.5",
+        "anchor": "trees",
+        "notes": "Traverse left to white rock with very little protection, go high and leftward around a big overgrown corner full of trees and bushes, then mantle onto its shelf. R."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.7",
+        "lengthM": 24,
+        "notes": "From the ledge's left portion, climb directly up pale stone, protecting in cracks, to a belay in a large white patch about 80 feet up. PG."
+      },
+      {
+        "pitch": "5-8",
+        "grade": "5.3",
+        "notes": "Open white slabs with very little protection (X). Set belays wherever possible; a fall is not an option."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110747840"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110747840": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_california_flake.txt"
+      },
+      "changed": "Pitches 1-4 individually and the upper slabs as one 5-8 entry, as described together. No rappel table: no station list.",
+      "pitch_count_found": 8,
+      "other_findings": ""
+    }
+  },
+  "ut_brer_rabbit": {
+    "area": "ut_cottontail_tower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10+ C1+",
+        "anchor": "3 bolts",
+        "notes": "The prominent line goes directly upward, passing an old bolt and a hard roof mantle, to a large ledge. Clean, with a rack reaching 4 inches."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10 C2",
+        "anchor": "2 bolts",
+        "notes": "Angle rightward beyond a broad slot with poor protection, then mix free and aid moves to a station at the right end of a small roof. Back the anchor up using a half-inch cam."
+      },
+      {
+        "pitch": "3",
+        "grade": "A2",
+        "anchor": "3 bolts",
+        "notes": "Work rightward to where an aging line of bolts begins, ride it to its top, where a newer 3/8 inch bolt waits, and make a last move onto a fine ledge."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.8",
+        "bolts": 2,
+        "anchor": "3 bolts",
+        "notes": "Turn the corner onto the west side and cross easier but poorly protected terrain, dropping into a bivy cave with a three-bolt anchor. Carry on about 20 m more along the walkway past two old bolts to a second three-bolt anchor. No gear needed."
+      },
+      {
+        "pitch": "5",
+        "grade": "A3+",
+        "anchor": "3 bolts",
+        "notes": "Haul bag along, free moves leftward reach an aged bolt; mantle twice onto shelves, then follow a sustained, broken crack system straight up past three more old bolts. A slight leftward drift in a crack gains an excellent belay spot. Needs many sawed-off angles and cams to 3 inches."
+      },
+      {
+        "pitch": "6",
+        "grade": "5.9",
+        "anchor": "natural",
+        "notes": "The wide crack leads up onto the crest. Bring a couple of bigger cams and hold back a 3 inch piece for the belay."
+      },
+      {
+        "pitch": "7",
+        "anchor": "bolted",
+        "notes": "Follow the ridge across a gap, passing fixed gear."
+      },
+      {
+        "pitch": "8",
+        "grade": "5.11R A2",
+        "anchor": "3 bolts",
+        "notes": "Leave the belay on the right and a mix of aging bolts and fresh studs leads to a hard, run-out mantle. On the shelf above there is welcome gear; continue to a spectacular ledge. R rated."
+      },
+      {
+        "pitch": "9",
+        "anchor": "thread",
+        "notes": "Exit the ledge's right side and work right into a wide fluted groove, switching between aid and free climbing, with lots of aging bolts, until the crest."
+      },
+      {
+        "pitch": "10",
+        "grade": "5.6 C1",
+        "anchor": "1 hangerless bolt, 1 pin, 1 old 1/4 inch bolt",
+        "notes": "Go around to the east, or better, crawl through the hole, and follow the exposed ridge well round the summit block's eastern flank to a broad crack slanting right. At its end a poor old bolt lets you aid past the lip to the top. Take a 4 inch cam. The anchor sits directly above the rappel stations."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105717811"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717811": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_brer_rabbit.txt"
+      },
+      "changed": "All ten pitches written.",
+      "pitch_count_found": 10,
+      "other_findings": "Anchors at the tops of pitches 6, 8 and the summit are old hardware or natural."
+    }
+  },
+  "ut_excommunication": {
+    "area": "ut_the_priest",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.12b",
+        "lengthM": 27,
+        "bolts": 9,
+        "notes": "Bolted arete using true arete moves, sharp and usually windy. A couple of thin, hard moves start it, relenting once past a flat break; the hardest part is higher, with an awkward clip and balancey moves. A drilled angle is also fixed here."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.12a",
+        "lengthM": 21,
+        "bolts": 6,
+        "notes": "Still on the arete and more frightening, with the rope running across it. The first bolt is left of the edge and the rest right, though the climbing is mostly on the left. Arete holds run out near 40 feet, and a crack in a dihedral appears on the right; getting across into it is the hard move. Jamming on sharp calcite finishes at a roomy ledge. Carry a small cam (Camalot size 0.2 or 0.5). The bolt count may be five or six."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.13a",
+        "lengthM": 27,
+        "bolts": 9,
+        "crux": true,
+        "notes": "Calcite up the middle of the face. Two bolts of gentle arete climbing establish you on it, then steadily harder climbing, a little past vertical, builds to tenuous deadpoints around the sixth bolt. A horizontal break offers a solid shake-out; then two more very hard moves guard the ledge. Some holds are reinforced with glue."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.11c",
+        "lengthM": 12,
+        "bolts": 4,
+        "notes": "Short mix of sandstone and calcite features that run out at a slab just under vertical, which holds the hard moves. The belay is at the tower's shoulder."
+      },
+      {
+        "pitch": "5",
+        "grade": "5.10+",
+        "lengthM": 12,
+        "bolts": 2,
+        "notes": "Climb a good crack formed by a huge leaning flake, then stem a rotten corner, smearing on poor rock, with two bolts to protect it. Gear from .75 to #2. Can be joined with pitch 4, but rope drag may be severe. R rated."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105718708"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105718708": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_excommunication.txt"
+      },
+      "changed": "All five pitches written; opinions and history left out.",
+      "pitch_count_found": 5,
+      "other_findings": ""
+    }
+  },
+  "ut_jah_man": {
+    "area": "ut_sister_superior_group",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10",
+        "bolts": 1,
+        "anchor": "2 bolts",
+        "notes": "From the original start, take either of two hand crack systems to a ledge up and right. A small traverse protected by a bolt reaches the anchor, just left of the big horizontal crack visible from the ground. Gear from BD 0.3 to 3. PG13 for detached pillars and suspect rock."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.11+",
+        "anchor": "gear",
+        "notes": "Move sideways on your hands along the level crack, roughly 30 feet, taking BD .75 to 2; it vanishes for a few feet and demands hard face moves. Build a belay where it meets the vertical finger crack, for example from a red C3 plus BD .75 and #3."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.12",
+        "lengthM": 12,
+        "notes": "Keep climbing the finger-width calcite seam to the newer belay, placed slightly higher and leftward of its predecessor. Can be linked from pitch 2 without stopping if rope drag is acceptable. Gear from red C3 to BD 0.5. A new crack opened beside the hardest section sometime between January 2021 and January 2024."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.10+",
+        "notes": "Go straight up about 10 feet, traverse left (5.10+), and finish in a straightforward 5.9 corner at a comfortable shelf."
+      },
+      {
+        "pitch": "5",
+        "grade": "5.10+",
+        "notes": "Follow the obvious crack slanting up and left, with excellent thin hand jams. Gear from BD .4 to 2, mostly .75 and #1."
+      },
+      {
+        "pitch": "6",
+        "bolts": 4,
+        "notes": "Step around the corner and make a few face moves, around 5.9+ to 5.10-, to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105717373"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717373": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jah_man.txt"
+      },
+      "changed": "All six pitches written. No rappel table: only a count of four raps with one 70 m rope.",
+      "pitch_count_found": 6,
+      "other_findings": "Stored grade 5.10c is below the text's current 5.11+ and 5.12 pitches after the lower section was rebuilt."
+    }
+  },
+  "ut_ministry": {
+    "area": "ut_the_rectory",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10c",
+        "lengthM": 37,
+        "anchor": "bolted",
+        "notes": "Take the right-hand of two opposed corners below the leaning pillar. Thin finger laybacks for 30 feet reach a ledge, then the same line, which becomes a corner facing right, largely thin hand jams, continues to the anchor. Variation: the left corner is 5.11a tips laybacking, needs extra green Alien sizes and traverses back at the ledge; watch for rope drag or belay after the traverse."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.11a",
+        "lengthM": 37,
+        "anchor": "bolted",
+        "notes": "Begin with 15 feet of chimney, about 5.9, which feels harder without a #5 Camalot size. A long, steep run of hands and fingers leads to a hole and a hard technical reach onto a loose ledge. Some 20 feet of relaxed hand jamming ends at a mediocre stance."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.10c",
+        "lengthM": 27,
+        "notes": "Easy hands lead to an unexpectedly hard mantle-like move to a shelf. Higher, the crack closes for about 10 feet, giving long reaches protected by wires, then opens into hand and cupped-hand size in a flaring section known as the Burnisher. Stop some 20 feet short of the overhang, or link into the next pitch if rope drag can be managed."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.9",
+        "lengthM": 15,
+        "notes": "Big blocks in the crack lead to the overhang; used with care, hand traverse around the roof's side and go up a stemming box to a fair stance about 20 feet below the rim. Some loose rock. Links with pitch 5 if slings are long enough under the roof."
+      },
+      {
+        "pitch": "5",
+        "grade": "5.11a",
+        "lengthM": 6,
+        "notes": "Exit the box on its left by bridging and liebacking on grippy calcite; brief, friendly hand jamming reaches a sudden top. Protect the hard part using tiny cams or else a number 4 Camalot. Soft for the grade. Descend via Fine Jade."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105717952"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717952": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_ministry.txt"
+      },
+      "changed": "All five pitches written.",
+      "pitch_count_found": 5,
+      "other_findings": ""
+    }
+  },
+  "ut_phantom_sprint": {
+    "area": "ut_echo_tower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.4 C2",
+        "lengthM": 58,
+        "notes": "An easy chimney, about 40 feet, leads to where the tower steepens. Aid the continuous splitter, wide and awkward in spots, to a cramped stance. Can be split with a belay atop the chimney."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 30,
+        "anchor": "hanging belay",
+        "notes": "Dirty C2 moves enter a wide crack, followed by a very clean one that bends right and back left before rising to the belay. Mostly C1."
+      },
+      {
+        "pitch": "3",
+        "grade": "C2",
+        "lengthM": 30,
+        "anchor": "hanging belay",
+        "notes": "Go up good C1 cracks, drifting right as needed. Aid and tension traverses lead into a wide crack, then tension right again to the belay."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.9",
+        "lengthM": 27,
+        "crux": true,
+        "notes": "Roofs start right off the belay with a lot below to hit; the hard part is short. A wide crack and chimney follow, climbed free, ending on a roomy ledge. Much can be french freed, but the final section to the ledge must be freed. Strenuous yet well protected."
+      },
+      {
+        "pitch": "5",
+        "grade": "C0",
+        "lengthM": 14,
+        "bolts": 8,
+        "notes": "Climb the rebolted ladder that finishes the North Chimney route onto the summit ridge. The true high point is a further 30 foot, precarious, thinly protected 5.6 scramble that has to be reversed."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105717916"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717916": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_phantom_sprint.txt"
+      },
+      "changed": "All five pitches written. No rappel table: double rope raps are required.",
+      "pitch_count_found": 5,
+      "other_findings": "Descent needs two ropes (three raps, or by way of Iron Chef)."
+    }
+  },
+  "ut_rasta_wall": {
+    "area": "ut_river_tower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 43,
+        "anchor": "2 bolts in an alcove",
+        "notes": "Start up the obvious beak splitter and tension across to a second beak crack, minding a loose flake and possible big swings. Pass two roofs and follow a C1/C2 crack to the alcove. Back up the anchor with small gear (a small angle plus a beak work)."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 18,
+        "anchor": "hanging belay",
+        "notes": "Surmount the overhang on TCUs and enter the mud seam over it. It may all go free some day, perhaps at hard 5.11, and should go clean. One new bolt supplements the worn anchor."
+      },
+      {
+        "pitch": "3",
+        "anchor": "bolts",
+        "notes": "A fine seam for beaks and small gear up a face from vertical to slightly overhanging. There is one old rivet with a new one beside it. The belay has two new bolts."
+      },
+      {
+        "pitch": "4",
+        "notes": "A beak seam leads to clean wide climbing and wild roof moves. Old rivets here are somewhat suspect. One new bolt was added to the anchor."
+      },
+      {
+        "pitch": "5",
+        "notes": "Easy free climbing to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107078072"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107078072": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_rasta_wall.txt"
+      },
+      "changed": "All five pitches written; no pitch grades given. Rappel only says to rap the route.",
+      "pitch_count_found": 5,
+      "other_findings": ""
+    }
+  },
+  "ut_something_wicked_this_way_comes": {
+    "area": "ut_gothic_nightmare",
+    "pitch_detail": [
+      {
+        "pitch": "1a",
+        "notes": "The start is a crack-and-overhang feature facing right. Go through the roof, not around its right side, and follow rivets and beaks. Back-cleaning midway up the rivet ladder leaves enough rope to reach the anchor. Pitches 1a and 1b total about 210 feet."
+      },
+      {
+        "pitch": "1b",
+        "anchor": "3 bolts",
+        "notes": "Improvise past a gap in the rivet ladder, after which largely clean placements arrive at a slanted stance."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 46,
+        "notes": "Wide gear, #2 and larger, gets you up to the following stance. With more cleaning it should go free."
+      },
+      {
+        "pitch": "3",
+        "lengthM": 43,
+        "notes": "Many rivets appear to have pulled out. Carry small beaks and plenty of rivet hangers, look carefully for rivets, and expect mantles."
+      },
+      {
+        "pitch": "4",
+        "lengthM": 21,
+        "notes": "A bolt and rivet ladder through wild terrain to the summit ridge."
+      },
+      {
+        "pitch": "5",
+        "notes": "Summit ridge: smear past the loosely attached alien head, aid two bolts and pull a hair-raising mantle. An old 1/4 inch bolt here is due for replacement."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106396289"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106396289": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_something_wicked_this_way_comes.txt"
+      },
+      "changed": "Pitch 1 kept as 1a and 1b as split in the text, then 2-5. No pitch grades written. No rappel table.",
+      "pitch_count_found": 5,
+      "other_findings": "Stored 6 pitches; text numbers five with the first split in two."
+    }
+  },
+  "ut_spaceshot": {
+    "area": "ut_leaning_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5th class",
+        "notes": "Scramble up sandy rock to a big ledge ramp trending left and follow it to where a chimney starts, identified by the tree growing some 10 feet up it."
+      },
+      {
+        "pitch": "2",
+        "anchor": "2 drilled pins",
+        "notes": "Climb the enjoyable chimney, 5.6 or 5.7, to a large ledge. If fixing from here, a #3 Camalot can back up the belay; a 60 m rope should reach the ground."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.5",
+        "notes": "Walk around to the right and go up a sandy trough to a ledge under the headwall."
+      },
+      {
+        "pitch": "4",
+        "grade": "C1",
+        "notes": "The steep climbing starts: aid a bolt ladder and then a thin crack up a steep slab to where the wall rears up."
+      },
+      {
+        "pitch": "5",
+        "grade": "C2",
+        "crux": true,
+        "notes": "Follow the crack system up to a belay, pass it by, instead tensioning rightward to a skinny seam. Creative nut placements, offsets and tricams get up it cleanly without cam hooks."
+      },
+      {
+        "pitch": "6",
+        "grade": "C1",
+        "notes": "The crack widens enough to free at a sustained grade, maybe harder than 5.10. Aiding, carry on and use the upper of the two anchor stations."
+      },
+      {
+        "pitch": "7",
+        "grade": "C1",
+        "notes": "The crack leans strongly right, which makes retreating awkward, and it may go free around 5.10. Aid up to the huge Solar Orbit Ledge, a possible if sloping bivy."
+      },
+      {
+        "pitch": "8",
+        "grade": "C1",
+        "notes": "Traverse the ledge to its far right end, pull around the roof and use the line of bolts to finish, with huge exposure at the lip. The follower can take a swing into space there."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105717829"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717829": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_spaceshot.txt"
+      },
+      "changed": "All eight pitches written; no lengths given.",
+      "pitch_count_found": 8,
+      "other_findings": "Stored grade 5.7 matches only the pitch 2 chimney."
+    }
+  },
+  "ut_the_forrest_briggs_indirect_the_mugacki_variation": {
+    "area": "ut_citadel",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "2 bolts",
+        "notes": "Climb a beak seam into a crack, then pendulum right to another loose beak seam. A huge detached flake here must not be knocked onto the belayer."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 56,
+        "notes": "A rope-stretching lead up and to the right until it joins the original Forrest/Briggs line."
+      },
+      {
+        "pitch": "3",
+        "notes": "Climb the arete on the original line."
+      },
+      {
+        "pitch": "4",
+        "notes": "Go straight up to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107846510"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107846510": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_forrest_briggs_indirect_the_mugacki_variation.txt"
+      },
+      "changed": "Four pitches written; pitches 3 and 4 are very brief. No grades given.",
+      "pitch_count_found": 4,
+      "other_findings": "Stored grade 5.3 is not supported by the text."
+    }
+  },
+  "ut_zenyatta_entrada": {
+    "area": "ut_tower_of_babel",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6 C2",
+        "lengthM": 25,
+        "notes": "Start between the leaning boulder and the block on its left with easy moves onto the block, below a thin pin-scarred splitter. A yellow Mastercam protects the start while a large Camalot (#5/#6) covers the ledge mantle. The splitter feeds a corner facing right, capped by a little overhang; offset brass nuts fit the scars, then microcams and nuts to the anchor. Alternative at C1 5.4, or free at 5.10: climb onto the right boulder and take the crack on its right side, .75 up to 4 inches, with some loose rock near the ledge."
+      },
+      {
+        "pitch": "2",
+        "grade": "C2",
+        "lengthM": 25,
+        "notes": "Step left and follow scars up a shallow left-facing corner with cams and nuts; a 4 inch cam helps below the bulge, though its placement is hidden from below. Turn the bulge beside the three-cornered overhang, on its right, with little offset nuts; assorted nuts and cams then reach the station."
+      },
+      {
+        "pitch": "3",
+        "grade": "C2",
+        "lengthM": 30,
+        "notes": "Small nuts then bigger ones up a thin crack; doubled tricams, red to blue, help in blown scars near an optional chain belay, which pitch 2 can stretch to. Go left and up past a pin to two bolts and pendulum left from the second into a corner. The crack leans right and widens (C4 purple, green, red), turns briefly horizontal, then a bulge and easier-angled crack reach the chains."
+      },
+      {
+        "pitch": "4",
+        "grade": "C3",
+        "lengthM": 30,
+        "notes": "Use a bolt to step up and right, then tenuous tricam and nut placements to a thin ledge under a dubious wedge bolt; shorter climbers can hook the ledge to reach it. A small offset cam under the roof leads to offset nuts in the corner that faces left, two bolts and a drilled angle. Strenuous moves out right onto the face with puzzling boxed scars, then fixed pins up and mostly right to a last bolt just short of the station."
+      },
+      {
+        "pitch": "5",
+        "grade": "5.3 C2",
+        "lengthM": 25,
+        "notes": "Two bolts and a hangerless stud lead up and right to a slender seam slanting left. Marginal nuts reach a pin, then nuts and microcams go to a brief flat slot of tight-hand width. Bolts and two pins then climb rightward, with simple free climbing on squared-off scars at the end."
+      },
+      {
+        "pitch": "6",
+        "grade": "3rd class C0",
+        "lengthM": 20,
+        "bolts": 2,
+        "notes": "Circle the shoulder going anticlockwise until the caprock is at its lowest, climb a short bolt ladder and scramble a bit further to the true top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105717340"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717340": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_zenyatta_entrada.txt"
+      },
+      "changed": "All six pitches written.",
+      "pitch_count_found": 6,
+      "other_findings": "Stored grade 5.4 does not match the pitch grades (5.6 C2 to C3)."
+    }
+  },
+  "wy_durrance": {
+    "area": "wy_durrance_approach",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 21,
+        "anchor": "bolts",
+        "notes": "Leaning Column. A low-angle crack turns vertical after about 20 feet, then roughly 25 feet of offwidth ends at a flat break holding a piton. Squeeze behind the column and chimney about 25 feet more to exit on top of the column."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 21,
+        "anchor": "bolts",
+        "notes": "Durrance Crack. Twin cracks go straight up. Protect in the hand-width left one until the wedged block, roughly 55 feet up, (a piton sits about 15 feet up), then commit to the offwidth on the right for the hardest moves and exit right. Save a #4 Camalot for this; without it the last 15 feet or so are badly run out."
+      },
+      {
+        "pitch": "3",
+        "lengthM": 9,
+        "anchor": "bolts",
+        "notes": "Cussin' Crack. Face and offwidth moves reach a small ledge at 20 feet, protected by a #4 or #5 stopper on the flake left of the crack. Follow the narrow ramp right to an easy, well-protected hand crack; going straight up the offwidth is much harder. Extend slings to cut rope drag."
+      },
+      {
+        "pitch": "4",
+        "lengthM": 12,
+        "anchor": "bolts",
+        "notes": "Flake Crack. Take the obvious crack on the right side of the big ledge, using protruding flakes and face footholds, and leave by an offwidth with solid hand jams. A piton is about 15 feet up. Watch for loose rock."
+      },
+      {
+        "pitch": "5",
+        "lengthM": 12,
+        "anchor": "bolts",
+        "notes": "Chockstone Crack. A wide crack or chimney, depending on your size, with an easier first half. Clear the overhanging boulder at the top, with reasonable hand holds, onto a large ledge; shade may be found in a big crack on the left."
+      },
+      {
+        "pitch": "6",
+        "notes": "Jump Traverse. Reverse down about 5 feet onto a little shelf, slip beneath a little overhang to reach a flat-running seam for fingers and reach back to the landing ledge; jumping is rarely done and not advised. Holding the piton by the roof keeps it 5.6, otherwise it is 5.8. Go through a small tunnel, walk the grassy benches to the rightmost crack line and climb about 100 feet to the summit, roped if wanted. Variation, Bailey's Direct: a 150 foot 5.4 hand and offwidth crack just leftward of the belay bolts goes straight to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105714812"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105714812": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_durrance.txt"
+      },
+      "changed": "Six pitches written with the direct finish noted under pitch 6. No rappel table: all raps need two ropes.",
+      "pitch_count_found": 6,
+      "other_findings": ""
+    }
+  },
+  "nc_hostis_humani_generis": {
+    "area": "nc_laurel_knob",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Three starts. Best: lead the opening pitch on Fruit of the Poisonous Tree, rated 5.12+, downclimbing left to anchors under the big groove; a .75 to 1 inch placement is delicate. Second: gain the tree ledge, climb the crack left of Forbidden Fruit and traverse right to the end of its bolt ladder, about C1/2 5.9, with extra small and medium gear. Third: aid the Forbidden Fruit ladder and free right to the anchors (A0 5.9), bringing rivet hangers or slider stoppers."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.12-",
+        "lengthM": 30,
+        "anchor": "gear",
+        "notes": "Leave the anchor rightward to tackle a relentless water-worn channel. Leave it rightward at the last bolt and make your own anchor."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.10+",
+        "lengthM": 52,
+        "anchor": "bolted",
+        "notes": "Go up the slab and angle left to rejoin the water groove."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.10",
+        "lengthM": 49,
+        "anchor": "bolted",
+        "notes": "Stay in the groove through several bulges."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121404267"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121404267": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hostis_humani_generis.txt"
+      },
+      "changed": "Pitches 1-4 written. Pitches 5-7 are only given as a combined 400 ft finish on Groover with no climbing detail, so omitted. No rappel table.",
+      "pitch_count_found": 4,
+      "other_findings": ""
+    }
+  },
+  "skip_reasons": {}
+}

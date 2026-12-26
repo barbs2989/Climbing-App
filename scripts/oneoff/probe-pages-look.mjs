@@ -17,7 +17,7 @@ const port = 20000 + Math.floor(Math.random() * 20000), base = `http://127.0.0.1
 const DIR = process.env.OUT || (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/pages-look"; mkdirSync(DIR, { recursive: true });
 let bad = 0; const want = (ok, what) => { if (!ok) bad++; log(ok ? "ok   " : "FAIL ", what); };
 const server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false", VITE_USE_DB: "true", VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL || "https://probe.supabase.co", VITE_SUPABASE_ANON_KEY: process.env.VITE_SUPABASE_ANON_KEY || "probe" } });
-const id = n => "00000000-0000-4000-8000-0000000000" + n, UID = id("aa"), MATE = id("bb"), OTHER = id("cc"), REQ = id("ee"), CREW = id("d1"), CREW2 = id("d2"), CREW3 = id("d3");
+const id = n => "00000000-0000-4000-8000-0000000000" + n, UID = id("aa"), MATE = id("bb"), OTHER = id("cc"), REQ = id("ee"), CREW = id("d1"), CREW2 = id("d2"), CREW3 = id("d3"), CREW4 = id("d4");
 const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 86400;
 const user = { id: UID, aud: "authenticated", role: "authenticated", email: "probe@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
 const session = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, role: "authenticated", exp }) + ".x", refresh_token: "x", token_type: "bearer", expires_in: 86400, expires_at: exp, user };
@@ -54,6 +54,8 @@ const CREWS = [
   crew(CREW, "r1", [ymd(5), ymd(6)], { crew_day_acks: [ack(UID, ymd(5))], crew_members: [member(UID, { gear_extras: ["Rope"] }), member(MATE, { gear_claims: ["Rope"] }), member(REQ, { status: "pending", note: "I have a 70m rope and a double rack." })] }),
   crew(CREW2, "r2", [ymd(12)], { agreed_date: ymd(12), crew_day_acks: [ack(UID, ymd(12)), ack(MATE, ymd(12))] }),
   crew(CREW3, "r2", [ymd(20)], { created_by: OTHER, crew_members: [member(OTHER), member(UID, { status: "invited" })] }),
+  // A crew whose day has passed, so Past crews has a row (third pass, 2026-12-26).
+  crew(CREW4, "r2", [ymd(-6)], { agreed_date: ymd(-6), crew_day_acks: [ack(UID, ymd(-6)), ack(MATE, ymd(-6))], crew_members: [member(UID), member(MATE), member(OTHER)] }),
 ];
 const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending", note: "We met at Index last month.", created_at: "2026-12-20T00:00:00Z", responded_at: null }, { id: id("f2"), requester: UID, addressee: MATE, status: "accepted", note: null, created_at: "2026-11-01T00:00:00Z", responded_at: "2026-11-02T00:00:00Z" }, { id: id("f3"), requester: OTHER, addressee: UID, status: "accepted", note: null, created_at: "2026-10-01T00:00:00Z", responded_at: "2026-10-02T00:00:00Z" }];
 const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
@@ -93,13 +95,13 @@ try {
     if (/\/rest\/v1\/crews\?/.test(u)) return json(r, one ? CREWS[0] : CREWS);
     if (/profile_tracked_lists/.test(u)) return json(r, one ? { keys: ["fifty", "bulgers", "cascade"] } : [{ keys: ["fifty", "bulgers", "cascade"] }]);
     if (/\/rest\/v1\/climb_logs\?/.test(u)) return json(r, /select=id&|select=route_id&/.test(u) ? [] : LOGS);
-    if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
+    if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=(eq\.wa|in\.\(wa\))(&|$)/.test(u)) return json(r, []); if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
     if (/\/rest\/v1\/routes\?/.test(u)) { if (/area_id=(eq|in)[.(]+wa/.test(u)) return json(r, one ? CRAG[0] : CRAG); const rows = ROUTES.filter(x => u.includes(x.id)); return json(r, one ? rows[0] || null : rows); }
     (asked[screen] = asked[screen] || {})[what] = (u.split("?")[1] || "").slice(0, 400);
     return json(r, one ? null : []);
   });
   const go = async q => { await page.goto(base + q, { waitUntil: "domcontentloaded" }); await page.getByRole("button", { name: "Crews", exact: true }).last().waitFor({ timeout: 180000 }); };
-  const doing = n => { const on = !ONLY || ONLY.includes(n); if (on) screen = n; return on; };
+  const doing = n => { const on = !ONLY || ONLY.includes(n) || /^wide-/.test(n) && ONLY.includes("wide"); if (on) screen = n; return on; };
   const menu = async label => { await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.waitForTimeout(600); if (label) await page.getByRole("button", { name: label }).first().click(); };
   const bar = async name => { await go(""); await page.getByRole("button", { name, exact: true }).last().click(); await page.waitForTimeout(800); };
   const step = async (name, fn) => { if (!doing(name)) return; try { await fn(); } catch (e) { bad++; log("FAIL ", name, e.message.slice(0, 300)); await shot(name + "-failed", false).catch(() => {}); } };
@@ -147,7 +149,7 @@ try {
 
   // ---- POP-UPS AND SHEETS (second pass, 2026-12-26): each is opened from a fresh load and photographed with the reader
   // pointed at the pop-up alone. tap() takes the LAST visible match, which is the one on the top layer.
-  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 5000 }); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
+  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 4000 }).catch(() => loc.nth(i).evaluate(n => n.click())); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms / 2) { const hid = page.getByRole("button", { name: re, includeHidden: true }); const n = await hid.count(); if (n) { await hid.nth(n - 1).evaluate(el => el.click()); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
   const rtab = async w => { await page.locator("[data-cm-route-tabs] button", { hasText: w }).first().click(); await page.waitForTimeout(2500); };
   const route = async (r = "r1", w) => { await go("?route=" + r); await until(/Log|Save/, 60000); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2000); if (w) await rtab(w); };
   const pop = (name, start, ...taps) => step("pop-" + name, async () => { await start(); for (const t of taps) await tap(t); await page.waitForTimeout(1200); await shot("pop-" + name); });
@@ -172,7 +174,7 @@ try {
   await pop("flag", () => route(), /^Contribute/, /^Flag/);
   await pop("wrong-place", () => route(), /^Wrong place/);
   await pop("sun", () => route("r1", "Conditions"), /sun correction|Add your sun report/);
-  await pop("skill-guide", () => route("r3", "Find"), /^Guide:/);
+  await pop("skill-guide", () => route("r3"), /^Guide:/);
   await pop("trip-report", () => route("r1", "Reports"), /River Walker/);
   await pop("trip-report-share", () => route("r1", "Reports"), /River Walker/, /Share trip report/);
   await pop("start-crew", () => route("r1", "Find"), /^Start a crew/);
@@ -199,13 +201,27 @@ try {
   await pop("event", groups, /^Events/, /Lower Wall laps/);
   await pop("event-form", groups, /Cascade Alpine Starts/, /^Events/, /Create event/);
   await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
+  // ---- THIRD PASS (2026-12-26): the pop-ups the second pass could not open. Their boxes were read from the source
+  // (list-boxes-in-source.mjs); these steps photograph the ones sample data can reach.
+  // NOT reached: the full tracks page (needs more rows than the Plan tab shows; it draws the same rows). A shared list needs an
+  // all-hex id in ?list=. Since 2026-12-26 every other step opens its screen: a full run ends "all ok".
+  const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
+  await pop("past-crews", mineCrews, /^Past crews/);
+  await pop("all-crews", mineCrews, /All crews/);
+  const findTab = async () => { await go(""); await until(/Find partners/); await page.getByRole("button", { name: /Find partners/ }).first().click(); await page.waitForTimeout(4000); await tap(/My climbs & areas/); await page.waitForTimeout(2500); };
+  await pop("shared-list", async () => { await go("?list=" + id("a9")); await until(/Climbing list/, 15000); });
+  await pop("your-places", findTab, /^Change$|^Pick places$/);
+  await pop("create-crew", findTab, /^Start a crew/);
+  await pop("trip-recap", mineCrews, /^Past crews/, /How did it go/);
+  await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); }, /Tell your side/);
+  await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
-  if (!ONLY || ONLY.includes("wide")) {
+  if (!ONLY || ONLY.some(n => /^wide/.test(n))) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
     await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
     await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); });
-    await wide("settings", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/^Climbs$/); await tap(/Manage areas/); });
-    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
+    /* At website width the page footer has its own Settings link, later in the page and under the open Menu: the Menu row is the FIRST match. */ const menuSettings = async () => { await go(""); await tap(/^Menu$/); await page.getByRole("button", { name: /^Settings/ }).first().click(); await page.waitForTimeout(1200); }; await wide("settings", menuSettings); await wide("settings-privacy", async () => { await menuSettings(); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/Manage areas/); });
+    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Your profile/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
     await page.setViewportSize({ width: 390, height: 844 });
   }
   await ctx.close();

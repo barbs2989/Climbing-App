@@ -77,6 +77,10 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     report("95", "r3", MATE, 19, 4, "Summit", "Loose rock in the lower gully, so we climbed close together. The crest itself is excellent.", { cond_tags: ["Loose rock", "Windy"], photos: [{ url: PICS[3], alt: "The crest" }], trail_condition: "Clear", bug_pressure: "Light", water_level: "Flowing at camp" }),
   ];
 
+  // Recorded tracks, joined to reports 91 and 92 by id (third pass): [lat, lng, feet, seconds].
+  const line = k => Array.from({ length: 24 }, (_, i) => [47.82 + i * 0.0004 * k, -121.57 + Math.sin(i / 3) * 0.0006, 800 + i * 30, i * 300]);
+  const TRACKS = [["91", MATE, 4, 210, 1], ["92", OTHER, 12, 260, -1]].map(([n, user_id, days, c2c, k]) => ({ id: id(n), route_id: "r1", user_id, date_climbed: ymd(-days), car_to_car_minutes: c2c, gpx_track: { pts: line(k) } }));
+
   const person = (uid, name, username, location, grade, extra) => ({ id: uid, name, username, avatar: null, bio: "Looking for steady partners for weekends.", location, disciplines: ["trad", "alpine"], sport_grade: "5.10b", trad_grade: grade, boulder_grade: "V3", show_name: true, resume_public: true, availability: [], avail_week: [], hiking_speed_ft_hr: 1500, dist_mi: 24, free_from: null, free_to: null, ...extra });
   const PARTNERS = [person(MATE, "River Walker", "riverwalker", "Seattle, WA", "5.9"), person(OTHER, "Morgan Hill", "morganhill", "Index, WA", "5.10c", { dist_mi: 6, free_from: ymd(2), free_to: ymd(9) }), person(C1, "Ash Okafor", "ashok", "Bellingham, WA", "5.10a", { dist_mi: 61 })];
 
@@ -107,7 +111,7 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     climb_logs: u => {
       if (/user_id=eq\./.test(u)) return undefined;
       const r = which(u);
-      if (r && /route_id=eq/.test(u)) return /gpx_track=not/.test(u) ? [] : REPORTS.filter(x => x.route_id === r);
+      if (r && /route_id=eq/.test(u)) return /gpx_track=not/.test(u) ? TRACKS.filter(x => x.route_id === r) : REPORTS.filter(x => x.route_id === r);
       if (/[?&]id=in\./.test(u)) { const rows = REPORTS.filter(x => u.includes(x.id)); return rows.length ? rows : undefined; }
       return undefined;
     },
@@ -146,8 +150,16 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     kudos: u => eq(u, "giver", UID) ? [] : [{ id: id("b1"), giver: MATE, climb_log_id: "00000000-0000-4000-8000-100000000000", route_name: "Standard Route", created_at: ago(1) }, { id: id("b2"), giver: OTHER, climb_log_id: "00000000-0000-4000-8000-100000000000", route_name: "Standard Route", created_at: ago(2) }],
     messages: u => { const other = [MATE, OTHER, REQ].find(x => u.includes("recipient_id.eq." + x)); const rows = other ? DMS.filter(m => m.sender_id === other || m.recipient_id === other) : DMS; return rows.slice().reverse(); },
   };
+  // Third pass: two listed places (Your places needs two), and one past trip to report on and to answer.
+  const CREW4 = id("d4"), listing = (n, area_id, name, area_type) => ({ id: id(n), area_id, disciplines: ["trad"], free_from: null, free_to: null, note: null, created_at: ago(30), areas: { name, area_type, path: "usa.washington." + area_id } });
+  const trips = {
+    partner_areas: (u, q) => q.method() === "GET" && eq(u, "user_id", UID) ? [listing("c5", "wa", area.name, "crag"), listing("c6", "pk", "Sample Peak", "peak")] : undefined,
+    "rpc/my_trip_recaps": [{ crew_id: CREW4, trip_date: ymd(-6), place: null }],
+    "rpc/crew_recap": (u, q) => args(q).p_crew === CREW4 ? [MATE, OTHER].map((about_id, i) => ({ about_id, trip_date: ymd(-6), is_open: true, departed: i === 1, my_outcome: null, their_reply: null, their_note: null })) : [],
+    "rpc/my_trip_reports_about_me": [{ id: id("c7"), crew_id: CREW4, reporter_id: MATE, trip_date: ymd(-6), outcome: "late", updated_at: ago(1), reply: null, note: null }],
+  };
   return {
-    ...routePage,
+    ...routePage, ...trips,
     groups: u => { const rows = [...GROUPS, ...MORE].filter(x => u.includes(x.id)); return rows.length ? rows : GROUPS; },
     group_members: u => /status=eq\.invited/.test(u) ? [] : /user_id=eq\./.test(u) && !/group_id=in/.test(u) ? [{ group_id: G1 }, { group_id: G2 }] : roster.filter(m => u.includes(m.group_id)),
     "rpc/group_member_counts": [{ group_id: G1, member_count: 48 }, { group_id: G2, member_count: 212 }, { group_id: G3, member_count: 96 }, { group_id: G4, member_count: 31 }],
