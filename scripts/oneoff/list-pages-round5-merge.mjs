@@ -13,6 +13,16 @@ const SET = {
 };
 // rewordings: [from, to] pairs, for a sentence the copied-text check refused
 const SUB = {
+  ca_wheel_mountain_standard_route: {"overview":[["on the Black Divide in northern Kings Canyon","in the Black Divide, in the north of Kings Canyon"]],"hazards":[["Ford of the Middle Fork of the Kings River","The Middle Fork Kings River has to be forded"]]},
+  ca_south_west_ridge_aka_yellow_brick_road: {"overview":[["a long walk up the North Fork of Big Pine Creek","a long walk in by Big Pine Creek’s North Fork"]],"descent_text":[["then take the North Fork of Big Pine Creek trail out","then walk the North Fork trail of Big Pine Creek out"]]},
+  ca_ne_ridge: {"descent_text":[["drop back to Alpine Col from the last saddle before the tall spire","from the final saddle short of the tall spire, drop back to Alpine Col"]]},
+  ca_direct_east_face: {"descent_text":[["then drop into the next drainage south of Upper Horton Lake","then drop into the drainage that lies one south of Upper Horton Lake"]]},
+  ca_east_corner_3: {"descent_text":[["walk down the southwest slope (Class 2) to the Ritter-Banner saddle","walk down the Class 2 southwest slope until you reach the saddle shared with Mount Ritter"]]},
+  ca_merced_peak_standard_route: {"overview":[["to the saddle between Ottoway Peak and Merced Peak","to the saddle that separates Merced Peak from Ottoway Peak"]],"approach":[["climb to the saddle between Ottoway Peak and Merced Peak","climb to the saddle that separates Merced Peak from Ottoway Peak"]]},
+  ca_red_peak_standard_route: {"hazards":[["on the north side of Red Peak Pass","on Red Peak Pass’s north side"]]},
+  ca_southeast_buttress_2: {"approach":[["to the lowest point of the southeast buttress","to where the southeast buttress reaches its lowest point"]]},
+  ca_koip_peak_via_parker_pass_and_koip_peak_pass: {"hazards":[["The Parker Pass trail junction is easy to miss","It is easy to walk past the junction for the Parker Pass trail"]]},
+  ca_english_mountain_standard_route: {"overview":[["climbing gentle wooded slopes to the summit rocks. The high point sits","climbing gentle wooded slopes to the rocks at the top. The true summit sits"]],"approach":[["keep west of the rock buttresses on the north side","stay to the west of the buttresses that guard the north side"]]},
   ca_glacier_ridge_standard_route: { descent_text: [["drops west over talus, sand and steeper Class 3 slabs to the Elizabeth Pass trail", "drops west to the Elizabeth Pass trail, over sand and talus first and then steeper slabs with Class 3 steps"]] },
   ca_university_peak_standard_route: { approach: [["past Gilbert Lake to the foot of Flower Lake. Cross the creek and take", "past Gilbert Lake as far as the outlet end of Flower Lake. Step over the creek there and take"]] },
   ca_mount_rixford_south_slope: { hazards: [["A couple of class 3 moves just below the summit", "Two or so Class 3 moves right under the summit"]] },

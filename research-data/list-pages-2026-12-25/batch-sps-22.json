@@ -1,0 +1,270 @@
+{
+  "ca_north_peak_northeast_face": {
+    "area": "ca_north_peak",
+    "set": {
+      "approach": "Turn off Highway 120 west of Lee Vining, just before the Yosemite entrance, and drive to the Saddlebag Lake trailhead. Head past Greenstone Lake toward Steelhead Lake, go cross-country to Cascade Lake, then take the ramp above it to the ice and snow under the north side of the peak. The rock line starts below the summit, to the right of the big chimney.",
+      "descent_text": "From the summit, walk south to the saddle shared with Mount Conness, drop down the sandy slopes to the Conness Lakes, and follow the drainage back to Saddlebag Lake.",
+      "hazards": [
+        "Loose rock on the opening section of the face",
+        "Snow and ice below the north side on the way to the base",
+        "Loose sand and talus on the descent toward the Conness Lakes"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/203551571/northeast-face",
+        "https://www.mountainproject.com/area/106637283/north-peak",
+        "https://climber.org/reports/1999/493.html",
+        "https://eastsidesports.com/blogs/adventures-trip-reports/11-july-2026-conditions-report-north-peak-northeast-couloir",
+        "https://thehikingviking.tumblr.com/NorthPeak",
+        "https://daiyi.co/blog/North-Peak/"
+      ],
+      "confidence": "low",
+      "notes": "Approach to Cascade Lake and the ramp comes from north-side couloir accounts; no page gives an approach for the rock face itself, so check that it shares that cirque. Gain and distance skipped: the only figures are for the southwest slope or loops. Season skipped: no page fixes months for this peak."
+    }
+  },
+  "ca_excelsior_mountain_standard_route": {
+    "area": "ca_excelsior_mountain",
+    "set": {
+      "overview": "The usual way up Excelsior is a long walk and scramble from Virginia Lakes. A good trail leads to a high pass at about 11,000 feet, then open cross-country ground, a steep loose hill and a final ridge lead south to the 12,446-foot summit. Most of it is easy walking, with some loose footing and a little route-finding.",
+      "approach": "Drive Virginia Lakes Road from Highway 395 near Conway Summit to the trailhead at the end, about 9,800 feet. Follow the trail west past the lakes, including the Frog Lakes, and up switchbacks to the pass at about 11,000 to 11,200 feet, roughly 2.5 miles. Leave the trail there and cross open country to the foot of the steep reddish hill, where the climbing begins.",
+      "descent_text": "Return the way you came: follow the ridge back north, get down or around the reddish hill, regain the pass and take the trail to Virginia Lakes. The hill has poor footing, and going over its top on the way back is a reasonable choice.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose rock and poor footing on the steep reddish hill below the ridge",
+        "Crumbly rock near the summit",
+        "Strong wind on the exposed ridge and top, and afternoon thunderstorms",
+        "Snow can linger on the upper slopes into mid-July"
+      ],
+      "dist_km": 7.64
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.64,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://www.calipidder.com/2013/07/excelsior-mountain-12446/", "retrieved_at": "2026-12-25", "fact": "9.5 miles round trip from Virginia Lakes; halved to 4.75 miles one way" },
+          { "url": "https://sites.google.com/view/wacziarg-climbing/2018-08-25-excelsior-mountain", "retrieved_at": "2026-12-25", "fact": "9.5 miles round trip; halved to 4.75 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.calipidder.com/2013/07/excelsior-mountain-12446/",
+        "https://sites.google.com/view/wacziarg-climbing/2018-08-25-excelsior-mountain",
+        "https://climber.org/reports/2000/638.html",
+        "https://climber.org/reports/1998/327.html",
+        "https://thehikingviking.tumblr.com/Excelsior",
+        "https://mountainfieldguide.com/excelsior-mountain/"
+      ],
+      "confidence": "high",
+      "notes": "Line: Virginia Lakes over the pass. A Sierra Peaks Section outing notice (seen only as a search excerpt, the PDF would not open) uses the same Frog Lakes, 11,100 ft pass, northeast slope and ridge line. Season: a peak page for Excelsior (mountainfieldguide.com) says July through September gives the best chance of a mostly snow-free ascent. One 2000 report estimated 6 miles each way; the two newer 9.5-mile round trips are used."
+    }
+  },
+  "ca_dunderberg_peak_southeast_slopes_from_virginia_lakes": {
+    "area": "ca_dunderberg_peak",
+    "set": {
+      "overview": "A short, steep, trailless climb from the Virginia Lakes to the 12,374-foot top of Dunderberg Peak. Low brush gives way to bare slopes and a rocky rib on the south side, then a broad plateau and a long talus walk to the summit. It is mostly Class 2, with short Class 3 rock on the rib that can be avoided.",
+      "approach": "From Highway 395 near Conway Summit, drive Virginia Lakes Road to its end, about 9,800 feet, and park. There is no trail for this line: strike off north from the parking area through low scrub onto the southeast slopes, aiming for the rocky rib on the south side, which has less loose talus than the ground beside it.",
+      "descent_text": "Go back down the ascent slopes to the parking area, taking care on the loose talus. The gully to the southwest of the line looks quick but turns into slow, shifting blocks. A longer alternative follows the west ridge to a saddle, drops to Moat Lake and takes the path past Blue Lake.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose talus on the slopes and below the summit",
+        "Crumbly rock on the south rib",
+        "Icy patches beside the upper rock rib early in the season",
+        "Exposed summit plateau in afternoon thunderstorms"
+      ],
+      "gain_ft": 2700,
+      "dist_km": 3.06
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 2700,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://themtsarecalling.com/dunderberg/", "retrieved_at": "2026-12-25", "fact": "2,700 ft gain from Virginia Lakes trailhead" },
+          { "url": "https://www.snwburd.com/bob/trip_reports/dunderberg_1.html", "retrieved_at": "2026-12-25", "fact": "about 2,500 ft gain, southeast slopes from the end of the road" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 3.06,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://themtsarecalling.com/dunderberg/", "retrieved_at": "2026-12-25", "fact": "3.8 miles, read as the round trip; halved to 1.9 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://themtsarecalling.com/dunderberg/",
+        "https://www.snwburd.com/bob/trip_reports/dunderberg_1.html",
+        "https://mountainfieldguide.com/dunderberg-peak/",
+        "https://ironhiker.blogspot.com/2026/06/dunderberg-peak.html"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak page for Dunderberg (mountainfieldguide.com) recommends July through September for mostly snow-free conditions. The 3.8 mile figure is not labelled round trip on the page; its 3.5 hour car-to-car time suggests it is. Another report says about 1.5 miles one way (2.4 km), and a 5.6 mile round trip is a different line by Moat Lake."
+    }
+  },
+  "ca_virginia_peak_standard_route": {
+    "area": "ca_virginia_peak",
+    "set": {
+      "overview": "Virginia Peak is a remote 12,001-foot summit on the northern Yosemite crest, usually reached from Green Creek over Virginia Pass. The climb goes to the saddle shared with Twin Peaks and then up loose talus and slabby ridge rock to a broad top. It is rated Class 2, with a few short Class 3 moves near the summit that can mostly be skirted by staying near the ridge.",
+      "approach": "Start at the Green Creek trailhead near Bridgeport, reached by the dirt Green Creek Road off Highway 395. Follow the trail to Green Lake, then the faint use path along the lake's north side up to Virginia Pass, about 5.8 miles and 10,480 feet. Drop into the head of Return Creek, then climb gullies, granite benches and talus to the saddle between Twin Peaks and Virginia, where the summit ridge begins.",
+      "descent_text": "Go back down the ridge to the saddle with Twin Peaks, then descend toward the lake and benches below and climb back over Virginia Pass to Green Creek. Pick the line off the saddle with care, as the ground below cliffs out in places, and remember the climb back up to the pass.",
+      "season": "Jun-Sep",
+      "hazards": [
+        "Loose rock on the upper slopes and summit ridge",
+        "Steep wrong gullies and cliff bands off the direct line",
+        "Early-season snow that may be icy in the morning and soft later",
+        "Faint, brushy use path past Green Lake"
+      ],
+      "dist_km": 13.2
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 13.2,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://climber.org/reports/2007/1611.html", "retrieved_at": "2026-12-25", "fact": "5.8 miles to Virginia Pass, 1.25 miles to camp, 1.15 miles camp to summit: 8.2 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2007/1611.html",
+        "https://themtsarecalling.com/virginiatwin/",
+        "https://backcountrysights.com/virginia-twin-and-eagle-peaks/",
+        "https://thehikingviking.tumblr.com/VirginiaTwin",
+        "https://www.monocounty.org/listing/green-creek-trail/1262/"
+      ],
+      "confidence": "medium",
+      "notes": "Line: Green Creek, Virginia Pass, saddle with Twin Peaks. A Sierra Peaks Section outing plan from 2020 (seen only as a search excerpt) approaches the same way. Season: the county tourism listing for the Green Creek trail recommends June through September; it covers the trailhead, not the summit. Gain skipped: the only summable legs (4,000 ft) do not clearly exceed the net rise. Other lines exist (east face, north ridge, both Class 3)."
+    }
+  },
+  "ca_twin_peaks_sierra_standard_route": {
+    "area": "ca_twin_peaks_sierra",
+    "set": {
+      "approach": "Start at the Green Creek trailhead, reached by the dirt Green Creek Road off Highway 395 near Bridgeport. Follow the trail to Green Lake and the faint use path up to Virginia Pass, about 5.8 miles and 10,480 feet. Drop into upper Return Creek, where parties often camp, and cross to the slopes below the peaks on their southeast side, where the sand and talus climbing starts.",
+      "descent_text": "Return down the scree and talus of the ascent line into upper Return Creek, then climb back over Virginia Pass and follow the trail past Green Lake to Green Creek.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose talus and rockfall in the gully between the summits",
+        "Snow lingering in north-facing gullies and on the approach slopes",
+        "Cliffs on the north side of the peak",
+        "Afternoon thunderstorms on the high ridge"
+      ],
+      "dist_km": 13.36
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 13.36,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://climber.org/reports/2007/1611.html", "retrieved_at": "2026-12-25", "fact": "5.8 miles to Virginia Pass, 1.25 miles to camp, 1.25 miles camp to summit: 8.3 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2007/1611.html",
+        "https://mountainfieldguide.com/twin-peaks-yosemite/",
+        "https://themtsarecalling.com/virginiatwin/",
+        "https://backcountrysights.com/virginia-twin-and-eagle-peaks/"
+      ],
+      "confidence": "medium",
+      "notes": "Row overview fixes the line (Class 2 from the pass side into the basin between the summits). Season: a peak page for Twin Peaks (mountainfieldguide.com) says roughly July through September. Gain skipped: the summable legs (4,300 ft) are below the likely net rise."
+    }
+  },
+  "ca_whorl_mt_north_ridge": {
+    "area": "ca_whorl_mt",
+    "set": {
+      "hazards": [
+        "Sparse protection at many of the hard spots",
+        "Loose, gritty rock, with the orange rock the better choice",
+        "Very exposed knife-edge blocks on some pitches",
+        "Class 4 scrambling if the approach goes over the north summit"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/203426514/north-ridge"
+      ],
+      "confidence": "medium",
+      "notes": "Gain, distance and season skipped: no page opened gives them for the north ridge (all other Whorl pages describe the east-face route)."
+    }
+  },
+  "ca_north_arete_6": {
+    "area": "ca_matterhorn_peak",
+    "set": {
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://mountainfieldguide.com/matterhorn-peak/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak page for Matterhorn Peak (mountainfieldguide.com) gives July through September as generally the most accessible time for scrambling and rock climbing."
+    }
+  },
+  "ca_pettit_peak_standard_route": {
+    "area": "ca_pettit_peak",
+    "set": {
+      "season": "Jun-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://liveandlethike.com/2021/01/02/crown-lake-kerrick-meadow-peeler-lake-loop-hoover-wilderness-yosemite-national-park-ca/"
+      ],
+      "confidence": "low",
+      "notes": "Season: a hiking page for the Peeler Lake loop from the same Twin Lakes (Robinson Creek) trailhead gives June through September; nothing peak-specific. Description, approach, descent, hazards, gain and distance skipped: pages describe several lines (Class 2 north gully from Smedberg/Rodgers side, Class 3 from Return Creek, a traverse from Volunteer) and the Sierra Peaks Section write-up (indexed 2004) would not open, so its line is unknown. If the grade is taken as deciding, the Class 2 line is the north ridge (wacziarg 2021 and climber.org/reports/1999/503)."
+    }
+  },
+  "ca_volunteer_peak_standard_route": {
+    "area": "ca_volunteer_peak",
+    "set": {
+      "season": "Jun-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://liveandlethike.com/2021/01/02/crown-lake-kerrick-meadow-peeler-lake-loop-hoover-wilderness-yosemite-national-park-ca/"
+      ],
+      "confidence": "low",
+      "notes": "Season: same trailhead page as Pettit, June through September; nothing peak-specific. Description, approach, descent, hazards, gain and distance skipped: pages describe several lines (northeast slope from Smedberg Lake, southwest slopes from Rodgers Lake side, west face, south ridge) and no Sierra Peaks Section write-up could be opened."
+    }
+  },
+  "ca_piute_mountain_northeast_ridge": {
+    "area": "ca_piute_mountain",
+    "set": {
+      "overview": "A multi-day scramble to a 10,541-foot summit deep in northern Yosemite. The very long walk in from Twin Lakes goes through Kerrick Canyon to Seavey Pass, and the climb takes the northeast ridge to a saddle, then drops into a cirque on the north side and follows a talus chute to the north ridge. Most of it is Class 2, with short Class 3 sections reported on the upper ridge.",
+      "approach": "From the Robinson Creek trailhead at Mono Village, at the west end of Twin Lakes near Bridgeport, hike past Barney Lake and Peeler Lake into Yosemite. Descend through Kerrick Meadow and Kerrick Canyon and follow the trail south to Seavey Pass, the usual camp. Leave the trail beyond the pass and make for the northeast ridge, where the scrambling begins.",
+      "season": "Jun-Sep",
+      "hazards": [
+        "Short Class 3 steps on the north ridge with cliffs to either side",
+        "Loose or rotten rock on the upper scramble",
+        "Gullies off the correct line can end in cliffs",
+        "Creek crossings on the way in, high in early season"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2010/1774.html",
+        "https://climber.org/reports/1999/503.html",
+        "http://www.firstchurchofthemasochist.com/2018/09/piute-mountain-from-robinson-creek.html",
+        "https://thehikingviking.tumblr.com/PPV",
+        "https://liveandlethike.com/2021/01/02/crown-lake-kerrick-meadow-peeler-lake-loop-hoover-wilderness-yosemite-national-park-ca/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a hiking page for the Peeler Lake loop from the same trailhead gives June through September; nothing peak-specific. Gain and distance skipped: only multi-day totals that cannot be cleanly split (one page implies about 19 miles one way). The row's current approach column is a copy of its descent text, so it is replaced; the existing descent_text was not in fill."
+    }
+  }
+}

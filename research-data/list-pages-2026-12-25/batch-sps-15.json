@@ -1,0 +1,183 @@
+{
+  "ca_mount_thompson_harrington_couloir": {
+    "area": "ca_mount_thompson",
+    "set": {
+      "descent_text": "The usual way off is the North Ridge, an exposed class 3 descent with some technical downclimbing. The first section is awkward to start and the going eases after it. Partway down, quit the ridge on the side that leads back to your starting point, then reverse the walk over the rock ridge to the Treasure Lakes trail and South Lake.",
+      "hazards": [
+        "Snow and ice steepen to about 50 degrees near the top of the couloir",
+        "The North Ridge descent is exposed and includes technical downclimbing",
+        "The start of the ridge descent is the tricky part"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113531186/mt-thompson",
+        "https://mountainproject.com/route/113531195/harrington-couloir?print=1"
+      ],
+      "confidence": "medium",
+      "notes": "Season skipped: no opened page fixes months for this couloir; the hiking-trail windows would be wrong for a snow and ice climb. Gain and distance skipped: no figure from South Lake for this line. A commenter mentions a possible rappel line in the couloir, unconfirmed, left out."
+    }
+  },
+  "ca_mount_powell_standard_route": {
+    "area": "ca_mount_powell",
+    "set": { "season": "Jul-Sep" },
+    "review": {
+      "sources": [
+        "https://www.10adventures.com/hikes/inyo-national-forest/sabrina-basin-to-donkey-lake-trail/",
+        "https://hikeset.com/gs/north-lake-south-lake-loop/",
+        "http://www.sierrapeaks.org/archives/sps01648.htm",
+        "https://climber.org/reports/2000/655.html",
+        "https://climber.org/reports/2000/697.html"
+      ],
+      "confidence": "low",
+      "notes": "Season: a trail guide page for the Sabrina Basin to Donkey Lake trail recommends July through September; a loop hiking guide covering Evolution Basin (where the row's approach starts) gives late July through late September. Both are trail pages, not peak pages. Prose, hazards, gain and distance skipped: the SPS write-ups climb Point Powell from Lake Sabrina (northeast chute or the Thompson-Powell col), none matches the row's class 2 approach from the John Muir Trail over Keating Pass, so the row's line could not be identified. The lead should check that stored approach."
+    }
+  },
+  "ca_mount_wallace_standard_route": {
+    "area": "ca_mount_wallace",
+    "set": {
+      "overview": "Mount Wallace is usually tackled from the Echo Lake drainage above Lake Sabrina. Most of the climb is class 2 talus and loose scree on the north side of the peak, and the difficulty is saved for the summit blocks, rated class 4 here, where a short mantel or a few stiff moves reach the top. Mount Haeckel next door is often added the same day.",
+      "approach": "From the Lake Sabrina trailhead at the end of Highway 168 west of Bishop, hike to Blue Lake, about 3.2 miles, and bear right toward Dingleberry Lake and then Hungry Packer Lake. Just below Hungry Packer, leave the trail to the left for the Echo Lake drainage. Climb past Echo Lake and up the boulder-filled canyon to the tarn and small glacier in the bowl between Wallace and Haeckel, then take the north side of Wallace.",
+      "descent_text": "Downclimb the summit blocks, then run the scree and talus on the north side back to the moraine and tarn in the Wallace and Haeckel bowl. Retrace the drainage past Echo Lake to the Hungry Packer trail and follow it out to Lake Sabrina.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose scree and rock on the north side, with a real chance of knocking blocks loose",
+        "The east face is very loose, rotten class 4 and best avoided",
+        "The summit blocks are the hardest moves on the climb"
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://www.sierrapeaks.org/archives/sps01648.htm",
+        "https://peaksforfreaks.blogspot.com/2013/07/mt-wallace-mt-haeckel-peak-13080.html",
+        "https://climber.org/reports/2000/606.html",
+        "https://climber.org/reports/2016/1870.html",
+        "https://www.10adventures.com/hikes/inyo-national-forest/sabrina-basin-to-donkey-lake-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Line chosen: the one the Sierra Peaks Section write-up uses (from Echo Lake, round the north side of the peak). Season: a trail guide page for the same Sabrina Basin trail system (Donkey Lake) recommends July through September. Summit block is graded anywhere from class 3+ to hard class 4 by different pages. Gain and distance skipped: the only totals (18.2 mi, 7,400 ft) cover several peaks."
+    }
+  },
+  "ca_northwest_ridge_4": {
+    "area": "ca_mt_haeckel",
+    "set": {
+      "descent_text": "Leave the summit by the class 3 slopes on the southeast side, which drop into the basin southeast of the peak. Stay high to get across the low point of the long East Ridge, then pick up the approach again and follow it back to Hungry Packer Lake and the trail to Lake Sabrina.",
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/110944887",
+        "https://www.10adventures.com/hikes/inyo-national-forest/sabrina-basin-to-donkey-lake-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail guide page for the Sabrina Basin trail system (Donkey Lake) recommends July through September. The route page only says early season is preferred, with no months. Gain and distance skipped: no figure for this line."
+    }
+  },
+  "ca_mount_fiske_standard_route": {
+    "area": "ca_mount_fiske",
+    "set": { "season": "Jul-Sep" },
+    "review": {
+      "sources": [
+        "https://hikeset.com/gs/north-lake-south-lake-loop/",
+        "https://en.wikipedia.org/wiki/Mount_Fiske",
+        "https://climber.org/reports/2011/1876.html",
+        "https://climber.org/reports/1995/39.html",
+        "https://www.snwburd.com/bob/trip_reports/fiske_1.html"
+      ],
+      "confidence": "low",
+      "notes": "Season: a hiking guide page for the North Lake to South Lake loop through Evolution Basin gives late July through late September as the reliable window; it is not a peak page. Prose, hazards and distance skipped: class 2 is claimed for the southeast, southwest and northeast ridges, and the only Sierra Peaks Section write-up (2007, newsletter PDF) returned 404, so the row's line could not be chosen."
+    }
+  },
+  "ca_mount_huxley_standard_route": {
+    "area": "ca_mount_huxley",
+    "set": {
+      "overview": "Mount Huxley's west side is the usual way up this pointed summit above Sapphire Lake in Evolution Basin. A broad shoulder leads into a set of chutes and ribs, with loose footing in places, and the class 3 climbing comes near the top of the left-hand branch before an airy class 2 summit ridge. Most parties visit it from a backcountry camp.",
+      "approach": "From North Lake, cross Lamarck Col to Darwin Bench, go cross-country south and join the John Muir Trail below Evolution Lake. Follow it past Sapphire Lake and leave the trail at the north end of the bench between Sapphire Lake and Wanda Lake. Head up the west shoulder toward the chutes on the left portion of the west face.",
+      "descent_text": "Go back down the west side. The chute below the summit leads to the lower slopes at mostly class 2, with a few harder steps possible. Where cliffs block the bottom of the chute, traverse onto the ridge just north of it, then descend scree and boulders to the John Muir Trail.",
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://www.climber.org/reports/2009/1706.html",
+        "https://climber.org/reports/1995/39.html",
+        "https://www.snwburd.com/bob/trip_reports/fiske_1.html",
+        "https://hikeset.com/gs/north-lake-south-lake-loop/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a hiking guide page for the loop through Evolution Basin gives late July through late September; not a peak page. The Sierra Peaks Section write-up (2007 newsletter) returned 404, so the line follows the row's own approach text, matched by climber.org reports. Distance skipped: no figure."
+    }
+  },
+  "ca_mount_mendel_standard_route": {
+    "area": "ca_mount_mendel",
+    "set": {
+      "overview": "The East Face of Mount Mendel rises from the Darwin Glacier and is mostly class 3. A snow gully, ramps and a sandy debris chute lead below the summit cliffs, where the line swings right onto the ridge and finishes through a hidden keyhole in the summit rocks. The rock is loose, route-finding takes care, and it is normally climbed from a camp in Darwin Canyon.",
+      "approach": "From North Lake, take the Lamarck Lakes trail and pick up the use trail that leaves between Lower and Upper Lamarck Lakes for Lamarck Col. Drop from the col into Darwin Canyon to camp, then climb to the Darwin Glacier. The route starts with a diagonal snow gully on the glacier side of Mendel's east face, followed by a leftward ramp into the debris chute.",
+      "descent_text": "Reverse the East Face to the Darwin Glacier, taking care on the loose ledges and the steep snow gully at the bottom. From Darwin Canyon, recross Lamarck Col and follow the Lamarck Lakes trail down to North Lake.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose rock throughout the face; climbers below are exposed to anything knocked off",
+        "Steep snow in the entry gully",
+        "Route-finding: the wrong ramp or chimney leads onto harder ground",
+        "A short wall near the summit where a rope is useful"
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://langenbacher.org/sierrapeaks.org/public_html/archives/sps00771.htm",
+        "http://sierrapeaks.org/archives/sps00027.htm",
+        "http://sierrapeaks.org/archives/sps00044.htm",
+        "https://climber.org/reports/1996/104.html",
+        "https://climber.org/reports/1997/201.html",
+        "https://www.snwburd.com/bob/trip_reports/mendel_1.html",
+        "https://hikeset.com/gs/north-lake-south-lake-loop/"
+      ],
+      "confidence": "medium",
+      "notes": "Line chosen: East Face from the Darwin Glacier with the keyhole finish, used by two Sierra Peaks Section write-ups (1993 calls it standard, 2000); a 1991 one used a southwest route from Evolution Lake. A 2000 write-up reports a rock slide on the face afterwards, so details may have changed. Season: a hiking guide page for the North Lake to South Lake loop gives late July through late September; not a peak page. Gain and distance skipped: no figure."
+    }
+  },
+  "ca_mount_lamarck_mindy": {
+    "area": "ca_mount_lamarck",
+    "set": {
+      "overview": "Mindy is a five-pitch, roughly 500-foot alpine trad route on a sub-peak wall above Upper Lamarck Lake. Hand cracks through roof bulges lead to a steep splitter offwidth, the 5.11 crux, followed by roofs, a tight-hands corner and an easier corner system to the ridge. Bring large cams up to size 6, and finish along the ridge to Lamarck's summit before descending toward Lamarck Col.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "No bolted anchors and no rappel or bail points; every belay is built on gear",
+        "Early-season snow can make the lower part of the return dangerous",
+        "Cliffs drop to the lake on the approach, so stay high on the shoulder"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/121393704/mindy",
+        "https://www.mountainproject.com/route/126612938/christine",
+        "https://forevershewanders.com/the-best-eastern-sierra-day-hike-lower-lamarck-lakes/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a day-hike guide page for the Lamarck Lakes trail advises waiting until July and says the trail is reachable until the road closes, usually late October. It is about the trail, not the climb. Gain skipped: no figure. Approach mileage conflicts between pages (about 6 miles vs 3.85 miles to the base)."
+    }
+  },
+  "ca_hermit_the_standard_route": {
+    "area": "ca_hermit_the",
+    "set": {
+      "overview": "The Hermit is a steep, isolated granite peak above Evolution Valley. The scrambling to the upper mountain goes by a loose chute south of the summit to a notch, then traverses below the ridge to the summit block. That last block is the real climb: short, smooth and Class 5, normally done by getting a rope over the top, and it turns back parties without one.",
+      "approach": "From North Lake, cross Lamarck Col to Darwin Bench and join the John Muir Trail past Evolution Lake to Sapphire Lake. Cross McGee Lakes Pass to the McGee Lakes and continue to the lake southwest of The Hermit. The climbing starts up the first chute south of the summit.",
+      "descent_text": "Come down off the summit block on the rope, return to the notch by staying just below the ridge, and go down the chutes on the side you came up. The chute next to the ascent chute is mostly sand and goes well. Then retrace the way over McGee Lakes Pass to the trail and back across Lamarck Col.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Very loose rock in the chutes, with rockfall onto anyone below",
+        "The summit block needs a rope and gear; there are no bolts on top"
+      ]
+    },
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps01589.htm",
+        "https://www.snwburd.com/bob/trip_reports/hermit_1.html",
+        "https://backcountrysights.com/the-hermit-mount-mcgee/",
+        "https://drdirtbag.com/2025/07/27/the-hermit/",
+        "https://hikeset.com/gs/north-lake-south-lake-loop/"
+      ],
+      "confidence": "low",
+      "notes": "Line chosen: the Sierra Peaks Section 2002 write-up (chute south of summit, approached via McGee Lakes), the only readable SPS one; the 2007 newsletter returned 404. Three other write-ups instead use the east side from Evolution Lake, which the lead may prefer. Season: a hiking guide page for the loop through Evolution Basin gives late July through late September. Gain and distance skipped: no figure for this line."
+    }
+  }
+}

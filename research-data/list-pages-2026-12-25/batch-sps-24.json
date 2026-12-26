@@ -1,0 +1,217 @@
+{
+  "ca_dicks_peak_standard_route": {
+    "area": "ca_dicks_peak",
+    "set": {
+      "overview": "Dicks Peak is a 9,974 foot summit in Desolation Wilderness, climbed here from the Glen Alpine side by way of Dicks Pass. Most of the day is maintained trail. The last mile leaves it for a rough path along the ridge, with loose rock, steep ground near the top and a false summit to get past before the true one.",
+      "approach": "Start at the Glen Alpine trailhead by Lily Lake, at the end of the road past Fallen Leaf Lake. Follow the old road briefly into the trail, turn right at the first junction about 1.7 miles in, right again about 1.6 miles later, and join the Pacific Crest Trail 0.3 miles beyond. After about 0.6 miles, bear left where the other branch goes to Gilmore Lake and climb to Dicks Pass, roughly 7 miles from the car. At the pass, head southwest on a use trail past a dark small peak to a saddle, then climb steeply to the summit, about another mile.",
+      "descent_text": "Return along the use trail from the summit ridge to Dicks Pass, taking care on the loose ground just below the top, then follow the Pacific Crest Trail and the Glen Alpine trails back to Lily Lake.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "Loose scree and rock in the steep chute below the false summit, where one party can knock stones onto another",
+        "Taking the wrong side of the false summit leads onto near-vertical rock",
+        "Snow can lie on the steep north side well into the warm season and freeze hard",
+        "The summit and ridge are open to strong, cold wind"
+      ],
+      "dist_km": 13.04
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 13.04, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://climber.org/reports/2001/833.html", "retrieved_at": "2026-12-25", "fact": "7.1 mi Lily Lake trailhead to Dicks Pass; pass to summit about 2 mi round trip; one way 8.1 mi" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2001/833.html",
+        "https://sierrapeaks.org/archives/sps00541.htm",
+        "https://sierrapeaks.org/archives/sps00088.htm",
+        "https://greglamy.net/Hiking/DicksPeak.html",
+        "http://norcaldogtrails.blogspot.com/2016/08/dicks-peak-from-eagle-falls.html",
+        "https://snwburd.com/bob/trip_reports/dicks_1.html",
+        "https://sites.google.com/site/zbjohnsonadventures/hikes/california-nevada/dicks-pass"
+      ],
+      "confidence": "medium",
+      "notes": "Row is only 'Standard route'. Picked the Glen Alpine / Dicks Pass line because both Sierra Peaks Section write-ups found (1993, 1997) started at Glen Alpine; Bayview is the other common start. SEASON: a personal hike-guide page for the Dicks Pass hike (same pass, reached from Bayview) gives July through October, whenever the pass is crossable. It is not specific to the summit or to the Glen Alpine start. Gain skipped: no figure for this line (published figures are Bayview, or include Mount Tallac). Scree-chute hazard comes from an Eagle Falls outing that shares the final ridge."
+    }
+  },
+  "ca_mount_tallac_trail_mount_tallac_trail": {
+    "area": "ca_mount_tallac_trail",
+    "set": { "season": "Jul-Oct" },
+    "review": {
+      "sources": [
+        "https://sites.google.com/site/zbjohnsonadventures/hikes/california-nevada/mt-tallac",
+        "https://southernlaketahoe.com/hikes/mount-tallac/",
+        "https://bearfoottheory.com/trail-guide-mt-tallac-lake-tahoe/"
+      ],
+      "confidence": "medium",
+      "notes": "SEASON: a hike-guide page for Mount Tallac gives mid-July to mid-October; a second trail-guide page gives a snow-free season of July to early October. A third page is more generous (May through October, perhaps only June through September), so the narrower two-page window was used."
+    }
+  },
+  "ca_granite_chief_granite_chief_trail_from_olympic_valley": {
+    "area": "ca_granite_chief",
+    "set": {
+      "overview": "Granite Chief, 9,006 feet, is walked from Olympic Valley on the Granite Chief Trail, which climbs the east side of the Sierra crest to the Pacific Crest Trail. A short leg along the crest and a use path over decomposed granite finish the ascent. It is a Class 1 outing, but long, steep and short on flat ground.",
+      "approach": "From Highway 89, turn onto Olympic Valley Road and park near the ski lift buildings, leaving the fire station spaces clear. The Granite Chief Trail starts behind the fire station and climbs about 3.5 miles and 2,000 feet to the Pacific Crest Trail. Turn south along the crest trail toward the Granite Chief chairlift, then follow the use path up to the summit.",
+      "descent_text": "Go back down the use path to the Pacific Crest Trail, walk it to the Granite Chief Trail junction, and descend that trail to Olympic Valley. Keep watch for the junction so you do not carry on past it along the crest.",
+      "hazards": [
+        "Snow can linger on the upper trail into early summer",
+        "Creek crossings can run full early in the season",
+        "The upper trail and summit are exposed, with no shelter from afternoon thunderstorms",
+        "Sustained steep climbing with little water once you reach the ridge",
+        "Bears are present in the area"
+      ],
+      "gain_ft": 3281,
+      "dist_km": 9.17
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3281, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://tahoe5peaks.com/the-peaks", "retrieved_at": "2026-12-25", "fact": "3,281 ft gain, Granite Chief trailhead in Olympic Valley" } ] },
+      { "field": "dist_km", "value": 9.17, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://tahoe5peaks.com/the-peaks", "retrieved_at": "2026-12-25", "fact": "11.39 mi round trip, halved to 5.7 mi one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://sierrapeaks.org/archives/sps00138.htm",
+        "https://www.wildernessportal.com/trails/granite-chief",
+        "https://www.theoutbound.com/lake-tahoe/hiking/backpack-granite-chief-2-days",
+        "https://www.ai6xg.com/post/granite-chief-w6-ns-115-activation",
+        "https://tahoe5peaks.com/the-peaks"
+      ],
+      "confidence": "medium",
+      "notes": "A Sierra Peaks Section write-up (1994) used this fire-station trail. Season skipped: the only months found are for the whole Granite Chief Wilderness (June to October), not this peak or trailhead. The row's existing description says northeast ridge; no page opened confirmed which side the use path climbs, so the new text does not name a ridge. A newer page says the old lower trailhead by a cafe is washed out; worth checking."
+    }
+  },
+  "ca_tinker_knob_via_the_pacific_crest_trail": {
+    "area": "ca_tinker_knob",
+    "set": {
+      "season": "Jul-Oct",
+      "hazards": [
+        "Coming from Donner Pass, snow on the east face of Mount Lincoln can last into mid-July",
+        "A sloping snowfield behind Anderson Peak can send a hiker sliding",
+        "The last climb to the top is a steep scramble over boulders",
+        "Leaving the trail for the summit too early can put you on ground that does not go"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://sites.google.com/site/zbjohnsonadventures/hikes/california-nevada/tinker-knob-anderson-peak",
+        "https://www.ai6xg.com/post/tinker-knob-w6-ns-121-activation",
+        "https://trailhiker.wordpress.com/2011/08/18/pct-%E2%80%93-donner-pass-to-tinker-knob/"
+      ],
+      "confidence": "medium",
+      "notes": "SEASON: a personal hike-guide page for Tinker Knob and Anderson Peak gives July to late October, whenever the access road is clear (that page starts from Coldstream, not this row's line)."
+    }
+  },
+  "nv_mount_rose_mount_rose_trail": {
+    "area": "nv_mount_rose",
+    "set": {
+      "hazards": [
+        "The last mile is above treeline with no cover from lightning",
+        "Strong, cold wind on the summit in any season",
+        "Steep drop-offs beside parts of the upper trail",
+        "Sparse signs make the line hard to find when snow hides the tread",
+        "Cars have been broken into at the trailhead"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://tahoetrailguide.com/hiking-mount-rose/",
+        "https://southernlaketahoe.com/hikes/mount-rose/"
+      ],
+      "confidence": "high"
+    }
+  },
+  "ca_mount_lola_lola_trail": {
+    "area": "ca_mount_lola",
+    "set": {
+      "overview": "Mount Lola, 9,148 feet, is walked on a well-defined trail from Henness Pass Road. The path follows Cold Stream through forest to a large meadow about halfway, then climbs more steeply up the ridge to the summit. It is non-technical Class 1 hiking, but a full day with around 2,500 feet of climbing.",
+      "approach": "Drive Highway 89 north from Truckee about 17 miles and turn left on Jackson Meadows Road. After 1.5 miles turn left toward Independence Lake, then in half a mile turn right onto the dirt Henness Pass Road. About 3 miles along, a signed Mount Lola Trail lot is the start. The trail runs up beside Cold Stream to Cold Stream Meadow, then switchbacks up the ridge to the top.",
+      "descent_text": "Return the same way down the ridge, through Cold Stream Meadow and along the creek to the Henness Pass Road lot. Follow the blazes and tread closely below the ridge, where the line is easy to lose under snow.",
+      "hazards": [
+        "A snowfield below the summit can persist late into the season",
+        "Cold Stream must be crossed where the old bridge is failing or gone",
+        "Blazes and tread can be hard to follow on the final climb when snow covers them",
+        "The summit can be cold and windy even when the trailhead is warm"
+      ],
+      "dist_km": 8.85
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 8.85, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.truckeedonnerlandtrust.org/news-events/hike-of-the-month-mount-lola-2", "retrieved_at": "2026-12-25", "fact": "5.5 mi to summit" },
+          { "url": "https://thehuntindaddy.com/index.php/peak-bagging/mount-lola/", "retrieved_at": "2026-12-25", "fact": "11.2 mi round trip, 5.6 mi one way" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.truckeedonnerlandtrust.org/news-events/hike-of-the-month-mount-lola-2",
+        "https://www.truckeedonnerlandtrust.org/news-events/hike-of-the-month-mount-lola",
+        "https://thehuntindaddy.com/index.php/peak-bagging/mount-lola/",
+        "https://truckeetrails.org/trails/mt-lola/",
+        "https://www.hikingproject.com/trail/7054561/mount-lola-trail-14e08",
+        "http://norcaldogtrails.blogspot.com/2016/10/mt-lola-trail.html"
+      ],
+      "confidence": "high",
+      "notes": "Season skipped: no page fixes months (one calls the trail usable all year)."
+    }
+  },
+  "ca_english_mountain_standard_route": {
+    "area": "ca_english_mountain",
+    "set": {
+      "overview": "English Mountain, 8,373 feet, is a rocky crest above Jackson Meadows Reservoir with no trail to the top. The line here goes cross-country from the north, passing west of the rock buttresses and climbing gentle wooded slopes to the summit rocks. The high point sits near the south end of the ridge. Finding the way through forest and old logging roads is much of the work.",
+      "approach": "From Highway 89 north of Truckee, take the Jackson Meadows road west to the reservoir area. The road toward Jackson Lake and English Mountain Ranch is private and closed, so start from a forest road about half a mile to the north. Leave it on foot, keep west of the rock buttresses on the north side, and climb through open forest to the summit ridge, then follow it south to the top.",
+      "descent_text": "Go back north along the summit ridge, drop through the forest west of the rock buttresses and return to the road you started from. Watch for private property signs near Jackson Lake and stay off that land.",
+      "hazards": [
+        "Private land around Jackson Lake, with a closed road that cannot be used for access",
+        "A web of old logging roads makes it easy to go wrong",
+        "A poor line runs into dense brush or harder rock scrambling",
+        "Rough dirt access roads can be too much for a low car"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://sierrapeaks.org/archives/sps00121.htm",
+        "https://sierrapeaks.org/archives/sps00039.htm",
+        "https://www.climber.org/reports/2013/1847.html",
+        "https://ns2.climber.org/reports/2006/1546.html",
+        "https://thehuntindaddy.com/index.php/peak-bagging/english-mountain/"
+      ],
+      "confidence": "medium",
+      "notes": "Row is only 'Standard route'. Picked the north-side line from the 1993 Sierra Peaks Section write-up (the only Section write-up found that describes a line); 2006 and 2013 reports from the Jackson Meadows side are consistent with it. Other lines go from Catfish Lake (NE face chute) and Meadow Lake Road. The private-road detail dates from 1993. Distance and season skipped: no page gives them for this line."
+    }
+  },
+  "ca_sierra_buttes_lookout_trail": {
+    "area": "ca_sierra_buttes",
+    "set": { "season": "Jul-Oct" },
+    "review": {
+      "sources": [
+        "https://www.wildernessportal.com/trails/sierra-buttes",
+        "https://northerncaliforniahikingtrails.com/blog/2018/08/29/sierra-buttes-trail-hike/"
+      ],
+      "confidence": "high",
+      "notes": "SEASON: one trail-guide page says the season runs about July into October once snow clears; a second hike-guide page lists July to October."
+    }
+  },
+  "ca_mount_elwell_mt_elwell_trail": {
+    "area": "ca_mount_elwell",
+    "set": { "gain_ft": 1880, "dist_km": 5.23 },
+    "ledger": [
+      { "field": "gain_ft", "value": 1880, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://thehuntindaddy.com/index.php/peak-bagging/mount-elwell/", "retrieved_at": "2026-12-25", "fact": "1,880 ft gain from the Long Lake trail start" },
+          { "url": "https://www.wildernessportal.com/trails/mount-elwell-peak-trail", "retrieved_at": "2026-12-25", "fact": "about 1,900 ft gain" }
+        ] },
+      { "field": "dist_km", "value": 5.23, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://thehuntindaddy.com/index.php/peak-bagging/mount-elwell/", "retrieved_at": "2026-12-25", "fact": "6.5 mi round trip, 3.25 mi one way" },
+          { "url": "https://www.wildernessportal.com/trails/mount-elwell-peak-trail", "retrieved_at": "2026-12-25", "fact": "about 6 mi round trip, 3 mi one way" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://thehuntindaddy.com/index.php/peak-bagging/mount-elwell/",
+        "https://www.wildernessportal.com/trails/mount-elwell-peak-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Figures are for the shorter start at the end of Lakes Basin Campground (Long Lake trailhead), the first way in on the row. The second page does not tie its figure to one trailhead. An 8 mi / 2,300 ft page was set aside as a longer variant."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "ny_cascade_mountain_slide": {
+    "area": "ny_cascade_mountain",
+    "set": {
+      "descent_text": "Leave the slide alone on the way down and take the marked Cascade Mountain hiking trail, about 2.4 miles from the summit to Route 73. The first stretch off the top is steep, open rock marked with yellow blazes and cairns, and can be icy and very windy. At the road, walk roughly three quarters of a mile back to the Cascade Lakes lot."
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://saratogaskier.blogspot.com/2015/10/cascade-mountain-lucky-7-slide-10262015.html",
+        "https://www.lakeplacid.com/hiking/cascade-mountain"
+      ],
+      "confidence": "medium",
+      "notes": "Road walk distance comes from a party that climbed a neighboring slide from the same day-use area and came down the hiking trail. One other write-up of this slide shows a party downclimbing the slide instead. A rebuilt Cascade trail with a moved trailhead has been planned; check it has not opened."
+    }
+  },
+  "ny_couchsachraga_peak_via_santanoni_ridge": {
+    "area": "ny_couchsachraga_peak",
+    "set": {
+      "dist_km": 12.07,
+      "season": "Apr-Oct"
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 12.07,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://www.adirondackhub.com/hiking/the-santanoni-range", "retrieved_at": "2026-12-25", "fact": "Couchsachraga reached at about 7.5 miles from the trailhead" },
+          { "url": "https://adirondack.net/business/couchsachraga-peak-11124", "retrieved_at": "2026-12-25", "fact": "about 15 miles round trip from Upper Works (7.5 one way)" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.adirondackhub.com/hiking/the-santanoni-range",
+        "https://adirondack.net/business/couchsachraga-peak-11124",
+        "https://newcombny.gov/santanoni-range"
+      ],
+      "confidence": "medium",
+      "notes": "Season: fixed by the town of Newcomb's land page for the Santanoni Range, which says the trail is best used from April to October. It covers the range, not this summit alone; spring mud season runs into mid-June, so the lead may prefer to hold it. Gain skipped: only three-peak totals or an ambiguous 3,140 ft."
+    }
+  },
+  "ak_mount_saint_elias_abruzzi_ridge": {
+    "area": "ak_mount_saint_elias",
+    "set": {
+      "approach": "The 1897 party came overland from the coast, crossing the Malaspina Glacier and working through the glacier system to the Newton Glacier, which leads up to Russell Col at about 12,300 feet where the ridge begins. The trek to the Newton was about 50 air miles. Glacier flights can shorten it today, but bad weather may stall them for days, so carry spare food and fuel. The glaciers have changed greatly since the first ascent.",
+      "descent_text": "Come down the way you went up: follow the ridge back to Russell Col, about 5,700 feet below the summit, then descend the Newton Glacier. Allow for a night out, since a 1964 summit pair coming down in cold and exhaustion had to shelter in the snow near the col and did not reach it until the next day."
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://americanalpineclub.org/publications/aaj/all-japan-mt-st-elias-expedition-1964/",
+        "https://mountainfieldguide.com/mount-saint-elias/",
+        "https://americanalpineclub.org/publications/aaj/reminiscences-of-mt-st-elias/"
+      ],
+      "confidence": "medium",
+      "notes": "Same line: the row is the 1897 route. The descent's 1964 example is a party that joined this ridge at Russell Col from Mount Newton. No page opened describes a modern landing for the Newton Glacier, and none gives gain or distance for this line, so both are skipped."
+    }
+  },
+  "co_grizzly_peak_grizzly_couloir": {
+    "area": "co_grizzly_peak",
+    "set": {
+      "gain_ft": 3500
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3500,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.exploringtherockies.com/2011/06/26/closing-out-ski-season-on-grizzly/", "retrieved_at": "2026-12-25", "fact": "3,500 ft climbed by the couloir from Grizzly Reservoir trailhead" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": ["https://www.exploringtherockies.com/2011/06/26/closing-out-ski-season-on-grizzly/"],
+      "confidence": "medium",
+      "notes": "Fits summit 13,988 less trailhead 10,560 (3,428 ft). Search results for two other outings quote about 4,000 ft (one with a Garfield traverse); those pages were not opened."
+    }
+  },
+  "co_pacific_peak_east_slopes": {
+    "area": "co_pacific_peak",
+    "set": {
+      "approach": "Drive about 2 miles south of Breckenridge on Highway 9 and turn onto Spruce Creek Road to the lower trailhead at 10,400 feet; high-clearance vehicles can continue to an upper trailhead near 11,100 feet. Take the trail past Lower Mohawk Lake and Mohawk Lake into the basin below Pacific, Father Dyer and Crystal Peaks. A faint path reaches a small lake at 12,391 feet. Pass it, turn left and head for the large gully to the southwest, where the climbing begins.",
+      "descent_text": "From the summit, go down the ridge to the east until you reach a low point in the ridgeline, then drop back into the Mohawk Lakes valley you came up and follow the trail out past the lakes to Spruce Creek. The steep, rocky section beside Continental Falls is slow going on the way down.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Loose rock and high rockfall danger in the upper gully when it is dry",
+        "Snow in the gully, about 40 degrees at its steepest, calls for an ice axe and crampons",
+        "Some loose rock along the final ridge crest",
+        "Afternoon thunderstorms often build over the peak in July and August"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.14ers.com/route.php?route=paci1&type=13ers",
+        "https://www.mountainproject.com/area/105745921/pacific-peak",
+        "https://www.coloradounited.com/trails/mohawk-lakes"
+      ],
+      "confidence": "medium",
+      "notes": "Season: fixed by a trail guide page for Mohawk Lakes (this route's approach), which gives July through September as the best hiking and a road closure from late November to about May 20. It is for the approach trail, not the summit. Descent: the east-ridge return is described on the peak's Mountain Project area page, written for the north face; the East Slopes page gives no descent. The route page puts the summit at 13,965 ft, the row at 13,950."
+    }
+  }
+}
