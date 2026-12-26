@@ -249,6 +249,22 @@ try {
   const toast = await page.evaluate(() => [...document.querySelectorAll('[role="status"],[role="alert"]')].map((x) => (x.textContent || "").trim()).join(" | "));
   must(!/GPS track added to this route/.test(toast), `no toast claims the track is already on the climb (${toast.slice(0, 120)})`);
 
+  // ── E. your own report, opened from the climb's page ──
+  console.log("\nE. your own report, opened from the climb's Reports tab");
+  await sleep(1500);
+  const tabOk = await page.evaluate(() => { const bar = document.querySelector("[data-cm-route-tabs]"); const b = bar && [...bar.querySelectorAll("button")].find((e) => /^Reports/.test((e.textContent || "").trim())); if (!b) return false; b.click(); return true; });
+  must(tabOk, "opened the climb's Reports tab");
+  await sleep(1500);
+  const card = await page.evaluate(() => { const els = [...document.querySelectorAll('[role="button"]')].filter((e) => /Trailhead to high camp|Sam Rivers|Moat wide/.test(e.innerText || "") || /trip report|full report/i.test(e.getAttribute("aria-label") || "")); const el = els.find((e) => !e.closest('[role="dialog"]')); if (!el) return [...document.querySelectorAll('[role="button"]')].slice(0, 30).map((e) => (e.getAttribute("aria-label") || e.innerText || "").trim().slice(0, 50)).join(" | "); el.scrollIntoView({ block: "center" }); el.click(); return true; });
+  must(card === true, "opened my report from the list" + (card === true ? "" : " — clickable things on screen: " + card));
+  await sleep(1500);
+  const editBtn = 'button[aria-label="Edit this trip report"], button[aria-label="Edit this log"]';
+  must(!!(await page.$(editBtn)), "the opened report offers Edit (it had none when opened from here)");
+  await page.click(editBtn).catch(() => {});
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  must(!!(await page.$(DLG)), "Edit opened the log form on that log");
+  await tap("Done", DLG); await sleep(600);
+
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  assertions: ${asserted}`);
 } finally {
