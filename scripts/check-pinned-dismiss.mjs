@@ -237,11 +237,15 @@ for (const t of TABS) {
 // verified nothing. Injection-tested: breaking the anchor used to pass. Assert the app is
 // actually on screen before believing anything below.
 //
+//
+// Read on Home, not on whichever tab the baseline loop above ended on: that was Groups, whose empty
+// screen is under the 200-character floor since its header became figures (#4924, 2026-12-26).
 // NOTE ON WHY THE NAV IS NOT ENOUGH: index.html paints a boot placeholder that MIRRORS the
 // real nav (that is what check:boot exists to keep in sync), so `Climbs`/`Logbook` are on
 // screen before React mounts and stay there if it never does. During the injection test the
 // blank app reported `nav present: true` at 58 characters of text. The character count is
 // what actually separates the shell from the app; the nav check only rules out a 404.
+await load("?zt=today", 2200);
 const booted = await page.evaluate(() => {
   const t = document.body.innerText || "";
   return { chars: t.length, hasNav: /Climbs/.test(t) && /Logbook/.test(t) };
