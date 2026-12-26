@@ -1,0 +1,281 @@
+{
+  "ut_in_flight_entertainment": {
+    "area": "ut_promised_land",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on a less than vertical slab of rough brown rock, where the first bolt, a wave-style glue-in, sits high. The bolted pitch finishes on a clear ledge with chains. It can be linked with the second pitch for roughly 40 m of climbing.",
+        "lengthM": 15,
+        "anchor": "chain anchors"
+      },
+      {
+        "pitch": "2",
+        "notes": "Head out left from the belay and follow the arching corner above, which is shallow and faces left, with grey and tan flowstone."
+      },
+      {
+        "pitch": "3",
+        "notes": "Leave the comfortable belay leftward into a left-facing, shallow corner that in time passes one or two roofs. The belay is bolted and exposed, on a small rib of rock close to the top of the wall."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107515276"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107515276": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_in_flight_entertainment.txt"
+      },
+      "changed": "Table for 3 pitches, rappel and descent lines. Uncertain longest-pitch bolt count and per-pitch grades left out. Review: fixed a doubled comma.",
+      "pitch_count_found": 3
+    }
+  },
+  "ut_r_i_p": {
+    "area": "ut_tombstone",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begins at the left edge of a very large flake, mid-way along the base. Pull a small roof, then go up an offwidth corner, where two or so bolts protect, and belay on a good ledge.",
+        "grade": "5.10b",
+        "lengthM": 24
+      },
+      {
+        "pitch": "2",
+        "notes": "Aid straight up the thin crack, mainly on Lost Arrows and blades with an odd thin angle for the first 40 feet or more. Higher up use cams of all sizes, a few bolts, and your own dowels or removable bolts. Belay on another small ledge.",
+        "grade": "A2+",
+        "lengthM": 27
+      },
+      {
+        "pitch": "3",
+        "notes": "Traverse right on 4 bolts to a knifeblade crack with a few fixed pieces, surmount a roof, enter a corner and scramble to the summit belay. There is a reachy hook move on rotten rock that wants a big hook, and long slings are needed against rope drag.",
+        "grade": "A2+",
+        "lengthM": 27
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105718369"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105718369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_r_i_p.txt"
+      },
+      "changed": "Table for 3 pitches. No descent lines: the text gives a 180 ft free-hanging rappel but does not say outright that two ropes are needed. Review: added the fixed rappel sentence, as the text gives a 180 ft free-hanging rappel.",
+      "pitch_count_found": 3,
+      "other_findings": "Rock is very soft and the text says the aid grade could be anywhere from A2 to A4; dowel holes may need hand-placed 3/8 x 2 inch bolts."
+    },
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    }
+  },
+  "ut_shit_show_heaven": {
+    "area": "ut_three_dame_crack_area",
+    "set": {
+      "descent_text": "From the top, a rib on the east to southeast side can be downclimbed."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112260540"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112260540": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_shit_show_heaven.txt"
+      },
+      "changed": "Descent line only; no per-pitch text. Rappel option has no rope reach so no rappel line."
+    }
+  },
+  "ut_unknown_5_11_4": {
+    "area": "ut_hendrix_tower",
+    "set": {
+      "rappels": "One rappel with a 70 m rope from two bolts on the northeast corner of the tower, about 20 ft of scrambling below the true summit.",
+      "descent_text": "Scramble down about 20 ft from the true summit to two bolts on the northeast corner of the tower. One rappel with a 70 m rope reaches the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118911199"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118911199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_unknown_5_11_4.txt"
+      },
+      "changed": "Descent lines only; no per-pitch text."
+    }
+  },
+  "ut_who_s_your_daddy_2": {
+    "area": "ut_padre_canyon",
+    "set": {
+      "descent_text": "From the top, gain the ridge by hiking and scrambling upward to the right. Descend along it, downclimbing in places, until a traverse leads back to the start."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106966954"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106966954": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_who_s_your_daddy_2.txt"
+      },
+      "changed": "Descent line only; pitches are not described well enough for a table. Review: removed the sentence about rappelling (no rope reach for a rappel)."
+    }
+  },
+  "wv_fine_young_cannibals": {
+    "area": "wv_south_end",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on the left wall inside the huge cave and follow the crack in the little corner up to where the cave ends.",
+        "lengthM": 12
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow the crack leftward in a traverse and anchor where the cave opens out.",
+        "lengthM": 6
+      },
+      {
+        "pitch": "3",
+        "notes": "Climb cracks up the wall above until you meet the ramp of Simple J. Malarky.",
+        "lengthM": 24
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/110598243"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110598243": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_fine_young_cannibals.txt"
+      },
+      "changed": "Table for 3 pitches, no per-pitch grades. No descent information.",
+      "pitch_count_found": 3,
+      "other_findings": "Text calls this an advanced aid route (etriers, daisies; first done on pitons, can go clean), while the stored row is trad 5.13a.",
+      "unsure": "The text describes aid climbing and never mentions a free grade, though the start and three pitches fit the route."
+    }
+  },
+  "wv_wild_men_only": {
+    "area": "wv_south_end",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "From right of the cave, go up the Totem Buttress on its left flank to a stance under the big roof, toward its left end.",
+        "lengthM": 27
+      },
+      {
+        "pitch": "2",
+        "notes": "Take the overhang where it is widest and carry on into a squeeze chimney. Above it, continue to below another overhang, traverse left and then climb up to a ledge.",
+        "lengthM": 44
+      },
+      {
+        "pitch": "3",
+        "notes": "Pass the overhang on its right side and finish up the buttress.",
+        "lengthM": 24
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110593810"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110593810": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_wild_men_only.txt"
+      },
+      "changed": "Table for 3 pitches, no per-pitch grades. No descent information.",
+      "pitch_count_found": 3
+    }
+  },
+  "wy_crevasse_route": {
+    "area": "wy_lankin_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on the front of a separate red block and climb its easy left arete past a fixed pin. Stem across the crevasse, protected by a hand-sized cam, then take a pod crack into a left-facing corner and a bolted belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow the crack upward with a short bouldery section protected by a bolt to another bolted belay.",
+        "grade": "5.7+"
+      },
+      {
+        "pitch": "3",
+        "notes": "Carry on up the easier crack and corner. A harder variation at 5.9 goes left to a shallow, bolted groove worn by water."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114283808"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114283808": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_crevasse_route.txt"
+      },
+      "changed": "Table for 3 pitches from running prose. No descent information.",
+      "pitch_count_found": 3
+    }
+  },
+  "wy_feldspar_route": {
+    "area": "wy_main_moonstone",
+    "set": {
+      "descent_text": "Descend by the mellow gully on climber's left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106931904"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106931904": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_feldspar_route.txt"
+      },
+      "changed": "Descent line only; the lower pitches are not described separately."
+    }
+  },
+  "wy_royal_edge": {
+    "area": "wy_grade_ii_wall",
+    "set": {
+      "descent_text": "Walk off to climber's right."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107736788"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107736788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_royal_edge.txt"
+      },
+      "changed": "Descent line only; no per-pitch text. The rappel options have no rope reach, so no rappel line. Review: dropped the mention of no anchors at the top; the text does not place them there."
+    }
+  },
+  "wy_the_world_is_flat": {
+    "area": "wy_main_moonstone",
+    "set": {
+      "descent_text": "From the top, cross the whole dome to the slabs on the far left and walk down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112014539"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112014539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_world_is_flat.txt"
+      },
+      "changed": "Descent line only; no per-pitch text. The uncertain extra-rope rappel option is left out."
+    }
+  },
+  "skip_reasons": {
+    "ut_mr_putterman_goes_to_washington": "pitch numbering garbled: pitch 2 unmarked and four pitches listed against three stored",
+    "ut_mystery_of_the_desert": "no per-pitch text",
+    "ut_shark_tooth_freighter": "no per-pitch text",
+    "ut_super_seam": "only one aid lead described; no descent given",
+    "ut_thing_10": "only the first of three pitches described",
+    "ut_triple_sec": "terse grades and belay notes only; upper pitches not described",
+    "wi_balanced_rock_ridge": "link-up with chosen starting routes; no per-pitch text",
+    "wi_la_monte_regret": "link-up of separate climbs",
+    "wv_roy_gap_chimney_s": "pitch breaks ambiguous; rappel needs two ropes or has no stated reach",
+    "wy_harkness_variation": "no per-pitch text",
+    "wy_the_buzz_and_the_sting": "no per-pitch text",
+    "wy_windex": "no per-pitch text; descent only points to another rappel route",
+    "az_bill_s_route": "no pitch division; rappel has no stated rope reach",
+    "wv_superstition": "third pitch not described, only a pointer to finish on another route; no descent given"
+  }
+}
