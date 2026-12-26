@@ -18,7 +18,7 @@ import ClassicsList from "./ClassicsList.tsx";
 import { usePeakFaces } from "../../lib/usePeakFaces.js";
 import { reachesSummit } from "../../lib/listSummit.js";
 import SavedHereList from "./SavedHereList.tsx";
-import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
+import { BTN_LG, CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { FONT_MONO } from "../../lib/fonts.js";
 import { TYPE } from "../../lib/scale.js";
 import Chevron from "./Chevron.tsx";
@@ -526,7 +526,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             </>
           /* Only claim the crag is empty when the load actually succeeded — otherwise a
              failed refetch reports "no routes" about a crag it never managed to read. */
-          : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, background: C.blueBg, border: "1px solid " + C.blue, color: C.text }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
+          : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, ...SOLID_FILL(C), border:"none", color: C.onSolid }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
       )}
   </>);
   // Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as Washington's
