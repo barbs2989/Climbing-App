@@ -123,7 +123,7 @@
   a second When (crews only) sat far down the panel, and the badge and *Clear filters* added both together. Now the
   *Open crews · Climbers* bar is a **switch** (`src/components/FindViewSwitch.tsx`, `data-cm-find-view`; it replaced the
   jump bar, which only scrolled). **The search is still one**: Search by, the place, Discipline and Distance drive both
-  lists and carry across the switch, and the crews button keeps its count while the climbers show. Only the picked list
+  lists and carry across the switch, and each button keeps its count while the other list shows (the climbers count since 2026-12-26: `_shownN`, what the list draws after every filter, *50+* when the list stopped at its limit, and no number while a read or a check is out or failed; the climbers are built before the page, `_climbersHalf`, so the count exists while the crews are on screen). Only the picked list
   is on the page (`findView`; CrewFinder is handed `embed.tabOff` and still counts). **Crews view**: Discipline,
   Distance, and Filters holding When, Grade, Open spots, Days and *A friend is in it*; ten crews, then *Show all*.
   **Climbers view**: Discipline, When, Distance, Leads, Sort, and Filters holding gender, experience, skills, speed and

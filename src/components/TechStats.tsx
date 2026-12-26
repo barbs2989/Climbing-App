@@ -269,10 +269,10 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _alt=(function(a: unknown){return (Array.isArray(a)?a:(a?[a]:[])).map(function(x: unknown){return String(x==null?"":x).trim();}).filter(Boolean);})(route.altNames!=null?route.altNames:route.alt_names);
   if(_alt.length)facts.push(["Also called",_alt.join(", ")]);
   const _vars=(Array.isArray(route.variations)?route.variations:[]).map(function(v){if(v==null)return "";if(typeof v!=="object")return String(v).trim();return [v.name,v.grade].filter(Boolean).join(" · ")+(v.note?" — "+v.note:"");}).filter(Boolean);
-  /* CRUX is `routes.crux`: WHERE the hardest move or section is ("bulge about halfway up", "first bolt"), as the
-     catalog holds it and as Mountain Project and theCrag describe it, in words. A sentence, so a facts row, not a stat
-     tile; the difficulty itself is the grade (the Crux grade tile). Owner, 2026-11-18. */
-  if(route.crux)facts.push(["Crux",String(route.crux)]);
+  /* WHERE THE CRUX IS (`routes.crux`, a sentence) is NOT drawn here (owner note, 2026-12-25: "we don't need the crux
+     section there ... Move it next to beta section"): it heads the BETA section on Overview, on every discipline
+     (RouteOverviewTab's betaEl), and its "+ Crux" when empty is there too. The difficulty stays here, as the grade
+     (the Crux grade tile). */
   /* OTHER DETAILS (0461): the climber's own label and value for a fact with no field of its own. ONE row holding a line each, so a climber's label can never collide with a built-in row of the same name (rows are found and keyed by label). */
   const _xf=(Array.isArray(route.extraFacts)?route.extraFacts:[]).filter(function(x: {label?: unknown, value?: unknown}){return x&&typeof x.label==="string"&&typeof x.value==="string"&&x.label.trim()&&x.value.trim();}) as {label: string, value: string}[];
   if(_xf.length)facts.push(["Other details",<>{_xf.map(function(x,i){return <div key={i} style={{marginTop:i?3:0}}><span style={{fontWeight:700,color:C.text}}>{x.label.trim()}</span>{": "+x.value.trim()}</div>;})}</>]);
@@ -332,8 +332,8 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     /* Rock, Crux and a boulder's height joined the list 2026-11-25 (owner note: "show all the technical stats even if
        there's no data for it so they know that they can edit it"): each is a field this discipline edits, and each
        vanished when empty. Rock is the CRAG's (AREA_FACT_FIELD), as the tile already falls back to it. */
-    const _want=disc==="bouldering"?["Boulder height","Location","Crux","Landing","Crash pads","Start","Rock","Rock quality","Wet"]
-      :["Location","Crux","Rock"].concat(disc==="toprope"?[]:["Pitches",disc==="aid"?"Wall height":"Route length"]).concat(disc==="sport"?["Bolts"]:[]).concat(disc==="sport"||disc==="trad"?["Protection"]:[]).concat(["Anchor"]).concat(disc==="toprope"?[]:["Rope"]).concat(["Rock quality","Wet"]).concat(disc==="trad"||disc==="aid"?["Fixed gear"]:[]).filter(function(k){const fk=(FACT_FIELD as Record<string,string>)[k];return !fk||fieldScope(fk,scopeCtx(route,disc));});
+    const _want=disc==="bouldering"?["Boulder height","Location","Landing","Crash pads","Start","Rock","Rock quality","Wet"]
+      :["Location","Rock"].concat(disc==="toprope"?[]:["Pitches",disc==="aid"?"Wall height":"Route length"]).concat(disc==="sport"?["Bolts"]:[]).concat(disc==="sport"||disc==="trad"?["Protection"]:[]).concat(["Anchor"]).concat(disc==="toprope"?[]:["Rope"]).concat(["Rock quality","Wet"]).concat(disc==="trad"||disc==="aid"?["Fixed gear"]:[]).filter(function(k){const fk=(FACT_FIELD as Record<string,string>)[k];return !fk||fieldScope(fk,scopeCtx(route,disc));});
     /* A missing crag-wide fact (AREA_FACT_FIELD) is marked with the area's noun, so its Add edits the area once
        for every route on it; the rest stay the route's. All of them render on ONE "Not on file yet" line. */
     _want.forEach(function(k){if(_have.has(k))return;facts.push([k,<span style={{color:C.textMuted,fontStyle:"italic"}}>Not on file yet</span>,onEditArea&&(AREA_FACT_FIELD as Record<string,string>)[k]?_arNoun:true]);});
@@ -355,7 +355,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     const _have=new Set(facts.map(function(f){return f[0];}).concat(stats.map(function(t){return t[0];})));
     const _gainL=disc==="hiking"||disc==="mountaineering"||disc==="alpine"||alpineIce||gainIsWholeOuting?"Total ascent":"Approach gain";
     const _lenL=disc==="alpine"||alpineIce?"Climb length":disc==="scrambling"?"Scramble section":"Route length";
-    const _wantM=iceCrag?["Route length","Pitches","Aspect","Base elevation","Distance","Protection","Crux"]:[_gainL,"Distance","High point"].concat(disc==="hiking"||disc==="mountaineering"?[]:[_lenL]).concat(disc==="alpine"||disc==="ice"||disc==="mixed"?["Pitches"]:[]).concat(["Max slope"]).concat(disc==="alpine"||disc==="ice"||disc==="mixed"?["Protection"]:[]).concat(["Rock","Crux"]);
+    const _wantM=iceCrag?["Route length","Pitches","Aspect","Base elevation","Distance","Protection"]:[_gainL,"Distance","High point"].concat(disc==="hiking"||disc==="mountaineering"?[]:[_lenL]).concat(disc==="alpine"||disc==="ice"||disc==="mixed"?["Pitches"]:[]).concat(["Max slope"]).concat(disc==="alpine"||disc==="ice"||disc==="mixed"?["Protection"]:[]).concat(["Rock"]);
     /* "Distance" stands for whichever distance tile the route would draw (Round trip, Total distance, Distance). */
     const _distOn=_have.has("Round trip")||_have.has("Total distance")||_have.has("Distance");
     _missRows=_wantM.filter(function(k){if(k==="Distance"?_distOn:_have.has(k))return false;const fk=(FACT_FIELD as Record<string,string>)[k];return !!fk&&fieldScope(fk,scopeCtx(route,disc));}).map(function(k): CragFact{return [k,null,true];});
@@ -377,14 +377,14 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
      MOVE into THE CLIMB (they are not copied), with the grade panel, and THE CLIMB adds what only Plan said before:
      which pitch the crux is on, the rack in one line (the counted rows, rackRows) and the rope or simul-climbing. It
      ends with a link to the pitch-by-pitch on Plan. Empty facts stay "+ Add", as on every card (owner, 2026-11-25). */
-  const CLIMB_L=new Set(["Climb length","Pitches","Crux grade","Protection","Rock","Crux","Rack","Rope","Simul-climbing","Variations","Location"]);
+  const CLIMB_L=new Set(["Climb length","Pitches","Crux grade","Protection","Rock","Rack","Rope","Simul-climbing","Variations","Location"]);
   const _pRows=breakdownRows(route).rows as {_kind: string; _badge?: string; crux?: boolean | null; grade?: string | null}[];const _pitches=_pRows.filter(function(r){return r._kind==="pitch";});
   /* Which pitch the crux is on: the pitches the breakdown marks as the crux, else the one pitch whose grade is the crux grade. Two at most, or it says nothing. */
   const _cxG=(route.cruxGrade||route.grade)?cruxGrade(route.cruxGrade||route.grade):null;
   const _pg=function(r: {grade?: string | null}){return r.grade?splitProtection(String(r.grade)).grade:null;};/* a marked crux pitch counts only when its own grade, if it has one, is the crux grade: "5.10a on pitch 4" over a pitch graded 5.9 would contradict ROUTE BREAKDOWN */let _cxP=_pitches.filter(function(r){return !!r.crux&&(!r.grade||!_cxG||_pg(r)===_cxG);});if(!_cxP.length&&_cxG){const m=_pitches.filter(function(r){return _pg(r)===_cxG;});if(m.length===1)_cxP=m;}
   const _cxOn=_cxP.length===1?" on pitch "+_cxP[0]._badge:_cxP.length===2?" on pitches "+_cxP[0]._badge+" and "+_cxP[1]._badge:"";
   const climbStats=stats.filter(function(t){return CLIMB_L.has(t[0]);}).map(function(t): StatTile{return t[0]==="Crux grade"&&_cxOn?[t[0],String(t[1])+_cxOn,t[2]]:t;});
-  const climbFacts: CragFact[]=facts.filter(function(f){return f[0]==="Crux";});const climbMiss: CragFact[]=_missRows.filter(function(f){return CLIMB_L.has(f[0]);});
+  const climbFacts: CragFact[]=[];const climbMiss: CragFact[]=_missRows.filter(function(f){return CLIMB_L.has(f[0]);});
   const _sc=scopeCtx(route,disc);
   if(!isNoRackClass(route)){const _rr=rackRows(route);const _rt=_rr.length?null:routeRackFor(route as Parameters<typeof routeRackFor>[0]);if(_rr.length)climbFacts.push(["Rack",_rr.map(rackItemLine).join(" · ")]);else if(_rt&&_rt.length)climbFacts.push(["Rack",_rt.map(function(x: unknown){return String(x).trim();}).filter(Boolean).join(" · ")]);/* a rack stored as text, as Plan's RACK card shows it */else if(fieldScope("rack",_sc))climbMiss.push(["Rack",null,true]);}
   if(!isNoRopeClass(route)){const _rf=ropeworkFacts(route);const _rope=[route.ropeType,_rf.length].filter(Boolean).join(" ").trim();const _rn=String(route.ropeNote||"").trim();if(_rope)climbFacts.push(["Rope",_rope]);else if(_rn)climbFacts.push(["Rope",_rn]);/* the rope note alone, as ROPEWORK shows it */else if(fieldScope("ropeLen",_sc))climbMiss.push(["Rope",null,true]);if(_rf.simul)climbFacts.push(["Simul-climbing",_rf.simul]);}
