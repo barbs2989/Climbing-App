@@ -131,7 +131,7 @@ function buildRows({ mine, logs, condReports, givenVouches, routeById }: YearCha
 
 function Row({ c }: { c: ChallengeRow }) {
   const cpl = c.cur >= c.tgt, pct = Math.min(100, Math.round(c.cur / c.tgt * 100));
-  return <div data-challenge-row="" style={{ background: C.card, border: "1px solid " + (cpl ? c.col : C.border), borderRadius: 12, padding: "12px 16px" }}>
+  return <div data-challenge-row="" style={{ borderBottom: "1px solid " + (cpl ? c.col : C.borderLight), padding: "12px 0" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
       <span style={{ display: "inline-flex" }}><ActionIcon name={c.icon} size={16} color={c.col}/></span>
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: C.text }}>{c.label}</span>

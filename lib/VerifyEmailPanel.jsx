@@ -75,7 +75,7 @@ export default function VerifyEmailPanel({ email, nudge, onVerified }) {
 
   const btn = { padding: "8px 16px", borderRadius: 8, border: "none", background: C.blue, color: C.onSolid, fontSize: 13, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 };
   const link = { background: "transparent", border: "none", color: C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", padding: "8px 0", textDecoration: "underline" };
-  return (<div ref={box} style={{ background: nudged && open ? C.blueBg : C.card, border: nudged && open ? "1.5px solid " + C.blue : "1px solid " + C.border, borderRadius: 12, padding: 16, marginBottom: 16 }}>
+  return (<div ref={box} style={{ ...(nudged && open ? { background: C.blueBg, border: "1.5px solid " + C.blue, borderRadius: 12, padding: 16 } : { borderBottom: "1px solid " + C.borderLight, padding: "12px 0 16px" }), marginBottom: 16 }}>
     {!open ? <button onClick={() => setOpen(true)} aria-label="Verify your email" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "transparent", border: "none", color: C.text, cursor: "pointer", padding: 0, textAlign: "left" }}>
       <span><span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>Verify your email</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2 }}>Get the ✓ other climbers see — we email you a code.</span></span>
       <span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span>
