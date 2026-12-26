@@ -44399,3 +44399,66 @@ from this session for direct fetch; WebSearch snippets plus blog/AAJ sources wer
 or refute every claim checked this batch.
 
 Next batch continues id-ascending from `wa_garfield_mountain_infinite_bliss`.
+
+## Batch 671 (2026-12-26) -- Garfield Mountain (6 routes), Ghost Peak, Gilbert Peak (Conrad Glacier)
+
+Checked: `wa_garfield_mountain_leaning_spire_west_route`, `wa_garfield_mountain_north_route`,
+`wa_garfield_mountain_preiss_route`, `wa_garfield_mountain_south_route`,
+`wa_garfield_mountain_southeast_face`, `wa_garfield_mountain_southwest_ledges`,
+`wa_ghost_peak_south_route`, `wa_gilbert_peak_conrad_glacier`.
+
+0 fixes, 2 flagged, 6 clean:
+
+- **wa_garfield_mountain_leaning_spire_west_route** -- FLAGGED. Stored FA ("Fred Beckey, Lois
+  Graham & Walt Varney, November 9, 1941") is only partly corroborated: Mountain Project credits
+  the West Route to Beckey alone, with no date and no second/third climber. Varney's own documented
+  first ascents with Beckey are a June 1942 trip to Kangaroo Ridge (Washington Pass), not a
+  November 1941 climb at Garfield, and no source names a "Lois Graham" anywhere in Cascades
+  climbing history. SummitPost separately lists the Leaning Spire itself at 5,040+ ft (120 ft
+  prominence), ~130 ft under this row's own overview text ("a distinct 5,169 ft tower") --
+  single-source on its own, not fixed alone, but combined with the unconfirmed FA it tips this to a
+  human-review flag rather than a clean pass. Flagged via the route-identity procedure, not fixed
+  (no confirmed replacement value).
+- **wa_garfield_mountain_southeast_face** -- FLAGGED. This row (10 pitches, Grade V, 5.10, two-day
+  big-wall style, FA "Pete Doorish (solo) in September 1989") doesn't match the only sourced
+  Garfield "Southeast Face" route found: a Mountain Project-documented 1977 FA, 4 pitches, up an
+  obvious crack in the middle of the face to the ridge, then west to the summit. No source names
+  Doorish, 1989, or a 10-pitch/big-wall version of this face. Most of the row's other fields
+  (approach, gear, descent_text) are generic boilerplate, same pattern as other placeholder rows
+  this pass -- but the overview/FA text here is specific enough, and specific enough to conflict
+  with a real sourced route of the same name, to flag as a possible identity mismatch rather than
+  treat as an ordinary content-depth gap. Not fixed.
+- **wa_garfield_mountain_north_route** -- boilerplate/placeholder content throughout (generic
+  "verify current trail and road conditions" language); nothing found confirms or contradicts it --
+  a content-depth gap, same treatment as Garfield East Rib (batch 670), not an audit finding.
+- **wa_garfield_mountain_preiss_route** -- FA (Mike Preiss, solo, already stored as "exact date
+  within 7/20-22 1999 not settled") matches two independent sources exactly: Mountain Project gives
+  7/20/99, OpenBeta gives 7/21-22/1999. Pitch count (13) and length (518 m) are within normal
+  rounding of Mountain Project's 13 pitches / 515 m. Confirmed, not fixed.
+- **wa_garfield_mountain_south_route** -- FA party and month (Jim Crooks and Judson Nelson, August
+  1940) confirmed by SummitPost and a UW geology history page crediting Crooks's 1940 first
+  ascents; the stored exact day (August 27) is unconfirmed by any secondary source but not
+  contradicted either. The route's internal landmarks (Y Notch, #2 Gully, Key Ledge Traverse) are
+  self-consistent with the Leaning Spire route checked in this same batch, which references the
+  same features. Not fixed.
+- **wa_garfield_mountain_southwest_ledges** -- FA (Steve Martin & Leland Windham, September 2002, a
+  link-up of older lines) names the same two climbers independently confirmed as the FA party of
+  the adjacent Infinite Bliss route (AAC, March 2004 Rock and Ice report) on this same peak --
+  plausible and contextually consistent, though no source names "Southwest Ledges" directly as a
+  distinct route. Not flaggable (nothing contradicts it) and not fixable (nothing independently
+  confirms the name) -- a content-depth gap, not fixed.
+- **wa_ghost_peak_south_route** -- FA (Carla Firey, Joan Firey, David Knudson, Peter Renz, July 17,
+  1970) confirmed by independent sources: a Wikipedia-derived peak page naming the full party and
+  date, and the AAC's 1971 AAJ report on the "Carpetbaggers Traverse" naming three of the four and
+  describing Ghost as a first ascent made on that trip. The sourced "easiest route" is described as
+  the West Face, Class 4, consistent with this row's own beta describing a line up the south and
+  west sides (not a conflict). Not fixed.
+- **wa_gilbert_peak_conrad_glacier** -- summit elevation (8,184 ft) matches Wikipedia, SummitPost
+  and The Mountaineers exactly; older USFS/USGS-era sources give 8,201 ft, normal datum-era
+  variance, not a conflict. Confirmed, not fixed.
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets plus AAJ/blog sources were enough to confirm
+or refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_gilbert_peak_conrad_glacier`.
