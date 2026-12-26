@@ -1,0 +1,701 @@
+{
+ "ut_zombieland": {
+  "area": "ut_salt_lake_slips",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 26,
+    "crux": true,
+    "notes": "Follow a crack system that faces left to where it bends right, then head directly up the face. Gear includes a horizontal cam, a bolt and a solid number 2 near where the flake closes in; a second bolt higher guards the crux and the finish to the anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "notes": "From just over the anchor, go up a shallow corner that faces left and skirt the roof at its top on the left side."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walking off from the top is one way to get down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107814738"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107814738": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_zombieland.txt"
+   },
+   "changed": "Two pitches and a walk-off descent line. No rappels line: no rope reach stated. Review: kept the walk-off line (given as a way down) and the pitch 1 crux flag.",
+   "pitch_count_found": 2
+  }
+ },
+ "va_don_t_pro_the_flake_bro": {
+  "area": "va_reflector_oven",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "upper anchors of Sickbay",
+    "notes": "Begin at a bolt just right of Return to Sickbay. Go past a big flake, with any gear for it placed on the left, then follow a bolt line that gets harder with height to the upper anchor of Sickbay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Clip a bolt off the belay and trend right to an arching crack. Pass the roof, clip another bolt, then either use the right-hand crack or move leftward to one more bolt, finishing at a belay atop the slab. Expect a short runout section around 5.10 and a 5.11 move high up that is hard for short climbers."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107486515"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107486515": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_don_t_pro_the_flake_bro.txt"
+   },
+   "changed": "Two pitches, no per-pitch grades. No descent lines: the rappel is described as doubtful with a 60 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "va_guava_lazy": {
+  "area": "va_lower_ridge_trail_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "gear",
+    "notes": "Start under the obvious corner that faces right. Where it slants right and thins to a seam, climb up to a bolt, trace a line of three bolts directly upward and make a gear belay on the ledge. Leave the old pitons alone."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "crux": true,
+    "notes": "At the leftmost part of the big ledge, friction past three bolts to the easier-angled slab above. The hardest moves of the pitch are on this friction section."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119989888"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119989888": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_guava_lazy.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "va_java_crazy": {
+  "area": "va_lower_ridge_trail_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "tree",
+    "notes": "Start near the first bolt and climb up; detouring into the gully looks easier but is not. A pair of further bolts and some gear protect a big flake facing left; then make committing but solid moves above the large undercling flake to a ledge."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "crux": true,
+    "notes": "Trend leftward to reach a bolt; the direct line above the belay is bold and has no protection. Gain the big ledge, get over the blocky ledge and climb past three headwall bolts; delicate slab balance at the third is the crux, with a runout to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110197902"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110197902": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_java_crazy.txt"
+   },
+   "changed": "Two pitches, rappels line and descent text. No station table. Review: removed rappels line and descent text, the rappels are only an alternative to the walk-off. Review: pitch 1 moves are above the undercling flake, not over it; pitch 2 count of 4 bolts is one plus three on the headwall.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_bee_line": {
+  "area": "vt_bald_hill",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Leave the bushes up a short steep wall to a bolt hidden on the ledge above, then take the slab right of the trees to a comfortable leftward ledge. Belay from gear, or possibly a tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and left off the ledge, using gear and one bolt, then go straight up to the rightmost part of an overlap. Pull through it and continue directly to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112151531"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112151531": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_bee_line.txt"
+   },
+   "changed": "Two pitches and the fixed two-rope sentence. No descent text. Review: kept the two-rope sentence, the text directs two ropes for the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_captain_s_crack_exotic_nut_selection_e_n_s": {
+  "area": "vt_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Easy slabs lead up and a little right past several bolts, with optional gear between them, then a brief tricky steepening reaches the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Steeper climbing goes by a pair of bolts to reach an overlap and then follows the bottomless corner that faces left. Break out right on easy ground to a roomy ledge; small to medium cams and nuts are needed."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107789865"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107789865": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_captain_s_crack_exotic_nut_selection_e_n_s.txt"
+   },
+   "changed": "Two pitches, rappels line and descent text. No station table. Review: removed rappels line and descent text, the anchor the first rappel starts from is not named.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_catamount_corners": {
+  "area": "vt_black_mountain_north",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a/b",
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Head directly for bolt two, or snake up on an easier line, and step into the corner. Place gear high and commit to the crux move into the lieback, exit right at a birch to a ledge, then smear into a fine finger crack in the upper corner and pass a large suspect flake to a big flat ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "anchor": "tree",
+    "notes": "Climb the corners above and to the left until reaching the trees. The rock is somewhat loose, though the start is easy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121430536"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121430536": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_catamount_corners.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_dust_in_bones": {
+  "area": "vt_g_tradisfaction_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the crack in the obvious corner; either of two starting cracks can be used, the left one suiting the grade. Its capping roof is bigger and steeper than it appears, and some rock is friable."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move left from the belay, then climb directly upward, clipping a bolt and carrying on with gear to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112234864"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112234864": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_dust_in_bones.txt"
+   },
+   "changed": "Two pitches, thin but separated by the text. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_eagle_horns": {
+  "area": "vt_eagle_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the corner facing left, climb to a rest under the first roof, pass a big detached flake and go out left on the exposed overhang to a big horn sticking out of the arete. Mantle it, mantle again to a big ledge, clear the small roof up and left into a shallow corner with bouldery moves, then drift rightward on easier rock, by a bolt, to the Eagle perch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb directly up from the perch over a series of big roofs, with plenty of exposure."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121108076"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121108076": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_eagle_horns.txt"
+   },
+   "changed": "Two pitches, no per-pitch grades or lengths. No descent: only rap anchors listed.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_epicormic": {
+  "area": "vt_quartz_crack_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 15,
+    "crux": true,
+    "anchor": "gear (number 2 Camalot)",
+    "notes": "Start up the low-angle corner, angle left over a steeper wall until you can stand, protect in the thin crack and move out onto the nearly flat ceiling; turning it is a burly crux. Easier climbing leads to a belay under the big roof."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 21,
+    "anchor": "bolts",
+    "notes": "Traverse right into the juggy corner and climb it as it steepens to a tricky pull over the last roof, then scramble left up easy slab to the bolts atop The Diagonal's opening pitch. Another finish keeps traversing right to join the upper bolts of pitch 1 on Flight of the Manatee."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121152351"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121152351": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_epicormic.txt"
+   },
+   "changed": "Two pitches and hedged descent lines. Review: removed rappels line and descent text, no rope length is given and it depends on the finish.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_expanding_horizons": {
+  "area": "vt_main_cliff_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9-",
+    "anchor": "2 bolts",
+    "notes": "Follow a short steep slanting crack to a mantle, walk to the rear of that roomy shelf and work up rightward on flakes and jugs, with a brief 5.8 lieback at a bolt. From the alcove ledge above, traverse up and left past five bolts to a vegetated ledge, watching for wedged loose blocks on the right. Long slings help with drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "bolts": 2,
+    "notes": "Climb straight up the face just left of the belay on generous holds and deep horizontals past two bolts, with great exposure and good protection. Either top-belay the second or be lowered down again."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121109784"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121109784": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_expanding_horizons.txt"
+   },
+   "changed": "Two pitches. No descent lines: rappel the route with no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_flippin_the_bird": {
+  "area": "vt_b_middle_cliff_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Reach the chimney by the wet corner on its right, which has good holds and a few jams. Dry your shoes on the small ledge, work up the bottom groove and move right where it widens for a powerful crux onto the flake, then trend right into the upper corner facing right. Large gear, ideally doubled, is very useful."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse right and slightly up to a bigger ledge, go to its far right side and climb good holds to a featured slab. The slab is runout with occasional gear, and a steep face on big holds ends at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112047945"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112047945": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_flippin_the_bird.txt"
+   },
+   "changed": "Two pitches. No descent lines: no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_jolly_roger": {
+  "area": "vt_a_left_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 14,
+    "anchor": "2 bolts",
+    "notes": "An unprotected easy slab: boulder into a groove, follow a ramp that leans left and step over a big block; the anchor sits leftmost on a broad ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b/c",
+    "lengthM": 26,
+    "bolts": 7,
+    "anchor": "spruce tree",
+    "notes": "Bouldery moves leave the ledge for the corner under the roof; traverse left in an airy position and mantle awkwardly by a little spruce, which wants a short sling. Step right over the roof and climb the right side of a short arete to the spruce belay on Fiddler on the Roof. Carry webbing, as the fixed rappel gear has been poor: an old sling and a single ring."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112060886"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112060886": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_jolly_roger.txt"
+   },
+   "changed": "Two pitches. No descent lines: fixed anchor is doubtful.",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch lengths total about 40 m against a stored length of 37 m."
+  }
+ },
+ "vt_log_skidder": {
+  "area": "vt_main_cliff_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 15,
+    "notes": "Climb the wide crack that starts behind a small birch up to a fair-sized ledge. Gear to 5 inches, plus one more wide piece, keeps the lead comfortable."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "notes": "Carry on up the corner system, past a diving-board feature and then a run of stances and cracks to the cliff top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113105727"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113105727": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_log_skidder.txt"
+   },
+   "changed": "Two pitches. No descent lines: rappel off the west side with no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_lost_in_the_forest": {
+  "area": "vt_solstice_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8+",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Climb the mossy slab toward two hard-to-see bolts in the middle of the dark headwall, then follow broken cracks with very good gear to a last featured slab."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Go up an easy corner facing right with small wires and cams until you can stand below a system of vertical cracks. Well-protected horizontal cracks and then a bolt on some dirty rock lead to a grassy shelf."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two 30 m rappels reach the ground.",
+   "descent_text": "Make two rappels of 30 m to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111268238"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111268238": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_lost_in_the_forest.txt"
+   },
+   "changed": "Two pitches, rappels line and descent text. Review: kept descent lines: 30 m drops follow directly on the named two-bolt top anchor.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_maybe_god_s_a_trad_climber": {
+  "area": "vt_b_middle_cliff_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "gear",
+    "notes": "Hard face moves off the ground ease with height. Climb a bulge protected by gear and then one protected by bolts, followed by easier dirty ground to the belay; the middle anchor of Family Picnic is an alternative."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "anchor": "2 bolts",
+    "notes": "Step right and climb easy blocks toward the obvious fist crack, use it to reach good holds and traverse right below the small roof on a steep but friendly finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111874292"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111874292": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_maybe_god_s_a_trad_climber.txt"
+   },
+   "changed": "Two pitches. No descent lines: the 60 m rappel is a real stretch and the two-rappel option states no rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_meadowlark": {
+  "area": "vt_main_cliff_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "anchor": "tree",
+    "notes": "Gain the corner from the ledge above the ground, either by the shallow corner with a block that faces right or by the squeeze chimney. A 5.10 flaring bulge with excellent gear is the crux of this lead, then continue to a ledge beneath an enormous block and head rightward to a ledge with trees. The big block between the pitches moves, though it shows no sign of falling."
+   },
+   {
+    "pitch": "2",
+    "anchor": "chains",
+    "notes": "Pull on reachy jugs back into the corner, set gear high and take on sustained sharp finger locks to a last mantle under the chains. Carry doubles of small cams to 0.75 and singles from 1 to 3."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121371548"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121371548": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_meadowlark.txt"
+   },
+   "changed": "Two pitches, rappels line and descent text. Review: removed rappels line and descent text, number of rappels and stations not given and the shorter rope is hedged.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_milk_train": {
+  "area": "vt_wild_west_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 43,
+    "anchor": "2 bolts",
+    "notes": "Climb a low slab past three bolts to easier ground with gear in a shallow corner facing right. Trend rightward to a bolt where it steepens (straight up is the harder Doucet Direct variation), then angle slightly right up the steep headwall on bolts and thin gear to a blueberry ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "anchor": "tree",
+    "notes": "Easy moves off the belay and scattered gear placements finish the cliff, where a tree serves as the top anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107582345"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107582345": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_milk_train.txt"
+   },
+   "changed": "Two pitches. No descent lines: no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_morose_terminations": {
+  "area": "vt_uuwb_shoulder",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "bolts": 1,
+    "anchor": "gear",
+    "notes": "Take Shitney Gilman as far as the walking ledge and clip the bolt. Move left of it and go straight up dark lichen-covered rock using a grimy sidepull and awkward footholds; this 5.7 to 5.8 crux is unprotected high above the bolt with a ledge below. Mantle and continue to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear or tree",
+    "notes": "Walk and scramble left over 4th class ground to the first weak line, a dirty slab crack. With very small gear, lieback and smear to the slab top, then build a belay in cracks or go farther to solid trees. The two pitches can be run together with long slings."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119896304"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119896304": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_morose_terminations.txt"
+   },
+   "changed": "Two pitches. No descent given. Review: kept pitch 1, it has its own climbing above the shared ledge.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_out_of_the_blue_and_into_the_black": {
+  "area": "vt_main_cliff_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "anchor": "2 bolts",
+    "notes": "Start at a black bolt right of the bolted line on Black Clouds and climb slab and a thin corner crack with small cams to thin moves onto a ledge. A walk up the gully on the right skips this lead, and it is easy to toprope."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Leave the ledge leftward to gain the cracks in the corner's left wall, protecting the start with a number 2 cam, clip a bolt and back-clean the cam. Thin corner cracks hold an early crux; near the top reach right to a bolt, step down and tackle the steep athletic second crux past more bolts to easier ground. Bring 6 or 7 draws for bolts and finger-size cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121163121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121163121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_out_of_the_blue_and_into_the_black.txt"
+   },
+   "changed": "Two pitches. No descent given. Review: kept the crux flag, both named cruxes are on pitch 2.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_peace_and_plugging": {
+  "area": "vt_quartz_crack_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "anchor": "2 bolts",
+    "notes": "Beside a small birch, climb the obvious vertical crack on good gear until it pinches near a bolt. Below the roof, a leftward traverse with occasional gear gains the ledge; it is mostly easy but exposed, and the second risks a big swing."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "anchor": "2 bolts with rap rings",
+    "notes": "Step left toward the easy slab and make a fairly committing mantle by a birch, where a number 3 or 4 cam helps. Step right onto a large block and follow the slab upward; protection is runout."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121503098"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121503098": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_peace_and_plugging.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_peregrination": {
+  "area": "vt_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 37,
+    "crux": true,
+    "anchor": "gear and a birch tree",
+    "notes": "Juggy dirty face leads to a first bolt, with more bolts to a slab and shallow ledge. Pull the roof on hollow holds, minding a loose quartz hold, angle leftward and upward to a large overhang, reach an airy, slightly runout clip and surmount it, then pass three more bolts to a roomy ledge. A rappel anchor on Heavy Weather is off to the right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 24,
+    "notes": "A crack rising from the stance leads into a corner with bushes, then dirty cracks to a large ledge and a lichened face with small gear, finishing on big holds. The pitch is very overgrown."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109501051"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109501051": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_peregrination.txt"
+   },
+   "changed": "Two pitches. No descent lines: no rope length for either rappel.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_reign_of_lichen": {
+  "area": "vt_wild_west_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 18,
+    "bolts": 3,
+    "anchor": "fixed slings on a tree",
+    "notes": "Begin on its own patch of clean rock, left of Milk Train. Work up textured rock with gear in horizontals, then pass three bolts and finish up a shallow open groove."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7-",
+    "lengthM": 27,
+    "bolts": 3,
+    "crux": true,
+    "anchor": "2 bolts with rings",
+    "notes": "Cross the vegetated ledge to the right onto slab and climb over two overlaps to the bolted crux. Follow a ramp up and right until you can break left, by one more bolt, onto textured rock higher up."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117841311"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117841311": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_reign_of_lichen.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "vt_ribbit_ridge": {
+  "area": "vt_guide_s_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "From the middle of the narrow ledge, head up and right to the ramp and over a couple of bolted bulges, then shift slightly rightward to reach the anchor. Gear protects the lower part before the first bolt, and the easy finish is a little runout. The lead is roughly 27 m."
+   },
+   {
+    "pitch": "2",
+    "notes": "Run diagonally up and left, following bolts that are easy to spot, for roughly 21 m. Finish at rap rings slung on a tree lower right, or at a shared anchor up and left across the slab."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110802573"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110802573": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_ribbit_ridge.txt"
+   },
+   "changed": "Two pitches; approximate lengths kept in notes. No descent lines: the 60 m rappels only barely reach.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "va_sagittarius_serpentarius": "Text says the route is a closed project."
+ }
+}
