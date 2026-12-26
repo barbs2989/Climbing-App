@@ -12,6 +12,7 @@ const KM_PER_MI = 1.609344;
 const DROPS = fs.existsSync(`${D}/drops.json`) ? JSON.parse(fs.readFileSync(`${D}/drops.json`, "utf8")) : {};
 // pages the lead's plain fetch is refused: a SECOND, independent reader opened them and recorded what each prints.
 // confirmed.json: { "<route id>.<field>|<url>": { shows: "<figure as printed>", ok: true } }
+const RELEASES = fs.existsSync(`${D}/releases.json`) ? JSON.parse(fs.readFileSync(`${D}/releases.json`, "utf8")) : {};
 const CONFIRMED = fs.existsSync(`${D}/confirmed.json`) ? JSON.parse(fs.readFileSync(`${D}/confirmed.json`, "utf8")) : {};
 const cache = new Map();
 async function page(url) {
@@ -45,7 +46,9 @@ for (const n of process.argv.slice(2)) {
     if (spec.area !== w.area_id) { held.push(`${id}: area ${spec.area} is not ${w.area_id}`); continue; }
     const set = {}, ledger = [];
     // the researcher's own doubt holds a figure: a blank is better than a guess. `drops.json` is the lead's list.
-    const doubt = new Set([...(spec.review && Array.isArray(spec.review.doubtful) ? spec.review.doubtful : []), ...((DROPS[id] && DROPS[id].fields) || [])]);
+    // releases.json: the lead's recorded reason for letting a researcher-flagged figure go on to the page check
+    const rel = new Set((RELEASES[id] && RELEASES[id].fields) || []);
+    const doubt = new Set([...(spec.review && Array.isArray(spec.review.doubtful) ? spec.review.doubtful : []).filter(f => !rel.has(f)), ...((DROPS[id] && DROPS[id].fields) || [])]);
     const low = spec.review && /^low/i.test(String(spec.review.confidence || ""));
     for (const [k, v] of Object.entries(spec.set || {})) {
       const at = `${id}.${k}`;
