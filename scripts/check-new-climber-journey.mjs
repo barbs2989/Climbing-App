@@ -241,9 +241,9 @@ try {
   // landed ~78s into the page, and a 60s wait failed a sheet that then opened anyway -- the walk
   // went on to find it on screen. The elapsed time is printed so a slow open reads as slow.
   const openT0 = Date.now();
-  await page.waitForFunction(() => /Takes about a minute\.|What do you climb\?/.test(document.body.innerText || ""), null, { timeout: GOTO_MS }).catch(() => {});
+  await page.waitForFunction(() => /Takes about a minute\.|What do you climb\?/i.test(document.body.innerText || ""), null, { timeout: GOTO_MS }).catch(() => {});
   const firstScreen = await page.evaluate(() => document.body.innerText || "");
-  const autoOpened = firstScreen.includes("Takes about a minute.") || firstScreen.includes("What do you climb?");
+  const autoOpened = firstScreen.includes("Takes about a minute.") || firstScreen.toLowerCase().includes("what do you climb?");
   if (autoOpened) ok(`onboarding AUTO-OPENED for a brand-new real account (${((Date.now() - openT0) / 1000).toFixed(1)}s after the page settled)`);
   else bad("onboarding did not auto-open for a brand-new real account. The account has no disciplines and the profile read resolved, so accountNeedsOnboarding should be true — check that the effect keys on it and that the device preference is not already set for this profile" + traffic());
 
@@ -283,7 +283,7 @@ try {
     await settledText(page);
     if (!(await clickText("Set up my profile"))) {
       // Already past step 0 -- the editing entry can land on step 1 directly, which is fine.
-      const onStep1 = await page.evaluate(() => (document.body.innerText || "").includes("What do you climb?"));
+      const onStep1 = await page.evaluate(() => (document.body.innerText || "").toLowerCase().includes("what do you climb?"));
       if (!onStep1) dead("Settings opened something that is not Onboarding");
     }
     // THE SETTINGS PATH IS STILL THE ONE WALKED, and that is deliberate rather than left over: the
@@ -302,10 +302,10 @@ try {
   let typedHome = false;
   for (let i = 0; i < 5; i++) {
     const body = await page.evaluate(() => document.body.innerText || "");
-    if (body.includes("What do you climb?")) break;
+    if (body.toLowerCase().includes("what do you climb?")) break;
     // USERNAME (required, saved on Continue): wait out the live availability check, then keep the suggestion.
-    if (body.includes("Choose your username")) await page.waitForFunction(() => !/Checking…/.test(document.body.innerText || ""), null, { timeout: 15000 }).catch(() => {});
-    if (body.includes("Where do you mainly climb?")) {
+    if (body.toLowerCase().includes("choose your username")) await page.waitForFunction(() => !/Checking…/.test(document.body.innerText || ""), null, { timeout: 15000 }).catch(() => {});
+    if (body.toLowerCase().includes("where do you mainly climb?")) {
       const box = page.locator('input[aria-label="Search a range, canyon, or peak"]');
       if (await box.count()) { await box.fill(HOME); typedHome = true; }
       if (!(await clickText("Continue"))) dead("the home-area step offers no 'Continue'");
@@ -314,7 +314,7 @@ try {
     }
     await settledText(page);
   }
-  if (!(await page.evaluate(() => (document.body.innerText || "").includes("What do you climb?")))) dead("the walk never reached the 'What do you climb?' step");
+  if (!(await page.evaluate(() => (document.body.innerText || "").toLowerCase().includes("what do you climb?")))) dead("the walk never reached the 'What do you climb?' step");
   if (typedHome) ok(`typed a home area: ${HOME}`);
   else bad("the setup never showed the home-area step ('Where do you mainly climb?')");
 
@@ -350,11 +350,26 @@ try {
   else ok("picked a gender: Woman");
   if (!(await clickText("Continue"))) dead("the gender step offers no 'Continue'");
   await settledText(page);
-  if (!(await clickText("Finish setup"))) dead("'Finish setup' was not clickable on the last step");
+  // ALERTS is the last step for a guest ("Finish setup"). A signed-in climber gets one more, "Pick a first
+  // objective" (2026-12-25): alerts then says "Continue", and the objective step is skipped here with its own
+  // "Skip for now", which finishes setup. Its "Finish setup" is disabled until a climb is picked.
+  const lastIsAlerts = await page.evaluate(() => [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Finish setup" && !b.disabled));
+  if (lastIsAlerts) {
+    if (!(await clickText("Finish setup"))) dead("'Finish setup' was not clickable on the last step");
+  } else {
+    if (!(await clickText("Continue"))) dead("the notifications step offers neither 'Finish setup' nor 'Continue'");
+    await settledText(page);
+    if (!(await page.evaluate(() => (document.body.innerText || "").toLowerCase().includes("pick a first objective")))) dead("after notifications the walk expected 'Pick a first objective'");
+    ok("setup asks for a first objective");
+    if (!(await clickText("Skip for now"))) dead("the first-objective step offers no 'Skip for now'");
+  }
   await settledText(page);
-  // THE FINISH SCREEN (2026-11-14): "You're all set", the profile as others see it, next steps.
-  if ((await page.evaluate(() => document.body.innerText || "")).includes("You’re all set")) ok("the finish screen says \"You’re all set\"");
+  // THE FINISH SCREEN: "You're all set" on a summit, and a register to sign (2026-12-25). Go to Home and the
+  // next steps appear once it is signed. The heading is drawn in capitals, so it is matched without case.
+  if ((await page.evaluate(() => document.body.innerText || "")).toLowerCase().includes("you’re all set")) ok("the finish screen says \"You’re all set\"");
   else bad("no \"You’re all set\" screen after Finish setup");
+  if (!(await clickText("Sign the register"))) bad("the finish screen offers no 'Sign the register'");
+  await settledText(page);
   if (!(await clickText("Go to Home"))) bad("the finish screen offers no 'Go to Home'");
   await settledText(page);
   ok("finished onboarding");

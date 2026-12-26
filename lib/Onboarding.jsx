@@ -26,6 +26,15 @@
 // Photo, about-you and notifications stay optional. A guest, with no account to keep anything in,
 // can still skip the lot. Zip and photo are asked for where they matter instead: Partners offers a
 // zip for its distance searches (it lists climbers without one since 2026-11-24), and sending a request asks for a photo.
+// A CLIMB, NOT A FORM (owner 2026-12-25, the "alive and interactive" mock-ups, approved the same day). On a phone
+// the steps are knots on one rope up the left side (src/components/SetupRope.tsx): finishing a step ties its knot
+// and the rope below turns orange, and the step label reads "Pitch 2 of 7". A signed-in climber's last question is
+// new and skippable, "Pick a first objective" (src/components/FirstObjectivePick.tsx): climbs near the home town
+// just given, of the kinds and grades just given, or a search; the pick is saved to Objectives before the finish
+// screen names it. The finish screen is a summit: the ridge is drawn, and the climber signs a summit register
+// (src/components/SummitRegister.tsx) before Go to Home and the next steps appear. Every question setup asked
+// before is still asked, in the same order and saved the same way. Nothing moves until a tap, and nothing moves
+// at all under reduced motion.
 // EDITING (opened over a profile that already has disciplines) is the climbing step alone, as it
 // always was -- preceded by the username step for an older account that never chose one -- and it
 // closes on Save, with no finish screen.
@@ -40,7 +49,7 @@ import { SOLID_LEDGE } from "./buttonStyles.js";
 import { clickable } from "./clickable";
 import { useEffect, useRef, useState } from "react";
 import { usePaneTop } from "./usePaneTop.js";
-import { C, DISC, GENDERS, HERO_BG, HERO_SHEEN, LEVEL_DESC, LVL, MOUNTAINS, PROFILE_GRADES, VL, YDSL, fuzzyMatch } from "../ClimbMatchCore.jsx";
+import { C, DISC, GENDERS, HERO_BG, HERO_SHEEN, LEVEL_DESC, LVL, MOUNTAINS, PROFILE_GRADES, VL, YDSL, fuzzyMatch, localYmd, shortDate } from "../ClimbMatchCore.jsx";
 import { isUsernameFree, saveProfileAvatar, searchHomeTowns, uploadProfilePhoto } from "./db";
 import { saveProfile } from "./auth";
 import { cleanUsername, usernameIdeas, usernameProblem, usernameSaveError, USERNAME_GRACE_DAYS } from "./username";
@@ -51,6 +60,11 @@ import { useWideScreen } from "./wideLayout.js";
 import DiscIcon from "../src/components/DiscIcon.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import Av from "../src/components/Av.tsx";
+import SetupRope from "../src/components/SetupRope.tsx";
+import SummitRegister from "../src/components/SummitRegister.tsx";
+import FirstObjectivePick from "../src/components/FirstObjectivePick.tsx";
+import { FONT_DISPLAY, FONT_MONO } from "./fonts.js";
+import { gradeNumFor } from "./grade.js";
 
 // The Settings > Notifications switches, in the words that screen uses.
 const NOTIF_COPY = { crew: ["Crew updates", "Members joining, a climb coming up, how it went"], conditions: ["Condition reports", "Someone reports conditions on a climb you logged"], objectives: ["Your objectives", "Someone logs a climb you saved, one you didn’t send is back in season, or a target day you set has passed"], requests: ["Requests & vouches", "Friend / crew requests and vouches"], discussion: ["Discussion", "Replies to you, @mentions, and new comments where you posted"] };
@@ -62,11 +76,11 @@ const bigGooglePhoto = (u) => String(u || "").replace(/=s\d+(-c)?$/, "=s400-c");
 const GRADED_DISC = ["rock", "bouldering", "alpine", "ice", "mixed", "aid"];
 
 // Each step's name in the desktop rail and its icon above the question.
-const STEP_META = { username: ["Username", "user"], photo: ["Photo", "camera"], home: ["Home area", "pin"], climb: ["Your climbing", "mountain"], about: ["About you", "partners"], alerts: ["Notifications", "bell"] };
+const STEP_META = { username: ["Username", "user"], photo: ["Photo", "camera"], home: ["Home area", "pin"], climb: ["Your climbing", "mountain"], about: ["About you", "partners"], alerts: ["Notifications", "bell"], objective: ["First objective", "mountain"] };
 
 const LOGO = (size) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{display:"block",flexShrink:0}}><rect width="24" height="24" rx="5.5" fill={C.bg}/><g transform="translate(-1.44 -1.44) scale(0.42)" fill="none" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10 50 L24 14 L33.5 33" stroke={C.brand}/><path d="M33.5 33 L42.5 22 L54 50" stroke={C.text}/><circle cx="33.5" cy="33" r="5.4" fill={C.bg} stroke="none"/><circle cx="33.5" cy="33" r="3.3" stroke={C.brand} strokeWidth="2.8"/></g></svg>;
 
-export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameSaved,onDone,initial,onHelp,uid,googlePhoto,avatarNow,onAvatarChange,notifPrefs,onNotifChange}){
+export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameSaved,onDone,initial,onHelp,uid,googlePhoto,avatarNow,onAvatarChange,notifPrefs,onNotifChange,onFirstObjective}){
   const wide=useWideScreen();
   const [home,setHome]=useState(initial&&(initial.homeArea||initial.location)||"");const [disc,setDisc]=useState(initial&&initial.disciplines||[]);
   const [sg,setSg]=useState(initial&&initial.sportGrade||"N/A");const [tg,setTg]=useState(initial&&initial.tradGrade||"N/A");const [bg,setBg]=useState(initial&&initial.boulderGrade||"N/A");
@@ -103,9 +117,13 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   /* The live check: "" (nothing to say) | "checking" | "free" | "taken" | "unknown" (the read failed -- Continue still tries, and the save is the judge). */
   const [unState,setUnState]=useState("");
   /* The photo step needs somewhere to keep the photo: an account. Signed out there is no step rather than one that previews and forgets. */
-  const steps=editing?(needUser?["username","climb"]:["climb"]):["intro"].concat(needUser?["username"]:[],required?["photo"]:[],["home","climb","about","alerts"]);
+  const steps=editing?(needUser?["username","climb"]:["climb"]):["intro"].concat(needUser?["username"]:[],required?["photo"]:[],["home","climb","about","alerts"],/* An objective is kept in the account, so only an account is asked for one. */required&&onFirstObjective?["objective"]:[]);
   const [si,setSi]=useState(0);const step=steps[si];const paneRef=useRef(null);usePaneTop(paneRef,si);
   const [doneShown,setDoneShown]=useState(false);
+  /* The first objective: the row picked, the save in flight, why it failed, and the one that was stored (what the summit names). */
+  const [obj,setObj]=useState(null);const [objBusy,setObjBusy]=useState(false);const [objErr,setObjErr]=useState("");const [objSaved,setObjSaved]=useState(null);
+  /* The summit register is signed by a tap; Go to Home and the next steps follow it. */
+  const [signed,setSigned]=useState(false);
   const next=()=>setSi(i=>Math.min(i+1,steps.length-1));const back=()=>setSi(i=>Math.max(i-1,0));
   const counted=steps.filter(s=>s!=="intro");const stepNo=counted.indexOf(step)+1;
   /* The grade boxes on screen: one per picked discipline that has a ladder. A grade already on file for a discipline no longer picked is kept, not shown. */
@@ -116,6 +134,8 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   const climbOk=disc.length>0&&gradeOk;
   const homeOk=!required||!!((homeQ||"").trim()||home);
   const finish=()=>{if(!disc.length)return;onFinish({/* homeArea is saved into profiles.location, which partner rows print as the climber's city. Send what the box shows -- the picked name or the city already on file -- and fall back to `home` so an untouched box never blanks it. */homeArea:(homeQ||"").trim()||home,homePlaceId:homePlaceId,disciplines:disc,sportGrade:sg,tradGrade:tg,boulderGrade:bg,climbGrades:cg,gender:gender,level:level,zip:/^[0-9]{5}$/.test(zip)&&useZip?zip:""},{keepOpen:!editing});if(!editing)setDoneShown(true);};
+  /* SAVE THE OBJECTIVE FIRST, THEN FINISH: the summit names it, so it must be stored by then. App's handler answers { ok } and says nothing itself; a failure is said here, on the step, and the climber can try again or skip. */
+  const finishWithObjective=()=>{if(!obj||objBusy||!onFirstObjective)return;setObjErr("");setObjBusy(true);Promise.resolve(onFirstObjective(obj)).then(function(r){setObjBusy(false);if(r&&r.ok){setObjSaved(obj);finish();}else setObjErr("Couldn’t save "+obj.name+" to your Objectives. Try again, or skip this for now.");}).catch(function(){setObjBusy(false);setObjErr("Couldn’t save "+obj.name+" to your Objectives. Try again, or skip this for now.");});};
   const detect=()=>{setLocErr("");setTowns(null);setLocBusy(true);homeFromDevice().then(function(r){setLocBusy(false);setHome("");setHomeQ(r.location);setHomeOkd(true);setZip(r.zip);setUseZip(true);/* The town the device names, as a catalog town when one has that exact name in that state; else it stays a label. */setHomePlaceId(null);searchHomeTowns(r.city,r.region,8).then(function(rs){var hit=rs.find(function(t){return t.region===r.region&&t.name.toLowerCase()===String(r.city||"").toLowerCase();});if(hit)setHomePlaceId(hit.id);}).catch(function(){/* the town is filled either way */});}).catch(function(e){setLocBusy(false);setLocErr((e&&e.message)||"Couldn’t find where you are — type your town instead.");});};
   const lookUp=()=>{const q=(homeQ||"").trim();if(!USE_DB||q.length<2||townBusy)return;setTownErr("");setTownBusy(true);searchHomeTowns(q,null,6).then(function(rs){setTownBusy(false);setTowns(rs.map(toTown));}).catch(function(){setTownBusy(false);setTowns(null);setTownErr(townFail);});};
   /* Upload a COPY of a picked photo (or the Google one) into our own storage, the way the profile editor does, and save it at once. The Google URL is used as it is only if its image cannot be fetched to copy. */
@@ -131,9 +151,11 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   const finishDone=(action)=>{if(onDone)onDone(action);else if(onSkip)onSkip();};
 
   /* ── shared pieces ── */
+  /* THE ROPE (phone, first run): the steps as knots up the left side, in place of the progress bar. The website keeps its rail of steps. */
+  const rope=!wide&&!editing;
   const H=(icon,t,sub,opt)=><div style={{marginBottom:24}}>
-    {icon?<div aria-hidden="true" style={{width:44,height:44,borderRadius:12,background:C.card,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16}}><ActionIcon name={icon} size={21} color={C.blue}/></div>:null}
-    <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}><div role="heading" aria-level={2} style={{fontSize:wide?26:24,fontWeight:800,letterSpacing:-0.4,color:C.text,lineHeight:1.2}}>{t}</div>{opt?<span style={{fontSize:11,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase",color:C.textSub,background:C.surface,border:"1px solid "+C.border,borderRadius:20,padding:"3px 8px"}}>Optional</span>:null}</div>
+    {icon&&!rope?<div aria-hidden="true" style={{width:44,height:44,borderRadius:12,background:C.card,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16}}><ActionIcon name={icon} size={21} color={C.blue}/></div>:null}
+    <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}><div role="heading" aria-level={2} style={{fontFamily:FONT_DISPLAY,textTransform:"uppercase",fontSize:30,fontWeight:600,letterSpacing:0.7,color:C.text,lineHeight:1.05}}>{t}</div>{opt?<span style={{fontSize:11,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase",color:C.textSub,background:C.surface,border:"1px solid "+C.border,borderRadius:20,padding:"3px 8px"}}>Optional</span>:null}</div>
     {sub?<div style={{fontSize:14,color:C.textSub,lineHeight:1.55,marginTop:8}}>{sub}</div>:null}
   </div>;
   const chip=(on)=>({padding:"12px 16px",minHeight:44,boxSizing:"border-box",borderRadius:12,border:"1.5px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.surface,color:on?C.onSolid:C.textSub,fontSize:14,fontWeight:700,cursor:"pointer"});
@@ -159,31 +181,29 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
       required&&!ava?[["camera","Add a profile photo","Optional","photo"]]:[],
       required?[["pin","List the areas you climb","So climbers there can find you","areas"]]:[],
       [["mountain","Explore climbs","Conditions, beta and plans for your next objective","climbs"]]);
-    body=<div style={{textAlign:wide?"left":"center"}}>
-      <div aria-hidden="true" style={{width:wide?52:64,height:wide?52:64,borderRadius:32,background:C.greenBg,border:"1px solid "+C.green,display:"flex",alignItems:"center",justifyContent:"center",margin:wide?"0 0 12px":"8px auto 16px"}}><ActionIcon name="check" size={wide?26:30} color={C.green}/></div>
-      <div role="heading" aria-level={2} style={{fontSize:wide?28:26,fontWeight:800,letterSpacing:-0.4,color:C.text}}>You’re all set</div>
-      <div style={{fontSize:14,color:C.textSub,lineHeight:1.55,marginTop:8}}>{required?"This is how other climbers will see you.":(uid?"Your setup is saved.":"Your setup is saved on this device — sign in to keep it.")}</div>
-      <div style={{display:"flex",alignItems:"center",gap:16,textAlign:"left",background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"16px 16px",margin:wide?"16px 0 16px":"16px 0 24px"}}>
-        <Av src={ava||""} size={56}/>
-        <div style={{minWidth:0,flex:1}}>
-          <div style={{fontSize:16,fontWeight:800,color:C.text,overflowWrap:"anywhere"}}>{(initial&&initial.name)||"Climber"}</div>
-          <div style={{fontSize:13,color:C.textSub,marginTop:2,overflowWrap:"anywhere"}}>{[shownName?"@"+shownName:"",where,level].filter(Boolean).join(" · ")}</div>
-          <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:8}}>{disc.map(k=>DISC[k]?<span key={k} style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:12,fontWeight:700,color:DISC[k].color,background:DISC[k].bg,borderRadius:20,padding:"3px 8px"}}><DiscIcon d={k} size={12}/>{DISC[k].label}</span>:null)}</div>
-        </div>
-      </div>
+    const regName=((initial&&initial.name)||"").trim()||(shownName?"@"+shownName:"Climber");
+    body=<div style={{textAlign:"left"}}>
+      <svg viewBox="0 0 310 96" role="img" aria-label="A ridge line reaching its summit" style={{display:"block",width:"100%",maxWidth:310,height:"auto"}}><path d="M0 92 L38 70 L62 78 L104 38 L128 52 L170 8 L196 34 L226 26 L262 62 L286 54 L310 80" fill="none" stroke={C.brand} strokeWidth="2" strokeLinejoin="miter" strokeDasharray="700" style={{animation:"cm-draw 1.3s ease-out"}}/><circle cx="170" cy="8" r="4" fill={C.bg} stroke={C.brand} strokeWidth="2"/></svg>
+      <div role="heading" aria-level={2} style={{fontFamily:FONT_DISPLAY,textTransform:"uppercase",fontSize:36,fontWeight:600,letterSpacing:0.7,lineHeight:1,color:C.text,marginTop:12}}>You’re all set</div>
+      <div style={{fontSize:14,color:C.textSub,lineHeight:1.55,margin:"8px 0 16px"}}>{required?"":(uid?"Your setup is saved. ":"Your setup is saved on this device — sign in to keep it. ")}Every summit has a register. {signed?"You signed this one.":"Sign yours to finish."}</div>
+      <SummitRegister name={regName} dateText={shortDate(localYmd(new Date()))} home={where} kinds={disc.map(k=>DISC[k]?DISC[k].label:"").filter(Boolean)} signed={signed}/>
+      {signed&&objSaved?<div style={{fontSize:14,color:C.textSub,lineHeight:1.5,marginTop:12}}>Your first objective: <b style={{color:C.text}}>{objSaved.name}</b>. It is in your Objectives.</div>:null}
+      {signed?<div style={{marginTop:24}}>
       <div style={{...label,textAlign:"left"}}>Next steps</div>
       <div style={{display:"flex",flexDirection:"column",gap:wide?8:8}}>{rows.map(r=><button key={r[3]} onClick={()=>finishDone(r[3])} style={{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:C.card,border:"1px solid "+C.border,borderRadius:8,padding:"12px 16px",minHeight:60,cursor:"pointer",boxSizing:"border-box"}}><span aria-hidden="true" style={{width:38,height:38,borderRadius:12,background:C.surface,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><ActionIcon name={r[0]} size={18} color={C.brand}/></span><span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14,fontWeight:700,color:C.text}}>{r[1]}</span><span style={{display:"block",fontSize:13,color:C.textSub,marginTop:2,lineHeight:1.4}}>{r[2]}</span></span><span aria-hidden="true" style={{color:C.textMuted,fontSize:18,flexShrink:0}}>›</span></button>)}</div>
+      </div>:null}
     </div>;
-    foot=<Foot primary={<button onClick={()=>finishDone("home")} style={primaryStyle(true)}>Go to Home</button>} extra={onHelp?<button onClick={()=>{finishDone("help");}} style={{...linkBtn,display:"block",width:wide?"auto":"100%",color:C.blue,fontSize:13,textAlign:wide?"left":"center",paddingLeft:wide?0:8}}>See how ClimbMatch works →</button>:null}/>;
+    /* ONE primary action at a time: sign, then go. The register is the last thing setup asks for, and it is one tap. */
+    foot=signed?<Foot primary={<button onClick={()=>finishDone("home")} style={primaryStyle(true)}>Go to Home</button>} extra={onHelp?<button onClick={()=>{finishDone("help");}} style={{...linkBtn,display:"block",width:wide?"auto":"100%",color:C.blue,fontSize:13,textAlign:wide?"left":"center",paddingLeft:wide?0:8}}>See how ClimbMatch works →</button>:null}/>:<Foot primary={<button onClick={()=>setSigned(true)} style={primaryStyle(true)}>Sign the register</button>}/>;
   }else if(step==="intro"){
     body=<div>
-      {wide?null:<div style={{background:HERO_BG,boxShadow:HERO_SHEEN,padding:"calc(40px + env(safe-area-inset-top)) 22px 26px",textAlign:"center",margin:"-8px -20px 0"}}>
-        <div style={{display:"flex",justifyContent:"center",marginBottom:16}}>{LOGO(72)}</div>
-        <div role="heading" aria-level={2} style={{fontSize:27,fontWeight:800,letterSpacing:-0.5,color:C.text}}>Welcome to Climb<span style={{color:C.brand}}>Match</span></div>
-        <div style={{fontSize:14,color:C.textSub,lineHeight:1.5,marginTop:8}}>A few quick questions so we can match you with the right partners and climbs.</div>
+      {wide?null:<div style={{padding:"calc(16px + env(safe-area-inset-top)) 0 0"}}>
+        <div style={{marginBottom:16}}>{LOGO(56)}</div>
+        <div role="heading" aria-level={2} style={{fontFamily:FONT_DISPLAY,textTransform:"uppercase",fontSize:36,fontWeight:600,letterSpacing:0.7,lineHeight:1,color:C.text}}>Welcome to Climb<span style={{color:C.brand}}>Match</span></div>
+        <div style={{fontSize:14,color:C.textSub,lineHeight:1.5,marginTop:12}}>{counted.length} short pitches so we can match you with the right partners and climbs.</div>
       </div>}
       {wide?<div style={{marginBottom:24}}><div role="heading" aria-level={2} style={{fontSize:30,fontWeight:800,letterSpacing:-0.5,color:C.text}}>Welcome to Climb<span style={{color:C.brand}}>Match</span></div><div style={{fontSize:16,color:C.textSub,lineHeight:1.55,marginTop:8}}>A few quick questions so we can match you with the right partners and climbs.</div></div>:null}
-      <div style={{padding:wide?0:"24px 2px 8px",display:"grid",gridTemplateColumns:wide?"1fr 1fr":"1fr",gap:wide?16:0}}>{[["shield","Trusted conditions","Beta, live conditions, and trip reports from climbers who were just there."],["partners","Partners & crews","Find climbers near you, check their vouches, and form a crew."],["calendar","Plan every climb","Day-by-day itineraries, a what-to-bring gear list, float plans, and live forecasts."],["award","Log, list & rank","Track ascents, build and share tick-lists, and see where you land on the leaderboard."]].map(f=><div key={f[1]} style={{display:"flex",gap:12,alignItems:"flex-start",marginBottom:wide?0:16,background:wide?C.card:"transparent",border:wide?"1px solid "+C.border:"none",borderRadius:12,padding:wide?"16px 16px":0}}><div style={{width:38,height:38,borderRadius:12,background:C.card,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><ActionIcon name={f[0]} size={18} color={C.blue}/></div><div><div style={{fontSize:14,fontWeight:700,color:C.text}}>{f[1]}</div><div style={{fontSize:13,color:C.textSub,lineHeight:1.45,marginTop:2}}>{f[2]}</div></div></div>)}</div>
+      <div style={{padding:wide?0:"16px 0 8px",display:"grid",gridTemplateColumns:wide?"1fr 1fr":"1fr",gap:wide?16:0}}>{[["shield","Trusted conditions","Beta, live conditions, and trip reports from climbers who were just there."],["partners","Partners & crews","Find climbers near you, check their vouches, and form a crew."],["calendar","Plan every climb","Day-by-day itineraries, a what-to-bring gear list, float plans, and live forecasts."],["award","Log, list & rank","Track ascents, build and share tick-lists, and see where you land on the leaderboard."]].map(f=><div key={f[1]} style={wide?{display:"flex",gap:12,alignItems:"flex-start",background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"16px 16px"}:{padding:"12px 0",borderTop:"1px solid "+C.borderLight}}>{wide?<div style={{width:38,height:38,borderRadius:12,background:C.card,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><ActionIcon name={f[0]} size={18} color={C.blue}/></div>:null}<div><div style={{fontSize:14,fontWeight:700,color:C.text}}>{f[1]}</div><div style={{fontSize:13,color:C.textSub,lineHeight:1.45,marginTop:2}}>{f[2]}</div></div></div>)}</div>
     </div>;
     foot=<Foot primary={<button onClick={next} style={primaryStyle(true)}>Set up my profile</button>} skip={canLeave?onSkip:null} extra={<div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:"0 16px",marginTop:4}}>
       <span style={{fontSize:13,color:C.textMuted,alignSelf:"center"}}>Takes about a minute.</span>
@@ -267,7 +287,19 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
       {H("bell","Stay in the loop","Choose what shows up in your notifications. You can change these any time in Settings → Notifications.",true)}
       {NOTIF_FLAGS.map(function(k){var t=NOTIF_COPY[k]||[k,""];var on=notifPrefs?notifPrefs[k]!==false:true;return <div key={k} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:C.card,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginBottom:8}}><div style={{minWidth:0}}><div style={{fontSize:14,fontWeight:700,color:C.text}}>{t[0]}</div><div style={{fontSize:13,color:C.textMuted,marginTop:2,lineHeight:1.4}}>{t[1]}</div></div><Switch C={C} on={on} onToggle={function(){if(onNotifChange)onNotifChange(k,!on);}} label={t[0]} big/></div>;})}
     </div>;
-    foot=<Foot primary={<button onClick={finish} disabled={!climbOk} style={primaryStyle(climbOk)}>Finish setup</button>}/>;
+    const lastStep=si===steps.length-1;
+    foot=<Foot primary={<button onClick={lastStep?finish:next} disabled={lastStep&&!climbOk} style={primaryStyle(!lastStep||climbOk)}>{lastStep?"Finish setup":"Continue"}</button>}/>;
+  }else if(step==="objective"){
+    const near=(homeQ||"").trim()||home;
+    /* About the grade the climber gave, and a little past it: an objective is something to work towards. A letter grade is about 0.3 on the rock scale; a boulder grade is 1. */
+    const rockN=Math.max(gradeNumFor(sg==="N/A"?"":sg,"sport")||0,gradeNumFor(tg==="N/A"?"":tg,"trad")||0);const boulderN=gradeNumFor(bg==="N/A"?"":bg,"bouldering");
+    body=<div>
+      {H("mountain","Pick a first objective","One climb you want to do"+(near?", near "+near:"")+". It goes in your Objectives, where you can plan it and find partners for it.",true)}
+      <FirstObjectivePick placeId={homePlaceId||null} home={near} discs={disc} caps={{rock:rockN?rockN+0.3:null,bouldering:boulderN!=null?boulderN+1:null}} picked={obj} onPick={function(r){setObj(r);setObjErr("");}}/>
+      {objErr?<div role="alert" style={{fontSize:13,color:C.red,lineHeight:1.45,marginTop:12}}>{objErr}</div>:null}
+    </div>;
+    const okObj=!!obj&&!objBusy&&climbOk;
+    foot=<Foot primary={<button onClick={finishWithObjective} disabled={!okObj} style={primaryStyle(okObj)}>{objBusy?"Saving…":"Finish setup"}</button>} skip={objBusy?null:finish}/>;
   }
 
   /* ── the frame ──
@@ -291,15 +323,20 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
         {showOut?<div style={{marginLeft:-4}}><button onClick={outGo} style={{...linkBtn,padding:"12px 4px"}}>{outLabel}</button></div>:null}
       </div>:null}
       <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column"}}>
-        {hasTop?<div style={{padding:wide?"16px 44px 8px":"calc(10px + env(safe-area-inset-top)) 14px 8px",flexShrink:0}}>
+        <div style={{flex:1,minHeight:0,display:"flex"}}>
+        {rope?<SetupRope knots={counted.length+2} at={doneShown?counted.length+1:stepNo} label={doneShown?"Setup finished":stepNo?"Step "+stepNo+" of "+counted.length:"Welcome"}/>:null}
+        <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column"}}>
+        {hasTop?<div style={{padding:wide?"16px 44px 8px":rope?"calc(10px + env(safe-area-inset-top)) 12px 8px 4px":"calc(10px + env(safe-area-inset-top)) 14px 8px",flexShrink:0}}>
           <div style={{display:"flex",alignItems:"center",gap:12,minHeight:44}}>
             {si>0?<button title="Back" aria-label="Back" onClick={back} style={POP_BACK}>{"←"}</button>:null}
-            <div style={{flex:1,textAlign:wide?"left":"center",fontSize:13,fontWeight:700,color:C.textSub}}>{editing||!stepNo?"":"Step "+stepNo+" of "+counted.length}</div>
+            <div style={rope?{flex:1,fontFamily:FONT_MONO,fontSize:11,letterSpacing:1.5,textTransform:"uppercase",color:C.textSub}:{flex:1,textAlign:wide?"left":"center",fontSize:13,fontWeight:700,color:C.textSub}}>{editing||!stepNo?"":(rope?"Pitch ":"Step ")+stepNo+" of "+counted.length}</div>
             {showOut&&!inRail?<button onClick={outGo} style={{...linkBtn,flexShrink:0,padding:"12px 4px"}}>{canLeave?(editing?"Cancel":"Skip setup"):"Sign out"}</button>:null}
           </div>
-          {editing?null:<div role="progressbar" aria-label="Setup progress" aria-valuemin={1} aria-valuemax={counted.length} aria-valuenow={stepNo} aria-valuetext={"Step "+stepNo+" of "+counted.length} style={{height:5,borderRadius:3,background:C.borderLight,overflow:"hidden",marginTop:8}}><div style={{width:(stepNo/counted.length*100)+"%",height:"100%",background:C.blue,borderRadius:4,transition:"width .25s ease"}}/></div>}
+          {editing||rope?null:<div role="progressbar" aria-label="Setup progress" aria-valuemin={1} aria-valuemax={counted.length} aria-valuenow={stepNo} aria-valuetext={"Step "+stepNo+" of "+counted.length} style={{height:5,borderRadius:3,background:C.borderLight,overflow:"hidden",marginTop:8}}><div style={{width:(stepNo/counted.length*100)+"%",height:"100%",background:C.blue,borderRadius:4,transition:"width .25s ease"}}/></div>}
         </div>:null}
-        <div ref={paneRef} style={{flex:1,minHeight:0,overflowY:"auto",overscrollBehavior:"contain",padding:wide?"24px 44px 30px":(step==="intro"&&!doneShown?"8px 20px 20px":"16px 20px 24px")}}><div style={{maxWidth:wide?560:520,margin:"0 auto"}}>{body}</div></div>
+        <div ref={paneRef} style={{flex:1,minHeight:0,overflowY:"auto",overscrollBehavior:"contain",padding:wide?"24px 44px 30px":rope?(doneShown?"calc(16px + env(safe-area-inset-top)) 16px 24px 4px":"8px 16px 24px 4px"):(step==="intro"&&!doneShown?"8px 20px 20px":"16px 20px 24px")}}><div style={{maxWidth:wide?560:520,margin:"0 auto"}}>{body}</div></div>
+        </div>
+        </div>
         {foot}
       </div>
     </div>
