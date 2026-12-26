@@ -184,7 +184,11 @@ export default function SystemMapSection() {
   const [tick, setTick] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setTick(Date.now()), 30000); return () => clearInterval(t); }, []);
   const d = q.error ? null : q.data || null;
-  const health = useMemo(() => (d ? healthOf(MAP, d, Math.max(d.at, tick)) : null), [d, tick]);
+  // While this page is refreshing (its last read is under three minutes old), the manager's silence is measured
+  // against the clock now. A tab left in the background stops refreshing, and then the clock would run on against
+  // an old reading and call a manager that is running "2 h quiet": there it is measured at the last read instead,
+  // and the page reads again the moment it is looked at.
+  const health = useMemo(() => (d ? healthOf(MAP, d, tick - d.at < 180000 ? Math.max(d.at, tick) : d.at) : null), [d, tick]);
   const errs = useMemo(() => (d ? errorsByPart(MAP, d.errors) : {}), [d]);
   const tested = !!health && health.stale !== "never";
   const stateOf = (id) => (tested ? health.status[id].state : "untested");

@@ -107,7 +107,9 @@ A second attempt at the same problem always runs on the most capable model. The 
 present state does not allow.
 
 A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist,
-freshest first (`launchOrder`), four fixes a day, and never while this Mac is short of memory. The chart says
+freshest first (`launchOrder`), four fixes a day, and never while this Mac is short of memory or, for an agent
+that will build, already overloaded (the same limits as the note runner; the Reviewer only reads, so only memory
+holds it back). The chart says
 "Waiting for an agent" for it, not "The team is fixing this". No agent is started on a problem whose tests pass
 again right now (a check another session has already put right): it is held, and closes once the pass has lasted.
 
