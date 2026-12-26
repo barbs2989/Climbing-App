@@ -1,0 +1,138 @@
+[
+ {
+  "id": "wa_little_sister_south_couloir",
+  "name": "South Couloir",
+  "area_id": "wa_little_sister",
+  "answer": "A single 60 m rope is enough for the col rappel; the rappel near the top was done on two 60 m ropes, and whether one would reach is not recorded.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "A single 60 m rope covers the documented rappels, so there is no need to haul two unless you want a double-rope rappel from high on the line.",
+    "replace": "A single 60 m rope is enough for the col rappel; the rappel from near the top has been made on two 60 m ropes, and whether one reaches there is not known."
+   },
+   {
+    "field": "descent_text",
+    "find": "One 60 m (about 200 ft) rope is enough for the documented rappels: a winter party carried two 60 m ropes and used both together for one rappel near the top, but found one would have done at the col.",
+    "replace": "A winter party carried two 60 m (about 200 ft) ropes and used both together for one rappel near the top, but found one would have done at the col."
+   }
+  ]
+ },
+ {
+  "id": "wa_live_free_or_die",
+  "name": "Live Free or Die!™",
+  "area_id": "wa_liberty_bell",
+  "answer": "The route calls for a 70 m rope; the Liberty Bell descent rappels themselves can be done with a single 60 m rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "Three rappels on a single 60 m rope, which is the rope this route recommends and the configuration these three stations describe.",
+    "replace": "Three rappels, each within reach of a single 60 m rope as these three stations describe, although the route itself calls for a 70 m rope."
+   },
+   {
+    "field": "rope_length_m",
+    "value": 70
+   }
+  ]
+ },
+ {
+  "id": "wa_luna_peak_southwest_ridge",
+  "name": "Southwest Ridge",
+  "area_id": "wa_luna_peak",
+  "answer": "A rope is optional on the summit traverse; parties that bring one have used a short scramble rope (35 to 40 m), and nothing calls for 50 to 60 m.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "Optional: 50-60m rope for belayed crux;",
+    "replace": "Optional: short rope (30-40 m) for belayed crux;"
+   },
+   {
+    "field": "pro_needs",
+    "find": "Single 50m rope with harness/slings for crux.",
+    "replace": "Optional short rope (30-40 m) with harness/slings for crux."
+   }
+  ]
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "name": "East Face / East Buttress",
+  "area_id": "wa_mixup_peak",
+  "answer": "One 60 m rope is enough for the whole East Face descent (about five rappels); two ropes are only an option for a longer rappel off the top.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "including one overhanging double-rope rappel just below/north of the notch",
+    "replace": "including an overhanging section just below/north of the notch"
+   },
+   {
+    "field": "itinerary",
+    "find": "a double-rope rap plus two single-rope raps to the V notch",
+    "replace": "single-rope raps from the summit to the V notch"
+   },
+   {
+    "field": "itinerary",
+    "find": "Double-rope rap off the summit, two single-rope raps to the V notch",
+    "replace": "Single-rope raps from the summit down to the V notch"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "name": "Blue Glacier (Standard Route)",
+  "area_id": "wa_mount_olympus",
+  "answer": "A 60 m rope is what the standard summit-block rappel calls for; shorter ropes have worked only in particular conditions, such as deep snow under the block.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "A single-strand rappel with a 40-50m rope reaches the notch/belay ledge for most of the season;",
+    "replace": "A doubled 50 m rope has reached when deep snow was banked under the block;"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_terror_southeast_face",
+  "name": "East Ridge",
+  "area_id": "wa_mount_terror",
+  "answer": "One 60 m rope is enough for the West Ridge descent; a second rope only speeds up the longer rappels.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rack",
+    "find": "Two 60m ropes for double-rope rappels",
+    "replace": "One 60 m rope for the rappels"
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_torment_torment_forbidden_traverse",
+  "name": "Torment-Forbidden Traverse",
+  "area_id": "wa_mount_torment",
+  "answer": "One rope is enough for the descent; take a 60 m, since a 50 m covers the climbing but the rappels are rope-stretchers.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "50m rope is generally sufficient",
+    "replace": "A 60 m rope is needed for the rappels; 50 m covers the roped climbing"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "and two ropes for the rappels.",
+    "replace": "and one 60 m rope for the rappels."
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two ropes",
+    "replace": "60 m rope"
+   }
+  ]
+ }
+]
