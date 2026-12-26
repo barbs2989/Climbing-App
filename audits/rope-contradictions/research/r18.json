@@ -1,0 +1,149 @@
+[
+ {
+  "id": "wa_lower_castle_lower_castle",
+  "answer": "The pitch is listed as 27 m (90 ft). No page says whether a 50 m rope is enough to lower from it.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/108409232/lower-castle-9232",
+    "says": "Trad, 90 ft / 27 m; three bolts and a 1\" cam",
+    "kind": "page"
+   },
+   {
+    "url": "https://wenatcheeoutdoors.org/2016/04/27/castle-rock-lower-wall/",
+    "says": "Recommends 50-meter or 60-meter ropes for the Lower Wall generally",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/107828023/clean-love",
+    "says": "Neighbouring Clean Love is 85 ft (26 m)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Owner call: by plain arithmetic a 50 m rope is short for lowering 27 m, so 'what_to_bring: 50 or 60 m rope' is unsafe unless there is an intermediate or higher stance; not edited because no source settles it. The source page is titled 'Lower Castle | 9232' and its description calls the climb 'Aids Victim', just right of Clean Love."
+ },
+ {
+  "id": "wa_luna_peak_southwest_ridge",
+  "answer": "A rope is optional on the summit traverse; parties that bring one have used a short scramble rope (35 to 40 m), and nothing calls for 50 to 60 m.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://trailcatjim.com/luna-cirque-loop-via-access-creek-luna-pass-wiley-ridge-2024/",
+    "says": "tied into a 35-meter scramble rope and used running belays",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/luna-peak/climbers-log/151781",
+    "says": "brought a 40 meter rope and light alpine rack; never needed it",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.summitpost.org/luna-pass-sw-ridge/158668",
+    "says": "rope is personal comfort; another says no rope needed when dry",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "Optional: 50-60m rope for belayed crux;",
+    "replace": "Optional: short rope (30-40 m) for belayed crux;"
+   },
+   {
+    "field": "pro_needs",
+    "find": "Single 50m rope with harness/slings for crux.",
+    "replace": "Optional short rope (30-40 m) with harness/slings for crux."
+   }
+  ],
+  "note": "Header 30 m and gear '30-35 m' left as they are (inside the range). rope_type 'optional glacier rope' is not a valid value (single/double/twin/half)."
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "answer": "One 60 m rope is enough for the whole East Face descent (about five rappels); two ropes are only an option for a longer rappel off the top.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/area/110928479/mix-up-peak",
+    "says": "5 rappels will get you down... a 60M rope is long enough",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/mixup-peak-e-face",
+    "says": "bring at least one 60 m rope; overhanging double rappel to below notch",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-mixup-peak-east-face",
+    "says": "started down with a double-rope rappel from the summit",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "including one overhanging double-rope rappel just below/north of the notch",
+    "replace": "including an overhanging section just below/north of the notch"
+   },
+   {
+    "field": "itinerary",
+    "find": "a double-rope rap plus two single-rope raps to the V notch",
+    "replace": "single-rope raps from the summit to the V notch"
+   },
+   {
+    "field": "itinerary",
+    "find": "Double-rope rap off the summit, two single-rope raps to the V notch",
+    "replace": "Single-rope raps from the summit down to the V notch"
+   }
+  ],
+  "note": "The Mountaineers route page's 'overhanging double rappel' reads most naturally as two rappels, matching descent_text. Some parties do a double-rope rappel off the summit, but it is not required."
+ },
+ {
+  "id": "wa_monkey_on_a_woodpile",
+  "answer": "No page states a rope length for this climb; it is listed as 40 ft (12 m), and nothing calls for a 70 m rope.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/117790387/monkey-on-a-woodpile",
+    "says": "Sport, Alpine, 40 ft (12 m); no rope information",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/122638325/megadike-north",
+    "says": "no rope specification for the crag",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: rope_length_m = 70 (header). No published backing for 70 m on a route listed at 12 m, and descent_text says 'lower on a single strand, well within a 60m rope.' Owner could reasonably set the header to 60 or clear it."
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "answer": "Sources differ: several say a 30 m rope is enough (one party found it barely long enough), while another party needed nearly all of a 40 m rope.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/112031867/challenger-glacier?print=1",
+    "says": "a 30m rope is sufficient for rappelling from summit",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/mount-challenger/151237",
+    "says": "all you need is slings and biners and a 30m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/tags/pickets",
+    "says": "2017 report: 30m rope was barely long enough for the rappel",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/mount-challenger-challenger-glacier",
+    "says": "40m rope long enough with only a few feet to spare",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "rappel_detail and rappel_count_note ('carry 40 m') match the evidence. The overconfident copies are descent_text ('30m is sufficient ... with a few feet to spare ... 40m is more than enough') and pro_tips ('with rope to spare'): the 'few feet to spare' found online belongs to a 40 m rope. Owner could align both to 'carry 40 m'."
+ }
+]

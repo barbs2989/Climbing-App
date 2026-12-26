@@ -1,0 +1,140 @@
+[
+ {
+  "id": "wa_dragontail_peak_r2",
+  "answer": "rule B: Gear and rack now say a 70 m rope, matching the header and rope note.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60m rope",
+    "replace": "70 m rope"
+   },
+   {
+    "field": "rack",
+    "find": "60m rope",
+    "replace": "70 m rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_e_se_face",
+  "answer": "rule B: The descent no longer gives a 100-150 ft rappel length that the ropes it names could not cover.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "expect a single ~100-150 ft rappel from natural gear",
+    "replace": "expect a single rappel from natural gear"
+   }
+  ]
+ },
+ {
+  "id": "wa_east_ridge_6",
+  "answer": "rule A: The page now asks for a 35 m rope and warns that a 30 m can come up short on the second rappel.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": 35
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A 30-35 m single rope or a doubled 60 m reaches every station.",
+    "replace": "Bring a 35 m rope; a 30 m rope can come up a bit short on the second rappel."
+   },
+   {
+    "field": "gear",
+    "find": "30-35m rappel rope",
+    "replace": "35 m rappel rope"
+   },
+   {
+    "field": "descent_text",
+    "find": "A 30-35m single rope (or a doubled rope) reaches the anchors for all three stations, though at least one pitch has been reported to run close to the limit of a 30m rope, so carrying a 35-40m single rope (or rapping on doubled strands from a 60m) gives more margin.",
+    "replace": "A 35 m rope reaches the anchors for all three stations; a 30 m rope can come up a bit short on the second rappel."
+   },
+   {
+    "field": "descent_text",
+    "find": "Bring a 30-35 m (100-115 ft) rope for the rappel.",
+    "replace": "Bring a 35 m (115 ft) rope or longer for the rappels."
+   }
+  ]
+ },
+ {
+  "id": "wa_east_ridge_9",
+  "answer": "rule A: The page now says to carry two ropes and that a single 60 m rope comes up short and needs a short downclimb.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "4 rappels on a single 60 m rope, one per pitch.",
+    "replace": "4 rappels on a single 60 m rope, one per pitch, with a short downclimb where the rope comes up short."
+   },
+   {
+    "field": "descent",
+    "find": "four rappels on a single 60 m rope, or three on two 60 m ropes, then downclimb",
+    "replace": "three rappels on two 60 m ropes, or four on a single 60 m rope with a short downclimb where it comes up short, then downclimb"
+   },
+   {
+    "field": "descent_text",
+    "find": "Carry two ropes for the descent.",
+    "replace": "Carry two ropes for the descent; a single 60 m rope comes up about 15 ft short on one rappel, leaving a short downclimb."
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Multi-rappel descent on a single 60 m rope",
+    "replace": "Multi-rappel descent; bring two ropes"
+   }
+  ]
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "answer": "rule D: left: no source says whether one 60 m rope or two are needed to reverse the route, and neither side is a lone outlier.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_easy_getaway",
+  "answer": "rule A: The descent now calls for two 60 m ropes and no longer says a single 70 m rope is enough.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "on a single 70 m rope (a single 60 m can fall short)",
+    "replace": "(a single 60 m rope can fall short)"
+   },
+   {
+    "field": "rappel_detail",
+    "find": "Use a single 70 m rope;",
+    "replace": "A single 60 m rope can fall short;"
+   },
+   {
+    "field": "descent_text",
+    "find": "make one rappel on a single 70 m rope (a single 60 m can fall short)",
+    "replace": "make one rappel on two 60 m ropes (a single 60 m can fall short)"
+   }
+  ]
+ },
+ {
+  "id": "wa_face_farce",
+  "answer": "rule B: The unsupported 70 m header length is removed, leaving the text's 60 m rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_flying_frog_2",
+  "answer": "rule D: left: no source states the rope for this route, though the '50 or 60 m rope' line looks unsafe for lowering a 30 m pitch and needs the owner's call.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_garfield_mountain_leaning_spire_west_route",
+  "answer": "rule D: left: no source states that a single rope cannot do the descent, so the single 70 m wording and the slab caveat both stand for the owner to decide.",
+  "confidence": "none",
+  "edits": []
+ }
+]

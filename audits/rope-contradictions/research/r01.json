@@ -1,0 +1,162 @@
+[
+ {
+  "id": "ab_whiteman_falls_drainage_ice_mixed_whiteman_falls",
+  "answer": "Two ropes are required: a single 60 m rope does not do it. With two 60 m ropes one long rappel reaches the easy ice apron, then downclimb; two 70 m ropes can reach the ground in one rappel when the snow cone is built up, otherwise two rappels.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/107624001/whiteman-falls",
+    "says": "Double 70M ropes will allow a single rap to the ground if the snow cone is somewhat built up",
+    "kind": "page"
+   },
+   {
+    "url": "https://summitpost.org/whiteman-falls-iv-wi-6/265542",
+    "says": "Gear: double 60 m ropes. Comment: one 60 meter rappel reaches the easy WI2 apron",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "One rappel on a single 60 m rope from the top to the easy ice apron, then downclimb;",
+    "replace": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "Parties have reached the low-angle apron at the base with one 60 m rappel from the top, then pulled the rope and downclimbed the easy ice.",
+    "replace": "A single rope does not reach the stations on this descent."
+   },
+   {
+    "field": "descent_text",
+    "find": "Rappel once with a 60 m rope",
+    "replace": "Rappel once with two 60 m or 70 m ropes"
+   }
+  ],
+  "note": "The single-60 m wording looks like a misreading of a 60 m-long rappel made with two ropes. The rappels field should hold only the house sentence; check for leftover text after the replaced clause (it ended with a semicolon). gear and detailed_rack (two 70 m) are fine."
+ },
+ {
+  "id": "az_bloody_mary_extension",
+  "answer": "An 80 m rope is advised; a 70 m rope may only work by lowering to the boulder top or by rappelling twice, so it is not reliable.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/120152105/bloody-mary-extension",
+    "says": "80 meter advised, 70 could potentially work if you lower to the boulder top",
+    "kind": "page"
+   },
+   {
+    "url": "https://thetopo.com/crags/virgin-river-gorge/routes/bloody-mary-extension",
+    "says": "Extension of Bloody Mary - and a rope stretcher",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Lower to boulder top with 70 m rope, or make two rappels",
+    "replace": "Use an 80 m rope; a 70 m rope may only work by lowering to the boulder top or making two rappels"
+   }
+  ],
+  "note": "overview already says this. Only one publisher gives the rope lengths."
+ },
+ {
+  "id": "az_crescent_crack_left_variation",
+  "answer": "Both are right in context: the north rappel is a double-rope rappel (two 60 m ropes), but one 60 m rope is enough if you go down the descent gully (two single-rope rappels and scrambling).",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106963560/crescent-crack-left-variation",
+    "says": "north rap (1 double-rope) or descent gully (2 single rope raps and scrambling)",
+    "kind": "page"
+   },
+   {
+    "url": "https://mountainproject.com/area/106225132/table-mountain",
+    "says": "Original Descent Gully: 2 straightforward rappels with 1 rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "North rappel requires two 60 m ropes.",
+    "replace": "With one 60 m rope, go down the descent gully with two rappels and some scrambling."
+   },
+   {
+    "field": "rope_note",
+    "find": "Two 60 m ropes for north-side rappel",
+    "replace": "One 60 m rope for the descent gully; two for the north-side rappel"
+   },
+   {
+    "field": "gear",
+    "find": "two 60 m ropes",
+    "replace": "one 60 m rope, or two for the north rappel"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "One 60 m rope.",
+    "replace": "One 60 m rope, or two if descending by the north rappel."
+   },
+   {
+    "field": "descent_text",
+    "find": "Use two 60 m ropes for the north rappel.",
+    "replace": "Use two 60 m ropes for the north rappel; with one rope, take the descent gully with two rappels and some scrambling."
+   },
+   {
+    "field": "overview",
+    "find": "with a north-side rappel requiring two 60 m ropes",
+    "replace": "with a north-side rappel that takes two 60 m ropes, or a gully descent on one"
+   }
+  ],
+  "note": "Both descent options come from one publisher."
+ },
+ {
+  "id": "az_moby_dick",
+  "answer": "A single 70 m rope gets you down from the summit, finishing with about 10 to 15 ft of easy downclimbing; two ropes are an alternative, not a requirement.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105738239/moby-dick",
+    "says": "possible with a 70m rope to a point ~15 feet of easy downclimbing",
+    "kind": "page"
+   },
+   {
+    "url": "https://summitpost.org/moby-dick/163502",
+    "says": "Comment: 70m rope leaves you about 12 feet up, downclimb; page text suggests two ropes",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Double-rope rappel west to saddle, then walk down gully.",
+    "replace": "Rappel west to the saddle on a 70 m rope, with a short easy downclimb at the bottom (or use two ropes), then walk down the gully."
+   }
+  ],
+  "note": "SummitPost's main text (older) says two ropes are most likely needed; a later comment on the same page and many climbers on the route page confirm a single 70 m. Wind and a tree can snag the rope."
+ },
+ {
+  "id": "ca_metal_pecker",
+  "answer": "The descent is a single rappel with two 60 m ropes plus a short third-class walk-off. The 240 ft figure cannot be that rappel, since two 60 m ropes only reach about 60 m.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/110901248/metal-pecker",
+    "says": "240 feet. A single rappel using two 60 meter ropes plus short third class walk-off",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/110900932/double-down",
+    "says": "Neighbour route: single rappel with two 60m ropes; single 70m works in 2 rappels",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "overview",
+    "find": "one 240 foot rappel with two 60 m ropes",
+    "replace": "one rappel with two 60 m ropes"
+   }
+  ],
+  "note": "240 ft may be the whole descent including the walk-off (not stated). The neighbouring Double Down says a single 70 m works there in two rappels; not confirmed for this route's anchors, so the rappels field was left alone."
+ }
+]

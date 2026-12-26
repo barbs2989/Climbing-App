@@ -1,0 +1,157 @@
+[
+ {
+  "id": "co_green_dihedral",
+  "answer": "rule A: The rappel detail now says a doubled 50 m rope comes up short on the 90 ft second rappel, instead of saying a single 50 m is enough.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "A single 50 m rope is enough.",
+    "replace": "A 50 m rope doubled comes up short on the 90 ft second rappel."
+   }
+  ]
+ },
+ {
+  "id": "co_post_office_crack",
+  "answer": "rule A: The descent now says to bring two ropes and the rappels line no longer claims the gully goes on one rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "then take the rap gully on one rope into Cracked Canyon.",
+    "replace": "then take the rap gully into Cracked Canyon."
+   },
+   {
+    "field": "descent",
+    "find": "then take the rap gully (one rope) into Cracked Canyon",
+    "replace": "then take the rap gully into Cracked Canyon (bring two ropes)"
+   }
+  ]
+ },
+ {
+  "id": "wa_accidental_discharge_east_face",
+  "answer": "rule B: The page now keeps the single 70 m rope that the rappel fields state, and drops the 60 m header, the double 60 m sentence and the 50 m gear length.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   },
+   {
+    "field": "descent_text",
+    "find": "Double 60 m x 9 mm ropes are used for the rappel.",
+    "replace": ""
+   },
+   {
+    "field": "gear",
+    "find": "Rope (50m+)",
+    "replace": "Rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_andersons_thumb_standard",
+  "answer": "rule D: left: no source gives a rappel length or rope, and the only differing statement is a caution that should not be removed.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_argonaut_peak_northeast_couloir",
+  "answer": "rule A: The page now asks for two 50 m ropes and no longer says the gully rappels go on a single rope in the descent text.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "what_to_bring",
+    "find": "A 60 m rope for the rappels (a 48 m rope runs short on the gully descent in June)",
+    "replace": "Two 50 m ropes for the rappels; one 60 m rope may not reach every station"
+   },
+   {
+    "field": "gear",
+    "find": "Two 30m ropes (or one 60m) for simul-climbing/rappels",
+    "replace": "Two 50 m ropes for simul-climbing/rappels"
+   },
+   {
+    "field": "descent",
+    "find": "then two or three single-rope rappels down the gully east of the couloir’s top to the snow",
+    "replace": "then two or three rappels down the gully east of the couloir’s top to the snow"
+   },
+   {
+    "field": "descent_text",
+    "find": "two or three single-rope rappels down that gully reach the snow slopes below.",
+    "replace": "two or three rappels down that gully reach the snow slopes below."
+   }
+  ]
+ },
+ {
+  "id": "wa_cathedral_rock_northeast_ridge_2003_variation",
+  "answer": "rule B: The rappel note no longer says mid-route retreat goes on a single rope, so it agrees with the two-rope or tag-line advice elsewhere.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "Retreat from mid-route is by single-rope rappels from anchors you build;",
+    "replace": "Retreat from mid-route is by rappels from anchors you build;"
+   }
+  ]
+ },
+ {
+  "id": "wa_chair_peak_northwest_ridge",
+  "answer": "rule B: What to bring now says 70 m rope, matching the rest of the page.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "what_to_bring",
+    "find": "50m rope",
+    "replace": "70 m rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_crooked_thumb_peak_south_route",
+  "answer": "rule B: The page no longer says one 60 m rope can replace the two thin ropes, and the 60 m header length is removed.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "a single 60 m rope doubled, or two 30 m ropes, substitutes.",
+    "replace": "one 60 m rope doubled may not reach."
+   },
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_dragontail_peak_backbone_ridge",
+  "answer": "rule A: Every rope statement now calls for a 70 m rope and warns that a 60 m can come up short.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "A doubled 60 m rope only just reaches the ledge below;",
+    "replace": "Use a 70 m rope, as a doubled 60 m can come up short of the ledge below;"
+   },
+   {
+    "field": "rappel_detail",
+    "find": "parties report finishing on the very ends of the rope, and a 70 m gives margin.",
+    "replace": "the longer rope gives the margin needed."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "a doubled 60 m rope reaches the ledge at the bottom of the second rappel with nothing to spare, and a 70 m gives margin.",
+    "replace": "bring a 70 m rope, as a doubled 60 m can come up short of the ledge at the bottom of the second rappel."
+   },
+   {
+    "field": "descent",
+    "find": "(70m rope, 60m possible)",
+    "replace": "(70 m rope; a 60 m can come up short)"
+   },
+   {
+    "field": "descent_text",
+    "find": "two rappels on a 70m rope (60m works)",
+    "replace": "two rappels on a 70 m rope (a 60 m can come up short on the second)"
+   }
+  ]
+ }
+]

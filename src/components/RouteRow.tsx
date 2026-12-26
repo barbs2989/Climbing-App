@@ -39,7 +39,7 @@ export interface RouteRowProps {
   dense?: boolean;
   /** Off where the list already says it: the finder's rows carry their own ★ save button, the objectives panel IS the saved list. */
   savedMark?: boolean;
-  /** A hairline-separated row with no card around it (Mountain Project's list; the Route finder). */
+  /** A hairline-separated row with no card around it (Mountain Project's list; the Route finder). With `dense`, the one-line row loses its box too. */
   flat?: boolean;
   /** A control drawn INSIDE the row's card, at its right end (the area page's save star). It sits beside the part that
       opens the climb, never within it, so a tap on one is not a tap on the other. The card layout only: not dense, not flat. */
@@ -80,7 +80,10 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
   </>;
   const icon = r.discipline ? <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><DiscIcon d={r.discipline} size={dense ? 13 : 15} /></span> : null;
   if (dense) return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", marginBottom: 4, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", minWidth: 0 }}>
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", minWidth: 0, ...(flat ? { padding: "8px 2px", minHeight: 44, boxSizing: "border-box", borderBottom: "1px solid " + C.border } : { padding: "8px 12px", marginBottom: 4, background: C.card, border: "1px solid " + C.border, borderRadius: 12 }) }}>
+      {/* With `flat` the one-line row has no box: it sits on the page's own black with a thin line under it (owner note,
+          2026-12-25: "I like the rows on compacted view ... however I like the black background better"). 44px tall at least,
+          so it is still a full touch target on a phone. */}
       {icon}
       {/* One line when it fits; when it does not, the name and its subline flow on as a paragraph and wrap, so nothing is
           cut off with "…" and the grade keeps its place at the right (owner, 2026-11-13: never cut text off). */}
