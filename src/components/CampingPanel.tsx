@@ -44,7 +44,7 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
     {onEdit?<button onClick={onEdit} style={{marginTop:8,padding:"8px 12px",background:C.card,color:C.blue,border:"1px solid "+C.border,borderRadius:8,fontSize:13,fontWeight:700,cursor:"pointer"}}>{"Add a camp"}</button>:null}
   </div>:null;
   /* campingGate() already decided this route is one you might sleep on, so empty is a placeholder. */
-  if(!sites.length)return <div style={{marginBottom:ROUTE_GAP}}><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit camping and bivy sites"/>:null} wp="Campsite">CAMPING & BIVY</SL>{named}<GapNote what="No camps or bivy sites yet" why="Nothing says where parties sleep on the approach or the route." cta="Add a camp or bivy" onFix={onEdit}/></div>;
+  if(!sites.length)return <div style={{marginBottom:ROUTE_GAP}}><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit camping and bivy sites"/>:null} wp="Campsite">CAMPING & BIVY</SL>{named}<GapNote boxed what="No camps or bivy sites yet" why="Nothing says where parties sleep on the approach or the route." cta="Add a camp or bivy" onFix={onEdit}/></div>;
   /* A SECTION heading (SL), not a card heading: this is a planner section in its own right, the
      peer of ROUTE TRACK and RAPPELS beside it, and SL's top margin is what separates it from the
      climate block above — inside a card it sat flush against it and read as part of it. Each site
