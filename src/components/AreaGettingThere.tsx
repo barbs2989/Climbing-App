@@ -11,6 +11,7 @@ import { MIN_RECORDED_PTS } from "../../lib/track.js";
 import { useCragParkingAbove, useCragWalkInAbove } from "../../lib/db";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { safeHref } from "../../lib/safeUrl.js";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 // MapLibre is fetched only when a climber asks for 3D, as on the route and area maps.
 // Named apart from NearMePanel's own lazy Route3DView: the guards read both components as one file's code.
@@ -113,7 +114,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, di
   // (withCragWalkIn draws it on every crag climb), so it is offered on a crag or wall with a pin to start from.
   const canDraw = !!trailRoute && !!dest && !area.coords_approx && (area.area_type === "crag" || area.area_type === "wall");
   return <div style={flat ? { padding: "12px 16px", borderTop: "1px solid " + C.border } : { background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 16 }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}><div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Getting there</div>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(ownNote ? "approach" : "parking_note")} title={"Edit how to get to " + area.name} /> : null}</div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}><div role="heading" aria-level={3} style={{fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>Getting there</div>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(ownNote ? "approach" : "parking_note")} title={"Edit how to get to " + area.name} /> : null}</div>
     {failed && !(note && walk) ? <div role="status" style={{ fontSize: 13, color: C.red, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t check the crag above for its parking and walk in. "}<button onClick={() => { if (upQ.isError) upQ.refetch(); if (walkQ.isError) walkQ.refetch(); }} disabled={upQ.isFetching || walkQ.isFetching} style={{ minHeight: 44, background: "none", border: "none", padding: 0, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{upQ.isFetching || walkQ.isFetching ? "Checking…" : "Try again"}</button></div> : null}
     {!note && !walk && !failed && !pending ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginBottom: dest ? 12 : 0 }}>{(park ? "No written directions yet" : "No directions on file yet") + ". Know the way in? "}{onEdit ? <button onClick={() => onEdit("parking_note")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Add it</button> : "Add it"}{"."}</div> : null}
     <div style={clampSt}>
@@ -147,8 +148,8 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, di
     {(trail || pinMap) && view3d ? <Suspense fallback={null}><WalkIn3DView title={trail ? area.name + " walk in" : area.name} kind={trail ? "walk-in map" : place + " map"} maxZoom={trail || (park && crag) ? 17.5 : 16} exaggeration={1} onClose={() => setView3d(false)}
       tracks={trail ? [{ id: "walkin", color: C.orange, label: "Trail to the " + place + (area.walkin_kind === "traced" ? " (traced on the map, not a GPS recording)" : ""), pts: trail }] : []}
       waypoints={(park ? [{ lat: park.lat, lng: park.lng, name: parkName && parkName !== "Trailhead" ? parkName : "Parking", type: "Trailhead", disc: null as string | null | undefined }] : []).concat(crag ? [{ lat: crag.lat, lng: crag.lng, name: area.name, type: isPeak ? "Summit" : "Crag", disc }] : [])} /></Suspense> : null}
-    {dest ? <div style={{ padding: "12px 12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
-      <div style={{ ...lbl, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
+    {dest ? <div style={{padding: "12px 12px 12px",paddingLeft:0,paddingRight:0}}>
+      <div style={{...lbl,display: "flex",alignItems: "center",gap: 8,marginBottom: 8,color:C.textMuted}}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
       {park ? null : <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>{note ? noParkingPinButNoteLine(place) : noParkingPinLine(place)}{onEdit ? <>{" "}<button onClick={() => onEdit("parking_pin")} style={pinLink}>Add the parking pin</button></> : null}</div>}
       {area.coords_approx ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 8 }}>Coordinates are approximate, so these are rough.</div> : null}
       {/* The mount above is gated on ["crag", "peak", "wall"].includes(area.area_type) — a drive link is offered only where there is somewhere to park. An area above the crags is mounted only when it stores a way in, and without its own centre, so its one destination is its stored parking pin. */}

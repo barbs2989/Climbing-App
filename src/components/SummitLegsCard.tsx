@@ -80,7 +80,7 @@ export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
   /* One grid for the two legs, so a stat sits exactly over its pair. Only columns some leg fills are drawn, and
      a leg with no number for one shows a dash there: the gap reads as "not known", never as a shifted column. */
   const cols=shown.length>1?COLUMNS.filter(function(c){return shown.some(function(l){return l[1].some(function(s){return c.includes(s[0]);});});}):null;
-  return <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
+  return <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",marginBottom:12}}>
     {cols?<div data-leg-grid="1" style={{display:"grid",gridTemplateColumns:"max-content ".repeat(cols.length-1)+"minmax(max-content,1fr)",columnGap:"clamp(8px,4vw,24px)"}}>
       {shown.map(function(l,i){return <Fragment key={l[0]}>
         <div style={{...SUB_LABEL,gridColumn:"1 / -1",padding:"8px 0 4px",marginTop:i===0?0:8,borderTop:i===0?"none":"1px solid "+C.borderLight}}>{l[0]}</div>

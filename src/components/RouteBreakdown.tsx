@@ -130,7 +130,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
     {/* No caption beside the pencil (owner, 2026-11-05: "Tap a row for detail ... cuts off the edit button on the phone"):
         the heading, a nowrap caption and the pencil did not fit a phone's width, and it was the pencil that lost. */}
     <SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit the route breakdown"/>:null}>ROUTE BREAKDOWN</SL>
-    <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`}}>
+    <div style={{background:C.card,borderRadius:12,padding:"12px 16px"}}>
       <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:12}}>{intro}</div>
       {/* ASK THE CLIMBER WHO WAS THERE (owner note 2026-10-25, belay stations; multipitch audit proposal 2,
           "prompt for pitches after logging a multipitch"). Online research could place a belay on 449

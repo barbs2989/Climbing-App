@@ -58,7 +58,7 @@ export default function ClimbTableRow({ head, name, area, state, grade, tag, tag
   const grid = { flex: 1, minWidth: 0, display: "grid", gridTemplateColumns: wide ? "minmax(0,1.25fr) minmax(0,1fr) 92px 84px" : "minmax(0,1fr) 62px 66px", columnGap: 8, alignItems: "center" };
   if (head) {
     const t = { fontFamily: FONT_MONO, fontSize: 11, fontWeight: 600, letterSpacing: 0.4, color: C.textMuted, textTransform: "uppercase" as const };
-    return <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "8px 4px 8px 12px", borderBottom: "1px solid " + C.brand }}>
+    return <div style={{display: "flex",alignItems: "center",gap: 4,padding: "8px 4px 8px 12px",borderBottom: "1px solid " + C.brand,paddingLeft:0,paddingRight:0}}>
       <div style={grid}><span style={t}>{name}</span>{wide ? <span style={t}>Area</span> : null}<span style={t}>{grade}</span><span style={t}>{date}</span></div>
       {reserve ? <span style={{ width: 52, flexShrink: 0 }} /> : null}<span style={{ width: 40, flexShrink: 0 }} />
     </div>;

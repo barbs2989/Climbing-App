@@ -77,7 +77,7 @@ function Tile({ label, value, sub, onOpen, go }) {
     {onOpen && go ? <div style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 12, fontWeight: 700, color: C.blue, lineHeight: 1.4, marginTop: 3 }}>{go}<Chevron size={13} color={C.blue} /></div> : null}
   </>;
   const box = { background: C.surface, border: "1px solid " + (onOpen ? C.blueDim : C.border), borderRadius: 12, padding: "8px 12px", minWidth: 0 };
-  return onOpen ? <button type="button" onClick={onOpen} style={{ ...box, display: "block", width: "100%", textAlign: "left", font: "inherit", color: "inherit", cursor: "pointer" }}>{body}</button> : <div style={box}>{body}</div>;
+  return onOpen ? <button type="button" onClick={onOpen} style={{ ...box, display: "block", width: "100%", textAlign: "left", font: "inherit", color: "inherit", cursor: "pointer" }}>{body}</button> : <div style={{...(box),border:"none",boxShadow:"none"}}>{body}</div>;
 }
 
 /* onOpenPartners opens the route's Partners tab (owner's note, 2026-10-28: the objectives count leads
