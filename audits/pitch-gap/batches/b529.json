@@ -1,0 +1,359 @@
+{
+ "ns_the_chains_area_ice_a_delicate_dance": {
+  "area": "ns_the_chains_area_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start with a short section of rock above the beach to reach a thin strip of ice. Follow it for roughly 45 m and belay where the angle eases. Good conditions may make this lead considerably easier. Protect and anchor with screws."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on up very good ice and set the belay at the foot of a steep curtain."
+   },
+   {
+    "pitch": "3",
+    "notes": "A short crux comes first, followed by easy ice that leads into the trees. A tree serves as the top anchor.",
+    "anchor": "tree"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116350473"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116350473": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ns_the_chains_area_ice_a_delicate_dance.txt"
+   },
+   "changed": "Three leads taken from the belay points in the text. No grades given per pitch. No descent stated. Review: length is approximate in the text, so it stays in the notes only.",
+   "pitch_count_found": 3
+  }
+ },
+ "nv_action_by_knight": {
+  "area": "nv_east_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin beneath the right side of the large roof and climb easy rock up to a corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the dihedral, which faces right, to a block sitting under the roof."
+   },
+   {
+    "pitch": "3",
+    "notes": "Move left past a bolt to reach the left end of the roof."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Downclimb the gully to the left.",
+   "descent_text": "Downclimb the gully on the left to get back down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732989"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732989": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_action_by_knight.txt"
+   },
+   "changed": "Three numbered pitches and the downclimb. No grades or lengths given.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_north_face_of_pitchoff_weeping_winds": {
+  "area": "ny_north_face_of_pitchoff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Thin, low-angle ice leads up to a belay at a tree on the left side."
+   },
+   {
+    "pitch": "2",
+    "notes": "The ice gets somewhat steeper and takes you up to the trees. An optional further pitch is available by traversing right, or by going left through the trees to a second headwall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106238096"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106238096": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_north_face_of_pitchoff_weeping_winds.txt"
+   },
+   "changed": "Two leads described; the third is only an optional extension. No descent line: the text advises double ropes and is not clear that one rope reaches.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; the text describes two plus an optional extension.",
+   "unsure": "Descent advises two ropes (or traversing far left to trees), so no rappels line was written, including the two-rope sentence."
+  }
+ },
+ "on_bon_echo_back_of_the_pinnacle": {
+  "area": "on_bon_echo",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the inside corner and trend right to a ledge next to a large cedar. Pass through the tree and follow the corner into a big chimney with a chockstone, then up it to a comfortable stance with a bolt. Large cams help at the chockstone, and long slings cut rope drag; do not sling the fragile trees.",
+    "lengthM": 35
+   },
+   {
+    "pitch": "2",
+    "notes": "Two short corners, then a walk of about 15 m over to a tree.",
+    "lengthM": 25
+   },
+   {
+    "pitch": "3",
+    "notes": "Take the inside corner up to the pinnacle, or use a short, steep 5.9 crack on its side as a harder option. Step over onto the main wall, head up and a little right to a slab edge and climb the slab to a belay with two bolts.",
+    "lengthM": 25,
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201375146"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201375146": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_bon_echo_back_of_the_pinnacle.txt"
+   },
+   "changed": "Three numbered pitches. The corner can often be wet; no grades per pitch. No descent from the top stated.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says the route is frequently wet and slippery, though the writer did not find it unusually so."
+  }
+ },
+ "or_c_dream_wall_cottonmouth": {
+  "area": "or_c_dream_wall",
+  "set": {
+   "descent_text": "From the top, unrope and head left down an obvious run of ramps to the main trail. The hikers' trail leads back to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124266349"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124266349": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_c_dream_wall_cottonmouth.txt"
+   },
+   "changed": "No pitch table: belays are not described. Descent text only. Review: dropped the rappel option; one-rope reach is not stated."
+  }
+ },
+ "pa_h_high_wall_blue_sparks_from_hell": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on a grassy ledge at a corner that faces right, to the right of Heroine Hypnosis. Climb the green, lichen-covered and loose rock to a belay at a horizontal where Tombstone joins."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue directly up the corner to below the roof. Hand traverse to a piton, clip it and battle over the roof on dirty, grassy horizontals to a belay. The piton has held body weight."
+   },
+   {
+    "pitch": "3",
+    "notes": "Finish up Heroine Hypnosis to the Osprey bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125086063"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125086063": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_h_high_wall_blue_sparks_from_hell.txt"
+   },
+   "changed": "Three leads from the belay points in the text. No grades per pitch. No descent stated.",
+   "pitch_count_found": 3,
+   "unsure": "Pitches are unnumbered in the text; the third is only a finish on a neighbouring route, and the short name Heroine was taken to mean Heroine Hypnosis."
+  }
+ },
+ "qc_c_arabesque_la_voie_lact_e": {
+  "area": "qc_c_arabesque",
+  "set": {
+   "rappels": "3 rappels with a 60 m rope. The last, down the first pitch, is 30 m; the first anchor of La grande envolée can be used if needed.",
+   "descent_text": "Rappel in 3 stages with a 60 m rope, taking care on the final 30 m drop. You can instead top out and join the trail that leads to Gemini Jumelée."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201566749"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201566749": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_arabesque_la_voie_lact_e.txt"
+   },
+   "changed": "No pitch table: pitches are not described one by one. Descent lines only."
+  }
+ },
+ "qc_lac_walker_la_walker": {
+  "area": "qc_lac_walker",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A full-length pitch of ice straight up, with the belay built in the ice.",
+    "anchor": "ice"
+   },
+   {
+    "pitch": "2",
+    "notes": "Another full-length pitch straight up to a large ledge. Trees can be used for the anchor."
+   },
+   {
+    "pitch": "3",
+    "notes": "Cross the snow slope leftward to reach the very obvious final pitch of ice, also full length."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202010131"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202010131": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_lac_walker_la_walker.txt"
+   },
+   "changed": "Three pitches as divided in the text. No grades or metre figures given. No descent stated.",
+   "pitch_count_found": 3,
+   "unsure": "The per-pitch detail is thin: only anchors and position are given."
+  }
+ },
+ "ut_diagonally_seeking_susan": {
+  "area": "ut_contact_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Head straight up the slab and past an overhang on excellent granite, clipping bolts and fixed pins on the way.",
+    "grade": "5.10a"
+   },
+   {
+    "pitch": "2",
+    "notes": "Mantle up shelf-like features to a thin dihedral that faces left and ends at an awkward roof. Belay at a hanging ledge with two bolts. Difficulty is around 5.9 to 5.10.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "3-4",
+    "notes": "A crack taking hands to fingers leads to face climbing that trends diagonally left. It can be run as one long pitch, or split at a belay part way.",
+    "grade": "5.10"
+   },
+   {
+    "pitch": "5",
+    "notes": "From the two-bolt belay, work up and right through odd corners and overlaps, then slap up a very smooth, well-protected slab to a belay and rappel station of glue-in bolts. The grade may be about 5.11a.",
+    "anchor": "glue-in bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel the route. A single 70 m rope is enough.",
+   "descent_text": "Rappel the route from the top station. A single 70 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106021948"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106021948": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_diagonally_seeking_susan.txt"
+   },
+   "changed": "Pitches 1, 2, 3-4 and 5 as numbered in the text, plus descent lines.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored 3 pitches; the text numbers five after the route was extended.",
+   "unsure": "The text also says two ropes are probably better for the descent, though one 70 m is described as good enough."
+  }
+ },
+ "ut_hogum_fork_hogum_z_right": {
+  "area": "ut_hogum_fork",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Very easy, low-angle ice. Slings are on a small pine off to the right.",
+    "grade": "WI2"
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb up into the gully, where there is a tree on the left side. Afterwards hike up the gully to the foot of the last pitch."
+   },
+   {
+    "pitch": "3",
+    "notes": "A ramp of less than vertical ice leads to a finish of roughly 40 feet that is mostly vertical, with a few steps. An old stopper and two pins sit to the left of the ice."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113994118"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113994118": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_hogum_fork_hogum_z_right.txt"
+   },
+   "changed": "Three pitches from the text. Existing descent fields left as they are.",
+   "pitch_count_found": 3
+  }
+ },
+ "ut_left_sector_pandemic_express": {
+  "area": "ut_left_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a hand crack that arcs rightward up the left side of a slab feature, then traverse on edges past two bolts to a broken arete. The anchor is high on the wall that faces left.",
+    "anchor": "bolted"
+   },
+   {
+    "pitch": "2",
+    "notes": "From the first anchor, walk back to a set of cracks trending left to a ramp. Climb them by way of a corner that faces right to a ledge.",
+    "anchor": "bolted"
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb the prominent head feature, the most exposed part of the wall. Bring three quickdraws plus a little crack gear. A purple 0.75 inch cam, slung long past bolt number two, is kind to whoever follows. Keep left above the last bolt for exposed face climbing to an anchor on the right side of the arete.",
+    "anchor": "bolted"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126275023"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126275023": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_left_sector_pandemic_express.txt"
+   },
+   "changed": "Three pitches. No grades per pitch. No descent stated. Review: kept pitch 1 as the description gives it; the location note reads as another way to reach the pitch 2 cracks.",
+   "pitch_count_found": 3,
+   "unsure": "The location notes say to reach the route by climbing Flatten the Curve or Snicklefritz and walking back to the pitch 2 cracks, which sits awkwardly with the described first pitch."
+  }
+ },
+ "ut_peeler_face_hell_broke_luce": {
+  "area": "ut_peeler_face",
+  "set": {
+   "rappels": "Using a single 60 m rope, rappel to the Peeler Direct chains; a further rappel from there gets you down.",
+   "descent_text": "From the top anchor, rappel with a single 60 m rope to the chains on the Peeler Direct route. One further rappel reaches the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107778336"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107778336": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_peeler_face_hell_broke_luce.txt"
+   },
+   "changed": "Descent lines only. No pitch table: the route's numbering starts part way up, after a pitch and a half of the Black Peeler route.",
+   "other_findings": "Stored 3 pitches; the text numbers two after the start on Black Peeler."
+  }
+ },
+ "skip_reasons": {
+  "ns_cape_split_seige_the_palace": "no per-pitch text",
+  "ns_the_chains_area_ice_chignecto_unchained": "no per-pitch text",
+  "nv_central_slab_area_a_drop_in_the_ocean": "only the first of 3 pitches is described",
+  "nv_central_slab_area_dominatrix": "no per-pitch text",
+  "nv_iron_horse_liquid_gold_project": "text calls the route an unfinished project not yet ready to climb",
+  "ny_sugarloaf_ubuntu": "no per-pitch text",
+  "on_bon_echo_the_slab": "only the first of 3 pitches is described; descent fields already filled",
+  "on_malen_s_wall_if_your_day_ain_t_going_right_go_left": "text covers one pitch only, numbered as the second of a link with another climb",
+  "qc_f_black_white_club_sandwich_club_sandwich": "running description does not say where each lead ends",
+  "qc_l_longues_voies_l_encha_nement_des_8": "link-up of separately named climbs",
+  "qc_ruisseau_bacon_je_voudrais_voir_ma_mere": "no per-pitch text",
+  "pa_main_wall_8_lock_20_south": "no per-pitch text; text does not show that one rope reaches between the rappel trees",
+  "ut_coalpit_buttress_lick_your_flint": "writer had not climbed the last pitch described, leaving under half; optional first slab makes numbering unclear"
+ }
+}

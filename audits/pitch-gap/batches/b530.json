@@ -1,0 +1,350 @@
+{
+ "ut_promised_land_the_gatekeeper": {
+  "area": "ut_promised_land",
+  "set": {
+   "rappels": "Rappel the route from its bolted anchors with a single 60 m rope.",
+   "descent_text": "Descend by rappelling from the bolted anchors; one 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107515324"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107515324": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_promised_land_the_gatekeeper.txt"
+   },
+   "changed": "Descent only; no table, as pitches 2 and 3 carry just a grade and length.",
+   "pitch_count_found": 0,
+   "other_findings": "Text grades the pitches 5.11b, 5.11d and 5.12a, above the stored 5.11a."
+  }
+ },
+ "ut_steamboat_pass_2_starboard": {
+  "area": "ut_steamboat_pass_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 35,
+    "anchor": "3 bolts",
+    "notes": "Follow the bolt line up steep, sustained rock on the starboard side to a small ledge. The station is set up for rappelling; with the pitch at 35 m, plan on a 70 m rope to get down from it. Bring at least 15 draws."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 15,
+    "anchor": "2 bolts",
+    "notes": "Angle up and right onto a ledge to get around a large, firmly seated block, then head back left over more broken rock to an alcove. The rock is sharp, so tape may help."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 15,
+    "notes": "Get past a little roof, then scramble to finish on top. Linking this with pitch 2 is easy, though hearing each other may be hard."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. After climbing all the pitches, walk off the top.",
+   "descent_text": "Walk off the top after the full climb, which appears easier and safer than rappelling."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119970376"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119970376": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_steamboat_pass_2_starboard.txt"
+   },
+   "changed": "Three pitches and the walk-off. Review: kept the 70 m note on pitch 1 (35 m rappel-equipped pitch, arithmetic) and the walk-off line, which applies to the full route.",
+   "pitch_count_found": 3
+  }
+ },
+ "ut_upper_provo_falls_millers_thriller": {
+  "area": "ut_upper_provo_falls",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "WI3",
+    "notes": "Two pitches of low-angle ice. Protect with screws."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "notes": "The crux pitch of the climb, protected with screws. More low-angle ice often forms above for those wanting a longer day."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105895663"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105895663": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_upper_provo_falls_millers_thriller.txt"
+   },
+   "changed": "Grouped pitches 1-2 plus the crux pitch; descent fields already filled.",
+   "pitch_count_found": 2,
+   "unsure": "The text says very little about each pitch."
+  }
+ },
+ "wy_4_legg_creek_legg_creek": {
+  "area": "wy_4_legg_creek",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the obvious flow into the Legg Creek drainage until the angle eases to gentle ice and snow walking. Protect with ice screws. The pitch is about 30 m."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "After roughly 30 to 45 minutes of walking up the main drainage, two short, easier ice pitches follow. They get more sun than the harder climbs nearby."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122084015"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122084015": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_4_legg_creek_legg_creek.txt"
+   },
+   "changed": "Pitch 1, then pitches 2-3 grouped; no descent given. Review: approximate length moved from the field to the notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_five_free_parameters": {
+  "area": "wy_spectator_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up the shallow dihedral on the right edge of the golden-rock buttress, trending slightly left. The pitch is easy, with a belay at its top."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb a steeper left-facing dihedral to the next large ledge system."
+   },
+   {
+    "pitch": "3",
+    "notes": "Carry on upward from the ledge system to finish. Bring a standard rack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119401500"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119401500": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_five_free_parameters.txt"
+   },
+   "changed": "Three leads from prose; no grades or descent given. Review: doubt checked against the text; kept as stated there.",
+   "pitch_count_found": 3,
+   "unsure": "Pitch 3 has no described features or finishing point."
+  }
+ },
+ "ab_1_first_cave_humble_heart": {
+  "area": "ab_1_first_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 rap rings",
+    "notes": "Climb through a very loose band to a ledge past the second bolt, go up and right to its end, then up an open book through a few more loose moves to better rock and a ledge. Belay here or link into the next pitch, about 35 m in all. Extend or back-clean draws to limit drag."
+   },
+   {
+    "pitch": "2",
+    "bolts": 13,
+    "anchor": "fixed, with a chain",
+    "notes": "Traverse left past a large abandoned nest and an alternate belay (bolt and rap ring), then climb technical face moves to a big bucket and a no-hands rest ledge. The climbing above is pumpy and tricky to read; where the bolt line splits, go left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123637089"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123637089": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_1_first_cave_humble_heart.txt"
+   },
+   "changed": "Two pitches; no descent given. Review: doubt checked against the text; kept as stated there.",
+   "pitch_count_found": 2,
+   "unsure": "The 13-bolt figure is listed under a heading for the second pitch only."
+  }
+ },
+ "ab_mount_wilson_whoa_whoa_capitaine": {
+  "area": "ab_mount_wilson",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Tricky thin ice with the crux of the route, leading to a belay in an ice cave on the right about halfway up. Protect with screws; there are no fixed anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200280222"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200280222": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_wilson_whoa_whoa_capitaine.txt"
+   },
+   "changed": "Pitch 1 only; pitch 2 is not described. Review: doubt checked against the text; kept as stated there.",
+   "pitch_count_found": 1
+  }
+ },
+ "ak_19_mile_wall_3_matinee_right": {
+  "area": "ak_19_mile_wall_2",
+  "set": {
+   "descent_text": "From the top, walk off to the right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108941859"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108941859": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_19_mile_wall_3_matinee_right.txt"
+   },
+   "changed": "Descent only; the lower part follows Matinee and is not divided into pitches. Review: removed the rappel line and rappel option; one-rope reach is not stated.",
+   "pitch_count_found": 0
+  }
+ },
+ "ak_feeding_the_rat": {
+  "area": "ak_tiekle_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "fixed anchor",
+    "notes": "Follow bolts up a slab to a good ledge, with the hardest moves low down. The bolts are widely spaced, and trad gear can fill in between them."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "From the ledge, follow cracks that start above and left of the anchor, protected entirely with gear up to a number 3 Camalot. Watch for loose rock, especially near the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110945411"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110945411": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_feeding_the_rat.txt"
+   },
+   "changed": "Two pitches; descent fields already filled. Review: removed crux flag; the text only places the hard moves within the pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "ak_spice_world": {
+  "area": "ak_ravine_lake_main_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 11,
+    "anchor": "2 bolts with chain",
+    "notes": "Delicate, fragile-feeling climbing leads to a complex boulder problem on slab. It can be linked with the second pitch."
+   },
+   {
+    "pitch": "2",
+    "bolts": 9,
+    "notes": "Intricate moves on excellent rock; this pitch may feel harder than 5.11+."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112882660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112882660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_spice_world.txt"
+   },
+   "changed": "Two pitches; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_03_squeeze_me": {
+  "area": "az_stonewall_aka_airmen_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8+",
+    "lengthM": 30,
+    "notes": "From the base of the neighbouring Pin There route, climb a crack slanting right into the long straight crack, clip a pin guarding a small first bulge and belay on gear on a small ledge just above. A direct start up easy, very flaky rock is possible."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Angle right to the wide crack at the right side of the roof, take a short, well-protected squeeze chimney and stem up the offwidth above. Carry doubles to number 3 and one number 4 cam."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Scramble off the top and hike down the steep gully around to the left.",
+   "descent_text": "Scramble off the top, then walk down the steep gully that wraps around to the left."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106104458"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106104458": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_03_squeeze_me.txt"
+   },
+   "changed": "Two pitches and the walk-off.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_08_flyboys": {
+  "area": "az_stonewall_aka_airmen_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Boulder onto a short ramp going left, then work up and right through small cracks to a bolt at a little overhang. Continue up and right past a second small bolted overhang to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Head diagonally up and right past the bolts, then follow broken cracks to the belay and rappel station. A hidden slot takes a small three-lobe cam to guard the last moves."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105895426"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105895426": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_08_flyboys.txt"
+   },
+   "changed": "Two pitches and the one-rope sentence, since the only rappels given need two ropes. Review: removed all-caps word; one-rope sentence kept, the text's rappels need two ropes or an unlisted lower drop.",
+   "pitch_count_found": 2,
+   "unsure": "The text gives rappel distances only for doubled ropes from the top."
+  }
+ },
+ "skip_reasons": {
+  "ut_syringe_loonar_rising": "alternate final pitch of another route; earlier pitches not described and descent only points to that route",
+  "wy_dike_route": "sections, not pitches; descent fields already filled",
+  "wy_k2_sectore_route_list_k2_sector_route_list": "a sector route list, not one route",
+  "wy_swordfish_lipstick": "no per-pitch text",
+  "ab_house_of_cards_solarium": "first pitch is another route's; no descent given",
+  "ab_peanut_gallery_the_peanut_gallery": "no per-pitch text",
+  "ab_sixth_bridge_logan_s_runnel": "only bolt counts per pitch",
+  "ak_arch_cracks": "pitch 1 is another route's start; no descent given",
+  "ak_keystone_canyon_2_marginal_desperation": "no per-pitch text",
+  "ut_serpentine_sector_rattlers_of_catan": "no per-pitch text; rappel line removed, one-rope reach not stated",
+  "vt_05w_easy_gully_area_2_three_sheets": "no per-pitch text; recommended rappel has no stated one-rope reach",
+  "wy_the_titan_kronos": "belay below the final roof unsettled against 3 stored pitches; rappel has no stated one-rope reach",
+  "ak_hole_in_the_wall_2_my_three_rats": "no belay placed in the text; rappel has no stated one-rope reach"
+ }
+}
