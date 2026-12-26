@@ -345,7 +345,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   `audit:prose-length` and `audit:partner-grade`; a re-run closes what it no longer finds and reopens what comes back).
   *From trip reports* (`review/ReportLeadsSection.jsx`, `review.html#reportleads`, owner 2026-12-25): what climbers
   reported that the climb's page does not hold at all, worked out in the owner's browser by `lib/reportLeads.js` from
-  the newest 2,000 PUBLIC reports (`usePublicReportsForLeads`; a private report is never read): a camp the camp list
+  the newest 1,000 PUBLIC reports (`usePublicReportsForLeads`; a private report is never read): a camp the camp list
   lacks, rappels from 2+ parties where the page has no rappel text, a logged day-by-day plan where the page has none,
   gear notes where the page has no gear, a hazard chip from 2+ parties where the page lists none, a full write-up where
   the page has no approach or descent. Two partners logging one day are one party. A lead carries no sentence a
