@@ -114,7 +114,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   chip reads the same number (`routeTags` `rankFor`, ahead of any rank written into `routes.lists` prose). The **Bulgers roster is the
   published list** since the same day: it had been derived from catalog elevations, which put 9 non-Bulgers on it and left 9 Bulgers
   off (`research-data/list-pages-2026-11-26/bulgers-reconciled.json`). `audit:list-pages` measures whether each list climb's route
-  page is full.
+  page is full, judging a peak by a route that reaches its summit (2026-12-25).
   **Discipline Quiver** (`quiver`) is one finished climb in each of `QUIVER_DISCS` (`ClimbMatchCore.jsx`: the ten disciplines the catalog files a climb
   under), counted by `challengeKeys`. Until 2026-12-25 it read the disciplines off the seed `ROUTES`, empty on the live app, so it said "3 / 0".
   The scope chips on the lists panel are only the scopes a list on it has. A Fifty Classics row whose catalog read is out or failed

@@ -1,0 +1,115 @@
+{
+  "jah_man": {
+    "answer": "5.10c is the grade of the line before the January 2020 rockfall. The rebuilt start adds three short pitches (about 5.10, 5.11 and 5.12b/c to 5.12c), so the free route as it now goes is mid-5.12. Mountain Project and Wikipedia still print 5.10c, apparently not updated. No Access Fund note or current guide-service grade was found. Higher figure taken: 5.12c.",
+    "value": "5.12c",
+    "sources": [
+      "https://moabsunnews.com/2020/01/23/jah-man-resurrected-moab-locals-establish-new-route-after-tower-destruction/ — local climbers added three new pitches to reach the upper route; one is 5.12c, against the old 5.10c",
+      "https://gripped.com/news/new-start-to-collapsed-pitches-of-jahman-in-moab/ — new pitches are about 5.10, 5.11 and 5.12b/c",
+      "https://stephabegg.com/trip-reports/utah/sister-superior-black-sabbath/ — new start 5.10, then 5.11+ and 5.12; the route went from 5.10+ to mid-5.12",
+      "https://www.mountainproject.com/area/105716949/sister-superior-group — still lists Jah Man at 5.10c"
+    ],
+    "confidence": "medium"
+  },
+  "lamarck": {
+    "answer": "Class 2. No page found that calls it Class 1.",
+    "value": "Class 2",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Lamarck — easiest route Class 2 by the southeast slope",
+      "http://langenbacher.org/sierrapeaks.org/public_html/archives/sps00771.htm — Sierra Peaks Section report calls it an easy Class 2 climb"
+    ],
+    "confidence": "high"
+  },
+  "young": {
+    "answer": "Class 2. One trip leg from Mount Hale is rated Class 1 and another report says 1 or 2; the higher figure is kept.",
+    "value": "Class 2",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Young_(California) — easiest route Class 2 by the south slope, citing the 1954 Climber's Guide",
+      "https://www.snwburd.com/bob/trip_reports/hale_1.html — from Hale, easy Class 1 or 2 all the way",
+      "https://www.sierraclub.org/sites/default/files/sce/sierra-peaks-section/Newsletters/2021_v65-4_10MB_rev.pdf — (search summary only) traverse from Hale to Young rated Class 1"
+    ],
+    "confidence": "high"
+  },
+  "hale": {
+    "answer": "Class 2 by the south slope. A northwest chute is a harder Class 3 alternative. The second source for Class 2 is only a search summary of the 1954 guide, which would not load.",
+    "value": "Class 2",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Hale_(California) — easiest route Class 2 by the south slope",
+      "https://www.yosemite.ca.us/library/climbers_guide/whitney.html — (search summary only; page timed out) 1954 guide lists Hale as Class 2 from the south or southwest",
+      "https://www.snwburd.com/bob/trip_reports/hale_1.html — a chute with Class 2 and some Class 3, taken to avoid the talus standard route"
+    ],
+    "confidence": "medium"
+  },
+  "recess": {
+    "answer": "Yes, the pages rate it Class 3 (mostly Class 2 with a few Class 3 moves or a Class 3 arete).",
+    "value": "Class 3",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Recess_Peak — the northeast, southeast and southwest aretes are all Class 3",
+      "https://themtsarecalling.com/recess/ — southwest ridge, crux Class 3",
+      "https://www.climber.org/reports/2000/663.html — about 1,000 ft of Class 3 on the southwest arete",
+      "https://pantilat.wordpress.com/2019/02/12/recess-mist/ — southwest ridge mostly Class 2 with a few Class 3 moves"
+    ],
+    "confidence": "high"
+  },
+  "liberty_spring_start": {
+    "answer": "Most guides start at the Whitehouse Trail lot on US 3 just north of the Flume (I-93 exit 34A), then walk the Whitehouse Trail and the bike path to the foot of the Liberty Spring Trail; there is no parking at the trail's own start. The Flume Visitor Center lot with the bike path is a second option that one 2026 report used; one guide says the visitor center is shut, so it is the weaker choice. No official 2025 parking notice found. One way about 4.0 mi (6.4 km), about 3,200 ft of gain.",
+    "value": {"start": "Whitehouse Trail lot (US 3, north of the Flume)", "dist_km": 6.4, "gain_ft": 3200},
+    "sources": [
+      "https://www.parkwolf.app/parks/franconia-notch-state-park/trails/mount-liberty-via-liberty-spring-trail — park at Whitehouse on Route 3; 7.5 mi round trip, about 3,200 ft of climbing",
+      "https://nh48.info/peak/mount-liberty — about 8 mi round trip, about 3,250 ft; says to use the far Flume Visitor Center lot and the bike path",
+      "https://4000footers.com/liberty.shtml — Whitehouse lot; 8.2 mi round trip (segments add to 4.1 mi one way)",
+      "https://hikernerd.com/routes/mount-liberty-via-liberty-spring — Whitehouse start, 7.6 mi round trip, 3,118 ft",
+      "https://www.newenglandtrailconditions.com/nh/viewreport.php?entryid=80821 — March 2026 hiker parked at the Flume visitor center"
+    ],
+    "confidence": "medium"
+  },
+  "san_joaquin_gain": {
+    "answer": "About 6 mi (9.7 km) one way from Minaret Vista / Minaret Summit. One-way gain with the ups and downs is about 2,900 ft; this is worked out from the published round-trip totals (3,425 to 3,663 ft) and a net rise of about 2,340 ft, and agrees with Peakery's 2,917 ft.",
+    "value": {"dist_km": 9.7, "gain_ft": 2900},
+    "sources": [
+      "https://pantilat.wordpress.com/2016/10/31/san-joaquin-mountain/ — just over 6 mi one way from 9,265 ft to 11,601 ft; about 3,600 ft of total gain round trip",
+      "https://www.annestravels.net/san-joaquin-mountain/ — Minaret Vista, 12.2 mi round trip, 3,663 ft total",
+      "https://www.alltrails.com/poi/us/california/san-joaquin-mountain — (search summary only) 11.7 mi round trip, 3,435 ft",
+      "https://peakery.com/san-joaquin-mountain-california/ — (search summary only) 2,917 ft of gain"
+    ],
+    "confidence": "medium"
+  },
+  "baldwin_distance": {
+    "answer": "Unsettled. Round-trip figures from Convict Lake run from nearly 13 mi to about 15.85 mi (more than 10% apart), they follow different lines (mostly by Bright Dot Lake), and none was found that measures the Mildred Lake and northwest slope route by itself. About 15 mi is the most repeated figure.",
+    "value": null,
+    "sources": [
+      "https://portal.highwire.org/~galic/hiking/baldwin/ — about 15 mi round trip, by Mildred Lake's valley and Bright Dot Lake",
+      "https://followtiffsjourney.com/mount-baldwin/ — 15.85 mi over two days with a camp at Mildred Lake",
+      "https://www.snwburd.com/bob/trip_reports/baldwin_1.html — nearly 13 mi, up by Bright Dot Lake and down past Mildred Lake"
+    ],
+    "confidence": "low"
+  },
+  "lippincott_gain": {
+    "answer": "Write-ups start at Mineral King (over Black Rock or Sawtooth Pass, camp near Little Five Lakes or go into Big Arroyo). None gives a trailhead-to-summit gain; only single-day or approach figures.",
+    "value": null,
+    "sources": [
+      "https://sierrapeaks.org/archives/sps01669.htm — from Mineral King; the Lippincott day from a Little Five Lakes camp logged 3,480 ft",
+      "https://climber.org/reports/1998/355.html — from Mineral King; over 6,000 ft just to reach Black Rock Pass by a detour, no Lippincott total"
+    ],
+    "confidence": "low"
+  },
+  "diamond_gain": {
+    "answer": "Baxter Pass trailhead (Oak Creek side, about 6,000 ft), not Onion Valley. One-way gain about 7,100 ft. An older Sierra Peaks Section report mentions a seasonal bighorn sheep closure on this approach (open Dec 15 to July 1); check whether any rule is still in force before writing anything about it.",
+    "value": 7100,
+    "sources": [
+      "https://climber.org/reports/2011/1779.html — Baxter Pass trailhead 6,000 ft, summit 13,127 ft; 4,800 ft to camp plus about 2,400 ft to the summit",
+      "http://peaksforfreaks.blogspot.com/2013/08/diamond-north-diamond-peak.html — Baxter Pass trailhead, 7,700 ft total for a day that also took in the north summit, 15.8 mi",
+      "https://www.snwburd.com/bob/trip_reports/diamond_1.html — Baxter Pass trailhead at about 6,000 ft"
+    ],
+    "confidence": "medium"
+  },
+  "koip_side": {
+    "answer": "The standard write-ups approach from the Mono Pass trailhead on Tioga Road, by Parker Pass and Koip Peak Pass (about 18 to 20 mi round trip). Gem Lake / Rush Creek turns up only in longer traverses and backpacks; Bloody Canyon from the Walker Lake side also joins at Mono Pass.",
+    "value": "Mono Pass trailhead (Tioga Road) by Parker Pass and Koip Peak Pass",
+    "sources": [
+      "https://climber.org/reports/1999/467.html — Mono Pass trailhead, Parker Pass, Koip Peak Pass, 18 mi round trip",
+      "http://peaksforfreaks.blogspot.com/2013/06/koip-peak-kuna-peak.html — Mono Pass trailhead, about 20.6 mi round trip",
+      "https://en.wikipedia.org/wiki/Koip_Peak — normal route is a hike up from Koip Peak Pass"
+    ],
+    "confidence": "high"
+  }
+}
