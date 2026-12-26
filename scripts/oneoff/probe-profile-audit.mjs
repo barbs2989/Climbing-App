@@ -86,6 +86,15 @@ try {
     await page.getByRole("button", { name: "Discard", exact: true }).click(); await page.waitForTimeout(600); want(await gone(), "Discard closes the editor");
     await openEd(); await page.goBack().catch(() => {}); await page.waitForTimeout(800); want(await gone(), "Back closes an untouched editor");
     await openEd(); await page.keyboard.press("Escape"); await page.waitForTimeout(600); want(await gone(), "Escape closes an untouched editor");
+    // LAST PRACTICED (2026-12-25): a Month and a Year picker per ticked skill, never a blank month field.
+    await openEd(); want((await page.locator(ed + ' input[type="month"]').count()) === 0, "no bare month field is left on the page");
+    await page.locator(ed).getByRole("button", { name: "Crevasse rescue", exact: true }).click(); await page.waitForTimeout(300);
+    const mo = page.locator(ed + ' select[aria-label^="Month last practiced"]').first(), yr = page.locator(ed + ' select[aria-label^="Year last practiced"]').first();
+    if (await mo.count()) {
+      await mo.scrollIntoViewIfNeeded(); await mo.selectOption("01"); await page.waitForTimeout(300); want(/Pick both a month and a year/.test(await text(ed)), "a month with no year says it will not be saved");
+      await yr.selectOption(String(new Date().getFullYear() - 2)); await page.waitForTimeout(300); const t = await text(ed); want(/Practiced \d+ months ago, due a refresher|Practiced 2 years ago, due a refresher/.test(t) && !/Pick both a month/.test(t), "a whole pick reads back as how long ago, and due a refresher after a year");
+      await shot("edit-practiced"); await cancel(); await page.waitForTimeout(500); want(await asks(), "a picked month counts as an unsaved change"); await page.getByRole("button", { name: "Discard", exact: true }).click(); await page.waitForTimeout(600);
+    } else { log("note  the probe climber has no listed skill, so the pickers were not walked"); await cancel(); await page.waitForTimeout(500); }
   }
   for (const mode of ["ok", "slow", "fail"]) if (run(mode)) {
     palMode = mode; await open();

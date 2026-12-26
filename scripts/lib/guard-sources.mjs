@@ -136,7 +136,7 @@ export const MOVED = {
     "lib/MyPartnerAreas.jsx", "lib/StartCrewSheet.jsx",
     "src/components/ClimbTableRow.tsx",
     "src/components/RiskBadge.tsx",
-    "src/components/FindJumpBar.tsx",
+    "src/components/FindViewSwitch.tsx",
     "src/components/DiscBadge.tsx",
     "src/components/DiscBadges.tsx",
     "src/components/Lbl.tsx",

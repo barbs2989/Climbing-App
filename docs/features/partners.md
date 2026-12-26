@@ -116,9 +116,29 @@
   `skillNeedFor` in `lib/disciplineSkills.js` decides. A crag route's search is its crag, so `RoutePartnersTab` hands the route along
   as `place.skillRoute`; the *Also climbing on* cards under it follow the same rule.
 - **Free this weekend, in Find partners** (owner, Gora audit 2026-10-28): your own *I'm free this weekend* switch sits in the You card (`freeWknd` / `onToggleFreeWknd` from App; `profiles.free_until`; the only place to set it since the Menu card's switch came out 2026-11-25), and climbers who switched it on lead the real list in their existing order, under a line saying how many (`data-free-weekend-count`). Chosen instead of an expiring "climbing today" post.
+- **One list at a time, each with its own filters** (owner note 2026-12-25: "How do filters work when finding crews and
+  partners are on the same page? ... Maybe there needs to be a better flow where they are either choosing to look for
+  partners or other crews first?"). The audit found one filter row and one panel serving two lists with nothing saying
+  which list a control narrowed: Discipline and Distance narrowed both, Leads, Sort and the row's When only the climbers,
+  a second When (crews only) sat far down the panel, and the badge and *Clear filters* added both together. Now the
+  *Open crews · Climbers* bar is a **switch** (`src/components/FindViewSwitch.tsx`, `data-cm-find-view`; it replaced the
+  jump bar, which only scrolled). **The search is still one**: Search by, the place, Discipline and Distance drive both
+  lists and carry across the switch, and the crews button keeps its count while the climbers show. Only the picked list
+  is on the page (`findView`; CrewFinder is handed `embed.tabOff` and still counts). **Crews view**: Discipline,
+  Distance, and Filters holding When, Grade, Open spots, Days and *A friend is in it*; ten crews, then *Show all*.
+  **Climbers view**: Discipline, When, Distance, Leads, Sort, and Filters holding gender, experience, skills, speed and
+  availability. The badge and *Clear filters* cover the list on screen (and Discipline). **Which list opens**: Open crews
+  when this search found any, Climbers when it found none, worked out again for a new place but not when a filter empties
+  the crews; a tap, or a hand-off that asked for crews (`crewsFocus`), wins and is kept in `findMemoryRef` (`view`).
+  By Peak's picker and the *Your places* row sit **above** the switch, since they drive both lists. The switch is offered
+  wherever both lists are (`_tabsOn`): not in invite mode, not before a place, route or peak is picked; on a page set to
+  one place (`PlaceFind`) it is there but not pinned. Open crews hidden by Discipline or Distance say so (*No open crews
+  match that discipline.*). Chosen over stacking each list's filters beside it (two filter buttons, the long scroll stays)
+  and over two separate searches (reverses 2026-12-02). `check:ui`'s find-one-search flow taps both buttons.
+  **Where the lines below say both lists are on the page, a jump bar, or three crews then Show all, this replaces them.**
 - **The two halves are told apart** (owner 2026-12-16, mock-up approved: "a better distinction and separation between where
   the find a crew section is and where find a partner section is"). In the Crews tab's Find view a two-button **jump bar**
-  (`src/components/FindJumpBar.tsx`: *Open crews* with how many this search found, and *Climbers*) scrolls to each half and
+  (then `FindJumpBar`, now the switch above: *Open crews* with how many this search found, and *Climbers*) scrolls to each half and
   **says which half you are in** (owner 2026-12-24): blue with a bar under it, on the one you tapped, then on whichever
   list is under the bar as you scroll. It pins under the app's top bar (`lib/usePinnedBar.js`), so the choice stays in sight; an open crew's *Who's in · tap a profile* heading and its faces wrap onto two lines when the card is narrow (mobile audit, 2026-12-24); the open crews sit in a **tinted band
   the width of the screen** under a display-face heading with the crews mark; the climbers follow under their own
