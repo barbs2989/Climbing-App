@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Profile: the level chip closes the town line (2026-12-26)**: *Salt Lake City, UT · 3yr exp · Man* and the *Intermediate* chip are one line under the photo; the chip no longer has a row of its own beside the photo (owner note, the rest of the 2026-12-24 item). `src/components/FullProfile.tsx` → [profile-and-settings](docs/features/profile-and-settings.md)
 - **Objectives: *Show N more climbs* is the table's last row (2026-12-26)**: it sits inside the table in the rows' own layout, not in a box below it. → [logbook-crews-home.md](docs/features/logbook-crews-home.md)
 - **An open group’s tabs are orange words (2026-12-26)**: *Events · Discussion · Members · About* use the app’s word switch, not small blue tabs. → [groups](docs/features/groups.md)
 - **Messages’ switch is words on Home’s band (2026-12-26)**: *All · Crews · Direct* are orange-underlined words, not three boxes, with the contour band behind them on a phone. → [logbook-crews-home](docs/features/logbook-crews-home.md)
