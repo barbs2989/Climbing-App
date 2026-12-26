@@ -9,6 +9,7 @@ import { MIN_RECORDED_PTS } from "./track";
 import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 import { M_PER_DEG, metresBetween } from "./geo.js";
 import { pathLenM, routeLeg } from "./trailRouting.js";
+import { knotHead } from "./accents.js";
 
 // TRACE THE WALK IN ON THE MAP. A crag's trail used to be addable only as a recorded GPX, so the
 // line reached a crag only after someone had walked it with a watch running AND thought to export
@@ -510,7 +511,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
-        <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Draw the trail"}</span>
+        <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title || "Draw the trail"}</span>
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       {mapBox}

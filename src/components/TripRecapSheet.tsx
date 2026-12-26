@@ -7,6 +7,7 @@ import { C, pubNameRow, shortDate, tripToday } from "../../ClimbMatchCore.jsx";
 import { POP_BACK } from "../../lib/popupChrome.js";
 import { submitTripReport, useCrewRecap, useProfilesByIds } from "../../lib/db.js";
 import Av from "./Av.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 /** The five things that can have happened to one crewmate on the day, in the order a climber thinks of them (0519). */
 export const TRIP_OUTCOMES: ReadonlyArray<readonly [string, string]> = [
@@ -143,7 +144,7 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>How did it go?</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>How did it go?</div>
           <div style={{ fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{(placeName || "Your crew’s trip") + (day ? " · " + day : "")}</div>
         </div>
       </div>

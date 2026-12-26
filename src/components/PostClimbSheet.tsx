@@ -20,6 +20,7 @@ import { POP_CLOSE } from "../../lib/popupChrome.js";
 import { BTN, BTN_GO, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { useWideScreen } from "../../lib/wideLayout.js";
 import Av from "./Av.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 /** A climber on the shared climb: a real profile or an example climber. */
 export interface PostClimbPerson { id: string | number; name?: string; username?: string; showName?: boolean; avatar?: string }
@@ -74,7 +75,7 @@ export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, o
     <div style={{ background: C.surface, color: C.text, borderRadius: wide ? 16 : "16px 16px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 12px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere" }}>{"You climbed with " + joinNames(firsts)}</div>
+          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{"You climbed with " + joinNames(firsts)}</div>
           <div style={{ fontSize: 13, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div>
         </div>
         <button type="button" onClick={close} aria-label="Close" style={POP_CLOSE}>✕</button>

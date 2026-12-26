@@ -3,6 +3,7 @@ import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { C, pubFirst } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
+import { knotHead } from "../../lib/accents.js";
 
 /** The climber being reported; `pubFirst` names them the way they asked. */
 export type ReportedClimber = Pick<Climber, "name" | "username" | "showName">;
@@ -28,7 +29,7 @@ export default function ReportModal({climber,onClose,onSubmit,alreadyBlocked}: R
   const _first=climber?pubFirst(climber):"them";const _danger=reason==="Someone is in danger";const _blockOffered=!_danger&&!alreadyBlocked;const _willBlock=_blockOffered&&alsoBlock;
   return <PopupFrame C={C} kind="card" z={1150} padding="16px 12px" onClick={onClose} role="dialog" aria-label="Report climber" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:16,width:"100%",maxWidth:420,border:"1px solid "+C.border,overflow:"hidden"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,padding:"16px 16px",borderBottom:"1px solid "+C.border}}><div style={{flex:1,minWidth:0}}><div style={{fontSize:16,fontWeight:700}}>Report {climber?pubFirst(climber):"climber"}</div><div style={{fontSize:12,color:C.textMuted}}>Reports are confidential and reviewed by our team.</div></div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,padding:"16px 16px",borderBottom:"1px solid "+C.border}}><div style={{flex:1,minWidth:0}}><div style={{fontSize:16,fontWeight:700,...knotHead(C.brand)}}>Report {climber?pubFirst(climber):"climber"}</div><div style={{fontSize:12,color:C.textMuted}}>Reports are confidential and reviewed by our team.</div></div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
       <div style={{padding:16}}>
         <div style={{fontSize:12,color:C.label,fontWeight:700,marginBottom:8}}>WHY ARE YOU REPORTING?</div>
         <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:12}}>{reasons.map(r=><button key={r} onClick={()=>setReason(r)} aria-current={reason===r?"true":undefined} style={{textAlign:"left",padding:"12px 12px",borderRadius:8,border:"1px solid "+(reason===r?C.red:C.border),background:reason===r?C.redBg:C.card,color:reason===r?C.red:C.text,fontSize:14,cursor:"pointer",fontWeight:reason===r?"700":"400"}}>{r}</button>)}</div>
