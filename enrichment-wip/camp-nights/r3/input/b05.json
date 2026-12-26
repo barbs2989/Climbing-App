@@ -1,0 +1,1971 @@
+[
+ {
+  "id": "wa_mount_triumph_west_route",
+  "name": "West Route",
+  "discipline": "scrambling",
+  "peak": "Mount Triumph",
+  "area_id": "wa_mount_triumph",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_mount_triumph",
+  "trip_plan": {
+   "totalNote": "Three days and about 17 miles round trip with roughly 6,300 ft of gain: camp on Thornton Ridge, an 11-hour round trip up the west face benches and the Class 5 southeast slot, then hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Thornton Lakes to the Thornton Ridge camp",
+     "objective": "Hike to a high camp on Thornton Ridge",
+     "miles": null,
+     "gainFt": null,
+     "note": "Take the Thornton Lakes trail (the first two miles are old road) to the overlook, drop about 500 ft to Lower Thornton Lake, cross the outlet and follow a scratch path up to the ridge. Camp on a rocky knob at 6,100 ft just south of Thornton Pass; water is from snow patches about 100 ft below."
+    },
+    {
+     "n": 2,
+     "title": "Climb the west face route and return",
+     "objective": "Summit Mount Triumph and rappel back to camp",
+     "miles": null,
+     "gainFt": 1170,
+     "note": "Traverse past Thornton Pass under Thornton Peak's west rampart and the Great Prow, cross two stream channels to the southwest ridge, and climb heather to a talus shoulder. Angle up dicey Class 4 rock and heather benches by the Great White Slabs to a big southeast-slanting ramp, then rope up for a poorly protected Class…"
+    },
+    {
+     "n": 3,
+     "title": "Hike out to the Thornton Lakes trailhead",
+     "objective": "Return to the trailhead",
+     "miles": null,
+     "gainFt": null,
+     "note": "Descend to Lower Thornton Lake, regain the 500 ft to the overlook, and follow the trail out."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "No report found for this route's nights; the plan's rocky knob camp near 6,100 ft south of Thornton Pass has no researched elevation, so none is added.",
+   "sources": [
+    "https://www.nps.gov/noca/blogs/Mt-Triumph-NE-Ridge-7-24-16.htm"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northeast Ridge",
+    "id": "wa_mount_triumph_northeast_ridge",
+    "days": 3,
+    "day_titles": [
+     "Hike to the bivy col",
+     "Climb the Northeast Ridge",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "The Triumph col",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Thornton Lakes camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "On-ridge bivy above the notch",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_ghost_peak_south_route",
+  "name": "South Route",
+  "discipline": "mountaineering",
+  "peak": "Ghost Peak",
+  "area_id": "wa_ghost_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_ghost_peak",
+  "trip_plan": {
+   "totalNote": "A 6-day, ~44-mile round trip with roughly 12,000 ft of cumulative gain — two-plus days of trail and glacier approach each way bracketing a single technical summit day; strong parties sometimes compress this to 5 days.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach via Hannegan Pass to the Chilliwack River",
+     "objective": "Reach Copper Creek / Graybeal Camp",
+     "miles": 8.2,
+     "gainFt": 2200,
+     "note": "Standard access to Ghost Peak is from the Hannegan Pass trailhead; a Ross Lake alternative climbs Big Beaver Creek and Wiley Ridge instead. Day one climbs over Hannegan Pass and drops into the Chilliwack River valley on maintained trail to a forest camp."
+    },
+    {
+     "n": 2,
+     "title": "Brush Creek Trail to Whatcom Pass",
+     "objective": "Reach Whatcom Pass / Tapto Lakes camp",
+     "miles": 8,
+     "gainFt": 3000,
+     "note": "Cross the Chilliwack River (cable car) and grind up the steep, brushy Brush Creek Trail to Whatcom Pass. This is the long, sweaty day of the approach — real parties report 10+ hours of travel with full packs."
+    },
+    {
+     "n": 3,
+     "title": "Over Whatcom and Perfect Pass to high camp",
+     "objective": "Reach the Crooked Thumb Glacier moraine camp below Ghost Peak",
+     "miles": 7.5,
+     "gainFt": 3700,
+     "note": "Rope up for glacier travel across the Whatcom Glacier to 6,300 ft Perfect Pass, then continue over the Challenger Glacier and Solar Pass to a moraine camp on the Crooked Thumb Glacier, directly below Ghost Peak's south face. This is the technical crux of the approach with real crevasse hazard."
+    },
+    {
+     "n": 4,
+     "title": "Summit day: Ghost Peak South Route",
+     "objective": "Climb the south face to the south arete, then the west face, to the summit",
+     "miles": 4,
+     "gainFt": 2200,
+     "note": "A roped glacier approach to the base of the peak, then low-5th-class alpine rock up the south face and arete before finishing on the west face — the original 1970 line. Round trip from high camp; descend the same way with a mix of downclimbing and short rappels."
+    },
+    {
+     "n": 5,
+     "title": "Begin the exit: back over the passes",
+     "objective": "Return to Whatcom Pass camp",
+     "miles": 9,
+     "gainFt": 800,
+     "note": "Reverse the glacier crossings — Solar Pass, Challenger Glacier, Perfect Pass, Whatcom Glacier — back down to a camp near Whatcom Pass. Long day, mostly downhill but with the reverse crevasse navigation."
+    },
+    {
+     "n": 6,
+     "title": "Hike out to the Hannegan Pass trailhead",
+     "objective": "Return to the car",
+     "miles": 7,
+     "gainFt": 200,
+     "note": "Descend the Brush Creek Trail, re-cross the Chilliwack River, and climb back over Hannegan Pass to the trailhead — a long but straightforward trail day to close the loop."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Luna Cirque high camp (near Lousy Lake)",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "elev_ft": 5286,
+    "type": "camp",
+    "role": "route",
+    "notes": "The last trail camp beneath Whatcom Pass and the one that serves the Hannegan Pass and Chilliwack River approach to Whatcom Peak and Mount Challenger. Parties coming that way typically chain Boundary, Copper Creek or US Cabin, then Graybeal on Brush Creek, then here — three or four days of walking before any climbing b…"
+   },
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "elev_ft": 6300,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The classic high camp for Mount Challenger and for Whatcom Peak, on benches at the western edge of the Challenger Glacier. It is reached either over Whatcom Pass from the Brush Creek side or along Easy Ridge, the latter demanding a substantial descent and reclimb to get around the gap short of the pass. Reported elevat…"
+   },
+   {
+    "name": "Improvised bivouacs on the Challenger Glacier and the crest south of Challenger",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "route",
+    "notes": "Spectre Peak sits well down the crest south of Challenger and Poltergeist Pinnacle is a multi-pitch rock climb off the glacier, so parties working the far end of the chain sometimes take a night out on the ice rather than commit to a very long day from Perfect Pass or Challenger Arm. These are made rather than found — …"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Whatcom Pass",
+    "elev": 5055,
+    "distMi": 16
+   },
+   {
+    "name": "Perfect Pass",
+    "elev": 6300,
+    "distMi": 18
+   },
+   {
+    "name": "Crooked Thumb Glacier high camp",
+    "elev": null,
+    "distMi": 21
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+     "nights": [
+      2,
+      5
+     ],
+     "role": "main",
+     "why": "Last trail camp below the pass, with water. Night before the glacier crossing on the way in and first sleep back on the way out."
+    },
+    {
+     "name": "Luna Cirque high camp (near Lousy Lake)",
+     "nights": [],
+     "role": "route",
+     "why": "High camp on the Luna side reached from Big Beaver. It belongs to the other approach, not this Hannegan Pass plan."
+    },
+    {
+     "name": "Perfect Pass, Perfect Pass cross-country zone",
+     "nights": [],
+     "role": "route",
+     "why": "Benches by the Challenger Glacier at 6,300 ft; a high camp for the neighbouring peaks. This plan crosses it to a camp further on."
+    },
+    {
+     "name": "Improvised bivouacs on the Challenger Glacier and the crest south of Challenger",
+     "nights": [],
+     "role": "route",
+     "why": "Nights out on the ice for parties far down the chain; not planned on this trip."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Nights 1, 3 and 4 could not be confirmed: one party reports a bivy under Ghost Peak after crossing Perfect Pass, but no elevation or name for the high camp.",
+   "sources": [
+    "https://publications.americanalpineclub.org/articles/13201216005"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "North Ridge",
+    "id": "wa_north_ridge_2",
+    "days": 3,
+    "day_titles": [
+     "Trailhead to Whatcom Pass camp",
+     "North Ridge summit day",
+     "Out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Twin Rocks and Stillwell Camps, Little Beaver",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "East Face",
+    "id": "wa_poltergeist_pinnacle_north_route",
+    "days": 4,
+    "day_titles": [
+     "Hannegan Pass to Easy Ridge camp",
+     "Easy Ridge to Perfect Pass high camp",
+     "Climb Poltergeist Pinnacle via the Challenger Glacier",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Easy Ridge bivouac ground below Easy Peak",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "South Ridge (\"Spirited Away\")",
+    "id": "wa_spectre_peak_south_route",
+    "days": 4,
+    "day_titles": [
+     "Approach to a bivy beyond Easy Peak",
+     "Cross-country traverse to camp below Phantom Peak's south ridge",
+     "Climb the South Ridge (\"Spirited Away\", IV 5.9)",
+     "Descend and hike all the way out"
+    ],
+    "camps": [
+     {
+      "name": "Easy Ridge bivouac ground below Easy Peak",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Improvised bivouacs on the Challenger Glacier and the crest south of Challenger",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_north_buttress",
+  "name": "North Buttress",
+  "discipline": "alpine",
+  "peak": "Mount Fury (East Peak)",
+  "area_id": "wa_mount_fury_east",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_mount_fury_east",
+  "trip_plan": {
+   "totalNote": "Five days: Big Beaver trail to Access Creek Basin, over to Luna Col, down into Luna Cirque, a pre-dawn climb of the North Buttress with a descent back to Luna Col, and the exit to a booked water taxi.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Water taxi and hike to Access Creek Basin",
+     "objective": "Camp in Access Creek Basin at 4,300 ft",
+     "miles": 11.5,
+     "gainFt": 2700,
+     "note": "From the Ross Dam trailhead, take the water taxi and hike the Big Beaver Trail and the Access Creek bushwhack to Access Creek Basin at 4,300 ft."
+    },
+    {
+     "n": 2,
+     "title": "Over Access Col to Luna Col",
+     "objective": "Camp at Luna Col",
+     "miles": null,
+     "gainFt": 2900,
+     "note": "Climb to Access Col at 6,100 ft and make the heather traverse to Luna Col at about 7,200 ft."
+    },
+    {
+     "n": 3,
+     "title": "Descend into Luna Cirque",
+     "objective": "Camp at the foot of the North Buttress",
+     "miles": null,
+     "gainFt": 0,
+     "note": "Descend about 2,400 ft into Luna Cirque, past Luna Lake at 4,800 ft, and establish a cirque camp at the foot of the buttress."
+    },
+    {
+     "n": 4,
+     "title": "Climb the North Buttress",
+     "objective": "Summit East Fury and descend to Luna Col",
+     "miles": null,
+     "gainFt": 3520,
+     "note": "Make a pre-dawn start and climb the North Buttress; about 4.5 hours of climbing gets you to the ridge crest, with the 5.9 crux and the summit snow arete above. Descend the Southeast Glacier and the northeast ridge to Luna Col, or bivouac high."
+    },
+    {
+     "n": 5,
+     "title": "Exit to the water taxi",
+     "objective": "Hike out to a booked boat",
+     "miles": null,
+     "gainFt": null,
+     "note": "Exit from Luna Col to Access Basin, reverse the bushwhack, and hike the Big Beaver Trail to a booked water taxi."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [
+    {
+     "name": "Access Creek Basin",
+     "elev_ft": 4400,
+     "type": "camp",
+     "role": "main",
+     "nights": [
+      1
+     ],
+     "why": "Where the Access Creek bushwhack ends, with creek water. It leaves a manageable climb to Access Col the next morning.",
+     "water": "Access Creek.",
+     "capacity": "",
+     "permit": "",
+     "notes": "Reached by the Big Beaver Trail and a brushy bushwhack. Parties report camping in the upper basin beside a large boulder."
+    },
+    {
+     "name": "Luna Col (Luna Pass)",
+     "elev_ft": 7200,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      2,
+      4
+     ],
+     "why": "Windy col with little flat ground; parties camp here after Access Col and again after the climb. It saves re-crossing the pass on summit day.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Used as a camp by parties on the nearby southeast glacier route as well."
+    },
+    {
+     "name": "Luna Cirque camp",
+     "elev_ft": 4000,
+     "type": "camp",
+     "role": "main",
+     "nights": [
+      3
+     ],
+     "why": "Flat, sandy ground in the cirque directly below the North Buttress, so the pre-dawn start is short; the cost is a 2,400 ft descent and re-climb to Luna Col.",
+     "water": "A creek about eight minutes west of the camp.",
+     "capacity": "",
+     "permit": "",
+     "notes": "Elevation is approximate."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Night 4 is unconfirmed: one party instead spent several nights on the summit, and the plan itself allows a high bivouac.",
+   "sources": [
+    "https://sverdina.com/fury1.asp",
+    "https://stephabegg.com/?p=8948"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Direct East Ridge",
+    "id": "wa_mount_fury_east_direct_east_ridge",
+    "days": 4,
+    "day_titles": [
+     "Water taxi and hike to Access Creek Basin",
+     "Over Access Col to Luna Col",
+     "Climb the Direct East Ridge",
+     "Hike out to the water taxi"
+    ],
+    "camps": [
+     {
+      "name": "Access Creek Basin",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Luna Col (Luna Pass)",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Southeast Glaciers (Standard)",
+    "id": "wa_mount_fury_east_southeast_glaciers",
+    "days": 4,
+    "day_titles": [
+     "Boat + hike to Access Basin",
+     "Over Access Col to a high camp at Luna Pass",
+     "Summit day — East Peak via the Southeast Glacier",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Luna Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Access Basin",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Luna Col (Luna Pass)",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_mongo_ridge",
+  "name": "Mongo Ridge (Southwest Buttress)",
+  "discipline": "alpine",
+  "peak": "Mount Fury (West Peak)",
+  "area_id": "wa_mount_fury_west",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_mount_fury_west",
+  "trip_plan": {
+   "totalNote": "A serious 6-day expedition (~40-48 mi, roughly 10,000+ ft of cumulative gain each way): two days to reach the ridge, two-plus days of technical ridge climbing with a dozen-odd rappels and four major gendarmes, a summit day, and a full day to hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Boat + hike to Access Basin",
+     "objective": "Reach camp at Access Basin (~4,300 ft)",
+     "miles": 13,
+     "gainFt": 2700,
+     "note": "Water taxi to Big Beaver Landing, then the Big Beaver Trail and a bushwhack up Access Creek to a base camp below Access Col. Heavy packs with rock rack, ropes, and 5-6 days of food."
+    },
+    {
+     "n": 2,
+     "title": "Over Access Col and up East Fury to a ridge-start camp",
+     "objective": "Camp high on/near East Fury, poised to drop onto Mongo Ridge",
+     "miles": 4,
+     "gainFt": 4000,
+     "note": "Climb Access Col and traverse to Luna Pass, then continue up East Fury's Southeast Glacier to a bivy near its summit — the jumping-off point for the ridge traverse to West Fury. This is the hardest approach day: steep scree, heather, and glacier travel back to back."
+    },
+    {
+     "n": 3,
+     "title": "Onto Mongo Ridge — first gendarmes",
+     "objective": "Descend from East Fury to the toe of the ridge and start the technical climb",
+     "miles": 1.5,
+     "gainFt": 1500,
+     "note": "Descend from East Fury into the upper Goodell Creek basin to the toe of the ridge and begin working through the first of the route's gendarmes, mixing 5th-class pitches with rappels. Slow, technical ground — a fraction of a mile of actual progress for a full day's effort. Bivy on the ridge."
+    },
+    {
+     "n": 4,
+     "title": "Deeper into the ridge — the Pole of Remoteness",
+     "objective": "Continue past the ridge's most remote, hardest pitches",
+     "miles": 1,
+     "gainFt": 1200,
+     "note": "More of the same: pitches up to 5.10/5.11, exposed scrambling between towers, and rappels off loose rock in one of the most remote sections of the lower 48. Rockfall is a real hazard on rappels here. Bivy again on the ridge."
+    },
+    {
+     "n": 5,
+     "title": "Summit West Fury, descend to Luna Col",
+     "objective": "Finish the ridge to West Fury's summit, then retreat toward Luna Col",
+     "miles": 3,
+     "gainFt": 600,
+     "note": "A final ~500 ft of class 4 terrain gains West Fury's summit, typically reached by mid-morning. From there it's hours of connecting-ridge scrambling back past East Fury toward a camp at Luna Col."
+    },
+    {
+     "n": 6,
+     "title": "Hike out",
+     "objective": "Return to Ross Lake and the trailhead",
+     "miles": 16,
+     "gainFt": 0,
+     "note": "Reverse the full approach from Luna Col down through Access Basin and out the Big Beaver Trail to the landing for the water taxi — a long final day after five hard ones."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Access Creek headwaters basin",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": "Open basin at the top of the Access Creek bushwhack above Luna Camp. The usual first night before climbing past Luna Col to East Fury."
+   },
+   {
+    "name": "East Fury summit bivy",
+    "elev_ft": 8280,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Flat rock on the summit of East Fury used as the second night. The long descent to the base of the ridge starts here, and the bivy is often left in place for the return."
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev_ft": 2432,
+    "type": "camp",
+    "role": "route",
+    "notes": "The standard staging camp for the Access Creek side of the Northern Pickets — Mount Fury's west peak and the Luna Cirque generally. Most parties take the Ross Lake water taxi to the Big Beaver landing near 1,600 ft and then walk eight to ten miles of nearly flat old-growth trail, so it functions as a first night rather…"
+   },
+   {
+    "name": "Luna Col bivy, Luna cross-country zone",
+    "elev_ft": 7200,
+    "type": "bivy",
+    "role": "route",
+    "notes": "Open bivy ground on the col above the Luna Cirque, reached by leaving the Big Beaver trail near Access Creek and climbing trackless ground to Access Col. It is the working high camp for Mount Fury's west peak and for Luna Peak, with no established site — you camp on rock, heather or snow and pack everything out. The br…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev": 2432,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Access Creek headwaters basin",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Open basin above the bushwhack with creek water; the usual first night before Access Col."
+    },
+    {
+     "name": "East Fury summit bivy",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Flat rock on East Fury at the jumping-off point for the ridge; a bivy sack can stay standing for the return."
+    },
+    {
+     "name": "Luna Camp, Big Beaver Trail",
+     "nights": [],
+     "role": "route",
+     "why": "Trail camp short of the Access Creek bushwhack. Choose it for an easier first day, at the price of a longer day two."
+    },
+    {
+     "name": "Luna Col bivy, Luna cross-country zone",
+     "nights": [
+      5
+     ],
+     "role": "main",
+     "why": "Open ground on the col above Luna Cirque, the working camp after West Fury and the last sleep before the walk out."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "Glacier moat bivy below the upper ridge",
+     "elev_ft": null,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      4
+     ],
+     "why": "A small glacier on the south side of the upper ridge offers a moat to shelter in, about 500 ft below West Fury's top. Reached after dark by slow parties.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "One solo climber slept in the moat between ice and rock near the end of the ridge."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Night 3 (first gendarmes) has no sourced camp, and the one solo report fits the ridge into fewer nights than the plan.",
+   "sources": [
+    "https://publications.americanalpineclub.org/articles/12200713002/North-America-United-States-Washington-Cascade-Range-Mt-Fury-West-Peak-Mongo-Ridge",
+    "https://sverdina.com/fury1.asp"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "West Ridge / Northwest Route",
+    "id": "wa_mount_fury_west_west_ridge",
+    "days": 3,
+    "day_titles": [
+     "Water taxi + approach to Luna Col",
+     "Traverse to East and West Fury",
+     "Exit to trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Luna Cirque floor",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Ridge Traverse from East Fury",
+    "id": "wa_ridge_traverse_from_east_fury",
+    "days": 4,
+    "day_titles": [
+     "Water taxi and hike to Luna Camp",
+     "Climb Access Creek to Luna Col",
+     "Traverse East Fury to West Fury",
+     "Hike out to Ross Lake"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Southwest Ridge",
+    "id": "wa_luna_peak_southwest_ridge",
+    "days": 3,
+    "day_titles": [
+     "Ross Dam to Access Creek basin camp",
+     "Summit day via Access Col and the SE slopes",
+     "Hike out to Ross Dam"
+    ],
+    "camps": [
+     {
+      "name": "Access Creek headwaters basin",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp (Big Beaver Trail)",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_luna_glacier",
+  "name": "Luna Glacier",
+  "discipline": "alpine",
+  "peak": "Phantom Peak",
+  "area_id": "wa_phantom_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_phantom_peak",
+  "trip_plan": {
+   "totalNote": "A remote 6-day expedition, roughly 38-40 miles round trip with one 4-pitch technical summit day via the Luna Glacier; most parties spend two nights in Luna Basin plus a lighter advance camp for the push.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Ross Lake to Luna Camp",
+     "objective": "Reach Luna Camp on the Big Beaver Trail",
+     "miles": 11,
+     "gainFt": 1800,
+     "note": "Water-taxi across Ross Lake to the Big Beaver trailhead, then an easy but long trail day up Big Beaver Creek to Luna Camp, carrying 5-6 days of food."
+    },
+    {
+     "n": 2,
+     "title": "Access Creek to Luna Cirque high camp",
+     "objective": "Establish high camp near the Luna Glacier",
+     "miles": 6,
+     "gainFt": 3500,
+     "note": "Continue on the trail to the Access Creek confluence, cross Big Beaver Creek and leave the trail up the Access Creek drainage, then go cross-country into Luna Cirque below the glacier. Slow, route-finding-heavy travel through slide alder and boulder fields."
+    },
+    {
+     "n": 3,
+     "title": "Move to advanced glacier camp",
+     "objective": "Position below the Luna Glacier icefall",
+     "miles": 2,
+     "gainFt": 1000,
+     "note": "A short technical day gaining the moraine and glacier margin, roping up for crevassed terrain to place an advance camp within striking distance of the route."
+    },
+    {
+     "n": 4,
+     "title": "Summit via the Luna Glacier",
+     "objective": "Climb Phantom Peak's Luna Glacier route (4 pitches)",
+     "miles": 2,
+     "gainFt": 1200,
+     "note": "Alpine start onto the glacier, crossing crevasses and a bergschrund to the base of the route, then four pitches of moderate alpine rock/ice to the summit ridge before reversing the entire route back to advance camp."
+    },
+    {
+     "n": 5,
+     "title": "Descend to Luna Camp",
+     "objective": "",
+     "miles": 8,
+     "gainFt": 300,
+     "note": "Break camp and reverse the cross-country route out of Luna Cirque and down Access Creek to the Big Beaver Trail, then walk back to Luna Camp."
+    },
+    {
+     "n": 6,
+     "title": "Hike out to trailhead",
+     "objective": "",
+     "miles": 11,
+     "gainFt": 0,
+     "note": "Easy trail miles back down Big Beaver Creek to Ross Lake and the water taxi/trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Luna Cirque floor",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The floor of the great bowl beneath Luna Peak, walled on three sides, and the low point of the traverse that enters by Access Creek and Luna Pass and leaves over Challenger Gap onto Wiley Ridge. It sits directly under the eastern side of the crest that carries Spectre Peak, and parties coming off Challenger sometimes d…"
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev_ft": 2432,
+    "type": "camp",
+    "role": "main",
+    "notes": "The standard staging camp for the Access Creek side of the Northern Pickets — Mount Fury's west peak and the Luna Cirque generally. Most parties take the Ross Lake water taxi to the Big Beaver landing near 1,600 ft and then walk eight to ten miles of nearly flat old-growth trail, so it functions as a first night rather…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev": 2432,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Luna Camp, Big Beaver Trail",
+     "nights": [
+      1,
+      5
+     ],
+     "role": "main",
+     "why": "Flat old-growth camp on the Big Beaver trail, the first night after the boat and the easy last night before the walk out; it spares a long bushwhack day at each end."
+    },
+    {
+     "name": "Luna Cirque floor",
+     "nights": [
+      2,
+      3,
+      4
+     ],
+     "role": "main",
+     "why": "The bowl under the glacier: running water, shelter on three sides and the shortest way to the climb. Parties that stay put sleep here through the summit days."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan adds a separate advance camp below the icefall on nights 3 and 4, but no site is on file and no party was found using one; nights 3-5 follow the plan's shape, only nights 1-2 are backed by a party that slept at Luna Camp then at the head of Access Creek.",
+   "sources": [
+    "https://sverdina.com/Luna1.asp",
+    "https://stephabegg.com/?p=8951"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "West Ridge / Northwest Route",
+    "id": "wa_mount_fury_west_west_ridge",
+    "days": 3,
+    "day_titles": [
+     "Water taxi + approach to Luna Col",
+     "Traverse to East and West Fury",
+     "Exit to trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Luna Cirque floor",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Ridge Traverse from East Fury",
+    "id": "wa_ridge_traverse_from_east_fury",
+    "days": 4,
+    "day_titles": [
+     "Water taxi and hike to Luna Camp",
+     "Climb Access Creek to Luna Col",
+     "Traverse East Fury to West Fury",
+     "Hike out to Ross Lake"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_phantom_peak_south_route",
+  "name": "South Route",
+  "discipline": "mountaineering",
+  "peak": "Phantom Peak",
+  "area_id": "wa_phantom_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_phantom_peak",
+  "trip_plan": {
+   "totalNote": "A 5-day, ~44 mile round trip via Whatcom Pass with one long (~13 hr) technical summit day; matches how real Northern Pickets parties climb Phantom Peak from a Crooked Thumb Glacier camp.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan TH to Whatcom Pass",
+     "objective": "Reach Whatcom Pass and camp above it",
+     "miles": 16,
+     "gainFt": 2500,
+     "note": "Trail hike from the Hannegan Trailhead over Hannegan Pass and down to the Chilliwack River, then up to Whatcom Pass. Whatcom Camp and Graybeal Camp below the pass are closed after fire damage, so the first night goes in a cross-country zone above the pass, such as Tapto Lakes; confirm current status with the park befor…"
+    },
+    {
+     "n": 2,
+     "title": "Whatcom Pass to high camp",
+     "objective": "Cross the Whatcom/Challenger Glacier to a high camp near Phantom Peak",
+     "miles": 5,
+     "gainFt": 3000,
+     "note": "Climb onto the Whatcom Glacier, cross Perfect Pass and the Challenger Glacier, then descend to a moraine camp near the Crooked Thumb Glacier at roughly 6,800 ft — the standard staging camp for Phantom Peak."
+    },
+    {
+     "n": 3,
+     "title": "Summit via the South Route",
+     "objective": "Climb Phantom Peak (8,016 ft) via the southwest glacier, south couloir, and southwest ridge",
+     "miles": 2,
+     "gainFt": 2400,
+     "note": "A long round-trip summit day: descend across snow below Phantom Peak's west face, cross a pocket glacier and bergschrund, climb a moderate snow finger to the southwest ridge, then follow exposed but solid granite along the ridge crest — including a hand-lined traverse past the false summit — to the true summit."
+    },
+    {
+     "n": 4,
+     "title": "Descend to Whatcom Pass",
+     "objective": "",
+     "miles": 5,
+     "gainFt": 300,
+     "note": "Reverse the Challenger Glacier / Perfect Pass crossing back down to a cross-country camp above Whatcom Pass."
+    },
+    {
+     "n": 5,
+     "title": "Hike out to trailhead",
+     "objective": "",
+     "miles": 16,
+     "gainFt": 200,
+     "note": "Trail miles back over Hannegan Pass to the Hannegan trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Luna Cirque floor",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The floor of the great bowl beneath Luna Peak, walled on three sides, and the low point of the traverse that enters by Access Creek and Luna Pass and leaves over Challenger Gap onto Wiley Ridge. It sits directly under the eastern side of the crest that carries Spectre Peak, and parties coming off Challenger sometimes d…"
+   },
+   {
+    "name": "Crooked Thumb Glacier moraine high camp",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev_ft": 2432,
+    "type": "camp",
+    "role": "route",
+    "notes": "The standard staging camp for the Access Creek side of the Northern Pickets — Mount Fury's west peak and the Luna Cirque generally. Most parties take the Ross Lake water taxi to the Big Beaver landing near 1,600 ft and then walk eight to ten miles of nearly flat old-growth trail, so it functions as a first night rather…"
+   },
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "elev_ft": 5286,
+    "type": "camp",
+    "role": "route",
+    "notes": "The last trail camp beneath Whatcom Pass and the one that serves the Hannegan Pass and Chilliwack River approach to Whatcom Peak and Mount Challenger. Parties coming that way typically chain Boundary, Copper Creek or US Cabin, then Graybeal on Brush Creek, then here — three or four days of walking before any climbing b…"
+   },
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "elev_ft": 6300,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The classic high camp for Mount Challenger and for Whatcom Peak, on benches at the western edge of the Challenger Glacier. It is reached either over Whatcom Pass from the Brush Creek side or along Easy Ridge, the latter demanding a substantial descent and reclimb to get around the gap short of the pass. Reported elevat…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "elev": 5286,
+    "distMi": null
+   },
+   {
+    "name": "Crooked Thumb Glacier moraine high camp",
+    "elev": 6800,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+     "nights": [
+      1,
+      4
+     ],
+     "role": "main",
+     "why": "Last trail camp below the pass, in trees beside Brush Creek; it makes the glacier crossing the whole of day 2. Check that it is open, since fire damage has closed sites here."
+    },
+    {
+     "name": "Crooked Thumb Glacier moraine high camp",
+     "nights": [
+      2,
+      3
+     ],
+     "role": "main",
+     "why": "The camp nearest Phantom: the summit day is a round trip from the moraine. Water is meltwater, and two glacier crossings stand between it and the pass."
+    },
+    {
+     "name": "Perfect Pass, Perfect Pass cross-country zone",
+     "nights": [],
+     "role": "route",
+     "why": "Benches on the way past the Challenger Glacier; stop here instead of at the pass camp to shorten day 2, though day 1 grows by several miles."
+    },
+    {
+     "name": "Luna Cirque floor",
+     "nights": [],
+     "role": "route",
+     "why": "Belongs to the Ross Lake side of the Pickets; a party coming over Whatcom Pass does not sleep here."
+    },
+    {
+     "name": "Luna Camp, Big Beaver Trail",
+     "nights": [],
+     "role": "route",
+     "why": "Trail camp on Big Beaver, on the Ross Lake approach; it is not on the Hannegan Pass plan."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Camps on file list Luna Cirque floor as a main camp, but the Hannegan Pass plan never sleeps there; Whatcom Camp is used for nights 1 and 4 by plan shape, and the plan itself says it may be closed.",
+   "sources": [
+    "https://www.lemkeclimbs.com/whatcom-peak.html",
+    "https://stephabegg.com/?p=8948",
+    "https://cascadeclimbers.com/forum/topic/97920-tr-northern-pickets-phantom-peak-challenger-125-and-quotthe-bat-wingquot-7302015"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "West Ridge / Northwest Route",
+    "id": "wa_mount_fury_west_west_ridge",
+    "days": 3,
+    "day_titles": [
+     "Water taxi + approach to Luna Col",
+     "Traverse to East and West Fury",
+     "Exit to trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Luna Cirque floor",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "North Ridge",
+    "id": "wa_north_ridge_2",
+    "days": 3,
+    "day_titles": [
+     "Trailhead to Whatcom Pass camp",
+     "North Ridge summit day",
+     "Out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Twin Rocks and Stillwell Camps, Little Beaver",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "East Face",
+    "id": "wa_poltergeist_pinnacle_north_route",
+    "days": 4,
+    "day_titles": [
+     "Hannegan Pass to Easy Ridge camp",
+     "Easy Ridge to Perfect Pass high camp",
+     "Climb Poltergeist Pinnacle via the Challenger Glacier",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Easy Ridge bivouac ground below Easy Peak",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_swiss_peak_standard_route",
+  "name": "Standard Route (Southwest Face)",
+  "discipline": "mountaineering",
+  "peak": "Swiss Peak",
+  "area_id": "wa_swiss_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_swiss_peak",
+  "trip_plan": {
+   "totalNote": null,
+   "days": [
+    {
+     "n": 1,
+     "title": "Day 1",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Ross Dam TH, water taxi across Ross Lake, Big Beaver Trail to Luna Camp/Access Creek."
+    },
+    {
+     "n": 2,
+     "title": "Day 2",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Climb Access Creek drainage to the Luna Cirque basin, gain Luna Col, camp near Luna Col or continue toward East/West Fury."
+    },
+    {
+     "n": 3,
+     "title": "Day 3",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Traverse East Fury, West Fury, cross the glacier/snowfield to the Swiss-Fury saddle, climb Swiss Peak's southwest face, continue toward Spectre Plateau."
+    },
+    {
+     "n": 4,
+     "title": "Day 4",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "5 — continue over Phantom Peak, Crooked Thumb, to Mt. Challenger and Whatcom Pass, exiting via Chilliwack River or Little Beaver trails. (A southern variant instead approaches via Bacon Creek/Porkbelly/Mystery Ridge over 4-5 days to Pickell Pass, climbs Swiss's south side in a 2.5-hour round trip from camp, then contin…"
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Luna Col bivy, Luna cross-country zone",
+    "elev_ft": 7200,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Open bivy ground on the col above the Luna Cirque, reached by leaving the Big Beaver trail near Access Creek and climbing trackless ground to Access Col. It is the working high camp for Mount Fury's west peak and for Luna Peak, with no established site — you camp on rock, heather or snow and pack everything out. The br…"
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "elev_ft": 2432,
+    "type": "camp",
+    "role": "main",
+    "notes": "The standard staging camp for the Access Creek side of the Northern Pickets — Mount Fury's west peak and the Luna Cirque generally. Most parties take the Ross Lake water taxi to the Big Beaver landing near 1,600 ft and then walk eight to ten miles of nearly flat old-growth trail, so it functions as a first night rather…"
+   },
+   {
+    "name": "Luna Cirque floor",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The floor of the great bowl beneath Luna Peak, walled on three sides, and the low point of the traverse that enters by Access Creek and Luna Pass and leaves over Challenger Gap onto Wiley Ridge. It sits directly under the eastern side of the crest that carries Spectre Peak, and parties coming off Challenger sometimes d…"
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Luna Camp, Big Beaver Trail",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "First night of the Ross Lake approach: flat, forested and close to the start of the Access Creek bushwhack, so day 2 starts fresh."
+    },
+    {
+     "name": "Luna Col bivy, Luna cross-country zone",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "High bivy above the cirque on rock, heather or snow; no built sites, but snow for water and the Fury traverse begins right from it."
+    },
+    {
+     "name": "Luna Cirque floor",
+     "nights": [],
+     "role": "route",
+     "why": "Lower option on the traverse that skips the col; it adds a descent and a climb back up, so most parties push on to the col."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "Glacier col bivy past West Fury",
+     "elev_ft": null,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      3
+     ],
+     "why": "Where the Fury traverse ends: a wind-scoured snow hollow in the col before Swiss. No real site, but it saves carrying on in the dark after the rappels.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "A bivy on the climb itself, found on snow; no tent platforms, no ground water. It is a bivy on the route so no elevation is given."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "The plan gives no camps for days 3 and 4; night 3 comes from a single traverse party, and day 1 names both Luna Camp and Access Creek.",
+   "sources": [
+    "https://sverdina.com/Luna1.asp",
+    "https://publications.americanalpineclub.org/articles/12200615400"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "West Ridge / Northwest Route",
+    "id": "wa_mount_fury_west_west_ridge",
+    "days": 3,
+    "day_titles": [
+     "Water taxi + approach to Luna Col",
+     "Traverse to East and West Fury",
+     "Exit to trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Luna Cirque floor",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Ridge Traverse from East Fury",
+    "id": "wa_ridge_traverse_from_east_fury",
+    "days": 4,
+    "day_titles": [
+     "Water taxi and hike to Luna Camp",
+     "Climb Access Creek to Luna Col",
+     "Traverse East Fury to West Fury",
+     "Hike out to Ross Lake"
+    ],
+    "camps": [
+     {
+      "name": "Luna Col bivy, Luna cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_castle_in_the_sky",
+  "name": "Castle in the Sky",
+  "discipline": "alpine",
+  "peak": "Whatcom Peak",
+  "area_id": "wa_whatcom_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_whatcom_peak",
+  "trip_plan": {
+   "totalNote": "Hike from Hannegan Trailhead to a bivy on Easy Peak, cross the Imperfect Impasse to Perfect Pass and climb the 12-pitch route on day two, then descend and hike out on day three.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Trailhead to Easy Peak bivy",
+     "objective": "Reach the Easy Peak bivy",
+     "miles": null,
+     "gainFt": null,
+     "note": "Hike up the Hannegan Pass Trail, drop to the Chilliwack River, and climb Easy Ridge to a bivy on Easy Peak."
+    },
+    {
+     "n": 2,
+     "title": "Cross the Impasse and climb the route",
+     "objective": "Reach Perfect Pass and climb Castle in the Sky",
+     "miles": null,
+     "gainFt": null,
+     "note": "Follow Easy Ridge across the Imperfect Impasse to the Perfect Pass area, then cross or skirt the Challenger Glacier to the base of the south buttress, about 45 minutes from a high camp. It is a long day of 12 pitches plus about 1,000 ft of scrambling, and the descent is by snow and 3rd-class scrambling on the south sid…"
+    },
+    {
+     "n": 3,
+     "title": "Descend and hike out",
+     "objective": "Return to Hannegan Trailhead",
+     "miles": null,
+     "gainFt": null,
+     "note": "Descend and hike all the way back out to Hannegan Trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [
+   {
+    "name": "Easy Peak bivy",
+    "elev": 6623,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [
+    {
+     "name": "Easy Peak bivy",
+     "elev_ft": 6623,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      1
+     ],
+     "why": "Where day 1 ends on the crest; a tarn sits close by, and it leaves the Impasse and Perfect Pass for the next morning.",
+     "water": "A tarn near the summit.",
+     "capacity": "",
+     "permit": "",
+     "notes": "Elevation is the app's own pin. Other parties have slept on the ridge lower down."
+    },
+    {
+     "name": "Perfect Pass",
+     "elev_ft": 6300,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      2
+     ],
+     "why": "The nearest camp to the south buttress, about 45 minutes from its base; sleep here after the climb rather than walk out the same evening.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Elevation reported between about 6,240 and 6,300 ft. Windy, and snow-covered early in the season."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "The plan hikes all the way out on day 3, so night 2 at Perfect Pass is an assumption; no account of a party's nights on this route was found.",
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+    "https://stephabegg.com/?p=8948"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "North Ridge",
+    "id": "wa_north_ridge_2",
+    "days": 3,
+    "day_titles": [
+     "Trailhead to Whatcom Pass camp",
+     "North Ridge summit day",
+     "Out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Twin Rocks and Stillwell Camps, Little Beaver",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_south_spur",
+  "name": "South Spur",
+  "discipline": "scrambling",
+  "peak": "Whatcom Peak",
+  "area_id": "wa_whatcom_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_whatcom_peak",
+  "trip_plan": {
+   "totalNote": "A 4-day/3-night loop via Easy Ridge in and Whatcom Pass out — essentially the same approach as the Southwest Route, but the summit day climbs the exposed Class 3-4 south ridge crest directly rather than traversing the glacier. Roughly 37-39 mi round trip with over 10,000 ft of cumulative gain.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Trailhead to Easy Ridge camp",
+     "objective": "Reach a camp near Easy Saddle on Easy Ridge",
+     "miles": 9,
+     "gainFt": 4700,
+     "note": "From the Hannegan Trailhead, cross Hannegan Pass, ford the Chilliwack River, and climb the old climbers' trail onto Easy Ridge to camp near Easy Saddle."
+    },
+    {
+     "n": 2,
+     "title": "Easy Ridge to Perfect Pass, climb the South Spur",
+     "objective": "Bypass the Imperfect Impasse, reach Perfect Pass, and climb the south ridge to the summit",
+     "miles": 7,
+     "gainFt": 3200,
+     "note": "Traverse Easy Ridge, bypass the Imperfect Impasse cliff band (drop to ~4,400 ft and re-climb), and continue to Perfect Pass. From there, a long straightforward snowfield on the south face leads to the base of the south ridge, followed by an exposed but enjoyable Class 3-4 scramble along the ridge crest to the summit."
+    },
+    {
+     "n": 3,
+     "title": "Perfect Pass to US Cabin Camp",
+     "objective": "Descend to Whatcom Pass and out toward the Chilliwack River",
+     "miles": 11,
+     "gainFt": 300,
+     "note": "Descend from Perfect Pass toward Whatcom Pass (via the low east-side traverse or the Whatcom Glacier if conditions allow), then follow the Brush Creek/Chilliwack River Trail, crossing the river by cable car, to camp near US Cabin."
+    },
+    {
+     "n": 4,
+     "title": "Out to the trailhead",
+     "objective": "Hike out via Hannegan Pass",
+     "miles": 9,
+     "gainFt": 2900,
+     "note": "Climb back up to Hannegan Pass and descend Ruth Creek to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "elev_ft": 6300,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The classic high camp for Mount Challenger and for Whatcom Peak, on benches at the western edge of the Challenger Glacier. It is reached either over Whatcom Pass from the Brush Creek side or along Easy Ridge, the latter demanding a substantial descent and reclimb to get around the gap short of the pass. Reported elevat…"
+   },
+   {
+    "name": "Easy Ridge bivouac ground below Easy Peak",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "route",
+    "notes": "This is the Hannegan Pass approach rather than a Ross Lake one, and it is how Spectre Peak is actually reached — in past ascents parties bivouacked near the summit of Easy Peak, dropped to the Imperfect Impasse and climbed through to the western slope of the range. From the trailhead you go over Hannegan Pass and down …"
+   },
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "elev_ft": 5286,
+    "type": "camp",
+    "role": "route",
+    "notes": "The last trail camp beneath Whatcom Pass and the one that serves the Hannegan Pass and Chilliwack River approach to Whatcom Peak and Mount Challenger. Parties coming that way typically chain Boundary, Copper Creek or US Cabin, then Graybeal on Brush Creek, then here — three or four days of walking before any climbing b…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "elev": 5286,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Easy Ridge bivouac ground below Easy Peak",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Ends day 1 high on the crest with tarn water near the top of the climbers' path, before the Impasse bypass the next morning."
+    },
+    {
+     "name": "Perfect Pass, Perfect Pass cross-country zone",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Benches below the south face; the plan reaches them before the climb and leaves them after, so it is the night spot for the summit day."
+    },
+    {
+     "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+     "nights": [],
+     "role": "route",
+     "why": "Sits on the walk out; tired parties may stop here after the summit rather than continue down toward the Chilliwack River."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan sleeps night 3 at US Cabin Camp, which is not on file and for which no elevation could be found, so night 3 has no main camp here; no party following this plan was found.",
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+    "https://www.lemkeclimbs.com/whatcom-peak.html"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "North Ridge",
+    "id": "wa_north_ridge_2",
+    "days": 3,
+    "day_titles": [
+     "Trailhead to Whatcom Pass camp",
+     "North Ridge summit day",
+     "Out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Twin Rocks and Stillwell Camps, Little Beaver",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Poltergeist Pinnacle",
+    "id": "wa_poltergeist_pinnacle",
+    "days": 3,
+    "day_titles": [
+     "Hike in to Perfect Pass",
+     "Climb Poltergeist Pinnacle and Challenger",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Challenger Arm camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Luna Camp, Big Beaver Trail",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Beaver Pass Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Eiley Lake benches, lower Wiley Ridge",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "East Wiley Basin and the Wiley Lake benches, upper Wiley Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "East Face",
+    "id": "wa_poltergeist_pinnacle_north_route",
+    "days": 4,
+    "day_titles": [
+     "Hannegan Pass to Easy Ridge camp",
+     "Easy Ridge to Perfect Pass high camp",
+     "Climb Poltergeist Pinnacle via the Challenger Glacier",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Easy Ridge bivouac ground below Easy Peak",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "South Ridge (\"Spirited Away\")",
+    "id": "wa_spectre_peak_south_route",
+    "days": 4,
+    "day_titles": [
+     "Approach to a bivy beyond Easy Peak",
+     "Cross-country traverse to camp below Phantom Peak's south ridge",
+     "Climb the South Ridge (\"Spirited Away\", IV 5.9)",
+     "Descend and hike all the way out"
+    ],
+    "camps": [
+     {
+      "name": "Easy Ridge bivouac ground below Easy Peak",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Improvised bivouacs on the Challenger Glacier and the crest south of Challenger",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Perfect Pass, Perfect Pass cross-country zone",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_north_ridge_west_side",
+  "name": "North Ridge - West Side",
+  "discipline": "alpine",
+  "peak": "Molar Tooth",
+  "area_id": "wa_molar_tooth",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_cutthroat_lake_crags.wa_molar_tooth",
+  "trip_plan": {
+   "totalNote": "Hike to the base of Molar Tooth and camp if needed, then climb the North Ridge - West Side and descend in a 6-8 hour day.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to the base and camp",
+     "objective": "Reach the base of the North Ridge",
+     "miles": 2,
+     "gainFt": 2100,
+     "note": "Hike to the base of the route, 3-4 hours via the Cutthroat Lake route or 2-3 hours via the PCT. Scout the route and camp if needed."
+    },
+    {
+     "n": 2,
+     "title": "Climb North Ridge - West Side",
+     "objective": "Climb the route, descend, and hike out",
+     "miles": 2.5,
+     "gainFt": 400,
+     "note": "Climb the North Ridge - West Side, allowing 6-8 hours total from the base for the approach, climb, and descent. Conclude the descent by mid-afternoon to avoid scrambling in the dark."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Cutthroat Creek trailhead",
+    "elev_ft": 4500,
+    "type": "camp",
+    "role": "main",
+    "notes": "The lot sits a mile up the forest road from SR 20 and has a vault toilet but no water. It is the start for Cutthroat Wall and for the Cutthroat Lake trail toward Cutthroat Pass, and some parties sleep here or in a pullout on the road in before a pre-dawn start, though the lot itself is signed for day use and how strict…"
+   },
+   {
+    "name": "Cutthroat Lake basin, outside the quarter-mile closure",
+    "elev_ft": 4945,
+    "type": "camp",
+    "role": "route",
+    "notes": "The lake sits about 1.8 miles in with roughly 500 ft of gain, in the basin under the peak's north and east sides. It is a pleasant place to stage, but the quarter-mile closure exists because the shoreline was being loved to death and it is enforced rather than advisory. It does not serve Cutthroat Peak's south-side rou…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Cutthroat Creek trailhead",
+    "elev": 4500,
+    "distMi": null
+   },
+   {
+    "name": "Cutthroat Lake basin, outside the quarter-mile closure",
+    "elev": 4945,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Cutthroat Lake basin, outside the quarter-mile closure",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Closest legal camp below the peak, but low on the approach and limited by closure rules; expect a longer climbing day than from a camp in the upper basin."
+    },
+    {
+     "name": "Cutthroat Creek trailhead",
+     "nights": [],
+     "role": "route",
+     "why": "A night at the car before the walk in; it adds no height, and the approach is the same length the next morning."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Camps on file list the trailhead as main, but the plan's night is spent at the end of the approach; no party's sleeping place on this route was found.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/cutthroat-peak-north-ridge"
+   ]
+  },
+  "settled_neighbours": []
+ }
+]

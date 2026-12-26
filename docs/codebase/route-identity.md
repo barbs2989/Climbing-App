@@ -87,4 +87,6 @@ climb, compare the Mountain Project page each came from; the method and what doe
 Merge a pair with `scripts/pipeline/merge-or-delete.mjs`, like any other. It fills blanks and keeps the higher grade; what
 it does not do is carry the old name into `alt_names` or unite `lists`, and the Fifty Classics tag can sit on the row
 that goes. `scripts/oneoff/after-renamed-merges.mjs` did both here. Then search `lib/` for the id that went:
-`lib/rosters.js` names the Fifty Classics by route id.
+`lib/rosters.js` names the Fifty Classics by route id. And when the row you keep is NOT the one Mountain Project lists on that
+wall, add the pair to `scripts/data/merged-away-climbs.json`, or the next wall-order run finds the climb missing and adds it back
+(The Tooth's South Face came back the same night). Carry EVERY real old name, offensive ones too (owner, 2026-12-25).
