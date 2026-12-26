@@ -1,0 +1,128 @@
+// EVERY PAGE, photographed at phone width for the page-by-page mock-ups (owner note 2026-12-25: "We can implement more
+// things that we did with the home and climbs page on all pages ... less boxes. More branding ... Go through all the
+// pages. Let's create a mock up one by one"). For each screen this saves a full-height picture AND the drawn page as
+// HTML (scripts removed), so a proposed look can be drawn on the real screen without the dev server.
+// Every Supabase call is answered here: no database. What a screen asked for and got nothing back is listed in
+// asked.json, so a later run can fill it.
+//   OUT=dir node scripts/oneoff/probe-pages-look.mjs [screen,screen]
+import { NPX, NPX_PRE } from "../lib/npx.mjs";
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+if (!process.env.CI) assertQuietBox("probe-pages-look.mjs");
+const port = 20000 + Math.floor(Math.random() * 20000), base = `http://127.0.0.1:${port}/Climbing-App/`, log = console.log;
+const DIR = process.env.OUT || (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/pages-look"; mkdirSync(DIR, { recursive: true });
+let bad = 0; const want = (ok, what) => { if (!ok) bad++; log(ok ? "ok   " : "FAIL ", what); };
+const server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false", VITE_USE_DB: "true", VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL || "https://probe.supabase.co", VITE_SUPABASE_ANON_KEY: process.env.VITE_SUPABASE_ANON_KEY || "probe" } });
+const id = n => "00000000-0000-4000-8000-0000000000" + n, UID = id("aa"), MATE = id("bb"), OTHER = id("cc"), REQ = id("ee"), CREW = id("d1"), CREW2 = id("d2"), CREW3 = id("d3");
+const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 86400;
+const user = { id: UID, aud: "authenticated", role: "authenticated", email: "probe@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
+const session = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, role: "authenticated", exp }) + ".x", refresh_token: "x", token_type: "bearer", expires_in: 86400, expires_at: exp, user };
+const mine = { id: UID, name: "Robin Calder", username: "robincalder", show_name: true, location: "Leavenworth, WA", bio: "Weekend alpine, weekday cragging. Happy to carry the rope.", disciplines: ["trad", "alpine", "sport"], trad_grade: "5.10a", sport_grade: "5.11a", alpine_grade: "5.8", years_climbing: 9, availability: [], avail_week: [], terms_accepted_version: "2026-12-25", terms_accepted_at: "2026-12-23T00:00:00Z", photos: [], created_at: "2026-01-01T00:00:00Z" };
+const mate = { id: MATE, name: "River Walker", username: "riverwalker", show_name: true, avatar: null, location: "Seattle, WA", disciplines: ["trad", "alpine"], trad_grade: "5.9", availability: [], avail_week: [] };
+const other = { id: OTHER, name: "Morgan Hill", username: "morganhill", show_name: true, avatar: null, location: "Index, WA", disciplines: ["trad"], trad_grade: "5.10c", availability: [], avail_week: [] };
+const asker = { id: REQ, name: "Dana Whitfield", username: "danaw", show_name: true, avatar: null, location: "Leavenworth, WA", disciplines: ["trad", "alpine"], trad_grade: "5.9", availability: [], avail_week: [] };
+const PEOPLE = [mine, mate, other, asker];
+const ymd = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const area = { id: "wa", name: "Index Town Walls", path: "usa.washington.wa", area_type: "crag", parent_id: "us_washington", lat: 47.82, lng: -121.57, route_count: 2, description: "Steep granite above the Skykomish River, a short walk from the road." };
+const R = (i, name, grade, extra) => ({ id: i, name, grade, discipline: "trad", style: "trad", area_id: "wa", areas: area, pitches: 3, length_ft: 300, lat: 47.82, lng: -121.57, description: "A steep corner to a finger crack, then a wide finish on good holds.", approach: "Ten minutes from the parking lot on a good trail. Turn left at the first fork and follow the wall to the big corner.", descent: "Rappel the route with one 70m rope.", gear: "Doubles to 3 inches.", stars: 3.6, star_votes: 41, season: "May to October", aspect: "S", ...extra });
+const CRAG = [R("r1", "Godzilla", "5.9"), R("r2", "Princely Ambitions", "5.9", { pitches: 2, length_ft: 180, stars: 3.2, star_votes: 18 })];
+const rosters = await import("../../lib/rosters.js");
+const peakRoute = p => ({ id: "probe_" + p.id, name: "Standard Route", grade: "Class 3", discipline: "mountaineering", style: "mountaineering", area_id: p.id, areas: { id: p.id, name: p.name, path: "usa.x." + p.id, area_type: "peak" } });
+const peaks = [...rosters.PEAK_ROSTERS.bulgers.slice(0, 23), ...rosters.PEAK_ROSTERS.cascade.slice(0, 4)].filter((p, i, a) => a.findIndex(x => x.id === p.id) === i);
+const fifty = rosters.FIFTY_CLASSICS.filter(e => e.id && !e.closed).slice(8, 20).map(e => ({ id: e.id, name: e.route, grade: "5.8", discipline: "alpine", style: "alpine", area_id: "a_" + e.id, areas: { id: "a_" + e.id, name: e.peak, path: "usa.x.a", area_type: "peak" } }));
+const ROUTES = [...CRAG, ...peaks.map(peakRoute), ...fifty];
+const LOGS = [...peaks.map(peakRoute), ...fifty, CRAG[1]].map((r, i) => ({ id: "00000000-0000-4000-8000-" + String(100000000000 + i), user_id: UID, route_id: r.id, discipline: r.discipline, date_climbed: "2026-0" + (1 + i % 9) + "-1" + (i % 9), created_at: "2026-10-01T00:00:00Z", trip_report_visibility: "public", tick_type: r.discipline === "mountaineering" ? "Summit" : "Redpoint", summited: true, stars: 4, notes: i % 5 === 0 ? "Dry rock and a cold start. The upper ridge was quicker than we planned for." : null, cond_tags: i % 5 === 0 ? ["Dry"] : [], photos: [], partners: [] }));
+const member = (u, extra) => ({ user_id: u, status: "confirmed", joined_at: "2026-12-01T00:00:00Z", gear_extras: [], gear_claims: [], ...extra });
+const crew = (i, r, dates, extra) => ({ id: i, route_id: r, created_by: UID, dates, cap: 4, share_token: i, share_on: true, created_at: "2026-12-01T00:00:00Z", crew_past_state: [], crew_float_filings: [], crew_removal_votes: [], crew_day_acks: [], crew_members: [member(UID, { gear_extras: ["Rope"] }), member(MATE, { gear_claims: ["Rope"] })], ...extra });
+const ack = (u, d) => ({ user_id: u, date: d, rank: null });
+const CREWS = [
+  crew(CREW, "r1", [ymd(5), ymd(6)], { crew_day_acks: [ack(UID, ymd(5))], crew_members: [member(UID, { gear_extras: ["Rope"] }), member(MATE, { gear_claims: ["Rope"] }), member(REQ, { status: "pending", note: "I have a 70m rope and a double rack." })] }),
+  crew(CREW2, "r2", [ymd(12)], { agreed_date: ymd(12), crew_day_acks: [ack(UID, ymd(12)), ack(MATE, ymd(12))] }),
+  crew(CREW3, "r2", [ymd(20)], { created_by: OTHER, crew_members: [member(OTHER), member(UID, { status: "invited" })] }),
+];
+const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending", note: "We met at Index last month.", created_at: "2026-12-20T00:00:00Z", responded_at: null }, { id: id("f2"), requester: UID, addressee: MATE, status: "accepted", note: null, created_at: "2026-11-01T00:00:00Z", responded_at: "2026-11-02T00:00:00Z" }, { id: id("f3"), requester: OTHER, addressee: UID, status: "accepted", note: null, created_at: "2026-10-01T00:00:00Z", responded_at: "2026-10-02T00:00:00Z" }];
+const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
+const STATES = [{ id: "us_washington", name: "Washington", path: "usa.washington", parent_id: "usa", area_type: "state", route_count: 14620 }];
+let EXTRA = {}; try { EXTRA = (await import("./probe-pages-look-fixture.mjs")).default({ id, UID, MATE, OTHER, REQ, ymd, area, PEOPLE }); } catch { /* no extra answers yet */ }
+const ONLY = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2].split(",") : null;
+const asked = {}; let screen = "boot";
+let browser, page;
+const text = () => page.evaluate(() => document.body.innerText);
+const until = async (re, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (re.test(await text())) return true; await page.waitForTimeout(250); } return false; };
+const snap = async name => { const html = await page.evaluate(() => { const d = document.documentElement.cloneNode(true); d.querySelectorAll("script,link[rel=modulepreload],link[rel=manifest],#cm-boot,#cm-splash,vite-error-overlay").forEach(n => n.remove()); const b = document.createElement("base"); b.href = "https://barbs2989.github.io/Climbing-App/"; d.querySelector("head").prepend(b); return "<!DOCTYPE html>" + d.outerHTML; }); writeFileSync(`${DIR}/${name}.html`, html); };
+// tall: grow the window to the page's height so one picture holds the whole screen. A pop-up is fixed to the window, so it is photographed as the phone shows it.
+const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); await page.setViewportSize(vp); log("shot ", name); };
+try {
+  for (let i = 0; i < 240; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
+  browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 60000 });
+  const json = (r, body, status = 200) => r.fulfill({ status, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "*", "content-range": Array.isArray(body) ? `0-${Math.max(0, body.length - 1)}/${body.length}` : "*/*" }, body: JSON.stringify(body) }).catch(() => {});
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: "block" });
+  page = await ctx.newPage(); page.setDefaultTimeout(30000); page.setDefaultNavigationTimeout(180000);
+  page.on("pageerror", e => { log("pageerror", screen, e.message.slice(0, 200)); });
+  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
+  await page.route(/supabase\.co\//, r => {
+    const q = r.request(), u = decodeURIComponent(q.url()), one = /vnd\.pgrst\.object/.test(q.headers().accept || "");
+    if (q.method() === "OPTIONS") return json(r, {});
+    const what = (u.match(/\/(?:rest\/v1|auth\/v1|storage\/v1)\/([a-z_/]+)/) || [])[1] || u.slice(0, 80);
+    for (const [k, v] of Object.entries(EXTRA)) if (what === k) { const body = typeof v === "function" ? v(u, q) : v; if (body !== undefined) return json(r, one && Array.isArray(body) ? body[0] || null : body); }
+    if (q.method() !== "GET" && !/\/rpc\//.test(u)) return json(r, one ? {} : [{}]);
+    if (/\/auth\/v1\/user/.test(u)) return json(r, user);
+    if (/rpc\/my_profile/.test(u)) return json(r, one ? mine : [mine]);
+    if (/\/rest\/v1\/profiles\?/.test(u)) { const rows = PEOPLE.filter(p => u.includes(p.id)); return json(r, one ? rows[0] || mine : rows.length ? rows : /id=in|id=eq/.test(u) ? [] : PEOPLE); }
+    if (/\/rest\/v1\/connections\?/.test(u)) return json(r, CONNS);
+    if (/\/rest\/v1\/crews\?/.test(u)) return json(r, one ? CREWS[0] : CREWS);
+    if (/profile_tracked_lists/.test(u)) return json(r, one ? { keys: ["fifty", "bulgers", "cascade"] } : [{ keys: ["fifty", "bulgers", "cascade"] }]);
+    if (/\/rest\/v1\/climb_logs\?/.test(u)) return json(r, /select=id&|select=route_id&/.test(u) ? [] : LOGS);
+    if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
+    if (/\/rest\/v1\/routes\?/.test(u)) { if (/area_id=(eq|in)[.(]+wa/.test(u)) return json(r, one ? CRAG[0] : CRAG); const rows = ROUTES.filter(x => u.includes(x.id)); return json(r, one ? rows[0] || null : rows); }
+    (asked[screen] = asked[screen] || {})[what] = (u.split("?")[1] || "").slice(0, 400);
+    return json(r, one ? null : []);
+  });
+  const go = async q => { await page.goto(base + q, { waitUntil: "domcontentloaded" }); await page.getByRole("button", { name: "Crews", exact: true }).last().waitFor({ timeout: 180000 }); };
+  const doing = n => { const on = !ONLY || ONLY.includes(n); if (on) screen = n; return on; };
+  const menu = async label => { await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.waitForTimeout(600); if (label) await page.getByRole("button", { name: label }).first().click(); };
+  const bar = async name => { await go(""); await page.getByRole("button", { name, exact: true }).last().click(); await page.waitForTimeout(800); };
+  const step = async (name, fn) => { if (!doing(name)) return; try { await fn(); } catch (e) { bad++; log("FAIL ", name, e.message.slice(0, 300)); await shot(name + "-failed", false).catch(() => {}); } };
+
+  await step("home", async () => { await go(""); want(await until(/Your next climb|Good (morning|afternoon|evening)/i), "home drawn"); await page.waitForTimeout(2500); await shot("home"); });
+  await step("climbs", async () => { await bar("Climbs"); await until(/Washington/); await shot("climbs"); });
+  await step("crews", async () => {
+    await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last();
+    for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; }
+    want(await until(/Godzilla/), "crews drawn"); await shot("crews-mine");
+    const c = page.locator(`[id="crewcard-db_${CREW}"]`); const b = c.locator('[data-crew-step="day"]'); if (await b.count()) { await b.first().click().catch(() => {}); await page.waitForTimeout(900); await shot("crews-mine-day"); }
+    await page.getByRole("button", { name: /^Find/ }).first().click(); await page.waitForTimeout(3000); await shot("crews-find");
+  });
+  await step("requests", async () => { await menu(/^Requests/); want(await until(/Dana/), "requests drawn"); await shot("requests"); });
+  await step("friends", async () => { await menu(/^Friends/); want(await until(/River|Find more friends/), "friends drawn"); await shot("friends"); });
+  await step("groups", async () => {
+    await menu(/^Groups/); want(await until(/Create group|Start a group|Discover/), "groups drawn"); await shot("groups");
+    for (const v of ["Events", "Discover"]) { await page.getByRole("button", { name: new RegExp("^" + v) }).first().click().catch(e => log("no " + v, e.message.slice(0, 80))); await page.waitForTimeout(2500); await shot("groups-" + v.toLowerCase()); }
+  });
+  await step("group", async () => { await menu(/^Groups/); await until(/Create group|Start a group|Discover/); const g = page.getByText("Index Dawn Patrol").first(); if (await g.count()) { await g.click(); await page.waitForTimeout(3000); await shot("group-open"); } else log("no group to open"); });
+  await step("logbook", async () => {
+    await bar("Logbook"); want(await until(/Objectives/), "logbook drawn"); await shot("logbook");
+    const words = await page.evaluate(() => { const o = [...document.querySelectorAll("button")].find(b => /^Objectives/.test((b.innerText || "").trim())); return o ? [...o.parentElement.children].filter(n => n.tagName === "BUTTON").map(n => (n.innerText || "").trim().split("\n")[0]) : []; }); log("logbook words", JSON.stringify(words));
+    for (const w of words.slice(1)) { await page.getByRole("button", { name: new RegExp("^" + w.replace(/[^A-Za-z ]/g, "")) }).first().click().catch(() => {}); await page.waitForTimeout(2000); await shot("logbook-" + w.toLowerCase().replace(/[^a-z]+/g, "-")); }
+  });
+  await step("profile", async () => { await bar("Profile"); want(await until(/Edit profile/), "profile drawn"); await page.waitForTimeout(2000); await shot("profile"); });
+  await step("ranks", async () => { await bar("Ranks"); await page.waitForTimeout(4000); await shot("ranks"); });
+  await step("menu", async () => { await menu(null); await shot("menu"); });
+  await step("settings", async () => { await menu(/^Settings/); await page.waitForTimeout(1500); await shot("settings"); });
+  await step("notifications", async () => { await go(""); await until(/Notifications/); const n = page.getByRole("button", { name: /Notifications/ }).first(); await n.click(); await page.waitForTimeout(1500); await shot("notifications"); });
+  await step("climber", async () => { await menu(/^Friends/); await until(/River/); await page.getByText("River Walker").first().click(); await page.waitForTimeout(3000); await shot("climber"); });
+  await step("area", async () => { await go("?area=wa"); await until(/Index Town Walls/); await page.waitForTimeout(4000); await shot("area"); });
+  await step("route", async () => {
+    await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), "route drawn"); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2500); await shot("route-overview");
+    const tabs = await page.locator("[data-cm-route-tabs] button").allInnerTexts(); log("route tabs", JSON.stringify(tabs));
+    for (let i = 1; i < tabs.length; i++) { await page.locator("[data-cm-route-tabs] button").nth(i).click(); await page.waitForTimeout(3000); await shot("route-" + tabs[i].trim().split("\n")[0].toLowerCase().replace(/[^a-z]+/g, "-")); }
+  });
+  await step("log", async () => { await go("?route=r1"); await until(/Godzilla/); await page.waitForTimeout(2500); await page.getByRole("button", { name: /^Log/ }).first().click(); await page.waitForTimeout(2500); await shot("log-a-climb"); });
+  await ctx.close();
+} catch (e) { bad++; log("threw", e.message.slice(0, 400)); }
+finally { if (browser) await browser.close().catch(() => {}); server.kill(); }
+writeFileSync(`${DIR}/asked.json`, JSON.stringify(asked, null, 1));
+log(bad ? bad + " failed" : "all ok"); process.exit(0);
