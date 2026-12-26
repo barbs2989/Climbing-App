@@ -25,7 +25,7 @@ import { gradeNumFrom } from "../../lib/grade.js";
 import { stripSortPrefix } from "../lib/area-sort-prefix.mjs";
 import { genericAreaName } from "../lib/generic-area-name.mjs";
 import { stripRouteTopoLabel, letterSeriesAreas } from "../lib/route-topo-label.mjs";
-import { renamedTwin } from "../lib/renamed-climb.mjs";
+import { mergedAway, renamedTwin } from "../lib/renamed-climb.mjs";
 
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply"), ALL = args.includes("--all"), SAMPLE = args.includes("--sample"), CREATE = args.includes("--create-areas");
@@ -504,6 +504,7 @@ async function runState(st) {
     if (near) { refused["possible duplicate of an existing route"] = (refused["possible duplicate of an existing route"] || 0) + 1; if (SAMPLE) nearDup.push(name + "  ~  " + near.name + "  (" + areaId + ")"); continue; }
     // ...and so is a climb graded like one of ours here that MP no longer lists: MP may only have RENAMED it. 1,600
     // climbs came in a second time that way (2026-12-25).
+    if (mergedAway(areaId, name)) { refused["merged into another row of ours"] = (refused["merged into another row of ours"] || 0) + 1; continue; }
     const renamed = renamedTwin(r.Rating, existingByArea.get(areaId) || [], e => listed.has(areaId + "|" + e.k));
     if (renamed) { refused["may be one of ours under a new name"] = (refused["may be one of ours under a new name"] || 0) + 1; if (SAMPLE) nearDup.push(name + "  ~  " + renamed.name + "  (renamed? " + renamed.id + ")"); continue; }
     // ...and the same name within ROUTE_NEAR_KM in ANOTHER area of the state is refused too: our tree
