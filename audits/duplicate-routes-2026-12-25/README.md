@@ -20,3 +20,6 @@ text was mostly old filler.
 - `old-names-left-out.json`: 330 real old names the merges had left off *Also called* (offensive ones on purpose, others by
   oversight), added by `scripts/oneoff/carry-left-out-names.mjs`. Owner: "i dont care about it being offensive". Only labels
   ("Unknown 5.8", "Left") and respellings are not carried.
+- `titles-restored.json`: 85 climbs titled as their wall ("Supercrack Buttress") given their own name back. The source hides a
+  flagged name behind the wall's name and four digits, and our import dropped the digits. `titles-held.json`: 41 left, with the
+  old name under *Also called*: 40 name a targeted group or child abuse, one original is not known.

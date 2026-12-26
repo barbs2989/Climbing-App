@@ -368,7 +368,7 @@ async function runState(st) {
     if (!done) { console.log(`${st.name}: crawl not finished (${f} is at the cap and not yet split) — skipped`); return {}; }
   }
   const planned = [], splits = new Map();
-  const mpName = r => decode(r.Route).replace(/\s*\|\s*\d+$/, ""); // " | 8010" is MP's disambiguation suffix
+  const mpName = r => decode(r.Route).replace(/\s*\|\s*\d+$/, ""); // " | 8010": a name MP hides (held below when new)
   const allNames = [];
   for (const r of byUrl.values()) { allNames.push(mpName(r)); for (const a of String(r.Location || "").split(" > ")) allNames.push(a.trim(), stripSortPrefix(a)); }
   catalogKeys(allNames);
@@ -504,6 +504,9 @@ async function runState(st) {
     if (near) { refused["possible duplicate of an existing route"] = (refused["possible duplicate of an existing route"] || 0) + 1; if (SAMPLE) nearDup.push(name + "  ~  " + near.name + "  (" + areaId + ")"); continue; }
     // ...and so is a climb graded like one of ours here that MP no longer lists: MP may only have RENAMED it. 1,600
     // climbs came in a second time that way (2026-12-25).
+    // "Supercrack Buttress | 7481": MP hides a flagged name behind the wall's name and the page's last four digits.
+    // Without the digits it reads as a climb named after its wall; 126 came in that way (2026-12-25).
+    if (/\|\s*\d{3,5}(,\s*The)?\s*$/i.test(decode(r.Route))) { refused["its name is hidden at the source"] = (refused["its name is hidden at the source"] || 0) + 1; continue; }
     if (mergedAway(areaId, name)) { refused["merged into another row of ours"] = (refused["merged into another row of ours"] || 0) + 1; continue; }
     const renamed = renamedTwin(r.Rating, existingByArea.get(areaId) || [], e => listed.has(areaId + "|" + e.k));
     if (renamed) { refused["may be one of ours under a new name"] = (refused["may be one of ours under a new name"] || 0) + 1; if (SAMPLE) nearDup.push(name + "  ~  " + renamed.name + "  (renamed? " + renamed.id + ")"); continue; }
