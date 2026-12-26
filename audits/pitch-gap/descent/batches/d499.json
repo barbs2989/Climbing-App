@@ -1,0 +1,148 @@
+{
+ "ut_peeler_face_all_the_way_over_here_by_ourselves_bitches": {
+  "area": "ut_peeler_face",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106097283"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106097283": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_peeler_face_all_the_way_over_here_by_ourselves_bitches.txt"
+   },
+   "changed": "Fixed sentence: the text says the way back to the base is by double-rope rappels and gives no single-rope option. No descent_text for the same reason."
+  }
+ },
+ "ut_promised_land_cold_hard_cache": {
+  "area": "ut_promised_land",
+  "set": {
+   "descent_text": "Rappel back down the line on a 60 m rope with knots in both ends. Each pitch is about 30 m, so the rope only just reaches."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107515285"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107515285": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_promised_land_cold_hard_cache.txt"
+   },
+   "changed": "Wrote descent_text from the stated 60 m rappel of the route with knotted ends and 30 m rope-stretching pitches. rappels already filled."
+  }
+ },
+ "wa_careno_crag_mad_dogs_and_englishmen": {
+  "area": "wa_careno_crag",
+  "set": {
+   "rappels": "A single 60 m rope is enough to rappel this route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124914010"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124914010": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_careno_crag_mad_dogs_and_englishmen.txt"
+   },
+   "changed": "Wrote rappels from the statement that every route on the crag can be rappelled with a 60 m rope. descent_text already filled."
+  }
+ },
+ "wa_witch_doctor_wall_solaris": {
+  "area": "wa_witch_doctor_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202187897"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202187897": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_witch_doctor_wall_solaris.txt"
+   },
+   "changed": "Fixed sentence: the descent is to rappel the route, and the text says the rappels need two ropes and that a single 70 m or 80 m will not reach. descent_text already filled."
+  }
+ },
+ "wy_cathedral_buttress_the_widowmaker": {
+  "area": "wy_cathedral_buttress",
+  "set": {
+   "rappels": "None. Walk off and scramble down by the chimneys and gully shared with the Snaz, heading south."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124825694"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124825694": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_cathedral_buttress_the_widowmaker.txt"
+   },
+   "changed": "The text sends you down the Snaz descent chimneys and gully and calls it a walk-off with a fourth class section, so no rappels. descent_text already filled."
+  }
+ },
+ "wy_grand_wall_wild_kingdom": {
+  "area": "wy_grand_wall",
+  "set": {
+   "rappels": "None. Walk off the top of the cliff to the west.",
+   "descent_text": "From the high point of the cliff, the recommended way down is on foot, heading west."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126477935"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126477935": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_grand_wall_wild_kingdom.txt"
+   },
+   "changed": "Both from the stated recommended walk-off to the west."
+  }
+ },
+ "wy_south_fork_ice_climbs_landslide": {
+  "area": "wy_south_fork_ice_climbs",
+  "set": {
+   "rappels": "None. Walk off by the gullies on the west side of each pitch.",
+   "descent_text": "Gullies west of both pitches let you walk down. Most parties lead the second pitch, lower off and belay the others on top-rope, then hike around the first pitch."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200273731"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200273731": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_fork_ice_climbs_landslide.txt"
+   },
+   "changed": "Walk-off gullies and the common lower, top-rope and walk-around practice from the text. The text also mentions rappelling either pitch without lengths, so that is not written."
+  }
+ },
+ "wy_table_mountain_east_face_south_buttress": {
+  "area": "wy_table_mountain",
+  "set": {
+   "rappels": "None. Hike down from the summit on trail toward Teton Canyon.",
+   "descent_text": "For Teton Canyon, hike down on either the Face Trail or the Huckleberry Trail to reach the car. Getting back to Cascade Canyon instead means working out your own way."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126433765"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126433765": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_table_mountain_east_face_south_buttress.txt"
+   },
+   "changed": "Trail descent to Teton Canyon from the text; it gives no way for Cascade Canyon and that is said plainly."
+  }
+ },
+ "skip_reasons": {
+  "ut_little_bunny_fu_fu": "Only says to rappel a neighboring crack line, with no lengths or rope need.",
+  "ut_stairway_to_heaven_2_purgatorium": "Text is silent on the descent.",
+  "ut_windy_canyon_there_and_back_again": "rappels and descent_text are both already filled.",
+  "ut_wings_of_leather": "Text is silent on the descent.",
+  "va_elkton_area_falls_elk_flux": "Text is silent on the descent.",
+  "wa_blueberry_hill_proxima_wall_rainman": "descent_text already filled; text says nothing about rappels.",
+  "wa_e_the_velvet_pumpkin_toadlet": "descent_text already filled; text says nothing about getting down.",
+  "wa_south_face_4_the_maiden_s_escape": "descent_text already filled; text says nothing about rappels.",
+  "wa_wild_turkeys": "descent_text already filled; text says nothing about rappels.",
+  "wy_corkscrew": "Text is silent on the descent.",
+  "wy_direct_north_ridge": "Only names the East Face route as the descent without describing it; the no-rappel note covers just the link from route top to summit.",
+  "wy_grand_wall_trembleberry": "Text is silent on the descent.",
+  "wa_salami_slabs_wrestling_midget_warriors": "dropped in review: covers only part of the way down"
+ }
+}

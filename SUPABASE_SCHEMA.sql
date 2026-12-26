@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 104 tables, 1013 columns, 573 keyed/checked constraints (185 foreign keys), 324 RLS policies.
+-- Counts: 105 tables, 1023 columns, 580 keyed/checked constraints (186 foreign keys), 325 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 
@@ -180,6 +180,7 @@
 -- route_ratings (route_ratings_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- route_views (route_views_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 -- routes (routes_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id)
+-- safety_ai_suggestions (safety_ai_suggestions_report_id_fkey): FOREIGN KEY (report_id) REFERENCES user_reports(id) ON DELETE CASCADE
 -- saved_areas (saved_areas_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- saved_areas (saved_areas_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- topo_lines (topo_lines_created_by_fkey): FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE CASCADE
@@ -2385,6 +2386,28 @@ CREATE TABLE public.routes (
 );
 ALTER TABLE public.routes ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "routes public read" ON public.routes AS PERMISSIVE FOR SELECT TO public USING (true);
+
+CREATE TABLE public.safety_ai_suggestions (
+  report_id uuid NOT NULL,
+  report_hash text NOT NULL,
+  summary text NOT NULL,
+  rule text NOT NULL,
+  content_action text NOT NULL,
+  account_action text NOT NULL,
+  urgent boolean NOT NULL DEFAULT false,
+  reasoning text NOT NULL,
+  model text,
+  checked_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT safety_ai_suggestions_pkey PRIMARY KEY (report_id),
+  CONSTRAINT safety_ai_suggestions_account_action_check CHECK ((account_action = ANY (ARRAY['none'::text, 'suspend'::text, 'ban'::text]))),
+  CONSTRAINT safety_ai_suggestions_content_action_check CHECK ((content_action = ANY (ARRAY['remove'::text, 'hide'::text, 'keep'::text, 'none'::text]))),
+  CONSTRAINT safety_ai_suggestions_reasoning_check CHECK (((char_length(reasoning) >= 1) AND (char_length(reasoning) <= 1200))),
+  CONSTRAINT safety_ai_suggestions_rule_check CHECK ((rule = ANY (ARRAY['threat_or_danger'::text, 'harassment_hate_or_private_info'::text, 'spam_scam_or_fake'::text, 'unsafe_or_false_information'::text, 'not_a_rule_break'::text, 'unclear'::text]))),
+  CONSTRAINT safety_ai_suggestions_summary_check CHECK (((char_length(summary) >= 1) AND (char_length(summary) <= 600))),
+  CONSTRAINT safety_ai_suggestions_report_id_fkey FOREIGN KEY (report_id) REFERENCES user_reports(id) ON DELETE CASCADE
+);
+ALTER TABLE public.safety_ai_suggestions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "safety suggestions read by admin" ON public.safety_ai_suggestions AS PERMISSIVE FOR SELECT TO public USING (is_admin(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.saved_areas (
   user_id uuid NOT NULL,

@@ -213,7 +213,7 @@ try {
   await pop("your-places", findTab, /^Change$|^Pick places$/);
   await pop("create-crew", findTab, /^Start a crew/);
   await pop("trip-recap", mineCrews, /^Past crews/, /How did it go/);
-  await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); }, /Tell your side/);
+  await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); /* since #4906 a tap unfolds the row; the button inside it opens the sheet */ await page.getByText(/A crewmate marked you/).first().click(); await page.locator("[data-cm-notif-more] button").filter({ hasText: "›" }).first().click(); });
   await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.some(n => /^wide/.test(n))) {

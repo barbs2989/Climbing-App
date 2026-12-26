@@ -1,0 +1,219 @@
+{
+ "ut_the_gorilla": {
+  "area": "ut_airport_towers",
+  "set": {
+   "rappels": "Rappel from the bolted anchor below the summit; a single 70m rope gets you to the ground.",
+   "descent_text": "Downclimb from the summit to the bolted anchor just below it. Rappel from there; one 70m rope is enough to reach the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112278205"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112278205": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_gorilla.txt"
+   },
+   "changed": "Both fields from the summit note and the rope note."
+  }
+ },
+ "ut_the_leisure_route": {
+  "area": "ut_static_wall",
+  "set": {
+   "rappels": "With a single rope, rappel and cross the slab to the anchor atop pitch 2, then rappel to the sub anchor and on down.",
+   "descent_text": "Rappel on one rope from the top and walk back across the slab to the anchor atop pitch 2. Continue by rappel to the sub anchor, then to the ground, with knots tied in the rope ends for the first drop."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106126911"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106126911": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_leisure_route.txt"
+   },
+   "changed": "Single-rope sequence as given; the option that skips a station with extra rope is left out."
+  }
+ },
+ "vt_truffle_hog": {
+  "area": "vt_82_main_wall",
+  "set": {
+   "rappels": "2 rappels bring you down, and one 60 m rope is enough.",
+   "descent_text": "Two rappels get you back to the base, and one 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107724530"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107724530": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_truffle_hog.txt"
+   },
+   "changed": "Both from the closing rappel note."
+  }
+ },
+ "co_zig_zag_3": {
+  "area": "co_first_flatiron",
+  "set": {
+   "rappels": "With a 60m rope, one 100 ft rappel west from the summit eye bolts reaches the ground. Without one, rappel south to a ramp and use a second eye bolt to get down.",
+   "descent_text": "From the eye bolts on the summit, a 100 ft rappel to the west reaches the ground with a 60m rope. With a shorter rope, go south in two rappels by way of a ramp with another eye bolt; the southwest face can also be downclimbed but is easy and very exposed."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105751606"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751606": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_zig_zag_3.txt"
+   },
+   "changed": "Both rappel options and the downclimb from the final paragraph."
+  }
+ },
+ "ca_inverted_staircase": {
+  "area": "ca_north_face_14",
+  "set": {
+   "rappels": "None. From the top, walk off by way of the south-southwest buttress.",
+   "descent_text": "Walk up to the top and head down the south-southwest buttress, where cairns usually mark the way. It is a long, steep descent that hurts in rock shoes."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106499012"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106499012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_inverted_staircase.txt"
+   },
+   "changed": "Walk-off from the location notes."
+  }
+ },
+ "bc_lydia_peak_east_buttress": {
+  "area": "bc_lydia_peak",
+  "set": {
+   "rappels": "None. Go down the south ridge to the Lydia-Niobe col.",
+   "descent_text": "From the summit, descend the south ridge to the col between Lydia and Niobe. The going is 4th class, with some shrubs low down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126862454"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126862454": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lydia_peak_east_buttress.txt"
+   },
+   "changed": "Walk-off/scramble from the descent note."
+  }
+ },
+ "co_debutante_s_ball": {
+  "area": "co_sob_gully_skier_s_left_side",
+  "set": {
+   "rappels": "None. The route ends on the canyon rim, with a short flat walk to the campground.",
+   "descent_text": "After the short last pitch to the rim, a flat walk of about ten minutes leads back to the campground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105761190"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761190": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_debutante_s_ball.txt"
+   },
+   "changed": "From the last pitch note; return is on foot."
+  }
+ },
+ "nv_bush_league": {
+  "area": "nv_blood_wall",
+  "set": {
+   "rappels": "None. Scramble down the west ridge of Cactus Flower Tower.",
+   "descent_text": "Get down by scrambling the west ridge of Cactus Flower Tower."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106067019"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106067019": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_bush_league.txt"
+   },
+   "changed": "From the descent sentence."
+  }
+ },
+ "nv_dodgeball": {
+  "area": "nv_lotta_balls_wall",
+  "set": {
+   "rappels": "Two or three rappels into the gully just west of the buttress, manageable with one 60 m rope, then scramble and downclimb.",
+   "descent_text": "Rappel into the gully just west of the buttress to easy ground, using one 60 m rope. Scramble down about 50 yards, exit west (skier's left) and take the easy downclimb to the notch atop Lotta Balls Wall, finishing with a level traverse west on friction ledges rather than dropping down the steep side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106137167"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106137167": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_dodgeball.txt"
+   },
+   "changed": "Main western descent; the vaguely recalled eastern alternative is left out."
+  }
+ },
+ "nv_ernest_stemmingway": {
+  "area": "nv_jackrabbit_buttress",
+  "set": {
+   "rappels": "None. Head west in the direction of Brownstone Wall and follow Juniper Canyon down on foot.",
+   "descent_text": "From the top, walk westward toward Brownstone Wall, then hike out down Juniper Canyon."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106171469"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106171469": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_ernest_stemmingway.txt"
+   },
+   "changed": "Walk-off from the last paragraph of the description."
+  }
+ },
+ "nv_strawberry_hill": {
+  "area": "nv_strawberry_hill_buttress",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106559834"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106559834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_strawberry_hill.txt"
+   },
+   "changed": "The protection note calls for a pair of ropes on the rappel and gives no single-rope option, so the fixed line is used and no descent_text."
+  }
+ },
+ "skip_reasons": {
+  "ut_the_oracle_beaking_in_tongues": "Only says to rappel the route; no rope need or rappel lengths.",
+  "ut_where_vultures_dare": "rappels and descent_text already filled.",
+  "az_for_cryin_out_loud": "No descent information.",
+  "ut_regge_pole": "No descent information.",
+  "az_may_the_4th_be_with_you": "Rappel descent with rope need unsure and no lengths.",
+  "bc_cougar_wall_ape_index": "No descent information (only names the finishing anchor).",
+  "ca_dirty_girdle": "Traverse escapes via another route's pitch; no descent described.",
+  "ca_el_dorado_2": "No descent information.",
+  "ca_land_of_munge_and_honey": "No descent information.",
+  "ca_make_it_so": "No descent information.",
+  "ca_mean_streak": "Rappel needs a double rope set-up; walk-off is only named, not described.",
+  "ca_northeast_face_7": "No descent information.",
+  "ca_retrospective": "No descent information.",
+  "ca_the_error": "No descent information; only finishes by other routes.",
+  "ca_west_buttress_2": "No descent information.",
+  "ca_wrong_arete": "No descent information.",
+  "co_dumais_direct": "Only says to finish as the Direct Route; no descent.",
+  "co_ms_inferno": "No descent information.",
+  "co_whetstone": "Ends at another route's anchors; no descent described.",
+  "mt_rain_dance": "No descent information.",
+  "nv_bloodbath": "No descent information.",
+  "nv_bourbon_hangover": "No descent information.",
+  "nv_crocodile_rock": "No descent information.",
+  "nv_degunker": "No descent information.",
+  "nv_glass_elevator": "Only points at the standard Angel Food Wall descent without describing it.",
+  "nv_guppies_on_ritalin": "No descent information.",
+  "nv_sunset_slab_direct": "No descent information.",
+  "nv_sunspot_ridge": "Descent options name other descents or rappel another route with no rope need or lengths.",
+  "co_flapjack": "dropped in review: describes the top-out, not a way down"
+ }
+}
