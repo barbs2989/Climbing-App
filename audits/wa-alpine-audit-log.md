@@ -44512,3 +44512,46 @@ session; WebSearch snippets (including AAC/AAJ obituaries and historical blogs) 
 claim checked this batch.
 
 Next batch continues id-ascending from `wa_glacier_peak_tahoma_cleaver`.
+
+## 2026-12-26 — Pass 10, Batch 673
+
+Eight routes continuing id-ascending from `wa_glacier_peak_tahoma_cleaver`: Goat Mountain (Eastern
+Route, South Ridge/Standard Scramble, Southeast Face, Southeast Route, Southwest Route), Golden
+Horn (East Face, North Face, Northeast Arête).
+
+6 clean, 2 flagged for human review, 0 fixes.
+
+Clean/confirmed (6): **wa_goat_mountain_eastern_route**, **wa_goat_mountain_southeast_route** and
+**wa_goat_mountain_southwest_route** are boilerplate/placeholder content (identical generic
+overview/approach/descent text, no grade/length/pitch recorded) — a content-depth gap like
+Garfield Mountain North Route (batch 671), not an error to flag or fix. **wa_golden_horn_east_face**
+— FA (Joe Sambataro and Jason Schilling, June 27, 2015, route "F*ck the Pain Away"), grade
+(5.10+ R), pitch count (11) and length (~1,000 ft / 305 m) are confirmed word-for-word by
+Alpinist's news item and the first-ascent party's own Cascade Climbers trip report.
+**wa_golden_horn_north_face** — FA (Fred Beckey and Roe "Duke" Watson, 1958) matches independent
+sources (a 1959 AAJ report, a forum quote of Beckey's guidebook, Alpinist) on both climbers and
+year; the row stores no exact date, so nothing finer to check. **wa_golden_horn_northeast_arete**
+— FA (Gordy Skoog and Jim Walseth, August 8, 1979), grade (5.8) and pitch count (5) are confirmed
+exactly by Alpinist, with Walseth himself confirming the same climb on a Cascade Climbers forum
+thread.
+
+Flagged for human review (2): **wa_goat_mountain_southeast_face** uses the same boilerplate
+template as the other three Goat Mountain routes above, but carries one specific, confidently
+dated claim embedded in it — an FA credited to "Pete Doorish and Ross Guffey, September 1985" —
+that no source found (AAJ, SummitPost/Mountain Project snippets, general search) corroborates;
+a specific claim sitting inside otherwise-admitted-unverified boilerplate is itself a red flag,
+so flagged rather than trusted or rewritten. **wa_goat_mountain_south_ridge**'s FA (Frank Calkins
+and George Otis Smith, 1904) is named by exactly one source (Wikipedia), with no second
+independent corroboration — noted, not fixed. Its stored `high_point_ft` (6,891) matches
+SummitPost's overall summit figure exactly, but conflicts with a separate source's East/West
+breakdown of this double-summited peak (West 6,725 ft / East 6,860 ft) and with Wikipedia's
+NAVD88 figure for the massif (6,844 ft) — a real, non-trivial spread (47–84 ft, not normal
+datum-era variance), and sources disagree on which number names which summit, so flagged for
+human verification rather than fixed.
+
+Network note: as in prior batches, `mountainproject.com` and `summitpost.org` resisted direct
+WebFetch from this session (DNS resolution failures against the session's network allowlist, not
+a site-side block) — this time `en.wikipedia.org` did too; WebSearch snippets covered every claim
+checked this batch.
+
+Next batch continues id-ascending from `wa_golden_horn_northeast_arete`.
