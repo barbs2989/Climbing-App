@@ -62,7 +62,25 @@ const restyle = () => page.evaluate(look => {
   }
   for (const b of document.querySelectorAll('button[aria-label*="hare"]')) if (/^rgb\((3|4|5)\d, 1[0-4]\d, 2[0-5]\d\)/.test(getComputedStyle(b).backgroundColor)) { set(b, { background: "none", border: "none", "box-shadow": "none", color: T.sub }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.sub; v.style.stroke = "currentColor"; }); }
 }, LOOK);
-const shot = async name => { await page.waitForTimeout(1200); if (LOOK) { await restyle(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
+// CHIPS AND SWITCHES (LOOK=ca|cb): whatever shows "on" as a navy fill is redrawn. ca: a switch between views becomes words
+// with an orange underline and a chip gets an orange edge; cb: everything keeps its shape and "on" is an orange edge.
+const rechip = () => page.evaluate(look => {
+  const NAVY = /^rgb\((24, 38, 46|34, 52, 63)\)$/, T = { text: "#f1ede6", muted: "#a69d90", orange: "#ff8a3d" };
+  const set = (b, st) => Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important"));
+  const label = b => (b.innerText || "").replace(/\s+/g, " ").trim();
+  const isOn = b => { const st = getComputedStyle(b); if (st.backgroundColor === "rgb(28, 39, 23)" && st.borderTopColor === "rgb(132, 185, 114)" && st.borderTopLeftRadius === "20px") return true; /* a chip that is on in green */ return NAVY.test(st.backgroundColor) && (st.borderTopColor === "rgb(98, 174, 232)" || ["aria-pressed", "aria-checked", "aria-selected"].some(a => b.getAttribute(a) === "true")); };
+  const seen = new Set();
+  for (const b of [...document.querySelectorAll("button")].filter(isOn)) {
+    let fixed = false; for (let n = b.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === "fixed") { fixed = true; break; }
+    if (fixed) continue;
+    const group = [...b.parentElement.children].filter(n => n.tagName === "BUTTON");
+    const views = group.length >= 2 && group.length <= 3 && group.every(n => /^(Mine|Find|Your groups|Events|Discover)\b/.test(label(n)));
+    if (look === "ca" && views) { if (seen.has(b.parentElement)) continue; seen.add(b.parentElement); set(b.parentElement, { gap: "24px", "justify-content": "flex-start" });
+      for (const n of group) { const on = n === b; set(n, { background: "none", border: "none", "border-bottom": "2px solid " + (on ? T.orange : "transparent"), "border-radius": "0", "box-shadow": "none", color: on ? T.text : T.muted, padding: "0 2px", "min-height": "44px", flex: "0 0 auto", width: "auto", "font-family": '"Barlow Condensed","Arial Narrow",sans-serif', "font-size": "18px", "font-weight": "600", "letter-spacing": "0.7px", "text-transform": "uppercase" }); n.querySelectorAll("svg").forEach(v => { v.style.display = "none"; }); }
+    } else { set(b, { background: "transparent", "border-color": T.orange, color: T.text, "box-shadow": "none" }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.orange; v.style.stroke = "currentColor"; }); }
+  }
+}, LOOK);
+const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
 const census = async name => { const m = await page.evaluate(() => { const bs = [...document.querySelectorAll("main button, [role=dialog] button, #root button")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); const kind = b => { const s = getComputedStyle(b), bg = s.backgroundColor, bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopColor !== "rgba(0, 0, 0, 0)"; const solid = bg !== "rgba(0, 0, 0, 0)" && !/^rgb\((1[0-9]|2[0-9]|3[0-9]), /.test(bg) && !/^rgba?\(5[01], 4[0-9]/.test(bg); return solid ? "solid " + bg : bd ? "outlined" : bg !== "rgba(0, 0, 0, 0)" ? "filled-dark" : "text"; }; const c = {}; bs.forEach(b => { const k = kind(b); c[k] = (c[k] || 0) + 1; }); const radii = {}; bs.forEach(b => { const r = getComputedStyle(b).borderTopLeftRadius; radii[r] = (radii[r] || 0) + 1; }); return { buttons: bs.length, kinds: c, radii }; }); log("     ", name, JSON.stringify(m)); };
 try {
   for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
@@ -102,6 +120,15 @@ try {
     for (const [n, label, re] of [["friends", /^Friends/, /riverwalker|Find more friends/], ["groups", /^Groups/, /Create group|Start a group|Discover/]]) if (doing(n)) {
       await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.getByRole("button", { name: label }).first().click();
       want(await until(re), `${n} at ${width}: drawn`); await shot(n + "-" + width); await census(n + "-" + width);
+    }
+    if (doing("discover")) {
+      await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.getByRole("button", { name: /^Groups/ }).first().click(); await until(/Create group/);
+      await page.getByRole("button", { name: /^Discover/ }).first().click().catch(e => log("no Discover", e.message.slice(0, 80)));
+      want(await until(/Sort|Within|Every place|near/i), `discover at ${width}: drawn`); await shot("discover-" + width);
+    }
+    if (doing("editprofile")) {
+      await go(""); await page.getByRole("button", { name: "Profile", exact: true }).last().click(); await page.getByRole("button", { name: /Edit profile/ }).first().click({ timeout: 60000 }).catch(e => log("no Edit profile", e.message.slice(0, 80)));
+      want(await until(/Climbing since|Disciplines/i), `editprofile at ${width}: drawn`); await page.evaluate(() => { const n = [...document.querySelectorAll("div,span")].filter(x => /^climbing since$/i.test((x.innerText || "").trim())).pop(); if (n) n.scrollIntoView({ block: "start" }); }); await page.waitForTimeout(500); await shot("editprofile-" + width);
     }
     if (doing("route")) {
       await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), `route at ${width}: drawn`); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await shot("route-" + width); await census("route-" + width);
