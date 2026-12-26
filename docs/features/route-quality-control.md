@@ -357,6 +357,17 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   Wall orders, wrong-place claims, trails, accessibility reports and app feedback are not web-checkable facts
   (a line on a map, an area move, a bug report) and stay with the owner. The climber's note is DATA in the prompt;
   the model returns a verdict and nothing else, and only `decide()` turns that into an action.
+  **The desk opens on a workflow** (owner, 2026-12-26: "I want to make a good workflow"). For an admin the first
+  tab is *Needs you* (`DeskHome` in `review/ReviewDesk.jsx`): the queues in the order to work them, each a numbered
+  step with what is waiting and one button into it, already filtered. Safety first (with how long the oldest has
+  waited), then *Manual research*, *The AI could not settle these*, *Confirmed by two sources*, the remaining edits,
+  proposals, and the other queues; a *Start* button opens the first. What the AI is still working on (not checked
+  yet, in line for deeper research) is shown apart as nothing to do yet, and queues with nothing waiting are listed
+  as *Clear*. A failed count says so and never reads as nothing waiting. In the edits table each row now shows the
+  AI's phase (*Deeper research next*, *Manual research*, *Needs you*) and links the first two sources it found, and
+  the AI filter gained *Manual research*, *Deeper research next* and *Confirmed by two sources, ready to approve*.
+  A reviewer who is not an admin still opens on the edits table. Rendered by
+  `scripts/oneoff/probe-review-desk-home.mjs` (needs both builds in one folder).
   **One source goes to a second phase, not to the owner** (owner, 2026-12-26: "if there's only 1 source, don't
   remove it. Add it to another phase where deeper research is conducted"). A 1-source verdict decides nothing and
   is not marked *Needs you*: `decide()` answers `deeper` (recorded nowhere) and the desk shows *Deeper research
