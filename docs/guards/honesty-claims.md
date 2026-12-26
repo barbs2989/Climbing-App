@@ -861,6 +861,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     EVALUATES to a property named `source`/`sources`/`sourceNote`. It deliberately does not flag
     **"Water sources"** — a different meaning of the word, twelve times over in real climbing copy —
     nor `re.source`. (The provenance chip once excused here was removed 2026-10-04.) A guard that flags correct work teaches people to ignore it.
+  - **A column list handed to `.select(...)` is not screen text (2026-12-26).** Rule 2 reads every
+    string literal, so `.select("item_id,verdict,sources,model")`, the desk's read of the AI's verdicts,
+    failed it the day that read moved from `review/` (not scanned) into `lib/db-admin.js` (scanned). The
+    first argument of a `.select` call is now skipped, like a header name and a CSS selector already
+    were. Printing what such a column HOLDS is rule 1's business and still fails there.
   - **A conditional whose BRANCHES are literals passes**, because the field is only the test:
     `wp._source==="logged" ? "✓ From a logged climb" : "Submitted"` renders authored strings, not
     provenance. Internal edit provenance is fine as long as it does not reach the screen verbatim.

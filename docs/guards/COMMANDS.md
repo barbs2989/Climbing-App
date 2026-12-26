@@ -14,6 +14,8 @@ npm run build      # production build to dist/ — runs every guard in build:gua
 npm run preview    # serve the built dist/ locally
 npm run errors:read # what crashed on climbers' phones (app_errors), grouped, each stack frame mapped back to file:line via the build's source maps (service key, DB gate)
 npm run ops:status # is anything on main red, and since WHEN? every workflow's state, how often each cron REALLY ran, open Dependabot + stale PRs (gh only; the Ops status workflow keeps ONE ops-status issue in step)
+npm run system:map # the Review desk's System map as an outline, read off the code: every part and what it needs (-- --json for all of it)
+npm run system:watch # one pass of the agent team's manager: test every part, decide what is a problem, move each one a step (service key; -- --dry writes nothing, -- status prints where things stand)
 npm run clean:worktrees # list worktrees + local branches whose PR merged (idle 24h, nothing untracked or precious); -- --apply removes them
 
 # ── Guard infrastructure — notes: docs/guards/infrastructure.md ──
@@ -21,6 +23,7 @@ npm run check:drift# does the live site actually serve the current tip of main?
 npm run check:ci-cancel # can a guard running on main be cancelled by the next merge? (in build)
 npm run check:quiet-box-wiring # every BROWSER probe refuses an oversubscribed box BEFORE launching one (in build)
 npm run check:guard-wiring # every guard RUNS, is named here, and this file agrees about its CREDENTIAL (in build)
+npm run check:system-map # is EVERYTHING in the app on a part of the System map (tables, functions, schedules, workflows, hosts, tabs), and do the agent team's rules hold on made-up inputs? (in build)
 npm run check:action-versions # no workflow pins an action below the version we moved to (in build)
 npm run check:portable-scripts # no script uses a spelling that breaks on WINDOWS: a URL's .pathname as a path, npx/npm spawned by name, import() of a bare path (in build)
 npm run check:types # every TypeScript file under src/ type-checks, strict — Vite strips types and checks nothing (in build)

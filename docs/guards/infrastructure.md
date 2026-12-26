@@ -665,6 +665,30 @@ how a live section gets deleted while the check stays green.
   `scripts/lib/area-filler.mjs`; `audits/area-pages/filler-cleanup/patterns.cjs` is the copy the
   2026-12 cleanup's CommonJS tools read.
 
+- **`check:system-map`** (in build, no database, no network; added 2026-12-26 with the Review desk's
+  System map and the agent team). Two checks in one guard, because the build's runner starts each guard
+  with no arguments. **(1) Coverage.** `buildSystemMap()` (`scripts/build-system-map.mjs`) reads the app
+  and fails when anything is on no part of `lib/system-map-parts.mjs`: a table in `SUPABASE_SCHEMA.sql`
+  or created by a migration, a file store, a background function, a database schedule, a workflow, an
+  outside host a file fetches, a NAV tab, a route tab; when a part names a thing that is gone; when a
+  screen-owned file reads a table directly; when App imports from a code part no screen claims
+  (`viaApp`), or a screen claims one App does not import. The owner asked that the chart "cover
+  everything in the app", and a list written by hand is true for a week: this is what makes it stay
+  true. **(2) The team's rules.** `scripts/system-watch.mjs --selftest` runs the manager's decisions on
+  made-up inputs: what waits for the owner (`OWNER_PATHS`), when a device report is believed (two
+  climbers, the live build), which part is the root of a failure, that text from a device loses its
+  emails, ids and numbers, that every agent has a model and an effort, and that the Reviewer is never a
+  weaker model than the agent it reads. **Fix a coverage failure** by filing the new thing under the part
+  it belongs to (`npm run system:map` prints the map). **Cannot see:** whether a part's `about` text is
+  still a fair description, whether a line is the RIGHT kind of dependency (an import is counted, used
+  or not), and anything the team does at run time: no session is started and no database is read.
+  **Traps met building it.** The first version committed the map as a JSON file under lib/ and failed on
+  drift; every pull request that added a file would have had to regenerate it, so the map is now
+  computed where it is read and nothing is stored. The build's runner drops a guard's arguments, so
+  `node scripts/build-system-map.mjs --check` in the chain would have run WITHOUT `--check`, and
+  `node scripts/system-watch.mjs --selftest` would have run a real pass of the manager at build time:
+  hence the one wrapper script. Notes: [docs/codebase/system-map.md](../codebase/system-map.md).
+
 ## Running the guards on Windows (since 2026-11-04)
 
 Every guard was written on a Mac. The first `npm run build` on a Windows machine failed **92 of
