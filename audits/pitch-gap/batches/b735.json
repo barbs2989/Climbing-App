@@ -1,0 +1,567 @@
+{
+ "ca_gutenberger_edge": {
+  "area": "ca_gutenberger_wall",
+  "set": {
+   "rappels": "Rappel the route from chain anchors, spaced roughly every 25 m, with one 60 m rope.",
+   "descent_text": "Go back down the line by rappel from the chains using a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106596688"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106596688": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gutenberger_edge.txt"
+   },
+   "changed": "Descent lines only; no table because the first lead belongs to the neighbouring wall route and only the second is this line.",
+   "pitch_count_found": 1
+  }
+ },
+ "ca_gutenberger_s_wall": {
+  "area": "ca_gutenberger_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the long ledge and follow the middle of the slab up to a pair of belay bolts. A light rack is advised for the belay on the starting ledge; the belays higher up are bolted."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the bolts above the belay to the top. The hardest climbing comes a short way above the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106355660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106355660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gutenberger_s_wall.txt"
+   },
+   "changed": "Two-pitch table from the slab and bolted line; no rappel line since no rope reach is stated. Review: crux flag removed (word not used); light rack moved to the starting belay, as the higher two belays are bolted.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_hades_2": {
+  "area": "ca_e_south_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the original start or a bolted variation (each has a high opening bolt) to reach the flake and corner system, which arches rightward. The hardest moves are at the bend of the arch and are bolt protected. Clip the last bolt high on the arch, step left at 5.11 and finish up the 5.10a corner to a bolted belay.",
+    "grade": "5.12"
+   },
+   {
+    "pitch": "2",
+    "notes": "A committing move reaches the first bolt, then 5.11 climbing leads over a small roof. Past another bolt the crux, perhaps 5.12+, trends rightward to a good hold, with easy ground after. Both bolts can be awkward to clip and there is no guarantee of slings on them; a two-bolt anchor sits on the left.",
+    "crux": true
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106201663"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106201663": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hades_2.txt"
+   },
+   "changed": "Two pitches written; the rappel only returns to the first belay, so no descent lines. Review: crux kept on pitch 2: the text places the route crux there.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.13a is harder than the roughly 5.12+ the text gives for the hardest section."
+  }
+ },
+ "ca_hair_eraser": {
+  "area": "ca_p_funkamerika_dome_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb positive patina flakes, pass a small overlap, which most will find the hardest part, and follow slabby flakes higher to a great stance. It can be linked with the next pitch using a 60 m rope and long draws. The pitch is about 80 feet.",
+    "bolts": 7,
+    "anchor": "3 bolts with ring",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Cross the slab on a leftward rising line to reach good holds, then go straight up on steadily easier ground. The pitch is about 90 feet.",
+    "bolts": 8,
+    "anchor": "3 bolts with ring"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels with one 60 m rope.",
+   "descent_text": "Get down with two rappels on a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117039070"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117039070": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hair_eraser.txt"
+   },
+   "changed": "Two pitches with lengths, bolts and anchors; two-rappel descent with a 60 m rope. Review: approximate lengths moved from the field to the notes.",
+   "pitch_count_found": 2,
+   "other_findings": "An older published count of five bolts on pitch 1 is noted as out of date; seven is used."
+  }
+ },
+ "ca_hands_masseuse": {
+  "area": "ca_main_wall_right_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the right-hand of three cracks, then make face moves left into a chimney and offwidth and follow it to a belay. There is no longer a bolt on those face moves; carry gear up to 4 inches for the wide section. Most parties descend from here."
+   },
+   {
+    "pitch": "2",
+    "notes": "Seldom climbed. Trend rightward into a chimney and ascend it until you can move out leftward to face climbing that finishes the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105922750"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105922750": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hands_masseuse.txt"
+   },
+   "changed": "Two pitches from the description; the rappel and back-side downclimb apply to the first belay with no rope length, so no descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_hang_em_high_5": {
+  "area": "ca_summit_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Steep blocky climbing leads to a corner capped by a roof, where long reaches gain a rest above it. Angle rightward to a second corner, where leaving it gives the hardest moves, then return leftward on big holds, pumpy, to a slabby finish.",
+    "grade": "5.11d",
+    "anchor": "2 bolts",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy, slightly wandering climbing past three or four bolts to a belay a little short of the cliff top.",
+    "grade": "5.10a"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107008825"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107008825": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hang_em_high_5.txt"
+   },
+   "changed": "Two pitches with stated grades; no descent lines because only the rappel in to the start is described.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_harm_s_way": {
+  "area": "ca_v_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A thin crack and offwidth, beginning just left of the slab on Peer Pressure, leads to belay bolts. Bring thin gear with a standard rack.",
+    "grade": "5.6"
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue above the belay bolts onto a runout slab.",
+    "grade": "5.10b"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108161846"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108161846": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_harm_s_way.txt"
+   },
+   "changed": "Two brief pitches written from the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_harvey": {
+  "area": "ca_easy_street",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin at a pair of big pockets at the right of the apron, then climb the blocky, cobbled buttress to a headwall. Pass it by way of a low-angle groove and follow pockets up the upper buttress to the anchor.",
+    "grade": "5.5",
+    "bolts": 7,
+    "anchor": "2-ring anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Get over an initial bulge onto the orange buttress, which steepens as you go. Good positive edges and pockets, with plenty of protection, lead to the anchor.",
+    "grade": "5.8",
+    "bolts": 10,
+    "anchor": "2-ring anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106561964"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106561964": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_harvey.txt"
+   },
+   "changed": "Two pitches with grades, bolts and anchors; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_he_s_got_marty_feldman_eyes": {
+  "area": "ca_crystal_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A full rope length of face and slab past about six bolts. The crux is low and well covered by three bolts, which spread out higher up where small to medium cams help.",
+    "grade": "5.10-",
+    "anchor": "2 bolts",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Stay right of the groove, clipping a couple of aging bolts, and carry on until the ground is easy enough to walk off.",
+    "grade": "5.5"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Climb the upper pitch until the angle lets you walk off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108348500"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108348500": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_he_s_got_marty_feldman_eyes.txt"
+   },
+   "changed": "Two pitches and a walk-off line; the two-rope rappel is an alternative to pitch 2 and is left out, as is any rappels line. Review: bolt wording corrected to a couple.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_head_wound": {
+  "area": "ca_easy_street",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start roughly 10 feet to the right from the dark watermarked channel and climb the next channel up to a double anchor. Expect plenty of loose stone.",
+    "grade": "5.7",
+    "anchor": "double anchor with mussy hooks"
+   },
+   {
+    "pitch": "2",
+    "notes": "From the anchor, go right and follow the bolts to a vertical section, where a couple of moves pull you onto easier wall. The best moves come right at the end.",
+    "grade": "5.9",
+    "anchor": "sport shuts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "A single 60 m rope gets you down from the top with plenty to spare."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106056603"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106056603": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_head_wound.txt"
+   },
+   "changed": "Two pitches and a descent line; the writer's estimated pitch lengths are left out.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_hellen_keller": {
+  "area": "ca_1_finger_rake_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a shallow crack system, pass a small bulge onto the slab and feel out the holds with careful footwork to the anchor. Carry very small cams and draws.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Steep edges and knobs lead up until the angle eases a great deal, with easy climbing to the ledges above."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walking off leftward from the top ledges is an option."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117852517"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117852517": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hellen_keller.txt"
+   },
+   "changed": "Two pitches and a walk-off descent; the tree bail has no rope length, so no rappels line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_hex_marks_the_route": {
+  "area": "ca_echo_rock_e_face_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starting in the crack system, climb the right-hand of two cracks and work leftward onto the belay ledge.",
+    "grade": "5.10-"
+   },
+   {
+    "pitch": "2",
+    "notes": "Head back rightward and pass a block on its right at 5.10a, then take a bulge by way of a flaring crack at 5.9. Trend up and leftward onto a steepening slab with two bolts (5.10c past the lower one, 5.10d past the upper) to a big ledge with a gear anchor taking 2 to 3 inch pieces.",
+    "grade": "5.10d"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. From the big top ledge, scramble off rightward.",
+   "descent_text": "Leave the top ledge by scrambling away rightward."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116491622"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116491622": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hex_marks_the_route.txt"
+   },
+   "changed": "Two pitches and scramble-off descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_highlander_2": {
+  "area": "ca_scot_rock_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The pitch begins in dark, fractured rock at the face's left; use cracks and face holds to work through blocks up to a good ledge.",
+    "lengthM": 15,
+    "bolts": 5,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and right into a shallow dihedral and climb it using thin edging and smearing. Another corner like it gains a roomy ledge that shares its anchor with Tipton's Arete. The two pitches can also be climbed as one.",
+    "lengthM": 21,
+    "bolts": 5,
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106465260"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106465260": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_highlander_2.txt"
+   },
+   "changed": "Two pitches with lengths, bolts and anchors; rappel line for the south face. Per-pitch grades omitted as both match the route. Review: rappels and descent lines removed: no rope length and no drop length is stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_honkey_heaven": {
+  "area": "ca_skidrow_wilsom_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Sustained climbing over several overlaps and roofs, continuing to the last section.",
+    "lengthM": 30,
+    "bolts": 13
+   },
+   {
+    "pitch": "2",
+    "notes": "A clean finger crack leaves the belay, curves left and becomes a left-facing corner. Above the corner, big holds lead rightward onto easier terrain and an anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114152030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114152030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_honkey_heaven.txt"
+   },
+   "changed": "Two pitches; no grades or descent stated. Review: praise removed; the bolted-line wording against the gear on pitch 2 affects no written note.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_honky_toast_a_k_a_jersey_pork_roll": {
+  "area": "ca_hogwild",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Place two 0.75 cams to reach the first bolt, then make thin slab moves and some dike traversing to a small roof that takes a number 2 cam; a number 3 may help on the way to the last bolt. Long runners cut rope drag, and the ledge with the belay sits higher and to the right. A 70 m rope does not reach the ground from it.",
+    "grade": "5.11b",
+    "lengthM": 46,
+    "bolts": 6,
+    "anchor": "2 bolts with links"
+   },
+   {
+    "pitch": "2",
+    "notes": "Runout. A tight flake taken directly, with very small gear, holds the hardest moves of this pitch; then wander leftward up a blank, dike-striped face to reach the tree where the dihedral ends. A newer route may have added bolts here.",
+    "grade": "5.10a"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119302963"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119302963": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_honky_toast_a_k_a_jersey_pork_roll.txt"
+   },
+   "changed": "Two pitches; no descent described. Review: pitch 2 hardest moves limited to that pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_i_sat_on_a_sharpie": {
+  "area": "ca_main_wall_right_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the anchor at the cave mouth, look up and right for the first bolt on the arete's inner side. The crux comes right at the start; climb the face, cross the crest and follow bolts to an anchor on a ledge.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Belay from inside the gully to the right and look for the bolt line beside the crack, on its right, under the tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119387697"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119387697": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_i_sat_on_a_sharpie.txt"
+   },
+   "changed": "Two pitches from a bolted anchor halfway up the wall; no descent described. Review: anchor removed from pitch 1: the upper anchor is not said to be bolted. Pitch 2 kept: its belay and bolt line are given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_in_a_heartbeat": {
+  "area": "ca_heart_rock_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up a technical slab with a tricky move low down, after which the climbing eases to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116545968"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116545968": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_in_a_heartbeat.txt"
+   },
+   "changed": "Two pitches; no descent line because a 70 m rope only barely reaches the ground. Review: pitch 2 removed: its details are credited to another climber.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_in_search_of_hush_puppies": {
+  "area": "ca_north_astro_dome_northeast_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Chimney up the deep cleft separating the two Astro Domes for some 50 feet, then move right onto a 5.6 face to the anchor. There is no protection, so be confident soloing at this grade.",
+    "grade": "5.7",
+    "lengthM": 24,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb slab to reach a horizontal crack and move rightward along it into an easy-angled corner crack. That leads to a lieback flake trending up and right to the top.",
+    "grade": "5.6"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106778023"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106778023": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_in_search_of_hush_puppies.txt"
+   },
+   "changed": "Two pitches; no descent described.",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch 2 is shared with the second pitch of Throat Warbler Mangrove."
+  }
+ },
+ "ca_incision": {
+  "area": "ca_razor_back",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Where the Cut to Pieces approach pitch starts, move right past the left-facing corner, climb to the shelf beside that route's pair of blocks, then go straight right over a flake to a bolt. Continue to a little corner that faces left and a few face moves above it, ending on a ledge below the big corner, where cams make the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the big corner, which faces left, until it bends leftward beneath a small roof. It takes cams from thin sizes to about 4 inches, with some wide sections.",
+    "anchor": "2 bolts with chains"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121359559"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121359559": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_incision.txt"
+   },
+   "changed": "Two pitches and the fixed two-rope sentence; per-pitch grades omitted as both match the route, and no descent_text. Review: two-rope sentence removed: the text gives the rappels with two ropes but does not say two are needed.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_it": {
+  "area": "ca_east_wall_inner_exorcist_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The obvious dihedral, which faces left, leads to a belay ledge. Gear to 3 inches covers the route."
+   },
+   {
+    "pitch": "2",
+    "notes": "Take the thin crack slanting left, which is the left one of a pair."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105879786"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105879786": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_it.txt"
+   },
+   "changed": "Two pitches from the description; no descent described.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_howdy_doody_time": "first pitch not described beyond being short and needing little gear; no descent given",
+  "ca_if_you_see_crow_bark": "no per-pitch text beyond bolt counts, pitch 2 is another route's; rappel anchors with no rope reach",
+  "ca_into_the_spotlight": "pitches given as bolt counts and crux spots only; descent uses rusty anchors the text calls in need of repair",
+  "ca_irie_corner": "lead numbering starts part-way up the wall and conflicts, final pitch not described, top anchors in doubt",
+  "ca_hubris": "belay between the pitches is only reported and was not seen; old bolts very questionable"
+ }
+}
