@@ -5,7 +5,8 @@
   "dt-2026-12-26-fill-003",
   "dt-2026-12-26-verify-004",
   "dt-2026-12-26-fill-005",
-  "dt-2026-12-26-fill-006"
+  "dt-2026-12-26-fill-006",
+  "dt-2026-12-26-fill-007"
  ],
  "cells": {
   "mountainproject|elevation_ft|crag": {
@@ -44,45 +45,45 @@
    "turned_down": 0
   },
   "mountainproject|bolts|crag": {
-   "cited": 34,
-   "found": 33,
+   "cited": 51,
+   "found": 43,
    "unread": 0,
-   "confirmed": 31,
+   "confirmed": 41,
    "turned_down": 2
   },
   "mountainproject|anchor|crag": {
-   "cited": 49,
-   "found": 44,
+   "cited": 61,
+   "found": 56,
    "unread": 0,
-   "confirmed": 41,
+   "confirmed": 53,
    "turned_down": 3
   },
   "mountainproject|rope_length_m|crag": {
-   "cited": 28,
-   "found": 23,
+   "cited": 31,
+   "found": 26,
    "unread": 0,
-   "confirmed": 15,
-   "turned_down": 8
+   "confirmed": 17,
+   "turned_down": 9
   },
   "mountainproject|location|crag": {
-   "cited": 62,
-   "found": 62,
+   "cited": 83,
+   "found": 83,
    "unread": 0,
-   "confirmed": 62,
+   "confirmed": 83,
    "turned_down": 0
   },
   "mountainproject|overview|crag": {
-   "cited": 58,
-   "found": 56,
+   "cited": 82,
+   "found": 80,
    "unread": 0,
-   "confirmed": 56,
+   "confirmed": 80,
    "turned_down": 0
   },
   "mountainproject|beta|crag": {
-   "cited": 113,
-   "found": 109,
+   "cited": 142,
+   "found": 138,
    "unread": 2,
-   "confirmed": 107,
+   "confirmed": 136,
    "turned_down": 2
   },
   "summitpost|bolts|crag": {
@@ -135,17 +136,17 @@
    "turned_down": 0
   },
   "mountainproject|crux|crag": {
-   "cited": 57,
-   "found": 51,
+   "cited": 68,
+   "found": 62,
    "unread": 1,
-   "confirmed": 50,
+   "confirmed": 61,
    "turned_down": 1
   },
   "mountainproject|detailed_rack|crag": {
-   "cited": 38,
-   "found": 36,
+   "cited": 41,
+   "found": 38,
    "unread": 0,
-   "confirmed": 35,
+   "confirmed": 37,
    "turned_down": 1
   },
   "mountainproject|descent_text|crag": {
@@ -177,11 +178,11 @@
    "turned_down": 5
   },
   "mountainproject|hazards|crag": {
-   "cited": 49,
-   "found": 37,
+   "cited": 58,
+   "found": 43,
    "unread": 1,
-   "confirmed": 20,
-   "turned_down": 17
+   "confirmed": 23,
+   "turned_down": 20
   },
   "sloperclimbing.com|sun|crag": {
    "cited": 2,
@@ -331,10 +332,10 @@
    "turned_down": 0
   },
   "mountainproject|pro_tips|crag": {
-   "cited": 3,
-   "found": 2,
+   "cited": 7,
+   "found": 6,
    "unread": 0,
-   "confirmed": 2,
+   "confirmed": 6,
    "turned_down": 0
   },
   "stephabegg|overview|crag": {
@@ -408,10 +409,10 @@
    "turned_down": 0
   },
   "mountainproject|sun|crag": {
-   "cited": 4,
-   "found": 4,
+   "cited": 7,
+   "found": 7,
    "unread": 0,
-   "confirmed": 4,
+   "confirmed": 7,
    "turned_down": 0
   },
   "climbing|crux|crag": {
@@ -450,10 +451,10 @@
    "turned_down": 20
   },
   "mountainproject|rock|crag": {
-   "cited": 32,
-   "found": 32,
+   "cited": 42,
+   "found": 42,
    "unread": 0,
-   "confirmed": 31,
+   "confirmed": 41,
    "turned_down": 1
   },
   "spearheadadventure.com|rock|crag": {
@@ -492,9 +493,9 @@
    "turned_down": 0
   },
   "bishopvisitor.com|rock|crag": {
-   "cited": 10,
+   "cited": 20,
    "found": 0,
-   "unread": 10,
+   "unread": 20,
    "confirmed": 0,
    "turned_down": 0
   },
@@ -513,18 +514,18 @@
    "turned_down": 3
   },
   "wikipedia.org|rock|crag": {
-   "cited": 10,
-   "found": 10,
+   "cited": 30,
+   "found": 30,
    "unread": 0,
-   "confirmed": 10,
+   "confirmed": 30,
    "turned_down": 0
   },
   "mountainproject|rope_note|crag": {
-   "cited": 4,
-   "found": 4,
+   "cited": 7,
+   "found": 7,
    "unread": 0,
-   "confirmed": 3,
-   "turned_down": 1
+   "confirmed": 5,
+   "turned_down": 2
   },
   "mountainproject|rock_quality|crag": {
    "cited": 3,
@@ -569,10 +570,10 @@
    "turned_down": 0
   },
   "mountainproject|fa|crag": {
-   "cited": 20,
-   "found": 19,
+   "cited": 25,
+   "found": 23,
    "unread": 0,
-   "confirmed": 19,
+   "confirmed": 23,
    "turned_down": 0
   },
   "rockclimberstrainingmanual.com|grade|crag": {
@@ -1239,208 +1240,222 @@
    "unread": 0,
    "confirmed": 1,
    "turned_down": 0
+  },
+  "accessfund|access|crag": {
+   "cited": 20,
+   "found": 20,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 20
+  },
+  "ladwp|access|crag": {
+   "cited": 60,
+   "found": 60,
+   "unread": 0,
+   "confirmed": 60,
+   "turned_down": 0
   }
  },
  "fields": {
   "bolts|crag": {
-   "wanted": 51,
-   "facts": 34,
-   "usable": 31,
-   "published": 30,
-   "dry": 18,
+   "wanted": 71,
+   "facts": 51,
+   "usable": 41,
+   "published": 40,
+   "dry": 21,
    "blank": 0,
-   "sampled": 2
+   "sampled": 4
   },
   "prot_rating|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 2,
    "usable": 2,
    "published": 2,
-   "dry": 78,
+   "dry": 98,
    "blank": 0
   },
   "ffa|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 13,
    "usable": 13,
    "published": 5,
-   "dry": 67,
+   "dry": 87,
    "blank": 0
   },
   "location|crag": {
-   "wanted": 64,
-   "facts": 63,
-   "usable": 62,
-   "published": 54,
-   "dry": 6,
+   "wanted": 83,
+   "facts": 83,
+   "usable": 82,
+   "published": 72,
+   "dry": 7,
    "blank": 2,
-   "sampled": 8
+   "sampled": 9
   },
   "crux|crag": {
-   "wanted": 80,
-   "facts": 58,
-   "usable": 52,
-   "published": 43,
-   "dry": 28,
+   "wanted": 100,
+   "facts": 68,
+   "usable": 62,
+   "published": 53,
+   "dry": 38,
    "blank": 4,
    "sampled": 5,
    "sample_missed": 1
   },
   "rock|crag": {
-   "wanted": 72,
-   "facts": 65,
-   "usable": 41,
-   "published": 41,
+   "wanted": 92,
+   "facts": 85,
+   "usable": 61,
+   "published": 61,
    "dry": 9,
    "blank": 0
   },
   "anchor|crag": {
-   "wanted": 80,
-   "facts": 49,
-   "usable": 40,
-   "published": 40,
-   "dry": 33,
+   "wanted": 100,
+   "facts": 60,
+   "usable": 51,
+   "published": 51,
+   "dry": 42,
    "blank": 0,
    "sampled": 5
   },
   "sun|crag": {
-   "wanted": 79,
-   "facts": 5,
-   "usable": 5,
-   "published": 5,
-   "dry": 74,
+   "wanted": 99,
+   "facts": 8,
+   "usable": 8,
+   "published": 8,
+   "dry": 91,
    "blank": 0,
    "sampled": 1
   },
   "wet|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 2,
    "usable": 2,
    "published": 2,
-   "dry": 78,
+   "dry": 98,
    "blank": 0
   },
   "rock_quality|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 4,
    "usable": 3,
    "published": 2,
-   "dry": 77,
+   "dry": 97,
    "blank": 0
   },
   "overview|crag": {
-   "wanted": 57,
-   "facts": 60,
-   "usable": 58,
-   "published": 41,
+   "wanted": 76,
+   "facts": 81,
+   "usable": 79,
+   "published": 59,
    "dry": 1,
-   "blank": 14,
-   "sampled": 7
+   "blank": 15,
+   "sampled": 11
   },
   "beta|crag": {
-   "wanted": 80,
-   "facts": 116,
-   "usable": 113,
-   "published": 70,
-   "dry": 3,
-   "blank": 5,
-   "sampled": 9,
+   "wanted": 100,
+   "facts": 145,
+   "usable": 142,
+   "published": 83,
+   "dry": 7,
+   "blank": 8,
+   "sampled": 10,
    "sample_missed": 2
   },
   "detailed_rack|crag": {
-   "wanted": 59,
-   "facts": 36,
-   "usable": 33,
-   "published": 29,
-   "dry": 26,
+   "wanted": 79,
+   "facts": 39,
+   "usable": 35,
+   "published": 30,
+   "dry": 44,
    "blank": 1,
-   "sampled": 4,
+   "sampled": 5,
    "sample_missed": 1
   },
   "rope_length_m|crag": {
-   "wanted": 80,
-   "facts": 27,
-   "usable": 14,
-   "published": 14,
-   "dry": 53,
+   "wanted": 100,
+   "facts": 30,
+   "usable": 16,
+   "published": 16,
+   "dry": 70,
    "blank": 0
   },
   "rope_type|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 1,
    "usable": 1,
    "published": 1,
-   "dry": 79,
+   "dry": 99,
    "blank": 0
   },
   "rope_note|crag": {
-   "wanted": 80,
-   "facts": 4,
-   "usable": 3,
-   "published": 3,
-   "dry": 76,
+   "wanted": 100,
+   "facts": 7,
+   "usable": 5,
+   "published": 5,
+   "dry": 94,
    "blank": 0
   },
   "access|crag": {
-   "wanted": 60,
-   "facts": 70,
-   "usable": 50,
-   "published": 50,
+   "wanted": 80,
+   "facts": 110,
+   "usable": 70,
+   "published": 70,
    "dry": 10,
    "blank": 0,
-   "sampled": 2
+   "sampled": 4
   },
   "permit|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 80,
    "usable": 60,
    "published": 30,
-   "dry": 50,
+   "dry": 70,
    "blank": 0,
    "sampled": 8,
    "sample_missed": 4
   },
   "hazards|crag": {
-   "wanted": 80,
-   "facts": 51,
-   "usable": 21,
-   "published": 18,
-   "dry": 43,
+   "wanted": 100,
+   "facts": 60,
+   "usable": 24,
+   "published": 21,
+   "dry": 54,
    "blank": 3,
    "sampled": 1,
    "sample_missed": 1
   },
   "watch_out|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 7,
    "usable": 6,
    "published": 3,
-   "dry": 73,
+   "dry": 93,
    "blank": 3
   },
   "pro_tips|crag": {
-   "wanted": 80,
-   "facts": 3,
-   "usable": 2,
-   "published": 2,
-   "dry": 77,
-   "blank": 0,
-   "sampled": 1
+   "wanted": 100,
+   "facts": 7,
+   "usable": 6,
+   "published": 5,
+   "dry": 93,
+   "blank": 1,
+   "sampled": 2
   },
   "crowds|crag": {
-   "wanted": 80,
+   "wanted": 100,
    "facts": 2,
    "usable": 2,
    "published": 2,
-   "dry": 78,
+   "dry": 98,
    "blank": 0
   },
   "length_m|crag": {
-   "wanted": 32,
+   "wanted": 33,
    "facts": 24,
    "usable": 22,
    "published": 16,
-   "dry": 8,
+   "dry": 9,
    "blank": 0,
    "sampled": 2
   },
@@ -1564,13 +1579,13 @@
    "sampled": 1
   },
   "fa|crag": {
-   "wanted": 20,
-   "facts": 20,
-   "usable": 19,
-   "published": 2,
-   "dry": 0,
+   "wanted": 26,
+   "facts": 25,
+   "usable": 23,
+   "published": 6,
+   "dry": 1,
    "blank": 0,
-   "sampled": 1
+   "sampled": 2
   },
   "aspect|crag": {
    "wanted": 10,
