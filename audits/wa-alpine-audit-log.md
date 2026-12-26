@@ -44736,3 +44736,48 @@ do-not-guess rule.
 
 Next batch continues id-ascending from `wa_house_buttress`, starting with the 5-route Hozomeen
 Mountain cluster.
+
+## Batch 678 (2026-12-26) — Hozomeen Mountain (5 routes), Huckleberry Mountain East Ridge, North Route, North Spur
+
+- **wa_hozomeen_mountain_south_peak_north_ridge**, **wa_hozomeen_mountain_south_peak_southeast_buttress**,
+  **wa_hozomeen_mountain_southwest_buttress**, **wa_hozomeen_mountain_west_face** — confirmed. The two
+  shared summit elevations (South Peak 8,003 ft, used by three routes; North Peak 8,071 ft, used by two)
+  both match Wikipedia exactly, including Wikipedia's own map-vs-LiDAR split for the South Peak.
+  `wa_hozomeen_mountain_south_peak_southeast_buttress`'s `fa` (Dave Adams, Don Goodman, Ken Johnson, John
+  Petroske, June 25-26 1988) and its approach's 6,200 ft saddle/six-hour-bivy figure match Kenneth Johnson's
+  own AAJ 1989 report almost word for word. `wa_hozomeen_mountain_west_face`'s `fa` (Rolf Larson and Eric
+  Wehrly, August 31-September 1 2013) and its "Zorro Face" name match an AAC note and contemporary Cascade
+  Climbers/Skisickness trip reports exactly. `wa_hozomeen_mountain_southwest_buttress`'s `fa` (Dick Culbert
+  and Alice Purdey, August 1968) is corroborated by a 2008 Cascade Climbers report citing Culbert's own 1969
+  Canadian Alpine Journal article — not independently read from the CAJ text itself, but not contradicted.
+  All four not fixed. Also re-verified independently this run: North Cascades NP's backcountry permit fee
+  structure stored on all three Hozomeen routes' `access.fees` ($10/person + $6 non-refundable reservation
+  fee) matches the park's current fee structure.
+- **wa_hozomeen_mountain_south_peak_southwest_route** — flagged. Stored `fa` names a six-person 1947
+  party (Fred Beckey, Melvin Marcus, Jerry O'Neil, Ken Prestrud, Herb Staley, Charles Welsh), but Beckey's
+  own AAJ 1948 account ("Hozomeen at Last") names a different six for the expedition (Beckey, Welsh, Staley,
+  C. Molenaar, Duke Watson, Jack Schwabland), with a separate passage describing Staley, Mel Marcus and
+  Beckey pushing the summit buttress. The stored party overlaps partially but Molenaar/Watson/Schwabland
+  are missing and O'Neil/Prestrud don't appear in what this run could read — may be a full-expedition-vs.
+  summit-push distinction rather than a real error, but only a partial excerpt was available. Flagged for a
+  human with full access to the AAJ article or Beckey's own guidebook, not guessed at. The date (May 30,
+  1947, Memorial Day weekend that year) is confirmed correct.
+- **wa_huckleberry_mountain_east_ridge** — flagged. Stored summit elevation (6,320 ft) sits in a genuine
+  3-way source conflict: SummitPost gives 6,230 ft, a listsofjohn.com-derived figure gives 6,340 ft, and
+  only a Wikipedia mirror supports something near the stored figure. Not resolved, not fixed. Its `fa`
+  (Charles Hazlehurst and Thomas Acheson, May 1915) is confirmed by multiple sources, and the row's own
+  hedge ("original line to the summit," not "East Ridge") is already appropriately cautious since no source
+  ties the 1915 ascent to today's named line specifically — no fix needed there. Access/permit text
+  (Northwest Forest Pass, free self-issued Alpine Lakes Wilderness permit, Snoqualmie Ranger District) is
+  correct.
+- **wa_huckleberry_mountain_north_route**, **wa_huckleberry_mountain_north_spur** — boilerplate/placeholder
+  content (identical generic template text, no grade/fa/length recorded) — not flaggable, not fixable, same
+  content-depth gap seen in recent batches.
+
+No confirmed errors this batch. Two facts (the Hozomeen Southwest Route first-ascent party and the
+Huckleberry Mountain elevation) are genuinely conflicting across sources, so left as-is per the audit's
+do-not-guess rule.
+
+Next batch continues id-ascending from `wa_huckleberry_mountain_north_spur`, starting with Huckleberry's
+remaining 3 routes (South Face, Southwest Slope, West Route) before Hurry Up Peak, Icy Peak and Indian
+Head/Indian Mountain.
