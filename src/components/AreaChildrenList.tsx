@@ -8,6 +8,7 @@ import WalkInMap from "../../lib/WalkInMap.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { childSortOptions, sortChildren, childSortFigure, getChildSort, setChildSort, CHILD_SORT_DEFAULT } from "../../lib/areaChildSort.js";
 import type { ChildDiscCounts, ChildSortPoint } from "../../lib/areaChildSort.js";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 export interface AreaChildRow { id: string | number; name: string; route_count: number; path?: string | null; [column: string]: unknown }
 export interface AreaChildrenListProps<T extends AreaChildRow> {
@@ -84,7 +85,7 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
   // It used to shrink instead, so on a 320px phone "Name: A → Z" was cut, and a longer pick ("Most of my objectives") was cut
   // on wider ones. A dropdown is 44px tall like every other one: a native picker cannot be reached by lib/tapSlop.js.
   const head = <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", marginBottom: side ? 8 : 4, minHeight: 40 }}>
-    <h2 style={{ margin: 0, flexShrink: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{noun + " (" + given.length.toLocaleString() + ")"}</h2>
+    <h2 style={{margin: 0,flexShrink: 0,fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{noun + " (" + given.length.toLocaleString() + ")"}</h2>
     {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "4px 12px", color: C.blue, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
   </div>;
   const sortSel = <>

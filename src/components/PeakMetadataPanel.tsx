@@ -26,7 +26,7 @@ export default function PeakMetadataPanel({route, C, ActionIcon}: PeakMetadataPa
   // page is in one place. It stays destructured only so this comment has something to point
   // at; the panel is range/county/first-ascent. If you re-add it here it will render twice.
   if (!meta.length && !firstAscent) return null;
-  return <div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:12}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",marginBottom:12}}>
     <Head C={C} style={{marginBottom:12}}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><ActionIcon name="mountain" size={14} color={C.text}/>PEAK</span></Head>
     {meta.length?<div style={{display:"flex",flexWrap:"wrap",gap:16,marginBottom:firstAscent?12:0}}>{meta.map(([label,val])=><div key={label} style={{fontSize:13,color:C.textSub}}><span style={{color:C.textMuted}}>{label}: </span>{val}</div>)}</div>:null}
     {firstAscent?<div style={{paddingTop:meta.length?12:0,borderTop:meta.length?"1px solid "+C.borderLight:"none"}}><div style={{...LBL,marginBottom:3}}>First Ascent</div><div style={{fontSize:13,color:C.textSub,lineHeight:1.5}}>{firstAscent.date||""}{ firstAscent.date?" by ":""}{(firstAscent.climbers||[]).join(", ")}{firstAscent.notes?<div style={{marginTop:4,fontSize:12,color:C.textMuted,fontStyle:"italic"}}>{firstAscent.notes}</div>:null}</div></div>:null}

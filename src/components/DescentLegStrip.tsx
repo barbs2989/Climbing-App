@@ -20,7 +20,7 @@ export interface DescentLegStripProps {
 export default function DescentLegStrip({route,calc}: DescentLegStripProps){
   const {down}=summitLegs(route,calc);
   if(!down||(!/ TO CAMP$/.test(down[0])&&!down[1].some(function(s){return s[0]==="Distance"||s[0]==="Drop";})))return null;
-  return <div style={{background:C.surface,borderRadius:12,padding:"8px 12px",marginBottom:8,border:"1px solid "+C.border}}>
+  return <div style={{background:C.surface,borderRadius:12,padding:"8px 12px",marginBottom:8}}>
     <div style={{...SUB_LABEL,marginBottom:4}}>{down[0]}</div>
     <div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px"}}>{down[1].map(function(s){return <LegStatCell key={s[0]} label={s[0]} value={s[1]}/>;})}</div>
   </div>;

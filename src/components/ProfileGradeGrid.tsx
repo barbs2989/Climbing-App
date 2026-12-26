@@ -41,9 +41,9 @@ export default function ProfileGradeGrid({ rows }: ProfileGradeGridProps) {
   const val = (g: string) => g ? <div aria-hidden="true" style={gradeStyle}>{g}</div> : dash;
   return <div style={{ display: "grid", gridTemplateColumns: "1fr " + col + " " + col, columnGap: 0, alignItems: "center" }}>
     {roped ? <>
-      <div aria-hidden="true" style={{ ...head, textAlign: "left" }}>Discipline</div>
-      <div aria-hidden="true" style={head}>Leads</div>
-      <div aria-hidden="true" style={head}>Follows</div>
+      <div aria-hidden="true" style={{...head,textAlign: "left",color:C.textMuted}}>Discipline</div>
+      <div aria-hidden="true" style={{...(head),color:C.textMuted}}>Leads</div>
+      <div aria-hidden="true" style={{...(head),color:C.textMuted}}>Follows</div>
     </> : null}
     {shown.map((r, i) => {
       const cell = { borderTop: i || roped ? "1px solid " + C.borderLight : "none", padding: "8px 4px", minHeight: 22 };

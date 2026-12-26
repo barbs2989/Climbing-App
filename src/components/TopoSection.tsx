@@ -254,7 +254,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     <SL>TOPO</SL>
     {err?<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginBottom:8,display:"flex",alignItems:"center",gap:8}}><span style={{flex:1,fontSize:13,color:C.red,lineHeight:1.45}}>{err}</span><button onClick={function(){setErr(null);}} aria-label="Dismiss error" style={POP_CLOSE}>✕</button></div>:null}
     {!photos.length?
-      <div style={{background:C.card,border:"1px dashed "+C.border,borderRadius:12,padding:"24px 16px",textAlign:"center"}}>
+      <div style={{background:C.card,borderRadius:12,padding:"24px 16px",textAlign:"center"}}>
         <div style={{marginBottom:8,opacity:0.75,display:"flex",justifyContent:"center"}}><ActionIcon name="camera" size={24} color={C.textMuted}/></div>
         <div style={{fontSize:12,fontWeight:700,color:C.label,marginBottom:4}}>{topoCopy.head}</div>
         <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:12}}>{topoCopy.body}</div>
