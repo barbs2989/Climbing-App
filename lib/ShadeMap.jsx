@@ -1,5 +1,6 @@
 // SHADE MAP — the crag on a map, with the shadow the TERRAIN casts at any time of the chosen day.
-// A slider runs sunrise to sunset; the shadow is redrawn from the terrain heights for the sun at
+// A slider runs the WHOLE day, midnight to midnight at the crag (owner, 2026-12-25: it stopped at sunset, 4:39 PM in
+// December, and read as cut short), with sunrise and sunset marked on it; the shadow is redrawn from the terrain heights for the sun at
 // that minute (lib/terrainShade.js). It answers the question the score cannot for the 99% of crags
 // with no wall direction on file: is this canyon, this side of the ridge, in sun or shade, and when.
 // It is geometry under a clear sky, and the card says so; it is not scored.
@@ -8,7 +9,7 @@
 // not worth fetching for a climber who never scrolls down to it.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadLeaflet, applyBaseLayer, tipText, BaseLayerToggle } from "./mapKit";
-import { sunPosition } from "./conditionsScore.js";
+import { sunPosition, localDayStart } from "./conditionsScore.js";
 import { shadeGrid, decodeTerrarium, shadeMask, pointShaded, pinSunSpans, terrainCredits, gridPx, steepMask, STEEP_DEG, highestNear, SUMMIT_SNAP_M, TERRAIN_TILE_URL } from "./terrainShade.js";
 
 const STEP = 10 * 60e3;
@@ -63,13 +64,22 @@ export function loadTerrain(grid) {
    gets its one unlabelled pin ("the pin"); an alpine route passes its own summit, base and camp, and
    the block of terrain is centred on (lat, lng), the climb. `steep` offers the STEEP SLOPES IN SUN
    overlay (routes with snow or ice); `place` names what the terrain surrounds, for the failure line. */
-/** @param {{lat: number, lng: number, rise: number, set: number, at0: number, dayKey: string, clock: (utc: number) => string, C: Record<string, string>, pins?: {key: string, label: string|null, lat: number, lng: number}[]|null, steep?: boolean, place?: string}} props */
-export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, pins, steep, place }) {
+/* `local` (utc ms -> {date, hr, min} at the crag) is what finds the day's two midnights; without it the slider
+   falls back to sunrise..sunset. */
+/** @param {{lat: number, lng: number, rise: number, set: number, at0: number, dayKey: string, clock: (utc: number) => string, local?: (utc: number) => {date: string, hr: number, min: number}, C: Record<string, string>, pins?: {key: string, label: string|null, lat: number, lng: number}[]|null, steep?: boolean, place?: string}} props */
+export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, local, C, pins, steep, place }) {
+  // The slider's ends: this day's midnight and the next one's (23, 24 or 25 hours apart).
+  const span = useMemo(function () {
+    if (!local || !/^\d{4}-\d{2}-\d{2}$/.test(dayKey || "")) return [rise, set];
+    const a = localDayStart(local, dayKey, rise), b = localDayStart(local, new Date(Date.parse(dayKey + "T00:00:00Z") + 864e5).toISOString().slice(0, 10), a + 864e5);
+    return a <= rise && b >= set && b - a <= 26 * 3600e3 ? [a, b] : [rise, set];
+  }, [dayKey, rise, set]); // eslint-disable-line react-hooks/exhaustive-deps -- local is a per-render closure over the forecast's zone; the day and its sunrise identify the window
+  const from = span[0], to = span[1];
   const grid = useMemo(function () { return shadeGrid(lat, lng); }, [lat, lng]);
   const named = !!(pins && pins.length);
   const pts = named ? pins : [{ key: "pin", label: null, lat: lat, lng: lng }];
   const ptsKey = pts.map(function (p) { return p.key + ":" + p.lat + "," + p.lng; }).join("|");
-  const snap = function (u) { return Math.max(rise, Math.min(set, rise + Math.round((u - rise) / STEP) * STEP)); };
+  const snap = function (u) { return Math.max(from, Math.min(to, from + Math.round((u - from) / STEP) * STEP)); };
   const [t, setT] = useState(function () { return snap(at0); });
   const [seen, setSeen] = useState(false);
   const [terr, setTerr] = useState(null);
@@ -80,7 +90,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
   const [steepOn, setSteepOn] = useState(!!steep);
   const boxRef = useRef(null), mapDiv = useRef(null), mapRef = useRef(null), tileRef = useRef(null), cvRef = useRef(null), imgRef = useRef(null), maskRef = useRef(null), rafRef = useRef(0), creditRef = useRef([]);
 
-  useEffect(function () { setT(snap(at0)); }, [dayKey, rise, set]); // eslint-disable-line react-hooks/exhaustive-deps -- snap is a per-render closure over rise/set; reset the time only when the day or window changes, not when at0 drifts
+  useEffect(function () { setT(snap(at0)); }, [dayKey, from, to]); // eslint-disable-line react-hooks/exhaustive-deps -- snap is a per-render closure over from/to; reset the time only when the day or window changes, not when at0 drifts
   useEffect(function () {
     if (seen || !boxRef.current) return;
     if (typeof IntersectionObserver !== "function") { setSeen(true); return; }
@@ -202,8 +212,9 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
     </div>
     {sun.alt > 0 || pinLine ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginTop: 3 }}>{(sun.alt > 0 ? sunLine : "") + (sun.alt > 0 ? pinLine : pinLine.replace(/^ · /, ""))}</div> : null}
     <div style={{ marginTop: 8 }}>
-      <input type="range" min={rise} max={set} step={STEP} value={t} onChange={function (e) { setT(+e.target.value); }} aria-label="Time of day for the shade" aria-valuetext={clock(t) + (readouts.length ? ", " + readouts.map(function (r) { return r.text; }).join(", ") : "")} style={{ width: "100%", accentColor: C.yellow, margin: 0 }} />
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: C.textMuted, marginTop: 2 }}><span>{"Sunrise " + clock(rise)}</span><span>{"Sunset " + clock(set)}</span></div>
+      <input type="range" min={from} max={to} step={STEP} value={t} onChange={function (e) { setT(+e.target.value); }} aria-label="Time of day for the shade" aria-valuetext={clock(t) + (readouts.length ? ", " + readouts.map(function (r) { return r.text; }).join(", ") : "")} style={{ width: "100%", accentColor: C.yellow, margin: 0 }} />
+      {to > set || from < rise ? <div aria-hidden="true" data-shade-daybar="1" style={{ position: "relative", height: 6, margin: "4px 8px 0", borderRadius: 3, background: C.surface, border: "1px solid " + C.border, overflow: "hidden" }}><div style={{ position: "absolute", top: 0, bottom: 0, left: ((rise - from) / (to - from) * 100) + "%", width: ((set - rise) / (to - from) * 100) + "%", background: C.yellow }} /></div> : null}
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0 8px", fontSize: 11, color: C.textMuted, marginTop: 4 }}>{to > set || from < rise ? <span>{clock(from)}</span> : null}<span>{"Sunrise " + clock(rise)}</span><span>{"Sunset " + clock(set)}</span>{to > set || from < rise ? <span>{clock(to)}</span> : null}</div>
     </div>
     {spanEl}
   </div>;

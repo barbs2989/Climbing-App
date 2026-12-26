@@ -1,0 +1,215 @@
+[
+ {
+  "area_id": "co_apache_peak",
+  "peak": "Apache Peak",
+  "path": "usa.colorado.co_indian_peaks.co_apache_peak",
+  "lat": 40.0583,
+  "lng": -105.651,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Queen's Way",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_apache_peak_queen_s_way",
+    "name": "Queen's Way",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Brainard Lake area start at the Long Lake trailhead and follow the Pawnee Pass trail past Long Lake to Lake Isabelle, then continue west along the Isabelle Glacier trail to the tarn below Navajo, Apache and Shoshoni peaks. The road to the Long Lake trailhead is seasonal and can add miles on foot in spring. Cross the Isabelle Glacier to its southwest corner, where the route climbs a steep snow ramp to a saddle below the summit. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_apache_peak_the_king",
+    "name": "The King",
+    "discipline": "alpine",
+    "grade": "5.1",
+    "pitches": 1,
+    "length_m": 91,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_bishop_s_scepter",
+    "name": "Bishop's Scepter",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 18,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_black_knight",
+    "name": "Black Knight",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": 2,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_kasparov_traverse",
+    "name": "Kasparov Traverse",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_northwest_face_5",
+    "name": "Northwest Face",
+    "discipline": "ice",
+    "grade": "5.7",
+    "pitches": 10,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_rook_s_pawn",
+    "name": "Rook's Pawn",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 6,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_bishop",
+    "name": "The Bishop",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": 24,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_courier",
+    "name": "The Courier",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 24,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_jester",
+    "name": "The Jester",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_queen",
+    "name": "The Queen",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_rook",
+    "name": "The Rook",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 18,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_sage",
+    "name": "The Sage",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

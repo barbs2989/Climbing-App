@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { C, SL, routePlace } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
-import { BTN_PRIMARY } from "../../lib/buttonStyles.js";
+import { BTN_MAIN } from "../../lib/buttonStyles.js";
 import ClimbNameSearch from "./ClimbNameSearch.tsx";
 import AreaPlacePicker, { crewAreaRefusal, type CrewArea } from "./AreaPlacePicker.tsx";
 
@@ -116,20 +116,20 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed in Crews › Find. You approve each request."]] as const).map(([v, label, sub]) => {
             const on = invitesOnly === v;
-            return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 14, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
+            return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? "transparent" : C.card, border: "1px solid " + (on ? C.brand : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 14, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
           })}
         </div>
       </div> : null}
 
       {modes.length ? <div>
         <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.15, fontWeight: 600, color: C.text, letterSpacing: 0.7, textTransform: "uppercase", marginBottom: 12 }}>Search by</div>
-        <div role="group" aria-label="Create a crew by" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>{modes.map(x => <button key={x[0]} type="button" onClick={() => setBy(x[0])} aria-current={by === x[0] ? "true" : undefined} style={{ padding: "8px 8px", borderRadius: 8, border: "1px solid " + (by === x[0] ? C.blue : C.border), background: by === x[0] ? C.blueBg : C.surface, color: by === x[0] ? C.onSolid : C.textSub, cursor: "pointer", fontSize: 13, fontWeight: 600 }}>{x[1]}</button>)}</div>
+        <div role="group" aria-label="Create a crew by" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>{modes.map(x => <button key={x[0]} type="button" onClick={() => setBy(x[0])} aria-current={by === x[0] ? "true" : undefined} style={{ padding: "8px 8px", borderRadius: 8, border: "1px solid " + (by === x[0] ? C.brand : C.border), background: by === x[0] ? "transparent" : C.surface, color: by === x[0] ? C.text : C.textSub, cursor: "pointer", fontSize: 13, fontWeight: 600 }}>{x[1]}</button>)}</div>
       </div> : null}
 
       {by === "area" && onArea ? <div>
         <SL>Where you’re meeting</SL>
         <AreaPlacePicker value={area} onChange={setArea} />
-        <button type="button" disabled={!area || !!areaNo} onClick={() => { if (area && !areaNo) onArea(area); }} style={{ ...BTN_PRIMARY(C), width: "100%", minHeight: 44, marginTop: 12, opacity: area && !areaNo ? 1 : 0.5, cursor: area && !areaNo ? "pointer" : "default" }}>{area && !areaNo ? "Next: a session at " + area.name : "Pick a crag, canyon or range"}</button>
+        <button type="button" disabled={!area || !!areaNo} onClick={() => { if (area && !areaNo) onArea(area); }} style={{ ...BTN_MAIN(C), width: "100%", minHeight: 44, marginTop: 12, opacity: area && !areaNo ? 1 : 0.5, cursor: area && !areaNo ? "pointer" : "default" }}>{area && !areaNo ? "Next: a session at " + area.name : "Pick a crag, canyon or range"}</button>
       </div> : <>
         <div style={{ marginBottom: findClimbs ? 16 : 0 }}><SavedClimbList picks={picks} formedIds={formedIds} onRoute={pickRoute} heading={listHeading} intro={listIntro} /></div>
         {findClimbs ? <div>

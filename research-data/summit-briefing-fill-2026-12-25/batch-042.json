@@ -1,0 +1,115 @@
+{
+ "or_mt_jefferson_southwest_ridge": {
+  "area": "or_mt_jefferson",
+  "set": {
+   "gain_ft": 7400,
+   "dist_km": 11.1
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7400,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,400 ft vertical gain"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7400' of elevation gain roundtrip, Southwest Ridge, Pamelia Lake Trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.1,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.8 mi out and back from Pamelia Lake Trailhead, so 6.9 mi = 11.10 km one way"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~15 miles roundtrip, so 7.5 mi = 12.07 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-jefferson",
+    "https://www.summitpost.org/mount-jefferson/150576"
+   ],
+   "confidence": "high",
+   "notes": "Pamelia Lake trailhead, as our page. Distances differ 8.7%; FKT figure (this exact line) stored."
+  }
+ },
+ "or_south_ridge_2": {
+  "area": "or_mt_jefferson",
+  "set": {
+   "gain_ft": 7800,
+   "dist_km": 18.51
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/south-ridge/155790",
+      "retrieved_at": "2026-12-25",
+      "fact": "Vertical gain ~7,800'"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7800' of elevation gain roundtrip, South Ridge"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 18.51,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/south-ridge/155790",
+      "retrieved_at": "2026-12-25",
+      "fact": "~23 miles roundtrip, so 11.5 mi = 18.51 km one way"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~23 miles roundtrip from the Pamelia Lake Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/south-ridge/155790",
+    "https://www.summitpost.org/mount-jefferson/150576"
+   ],
+   "confidence": "medium",
+   "notes": "Pamelia Lake trailhead (our page names none). Both pages are SummitPost, one publisher. Mountain Project lists 4500 ft for this route, which looks like route length, not trailhead gain."
+  }
+ },
+ "_skipped": {
+  "or_center_ridge": "No summit figures: Mountain Project page gives none; only an attempt report (12 mi, 6,750 ft to 9,700 ft). Our page leaves the trailhead open (Pamelia or Woodpecker Ridge).",
+  "or_jefferson_park_glacier": "dist_km: SummitPost ~15 mi is not marked one-way or round trip; its '5 miles' and club camp distances stop short of the climb.",
+  "or_mt_jefferson_north_ridge": "Mountain Project gives only 2000 ft from a Jefferson Park camp; no trailhead figures.",
+  "or_mt_jefferson_whitewater_glacier": "dist_km: Willhite 8.5 mi and SummitPost ~19 mi are not marked one-way or round trip, and do not clearly agree.",
+  "or_north_milk_creek_glacier": "Mountain Project gives no trailhead distance or gain and leaves the trailhead open."
+ }
+}

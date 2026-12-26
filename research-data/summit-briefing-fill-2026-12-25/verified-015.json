@@ -1,0 +1,30 @@
+{
+ "wa_cashmere_mountain_se_route": {
+  "area": "wa_cashmere_mountain",
+  "set": {
+   "gain_ft": 5200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/se-route/990512",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 5,200 feet of gain, Eightmile Lake trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/se-route/990512"
+   ],
+   "confidence": "medium",
+   "notes": "Eightmile Lake trailhead. Consistent with 8,501 ft summit minus 3,280 ft trailhead (SummitPost mountain page)."
+  }
+ }
+}

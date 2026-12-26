@@ -1,0 +1,199 @@
+{
+  "wy_owen_spalding": {
+    "area": "wy_grand_teton",
+    "set": {
+      "dist_km": 11.91
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 11.91,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7.4 mi to the 13,775 ft summit = 11.91 km"
+          },
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7 miles trailhead to summit = 11.27 km"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://www.theoutbound.com/wyoming/rock-climbing/summit-the-grand-teton-via-the-owen-spalding-route"
+      ],
+      "confidence": "medium",
+      "notes": "Lupine Meadows. The Outbound prints 16.3 miles round trip (8.15 mi one way), more than 10% above the others.",
+      "doubtful": [
+        "dist_km"
+      ]
+    }
+  },
+  "wy_pownall_gilkey": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 7000,
+      "dist_km": 11.59
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+          },
+          {
+            "url": "https://www.summitpost.org/pownall-gilkey/162574",
+            "retrieved_at": "2026-12-25",
+            "fact": "approach same as Owen-Spalding to the Upper Saddle"
+          }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 11.59,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "Upper Saddle 7.2 mi = 11.59 km (approach to base)"
+          },
+          {
+            "url": "https://www.summitpost.org/pownall-gilkey/162574",
+            "retrieved_at": "2026-12-25",
+            "fact": "approach same as Owen-Spalding to the Upper Saddle"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://www.summitpost.org/pownall-gilkey/162574"
+      ],
+      "confidence": "medium",
+      "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Distance is approach to the Upper Saddle, taken from the Owen-Spalding page.",
+      "doubtful": [
+        "gain_ft",
+        "dist_km"
+      ]
+    }
+  },
+  "wy_the_grand_traverse": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 12000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 12000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://fastestknowntime.com/route/grand-traverse-wy",
+            "retrieved_at": "2026-12-25",
+            "fact": "cumulative elevation gain is about 12,000'; starts and finishes at Lupine Meadows"
+          },
+          {
+            "url": "https://mountainproject.com/route/106565238/the-grand-traverse?print=1",
+            "retrieved_at": "2026-12-25",
+            "fact": "12,000 ft; park at Lupine Meadows"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://fastestknowntime.com/route/grand-traverse-wy",
+        "https://mountainproject.com/route/106565238/the-grand-traverse?print=1"
+      ],
+      "confidence": "medium",
+      "notes": "Lupine Meadows. Cumulative gain of the whole traverse over several summits; no one-way distance (about 14 mi is the whole outing).",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "wy_underhill_ridge_original_direct": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 7000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/106526616/underhill-ridge-originaldirect",
+            "retrieved_at": "2026-12-25",
+            "fact": "from the Lower Saddle via Black Dike; continues to the summit"
+          },
+          {
+            "url": "https://mountainproject.com/area/105803123/grand-teton",
+            "retrieved_at": "2026-12-25",
+            "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://www.mountainproject.com/route/106526616/underhill-ridge-originaldirect",
+        "https://mountainproject.com/area/105803123/grand-teton"
+      ],
+      "confidence": "low",
+      "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page; a Teepe Glacier approach also exists. No distance to the base published.",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_north_ridge_4": "Several approaches (including Cascade Canyon); Mountain Project and SummitPost route pages give no trailhead distance or gain.",
+    "wy_north_side_lowlight_tour_path_of_least_resistance": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_perception_traverse": "20 m traverse; no published distance or gain found.",
+    "wy_psudo_emerson_chimney": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_simpleton_pillar": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_stettner_couloir": "SummitPost route page gives no distance or gain to the base or top; couloir does not itself end on the summit.",
+    "wy_west_face_of_the_exum_ridge": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_wittich_crack": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed)."
+  }
+}

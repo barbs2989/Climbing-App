@@ -1,0 +1,216 @@
+[
+ {
+  "area_id": "wa_jack_mountain",
+  "peak": "Jack Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_jack_mountain",
+  "lat": 48.77284,
+  "lng": -120.95637,
+  "summit_ft": 9069,
+  "siblings_with_figures": [
+   {
+    "name": "Nohokomeen Glacier and Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 24.14,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Northeast Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": null,
+    "gain_ft": 4501
+   },
+   {
+    "name": "South Face / Southeast Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 18.51,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Southeast Ridge (Direct)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 17,
+    "gain_ft": 11450
+   },
+   {
+    "name": "Southwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 9.66,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_jack_mountain_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 9075,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Access is from the south, through the Jerry Lakes basin. From the Canyon Creek Trailhead (~1,900 ft, SR 20 near MP 141), ford Canyon Creek and take the McMillan Park-Jackita Ridge Trail #738 to the Crater Mountain trail, continue past Crater Lake, then leave the trail between about 6,400 and 6,700 ft for a saddle at about 7,200 ft. From the saddle, cross the Jerry Glacier and drop into the Jerry Lakes basin, where nearly everyone camps; the route starts low on the glacier on the east side of the mountain, several hundred feet down into the next basin north. Most parties on Jack take three to four days for any route. No turn-by-turn approach exists for the East Ridge itself, so study satellit",
+    "our_trailhead": "Canyon Creek Trailhead"
+   },
+   {
+    "id": "wa_jack_mountain_north_ridge",
+    "name": "North Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 9075,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "No turn-by-turn approach is published. The north flank of Jack Mountain is reached from the Ross Lake East Bank Trail, which begins at the East Bank Trailhead on SR 20 near milepost 138 (~1,800 ft); Ross Lake Resort's water taxi will also drop parties at points along the eastern shore, which shortens the trail walking considerably. Devils Creek is the main north-side drainage and the East Bank Trail crosses it. From wherever you leave the trail, expect a steep, brushy, cliff-banded climb through timber to reach open ground and the base of the ridge — on the Nohokomeen side, the same belt of terrain has cliff bands starting around 3,200 ft, threaded on game trails to reach snow near 4,800-5,0",
+    "our_trailhead": "East Bank Trailhead (SR-20 near milepost 138)"
+   },
+   {
+    "id": "wa_jack_mountain_northeast_glacier",
+    "name": "Northeast Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 9075,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Canyon Creek Trailhead on SR 20 near milepost 141 (about 1,900 ft), ford Canyon Creek - there is no bridge, and the creek runs high and hazardous into midsummer - and climb the switchbacks of Jackita Ridge Trail #738 to the Crater Lake junction. Continue up the Crater Mountain trail to about 6,700 ft, then leave it on a rising traverse to the pass near 7,000 ft between Crater Mountain's main summit and its east summit. Descend steep snow and the crevassed Jerry Glacier toward Jerry Lakes and work around to a camp near 6,000 ft on the east side of Jack. From camp, climb to the serrated rock col east of the Southeast Ridge and drop about 250 ft on its far side onto the Northeast Glaci",
+    "our_trailhead": "Canyon Creek Trailhead (SR-20 near milepost 141)"
+   },
+   {
+    "id": "wa_jack_mountain_southwest_ridge",
+    "name": "Southwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 9075,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Panther Creek / East Bank trailhead on SR 20 near milepost 138 (~1,800 ft), 18.5 miles east of Newhalem. Follow the East Bank Trail 2.4 miles west to a multi-way junction, then take the rightmost branch — the old Little Jack Trail, built by the Forest Service in the early 1900s for pack-animal grazing on the mountain's meadows. This climbs steadily to Little Jack at 6.0 miles from the car, gaining roughly 4,800 ft from the junction to the 6,745 ft summit. From Little Jack, continue northeast along the ridge crest to the notch, where the southwest ridge of Jack Mountain proper rises directly ahead; stay on the crest (the standard route instead traverses east from here to the South",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_johnson",
+  "peak": "Mount Johnson",
+  "path": "usa.washington.wa_olympics.wa_olympic_np.wa_north_central_olympics.wa_mount_johnson",
+  "lat": 47.832625,
+  "lng": -123.237265,
+  "summit_ft": 7680,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Route",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 15.45,
+    "gain_ft": 5180
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_johnson_deception_chimney",
+    "name": "Deception Chimney",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_johnson_northwest_face",
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_johnson_rumble_gully",
+    "name": "Rumble Gully",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_johnson_south_terrace_route",
+    "name": "South Terrace Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_johnson_southwest_route",
+    "name": "Southwest Route",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_johnson_staircase_route",
+    "name": "Staircase Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Long, remote approach through the Daniel J. Evans Wilderness.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

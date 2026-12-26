@@ -1,0 +1,55 @@
+{
+ "ca_split_mountain_north_slope": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500,
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip, so 7 mi one way = 11.27 km"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://shedreamsofalpine.com/blog/split-mountain-hike"
+   ],
+   "confidence": "medium",
+   "notes": "Red Lake Trailhead. SummitPost 1021002 and shedreamsofalpine use identical wording, counted as one publisher. theoutbound prints 19.7 mi / 9274 ft with no trailhead; not used."
+  }
+ }
+}

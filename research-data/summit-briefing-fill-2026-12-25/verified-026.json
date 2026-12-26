@@ -1,0 +1,64 @@
+{
+ "co_arapaho_peaks_traverse": {
+  "area": "co_indian_peaks_traverses",
+  "set": {
+   "gain_ft": 3650
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3650,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11788",
+      "retrieved_at": "2026-12-25",
+      "fact": "3650 ft gain/loss, ~9.5 miles round trip"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet, 10.4 miles out-and-back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11788",
+    "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse"
+   ],
+   "confidence": "high",
+   "notes": "Fourth of July Trailhead, both Arapaho summits, out and back."
+  }
+ },
+ "co_audubon_arapaho_traverse": {
+  "area": "co_indian_peaks_traverses",
+  "set": {
+   "gain_ft": 8500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 8500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 17 miles with 8,500' elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse"
+   ],
+   "confidence": "medium",
+   "notes": "Whole traverse, Mitchell Lake TH to 4th of July TH. dist_km not set: 17 mi is trailhead to trailhead."
+  }
+ }
+}

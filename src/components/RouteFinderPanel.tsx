@@ -451,7 +451,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
           applied "the list of climbs on the screen isn't large enough as the top parts take a lot of the screen up").
           It is a choice made before the list is read, not while scrolling it; the box, Filters | Sort and the chips stay put. */}
       <div style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: 3, margin: "8px 0 0" }}>
-        {[["routes", "Routes"], ["areas", "Areas"]].map(([k, l]) => <button key={k} onClick={() => setMode(k)} aria-pressed={mode === k} style={{ flex: 1, padding: "8px 0", border: "none", borderRadius: 8, background: mode === k ? C.blueBg : "transparent", boxShadow: mode === k ? "inset 0 0 0 1px " + C.blue : "none", color: mode === k ? C.onSolid : C.textSub, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>{l}</button>)}
+        {[["routes", "Routes"], ["areas", "Areas"]].map(([k, l]) => <button key={k} onClick={() => setMode(k)} aria-pressed={mode === k} style={{ flex: 1, padding: "8px 0", border: "none", borderRadius: 8, background: mode === k ? "transparent" : "transparent", boxShadow: mode === k ? "inset 0 0 0 1px " + C.blue : "none", color: mode === k ? C.text : C.textSub, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>{l}</button>)}
       </div>
       {/* THE SEARCH BAR STAYS PUT (owner, 2026-10-21: "keep the search for areas and routes bar sticky
           to the top of the page"): the box, Filters | Sort and the applied chips pin under the
@@ -576,7 +576,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
     elevation and Prominence, which on one area's own list would keep every climb or none. */
 export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabel, discOptions, onePlace, uElevN, uElevUnit, C }: { title: string; df: RouteFinderPanelFilters; setDf: (fn: (d: RouteFinderPanelFilters) => RouteFinderPanelFilters) => void; onClose: () => void; onApply: () => void; showLabel: string; discOptions?: string[] | null; onePlace?: boolean; uElevN: RouteFinderPanelProps["uElevN"]; uElevUnit: RouteFinderPanelProps["uElevUnit"]; C: typeof Palette }) {
   const metric = isMetric(uElevUnit), eU = uElevUnit(), dU = metric ? "km" : "mi";
-  const chip = (label: string, on: boolean, fn: () => void) => <button key={label} onClick={fn} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{label}</button>;
+  const chip = (label: string, on: boolean, fn: () => void) => <button key={label} onClick={fn} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.brand : C.border), background: on ? "transparent" : C.surface, color: on ? C.text : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{label}</button>;
   const lab = (t: string) => <SL C={C}>{t}</SL>;
   /* Portalled to <body>, and not because 300 was too low a z-index. #appscroll — the
           tab's scroll container — carries `animation-fill-mode: both`, which makes it a

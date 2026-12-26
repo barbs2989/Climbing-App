@@ -1,0 +1,147 @@
+{
+ "co_uncompahgre_peak_south_ridge": {
+  "area": "co_uncompahgre_peak",
+  "set": {
+   "dist_km": 6.04
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.04,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=unco1",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.5 mi round trip from 4WD TH, so 3.75 mi one way"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/e3l6op4dlzw4/uncompahgre-peak-from-nellie-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.38 miles there and back, so 3.69 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=unco1",
+    "https://www.onxmaps.com/hiking/e3l6op4dlzw4/uncompahgre-peak-from-nellie-creek"
+   ],
+   "confidence": "high",
+   "notes": "Nellie Creek 4WD trailhead (11,400 ft)."
+  }
+ },
+ "co_wetterhorn_peak_east_face": {
+  "area": "co_wetterhorn_peak",
+  "set": {
+   "dist_km": 5.23,
+   "gain_ft": 3300
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=wett2",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.5 miles round trip, so 3.25 mi one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=wett2",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,300 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/east-face/194601",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 3,420 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/east-face/194601",
+    "https://www.14ers.com/route.php?route=wett2"
+   ],
+   "confidence": "high",
+   "notes": "Matterhorn Creek upper trailhead (~10,800 ft)."
+  }
+ },
+ "co_wetterhorn_peak_southeast_ridge": {
+  "area": "co_wetterhorn_peak",
+  "set": {
+   "dist_km": 5.63
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trails.colorado.gov/routes/164843",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 7 miles round trip, so 3.5 mi one way"
+     },
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/colorado/wetterhorn-peak-southeast-ridge-xdwz7p04ozl5",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.94 miles there and back, so 3.47 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trails.colorado.gov/routes/164843",
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/colorado/wetterhorn-peak-southeast-ridge-xdwz7p04ozl5"
+   ],
+   "confidence": "high",
+   "notes": "Upper Matterhorn Creek trailhead; lower parking adds about 0.7 mi each way."
+  }
+ },
+ "nm_wheeler_peak_williams_lake_trail": {
+  "area": "nm_wheeler_peak",
+  "set": {
+   "gain_ft": 2961
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2961,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gek5k0zo9/wheeler-peak-via-williams-lake",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,994 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://taosskivalley.com/wp-content/uploads/2022/08/WheelerPeakSummitTrail67.pdf",
+    "https://www.onxmaps.com/hiking/gd6gek5k0zo9/wheeler-peak-via-williams-lake"
+   ],
+   "confidence": "high",
+   "notes": "Williams Lake Trailhead."
+  }
+ }
+}

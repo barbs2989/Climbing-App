@@ -1,0 +1,265 @@
+{
+ "ca_northwest_ridge_2": {
+  "area": "ca_four_gables_peak_12_801_peak_12_808",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/115176112/northwest-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "~16 miles round trip and 7000' elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/115176112/northwest-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Gable Lakes Trail, Pine Creek. Gain is the whole car-to-car outing. Distance left out: ridge traverse, so half the round trip is not a one-way distance."
+  }
+ },
+ "ca_mount_goethe_north_central_couloir": {
+  "area": "ca_mount_goethe",
+  "set": {
+   "dist_km": 12.87
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.87,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/117621684/mount-goethe",
+      "retrieved_at": "2026-12-25",
+      "fact": "Total distance ~8 miles (= 12.87 km), North Lake trailhead to Goethe Glacier; approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117621684/mount-goethe"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead over Piute Pass, as our approach text. Approach to base. No gain found."
+  }
+ },
+ "ca_ne_ridge": {
+  "area": "ca_mount_goethe",
+  "set": {
+   "dist_km": 16.5
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 16.5,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.scaruffi.com/travel/goethe.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Mt Goethe 4043m 16.5 km (from North Lake trailhead via Alpine Col)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.scaruffi.com/travel/goethe.html"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead, Piute Pass, Alpine Col. Personal page; climber.org report names the Alpine Col line the northeast ridge. No gain found."
+  }
+ },
+ "ca_east_buttress_w_variations": {
+  "area": "ca_mt_muir",
+  "set": {
+   "gain_ft": 6600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://peaksforfreaks.blogspot.com/2017/06/mt-muir-via-east-buttress-southeast.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,600 ft gain/loss"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://peaksforfreaks.blogspot.com/2017/06/mt-muir-via-east-buttress-southeast.html"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Trip up East Buttress, down Southeast Couloir. Distance left out: only a 14.6 mi total for that loop, and 6 mi to Trail Camp (not the base)."
+  }
+ },
+ "ca_from_the_john_muir_trail": {
+  "area": "ca_mt_muir",
+  "set": {
+   "dist_km": 14.73,
+   "gain_ft": 6016
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.73,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-25",
+      "fact": "18.3 miles round trip (There and Back) from Whitney Portal, so 9.15 mi = 14.73 km one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 6016,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,016 feet"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/108315375/from-the-john-muir-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "route leaves the John Muir Trail at a cairn at 13,780 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108315375/from-the-john-muir-trail",
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal via Mt Whitney Trail and JMT; the onX line is the class 3 scramble off the JMT. Another listing (komoot, search only, not used) gives a longer distance."
+  }
+ },
+ "ca_from_trail_by_w_n_ridge": {
+  "area": "ca_mt_muir",
+  "set": {
+   "dist_km": 14.73
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.73,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-25",
+      "fact": "18.3 miles round trip (There and Back) from Whitney Portal, so 9.15 mi = 14.73 km one way"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/112047773/from-trail-by-w-n-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "route starts on the John Muir Trail at the base of the West sub-ridge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112047773/from-trail-by-w-n-ridge",
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15"
+   ],
+   "confidence": "low",
+   "notes": "Distance is the published trail route to Muir's summit; this route starts from the same trail just short of it (approach to base plus summit). Matches the sibling gain of 6016 already stored."
+  }
+ },
+ "ca_snow_creek": {
+  "area": "ca_mt_san_jacinto",
+  "set": {
+   "gain_ft": 10000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 10000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/107106623/snow-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "vertical gain of 10,000 feet"
+     },
+     {
+      "url": "https://www.snwburd.com/bob/trip_reports/san_jacinto_3.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "nearly 10,000ft of gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107106623/snow-creek",
+    "https://www.snwburd.com/bob/trip_reports/san_jacinto_3.html"
+   ],
+   "confidence": "high",
+   "notes": "Snow Creek village side, about 1,200 ft start. Lower approach crosses closed Desert Water Agency land. No one-way distance found (only 'less than 5 horizontal miles')."
+  }
+ },
+ "ca_north_ridge_6": {
+  "area": "ca_mt_tom",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111775017/north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles and 7,700 feet of elevation gain (5 mi = 8.05 km)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111775017/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Pine Creek Road start. FKT page gives 10 mi without saying round trip; consistent with 5 mi one way but not counted."
+  }
+ },
+ "_skipped": {
+  "ca_direct_east_face": "Mountain Project route and area pages (Horton Lakes trailhead) give no distance or gain.",
+  "ca_four_gables_peak_12_801_peak_12_808_standard_route": "No page gave a trailhead-to-summit distance; only multi-peak or camp-based figures.",
+  "ca_mount_goethe_standard_route": "No distance for this class 1 line; the one summit distance found is for the Alpine Col / NE ridge line.",
+  "ca_elderberry_canyon": "Mountain Project route and area pages give no distance or gain; SummitPost skipped after a 403.",
+  "ca_liberty_route": "Mountain Project shows only an unlabeled 4500 ft (route length); no approach distance or gain."
+ }
+}

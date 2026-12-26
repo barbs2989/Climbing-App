@@ -1,0 +1,30 @@
+{
+ "wa_mount_price_northwest_route": {
+  "area": "wa_mount_price",
+  "set": {
+   "gain_ft": 4100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-price/153442",
+      "retrieved_at": "2026-12-25",
+      "fact": "Northwest Route gain: about 4,100 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-price/153442"
+   ],
+   "confidence": "medium",
+   "notes": "Dingford Creek Trailhead, same as ours."
+  }
+ }
+}

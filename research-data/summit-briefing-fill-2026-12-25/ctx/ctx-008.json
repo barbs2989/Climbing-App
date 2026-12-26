@@ -1,0 +1,442 @@
+[
+ {
+  "area_id": "wa_hagan_mountain",
+  "peak": "Hagan Mountain",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_hagan_mountain",
+  "lat": 48.724455,
+  "lng": -121.492005,
+  "summit_ft": 7080,
+  "siblings_with_figures": [
+   {
+    "name": "South Slopes",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 15.69,
+    "gain_ft": 6600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_hagan_mountain_north_slopes_blum_lakes",
+    "name": "North Slopes via Blum Lakes",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 7080,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Baker River trailhead at the end of the Baker Lake road (about 800 ft). Walk the Baker River trail for a few minutes to the Blum Creek bridge, then take the faint, flagged climbers' path up the north side of Blum Creek. It is brushy at first, then steep forest to about 4,500 ft; traverse up and south to a talus field near 4,900 ft and cross to Lower Blum Lake, then follow the path to Upper Blum Lake (about 5,020 ft). Travel off the path is very difficult (devil's club, blueberry, brush). North Cascades National Park rules apply: a backcountry permit and camping limits.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_half_moon",
+  "peak": "Half Moon",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_kangaroo_ridge.wa_half_moon",
+  "lat": 48.50981,
+  "lng": -120.613587,
+  "summit_ft": 7960,
+  "siblings_with_figures": [
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "one_way_km": 4.43,
+    "gain_ft": 3200
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_half_moon_uncle_wehrly_s_toupee",
+    "name": "Uncle Wehrly's Toupee",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "pitches": 5,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Half Moon; verify current trail and road conditions.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_hoodoo_peak_sawtooth",
+  "peak": "Hoodoo Peak",
+  "path": "usa.washington.wa_centraleast.wa_sawtooth_chelan.wa_hoodoo_peak_sawtooth",
+  "lat": 48.251795,
+  "lng": -120.342975,
+  "summit_ft": 8475,
+  "siblings_with_figures": [
+   {
+    "name": "Raven Ridge Traverse",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 8.85,
+    "gain_ft": null
+   },
+   {
+    "name": "Standard Scramble",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.06,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_hoodoo_peak_sawtooth_raven_ridge_traverse",
+    "name": "Raven Ridge Traverse",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8475,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike the trail toward Libby Lake, then leave the trail and climb a loose talus/scree gully to gain the crest of Raven Ridge; a helmet is worthwhile given loose rock in the gully.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_ingalls_peak_east",
+  "peak": "Ingalls Peak - East Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_ingalls_peak_east",
+  "lat": 47.472505,
+  "lng": -120.943405,
+  "summit_ft": 7480,
+  "siblings_with_figures": [
+   {
+    "name": "East Peak (Southwest Face)",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": 8.05,
+    "gain_ft": 3500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_ingalls_peak_east_ne_ridge_route",
+    "name": "East Peak (Northeast Ridge to East Face)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 2,
+    "length_m": 122,
+    "high_point_ft": 7480,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Esmeralda trailhead at the end of the North Fork Teanaway road and take the Lake Ingalls trail. After about 0.4 mile the Ingalls Way junction bears right, and a second junction near 1.4 miles leads off to Longs Pass; stay on the main trail through Headlight Basin to Ingalls Pass at roughly 3 miles and 6,500 ft, about 2,500 ft of gain. Descend into the basin and traverse to Lake Ingalls, taking the higher trail for the shortest way, or the lower fork if you are camping in Headlight Basin. From the lake, head toward the east side of the peak, keeping to the right of the large couloir there. Easy ledges lead to the base of the northeast ridge.",
+    "our_trailhead": "Esmeralda Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_iron_cap_mountain",
+  "peak": "Iron Cap Mountain",
+  "path": "usa.washington.wa_centralwest.wa_stevens_pass_region.wa_iron_cap_mountain",
+  "lat": 47.554001,
+  "lng": -121.284819,
+  "summit_ft": 6347,
+  "siblings_with_figures": [
+   {
+    "name": "West Ridge / North Ridge via Chetwoot Lake",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 19.31,
+    "gain_ft": 4707
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_iron_cap_mountain_northeast_shoulder",
+    "name": "North Ridge via Northeast Shoulder",
+    "discipline": "scrambling",
+    "grade": "Class 2-3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 6347,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Reached from the Tank Lakes side of the Alpine Lakes high route, via the Foss River trails, not from Chetwoot Lake.",
+    "our_trailhead": "Necklace Valley Trailhead (East Fork Foss River)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_juno_tower",
+  "peak": "Juno Tower",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_silver_star_and_wine_spires.wa_juno_tower",
+  "lat": 48.56281,
+  "lng": -120.59725,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Clean Break",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "one_way_km": null,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_clean_break",
+    "name": "Clean Break",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "pitches": 15,
+    "length_m": 457,
+    "high_point_ft": 7940,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Park at the pullout where SR-20 crosses Silver Star Creek near milepost 171, about 8.5 miles east of Washington Pass. A good climbers' trail runs a couple of miles along the creek's east side, then crosses it and climbs talus and forest up the western edge of the valley toward Juno Tower; at about 5,000 ft a rising traverse leftward threads most of the slide alder to the foot of the east prow. The usual way down is the Burgundy Col trail to the Wine Spires pullout near milepost 166, farther west on the highway: from Burgundy Col (~7,720 ft) it drops to a basin/camp bench around 6,500 ft (good camping and a late-season spring near 6,400-6,500 ft), descends the timbered rib north of Burgundy C",
+    "our_trailhead": "Silver Star Creek pullout (SR-20, milepost 171)"
+   },
+   {
+    "id": "wa_zool_patch",
+    "name": "Zool Patch",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 107,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same approach as Clean Break: from Washington Pass, drive east on SR-20 to either the Silver Star Creek pullout (~8.5 miles) or the Wine Spires pullout (~4 miles), then hike/traverse to the east face of Juno Tower. Zool Patch starts about 150 feet left of Clean Break's start.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_kendall_peak",
+  "peak": "Kendall Peak",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_kendall_peak",
+  "lat": 47.443025,
+  "lng": -121.384905,
+  "summit_ft": 5799,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble (off the PCT)",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 7.4,
+    "gain_ft": 2800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_kendall_peak_cliff_north_face",
+    "name": "Kendall Cliff – North Face",
+    "discipline": "ice",
+    "grade": "WI3+",
+    "pitches": 2,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the PCT North Trailhead, follow the PCT toward Kendall Katwalk. At an early fork, break left onto the old, overgrown Commonwealth Creek trail and follow it until the trees open into a clearing where the cliff and ice come into view. Do not cross Commonwealth Creek — if you do, you've gone too far.",
+    "our_trailhead": "PCT North Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_kyes_peak",
+  "peak": "Kyes Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_monte_cristo_group.wa_kyes_peak",
+  "lat": 47.964655,
+  "lng": -121.333335,
+  "summit_ft": 7280,
+  "siblings_with_figures": [
+   {
+    "name": "Glaciated Scramble (Standard)",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 9.66,
+    "gain_ft": 6500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_kyes_peak_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 390,
+    "high_point_ft": 7280,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the North Fork Skykomish / Quartz Creek Trailhead at the end of FR 63 (Mt. Baker-Snoqualmie NF, Skykomish Ranger District, via Beckler Road FR 65), follow the Quartz Creek Trail about 4 miles, gaining roughly 1,450 ft, to Curry Gap (~4,000 ft) at the Bald Eagle Mountain Trail junction. From Curry Gap head west/southwest along an up-and-down ridge toward Kyes, leaving the ridge where feasible to cross the Pride Glacier west-northwest toward the cliffs below Monte Cristo Peak, reaching the northeast base of Kyes around 6,000 ft.",
+    "our_trailhead": "North Fork Skykomish Trailhead (Quartz Creek Trail #1050)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_main_peak_2",
+  "peak": "Main Peak",
+  "path": "usa.washington.wa_centralwest.wa_stevens_pass_region.wa_mount_index.wa_main_peak_2",
+  "lat": 47.77453,
+  "lng": -121.58094,
+  "summit_ft": 5991,
+  "siblings_with_figures": [
+   {
+    "name": "Hourglass Gully (Winter)",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "one_way_km": 3.3,
+    "gain_ft": 5500
+   },
+   {
+    "name": "Traverse of Mount Index",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "one_way_km": 12.87,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_traverse_of_mount_index",
+    "name": "Traverse of Mount Index",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "pitches": null,
+    "length_m": 1524,
+    "high_point_ft": 5991,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lake Serene Trailhead, follow the maintained Lake Serene Trail #1068 roughly 4 miles and about 2,000 ft of gain to the lake basin. Skirt the lake's west side across talus and boulders to its south end, then climb steep brush and a gully system (snow-covered into early summer) toward the base of the North Peak's North Face. The standard North Face Route is a long, moderate alpine rock climb (Grade III, 5.6-5.7) on featured but sometimes rotten rock with significant brush; parties typically climb it car-to-car in a very long day (12-15+ hours) or with a bivy.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mixup_peak",
+  "peak": "Mix-up Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_mixup_peak",
+  "lat": 48.4539,
+  "lng": -121.0604,
+  "summit_ft": 7440,
+  "siblings_with_figures": [
+   {
+    "name": "East Face / East Buttress",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": 10.46,
+    "gain_ft": 3800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mixup_peak_pbs_late_night_special",
+    "name": "PBS Late Night Special",
+    "discipline": "alpine",
+    "grade": "5.7 PG13",
+    "pitches": 3,
+    "length_m": 137,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Short glacier or snowfield crossing from Cascade Pass.",
+    "our_trailhead": "Cascade Pass Trailhead (Cascade River Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_ballard",
+  "peak": "Mount Ballard",
+  "path": "usa.washington.wa_okanogan.wa_pasayten.wa_mount_ballard",
+  "lat": 48.686066,
+  "lng": -120.757928,
+  "summit_ft": 8371,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 5.63,
+    "gain_ft": null
+   },
+   {
+    "name": "South Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 22.13,
+    "gain_ft": 6500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_ballard_east_face",
+    "name": "East Face",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8371,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Drive the Harts Pass road over the pass and down the Slate Creek road to the locked gate (about 3,800 ft). Walk the old South Fork Slate Creek road roughly a mile to the large bridge near 4,000 ft, then leave the road and travel south through open forest.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_berge",
+  "peak": "Mount Berge",
+  "path": "usa.washington.wa_centraleast.wa_chiwawa_ridge_dakobed.wa_mount_berge",
+  "lat": 48.10476,
+  "lng": -120.94257,
+  "summit_ft": 7948,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 19.31,
+    "gain_ft": 9200
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_berge_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 15,
+    "length_m": 610,
+    "high_point_ft": 7948,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Buck Creek/Trinity Trailhead, hike roughly 6 miles through old burn/fireweed forest on the Buck Creek Trail, ford Buck Creek, then climb Mount Cleator's east ridge through logged forest. Contour left around 5,500 ft onto a boot path through an 'alder tunnel,' then traverse slippery heather and blueberry slopes to the base of twin gendarmes marking the start of the ridge. Gain the crest via a loose gully (easy to mid-5th class) right of the gendarmes.",
+    "our_trailhead": "Trinity Trailhead (Buck Creek)"
+   }
+  ]
+ }
+]

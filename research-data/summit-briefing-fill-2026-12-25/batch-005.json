@@ -1,0 +1,270 @@
+{
+ "co_uncompahgre_peak_matterhorn_creek": {
+  "area": "co_uncompahgre_peak",
+  "set": {
+   "dist_km": 10.66,
+   "gain_ft": 4460
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.66,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.25 miles there and back, so 6.625 mi one way"
+     },
+     {
+      "url": "https://14ers.com/forum/viewtopic.php?p=536953",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.7 miles to the summit from Matterhorn Creek"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4460,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,460 feet of gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://14ers.com/forum/viewtopic.php?p=536953",
+    "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek"
+   ],
+   "confidence": "medium",
+   "notes": "Matterhorn Creek trailhead (~10,700 ft). onX description also says about 14.5 mi round trip, unlike its listed 13.25. Forum post on 14ers.com quotes Roach 15.5 mi / 4905 ft from the lower 2WD lot (not used)."
+  }
+ },
+ "co_uncompahgre_peak_south_ridge": {
+  "area": "co_uncompahgre_peak",
+  "set": {
+   "dist_km": 6.04
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.04,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=unco1",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.5 mi round trip from 4WD TH, so 3.75 mi one way"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/e3l6op4dlzw4/uncompahgre-peak-from-nellie-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.38 miles there and back, so 3.69 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=unco1",
+    "https://www.onxmaps.com/hiking/e3l6op4dlzw4/uncompahgre-peak-from-nellie-creek"
+   ],
+   "confidence": "high",
+   "notes": "Nellie Creek 4WD trailhead (11,400 ft)."
+  }
+ },
+ "co_wetterhorn_peak_east_face": {
+  "area": "co_wetterhorn_peak",
+  "set": {
+   "dist_km": 5.23,
+   "gain_ft": 3300
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=wett2",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.5 miles round trip, so 3.25 mi one way"
+     },
+     {
+      "url": "https://summitpost.org/east-face/194601",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 6.5 miles round trip, so 3.25 mi one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=wett2",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,300 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/east-face/194601",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 3,420 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/east-face/194601",
+    "https://www.14ers.com/route.php?route=wett2"
+   ],
+   "confidence": "high",
+   "notes": "Matterhorn Creek upper trailhead (~10,800 ft)."
+  }
+ },
+ "co_wetterhorn_peak_southeast_ridge": {
+  "area": "co_wetterhorn_peak",
+  "set": {
+   "dist_km": 5.63
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trails.colorado.gov/routes/164843",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 7 miles round trip, so 3.5 mi one way"
+     },
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/colorado/wetterhorn-peak-southeast-ridge-xdwz7p04ozl5",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.94 miles there and back, so 3.47 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trails.colorado.gov/routes/164843",
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/colorado/wetterhorn-peak-southeast-ridge-xdwz7p04ozl5"
+   ],
+   "confidence": "high",
+   "notes": "Upper Matterhorn Creek trailhead; lower parking adds about 0.7 mi each way."
+  }
+ },
+ "nm_wheeler_peak_williams_lake_trail": {
+  "area": "nm_wheeler_peak",
+  "set": {
+   "gain_ft": 2961
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2961,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://taosskivalley.com/wp-content/uploads/2022/08/WheelerPeakSummitTrail67.pdf",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,961 feet from Williams Lake Trailhead"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gek5k0zo9/wheeler-peak-via-williams-lake",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,994 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://taosskivalley.com/wp-content/uploads/2022/08/WheelerPeakSummitTrail67.pdf",
+    "https://www.onxmaps.com/hiking/gd6gek5k0zo9/wheeler-peak-via-williams-lake"
+   ],
+   "confidence": "high",
+   "notes": "Williams Lake Trailhead."
+  }
+ },
+ "nh_mount_monadnock_white_cross_trail": {
+  "area": "nh_mount_monadnock",
+  "set": {
+   "gain_ft": 1800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/white-cross-trail/167816",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain 1,800 feet (2.2 miles one way)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/white-cross-trail/167816"
+   ],
+   "confidence": "medium",
+   "notes": "Page starts at the Monadnock State Park trailhead past the toll gate; does not use the word headquarters. Figure is rounded."
+  }
+ },
+ "mt_reynolds_mountain_southwestern_talus_slope": {
+  "area": "mt_reynolds_mountain",
+  "set": {
+   "gain_ft": 2500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/southwestern-talus-slope-route/221032",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,500 feet elevation gain from Logan Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/southwestern-talus-slope-route/221032"
+   ],
+   "confidence": "medium",
+   "notes": "Logan Pass. Our row is graded 5.9+ with 762 m length, which does not match the talus scramble the source describes; worth a check. dist_km left out: page gives 5.5 miles total without saying one way or round trip."
+  }
+ },
+ "_skipped": {
+  "id_leatherman_peak_north_face_and_northeast_ridge": "dist_km: pages give 8 miles (fadgenfamily.blogspot, idahoaclimbingguide) without saying one way or round trip; a second blog's 2.25 miles is unclear.",
+  "id_leatherman_peak_west_ridge": "no out-and-back figure for this route: only third-party loops (hiiker) and a 7 mi / 4300 ft report that is for Bad Rock Peak; other reports state none.",
+  "ma_mount_greylock_appalachian_trail_from_wilburs_clearing": "no published gain for this segment (Gaia's 1,125 ft belongs to a different loop route); mass.gov returned 403.",
+  "mt_reynolds_mountain_southwestern_talus_slope (dist_km)": "5.5 miles total, basis not stated.",
+  "nh_9_mt_tom_tom_s_donut": "no page found for the climb; no walk-in distance or gain.",
+  "nh_north_slide": "no published distance or gain for the rock route (only a winter ice trip log).",
+  "nh_m_l_k_jr_memorial_route": "Mountain Project says reached after about 2.3 miles on Blueberry Ledge trail yet just below the summit, which conflicts with the 3.9 mi sibling figure; no gain."
+ }
+}

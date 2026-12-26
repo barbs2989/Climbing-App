@@ -1,0 +1,241 @@
+[
+ {
+  "area_id": "wa_silver_peak",
+  "peak": "Silver Peak",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_silver_peak",
+  "lat": 47.36151,
+  "lng": -121.46126,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard scramble route",
+    "discipline": "scrambling",
+    "grade": null,
+    "one_way_km": 4.51,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_silver_peak_north_face_ice_cold_zach_daniel_s",
+    "name": "North Face (Ice Cold Zach Daniel's)",
+    "discipline": "sport",
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 98,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Silver Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_silver_peak_northeast_route",
+    "name": "Northeast Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Silver Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_silver_peak_northwest_ridge",
+    "name": "Northwest Ridge",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Silver Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_silver_peak_south_spur",
+    "name": "South Spur",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 5605,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Take the Pacific Crest Trail to a point south of Olallie Meadow, at about 4,400 ft, and follow an unmarked side trail west for 0.6 mi to the 4,925-ft saddle between Silver and Tinkham peaks.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_silver_peak_standard_scramble_route",
+    "name": "Standard scramble route",
+    "discipline": "scrambling",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 5605,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Park along Forest Road 9070 where it meets the Pacific Crest Trail at a saddle (about 3,800 ft), roughly six miles from Hyak. Walk the PCT south for about 1.7 miles to a cairned side trail that doubles back uphill; a tarn on your left means you overshot it. The side path climbs about 0.3 mile with a few class 2-3 moves to Abiel Pass, the saddle between Tinkham and Silver peaks, where the scramble up the summit slopes begins. By late November the dirt road to the trailhead can be snow-packed and icy and suit only four-wheel-drive vehicles, so you may walk further than the summer distance.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_silver_star_mountain_okanogan",
+  "peak": "Silver Star Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_silver_star_and_wine_spires.wa_silver_star_mountain_okanogan",
+  "lat": 48.547945,
+  "lng": -120.585127,
+  "summit_ft": 8876,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": null,
+    "gain_ft": 4400
+   },
+   {
+    "name": "Silver Star Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 9.09,
+    "gain_ft": 4626
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_east_ridge_3",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 5633,
+    "high_point_ft": 8876,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start from the Cedar Creek trailhead near Mazama -- a different trailhead than the Silver Star Creek/Highway 20 pullout used for the Glacier and NE Ridge routes -- and gain the ridge near the confluence of Cedar and Early Winters Creeks, then follow the crest north and west for roughly 3.5 miles to the summit.",
+    "our_trailhead": "Cedar Creek Trailhead (Sandy Butte-Cedar Creek Road #200)"
+   },
+   {
+    "id": "wa_silver_star_ne_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8840,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same as the Silver Star Glacier route to Burgundy Col and onto the glacier (see that route for full trailhead-to-glacier detail), then trend toward the northeast side of the west summit.",
+    "our_trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)"
+   },
+   {
+    "id": "wa_silver_star_northwest_face",
+    "name": "Northwest Face",
+    "discipline": "ice",
+    "grade": "WI4+",
+    "pitches": null,
+    "length_m": 500,
+    "high_point_ft": 8840,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Access via the Burgundy Col trail, then traverse southwest to reach the base of the face.",
+    "our_trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)"
+   },
+   {
+    "id": "wa_silver_star_west_face_couloir",
+    "name": "West Face Couloir",
+    "discipline": "ice",
+    "grade": "AI2",
+    "pitches": null,
+    "length_m": 579,
+    "high_point_ft": 8840,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach via the Gato Negro descent gully on Whine Spire; 2-3 hours, snowshoes recommended in early-season snow.",
+    "our_trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_vesper_peak",
+  "peak": "Vesper Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_vesper_peak",
+  "lat": 48.012988,
+  "lng": -121.517992,
+  "summit_ft": 6214,
+  "siblings_with_figures": [
+   {
+    "name": "Fish & Whistle",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "one_way_km": 6.84,
+    "gain_ft": 4115
+   },
+   {
+    "name": "Ragged Edge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 6.84,
+    "gain_ft": 4115
+   },
+   {
+    "name": "True Grit",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 6.84,
+    "gain_ft": 4400
+   },
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 8.05,
+    "gain_ft": null
+   },
+   {
+    "name": "Standard Route (Headlee Pass)",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.44,
+    "gain_ft": 4000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_vesper_peak_north_face",
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Vesper Peak; verify current trail and road conditions.",
+    "our_trailhead": "Sunrise Mine Trailhead (Vesper Peak Trailhead)"
+   }
+  ]
+ }
+]

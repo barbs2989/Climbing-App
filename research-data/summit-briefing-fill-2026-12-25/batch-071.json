@@ -1,0 +1,99 @@
+{
+ "co_diamond_couloir": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 1.61,
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://frontrangeskimo.squarespace.com/evans/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Diamond Couloir listed; 'From Summit Lake TH: 1 mile' = 1.609 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan8",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Steep from Summit Lake TH (12,850 ft): 1,500 ft gain"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/109063752",
+      "retrieved_at": "2026-12-25",
+      "fact": "Diamond Couloir is reached from the parking lot of Summit Lake, climbing southwest from its east end"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://frontrangeskimo.squarespace.com/evans/",
+    "https://www.14ers.com/route.php?route=evan8",
+    "https://www.mountainproject.com/route/109063752"
+   ],
+   "confidence": "low",
+   "notes": "Summit Lake trailhead. The 1 mile is shared by four north face lines on the ski page; Mountain Project's area page gives 0.6 mile to the bowl below the face. Gain is borrowed from 14ers' north face route; the couloir may not finish on the summit itself.",
+   "doubtful": [
+    "dist_km",
+    "gain_ft"
+   ]
+  }
+ },
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_crystal_couloir": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 0.97
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.97,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/107098513/mt-blue-sky-formerly-mount-evans-north-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: Summit Lake Trailhead southwest 0.6 mile into the Summit Lake Bowl = 0.97 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107098513/mt-blue-sky-formerly-mount-evans-north-face"
+   ],
+   "confidence": "low",
+   "notes": "Summit Lake trailhead. Distance is to the bowl below the north face, not to the summit, and is an area figure, not this couloir's own. Other sources give 1 mile to the summit for other north face lines.",
+   "doubtful": [
+    "dist_km"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_bad_finger_couloir_the": "no page found giving a distance or gain; location on the face not established",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_black_and_white": "Black Wall: AAJ gives only a 2-3 hour walk from Guanella Pass, no distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_concrete_shoes_won_t_help_ya_in_da_river": "Mountain Project gives no distance or gain to the base (only the 7 mile road descent)",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_double_dragon_left": "no published distance or gain found",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_double_dragon_right_side": "no published distance or gain found for the cirque lines",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_far_right_dihedral_2nd_apron": "no published distance or gain found to the Second Apron",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_goldfinger_couloir": "no page found giving a distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_iration": "no published distance or gain found",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_lazy_is_as_lazy_does": "approached from the summit lot; no published distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_mount_evans_micro_goulotte": "no published distance or gain found for the cirque lines",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_crag": "approached from the summit lot; no published distance or gain"
+ }
+}

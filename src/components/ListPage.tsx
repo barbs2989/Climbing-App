@@ -43,7 +43,7 @@ export default function ListPage({ title, onClose, zIndex = 9500, search, sort, 
         <select aria-label={sort.label} value={sort.value} onChange={e => sort.onChange(e.target.value)} style={{ ...field, flex: 1, padding: "0 12px", fontSize: 13, cursor: "pointer" }}>{sort.options.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
       </label> : null}
       {filter ? <div role="group" aria-label={filter.label} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {filter.options.map(o => { const on = filter.value === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => filter.onChange(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>; })}
+        {filter.options.map(o => { const on = filter.value === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => filter.onChange(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.brand : C.border), background: on ? "transparent" : C.surface, color: on ? C.text : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>; })}
       </div> : null}
       {intro ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 12px" }}>{intro}</div> : null}
       {children}

@@ -1,0 +1,383 @@
+[
+ {
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "peak": "M&M wall (AKA \"Supercave Wall\")",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_m_m_wall_aka_supercave_wall",
+  "lat": 48.54794,
+  "lng": -120.63975,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Ellen Pea",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "one_way_km": null,
+    "gain_ft": 1900
+   },
+   {
+    "name": "The Exorcism of Mark Hanna",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 0.8,
+    "gain_ft": 1900
+   },
+   {
+    "name": "The L & H Route (Free Variation)",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": 0.8,
+    "gain_ft": 1900
+   },
+   {
+    "name": "The Tiger",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": null,
+    "gain_ft": 1900
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_ellen_pea",
+    "name": "Ellen Pea",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "pitches": 7,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns below Washington Pass. From the highway, head directly uphill (west, away from the creek) toward the talus at the base of the Supercave gully, following it up and briefly left before rejoining the gully; it takes roughly 1 hour to reach the lower ledge and about 1 hour 10 minutes to reach the upper ledge and base of the longer routes.",
+    "our_trailhead": "SR-20 pullout near milepost 166 (Washington Pass)"
+   },
+   {
+    "id": "wa_golden_age",
+    "name": "Golden Age",
+    "discipline": "trad",
+    "grade": "5.12b",
+    "pitches": 7,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike directly up the gully below the wall; after about an hour, leave it on a narrow ledge that leads back right to the start, a prominent 4–5 in left-arching corner. Alternatively, reach the base by climbing the early pitches of either The Tiger or Ellen Pea to the shared midway ledge system, then traverse left to the start; a two-bolt anchor sits on the ledge below the trees.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_the_tiger",
+    "name": "The Tiger",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "pitches": 11,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns (and a similar distance from the Washington Pass summit). From the highway, head directly uphill toward the talus at the base of the Supercave gully, following it up and briefly left before rejoining the gully; it takes roughly 1 hour to reach the lower ledge and about 1 hour 10 minutes to reach the upper ledge and base of the longer routes.",
+    "our_trailhead": "SR-20 pullout near milepost 166 (Washington Pass)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_morning_star_peak",
+  "peak": "Morning Star Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_morning_star_peak",
+  "lat": 48.003885,
+  "lng": -121.490955,
+  "summit_ft": 6020,
+  "siblings_with_figures": [
+   {
+    "name": "Beyond Redlining",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "one_way_km": 4.67,
+    "gain_ft": 3500
+   },
+   {
+    "name": "Marvin's Ear",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": 4.51,
+    "gain_ft": 3400
+   },
+   {
+    "name": "Mile High Club",
+    "discipline": "sport",
+    "grade": "5.10a",
+    "one_way_km": 4.51,
+    "gain_ft": 2700
+   },
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 4.35,
+    "gain_ft": 3670
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_morning_star_peak_not_what_you_came_here_for",
+    "name": "Not What You Came Here For",
+    "discipline": "sport",
+    "grade": "5.9",
+    "pitches": 1,
+    "length_m": 35,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Morning Star Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_hinman",
+  "peak": "Mount Hinman",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_mount_hinman",
+  "lat": 47.568595,
+  "lng": -121.214785,
+  "summit_ft": 7492,
+  "siblings_with_figures": [
+   {
+    "name": "Hinman Glacier / Standard",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 18.51,
+    "gain_ft": 6100
+   },
+   {
+    "name": "Southeast Route",
+    "discipline": "alpine",
+    "grade": null,
+    "one_way_km": 20.12,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "one_way_km": 20.12,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_hinman_east_route",
+    "name": "East Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Mount Hinman; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_hinman_southeast_route",
+    "name": "Southeast Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Necklace Valley (East Fork Foss) trailhead at the end of FR 68 and follow the East Fork Foss trail up the valley. The first five miles are gentle forest, gaining only about 600 ft, until a footlog crossing of the East Fork Foss River, then the trail climbs about 2,400 ft in three miles of steep, rooty switchbacks to Jade Lake and on up the Necklace Valley past the other lakes. Leave the valley trail at its upper end, where the hanging valley leads to La Bohn Lakes and the climb proper. Camps at the lakes or in Necklace Valley make this a two-day trip for most parties. From the end of the valley, climb the boulder gully or the waterfall route to La Bohn Gap (about 6,000 ft); the s",
+    "our_trailhead": "Necklace Valley Trailhead"
+   },
+   {
+    "id": "wa_mount_hinman_west_ridge",
+    "name": "West Ridge",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Necklace Valley (East Fork Foss) trailhead at the end of FR 68 and follow the East Fork Foss trail up the valley. The first five miles are gentle forest, gaining only about 600 ft, until a footlog crossing of the East Fork Foss River, then the trail climbs about 2,400 ft in three miles of steep, rooty switchbacks to Jade Lake and on up the Necklace Valley past the other lakes. Leave the valley trail at its upper end, where the hanging valley leads to La Bohn Lakes and the climb proper. Camps at the lakes or in Necklace Valley make this a two-day trip for most parties. From the end of the valley, hug the tree line left, following cairns up heather to the outlet of the lower La Boh",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_hinman_west_route",
+    "name": "West Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Necklace Valley Trailhead, follow the Necklace Valley Trail up the East Fork Foss River, over the river crossing and the steep climb beyond it, to the hanging valley holding La Bohn Lakes, where parties camp. From the lakes, climb the snow chute or talus to La Bohn Gap; the climb proper heads due north from the gap toward the summit.",
+    "our_trailhead": "Necklace Valley Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_washington_olympic",
+  "peak": "Mount Washington",
+  "path": "usa.washington.wa_olympics.wa_olympic_np.wa_eastern_olympics.wa_mount_washington_olympic",
+  "lat": 47.531349,
+  "lng": -123.246118,
+  "summit_ft": 6260,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble (above Lake Cushman)",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 3.22,
+    "gain_ft": 3190
+   },
+   {
+    "name": "Winter Direct",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "one_way_km": null,
+    "gain_ft": 3200
+   },
+   {
+    "name": "SE Ridge AKA Shield Wall",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": null,
+    "gain_ft": 3229
+   },
+   {
+    "name": "Washington Ellinor Traverse (Ridge)",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 12.23,
+    "gain_ft": 4250
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_washington_olympic_left_ventricle",
+    "name": "Left ventricle",
+    "discipline": "bouldering",
+    "grade": "V0",
+    "pitches": 1,
+    "length_m": 4,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Mount Washington; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_washington_olympic_winter_direct",
+    "name": "Winter Direct",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "pitches": 1,
+    "length_m": 55,
+    "high_point_ft": 6260,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Jefferson Pass trailhead at the end of FR-2419, beside the Mount Washington trailhead, and follow the drainages west/toward the mountain, mixing bushwhacking with snow travel; parties have reported getting off-route on this approach.",
+    "our_trailhead": "Jefferson Pass Trailhead (end of FR 2419)"
+   },
+   {
+    "id": "wa_se_ridge_aka_shield_wall",
+    "name": "SE Ridge AKA Shield Wall",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 13,
+    "length_m": 503,
+    "high_point_ft": 6260,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the road-end parking on Forest Road 2419 (off North Lake Cushman Road/FR-24), shared with the standard route, walk the old roadbed past the standard route's trail entrance to just beyond the Big Creek crossing (~3,100 ft); a way trail leads to the base of the southeast ridge's rock section. Follow an old roadbed across Big Creek and a climbers' trail up a rock rib, gaining roughly 1,600 ft to a bowl below the Shield Wall; a gully climbs leftward and upward to a notch at the left corner of the wall (~4,850 ft) where the technical climbing begins. In late May a steep snow slope sat between the basin and the first bolted pitch; the way trail up to that basin climbs roughly 1,600 ft and is ",
+    "our_trailhead": "FR-2419 trailhead (Big Creek, off North Lake Cushman Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sherpa_peak",
+  "peak": "Sherpa Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_sherpa_peak",
+  "lat": 47.471944,
+  "lng": -120.888889,
+  "summit_ft": 8630,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": null,
+    "gain_ft": 5000
+   },
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "one_way_km": 11.67,
+    "gain_ft": 4325
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 10.86,
+    "gain_ft": 5000
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 11.67,
+    "gain_ft": 4330
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_sherpa_balanced_rock_ne_couloir",
+    "name": "Northeast Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": null,
+    "length_m": 305,
+    "high_point_ft": 8630,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Stuart Lake Trailhead, follow the Stuart Lake Trail across the beaver meadows; at the first switchback after them, beyond the Colchuck/Stuart Lake trail fork, leave the trail to the south on an obscure, unmaintained climbers' path, crossing Stuart Lake creek on logs, to reach the base of the northeast-facing couloir below Sherpa Peak. The path is unmaintained and can be hard to follow.",
+    "our_trailhead": "Stuart Lake Trailhead (Trail #1599)"
+   },
+   {
+    "id": "wa_sherpa_peak_northeast_face",
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach the Stuart Range from the Mount Stuart area; plan for remote alpine travel.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   }
+  ]
+ }
+]

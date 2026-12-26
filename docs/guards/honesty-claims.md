@@ -1053,7 +1053,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - **Gusts print only when stronger than the wind** (after unit rounding): the model sometimes
       gives a gust below the mean wind, and "4 mph, gusts 3 mph" reads as a bug.
     - **The shade map** (`lib/ShadeMap.jsx`, arithmetic in `lib/terrainShade.js`) is the TERRAIN's
-      shadow for the sun at a slider time, sunrise to sunset of the chosen day, over the app's own
+      shadow for the sun at a slider time, MIDNIGHT TO MIDNIGHT of the chosen day at the crag (owner, 2026-12-25;
+      it ran sunrise to sunset until then and read as cut short at 4:39 PM in December: `localDayStart`, with
+      a bar under the slider marking daylight; at night the whole map is shade), over the app's own
       base layers. Heights are the open Terrain Tiles (terrarium) at zoom 14, a 4×4 block that keeps
       the pin ≥ 1.5 tiles from every edge. A SWEEP along lines away from the sun (each pixel once)
       costs ~60 ms for the 1024² grid; a ray per pixel at a low sun costs hundreds of millions of

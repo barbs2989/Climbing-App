@@ -1,0 +1,392 @@
+[
+ {
+  "area_id": "wa_north_peak",
+  "peak": "North Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak_wilderness.wa_gunsight_range_the.wa_north_peak",
+  "lat": 48.3068,
+  "lng": -120.994,
+  "summit_ft": 8160,
+  "siblings_with_figures": [
+   {
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": null,
+    "gain_ft": 9600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_north_peak_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Strenuous two-day glacier approach into the remote Gunsight Range.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_north_peak_southeast_buttress",
+    "name": "Southeast Buttress",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Strenuous two-day glacier approach into the remote Gunsight Range.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_west_face_2",
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "pitches": 6,
+    "length_m": 183,
+    "high_point_ft": 8160,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The standard approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route over Itswoot Ridge/Cub Lake and Bachelor Creek involving glacier travel and significant bushwhacking. Climbers typically budget a full day (or two) of approach before reaching the base of North Peak's granite West Face; this is an experienced-mountaineers-only objective, not a roadside crag.",
+    "our_trailhead": "Downey Creek Trailhead (Trail #768, Suiattle River Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_paisano_pinnacle",
+  "peak": "Paisano Pinnacle",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_silver_star_and_wine_spires.wa_paisano_pinnacle",
+  "lat": 48.5537,
+  "lng": -120.593,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Rampage",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": 3.46,
+    "gain_ft": 3288
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "one_way_km": 3.46,
+    "gain_ft": 3288
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_paisano_pinnacle_those_effers",
+    "name": "Those Effers",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 5,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Paisano Pinnacle; verify current trail and road conditions.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_phantom_peak",
+  "peak": "Phantom Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_phantom_peak",
+  "lat": 48.8190158,
+  "lng": -121.342631,
+  "summit_ft": 8016,
+  "siblings_with_figures": [
+   {
+    "name": "Luna Glacier",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 32.19,
+    "gain_ft": 7800
+   },
+   {
+    "name": "South Route",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 35.41,
+    "gain_ft": 1916
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": null,
+    "gain_ft": 1916
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_phantom_peak_west_ridge",
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 10,
+    "length_m": null,
+    "high_point_ft": 8016,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "An involved two-day approach: ~10 miles of trail climbing to and across Hannegan Pass, wading the Chilliwack River, traversing the scenic 5-mile Easy Ridge, soloing exposed 4th-class terrain across the 'Imperfect Impasse,' going through Perfect Pass, crossing the Challenger Glacier, and then descending and traversing steep snow, talus, and more glacier to a bivy site under Ghost Peak (Phantom Peak's neighbor immediately to the north), from which the full west ridge comes into view.",
+    "our_trailhead": "Hannegan Pass Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_primus_peak",
+  "peak": "Primus Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_primus_peak",
+  "lat": 48.5819,
+  "lng": -121.092,
+  "summit_ft": 8508,
+  "siblings_with_figures": [
+   {
+    "name": "East Slope",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 15.29,
+    "gain_ft": 7300
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 15.69,
+    "gain_ft": 7550
+   },
+   {
+    "name": "South Ridge / McAllister Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 16.09,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_primus_peak_south_ridge",
+    "name": "South Ridge / McAllister Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 8508,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Trailhead is the Eldorado Creek climbers' trailhead on Cascade River Road, roughly mile 20 out of Marblemount, at about 2,100 ft. From the parking pullout, backtrack a short distance downstream along the road to find a log or braided crossing of the North Fork Cascade River; ford/cross and pick up the unsigned but well-trodden climbers' path on the far bank, angling up through heavy timber. This boot path is steep and root-laced, gaining roughly 1,800-1,900 ft through forest before breaking out at a boulder field around 4,000 ft; follow cairns and the intermittent trail on the right side of the talus (roughly 1,000 vertical ft of boulder-hopping) up into the open meadows of Eldorado Creek/El",
+    "our_trailhead": "Eldorado Creek Trailhead (Cascade River Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_ruby_mountain",
+  "peak": "Ruby Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_ruby_mountain",
+  "lat": 48.694408,
+  "lng": -121.042952,
+  "summit_ft": 7426,
+  "siblings_with_figures": [
+   {
+    "name": "Happy Creek Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 8.85,
+    "gain_ft": null
+   },
+   {
+    "name": "Northwest Ridge Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 6.68,
+    "gain_ft": 5500
+   },
+   {
+    "name": "South Ridge Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 13.68,
+    "gain_ft": 6300
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_ruby_mountain_happy_creek",
+    "name": "Happy Creek Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 7408,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "In deep winter, park at the SR 20 closure gate (typically near the Ross Dam Trailhead) and walk/ski the closed highway to the Happy Creek area. In spring, when WSDOT has plowed several additional miles toward Happy Creek, park at the Happy Creek Nature Trail lot directly. In mid-March of a low-snow year the highway walk was part bare and the trail was snow-free up to the first meadow; skins went on near 3,300 ft, with logs, rocks and alder to dodge between about 3,000 and 4,000 ft. By late May the lower creek corridor turns into dense alder and devil's club above ~4,300 ft; continuous snow begins near 4,700 ft. A narrow break in the cliffs near 5,100 ft leads to the open upper slopes.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sharkfin_tower",
+  "peak": "Sharkfin Tower",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_boston_basin.wa_sharkfin_tower",
+  "lat": 48.4996,
+  "lng": -121.0398,
+  "summit_ft": 8120,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 8.13,
+    "gain_ft": 4932
+   },
+   {
+    "name": "Southeast Face",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "one_way_km": 8.05,
+    "gain_ft": 4870
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_sharkfin_tower_flakes_and_chimneys_south_face",
+    "name": "Flakes and Chimneys (South Face)",
+    "discipline": "alpine",
+    "grade": "5.7 Mod. Snow",
+    "pitches": 2,
+    "length_m": 70,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the Boston Basin climbers' route up to the upper basin, then cross to the west edge of the Quien Sabe Glacier at about 7,500 ft. From directly beneath the tower, climb a 30-40 degree snow gully up through the cliff band to a snow patch (about 30 degrees) at the foot of the tower.",
+    "our_trailhead": "Boston Basin climbers' trailhead (Cascade River Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_snoqualmie_mountain_climbs",
+  "peak": "Snoqualmie Mountain Routes",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_snoqualmie_mountain.wa_snoqualmie_mountain_climbs",
+  "lat": 47.4588854,
+  "lng": -121.4164703,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Route (Southwest Slopes)",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 3.06,
+    "gain_ft": 3105
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_snoqualmie_mountain_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Alpental / Snow Lake Trailhead (I-90 Exit 52), take the Snow Lake trail, then branch north onto the climbers trail; the south side of the mountain is roughly 2 miles in.",
+    "our_trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)"
+   },
+   {
+    "id": "wa_snoqualmie_mountain_west_ridge",
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Alpental / Snow Lake Trailhead (I-90 Exit 52), take the Snow Lake trail, then branch north onto the climbers trail; the south side of the mountain is roughly 2 miles in.",
+    "our_trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sperry_peak",
+  "peak": "Sperry Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_sperry_peak",
+  "lat": 48.015975,
+  "lng": -121.502475,
+  "summit_ft": 6120,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.44,
+    "gain_ft": 3700
+   },
+   {
+    "name": "Upper South Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 5.15,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_sperry_peak_east_face",
+    "name": "East Face (2002)",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": 9,
+    "length_m": 488,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "When below the east face, work your way up brushy ground and easy rock to a conspicuous slab sitting to the left of the little pocket glacier on that east face.",
+    "our_trailhead": "Sunrise Mine Trailhead"
+   },
+   {
+    "id": "wa_sperry_peak_upper_south_ridge",
+    "name": "Upper South Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach to Headlee Pass as for the standard route (see that route's approach). Cross the talus toward Vesper/Elan Lake, and follow the first ramp that angles upward to the right, which brings you to the foot of the South Ridge.",
+    "our_trailhead": "Sunrise Mine Trailhead"
+   }
+  ]
+ }
+]

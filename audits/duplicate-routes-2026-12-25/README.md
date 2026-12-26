@@ -7,7 +7,9 @@ Asked by the owner about Austera Peak. How pairs were found and what settles one
 - `merge-*.json`: the same pairs as steps for `scripts/pipeline/merge-or-delete.mjs`, less the first 516, which
   an earlier script merged (`records/undo/merge-duplicate-routes-2026-12-25.json`).
 - `merge-empty-walls.json`: walls left with no climbs, folded into the wall that replaced them.
-- `held*.json`: pairs NOT merged, and why.
+- `merge-last-held.json`: the 82 pairs first held back, settled from the live pages: 34 were one climb (merged, with four
+  leftover walls folded in). `after-last-held.json`: names set after it. `settled-separate.json`: the other 48 are two climbs,
+  each with its own page (both page ids listed).
 - `evidence-of-dropped-rows.json`: research records that went with the first 516.
 - `merge-conflicts.json`: 11 pairs where both rows held a research record for one field; `scripts/oneoff/evidence-conflicts-before-merge.mjs`
   saved the twin's (`records/undo/evidence-conflicts-2026-12-25.json`) and cleared them first. `merge-alcove.json`: the wall one of them blocked.
@@ -21,5 +23,5 @@ text was mostly old filler.
   oversight), added by `scripts/oneoff/carry-left-out-names.mjs`. Owner: "i dont care about it being offensive". Only labels
   ("Unknown 5.8", "Left") and respellings are not carried.
 - `titles-restored.json`: 85 climbs titled as their wall ("Supercrack Buttress") given their own name back. The source hides a
-  flagged name behind the wall's name and four digits, and our import dropped the digits. `titles-held.json`: 41 left, with the
-  old name under *Also called*: 40 name a targeted group or child abuse, one original is not known.
+  flagged name behind the wall's name and four digits, and our import dropped the digits. `titles-restored-2.json`: the other 41, first held
+  back as slurs, then restored too (owner: "do the rest now"). For one of them the original is not known ("Smells like [Redacted]").

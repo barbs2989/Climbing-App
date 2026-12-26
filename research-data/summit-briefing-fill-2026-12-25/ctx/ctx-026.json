@@ -1,0 +1,188 @@
+[
+ {
+  "area_id": "co_indian_peaks_traverses",
+  "peak": "Indian Peaks Traverses",
+  "path": "usa.colorado.co_indian_peaks.co_indian_peaks_traverses",
+  "lat": 40.08365,
+  "lng": -105.58099,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Arapaho Peaks Traverse",
+    "discipline": "scrambling",
+    "grade": "4th",
+    "one_way_km": 7.8,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_arapaho_peaks_traverse",
+    "name": "Arapaho Peaks Traverse",
+    "discipline": "scrambling",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 13502,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Fourth of July Trailhead, take the Arapaho Pass trail past the Diamond Lake junction (about 1.1 mi) to the Fourth of July Mine ruins (about 2 mi). Turn sharply back to the northeast onto the signed Arapaho Glacier trail and follow it above treeline to the saddle on South Arapaho's southeast shoulder (about 12,700 ft), then scramble to South Arapaho's summit (about 4 mi from the trailhead). The scramble from the saddle to South Arapaho's summit is rocky and loose Class 2, passing a false summit.",
+    "our_trailhead": "Fourth of July Trailhead"
+   },
+   {
+    "id": "co_audubon_arapaho_traverse",
+    "name": "Audubon-Arapaho Traverse",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_blue_lake_traverse_aka_the_jv_traverse",
+    "name": "Blue Lake Traverse (Aka the JV Traverse)",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_continental_divide_tour",
+    "name": "Continental Divide Tour",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_la_freeway_long_s_to_arapaho_traverse",
+    "name": "LA Freeway (Long's to Arapaho Traverse)",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_petit_grepon",
+  "peak": "Petit Grepon",
+  "path": "usa.colorado.co_rmnp_rock.co_petit_grepon",
+  "lat": 40.28029,
+  "lng": -105.6725,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 7.24,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_neathawk_collett",
+    "name": "Neathawk-Collett",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_petit_grepon_davis_fowler",
+    "name": "Davis-Fowler",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Glacier Gorge trailhead and follow the trail past Alberta Falls, The Loch and Lake of Glass to Sky Pond, a little over four miles with roughly 2,000 feet of climbing, taking about two hours. Leave the trail near Sky Pond, cross the talus field toward the spires and scramble up to the foot of the south face, about 15 minutes more. Snow can linger on this approach in early summer and be icy at dawn, so carry traction.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_south_face_variation_la_porte_de_l_enfer",
+    "name": "South Face Variation: La Porte de l'Enfer",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_southwest_corner_2",
+    "name": "Southwest Corner",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 9,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

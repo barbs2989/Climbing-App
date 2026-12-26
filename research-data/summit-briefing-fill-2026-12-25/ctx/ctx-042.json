@@ -1,0 +1,131 @@
+[
+ {
+  "area_id": "or_mt_jefferson",
+  "peak": "Mt. Jefferson",
+  "path": "usa.oregon.or_oregon_volcanoes.or_mt_jefferson",
+  "lat": 44.676,
+  "lng": -121.7996,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Jefferson Park Glacier",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": null,
+    "gain_ft": 5897
+   },
+   {
+    "name": "Whitewater Glacier",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 6500
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_center_ridge",
+    "name": "West Rib",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Reached from the west off the Pacific Crest Trail, starting from either the Pamelia Lake or the Woodpecker Ridge trailhead. The walk in is long; check which permit applies to the trailhead you choose.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_jefferson_park_glacier",
+    "name": "Jefferson Park Glacier",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Camp in Jefferson Park, or shorten the morning by camping on one of the two moraines leading up the glacier's east (left) side; sites thin out above the stunted trees.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_mt_jefferson_north_ridge",
+    "name": "North Ridge",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "or_mt_jefferson_southwest_ridge",
+    "name": "Southwest Ridge",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Pamelia Lake trailhead walk to the Pacific Crest Trail and follow it south for roughly 20 minutes. Leave it and push east-northeast up steep brush to treeline, then climb scree to the ridge crest. Carry all your water; the ridge has none. A permit is required for the Pamelia Lake area, day or overnight.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_mt_jefferson_whitewater_glacier",
+    "name": "Whitewater Glacier",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the end of the gravel Whitewater road, hike the Whitewater and Jefferson Park trails to the Pacific Crest Trail and into Jefferson Park, about 4.5 miles. Leave the trail by the moraine and climb to a bench near 7,100 ft where the glacier starts. A wilderness permit is needed from mid-June to mid-October.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_north_milk_creek_glacier",
+    "name": "North Milk Creek Glacier",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_ridge_2",
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

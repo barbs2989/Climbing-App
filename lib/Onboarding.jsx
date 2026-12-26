@@ -221,7 +221,7 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   }else if(step==="home"){
     body=<div>
       {H("pin","Where do you mainly climb?","Your home area shows on your profile and helps us find partners and climbs near you. A town or city is enough.")}
-      <button onClick={detect} disabled={locBusy} style={{width:"100%",minHeight:48,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"12px 16px",borderRadius:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:14,fontWeight:700,cursor:locBusy?"default":"pointer",marginBottom:16}}><ActionIcon name="pin" size={17} color={C.blue}/>{locBusy?"Finding you…":"Use my current location"}</button>
+      <button onClick={detect} disabled={locBusy} style={{width:"100%",minHeight:48,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"12px 16px",borderRadius:8,border:"1px solid "+C.border,background:"transparent",color:C.text,fontSize:14,fontWeight:700,cursor:locBusy?"default":"pointer",marginBottom:16}}><ActionIcon name="pin" size={17} color={C.blue}/>{locBusy?"Finding you…":"Use my current location"}</button>
       {locErr?<div role="alert" style={{fontSize:13,color:C.amber,lineHeight:1.45,marginTop:-8,marginBottom:16}}>{locErr}</div>:null}
       <div style={{display:"flex",alignItems:"center",gap:12,margin:"0 0 12px",color:C.textMuted,fontSize:12,fontWeight:700}}><span style={{flex:1,height:1,background:C.border}}/>or type it<span style={{flex:1,height:1,background:C.border}}/></div>
       <div style={{position:"relative",marginBottom:12}}>

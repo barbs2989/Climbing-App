@@ -1,0 +1,221 @@
+{
+ "ny_cascade_mountain_cascade_mountain_trail": {
+  "area": "ny_cascade_mountain",
+  "set": {
+   "dist_km": 3.86
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 3.86,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/cascade-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.4 miles one way (4.8 miles round trip) = 3.86 km"
+     },
+     {
+      "url": "https://www.hikespeak.com/trails/cascade-mountain-porter-adirondack-mountains-ny/",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 2.4 miles one way, or 4.8 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.lakeplacid.com/hiking/cascade-mountain",
+    "https://www.hikespeak.com/trails/cascade-mountain-porter-adirondack-mountains-ny/"
+   ],
+   "confidence": "high",
+   "notes": "Route 73 trailhead. DEC has a planned relocation of this trailhead (seen in a search result only)."
+  }
+ },
+ "ny_buttress_slide": {
+  "area": "ny_dix_mtn",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/buttress-slide/109379516",
+      "retrieved_at": "2026-12-25",
+      "fact": "distance to slide just over 5.5 miles from Elk Lake Road lot = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/buttress-slide/109379516"
+   ],
+   "confidence": "medium",
+   "notes": "Elk Lake trailhead; approach to base of the slide, not the summit. Gain left out: see _skipped."
+  }
+ },
+ "ny_mount_marcy_phelps_trail": {
+  "area": "ny_mount_marcy",
+  "set": {
+   "dist_km": 14.65,
+   "gain_ft": 3821
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.65,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Marcy",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.1 miles (14.6 km) to the summit from the Garden parking lot; 9.1 mi = 14.65 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3821,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Marcy",
+      "retrieved_at": "2026-12-25",
+      "fact": "gain of 3,821 feet (1,165 m)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Marcy"
+   ],
+   "confidence": "medium",
+   "notes": "Garden trailhead, matches our approach text (about 9 miles). A Gaia listing gives 8.3 mi / 3,727 ft but names no trailhead, so not counted."
+  }
+ },
+ "ny_mount_marcy_van_hoevenberg_trail": {
+  "area": "ny_mount_marcy",
+  "set": {
+   "dist_km": 11.91
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.91,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/mount-marcy",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.4 miles one way (14.8 round trip) = 11.91 km"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Van_Hoevenberg_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.4 miles (11.2 km) from Adirondak Loj to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.lakeplacid.com/hiking/mount-marcy",
+    "https://en.wikipedia.org/wiki/Van_Hoevenberg_Trail"
+   ],
+   "confidence": "high",
+   "notes": "Adirondak Loj trailhead."
+  }
+ },
+ "or_diamond_peak_southwest_ridge": {
+  "area": "or_diamond_peak",
+  "set": {
+   "dist_km": 6.44,
+   "gain_ft": 4000
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/pioneer-gulch-southwest-ridge/168184",
+      "retrieved_at": "2026-12-25",
+      "fact": "eight miles rountrip, so 4 mi one way = 6.44 km"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/200328362/southwest-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.5 miles car to car, so 3.75 mi one way = 6.04 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/pioneer-gulch-southwest-ridge/168184",
+      "retrieved_at": "2026-12-25",
+      "fact": "approximatly 4,000 ft in four miles"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/200328362/southwest-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "a little over 4000 feet of elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/pioneer-gulch-southwest-ridge/168184",
+    "https://www.mountainproject.com/route/200328362/southwest-ridge"
+   ],
+   "confidence": "high",
+   "notes": "Pioneer Gulch trailhead, matches ours."
+  }
+ },
+ "or_middle_sister_north_ridge_hayden_glacier": {
+  "area": "or_middle_sister",
+  "set": {
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier",
+      "retrieved_at": "2026-12-25",
+      "fact": "~ 7 miles (one way) = 11.27 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier"
+   ],
+   "confidence": "medium",
+   "notes": "Pole Creek trailhead, matches ours."
+  }
+ }
+}

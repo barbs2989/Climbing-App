@@ -1,0 +1,283 @@
+{
+  "ca_mt_langley_core_shot": {
+    "area": "ca_mt_langley",
+    "set": {
+      "dist_km": 11.27
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 11.27,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/123606146/core-shot",
+            "retrieved_at": "2026-12-25",
+            "fact": "roughly seven miles from the Horseshoe Meadows trailhead (approach to base); 7 mi = 11.27 km"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/123606146/core-shot"
+      ],
+      "confidence": "medium",
+      "notes": "Horseshoe Meadows trailhead. Approach to base of the Tiki Face; figure is approximate. No page gave approach gain and the route does not reach the summit."
+    }
+  },
+  "ca_mt_langley_grayscale": {
+    "area": "ca_mt_langley",
+    "set": {
+      "dist_km": 11.27
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 11.27,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/123606490/grayscale",
+            "retrieved_at": "2026-12-25",
+            "fact": "roughly seven miles from the Horseshoe Meadows trailhead (approach to base); 7 mi = 11.27 km"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/123606490/grayscale"
+      ],
+      "confidence": "medium",
+      "notes": "Horseshoe Meadows trailhead. Approach to base of the Tiki Face; figure is approximate. No page gave approach gain and the route does not reach the summit."
+    }
+  },
+  "ca_mt_langley_standard_route_south_slopes": {
+    "area": "ca_mt_langley",
+    "set": {
+      "dist_km": 17.7,
+      "gain_ft": 4122
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 17.7,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.hikespeak.com/trails/mount-langley-hike-sequoia/",
+            "retrieved_at": "2026-12-25",
+            "fact": "22 miles (out and back); 11 mi one way = 17.70 km"
+          },
+          {
+            "url": "https://www.onxmaps.com/hiking/g8zl0ep0lz1w/mount-langley-via-new-army-pass",
+            "retrieved_at": "2026-12-25",
+            "fact": "23.3 miles there and back; 11.65 mi one way"
+          }
+        ]
+      },
+      {
+        "field": "gain_ft",
+        "value": 4122,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/118039690/standard-route-south-slopes",
+            "retrieved_at": "2026-12-25",
+            "fact": "From the trailhead it all adds up to 4122ft of work"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.hikespeak.com/trails/mount-langley-hike-sequoia/",
+        "https://www.onxmaps.com/hiking/g8zl0ep0lz1w/mount-langley-via-new-army-pass",
+        "https://www.mountainproject.com/route/118039690/standard-route-south-slopes"
+      ],
+      "confidence": "medium",
+      "notes": "Cottonwood Lakes / Horseshoe Meadows trailhead via New Army Pass. onX gives 5,263 ft for the whole out-and-back (includes return reclimbs), not used."
+    }
+  },
+  "ca_north_east_couloir": {
+    "area": "ca_mt_langley",
+    "set": {
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.24,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/northeast-couloir/397820",
+            "retrieved_at": "2026-12-25",
+            "fact": "4.5 miles of cross country travel (with more than 7,000 ft of gain); 4.5 mi = 7.24 km"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/northeast-couloir/397820"
+      ],
+      "confidence": "medium",
+      "notes": "Tuttle Creek trailhead. SummitPost's Tuttle Creek route page prints the same 4.5 mi (same publisher)."
+    }
+  },
+  "ca_rest_be_thankful_aka_north_arete": {
+    "area": "ca_mt_langley",
+    "set": {
+      "gain_ft": 7100
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7100,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+            "retrieved_at": "2026-12-25",
+            "fact": "over 7,100' gain, Tuttle Creek trailhead to Mount Langley summit"
+          },
+          {
+            "url": "https://summitpost.org/rest-and-be-thankful-iv-5-10-a/157312",
+            "retrieved_at": "2026-12-25",
+            "fact": "route starts from the Tuttle Creek Stone House trailhead"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+        "https://summitpost.org/rest-and-be-thankful-iv-5-10-a/157312"
+      ],
+      "confidence": "medium",
+      "notes": "Gain borrowed from the Tuttle Creek route to the same summit from the same trailhead. The page prints it as 'over 7,100', and the road end has since moved lower. No approach distance published."
+    }
+  },
+  "ca_north_rib": {
+    "area": "ca_mt_tyndall",
+    "set": {
+      "dist_km": 19.31
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 19.31,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-tyndall-north-rib-y3682yx306gm",
+            "retrieved_at": "2026-12-25",
+            "fact": "24 mi there and back; 12 mi one way = 19.31 km"
+          },
+          {
+            "url": "https://summitpost.org/tyndall-via-north-rib-dayhike/550492",
+            "retrieved_at": "2026-12-25",
+            "fact": "24.5 miles round trip; 12.25 mi one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-tyndall-north-rib-y3682yx306gm",
+        "https://summitpost.org/tyndall-via-north-rib-dayhike/550492"
+      ],
+      "confidence": "high",
+      "notes": "Shepherd Pass trailhead. gain_ft left out: the 9,000 / 9,116 ft figures are round-trip totals including return reclimbs, and onX's 7,700 ft is net height, not total gain."
+    }
+  },
+  "ca_san_gorgonio_mountain_north_face_middle_east_chute": {
+    "area": "ca_san_gorgonio_mountain",
+    "set": {
+      "gain_ft": 4600
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 4600,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://mountaineeringreview.blogspot.com/2012/03/san-gorgonio-northside-chute.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "4600+ vertical feet, South Fork trailhead, chute second from left"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://mountaineeringreview.blogspot.com/2012/03/san-gorgonio-northside-chute.html"
+      ],
+      "confidence": "medium",
+      "notes": "South Fork trailhead. The report's 'second from left' chute matches Mountain Project's description of this line. No total distance printed (only legs)."
+    }
+  },
+  "ca_san_gorgonio_mountain_sky_high_trail": {
+    "area": "ca_san_gorgonio_mountain",
+    "set": {
+      "dist_km": 17.7,
+      "gain_ft": 5350
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 17.7,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://hundredpeaks.org/?p=7223",
+            "retrieved_at": "2026-12-25",
+            "fact": "Route 3, South Fork via Dry Lake, Mineshaft Saddle and Sky High Trail: 22 mi round trip; 11 mi = 17.70 km"
+          }
+        ]
+      },
+      {
+        "field": "gain_ft",
+        "value": 5350,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://hundredpeaks.org/?p=7223",
+            "retrieved_at": "2026-12-25",
+            "fact": "Route 3: 5,350 ft gain"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://hundredpeaks.org/?p=7223"
+      ],
+      "confidence": "medium",
+      "notes": "South Fork trailhead. 5,350 ft is Hundred Peaks' whole-outing gain, printed identically for its Dollar Lake route and well above the sibling South Fork Trail's 4,622 ft.",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_jahloada_s_witness": "No page gave a trailhead-to-base distance or a summit gain (Mountain Project has only a description from the pass).",
+    "ca_northeast_arete_2": "No per-route distance or gain; SummitPost gives only combined Williamson+Tyndall totals; Mountain Project has no approach figures.",
+    "ca_the_tyndall_effect": "No page gave approach distance or gain.",
+    "ca_atop_the_northwest_ridge": "gain_ft: no trailhead-to-summit gain for this line; only pass gains and round-trip totals for other routes.",
+    "ca_san_gorgonio_mountain_north_ridge": "No distance or gain printed for this line; Mountain Project names only Dry Lake, not a trailhead."
+  }
+}

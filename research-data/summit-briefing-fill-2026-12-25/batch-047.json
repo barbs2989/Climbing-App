@@ -1,0 +1,193 @@
+{
+ "ca_mount_lamarck_christine": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126612938/christine",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126612938/christine"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_nicole": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613497/nicole",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613497/nicole"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_paige": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613626/paige",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613626/paige"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_petra": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613136/petra",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613136/petra"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_standard_route": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 9.66
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mount-lamarck-from-north-lake-trailhead/739382",
+      "retrieved_at": "2026-12-25",
+      "fact": "12 miles roundtrip, so 6 mi one way = 9.66 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mount-lamarck-from-north-lake-trailhead/739382"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead."
+  }
+ },
+ "ca_mount_lamarck_north_couloir": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 10.06,
+   "gain_ft": 4500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.06,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california",
+      "retrieved_at": "2026-12-25",
+      "fact": "12.5-miles round trip, so 6.25 mi one way = 10.06 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california",
+      "retrieved_at": "2026-12-25",
+      "fact": "Vertical from car: 4,500 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake. Gain exceeds the net of the page's own elevations (9,300 to 13,400), possibly counting reascents."
+  }
+ },
+ "_skipped": {
+  "ca_lamorck_subpeak_mindy_free_variation": "Mindy page gives roughly 6 miles to the wall, but sibling wall pages give 3.85 miles (over 10% apart); no gain printed",
+  "ca_mount_lamarck_mindy": "distance conflict: own page roughly 6 miles, sibling wall pages 3.85 miles; no gain printed, route tops out on the Lamorck subpeak",
+  "wa_chimney_rock_north_ridge": "no page found giving a distance or gain for this ridge line from Pete Lake Trailhead; pages opened/found cover only the East Face / East Gully lines",
+  "wa_chimney_rock_northeast_ridge": "no page found giving a distance or gain for this ridge line from Pete Lake Trailhead; pages opened/found cover only the East Face / East Gully lines",
+  "wa_chimney_rock_northwest_ridge": "no page found giving a distance or gain for this ridge line from Pete Lake Trailhead; pages opened/found cover only the East Face / East Gully lines",
+  "wa_chimney_rock_southeast_ridge": "no page found giving a distance or gain for this ridge line from Pete Lake Trailhead; pages opened/found cover only the East Face / East Gully lines",
+  "wa_chimney_rock_southeast_shoulder": "no page found giving a distance or gain for this ridge line from Pete Lake Trailhead; pages opened/found cover only the East Face / East Gully lines"
+ }
+}

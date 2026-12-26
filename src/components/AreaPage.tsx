@@ -18,7 +18,7 @@ import ClassicsList from "./ClassicsList.tsx";
 import { usePeakFaces } from "../../lib/usePeakFaces.js";
 import { reachesSummit } from "../../lib/listSummit.js";
 import SavedHereList from "./SavedHereList.tsx";
-import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
+import { BTN_LG, CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { FONT_MONO } from "../../lib/fonts.js";
 import { TYPE } from "../../lib/scale.js";
 import Chevron from "./Chevron.tsx";
@@ -490,12 +490,12 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                     {/* Drawn as the Route finder draws its own Filters button (BTN_LG, the text colour, a
                         turning chevron), not as one more chip: as a chip in the muted colour it was the same
                         size and shade as the sort chips under it, and the owner could not find it (2026-11-05). */}
-                    <button onClick={() => setWd(wf)} aria-haspopup="dialog" style={{ ...BTN_LG, width: "100%", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid " + (filtersOn ? C.blue : C.border), background: filtersOn ? C.blueBg : C.surface, color: filtersOn ? C.onSolid : C.text }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{"Filters" + (filtersOn ? " (" + filtersOn + ")" : "")}</button>
+                    <button onClick={() => setWd(wf)} aria-haspopup="dialog" style={{ ...BTN_LG, width: "100%", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid " + (filtersOn ? C.brand : C.border), background: filtersOn ? "transparent" : C.surface, color: filtersOn ? C.text : C.text }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{"Filters" + (filtersOn ? " (" + filtersOn + ")" : "")}</button>
                     {wallChips.length ? <div style={{ marginTop: 8 }}><FinderChipLine chips={wallChips} onClearAll={() => setWf(FINDER_DEF)} C={C} /></div> : null}
                     {filtersOn ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>{shownAll.length + " of " + routes.length + noun(routes.length) + " match" + (wf.minStars ? ". Climbs nobody has rated yet stay in." : ".")}</div> : null}
                     {wd ? <FinderFilterSheet title={"Filter " + (area.name || "climbs")} df={wd} setDf={fn => setWd(d => d && fn(d))} onClose={() => setWd(null)} onApply={() => { setWf(dropUnfit(wd)); setWd(null); }} showLabel={"Show " + draftN + noun(draftN)} discOptions={discsHere} onePlace uElevN={uElevN} uElevUnit={uElevUnit} C={C} /> : null}
                   </div> : null}
-                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
+                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.brand : C.border), background: key === o[0] ? "transparent" : C.surface, color: key === o[0] ? C.text : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
                   {unplaced ? <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.45 }}>{unplaced + (unplaced !== 1 ? " climbs have" : " climb has") + " no position on the wall yet, so " + (unplaced !== 1 ? "they are" : "it is") + " listed last, by name."}</div> : null}
                   {/* ORDER WRONG? (owner, 2026-11-19): offered beside the wall orders it corrects, and on a wall with no
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
@@ -526,7 +526,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             </>
           /* Only claim the crag is empty when the load actually succeeded — otherwise a
              failed refetch reports "no routes" about a crag it never managed to read. */
-          : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, background: C.blueBg, border: "1px solid " + C.blue, color: C.text }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
+          : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, ...SOLID_FILL(C), border:"none", color: C.onSolid }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
       )}
   </>);
   // Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as Washington's

@@ -1,0 +1,71 @@
+{
+ "wa_prusik_peak_east_face": {
+  "area": "wa_prusik_peak",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=8743",
+      "retrieved_at": "2026-12-25",
+      "fact": "Aasgard Pass approach: about 9 miles to the base = 14.48 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=8743"
+   ],
+   "confidence": "low",
+   "notes": "Approach to base via Aasgard Pass (Stuart Lake TH). Figure is from a Beckey-Davis (South Face) report, not this line. SummitPost's Prusik page gives about 10 miles for the same approach. Gain not found.",
+   "doubtful": [
+    "dist_km"
+   ]
+  }
+ },
+ "wa_prusik_peak_prayer_for_a_friend": {
+  "area": "wa_prusik_peak",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=8743",
+      "retrieved_at": "2026-12-25",
+      "fact": "Aasgard Pass approach: about 9 miles to the base = 14.48 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=8743"
+   ],
+   "confidence": "low",
+   "notes": "Approach to base via Aasgard Pass (Stuart Lake TH). Figure is from a Beckey-Davis (South Face) report, not this line. SummitPost's Prusik page gives about 10 miles for the same approach. Gain not found.",
+   "doubtful": [
+    "dist_km"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_prusik_peak_alpine_craggers_delight": "No page opened gives a trailhead-to-summit gain from Stuart Lake (only 4200+ ft to the base, or Snow Lakes / thru-hike figures).",
+  "wa_prusik_peak_sail_away": "No page opened gives a trailhead-to-summit gain from Stuart Lake (only 4200+ ft to the base, or Snow Lakes / thru-hike figures).",
+  "wa_prusik_peak_taylor_wood_route": "No page opened gives a trailhead-to-summit gain from Stuart Lake (only 4200+ ft to the base, or Snow Lakes / thru-hike figures).",
+  "wa_prusik_peak_east_face": "gain_ft only: No page opened gives a trailhead-to-summit gain from Stuart Lake (only 4200+ ft to the base, or Snow Lakes / thru-hike figures).",
+  "wa_prusik_peak_prayer_for_a_friend": "gain_ft only: No page opened gives a trailhead-to-summit gain from Stuart Lake (only 4200+ ft to the base, or Snow Lakes / thru-hike figures)."
+ }
+}

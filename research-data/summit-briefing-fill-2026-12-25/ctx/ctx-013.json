@@ -1,0 +1,367 @@
+[
+ {
+  "area_id": "co_crestone_needle",
+  "peak": "Crestone Needle",
+  "path": "usa.colorado.co_sangre_de_cristo_range.co_crestone_needle",
+  "lat": 37.9647,
+  "lng": -105.5767,
+  "summit_ft": 14196,
+  "siblings_with_figures": [
+   {
+    "name": "South Face",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": null,
+    "gain_ft": 4700
+   },
+   {
+    "name": "Ellingwood Ledges",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 9.05,
+    "gain_ft": 4400
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_crestone_needle_crestone_traverse_peak_to_needle",
+    "name": "Crestone Traverse (Peak to Needle)",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The traverse starts on Crestone Peak's summit; get there by either the Northwest Couloir or the North Buttress, then lose height to the notch below where two gullies reach the ridge.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_crestone_needle_south_face",
+    "name": "South Face",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14197,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Follow the old road and then the trail up the valley to the Crestone Needle Trail junction, past the wilderness boundary sign. Climb the cairn-marked path west to Broken Hand Pass, the notch on the ridge between Broken Hand Peak and the Needle; the standard line starts from there.",
+    "our_trailhead": "South Colony Lakes Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "co_el_diente_peak_mount_wilson",
+  "peak": "El Diente Peak",
+  "path": "usa.colorado.co_san_juans.co_northern_san_juans.co_el_diente_peak_mount_wilson",
+  "lat": 37.83924,
+  "lng": -108.00096,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "El Diente to Mount Wilson Traverse",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 10.7,
+    "gain_ft": 4800
+   },
+   {
+    "name": "Southwest Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 9.7,
+    "gain_ft": 4400
+   },
+   {
+    "name": "North Buttress - El Diente Peak",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_north_buttress_el_diente_peak",
+    "name": "North Buttress - El Diente Peak",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14159,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_jagged_mountain",
+  "peak": "Jagged Mountain",
+  "path": "usa.colorado.co_san_juans.co_needles_the.co_jagged_mountain",
+  "lat": 37.64627,
+  "lng": -107.58777,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "North Face (submitted as Normal Route)",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "one_way_km": 15.29,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_jagged_mountain_holladay_schiavone",
+    "name": "Holladay - Schiavone",
+    "discipline": "alpine",
+    "grade": "5.10b/c",
+    "pitches": 1,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_jagged_mountain_trundling_trout",
+    "name": "Trundling Trout",
+    "discipline": "alpine",
+    "grade": "5.10a/b",
+    "pitches": 1,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_north_face_submitted_as_normal_route",
+    "name": "North Face (submitted as Normal Route)",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "pitches": 2,
+    "length_m": 244,
+    "high_point_ft": 13824,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Cross the Animas to its east side from Needleton and head north to Noname Creek. Then follow the trail on the creek's north side east into the upper basin, where camps are near 10,800 ft and 11,020 ft. Past camp the trail runs northeast beyond a bog and a small lake at 12,180 ft; a steep rocky rise, taken on the right, climbs to the 13,020-ft pass just north of the peak.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_kit_carson_peak",
+  "peak": "Kit Carson Peak",
+  "path": "usa.colorado.co_sangre_de_cristo_range.co_kit_carson_peak",
+  "lat": 37.9797,
+  "lng": -105.6025,
+  "summit_ft": 14167,
+  "siblings_with_figures": [
+   {
+    "name": "North Ridge of Kit Carson",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": 9.17,
+    "gain_ft": 5315
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_kit_carson_peak_east_ridge_from_colony_lakes",
+    "name": "East Ridge from Colony Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From South Colony Lakes, gain the ridge at the saddle on the Humboldt trail near 12,850 ft or by the scree gully above the upper lake, and head to Bear's Playground.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_kit_carson_peak_via_challenger",
+    "name": "Via Challenger Point",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14165,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Willow Creek trailhead go east briefly, cross South Crestone Creek and follow the trail up the drainage to Willow Lake. Pass along the lake's north shore and continue onto the shelves above the waterfall at its east end; the climb starts about a mile south of there.",
+    "our_trailhead": "Willow Creek Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "co_la_plata",
+  "peak": "La Plata",
+  "path": "usa.colorado.co_sawatch_range.co_la_plata",
+  "lat": 39.0294,
+  "lng": -106.473,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 4400
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_ellingwood_ridge",
+    "name": "Ellingwood Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14336,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Park on the Highway 82 side toward Independence Pass and walk the dirt road past a large bridge; the first mile crosses private land with a sign-in station. Follow the trail past a smaller bridge to a third creek, then take the left fork at a small rise (the right fork is the Northwest Ridge descent). Follow the faint trail about 1.5 miles to a fourth creek, go up it about 1,000 feet, cross, and climb roughly 1,200 feet of loose talus to the ridge shoulder.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_la_plata_peak_northwest_ridge",
+    "name": "Northwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14336,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Take the trail on the south bank of the Lake Creek valley up to La Plata Gulch, ford the creek, then head east up the gulch to roughly 11,280 feet. At that point exit the valley, climbing southeast on the marked climber's trail up the steep west slope; it gains about 1,500 feet and puts you on the ridge crest near 12,760 feet.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_southeast_ridge",
+    "name": "Southeast Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14336,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mount_elbert",
+  "peak": "Mount Elbert",
+  "path": "usa.colorado.co_sawatch_range.co_mount_elbert",
+  "lat": 39.1178,
+  "lng": -106.4454,
+  "summit_ft": 14440,
+  "siblings_with_figures": [
+   {
+    "name": "Black Cloud Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8.9,
+    "gain_ft": 5300
+   },
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 4500
+   },
+   {
+    "name": "South Mount Elbert Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 9.1,
+    "gain_ft": 4200
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mount_elbert_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14433,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive the Halfmoon Creek dirt road about five miles west of Leadville to the large North Mount Elbert trailhead, a little over 10,000 feet; the lot fills early on weekends. Walk south into the forest, turn left onto the Colorado Trail over a footbridge, and switchback for about a mile. Turn right at the signed junction onto the North Elbert Trail, reach treeline near 11,900 feet, then climb to the northeast ridge crest around 12,700 feet where the climbing proper begins.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mount_of_the_holy_cross",
+  "peak": "Mount of the Holy Cross",
+  "path": "usa.colorado.co_sawatch_range.co_mount_of_the_holy_cross",
+  "lat": 39.4681,
+  "lng": -106.479,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Halo Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.1,
+    "gain_ft": 5210
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.1,
+    "gain_ft": 5600
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_north_face",
+    "name": "North Face",
+    "discipline": "ice",
+    "grade": "5.8",
+    "pitches": 12,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]
