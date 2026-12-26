@@ -563,3 +563,8 @@ follows the page like the rail, and the wheel over it scrolls the page.
   page, compare routes, full-month calendar, draw an approach → GPX, chat list in the rail, logbook
   CSV, embeddable route card.
 - Only `check:overflow` runs at desktop width; the other browser walks are phone-only.
+
+## Layers: what opens must sit above what opened it (2026-12-26)
+
+A pop-up that stays open while it opens another must be the LOWER layer, or the new one is drawn underneath and its ✕ is never reached. An audit of every pair (owner's note: “Do any other buttons don’t work?”) found five that broke this; each is fixed by closing the opener first (App state: its setter; a component's own page: `closeOwnPages()` in `lib/pageBus.js`) or by lowering the opener (Challenges, 97000 to 9870). `check:pinned-dismiss` presses every pop-up's way out, but it opens one overlay at a time, so it cannot see this class: when adding a control that opens a pop-up from inside another, compare the two `z` values by hand.
+
