@@ -1806,3 +1806,19 @@ also now skips a `create function` inside a `--` comment and refuses a body whos
 summary row whose totals repeat `leaderboard()`'s counting per board and key. This guard still checks the per-LOG scoring
 rules in both functions; the summary's per-board aggregation (route best, distinct days, summits, the Onsight-on-All split)
 is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and live by `probe-ranks-live-0568.mjs`.
+
+## Every profile skill opens a whole card (2026-12-26, `check:skill-guides`)
+
+- **Why.** The owner asked for the skills to be researched, audited and given more information, with the
+  information right. The audit found 19 of 49 live skills with no card, two pairs sharing one card, five dead or off-topic
+  links, eight wrong claims and ten with no source. The guard holds the SHAPE that audit left: every `SKILLS` key
+  resolves through `skillGuide()` (the old `rappel` key opens the Rappelling card), each card has what / when / 3-5
+  points / keeping it current / with a new partner / 2-3 links named "Publisher: Title" / a `COURSES` kind, and no
+  card text has a dash, an emoji or a word calling a climber competent, certified or verified.
+- **What it cannot see.** Whether a sentence is true, or still true. That was settled by reading each source and a
+  second one. A changed or new claim needs that reading again; a green run says nothing about it.
+- **`--live` is hand-run.** It fetches all 139 links. americanalpineclub.org, cdc.gov, animatedknots.com,
+  avalanche.org and mountaineers.org answer a script with 403 and a browser with the page, so a 403 is printed, not
+  failed. Petzl and Climbing.com short addresses redirect to long ones; that is not a finding.
+- **Trap met.** `SKILLS` is read out of `ClimbMatchCore.jsx` by text (the file is JSX and cannot be imported by
+  node); the guard dies if it reads fewer than 40 keys, so a reformatted table cannot pass as "no skills".
