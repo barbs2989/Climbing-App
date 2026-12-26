@@ -35,7 +35,7 @@ export default function FirstFew<T>({ items, first, noun, children, open: openPr
   const rows = shown.map(children);
   return <>
     {rows}
-    {long ? <button type="button" data-first-few="" onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{ minHeight: 44, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, margin: "4px 0 8px", padding: "8px 12px", borderRadius: RADIUS.md, border: "1px solid " + C.border, background: "transparent", color: C.blue, fontSize: TYPE.md, fontWeight: 700, cursor: "pointer" }}>
+    {long ? <button type="button" data-first-few="" onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{ minHeight: 44, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, gridColumn: "1 / -1", margin: "4px 0 8px", padding: "8px 12px", borderRadius: RADIUS.md, border: "1px solid " + C.border, background: "transparent", color: C.blue, fontSize: TYPE.md, fontWeight: 700, cursor: "pointer" }}>
       {open ? "Show fewer " + noun : "Show all " + items.length + " " + noun}
       <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open={open} size={15} color="currentColor" /></span>
     </button> : null}
