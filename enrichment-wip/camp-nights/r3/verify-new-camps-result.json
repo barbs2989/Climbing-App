@@ -1,0 +1,264 @@
+[
+ {
+  "id": "wa_bulls_tooth_south_ridge",
+  "name": "Middle Chain Lake camp",
+  "verdict": "ok",
+  "elev_ft_checked": 5630,
+  "what_to_fix": null,
+  "evidence": [
+   "https://trailcatjim.com/bullseye-traverse-chain-lakes-doelle-lakes-bulls-head-bulls-tooth/",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.0196019&y=47.6910273&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_bulls_tooth_south_ridge",
+  "name": "Lake Margaret camp",
+  "verdict": "ok",
+  "elev_ft_checked": 5425,
+  "what_to_fix": "Optional wording: the permit is the free self-issued Alpine Lakes Wilderness permit (May 15 to Oct 31), not a camping permit.",
+  "evidence": [
+   "https://trailcatjim.com/bullseye-traverse-chain-lakes-doelle-lakes-bulls-head-bulls-tooth/",
+   "https://brookebeyond.com/bullseye-traverse-day-2-chain-lakes-to-frosty-pass-via-bulls-tooth-summit",
+   "https://fs.usda.gov/r06/okanogan-wenatchee/recreation/alpine-lakes-wilderness-okanogan-wenatchee",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.9558652&y=47.6695085&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_rock_mountain_northeast_ridge",
+  "name": "Upper Canaan Lake basin camp",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": "6050 ft rests on the one trip report; the lake below is 5894 ft, which is consistent.",
+  "evidence": [
+   "https://trailcatjim.com/nason-ridge-summit-traverse-mt-mastiff-to-rock-mountain/",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.9434534&y=47.8151266&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_agnes_mountain_south_ridge",
+  "name": "Swamp Creek camp on the PCT",
+  "verdict": "ok",
+  "elev_ft_checked": 2766,
+  "what_to_fix": null,
+  "evidence": [
+   "https://trailcatjim.com/agnes-mtn-via-south-ridge-northwest-face-gunsight-peak-attempt/",
+   "https://www.openstreetmap.org/?mlat=48.30971&mlon=-120.92048",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.9204797&y=48.3097092&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_agnes_mountain_south_ridge",
+  "name": "Upper Blue Basin camp",
+  "verdict": "fix",
+  "elev_ft_checked": null,
+  "what_to_fix": "The 5000 ft figure is not for Upper Blue Basin. It is onehikeaweek's makeshift camp in semi-open forest below Asa Peak, and that report never names Blue Basin. Trailcatjim camped in Upper Blue Basin (a rock and heather knoll, above the brush that eased at about 4000 ft) but gives no height. Either set elev_ft null on 'Upper Blue Basin camp', or keep 5000 and rename it 'Forest camp below Asa Peak'.",
+  "evidence": [
+   "https://trailcatjim.com/agnes-mtn-via-south-ridge-northwest-face-gunsight-peak-attempt/",
+   "https://onehikeaweek.com/2020/07/20/agnes-mountain/"
+  ]
+ },
+ {
+  "id": "wa_agnes_mountain_south_ridge",
+  "name": "High camp near Icy-Spruce Pass",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": "6760 ft rests on onehikeaweek only (they camped on the saddle).",
+  "evidence": [
+   "https://onehikeaweek.com/2020/07/20/agnes-mountain/"
+  ]
+ },
+ {
+  "id": "wa_gunsight_peak_standard",
+  "name": "Six Mile Camp, Bachelor Creek junction",
+  "verdict": "fix",
+  "elev_ft_checked": 2400,
+  "what_to_fix": "Capacity 'About four tent sites near the old shelter' is a misreading. WTA says there are four possible camp sites ALONG THE TRAIL BEFORE the former shelter site (at about 1.6, 3, 3.5 and 4 miles). Blank the capacity. The camp at the junction, 2400 ft, is real (shelter is gone). The note about smaller sites farther down the trail is supported.",
+  "evidence": [
+   "https://www.wta.org/go-hiking/hikes/downey-creek",
+   "https://stephabegg.com/?p=8961"
+  ]
+ },
+ {
+  "id": "wa_sw_ridge",
+  "name": "Five Mile Camp, Agnes Creek",
+  "verdict": "ok",
+  "elev_ft_checked": 2234,
+  "what_to_fix": null,
+  "evidence": [
+   "http://creeksides.blogspot.com/2018/08/agnes-creek-north-cascades-wa.html",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.9036608&y=48.3443946&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "Dana-Dome saddle camp",
+  "verdict": "ok",
+  "elev_ft_checked": 7470,
+  "what_to_fix": null,
+  "evidence": [
+   "https://trailcatjim.com/ptarmigan-traverse-dome-peak-2021/",
+   "https://rocknropenw.com/2025/07/25/ptarmigan-traverse/",
+   "https://stephabegg.com/?p=8961"
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "Itswoot Ridge camp",
+  "verdict": "ok",
+  "elev_ft_checked": 6400,
+  "what_to_fix": null,
+  "evidence": [
+   "https://stephabegg.com/?p=8961",
+   "https://galenweld.com/blog/2025/7/18/trip-report-a-long-awaited-ptarmigan-traverse",
+   "https://turns-all-year.com/trip-reports/june-17-20-2004-ptarmigan-traverse"
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "Cub Lake camp",
+  "verdict": "ok",
+  "elev_ft_checked": 5230,
+  "what_to_fix": null,
+  "evidence": [
+   "https://trailcatjim.com/ptarmigan-traverse-dome-peak-2021/",
+   "https://stephabegg.com/?p=8961",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.4129021&y=48.1978923&units=Feet&wkid=4326",
+   "http://eileensadventures.com/2021/08/ptarmigan-traverse-9-days-in-the-north-cascades"
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "Bachelor Creek forest camp",
+  "verdict": "ok",
+  "elev_ft_checked": 4462,
+  "what_to_fix": null,
+  "evidence": [
+   "https://rocknropenw.com/2025/07/25/ptarmigan-traverse/",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.1176&y=48.3036&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_hozomeen_mountain_south_peak_southwest_route",
+  "name": "West gully bivy above Hozomeen Lake",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": "4900 ft rests on the one trip report. The stream is in a canyon about 50 ft deep, reached from the sites at one access point.",
+  "evidence": [
+   "https://trailcatjim.com/hozomeen-mtn-south-peak-via-west-gully-south-face-west-ridge/"
+  ]
+ },
+ {
+  "id": "wa_buckner_mountain_north_face",
+  "name": "Sahale Glacier Camp",
+  "verdict": "ok",
+  "elev_ft_checked": 7612,
+  "what_to_fix": null,
+  "evidence": [
+   "https://www.mountainschool.com/content/main/mt-buckner-climb",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.0448827&y=48.4852235&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_mount_triumph_west_route",
+  "name": "Rocky knob camp south of Thornton Pass",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": "6100 ft rests on the one trip report (no coordinate to test). Water 100 ft below is as written there.",
+  "evidence": [
+   "https://trailcatjim.com/mt-triumph-via-west-face-southeast-face/"
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_mongo_ridge",
+  "name": "Bivy on the first tower of Mongo Ridge",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": null,
+  "evidence": [
+   "https://www.theclimbingguides.com/post/mongo-ridge-and-the-pole-of-remoteness-7-09-2022-7-14-2022",
+   "https://cascadeclimbers.com/forum/topic/107832-tr-mt-fury-wayne-wallace%E2%80%99s-mongo-ridge-second-ascent-of-the-rooster-comb-and-new-line-on-the-pole-of-remoteness-07072024/"
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_mongo_ridge",
+  "name": "False summit bivy on Mongo Ridge",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": null,
+  "evidence": [
+   "https://www.theclimbingguides.com/post/mongo-ridge-and-the-pole-of-remoteness-7-09-2022-7-14-2022"
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_mongo_ridge",
+  "name": "Moat bivy below West Fury's summit",
+  "verdict": "ok",
+  "elev_ft_checked": null,
+  "what_to_fix": "Real (Wallace, about 500 ft below the summit, snow melted for water). A 2022 party never found the moat, so it depends on the snow.",
+  "evidence": [
+   "https://waynewallace.wordpress.com/2014/05/13/nwmj-mongo-ridge-report/",
+   "https://www.theclimbingguides.com/post/mongo-ridge-and-the-pole-of-remoteness-7-09-2022-7-14-2022"
+  ]
+ },
+ {
+  "id": "wa_south_spur",
+  "name": "US Cabin Camp",
+  "verdict": "ok",
+  "elev_ft_checked": 2608,
+  "what_to_fix": null,
+  "evidence": [
+   "https://trailcatjim.com/whatcom-peak-loop-easy-peak-perfect-pass-whatcom-peak/",
+   "https://www.yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.4470275&y=48.8979774&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_blizzard_peak_standard",
+  "name": "Holman Pass camp",
+  "verdict": "ok",
+  "elev_ft_checked": 5133,
+  "what_to_fix": null,
+  "evidence": [
+   "https://pctwashington.com/descriptions/section_l2",
+   "https://www.onxmaps.com/backcountry/trails/hiking/us/washington/pacific-crest-trail-harts-pass-to-holman-pass-nyo65lo07z0v",
+   "https://pct.edwardarriola.net/day-172-harts-pass-to-holman-pass/",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.737315&y=48.8402883&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_mount_seattle_south",
+  "name": "Halfway House Camp",
+  "verdict": "ok",
+  "elev_ft_checked": 845,
+  "what_to_fix": null,
+  "evidence": [
+   "https://www.nps.gov/olym/planyourvisit/north-for-quinault.htm",
+   "https://epqs.nationalmap.gov/v1/json?x=-123.6321116&y=47.6277727&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_inner_constance_seans_route",
+  "name": "Home Lake",
+  "verdict": "ok",
+  "elev_ft_checked": 5323,
+  "what_to_fix": null,
+  "evidence": [
+   "https://www.mountainproject.com/area/122778097/inner-constance",
+   "https://www.mountainproject.com/route/122778214/seans-routesecond-wind",
+   "https://epqs.nationalmap.gov/v1/json?x=-123.1641211&y=47.77225&units=Feet&wkid=4326"
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_tahoma_glacier",
+  "name": "St. Andrews Park",
+  "verdict": "wrong",
+  "elev_ft_checked": 5910,
+  "what_to_fix": "Not a legal camp as described. NPS lists no wilderness camp at St. Andrews Park or Lake; off-trail camps must be at least 1/4 mile from established trails (the lake is on the Wonderland Trail) and 100 ft from water, and no tents in meadows. Remove it. The designated trail camp on that approach is South Puyallup River Camp (4000 ft, NPS); higher camps must be on snow or previously used bare ground (near St. Andrews Rock). The notes also lack the permit: a climbing permit is required.",
+  "evidence": [
+   "https://www.nps.gov/mora/planyourvisit/trails-and-backcountry-camp-conditions.htm",
+   "https://www.nps.gov/mora/planyourvisit/wilderness-guidelines-and-regulations.htm",
+   "https://www.komoot.com/highlight/4156268",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.8627763&y=46.8293886&units=Feet&wkid=4326"
+  ]
+ }
+]

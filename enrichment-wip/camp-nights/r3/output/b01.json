@@ -1,0 +1,351 @@
+[
+ {
+  "id": "wa_bulls_tooth_south_ridge",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Middle Chain Lake camp",
+    "elev_ft": 5700,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "A grassy flat beside the lake after a long day from Stevens Pass, with water at hand and a short climb to Bullseye Pass in the morning.",
+    "water": "Lake water beside camp.",
+    "capacity": "",
+    "permit": "",
+    "notes": "Reached by the steep Chain Lakes trail."
+   },
+   {
+    "name": "Lake Margaret camp",
+    "elev_ft": 5424,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "Just below Frosty Pass with lake water; you do the pass on day two and start the last day with the long walk down to Whitepine.",
+    "water": "Lake water.",
+    "capacity": "",
+    "permit": "Fill in the free self-issued wilderness permit at the trailhead.",
+    "notes": "About a quarter mile below Frosty Pass. Some parties stop on high ground just short of the pass instead."
+   }
+  ],
+  "confidence": "high",
+  "plan_conflict": "The plan says camp near Frosty Pass; the usual site is Lake Margaret, just below the pass, though some parties sleep just short of it.",
+  "sources": [
+   "https://trailcatjim.com/bullseye-traverse-chain-lakes-doelle-lakes-bulls-head-bulls-tooth/",
+   "https://brookebeyond.com/bullseye-traverse-day-2-chain-lakes-to-frosty-pass-via-bulls-tooth-summit",
+   "https://wenatcheeoutdoors.org/2017/01/08/chain-doelle-margaret-lakes-circuit/"
+  ]
+ },
+ {
+  "id": "wa_mount_lyall_south_route",
+  "camps": [
+   {
+    "name": "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "The usual base for Lyall: the climb leaves from the creek here, so summit day is an out-and-back with a light pack and you sleep here again."
+   },
+   {
+    "name": "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+    "nights": [],
+    "role": "route",
+    "why": "Only for the night before if the boat and shuttle times leave no room to start walking; it is far from the climb."
+   },
+   {
+    "name": "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+    "nights": [],
+    "role": "route",
+    "why": "For a late arrival or an early exit at the road end. Sleeping here puts many more miles between you and the mountain."
+   },
+   {
+    "name": "Fivemile Camp, Agnes Creek",
+    "nights": [
+     1
+    ],
+    "role": "route",
+    "why": "Stop here on a late first day. It is a shorter carry, but leaves about three miles to walk before the climb begins."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://onehikeaweek.com/2023/09/11/needle-peak/"
+  ]
+ },
+ {
+  "id": "wa_mount_berge_southwest_route",
+  "camps": [
+   {
+    "name": "Buck Creek Pass and the High Pass camps",
+    "nights": [],
+    "role": "route",
+    "why": "Serves the Buck Creek side of the peak, not the Little Giant and Napeequa walk-in this plan uses. Sleep here only if you come from that side."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The camp on file is for the Buck Creek approach; the plan's treeline camp on the southwest side has no confirmed location height.",
+  "sources": [
+   "https://summitpost.org/mount-berge/664777",
+   "https://trailcatjim.com/buck-mtn-napeequa-mtn-high-giant-traverse/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1130849"
+  ]
+ },
+ {
+  "id": "wa_north_face_of_the_mole",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Edward Mesa camp",
+    "elev_ft": 7200,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "High on the plateau beside The Mole, so the climb is a short drop around to the north side. The price is a very steep carry with full packs.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "The Hook Creek walk-in is brushy and steep, and snow lingers on the mesa into early summer. Some parties bivy lower in the upper Hook Creek basin, where dry flat spots are scarce early in the season."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": null,
+  "sources": [
+   "https://cascadeclimbers.com/forum/topic/80381-tr-the-mole-edwards-peak-south-face-652011/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=181338",
+   "https://www.mountaineers.org/activities/activities/alpine-scramble-edwards-mesa-enchantments-traverse-2",
+   "https://cascadeclimbers.com/forum/topic/74289-tr-the-mole-north-face-652010/"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "camp and height from a party on another face"
+ },
+ {
+  "id": "wa_rock_mountain_northeast_ridge",
+  "camps": [
+   {
+    "name": "Crescent Lake",
+    "nights": [
+     1
+    ],
+    "role": "route",
+    "why": "Pick it to push farther on day one and sleep by a lake closer to Rock Mountain, at the cost of a longer first day with a loaded pack."
+   },
+   {
+    "name": "Merritt Lake",
+    "nights": [],
+    "role": "route",
+    "why": "The easy first camp for a late start. Stopping here leaves Mastiff, Howard and Rock Mountain all for the next day."
+   },
+   {
+    "name": "Mount Howard summit-area bivouac",
+    "nights": [],
+    "role": "route",
+    "why": "A dry crest bivy for sunset and dawn views. You carry water and overnight gear high on the peak, so it is a choice, not the plan."
+   },
+   {
+    "name": "Rock Lake",
+    "nights": [],
+    "role": "route",
+    "why": "Lies close under Rock Mountain, past Crescent Lake. Only for parties moving fast enough on day one to get that far."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Upper Canaan Lake basin camp",
+    "elev_ft": 6050,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Ends the first day once Mastiff and Howard are done, leaving the crossing to Rock Mountain and the descent to the highway for the morning.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "A basin camp above Canaan Lake, off the crest."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": "The route page lists Crescent Lake as the main camp, but this plan sleeps in the Upper Canaan Lake basin.",
+  "sources": [
+   "https://trailcatjim.com/nason-ridge-summit-traverse-mt-mastiff-to-rock-mountain/"
+  ]
+ },
+ {
+  "id": "wa_tupshin_peak_east_face",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Company Creek trailhead bivy",
+    "elev_ft": 1200,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Sleeping low after the boat lets you start the long off-trail climb at first light. Carrying on up the trail shortens the next day.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Larch bivy in the basin southeast of Tupshin",
+    "elev_ft": 7000,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     2,
+     3
+    ],
+    "why": "Flat ground by a creek among the highest larches, a short climb below the east face. Sleep here before or after the summit, as timing allows.",
+    "water": "A small creek near the flat spot.",
+    "capacity": "",
+    "permit": "",
+    "notes": "Height is approximate. Reached over the pass above Bird Lakes and a ledge system below Whitegoat Peak. The other common base is Bird Creek, on a different approach."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan puts the high bivy in the Bird Lakes basin; the documented night on this approach was farther on, in the basin southeast of Tupshin.",
+  "sources": [
+   "https://lemkeclimbs.com/?p=2842",
+   "https://www.fs.usda.gov/recarea/okawen/recreation/recarea/?recid=57153&actid=51",
+   "https://www.summitpost.org/tupshin-peak/154224"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "camp heights estimated"
+ },
+ {
+  "id": "wa_agnes_mountain_south_ridge",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Swamp Creek camp on the PCT",
+    "elev_ft": 2800,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "A trail camp with creek water that ends the easy miles; the off-trail climb through brush starts fresh the next morning.",
+    "water": "Swamp Creek.",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Upper Blue Basin camp",
+    "elev_ft": 5000,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "A rest point after the brush and slabs above the creeks. It splits the loaded carry, leaving a shorter move to the pass next day.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "Off trail, below Asa Peak."
+   },
+   {
+    "name": "High camp near Icy-Spruce Pass",
+    "elev_ft": 6760,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3,
+     4
+    ],
+    "why": "The closest comfortable base for the south ridge: the very long summit day starts and ends here before you pack out.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": null,
+  "sources": [
+   "https://trailcatjim.com/agnes-mtn-via-south-ridge-northwest-face-gunsight-peak-attempt/",
+   "https://onehikeaweek.com/2020/07/20/agnes-mountain/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1234637"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 2 camp has no confirmed height"
+ },
+ {
+  "id": "wa_bears_breast_mountain_infinite_beauty",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Waptus River PCT crossing camp",
+    "elev_ft": 3365,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "A popular camp with river water where the climbers' path leaves the trail. Parties wanting a shorter summit day carry on to bivy by Shovel Creek.",
+    "water": "Waptus River.",
+    "capacity": "",
+    "permit": "",
+    "notes": "The bridge is gone, so expect a ford; it can be deep and fast in early summer."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "Climbing parties also sleep higher, beside Shovel Creek, and the plan's Waptus River bridge is out, so the river must be forded.",
+  "sources": [
+   "https://pctwashington.com/descriptions/section_j",
+   "https://www.mountainproject.com/area/127298931/bears-breast-mountain",
+   "https://galenweld.com/blog/2025/10/11/trip-report-bears-breast-mega-slab",
+   "https://cascadeclimbers.com/forum/topic/104556-tr-bear%E2%80%99s-breast-summit-chief-se-face-on-bear%E2%80%99s-breast-e-to-w-ridge-traverse-on-summit-chief-09012022/",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8034049"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "parties on the route bivied elsewhere"
+ },
+ {
+  "id": "wa_bears_breast_mountain_timeless_treasure",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Waptus River PCT crossing camp",
+    "elev_ft": 3365,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "A popular camp with river water where the climbers' path leaves the trail. Parties wanting a shorter summit day carry on to bivy by Shovel Creek.",
+    "water": "Waptus River.",
+    "capacity": "",
+    "permit": "",
+    "notes": "The bridge is gone, so expect a ford; it can be deep and fast in early summer."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "Climbing parties also sleep higher, beside Shovel Creek, and the plan's Waptus River bridge is out, so the river must be forded.",
+  "sources": [
+   "https://pctwashington.com/descriptions/section_j",
+   "https://www.mountainproject.com/area/127298931/bears-breast-mountain",
+   "https://galenweld.com/blog/2025/10/11/trip-report-bears-breast-mega-slab",
+   "https://cascadeclimbers.com/forum/topic/104556-tr-bear%E2%80%99s-breast-summit-chief-se-face-on-bear%E2%80%99s-breast-e-to-w-ridge-traverse-on-summit-chief-09012022/",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8034049"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "parties on the route bivied elsewhere"
+ }
+]
