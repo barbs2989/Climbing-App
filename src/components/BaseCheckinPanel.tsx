@@ -151,7 +151,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
     :q.isPending?<LoadingRows C={C} label="Loading check-ins…" style={{marginBottom:8}}/>
     :<div style={{fontSize:13,color:C.textSub,marginBottom:8}}>{baseWp?"Nobody has checked in at the base yet — the Base pin on the map is where this route records its start.":"Nobody has checked in at the base yet."}</div>}
     {target?<div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 12px",marginBottom:12}}>
-      {!guide?<button onClick={startGuide} style={{...BTN,width:"100%",background:C.blueBg,color:C.onSolid,border:`1px solid ${C.blueDim}`}}>How far am I from the base?</button>
+      {!guide?<button onClick={startGuide} style={{...BTN,width:"100%",background:"transparent",color:C.text,border:`1px solid ${C.border}`}}>How far am I from the base?</button>
       :<div><div role="status" aria-live="polite">
         <div style={{fontSize:13,color:guide.err?C.amber:g&&g.arrived?C.green:C.text,fontWeight:600,lineHeight:1.45}}>{guide.err?guide.err:g?g.line:"Finding you — this works best out in the open…"}</div>
         {g?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:3}}>{"Measured to "+target.what+". Updates as you walk."}</div>:null}

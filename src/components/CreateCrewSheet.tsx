@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { C, SL, routePlace } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
-import { BTN_PRIMARY } from "../../lib/buttonStyles.js";
+import { BTN_MAIN } from "../../lib/buttonStyles.js";
 import ClimbNameSearch from "./ClimbNameSearch.tsx";
 import AreaPlacePicker, { crewAreaRefusal, type CrewArea } from "./AreaPlacePicker.tsx";
 
@@ -129,7 +129,7 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
       {by === "area" && onArea ? <div>
         <SL>Where you’re meeting</SL>
         <AreaPlacePicker value={area} onChange={setArea} />
-        <button type="button" disabled={!area || !!areaNo} onClick={() => { if (area && !areaNo) onArea(area); }} style={{ ...BTN_PRIMARY(C), width: "100%", minHeight: 44, marginTop: 12, opacity: area && !areaNo ? 1 : 0.5, cursor: area && !areaNo ? "pointer" : "default" }}>{area && !areaNo ? "Next: a session at " + area.name : "Pick a crag, canyon or range"}</button>
+        <button type="button" disabled={!area || !!areaNo} onClick={() => { if (area && !areaNo) onArea(area); }} style={{ ...BTN_MAIN(C), width: "100%", minHeight: 44, marginTop: 12, opacity: area && !areaNo ? 1 : 0.5, cursor: area && !areaNo ? "pointer" : "default" }}>{area && !areaNo ? "Next: a session at " + area.name : "Pick a crag, canyon or range"}</button>
       </div> : <>
         <div style={{ marginBottom: findClimbs ? 16 : 0 }}><SavedClimbList picks={picks} formedIds={formedIds} onRoute={pickRoute} heading={listHeading} intro={listIntro} /></div>
         {findClimbs ? <div>

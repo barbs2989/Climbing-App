@@ -184,6 +184,6 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
         </div>:null}
         {(USE_DB&&!who&&!cragOnly)?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,padding:"8px 2px",marginBottom:12}}>{"Sign in to see the climbers looking for a partner on this "+noun+", and to list yourself."}</div>:null}
         {(USE_DB||cragOnly)?null:<EmptyState C={C} icon="partners" art={<EmptyDrawing kind="rope"/>}>No partners listed yet for this route.</EmptyState>}
-        {/* On a crag route a signed-in climber already has "See all at <crag>"; this one opened the finder on the climb, which offers only a button to that same search. *//* Under the locked search its See more in Crews is this link. */!_pf&&onFindPartners&&!(cragOnly&&USE_DB&&who)?<button onClick={onFindPartners} style={{...BTN,width:"100%",marginTop:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>{"Explore all partners in the finder ›"}</button>:null}
+        {/* On a crag route a signed-in climber already has "See all at <crag>"; this one opened the finder on the climb, which offers only a button to that same search. *//* Under the locked search its See more in Crews is this link. */!_pf&&onFindPartners&&!(cragOnly&&USE_DB&&who)?<button onClick={onFindPartners} style={{...BTN,width:"100%",marginTop:8,border:"1px solid "+C.border,background:"transparent",color:C.text}}>{"Explore all partners in the finder ›"}</button>:null}
       </div>;
 }

@@ -88,7 +88,7 @@ export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = fa
     </div>
   );
   return (
-    <div style={bleed ? { background: HERO_BG, margin: "0 -14px " + mb + "px", padding: "16px 16px", borderBottom: "1px solid " + C.border } : { background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
+    <div style={bleed ? { background: HERO_BG, margin: "0 -16px " + mb + "px", padding: "16px 16px", borderBottom: "1px solid " + C.border } : { background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
         <h1 style={{ flex: 1, minWidth: 0, margin: 0, fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 700, letterSpacing: 0, lineHeight: 1.12, color: C.text, overflowWrap: "anywhere" }}>{title}</h1>
         {right || null}
