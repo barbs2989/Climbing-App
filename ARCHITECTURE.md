@@ -100,7 +100,7 @@ declared in ONE place, `lib/lazyScreens.js`:
 |---|---|
 | The route page, Find, Ranks, crew cards, the add and log forms, legal pages, the fire map | `lazy()` with a skeleton or scrim at the render site; downloaded on first open |
 | The tabs that are not Home (Logbook, Profile, Groups, Crews lists), Resume, Settings › Privacy | `suspended()`: its own empty `Suspense`; downloaded while the browser is idle after first paint |
-| 33 pop-ups and sheets that open only on a tap (the other Settings sheets, an open group's tabs, the log, vouch, report and invite sheets, another climber's profile) | `suspended()`; downloaded one at a time after the tabs, skipped when the browser asks to save data |
+| 33 pop-ups and sheets that open only on a tap (the other Settings sheets, an open group's tabs, the log, vouch, report and invite sheets, another climber's profile) | `suspended()`; downloaded four at a time after the tabs, skipped when the browser asks to save data |
 
 Measured 2026-12-26: moving those 33 out took the main chunk from 1,822 KB to 1,468 KB (560 to 467 KB
 compressed). It had grown from 1,555 KB in six weeks because a new sheet was added to `App` with a
