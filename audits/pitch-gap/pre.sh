@@ -9,6 +9,7 @@ for b in "$@"; do
   node $D/scan-sources.mjs $f > /tmp/pre.$$ 2>&1 || { echo "$b scan-sources:"; tail -8 /tmp/pre.$$; rc=1; continue; }
   node $D/validate.mjs $f > /tmp/pre.$$ 2>&1 || { echo "$b validate:"; tail -8 /tmp/pre.$$; rc=1; continue; }
   npm run -s audit:copied-prose -- $f > /tmp/pre.$$ 2>&1 || { echo "$b copied-prose:"; tail -8 /tmp/pre.$$; rc=1; continue; }
+  node $D/check-facts.mjs $f | grep -q "starts None but" && { echo "$b: a None line that mentions a rappel"; rc=1; continue; }
   node $D/check-facts.mjs $f | grep -q "all-caps" && { echo "$b: all-caps word (the apply refuses it)"; node $D/check-facts.mjs $f | grep all-caps; rc=1; continue; }
   echo "$b check-facts: $(node $D/check-facts.mjs $f | tail -n +2 | tr '\n' ';' | cut -c1-900)"
   echo "$b stored-diff: $(node $D/stored-diff.mjs $f 2>&1 | tail -n +2 | tr '\n' ';' | cut -c1-400)"
