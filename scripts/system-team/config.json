@@ -1,0 +1,50 @@
+{
+  "maxFixesPerDay": 4,
+  "reviewer": true,
+  "minPeople": 2,
+  "onePersonRepeats": 3,
+  "errorWindowMin": 60,
+  "outsideEveryPasses": 3,
+  "outsideFailMin": 25,
+  "agentTimeoutMin": 180,
+  "checksTimeoutMin": 180,
+  "summaryHour": 7,
+  "functionsEveryPasses": 6,
+  "agents": {
+    "screens": {
+      "model": "opus",
+      "effort": "high",
+      "why": "Finds a crash in dense app code from a minified stack and writes the fix that goes live without the owner. Strong at code; a different model from the Reviewer, so the review is an independent read."
+    },
+    "database": {
+      "model": "fable",
+      "effort": "high",
+      "why": "Reads policies, grants and functions and writes migrations for the live database. The costliest thing to get wrong, so the most capable model."
+    },
+    "jobs": {
+      "model": "sonnet",
+      "effort": "medium",
+      "why": "Reads a log, loads a job again or corrects a script. Bounded work with clear signals."
+    },
+    "services": {
+      "model": "sonnet",
+      "effort": "medium",
+      "why": "Decides whether another organisation's service is down or changed, and usually ends by watching. Occasionally a small change to the caller."
+    },
+    "release": {
+      "model": "sonnet",
+      "effort": "high",
+      "why": "Reads long check logs and tells a flaky run from a real fault, then a small fix or a revert. Careful reading more than deep design."
+    },
+    "reviewer": {
+      "model": "fable",
+      "effort": "high",
+      "why": "The last read before a fix reaches every climber, and the one that must spot a planted report. Never weaker than the agent whose work it reads."
+    }
+  },
+  "secondAttempt": {
+    "model": "fable",
+    "effort": "high",
+    "why": "A first attempt failed or the Reviewer blocked it: the next one gets the most capable model."
+  }
+}

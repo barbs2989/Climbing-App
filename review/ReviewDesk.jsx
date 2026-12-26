@@ -22,17 +22,18 @@
 // REVIEWER role (0530) who may open the desk and work edits and flags but not ban, lock or decide appeals.
 // Those sections live in DeskSections.jsx.
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../src/AuthContext.tsx";
 import { supabase } from "../lib/supabase";
 import SafetySection from "./SafetySection";
 import ReportLeadsSection from "./ReportLeadsSection";
+import SystemMapSection from "./SystemMapSection";
 import { HealthStrip, HistorySection, ClimbersSection, AppealsSection, LocksSection, WorklistSection, BasePinsSection, FieldHistory, WordDiff } from "./DeskSections";
 import {
   useCanReview, useFieldContributions, useOpenRouteFlags, useContributionFields, useRouteRowsByIds,
   useAreaEditRowsByIds, approveFieldContribution, rejectFieldContribution, setRouteFieldConfidence,
   resolveRouteFlag, submitContribution, REMOVAL_NOTE, useWallOrderSuggestions, useWallRoutesByAreaIds, resolveWallOrder,
   useAdminQueueCounts,
+  useAiVerdicts,
 } from "../lib/db";
 import { GpsSubmissionQueue } from "../lib/GpsSubmissionQueue";
 import { editRemoves } from "../lib/editRemoves.js";
@@ -73,27 +74,7 @@ const when = (iso) => { try { return new Date(iso).toLocaleDateString(DLOCALE, {
 const ageDays = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
 
 // ── AI verdicts (0436) ───────────────────────────────────────────────────────────────
-function useAiVerdicts(enabled) {
-  return useQuery({
-    queryKey: ["review-ai-verdicts"],
-    enabled: !!supabase && !!enabled,
-    queryFn: async () => {
-      // PAGED: the API caps one read at its max-rows (1000 on a hosted project), so `.limit(5000)` quietly
-      // returned the first 1000 and every verdict after them read as "Not checked yet" -- and a row that
-      // looked unchecked could be approved by hand without the AI's disagreement shown beside it.
-      const by = {};
-      for (let from = 0; ; from += 1000) {
-        const { data, error } = await supabase.from("review_ai_verdicts")
-          .select("item_kind,item_id,item_hash,ai_value,verdict,confidence,sources,reasoning,model,checked_at,auto_action,auto_note,auto_at,auto_hash")
-          .order("item_kind").order("item_id").range(from, from + 999);
-        if (error) throw error;
-        (data || []).forEach((v) => { by[v.item_kind + ":" + v.item_id] = v; });
-        if (!data || data.length < 1000) break;
-      }
-      return by;
-    },
-  });
-}
+// useAiVerdicts lives in lib/db-admin.js with the desk's other reads (the System map's rule: a screen reads through lib/db).
 const VERDICT = {
   agree: { label: "AI agrees", col: C.green, bg: C.greenBg },
   disagree: { label: "AI disagrees", col: C.red, bg: C.redBg },
@@ -194,7 +175,8 @@ export default function ReviewDesk() {
 // DATA REQUESTS (0685, review.html#datarequests): what climbers asked for from Settings, Your data; admin only.
 // FROM TRIP REPORTS (review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
-const SECTIONS = [["home", "Needs you"], ["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
+// SYSTEM MAP (2026-12-26, review.html#system): every part of the app and how they connect, what is broken and what the agent team is doing about it; admin only (SystemMapSection.jsx).
+const SECTIONS = [["home", "Needs you"], ["system", "System map"], ["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : admin ? "home" : "edits"; };
 function Desk({ admin }) {
@@ -233,7 +215,7 @@ function Desk({ admin }) {
     </div> : sec === "feedback" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
-    </div> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
+    </div> : sec === "system" ? <SystemMapSection /> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
       : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
   </div>;
 }

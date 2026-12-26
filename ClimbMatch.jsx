@@ -131,7 +131,7 @@ import SettingsMenuSheet from "./src/components/SettingsMenuSheet.tsx";
 import MenuSignposts from "./src/components/MenuSignposts.tsx";
 import LogClimbSheet from "./src/components/LogClimbSheet.tsx";
 import { deleteLogEntry } from "./lib/deleteLogEntry.js";
-import { saveChange, saveFailedText, isConnectionFailure, refusalText } from "./lib/save.js";
+import { saveChange, saveFailedText, isConnectionFailure, refusalText } from "./lib/save.js";import { setErrorScreen } from "./lib/errorReport.js";
 import { useNewAlerts, groupReqAlertId, newBox, newFirst } from "./lib/newAlerts.js";
 import { agreedState, alertStateDirty, mergeAlertState, newestFirst } from "./lib/alertState.js";
 import { useAlertRefresh, useOpenCrewsRefresh } from "./lib/alertRefresh.js";
@@ -200,6 +200,7 @@ export default function App(){
   //
   useRosters();/* starts loading the tick lists once the first screen is up, and redraws the list chips when they land */
   const [tab,setTab]=useState(tabAfterChunkReload),[selRoute,setSelRoute]=useState(null),[routeFrom,setRouteFrom]=useState("routes"),[routeStack,setRouteStack]=useState([]),[msgBack,setMsgBack]=useState("crew"),[msgBackOverlay,setMsgBackOverlay]=useState(null),[chatFromInbox,setChatFromInbox]=useState(false),[homeDismiss,setHomeDismissRaw]=useState([]),[condExpand,setCondExpand]=useState(false),[cragSort,setCragSort]=useState("grade"),[cragFilter,setCragFilter]=useState("all"),[dateFmt,setDateFmt]=useState(loadDateFmt),[selArea,setSelArea]=useState(null),[routeView,setRouteView]=useState("areas");const [areaTreeOpen,setAreaTreeOpen]=useState(false);const [localComments,setLocalComments]=useState([]);const notifyMentions=(txt,candidates,_extra)=>{const ids=extractMentionIds(txt,candidates||[]).filter(function(mid){return mid!==0;});if(!ids.length)return;const names=ids.map(function(mid){const c=(candidates||[]).find(function(x){return x.id===mid;});return c?pubFirst(c):null;}).filter(Boolean);/* "Notified X" claimed a push that does not exist — there is no per-user notification table (0061 is GPS-only), so nothing reaches the mentioned climber. The mention itself is real and visible in the posted text, so say only that. */if(names.length)showToast("Mentioned "+names.join(", "));};
+useEffect(()=>{if(!selRoute)setErrorScreen(tab);},[tab,selRoute]); /* a crash report names the screen it happened on (lib/errorReport.js, 0694); with a climb open RouteDetail names its own tab */
   const [_barHidden,setBarHidden]=useHideOnScroll(!wide,tab);/* the phone tab bar hides on a scroll down (lib/hideOnScroll.js) */
   useEffect(function(){try{window.sessionStorage.setItem(TAB_KEY,tab);}catch(e){}},[tab]);
   useEnrichmentDb();
