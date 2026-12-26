@@ -134,6 +134,12 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
 - A Class 1 to 3 route or a hike has no rack, and no rope unless it crosses a glacier. A scramble is never roped.
 - Not allowed: generic kit ("Helmet", "Approach footwear"); a route description in `rope_note`; rope length
   derived from route length.
+- **One rope answer per route.** Every field that names the rope (`rope_length_m`, `rope_note`, `rappels`,
+  `rappel_detail`, `rappel_count_note`, gear, rack, `what_to_bring`, `pro_tips`, descent, itinerary) says the
+  same thing: the same length, the same number of ropes. "Barely" in one field against "sufficient" in
+  another is a contradiction: say it reaches, and state a real limit as a fact ("uses nearly the full length").
+  Where pages disagree, state the conservative rope and the lesser option with its limit. A second option is
+  fine when the sentence says which descent it is for. Audit and method: `audits/rope-contradictions/`.
 
 ### Camping and water
 
