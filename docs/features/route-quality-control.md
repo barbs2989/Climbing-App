@@ -277,6 +277,13 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   through `resolve_area_warning`; the climber is told either way. Counted in `useAdminQueueCounts().warnings`. Warnings are
   NOT in the nightly AI export (`scripts/review-queue-export.mjs` reads `field`, `new_route` and `new_area` only) or the
   autopilot: whether the AI should judge them is left to the owner.
+- **Safety desk: saved replies, a spot-check of the AI, and j / k (owner 2026-12-26)**: *Suspend…* and *Ban…* offer
+  saved replies (`SAFETY_REPLIES` in `lib/safetyRules.js`) that fill what the person is shown; the box stays
+  editable, and no reply names or quotes the reporter. *Closed* says, for each report the AI had read, whether it
+  had suggested the same or otherwise (`Suggested`, `aiDiffers`: "acted" = closed as actioned; the AI "would have
+  acted" when it suggested removing or hiding content or touching the account, a rough match), counts the matches,
+  and can show only where it differed. j and k step through the report cards, as in the edits table. No new table.
+  The reporter still sees only that it was reviewed.
 - **The AI suggests on a safety report; it never decides (0693, owner 2026-12-26)**: each open report in
   *Waiting* carries an *AI suggestion — you decide* box (`Suggestion` in `review/SafetySection.jsx`,
   `useSafetySuggestions`): a summary, the rule it thinks applies, what it would do with the content and the account,

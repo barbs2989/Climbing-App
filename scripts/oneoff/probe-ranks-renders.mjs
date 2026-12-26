@@ -147,11 +147,11 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const seed3 = [[["leaderboard", "overall", null, null, ""], [me, ROWS[1]]]];
   const h = render({ ...base, rankBoard: "points", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed3);
   const t = text(h);
-  /You’re #250 of 4,321/.test(t) ? ok("You're #N of M reads the server's standing") : fail("You're #N of M counted the returned rows, not stats.standing");
+  /#250\s*of 4,321 climbers/.test(t) ? ok("the figures (#N, of M climbers; the You're #N of M row until 2026-12-26) read the server's standing") : fail("You're #N of M counted the returned rows, not stats.standing");
   /The top 100 of 4,321 climbers ranked/.test(t) ? ok("the footer names the board's true size") : fail("the footer counted the returned rows");
   /aria-label="#250, /.test(h) ? ok("your pinned row carries your true rank") : fail("your pinned row shows a rank counted from the returned rows");
   const old = text(render({ ...base, rankBoard: "points", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed));
-  /You’re #2 of 2/.test(old) ? ok("without stats.standing (before 0379) the board still counts its rows") : fail("the pre-0379 fallback broke");
+  /#2\s*of 2 climbers/.test(old) ? ok("without stats.standing (before 0379) the board still counts its rows") : fail("the pre-0379 fallback broke");
 }
 // 7. 2026-12-02: the signed-in board opens on Near me (seeded only under the near key, it still lists the climber), the
 //    signed-out one on Overall, and neither offers Logged or Total sends.

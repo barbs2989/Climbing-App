@@ -9,8 +9,9 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
   Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
 - **An empty board draws a ridge** (2026-12-16): a board nobody is on (Friends, Near me, or no one scored) draws `EmptyDrawing` *ridge* over its unchanged sentence, and Top climbs with none in scope a *peak*; *This board couldn’t be read* keeps no drawing.
-- **Scope** row: Overall · Near me (home zip + radius) · Friends · By area —
-  four equal-width boxes across the full row, 46px tall at 14px type (a 44px touch target), not small scrolling chips.
+- **The page top wears Home’s look** (owner picked look B of the Ranks more-branding mock-up, 2026-12-26): on a phone the contour band (`HOME_GLOW`) sits behind the figures and the scope switch. The figures (`PageFigures`) are your place (*#4 · of 8 climbers*), your number on this board, and how far the next place up is (*7 · to #3*); they stand where the opening sentence and the *You’re #N of M* row used to. A board still loading or unread draws dashes; Top climbs, a hidden climber and an unranked one get no figures (the lines under the dropdowns say why); the gap is left out at #1 and past the top 100. The website shows the figures without the band. The climbs-to-confirm line is handed in as `notice` and sits under the band.
+- **Scope** switch: Overall · Near me (home zip + radius) · Friends · By area —
+  four words with an orange underline (`VIEW_TAB`, the Logbook’s switch: the type follows the screen width, the row never scrolls). Four boxes until 2026-12-26.
 - **The ridge** (`RankRidge`, owner 2026-12-16, mock-up approved): above the table of every climber board, the first
   three ranked rows stand on the summits of one drawn ridge (second, first, third, as a podium stands), each with its
   name and the number the table prints. Summit height follows the RANK, so climbers who tie stand level; with one or two
