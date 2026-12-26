@@ -15,6 +15,8 @@ import { ATYPE } from "../../lib/areaBrowserShared.js";
    stays (owner, 2026-11-18: "separated by routes and areas"), and this row carries the place hits across it. */
 export const AREAS_PLACEHOLDER = "Search peaks, crags and areas…";
 export const ROUTES_PLACEHOLDER = "Route names — for a peak, use Areas";
+/** The same pointer where the box shares its row with a Filters button on a phone (the Route finder): the long one was cut off at "…use Area". */
+export const ROUTES_PLACEHOLDER_SHORT = "Route name (peaks: Areas)";
 
 export type SearchModeHintArea = Pick<AreaRow, "id" | "name" | "area_type">;
 export interface SearchModeHintProps {
