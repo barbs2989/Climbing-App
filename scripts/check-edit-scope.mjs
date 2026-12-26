@@ -85,7 +85,9 @@ const PAGE_SIDE = [
   [/<SeasonalGuidancePanel route=\{enrichRoute\(route\)\}[^>]*onEditClimate=\{\(\)=>\{openFix\("climate"\);\}\}\/>/, "the climate pencil in the one SEASON section (RouteDetail)"],
   [/<PartnerRequirementsPanel [^>]*onEdit=\{\(\)=>setAutoFix\(selRoute\.id\+"#partnerRequirements"\)\}\/>/, "the PARTNER REQUIREMENTS pencil (ClimbMatch)"],
   [/_hd\?\["Approach",effDistKm\(route\)/, "the boulder header's Approach cell, drawn only with a value (RouteDetail)"],
-  [/protOf\(route\)\|\|\(cragOnly&&routeAscentFt\(route\)==null\)\?null:\["Gain"/, "the crag header's Gain cell, drawn only with a value (RouteDetail)"],
+  [/protOf\(route\)\|\|\(routeAscentFt\(route\)==null&&!fieldScope\("gain",_scx\)\)\?null:\["Gain"/, "the header's Gain cell, drawn empty only where the sheet offers gain (RouteDetail)"],
+  [/cragOnly\|\|\(!_hd&&!fieldScope\("dist",_scx\)\)\?null:\["Dist"/, "the header's Distance cell, drawn empty only where the sheet offers distance (RouteDetail)"],
+  [/return k&&fieldScope\(k,_scx\)\?\["Add",function\(\)\{openFix\(k\);\}/, "an empty header cell says Add only where the sheet offers its field (RouteDetail)"],
 ];
 const app = readAppFile(path.join(ROOT, "ClimbMatch.jsx")); // the Partners tab body is App's
 const pageLost = PAGE_SIDE.filter(([re]) => !re.test(rd) && !re.test(app)).map(([, n]) => n);

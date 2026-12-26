@@ -402,6 +402,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
    (0190/0200/0201): every word is replaced by all its forms ("Mt Baker" -> "mount mt baker"). `check:search-norm` fails if the two diverge.
    Fuzzy fallback: RPC `search_names_fuzzy`.
 6. Map kit (`lib/mapKit.jsx`): `loadLeaflet` (lazy, with `warmLeafletOffline`), `baseTileLayer` (street/sat/topo from `MAP_TILE_URLS`, or a NASA GIBS snow layer via `isSnowLayer`),
+   **Getting there opens on Street, and pins are edged** (owner note, 2026-12-25): `WalkInMap` opens on the Street layer (`layer`, default `"street"`; the owner's trail queue passes `"topo"`), Topo and Satellite one tap away. Every pin `wpDivIcon` draws carries a thin near-black line outside its white ring, so the pale Crag and Topout discs read on a light map.
    `applyBaseLayer` (swaps the layer and drops Leaflet's zoom control 56px below the layer row so "+" is not hidden - #2411), `addTileCredit`
    (the credit control, once per map; `applyBaseLayer` calls it, and so does `GPXMap` when it builds its first layer itself -- until
    2026-11-11 the route map showed no tile credit at all until a layer button was pressed),

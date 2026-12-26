@@ -42,7 +42,7 @@ function SubmissionCard({ r, notify, onOpenRoute }) {
     <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.45 }}>{[(r.points || pts.length) + " points", fmtTrailLen(trailLenM(pts)), r.climber_name ? "From " + r.climber_name : null, r.climb_date ? "Walked " + shortDate(r.climb_date) : null, r.quality_score != null ? "Score " + r.quality_score : null].filter(Boolean).join(" · ")}</div>
     {r.notes ? <div style={{ fontSize: 13, color: C.textSub, marginTop: 8, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.notes}</div> : null}
     {Array.isArray(r.issues) && r.issues.length ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>{"Checks flagged: " + r.issues.join("; ")}</div> : null}
-    <div style={{ marginTop: 8 }}><WalkInMap pts={pts} park={placed(r.parking_lat, r.parking_lng) ? { lat: Number(r.parking_lat), lng: Number(r.parking_lng) } : null} crag={placed(r.crag_lat, r.crag_lng) ? { lat: Number(r.crag_lat), lng: Number(r.crag_lng) }   : null} /></div>
+    <div style={{ marginTop: 8 }}><WalkInMap pts={pts} park={placed(r.parking_lat, r.parking_lng) ? { lat: Number(r.parking_lat), lng: Number(r.parking_lng) } : null} crag={placed(r.crag_lat, r.crag_lng) ? { lat: Number(r.crag_lat), lng: Number(r.crag_lng) }   : null} layer="topo" /></div>
     {short ? <div style={{ fontSize: 12, color: C.red, marginTop: 8 }}>Under 10 points: the map draws no line this short, so it can only be turned down.</div> : null}
     {r.area_id ? <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, minHeight: 44, fontSize: 13, color: C.text, cursor: "pointer" }}>
       <input type="checkbox" checked={toArea} onChange={(e) => setToArea(e.target.checked)} style={{ width: 18, height: 18 }} />
