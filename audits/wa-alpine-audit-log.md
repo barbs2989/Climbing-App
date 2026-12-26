@@ -44643,3 +44643,56 @@ refuted from current Forest Service alert pages found -- both are already hedged
 text as check-before-you-go, so left as-is.
 
 Next batch continues id-ascending from `wa_hadley_peak_cougar_divide`.
+
+## Batch 676 (2026-12-26) -- Hadley Peak, Hagan Mountain (2 routes), Half Moon (2 routes), Helmet Butte, Hibox Mountain, Himmelhorn (3 routes)
+
+Checked: `wa_hadley_peak_skyline_divide`, `wa_hagan_mountain_north_slopes_blum_lakes`,
+`wa_hagan_mountain_south`, `wa_half_moon_southwest_slopes`, `wa_half_moon_uncle_wehrly_s_toupee`,
+`wa_helmet_butte_standard_route`, `wa_hibox_mountain_south_face`, `wa_himmelhorn_southeast_route`,
+`wa_himmelhorn_stonehenge`, `wa_himmelhorn_wild_hair_crack`.
+
+1 fix, 1 flagged, 7 clean:
+
+- **wa_half_moon_uncle_wehrly_s_toupee** -- FIXED. Stored `fa` named "Chris Mutzel, Jimmy Voorhis,
+  2017" but no source found mentions a Voorhis on this route. The AAC's own 2018 report (written
+  by Mutzel) and independent coverage both name the second climber as Eric Wehrly -- who the route
+  is literally named after ("Uncle Wehrly's Toupee," a joke about Wehrly's hair at 50). Pitch count
+  (5) and grade (III 5.10-) both already matched. Corrected `fa`; see
+  `audits/sql/2026-12-26-batch-676.sql`.
+- **wa_half_moon_southwest_slopes** -- FLAGGED, but as an identity oddity rather than a wrong fact:
+  the id's "southwest_slopes" slug doesn't match the stored `name` ("North Ridge"), and a real
+  Half Moon North Ridge route does exist (SummitPost has a dedicated page for it, approached from
+  the notch north of the peak, matching the stored approach text) -- so the *name* and route
+  details look correct, it's the *id* that doesn't match what the row now describes. Per
+  `docs/codebase/route-identity.md`, ids are stable identifiers and not to be renamed casually, so
+  left as-is for a human to decide whether the id should be corrected. The peak's 1942 Beckey-party
+  FA year is independently confirmed, but no source found ties that specific 1942 ascent to the
+  North Ridge line by name (vs. nearby Half Moon routes like Butter Face, Lunar Rubble or West
+  Face) -- not contradicted, just unconfirmed at that level of detail.
+- **wa_hadley_peak_skyline_divide** -- confirmed. High point (7,515 ft) matches the same Hadley
+  Peak figure already confirmed in batch 675. FS Road 37's closure at milepost 3.1 (2021 flood
+  washout, no repair date) is confirmed by the Forest Service's own Skyline Divide trailhead page;
+  the stored detail that the road is gated right at its start (mile 0.03) rather than drivable up
+  to the washout itself could not be independently confirmed, but nothing contradicts it. Not
+  fixed.
+- **wa_hagan_mountain_north_slopes_blum_lakes** and **wa_hagan_mountain_south** -- confirmed.
+  Hagan Mountain's 7,080 ft elevation matches Wikipedia/USGS GNIS exactly on both routes (a
+  Mountaineers.org page giving 7,680 ft looks like a mix-up with neighboring Mount Blum, not a
+  contradiction of the stored value). Not fixed.
+- **wa_helmet_butte_standard_route** -- confirmed. Stored 7,400 ft is the most commonly cited
+  figure across sources that otherwise spread 7,276-7,420 ft (ordinary variance). Not fixed.
+- **wa_himmelhorn_southeast_route** -- confirmed. FA (Ed Cooper, Glen Denny, Joan Firey, Joe
+  Firey, George Whitmore, September 8, 1961) and 7,880 ft elevation both match independent sources
+  exactly. Not fixed.
+- **wa_himmelhorn_stonehenge** -- confirmed exactly. FA (Jason Schilling, Tim Halder, July 6,
+  2015), 8 pitches, 5.10- all match the AAC report and a Cascade Climbers trip report from the FA
+  party itself. Not fixed.
+- **wa_himmelhorn_wild_hair_crack** -- confirmed. FA (Silas Wild, Russ Kroeker, John Roper, 1981)
+  matches an Alpinist account naming the same three climbers and year. Not fixed.
+
+Content-depth gap, not flaggable (1): **wa_hibox_mountain_south_face** is boilerplate/placeholder
+content (generic "verify established access" approach/descent text, no specific detail beyond a
+bare grade/length/pitch label) -- same category as the Garfield Mountain North Route and Granite
+Mountain boilerplate rows from batches 671-674.
+
+Next batch continues id-ascending from `wa_himmelhorn_wild_hair_crack`.
