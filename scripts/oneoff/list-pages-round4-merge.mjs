@@ -40,7 +40,7 @@ const DROP = [
 // rewrites: a sentence told as the first-ascent party's story becomes plain direction, facts unchanged
 const SET = {
   yt_mount_logan_hummingbird_ridge: {
-    approach: "Reach the mountain by ski plane or helicopter into the Kluane icefields; going overland takes one to two weeks, and each aircraft landing needs a permit. The ridge drops about 6 miles from the summit plateau to the Seward Glacier, and base camp sits in the glacier valley under the south face.",
+    approach: "Reach the mountain by ski plane or helicopter into the Kluane icefields; going overland takes one to two weeks, and each aircraft landing needs a permit. The ridge is about 6 miles long, falling from the plateau at the top of the mountain down to the Seward Glacier, and base camp sits in the glacier valley under the south face.",
     descent_text: "Parties do not climb back down the ridge. The way off is over the summit plateau and down the King Trench side of the mountain, so plan that exit, and the food and fuel it needs, before committing: retreat from high on the ridge is very hard.",
   },
   ak_middle_triple_peak_east_buttress: {
@@ -48,7 +48,20 @@ const SET = {
     descent_text: "Rappel the line of ascent, collecting any bivouac gear left on the way up. From the base, return across the glacier and back over the pass to the Tatina Glacier landing for the pickup. Expect iced ropes and anchors after storms.",
   },
 };
-const SUB = { bc_mount_robson_wishbone_arete: { approach: [["The first ascent line then crosses", "The route then crosses"]] } };
+const SUB = {
+  bc_mount_robson_wishbone_arete: { approach: [["The first ascent line then crosses", "The route then crosses"]] },
+  // enrich:apply refused these for repeating eight words of a source page
+  ab_mount_alberta_japanese_route: { approach: [["Park at a pullout on the east side of the Icefields Parkway", "Leave the car at a roadside pullout east of the Icefields Parkway"]] },
+  id_donaldson_peak_jones_creek_route: { approach: [["to the saddle between Donaldson and Point 10,705", "to the saddle that separates Donaldson from Point 10,705"]] },
+  nh_south_twin_mountain_gale_river_trail_and_twinway: { approach: [["The trail follows the North Branch of the Gale River, crossing on a bridge", "The trail keeps to the Gale River's North Branch, which it crosses on a bridge"]] },
+  nh_carter_dome_nineteen_mile_brook_trail_and_carter_dome_trail: { approach: [["about 1 mile north of the Mount Washington Auto Road and", "roughly a mile past the Mount Washington Auto Road heading north, and"]] },
+  nh_mount_hancock_cedar_brook_trail_and_hancock_loop_trail: { approach: [["Start from the Hancock trail parking lot on the Kancamagus Highway (NH 112)", "Start from the parking lot for the Hancock trails, on NH 112 (the Kancamagus Highway)"]] },
+  nh_mount_osceola_summit_mount_osceola_trail: { approach: [["continue about 3.3 miles to the trailhead on the right", "continue about 3.3 miles; the trailhead is on the right side"]] },
+  me_sugarloaf_mountain_appalachian_trail_to_sugarloaf: { hazards: [["Ford of the South Branch of the Carrabassett can be dangerous in high water", "The Carrabassett's South Branch has to be forded, and that is dangerous when the water is high"]] },
+  nh_wildcat_d_wildcat_ridge_trail: { approach: [["Start on Route 16 at the Glen Ellis Falls parking area in Pinkham Notch", "Start in Pinkham Notch, from the Glen Ellis Falls parking area beside Route 16"]] },
+  nh_galehead_mountain_gale_river_trail_and_frost_trail: { overview: [["beside the North Branch of the Gale River, the last part", "beside the Gale River's North Branch, the last part"]] },
+  ut_malidea: { approach: [["turn onto the signed Beef Basin Road, cross the river and the cattle guard", "turn onto Beef Basin Road, which is signed, then cross the river and a cattle guard"]] },
+};
 const merged = {}, log = [];
 // A route on two lists is researched twice; the first batch (by file name) wins a field.
 const taken = new Set((process.argv[4] ? Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${process.argv[4]}`, "utf8"))) : []).flatMap(([id, e]) => Object.keys(e.set).map(k => id + "." + k)));
@@ -59,7 +72,7 @@ for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix + "-") && f.
     for (const [rid, field, why] of DROP) if (rid === id && field in set) { delete set[field]; ledger = ledger.filter(l => l.field !== field); log.push(`drop ${id}.${field}: ${why}`); }
     for (const k of Object.keys(set)) if (taken.has(id + "." + k)) { delete set[k]; ledger = ledger.filter(l => l.field !== k); log.push(`drop ${id}.${k}: already filled from an earlier apply file`); }
     for (const [k, v] of Object.entries(SET[id] || {})) if (k in set) { set[k] = v; log.push(`rewrite ${id}.${k}`); }
-    for (const [k, pairs] of Object.entries(SUB[id] || {})) if (typeof set[k] === "string") for (const [a, b] of pairs) set[k] = set[k].replace(a, b);
+    for (const [k, pairs] of Object.entries(SUB[id] || {})) for (const [a, b] of pairs) { const before = JSON.stringify(set[k]); if (typeof set[k] === "string") set[k] = set[k].replace(a, b); else if (Array.isArray(set[k])) set[k] = set[k].map(x => typeof x === "string" ? x.replace(a, b) : x); if (k in set && JSON.stringify(set[k]) === before) throw new Error(`${id}.${k}: reword did not match`); }
     // a figure nobody could tie to the route's own ledger is not written
     for (const k of ["gain_ft", "dist_km"]) if (k in set && !ledger.some(l => l.field === k)) { delete set[k]; log.push(`drop ${id}.${k}: no ledger entry`); }
     if (!Object.keys(set).length) continue;
