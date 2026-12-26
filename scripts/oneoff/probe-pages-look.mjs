@@ -101,7 +101,7 @@ try {
     return json(r, one ? null : []);
   });
   const go = async q => { await page.goto(base + q, { waitUntil: "domcontentloaded" }); await page.getByRole("button", { name: "Crews", exact: true }).last().waitFor({ timeout: 180000 }); };
-  const doing = n => { const on = !ONLY || ONLY.includes(n); if (on) screen = n; return on; };
+  const doing = n => { const on = !ONLY || ONLY.includes(n) || /^wide-/.test(n) && ONLY.includes("wide"); if (on) screen = n; return on; };
   const menu = async label => { await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.waitForTimeout(600); if (label) await page.getByRole("button", { name: label }).first().click(); };
   const bar = async name => { await go(""); await page.getByRole("button", { name, exact: true }).last().click(); await page.waitForTimeout(800); };
   const step = async (name, fn) => { if (!doing(name)) return; try { await fn(); } catch (e) { bad++; log("FAIL ", name, e.message.slice(0, 300)); await shot(name + "-failed", false).catch(() => {}); } };
