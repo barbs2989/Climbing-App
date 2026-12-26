@@ -7,7 +7,7 @@
 --
 --   1. A CRASH REPORT SAYS WHERE. app_errors (0399) held a message and a minified stack; the page PATH is the same
 --      for every screen of a one-page app, so a report could not be put on a screen of the map. Two columns:
---      `screen` (the tab the climber was on: "today", "crew", "route:planner") and `source` (the read that failed,
+--      `screen` (the tab the climber was on: "today", "crew", "route:planner") and `op` (the read that failed,
 --      by its name in the app's code, or what a failed save was trying to do). Two more kinds: 'read' and 'save',
 --      a read or a save the server refused or broke on. Neither carries anything a climber typed.
 --   2. system_checks: the latest answer of each test the team's manager runs (a table answers, a background
@@ -26,16 +26,16 @@ begin;
 
 -- ── 1. app_errors: which screen, which read or save ────────────────────────────────────────────────────────────
 alter table public.app_errors add column if not exists screen text;
-alter table public.app_errors add column if not exists source text;
+alter table public.app_errors add column if not exists op text;
 alter table public.app_errors drop constraint if exists app_errors_screen_check;
 alter table public.app_errors add constraint app_errors_screen_check check (screen is null or char_length(screen) <= 40);
-alter table public.app_errors drop constraint if exists app_errors_source_check;
-alter table public.app_errors add constraint app_errors_source_check check (source is null or char_length(source) <= 120);
+alter table public.app_errors drop constraint if exists app_errors_op_check;
+alter table public.app_errors add constraint app_errors_op_check check (op is null or char_length(op) <= 120);
 alter table public.app_errors drop constraint if exists app_errors_kind_check;
 alter table public.app_errors add constraint app_errors_kind_check check (kind in ('render', 'error', 'rejection', 'read', 'save'));
 
 comment on column public.app_errors.screen is 'The tab the climber was on (0694): a NAV id, "route" or "route:<tab>", or "desk". Never a path, an id or a query.';
-comment on column public.app_errors.source is 'For kind read: the failed read''s name in the app''s code (its query key). For kind save: the one verb of what the save was doing ("save", "send"). One word of letters, digits and : _ . - only; never what a climber typed.';
+comment on column public.app_errors.op is 'For kind read: the failed read''s name in the app''s code (its query key). For kind save: the one verb of what the save was doing ("save", "send"). One word of letters, digits and : _ . - only; never what a climber typed.';
 
 -- The old seven-argument function goes: PostgREST cannot choose between it and the nine-argument one when a call
 -- names only the first seven. A build from before this migration still files: the two new arguments default.
@@ -43,7 +43,7 @@ drop function if exists public.file_app_error(text, text, text, text, text, text
 
 create or replace function public.file_app_error(p_kind text, p_message text, p_stack text default null,
   p_component_stack text default null, p_path text default null, p_build text default null,
-  p_user_agent text default null, p_screen text default null, p_source text default null)
+  p_user_agent text default null, p_screen text default null, p_op text default null)
 returns void
 language plpgsql volatile security definer set search_path = public, pg_temp
 as $$
@@ -52,15 +52,15 @@ declare
   v_msg text := left(nullif(btrim(coalesce(p_message, '')), ''), 1000);
   v_path text := left(nullif(btrim(coalesce(p_path, '')), ''), 300);
   v_screen text := left(nullif(btrim(coalesce(p_screen, '')), ''), 40);
-  v_source text := left(nullif(btrim(coalesce(p_source, '')), ''), 120);
+  v_op text := left(nullif(btrim(coalesce(p_op, '')), ''), 120);
 begin
   if p_kind not in ('render', 'error', 'rejection', 'read', 'save') or v_msg is null then
     return; -- a malformed report is dropped, never raised: the caller is already handling an error
   end if;
-  -- A screen and a source are the app's own short names (a tab id, a read's key, one verb). Anything else is
+  -- A screen and an op are the app's own short names (a tab id, a read's key, one verb). Anything else is
   -- dropped, not stored: these two are read by the agent team, and a sentence has no business in them.
   if v_screen is not null and v_screen !~ '^[a-z][a-z0-9:_-]*$' then v_screen := null; end if;
-  if v_source is not null and v_source !~ '^[A-Za-z0-9][A-Za-z0-9:_.-]*$' then v_source := null; end if;
+  if v_op is not null and v_op !~ '^[A-Za-z0-9][A-Za-z0-9:_.-]*$' then v_op := null; end if;
   -- Same error, same screen, same climber (or any guest), inside 10 minutes: already recorded.
   if exists (select 1 from app_errors
              where md5(message) = md5(v_msg) and message = v_msg
@@ -78,9 +78,9 @@ begin
     return;
   end if;
 
-  insert into app_errors (user_id, kind, message, stack, component_stack, path, build, user_agent, screen, source)
+  insert into app_errors (user_id, kind, message, stack, component_stack, path, build, user_agent, screen, op)
   values (v_uid, p_kind, v_msg, left(p_stack, 4000), left(p_component_stack, 4000), v_path,
-          left(p_build, 80), left(p_user_agent, 300), v_screen, v_source);
+          left(p_build, 80), left(p_user_agent, 300), v_screen, v_op);
 
   delete from app_errors where created_at < now() - interval '90 days';
 end;
@@ -89,7 +89,7 @@ $$;
 revoke all on function public.file_app_error(text, text, text, text, text, text, text, text, text) from public;
 grant execute on function public.file_app_error(text, text, text, text, text, text, text, text, text) to anon, authenticated;
 comment on function public.file_app_error(text, text, text, text, text, text, text, text, text) is
-  'Files one error report from the app (0399; screen and source since 0694). Signed in or not. Silently drops a '
+  'Files one error report from the app (0399; screen and op since 0694). Signed in or not. Silently drops a '
   'malformed report, a repeat inside 10 minutes, and anything past 30/hour per climber or 300/hour across all '
   'guests; deletes reports older than 90 days.';
 
