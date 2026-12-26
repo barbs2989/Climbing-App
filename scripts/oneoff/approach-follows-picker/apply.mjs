@@ -94,13 +94,17 @@ for (const v of verdicts) {
     added.push(card);
   }
   if (bad) { skip(bad); continue; }
-  let out = cards.concat(added);
+  // A second run of a batch must change nothing: a card already on the row under the same name is replaced in place.
+  let out = cards.slice();
+  for (const card of added) { const at = out.findIndex((c) => c && c.name === card.name); if (at >= 0) out[at] = { ...out[at], ...card }; else out.push(card); }
   if (v.mainCard) {
     const name = String(v.mainCard.name || "").trim(), b = badText(name);
     if (!name || b) { skip(`main card name ${b ? "holds " + b : "is empty"}`); continue; }
     if (!row.approach && !al.trailhead) { skip("a main card was proposed but the row has no way in of its own"); continue; }
     const m = { name, storedRow: true };
     if (!out.some((c) => c && c.primary === true)) m.primary = true;
+    // The verdicts address cards by position, and adding the main card moves them: a row that already holds it was done.
+    if (cards.some((c) => c && c.name === name && c.storedRow === true)) { skip("already applied (the main card is on the row); a second run would misplace the verdicts"); continue; }
     out = [m, ...out]; mainIdx = 0;
   } else if (mainIdx >= 0) {
     if (added.length && !out.some((c) => c && c.primary === true)) out[mainIdx].primary = true; // the text itself calls the others alternates

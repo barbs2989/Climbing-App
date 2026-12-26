@@ -1,0 +1,30 @@
+{
+ "job": "approach-follows-picker-27",
+ "table": "routes",
+ "at": "2026-12-26T03:46:52.816Z",
+ "rows": [
+  {
+   "id": "co_angel_creek_campground_angel_creek",
+   "before": {
+    "approach": "Camp Bird Road (CR 361) passes Angel Creek Campground; use the big pullout there, on the right when driving up from town. Head north-northwest on the campground road and trails toward Angel Creek. From there there are two ways to the ice: a high traverse above the drainage, or following the creek itself. The creek way becomes steep-walled, with big boulders, chockstones and rubble to get past; if frozen they are easy ice steps, but they may be wet and hard mixed with a pool below. The high traverse is probably safer. In an average winter bring snowshoes. Check the avalanche forecast.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Camp Bird Road (CR 361) passes Angel Creek Campground; use the big pullout there, on the right when driving up from town. Head north-northwest on the campground road and trails toward Angel Creek. The high traverse is probably safer. In an average winter bring snowshoes. Check the avalanche forecast.",
+    "approach_variants": [
+     {
+      "name": "High traverse above the drainage",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Up the bed of Angel Creek",
+      "notes": "From the campground road and trails, follow the creek itself. It becomes steep-walled, with big boulders, chockstones and rubble to get past. If frozen they are easy ice steps, but they may be wet and hard mixed with a pool below.",
+      "whyThisWay": "Consider it only when the creek is well frozen; the high traverse is probably safer.",
+      "sameStart": true
+     }
+    ]
+   }
+  }
+ ]
+}
