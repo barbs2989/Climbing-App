@@ -1,0 +1,125 @@
+[
+ {
+  "id": "co_green_dihedral",
+  "answer": "Unsettled: the route page calls for a single 50 m rope, but gives the second rappel as 90 ft (more than a doubled 50 m reaches), and a photo caption says to bring a second rope.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105748765/green-dihedral",
+    "says": "Single, 50m rope to rap. ... Rap 2 ... to the ground (90 feet).",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/photo/105945527",
+    "says": "Don't forget your second rope, to rap down.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/105748765",
+    "says": "can use a single rope, and rap to the 12b anchors, then to the ground",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "All three are one publisher; no independent source found (theCrag returned 403). The caption is from 1999 and the comment from 2001; the anchors were refurbished in 2009, so both may predate the current rappels. The stored 'A single 50 m rope is enough' matches the gear line but not the 27 m longest_rappel_m; owner may prefer to soften or clear it, or check whether 60 m is wanted."
+ },
+ {
+  "id": "co_kidnapper_van",
+  "answer": "Two ropes are needed: three fixed-anchor rappels with two 60 m ropes.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105759507/kidnapper-van",
+    "says": "60 meter rope (two for the rappels). ... three rappels on fixed anchors with two ropes",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "A 60 m (200 ft) rope.",
+    "replace": "Two 60 m (200 ft) ropes."
+   }
+  ],
+  "note": "The American Alpine Journal note on the first ascent says nothing about the descent. partner_requirements looks like broken JSON stored as text ('Two-rope rappelling\"],\"experienceLevel'); its rope statement is already right, but the field needs a format check."
+ },
+ {
+  "id": "co_north_chimney",
+  "answer": "Two ropes are required for the rappels from Broadway down the Lower East Face; a single rope does not serve that line.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105998005/rap-descent-from-top-of-lower-east-face",
+    "says": "You do need two 60 meter ropes.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/105757975/crack-of-delight",
+    "says": "Take two ropes if you intend to rappel from Broadway.",
+    "kind": "page"
+   },
+   {
+    "url": "https://coloradomountainschool.com/casual-route-diamond/",
+    "says": "Two 60m ropes are mandatory for the Diamond rappels (continuing to Mills Glacier)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "which works best with two ropes",
+    "replace": "which needs two ropes"
+   }
+  ],
+  "note": "No page found that describes rappelling inside the North Chimney itself; the documented bolted rappel line from Broadway is beside it (Crack of Delight / Lower East Face rappels). 'The chimney itself can be rappelled from bolted anchors' may be wrong and is worth a look. A separate Alexander's Chimney line reportedly goes on a single 70 m rope, but it is a different descent."
+ },
+ {
+  "id": "co_post_office_crack",
+  "answer": "The route's own descent (bolted rappel stations to climber's right, 4 rappels) is described as needing two ropes. Nothing found says the gully into Cracked Canyon can be done on one rope.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105764970/post-office-crack",
+    "says": "4 raps in all, 2 ropes are needed.",
+    "kind": "page"
+   },
+   {
+    "url": "https://telluride.pages.dev/old-guidebooks/Telluride-Rocks-by-Charlie-Fowler-and-Damon-Johnston%202005.pdf",
+    "says": "two ropes are needed for descents on the Ophir Wall",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/105764970",
+    "says": "we found a point to rappel only one rope length (1982, went left at the top)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The row holds two different descents. rappels/descent give a walk east to a gully into Cracked Canyon on one rope; description gives the bolted rappels with two ropes. The guidebook topo does show a rappel descent into Cracked Canyon past the Lower East Buttress and a rappel gully there, but states no rope count for it, and no page mentions a 'Bowling Alley' gully. One old comment recalls a single-rope-length rappel after going left. Owner should decide which descent the card shows; two-rope bolted rappels is the better supported one."
+ },
+ {
+  "id": "co_roger_s_route",
+  "answer": "Two ropes are needed for the rappel (a 70 m rope plus a 60 m tag line only just reached). The '60 m works, 50 m does not' remark is about leading the first pitch, not rappelling.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106897117/rogers-route",
+    "says": "Rappel on a 70m rope with a 60m tag line 'barely got to the bottom'; 60m 'should make it'",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "partner_requirements",
+    "find": "a 60 m rope works, 50 m does not.",
+    "replace": "a 60 m rope is long enough for the first pitch, 50 m is not."
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Long rappels with a 60 m rope",
+    "replace": "Long rappels on two ropes"
+   }
+  ],
+  "note": "Single first-ascent account. partner_requirements is stored as JSON-like text fragments and needs a format check. The overview's rope sentences read as a first-person trip account ('barely reached', 'A 70m rope left spare;') and could use a rewrite; they are not wrong on the rope count."
+ }
+]

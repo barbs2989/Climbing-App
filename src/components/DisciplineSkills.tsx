@@ -30,7 +30,7 @@ export default function DisciplineSkills({ need, skills, failed, listsDisc }: Di
       <div style={{fontSize:12}}><span style={{fontWeight:700,color:C.text}}>{need.title}</span><span style={{color:C.textMuted}}>{" · self-reported"}</span></div>
       {more>0?<button type="button" onClick={function(){setOpen(function(o){return !o;});}} aria-expanded={open} style={{minHeight:44,margin:"-12px -8px -12px 0",padding:"0 8px",background:"none",border:"none",color:C.blue,fontFamily:"inherit",fontSize:12,fontWeight:700,cursor:"pointer",flexShrink:0}}>{open?"Show fewer":"+"+more+" more"}</button>:null}
     </div>
-    {mine.length?<div style={{display:"flex",flexWrap:"wrap",gap:8}}>{(open?mine:mine.slice(0,SHOWN)).map(function(k){/* The part in brackets ("cams & nuts") is for the profile's own list; the card has room for the name. */return <span key={k} style={{fontSize:12,fontWeight:600,color:C.text,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:8,padding:"4px 8px"}}>{(labels[k]?.label||k).replace(/\s*\(.*\)$/,"")}</span>;})}</div>
+    {mine.length?<div style={{display:"flex",flexWrap:"wrap",gap:8}}>{(open?mine:mine.slice(0,SHOWN)).map(function(k){/* The part in brackets ("cams & nuts") is for the profile's own list; the card has room for the name. */return <span key={k} style={{fontSize:12,fontWeight:600,color:C.text,background:C.surface,border:"1px solid "+C.border,borderRadius:8,padding:"4px 8px"}}>{(labels[k]?.label||k).replace(/\s*\(.*\)$/,"")}</span>;})}</div>
       :<div style={{fontSize:12,color:failed&&!read?C.amber:C.textSub,lineHeight:1.45}}>{failed&&!read?"Couldn’t load their skills.":need.route?"None of these listed yet. Ask before you climb together.":"None listed yet. Ask before you climb together."}</div>}
   </div>;
 }

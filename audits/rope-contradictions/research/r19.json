@@ -1,0 +1,144 @@
+[
+ {
+  "id": "wa_mount_clark_standard",
+  "answer": "The only account found with numbers puts the summit-block rappel at about 60 ft, done with 55 ft of rope; nothing states that a doubled 30 m rope reaches it, or that any party used a 30 m rope.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://trailcatjim.com/gunsight-pass-loop-mt-clark-via-corkscrew-route/",
+    "says": "made one 60-foot rappel (with 55 feet of rope) off the summit block",
+    "kind": "page"
+   },
+   {
+    "url": "https://stevensong.com/usa/washington/mount-clark-olympics-wa/",
+    "says": "we didn't bring a rope nor harnesses",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "No publisher states a 30 m rope. By the row's own figure, 30 m doubled (15 m) is shorter than a ~60 ft (18 m) rappel, so 'rope for the rappel' only works with part downclimbed or on a single strand. Some parties take no rope at all. Owner call."
+ },
+ {
+  "id": "wa_mount_goode_northeast_buttress",
+  "answer": "A single 60 m rope does the standard descent, with little or nothing to spare on the longest rappel.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/110103763/northeast-buttress",
+    "says": "A 60m rope is just barely long enough for one of the raps.",
+    "kind": "page"
+   },
+   {
+    "url": "https://engineeredforadventure.com/goode-mountain-northeast-buttress/",
+    "says": "A 60m rope for 30m rappels is sufficient; for the last few feet you may need to... scramble",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/thunder-slam/",
+    "says": "slings straight down (at the end of our 60m rope)",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/northeast-buttress/159406",
+    "says": "50m rope (60m probably better)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "(60m rope barely sufficient)",
+    "replace": "(a 60 m rope reaches, using nearly its full length on the longest)"
+   },
+   {
+    "field": "descent",
+    "find": "(60m rope barely sufficient for the longest)",
+    "replace": "(a 60 m rope reaches, using nearly its full length on the longest)"
+   }
+  ],
+  "note": "Only the hedged copies changed; the confident copies are not wrong. The rappel_detail text holds stray JSON fragments (lengthM, station) inside sentences, which looks like a data defect worth a separate fix. One old page suggests a 50 m reaches, which the row's rappel_detail denies."
+ },
+ {
+  "id": "wa_mount_index_north_face",
+  "answer": "Published descriptions of the descent use two ropes (double ropes or a rope plus a static rappel line); nothing found confirms or rules out getting down on a single 70 m rope.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/north-face-of-north-peak/158148",
+    "says": "A 50 meter rope and a static rap line (or double ropes), small rack.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainwerks.org/cma/2001/mtindex.html",
+    "says": "3 double rope rappels from tree anchor to root anchor above cliff (60 meter ropes required)",
+    "kind": "page"
+   },
+   {
+    "url": "http://cascadeclimbers.com/forum/ubbthreads.php?ubb=showflat&Number=1035519",
+    "says": "11 double rope rappels back to the ground",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://climberkyle.com/2020/07/05/north-index-attempt/",
+    "says": "we made a single rope rappel and then double rope rappel",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The single 70 m statement in `rappels` and `rappel_count_note` found no backing. Three publishers describe double-rope rappels, so planning on two ropes is the safe reading. The 'single 70' forum posts that search turns up are about Castleton Tower's North Face, not this route. Cascade Climbers 2021/2025 reports on this route were blocked and may settle it."
+ },
+ {
+  "id": "wa_mount_mystery_standard",
+  "answer": "Two single-rope rappels back to the saddle are recorded and many parties use no rope or only a short one; no source found gives a rappel length or says whether 30 m or 60 m is needed.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-mount-mystery-little-mystery",
+    "says": "Did two single rope rappels back to the saddle",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://summitpost.org/mt-mystery/765466",
+    "says": "Beginners might want a harness and a short bit of rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://trailcatjim.com/mt-mystery-via-mystery-glacier-east-face/",
+    "says": "we began a careful roped descent of the Class 3-4 rock",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Neither 60 m (header, rappels, descent_text) nor 30 m (rack, detailed_rack) found any published backing. The 'single 60 m is sufficient' wording in descent_text looks to be an unsupported inference from a party that reported single-rope rappels. rope_type 'dynamic single' is not one of the allowed values."
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "answer": "A 60 m rope is what the standard summit-block rappel calls for; shorter ropes have worked only in particular conditions, such as deep snow under the block.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/109143016/blue-glacier",
+    "says": "Bring a 60 m rope to rappel from the summit block.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.hippohamster.com/posts/mount-olympus",
+    "says": "a 60 meter rope is required",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-06-23.202832742661",
+    "says": "able to rap down with just a 50m rope because of heavy snow",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "A single-strand rappel with a 40-50m rope reaches the notch/belay ledge for most of the season;",
+    "replace": "A doubled 50 m rope has reached when deep snow was banked under the block;"
+   }
+  ],
+  "note": "The 'single-strand 40-50 m for most of the season' sentence found no backing. The alternative northwest-edge single-rope rappel in descent_text was left alone."
+ }
+]

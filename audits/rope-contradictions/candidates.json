@@ -1,0 +1,2838 @@
+[
+ {
+  "id": "ab_whiteman_falls_drainage_ice_mixed_whiteman_falls",
+  "name": "Whiteman Falls",
+  "area_id": "ab_whiteman_falls_drainage_ice_mixed",
+  "discipline": "ice",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text / rappel_count_note",
+    "says": "one rappel on a single 60 m rope to the easy ice apron, then downclimb"
+   },
+   {
+    "field": "gear / detailed_rack",
+    "says": "two 70 m ropes for rappelling"
+   }
+  ],
+  "question": "Can Whiteman Falls be descended with one rappel on a single 60 m rope (then downclimbing), or are two 70 m ropes needed for rappelling?"
+ },
+ {
+  "id": "az_bloody_mary_extension",
+  "name": "Bloody Mary Extension",
+  "area_id": "az_blasphemy_wall",
+  "discipline": "sport",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "descent",
+    "says": "lower to the boulder top with a 70 m rope, or make two rappels"
+   },
+   {
+    "field": "overview",
+    "says": "80 m rope advised; 70 m may suffice with a lower to the boulder top or two rappels"
+   }
+  ],
+  "question": "Does a 70 m rope reliably get a climber down Bloody Mary Extension (lowering to the boulder top or in two rappels), or is an 80 m rope needed?"
+ },
+ {
+  "id": "az_crescent_crack_left_variation",
+  "name": "Crescent Crack, Left Variation",
+  "area_id": "az_table_mountain",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note / rappels / gear / descent_text / overview",
+    "says": "the north rappel requires two 60 m ropes"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "one 60 m rope"
+   }
+  ],
+  "question": "Does the north-side rappel from Crescent Crack, Left Variation need two 60 m ropes, or is one 60 m rope enough?"
+ },
+ {
+  "id": "az_moby_dick",
+  "name": "Moby Dick",
+  "area_id": "az_whale_dome",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "One rappel from the summit on a single 70 m rope, then a short easy downclimb"
+   },
+   {
+    "field": "descent_text",
+    "says": "One 70 m rope works with about 15 ft of downclimbing; two ropes are an alternative"
+   },
+   {
+    "field": "descent",
+    "says": "Double-rope rappel west to the saddle, then walk down the gully"
+   }
+  ],
+  "question": "Does a single 70 m rope get a party down from the summit of Moby Dick (with a short downclimb), or does the descent need two ropes?"
+ },
+ {
+  "id": "ca_metal_pecker",
+  "name": "Metal Pecker",
+  "area_id": "ca_north_buttress_2",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "overview",
+    "says": "Descent is one 240 ft (about 73 m) rappel"
+   },
+   {
+    "field": "overview",
+    "says": "That rappel is done with two 60 m ropes, which can only rappel 60 m (about 197 ft)"
+   }
+  ],
+  "question": "How long is the rappel on Metal Pecker, and what ropes does it need: do two 60 m ropes reach, or is a 240 ft rappel wrong (or in need of longer ropes or a second rappel)?"
+ },
+ {
+  "id": "co_green_dihedral",
+  "name": "Green Dihedral",
+  "area_id": "co_mickey_mouse_wall",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "A single 50 m rope is enough"
+   },
+   {
+    "field": "longest_rappel_m",
+    "says": "Longest rappel is 27 m, more than a doubled 50 m rope (25 m) reaches"
+   }
+  ],
+  "question": "How long is the longest rappel on Green Dihedral, and does a single 50 m rope reach it, or is a longer rope needed?"
+ },
+ {
+  "id": "co_kidnapper_van",
+  "name": "Kidnapper Van",
+  "area_id": "co_shameless_tower",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "detailed_rack",
+    "says": "A single 60 m (200 ft) rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "A pair of ropes is needed for rappelling"
+   },
+   {
+    "field": "rappels",
+    "says": "A single rope does not reach the stations"
+   }
+  ],
+  "question": "Does Kidnapper Van's descent need two ropes, or is a single 60 m rope enough?"
+ },
+ {
+  "id": "co_north_chimney",
+  "name": "North Chimney",
+  "area_id": "co_lower_east_face",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "Rappelling the chimney works best with two ropes"
+   },
+   {
+    "field": "rappels",
+    "says": "A single rope does not reach the stations"
+   }
+  ],
+  "question": "Can North Chimney's rappels be done with a single rope, or are two ropes required?"
+ },
+ {
+  "id": "co_post_office_crack",
+  "name": "Post Office Crack",
+  "area_id": "co_main_wall_5",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "Take the rap gully on one rope into Cracked Canyon"
+   },
+   {
+    "field": "descent",
+    "says": "Rap gully with one rope"
+   },
+   {
+    "field": "description",
+    "says": "4 rappels in all, two ropes are needed"
+   }
+  ],
+  "question": "Can the Post Office Crack descent (rap gully into Cracked Canyon) be done on one rope, or are two ropes needed?"
+ },
+ {
+  "id": "co_roger_s_route",
+  "name": "Roger's Route",
+  "area_id": "co_chimneys_of_treasure",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "A single rope does not reach the stations"
+   },
+   {
+    "field": "partner_requirements",
+    "says": "A 60 m rope works, 50 m does not; long rappels with a 60 m rope"
+   },
+   {
+    "field": "overview",
+    "says": "The rappel barely reached using a 70 m rope plus 60 m tag line"
+   }
+  ],
+  "question": "Can Roger's Route be rappelled with a single 60 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "nm_revenge_of_the_elderly",
+  "name": "Revenge of the Elderly",
+  "area_id": "nm_gemstone_east",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "header rope length is 50 m"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "rappels take two 60 m ropes"
+   },
+   {
+    "field": "descent",
+    "says": "two long rappels using a pair of 165 ft (50 m) ropes"
+   }
+  ],
+  "question": "Do the rappels on Revenge of the Elderly need two 60 m ropes, or do two 50 m (165 ft) ropes reach every station?"
+ },
+ {
+  "id": "nv_cat_in_the_hat",
+  "name": "Cat in the Hat",
+  "area_id": "nv_southeast_buttress",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "4 rappels on a single 70 m rope; a single 60 m works with some downclimbing"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "parties report the descent goes on one 70 m rope, or one 60 m with a little downclimbing"
+   },
+   {
+    "field": "gear",
+    "says": "double ropes for the descent"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "a pair of ropes for rappelling"
+   },
+   {
+    "field": "descent",
+    "says": "rappel the route with two ropes"
+   }
+  ],
+  "question": "Does a single 70 m (or 60 m) rope get down every rappel on Cat in the Hat, or are two ropes needed?"
+ },
+ {
+  "id": "or_west_ridge",
+  "name": "West Ridge",
+  "area_id": "or_mt_washington",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "detailed_rack",
+    "says": "bring a 60 m rope"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "50 m rope"
+   },
+   {
+    "field": "descent_text / rappels",
+    "says": "three rappels; with a 50 m rope one short 4th-class downclimb remains"
+   }
+  ],
+  "question": "Is a 50 m rope enough for West Ridge and the North Ridge rappels on Mt Washington, or should a party bring a 60 m rope?"
+ },
+ {
+  "id": "ut_cactus_flower",
+  "name": "Cactus Flower",
+  "area_id": "ut_fringe_walls",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "rappel the route on a single 70 m rope; a 60 m may not reach"
+   },
+   {
+    "field": "descent",
+    "says": "three double-rope rappels down the route"
+   }
+  ],
+  "question": "Can Cactus Flower (Fringe Walls) be rappelled with a single 70 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "ut_empirical_route",
+  "name": "Empirical Route",
+  "area_id": "ut_the_rectory",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a single rope does not reach the stations and no single-rope stations are recorded"
+   },
+   {
+    "field": "descent",
+    "says": "two double-rope rappels from chained anchors"
+   },
+   {
+    "field": "descent_text",
+    "says": "the well-used way off is the Fine Jade line: four rappels with a single 70 m rope"
+   }
+  ],
+  "question": "Can a party descend from the Rectory after Empirical Route with a single 70 m rope (Fine Jade rappels), or are two ropes needed?"
+ },
+ {
+  "id": "ut_kor_ingalls_route",
+  "name": "Kor-Ingalls Route",
+  "area_id": "ut_castleton_tower",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / rappel_count_note / descent_text",
+    "says": "North Face in four rappels on a single 70 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "two 70 m ropes for the descent"
+   }
+  ],
+  "question": "Is a single 70 m rope enough for the Castleton Tower North Face rappels, or are two ropes needed?"
+ },
+ {
+  "id": "ut_lend_me_a_dime",
+  "name": "Lend Me a Dime",
+  "area_id": "ut_kermits_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "detailed_rack",
+    "says": "a single rope is okay"
+   },
+   {
+    "field": "descent",
+    "says": "rappel about 165 ft with two ropes"
+   }
+  ],
+  "question": "Is a single rope enough to descend Lend Me a Dime (Kermit's Wall), or are two ropes needed?"
+ },
+ {
+  "id": "ut_lonely_vigil",
+  "name": "Lonely Vigil",
+  "area_id": "ut_lighthouse_tower",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "northeast side on a single 70 m rope"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "two ropes are needed"
+   },
+   {
+    "field": "descent_text",
+    "says": "two ropes down the route, or a single 70 m down the northeast side"
+   }
+  ],
+  "question": "Can Lighthouse Tower be descended after Lonely Vigil with a single 70 m rope on the northeast side, or are two ropes needed (longest rappel stored as 46 m)?"
+ },
+ {
+  "id": "ut_north_ridge_2",
+  "name": "North Ridge",
+  "area_id": "ut_monster_tower",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "single-rope rappels with a 70 m rope"
+   },
+   {
+    "field": "descent",
+    "says": "four or five double-rope rappels down the route"
+   }
+  ],
+  "question": "Can the North Ridge of Monster Tower be rappelled with a single 70 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "wa_accidental_discharge_east_face",
+  "name": "Accidental Discharge (East Face)",
+  "area_id": "wa_south_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type header",
+    "says": "double 60 m x 9 mm"
+   },
+   {
+    "field": "descent_text",
+    "says": "rappel on a single 70 m rope, yet also says double 60 m ropes are used"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "single 60 m does not reach the first rappel; single 70 m does"
+   },
+   {
+    "field": "gear",
+    "says": "rope 50 m+"
+   }
+  ],
+  "question": "What rope do the Accidental Discharge summit rappels need: a single 70 m, or double 60 m ropes (and is a 50-60 m single rope enough)?"
+ },
+ {
+  "id": "wa_andersons_thumb_standard",
+  "name": "Standard Route",
+  "area_id": "wa_andersons_thumb",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "30 m is an inference, not confirmed; verify rappel length before relying on a short rope"
+   },
+   {
+    "field": "rappel_detail / descent_text",
+    "says": "a 30 m single-strand or 60 m doubled reaches the col"
+   }
+  ],
+  "question": "Does a 30 m rope reach on the Anderson's Thumb summit rappel, and how long is that rappel?"
+ },
+ {
+  "id": "wa_argonaut_peak_northeast_couloir",
+  "name": "Northeast Couloir",
+  "area_id": "wa_argonaut_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "two or three single-rope rappels down the gully reach the snow"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "a 60 m rope for the rappels"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "some drops are longer than a single 60 m rope covers; one rope may need undocumented extra stations"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every rappel station on the Argonaut Northeast Couloir descent?"
+ },
+ {
+  "id": "wa_austera_peak_southwest_ridge",
+  "name": "Standard Route (McAllister and Klawatti Glaciers)",
+  "area_id": "wa_austera_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "a single 30-60 m rope is sufficient for the ~23 m (75 ft) col rappel"
+   },
+   {
+    "field": "rope_note / header",
+    "says": "the 23 m rappel is within range of a 60 m rope; 60 m single (a 30 m doubled reaches only 15 m)"
+   }
+  ],
+  "question": "What minimum rope length reaches the ~23 m notch rappel on Austera's standard route: is 30 m enough or is 60 m needed?"
+ },
+ {
+  "id": "wa_cathedral_rock_northeast_ridge_2003_variation",
+  "name": "Northeast Ridge (2003 Variation)",
+  "area_id": "wa_cathedral_rock",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / detailed_rack / partner_requirements",
+    "says": "two ropes, or 60 m plus tag line, so bailing from mid-route is possible"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "mid-route retreat is by single-rope rappels from anchors you build"
+   }
+  ],
+  "question": "Can a party retreat from mid-route on Cathedral Rock's Northeast Ridge with a single 60 m rope, or are two ropes / a tag line needed?"
+ },
+ {
+  "id": "wa_cathedral_rock_standard",
+  "name": "Standard Route (Southwest Face)",
+  "area_id": "wa_cathedral_rock",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "one ~30 m rappel needing a single 60 m rope doubled"
+   },
+   {
+    "field": "gear / what_to_bring / pro_needs",
+    "says": "30 m rope (optional, for the crux step)"
+   }
+  ],
+  "question": "Should a party on Cathedral Rock's standard route bring a 60 m rope for the descent rappel, or does a 30 m rope suffice?"
+ },
+ {
+  "id": "wa_chair_peak_northwest_ridge",
+  "name": "Northwest Ridge",
+  "area_id": "wa_chair_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / detailed_rack / pro_tips / bail",
+    "says": "70 m rope, for reaching rappel and retreat anchors"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "50 m rope"
+   }
+  ],
+  "question": "Is a 50 m rope enough for the Chair Peak Northwest Ridge pitches and rappels, or is a 70 m needed?"
+ },
+ {
+  "id": "wa_chair_peak_voie_de_chaise",
+  "name": "Voie de Chaise",
+  "area_id": "wa_chair_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / rappel_count_note / descent_text / partner_requirements",
+    "says": "all 7 rappels on a single 60 m rope"
+   },
+   {
+    "field": "gear / detailed_rack / descent",
+    "says": "a second rope or tag line for the double-rope rappel descent; two joined 60 m ropes"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every rappel on Voie de Chaise, or are two ropes needed?"
+ },
+ {
+  "id": "wa_chianti_spire_east_face",
+  "name": "East Face (Rebel Yell area / standard)",
+  "area_id": "wa_chianti_spire",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / rappel_count_note",
+    "says": "a single 60 m rope may work; a lower anchor added for single-rope rappelling"
+   },
+   {
+    "field": "pro_tips / detailed_rack / beta",
+    "says": "two 60 m ropes are mandatory"
+   },
+   {
+    "field": "descent_text",
+    "says": "stations are spaced longer than one 60 m rope reaches"
+   }
+  ],
+  "question": "Can the Chianti Spire East Face be descended with a single 60 m rope, or are two ropes mandatory?"
+ },
+ {
+  "id": "wa_chianti_spire_lichen_bouquet",
+  "name": "Lichen Bouquet (East Face)",
+  "area_id": "wa_chianti_spire",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "rappel the Rebel Yell line with a single 60 m rope (reported workable)"
+   },
+   {
+    "field": "descent_text / bail / gear",
+    "says": "two 60 m ropes are essential"
+   }
+  ],
+  "question": "Can the Rebel Yell rappel line be done with a single 60 m rope, or are two 60 m ropes essential?"
+ },
+ {
+  "id": "wa_chockstone_route",
+  "name": "Chockstone Route",
+  "area_id": "wa_north_early_winters_spire",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "third rappel is tight on a 60 m, barely closes; 70 m removes the squeeze"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "every station is reached on a single 60 m rope"
+   }
+  ],
+  "question": "Does a 60 m rope reach the third rappel anchor on the Chockstone Route comfortably, or only just?"
+ },
+ {
+  "id": "wa_classic_route_2",
+  "name": "Classic Route",
+  "area_id": "wa_unicorn_peak",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a 30 m rope is reported sufficient"
+   },
+   {
+    "field": "rope_note / descent_text",
+    "says": "30 m can come up just short; one party recommends 37-40 m"
+   }
+  ],
+  "question": "Does a 30 m rope reach on the Unicorn Peak summit rappel?"
+ },
+ {
+  "id": "wa_complete_south_buttress",
+  "name": "Complete South Buttress",
+  "area_id": "wa_cutthroat_peak",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note / rappel_detail",
+    "says": "West Ridge descent on a single 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "a 60 m rope is reportedly just long enough; 70 m gives margin"
+   }
+  ],
+  "question": "Does a single 60 m rope comfortably reach every West Ridge rappel on Cutthroat Peak?"
+ },
+ {
+  "id": "wa_concerto_in_c_for_drill_and_hammer",
+  "name": "Concerto in C for Drill and Hammer",
+  "area_id": "wa_south_face",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "some rappels are a full 60 m, yet a single-rope party should expect to need a 70 m or stop at intermediate anchors (none known)"
+   },
+   {
+    "field": "gear",
+    "says": "two 60 m ropes needed"
+   },
+   {
+    "field": "partner_requirements",
+    "says": "two 60 m ropes, two-rope rappelling"
+   }
+  ],
+  "question": "Can the descent be rappelled on a single 70 m rope, or are two 60 m ropes required?"
+ },
+ {
+  "id": "wa_crooked_thumb_peak_south_route",
+  "name": "South Route",
+  "area_id": "wa_crooked_thumb_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "a single 60 m doubled substitutes for the two thin ropes on the north-ridge horn rappels"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "the horn rappels are longer than one 60 m rope reaches"
+   },
+   {
+    "field": "rappels",
+    "says": "no single-rope descent is documented"
+   },
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "60 m single"
+   }
+  ],
+  "question": "Does a single 60 m rope reach the north-ridge horn rappels on Crooked Thumb, or are two ropes needed?"
+ },
+ {
+  "id": "wa_dirt_in_my_pocket",
+  "name": "Dirt In My Pocket",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "37 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "27 m route, which a 37 m rope cannot lower or rappel"
+   },
+   {
+    "field": "watch_out",
+    "says": "verify route length and rope reach; some area routes need 60 m"
+   }
+  ],
+  "question": "What rope length is needed to lower or rappel Dirt In My Pocket, and how long is the pitch?"
+ },
+ {
+  "id": "wa_dragontail_peak_backbone_ridge",
+  "name": "Backbone Ridge",
+  "area_id": "wa_dragontail_peak",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "a doubled 60 m only just reaches, parties finish on the very ends"
+   },
+   {
+    "field": "descent_text",
+    "says": "two rappels on a 70 m (60 m works)"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "60 m reaches with nothing to spare"
+   }
+  ],
+  "question": "Does a doubled 60 m rope reliably reach both rappel stations on the Backbone Ridge descent, or is a 70 m needed?"
+ },
+ {
+  "id": "wa_dragontail_peak_r2",
+  "name": "Gerber-Sink",
+  "area_id": "wa_dragontail_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "70 m single"
+   },
+   {
+    "field": "corrections",
+    "says": "sources confirm a 70 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "60 m rope"
+   },
+   {
+    "field": "rack",
+    "says": "60 m rope"
+   }
+  ],
+  "question": "What rope length does Gerber-Sink call for: 60 m or 70 m?"
+ },
+ {
+  "id": "wa_e_se_face",
+  "name": "East Face",
+  "area_id": "wa_witches_tower",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "expect a single rappel of about 100-150 ft"
+   },
+   {
+    "field": "descent_text",
+    "says": "a doubled 60 m (30 m reach) or a 30 m single strand is enough for it"
+   },
+   {
+    "field": "rope_length_m",
+    "says": "35 m"
+   }
+  ],
+  "question": "How long is the Witches Tower East Face rappel, and what rope is needed to reach (150 ft is beyond a doubled 60 m)?"
+ },
+ {
+  "id": "wa_early_winter_couloir",
+  "name": "Early Winter Couloir",
+  "area_id": "wa_north_early_winters_spire",
+  "discipline": "ice",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "a single 60 m is sufficient for the whole descent"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "a 60 m only just works; on the third station you reach down to clip"
+   }
+  ],
+  "question": "Does a single 60 m rope comfortably reach every West Couloir station, or only barely?"
+ },
+ {
+  "id": "wa_east_face",
+  "name": "East Face",
+  "area_id": "wa_middle_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent",
+    "says": "about 4 rappels on a single 60 m, or 2 double-rope rappels"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "no single-rope line known; do not assume one 60 m reaches"
+   },
+   {
+    "field": "descent_text",
+    "says": "bring two 50 m ropes"
+   },
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "60 m single, second rope only recommended"
+   }
+  ],
+  "question": "Can Middle Peak's East Face descent be rappelled on a single 60 m rope, or are two ropes (what length) needed?"
+ },
+ {
+  "id": "wa_east_ridge_6",
+  "name": "East Ridge",
+  "area_id": "wa_mount_thomson",
+  "discipline": "scrambling",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a 30-35 m single or doubled 60 m reaches every station"
+   },
+   {
+    "field": "descent_text",
+    "says": "at least one pitch runs close to the limit of a 30 m rope; 35-40 m gives margin"
+   }
+  ],
+  "question": "Does a 30 m rope reach every station on Mount Thomson's East Ridge, or is 35 m or more needed?"
+ },
+ {
+  "id": "wa_east_ridge_9",
+  "name": "East Ridge",
+  "area_id": "wa_ingalls_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "4 rappels on a single 60 m"
+   },
+   {
+    "field": "partner_requirements",
+    "says": "single 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "says four rappels on a single 60 m, then 'carry two ropes for the descent'"
+   },
+   {
+    "field": "gear",
+    "says": "doubles recommended for the descent"
+   },
+   {
+    "field": "itinerary",
+    "says": "70 m rope"
+   }
+  ],
+  "question": "Is a single 60 m rope enough for the South Ridge rappel descent, or should a party carry two ropes?"
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "name": "South Route",
+  "area_id": "wa_east_twin_needle",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "1-3 short rappels on a single 60 m reversing the route"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "a party with one 60 m should reverse the route"
+   },
+   {
+    "field": "gear",
+    "says": "2x60 m ropes for rappelling the descent gully"
+   },
+   {
+    "field": "descent_text",
+    "says": "two 60 m ropes are needed for the rappel descent"
+   }
+  ],
+  "question": "Is one 60 m rope enough to reverse the South Route down the descent gully, or are two needed?"
+ },
+ {
+  "id": "wa_easy_getaway",
+  "name": "Easy Getaway",
+  "area_id": "wa_cutthroat_wall",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "one rappel on a single 70 m (60 m can fall short)"
+   },
+   {
+    "field": "descent_text",
+    "says": "single 70 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "two 60 m ropes for rappelling"
+   },
+   {
+    "field": "descent",
+    "says": "two 60 m ropes"
+   }
+  ],
+  "question": "Is the Cutthroat Wall notch rappel done on a single 70 m rope, or does it need two 60 m ropes?"
+ },
+ {
+  "id": "wa_eldorado_peak_eldorado_glacier_nw",
+  "name": "Northwest Ice Couloir",
+  "area_id": "wa_main_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "70 m rope for full-length rappels on the descent (60 m needs an extra rappel)"
+   },
+   {
+    "field": "descent_text",
+    "says": "the summit descent is the East Ridge walk-off; rappelling only comes up on the couloir entry"
+   }
+  ],
+  "question": "Does the Northwest Ice Couloir involve any rappels on descent, and what rope length is needed?"
+ },
+ {
+  "id": "wa_face_farce",
+  "name": "Face Farce",
+  "area_id": "wa_dikes_the_climbs",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "70 m single"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "a 60 m rope is plenty"
+   },
+   {
+    "field": "descent_text",
+    "says": "all routes here are well within a 60 m"
+   }
+  ],
+  "question": "Is a 60 m rope enough for Face Farce, or should the header say 70 m?"
+ },
+ {
+  "id": "wa_flycatcher_buttress",
+  "name": "Flycatcher Buttress",
+  "area_id": "wa_north_early_winters_spire",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "every station is reached on a single 60 m"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "the third rappel is tight on 60 m (reach down to clip); 70 m removes the squeeze"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on the Flycatcher descent, or only just?"
+ },
+ {
+  "id": "wa_flying_frog_2",
+  "name": "Flying Frog",
+  "area_id": "wa_lower_castle",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "what_to_bring",
+    "says": "50 or 60 m rope"
+   },
+   {
+    "field": "length_m",
+    "says": "30 m pitch, which a 50 m rope cannot lower from"
+   }
+  ],
+  "question": "How long is Flying Frog, and is a 50 m rope enough to lower from the top (or is 60 m required)?"
+ },
+ {
+  "id": "wa_forbidden_peak_northeast_face",
+  "name": "Northeast Face",
+  "area_id": "wa_forbidden_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "two ropes (Sharkfin Col rappels and bergschrund entry)"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "counted for one 60 m, which is what most parties carry"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "a single glacier rope"
+   }
+  ],
+  "question": "Does the Northeast Face approach and descent need two ropes, or is one 60 m enough including the Sharkfin Col rappels?"
+ },
+ {
+  "id": "wa_garfield_mountain_leaning_spire_west_route",
+  "name": "Leaning Spire West Route",
+  "area_id": "wa_garfield_mountain",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "single 70 m (60 m probably adequate) for the descent"
+   },
+   {
+    "field": "descent_text",
+    "says": "a single 70 m handles it, but the lower slab's stations are farther apart than one rope reaches"
+   }
+  ],
+  "question": "Can the whole Leaning Spire descent, including the lower slab, be done on a single 70 m rope?"
+ },
+ {
+  "id": "wa_gato_negro",
+  "name": "Gato Negro",
+  "area_id": "wa_whine_spire",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "single 60 m"
+   },
+   {
+    "field": "rack",
+    "says": "single 60 m rope"
+   },
+   {
+    "field": "bail",
+    "says": "retreat by rappelling the line on double ropes"
+   }
+  ],
+  "question": "Can Gato Negro be retreated from on a single 60 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "wa_goode_mountain_northeast_face",
+  "name": "Northeast Face",
+  "area_id": "wa_mount_goode",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a single 60 m suffices for every station"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "on one rappel a 60 m only just reaches"
+   },
+   {
+    "field": "descent_text",
+    "says": "60 m sufficient at every station"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on the Goode Southwest Couloir descent with margin, or only barely?"
+ },
+ {
+  "id": "wa_goode_mountain_southwest_couloir",
+  "name": "Southwest Couloir",
+  "area_id": "wa_mount_goode",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a single 60 m suffices for every station"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "60 m is just barely long enough on one rappel"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on the Southwest Couloir with margin, or only barely?"
+ },
+ {
+  "id": "wa_gunrunner",
+  "name": "Gunrunner",
+  "area_id": "wa_middle_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "60 m single"
+   },
+   {
+    "field": "rack",
+    "says": "single dynamic rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "carry two ropes for the rappel descent"
+   },
+   {
+    "field": "pro_tips",
+    "says": "use two ropes for rappels"
+   }
+  ],
+  "question": "Does Gunrunner's descent need two ropes, or can it be rappelled on a single 60 m?"
+ },
+ {
+  "id": "wa_h_a_wall_earshot",
+  "name": "Earshot",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "24 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "14 m route, so lowering needs at least 28 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 14 m pitch? The stored 24 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_general_lighting",
+  "name": "General Lighting",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "22 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "12 m route, so lowering needs at least 24 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 12 m pitch? The stored 22 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_hangdoggers_go_to_heaven",
+  "name": "Hangdoggers go to Heaven",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "36 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "26 m route, so lowering needs at least 52 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 26 m pitch? The stored 36 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_lichen_it",
+  "name": "Lichen it",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "36 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "26 m route, so lowering needs at least 52 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 26 m pitch? The stored 36 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_razors_edge",
+  "name": "Razors Edge",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "21 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "11 m route, so lowering needs at least 22 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 11 m pitch? The stored 21 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_roofis",
+  "name": "Roofis",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "37 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "27 m route, so lowering needs at least 54 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 27 m pitch? The stored 37 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_shattered_edges",
+  "name": "Shattered Edges",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "22 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "12 m route, so lowering needs at least 24 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 12 m pitch? The stored 22 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_h_a_wall_shimmer",
+  "name": "Shimmer",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "37 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "27 m route, so lowering needs at least 54 m of rope"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require a 60 m rope; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 27 m pitch? The stored 37 m cannot reach (it looks like route length + 10)."
+ },
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "name": "North Ridge",
+  "area_id": "wa_half_moon",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "two ropes recommended for the rappel descent"
+   },
+   {
+    "field": "rope_type",
+    "says": "double, 60 m"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "plan on stations short enough for one 60 m rope and downclimb the rest"
+   }
+  ],
+  "question": "Can Half Moon's North Ridge be descended on one 60 m rope, or are two needed?"
+ },
+ {
+  "id": "wa_heinous_thing",
+  "name": "Heinous Thing",
+  "area_id": "wa_megadike_south",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "70 m single"
+   },
+   {
+    "field": "descent_text",
+    "says": "well within a 60 m rope"
+   }
+  ],
+  "question": "Is a 60 m rope enough for Heinous Thing, or should the header say 70 m?"
+ },
+ {
+  "id": "wa_horseshoe_peak_scramble",
+  "name": "Standard Route",
+  "area_id": "wa_horseshoe_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent",
+    "says": "a 30 m rope is enough in dry summer"
+   },
+   {
+    "field": "descent_text",
+    "says": "rappel is about 30 m; a 30 m rope reaches close to the bottom, a doubled 60 m reaches with spare"
+   },
+   {
+    "field": "rope_length_m",
+    "says": "30 m"
+   }
+  ],
+  "question": "How long is the Horseshoe summit rappel, and can a 30 m rope (15 m doubled) actually do it, or is a 60 m needed?"
+ },
+ {
+  "id": "wa_hourglass_gully_winter",
+  "name": "Hourglass Gully (Winter)",
+  "area_id": "wa_main_peak_2",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "1-3 rappels on a single 60 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "2 x 30 m ropes"
+   },
+   {
+    "field": "descent_text",
+    "says": "two 30 m ropes are needed for the rappels"
+   },
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "30 m double"
+   }
+  ],
+  "question": "Are the East Ridge rappels done on one 60 m rope, or are two 30 m ropes needed?"
+ },
+ {
+  "id": "wa_idiot_s_delight",
+  "name": "Idiot's Delight",
+  "area_id": "wa_lower_castle",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "length_m",
+    "says": "40 m single pitch"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "50 or 60 m rope, neither of which can lower from 40 m"
+   }
+  ],
+  "question": "How long is Idiot's Delight, and what rope (or two ropes) is needed to get down?"
+ },
+ {
+  "id": "wa_incoming",
+  "name": "Incoming",
+  "area_id": "wa_megadike_north",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "70 m single"
+   },
+   {
+    "field": "descent",
+    "says": "well within a 60 m rope"
+   }
+  ],
+  "question": "Is a 60 m rope enough for Incoming, or should the header say 70 m?"
+ },
+ {
+  "id": "wa_johannesburg_mountain_northeast_buttress",
+  "name": "Northeast Buttress",
+  "area_id": "wa_johannesburg_mountain",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "about 7 rappels on a single 60 m"
+   },
+   {
+    "field": "gear",
+    "says": "two ropes"
+   },
+   {
+    "field": "descent_text",
+    "says": "says bring a 60 m rope, then bring two ropes for the rappels"
+   }
+  ],
+  "question": "Is one 60 m rope enough for the East Ridge descent off Johannesburg, or are two ropes needed?"
+ },
+ {
+  "id": "wa_junior_s_farm",
+  "name": "Junior's Farm",
+  "area_id": "wa_full_montey_the",
+  "discipline": "trad",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "a single 60 m is enough if every anchor is used"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "the last two rappels are only just within reach of a 60 m"
+   }
+  ],
+  "question": "Do the bottom two Junior's Farm rappels reach comfortably on a 60 m, or only just?"
+ },
+ {
+  "id": "wa_labor_pains",
+  "name": "Labor Pains",
+  "area_id": "wa_north_early_winters_spire",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "three single-rope rappels to the notch"
+   },
+   {
+    "field": "rack",
+    "says": "60 m single rope"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "single rope (double-rope rappels on descent)"
+   },
+   {
+    "field": "bail",
+    "says": "retreat by double-rope rappel"
+   }
+  ],
+  "question": "Does Labor Pains' descent or retreat need two ropes, or is a single rope (60 or 70 m) enough?"
+ },
+ {
+  "id": "wa_lane_peak_r1",
+  "name": "The Zipper (couloir)",
+  "area_id": "wa_lane_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "one rappel on a single 70 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "rappelling the couloir needs two ropes"
+   },
+   {
+    "field": "rope_note",
+    "says": "30 m too short for the rappel, which needs two ropes"
+   }
+  ],
+  "question": "Is the Zipper rappel done on a single 70 m rope, or does it need two ropes?"
+ },
+ {
+  "id": "wa_lane_peak_r3",
+  "name": "Lover's Lane (couloir)",
+  "area_id": "wa_lane_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a single 70 m is the rope to carry"
+   },
+   {
+    "field": "pitch_detail",
+    "says": "plan on double ropes; a single 70 m is not reliable"
+   },
+   {
+    "field": "gear",
+    "says": "60 m plus a second rope"
+   }
+  ],
+  "question": "Does a single 70 m rope reliably reach on the rappel into the Zipper, or are two ropes needed?"
+ },
+ {
+  "id": "wa_liberty_and_injustice_for_all",
+  "name": "Liberty and Injustice for All",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "rappel the route with two ropes"
+   },
+   {
+    "field": "rack",
+    "says": "single 60 m rope"
+   }
+  ],
+  "question": "Should the Liberty and Injustice rack list a single 60 m rope or two ropes?"
+ },
+ {
+  "id": "wa_liberty_bell_independence_route",
+  "name": "The Independence Route",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "single 60 m is the rope this route recommends"
+   },
+   {
+    "field": "gear",
+    "says": "single 70 m rope, long enough to rappel from pitch 8"
+   }
+  ],
+  "question": "Which rope should an Independence Route party carry: 60 m, or 70 m?"
+ },
+ {
+  "id": "wa_liberty_bell_serpentine_crack",
+  "name": "Serpentine Crack",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "three single-rope rappels on a 60 m"
+   },
+   {
+    "field": "gear",
+    "says": "two ropes; the descent needs a double-rope rappel to reach the notch"
+   }
+  ],
+  "question": "Does the Beckey Route descent need two ropes, or does a single 60 m reach the Liberty Bell-Concord notch?"
+ },
+ {
+  "id": "wa_liberty_crack",
+  "name": "Liberty Crack",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "east face line: a single 60 m reaches each station (tight at a couple)"
+   },
+   {
+    "field": "descent_text",
+    "says": "rappelling the East Face takes two ropes"
+   }
+  ],
+  "question": "Can the East Face rappel line be done on a single 60 m rope, or does it take two?"
+ },
+ {
+  "id": "wa_liberty_traverse",
+  "name": "Liberty Traverse",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "every rappel between the towers works single-rope"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "the NEWS West Face line only just works on a 60 m"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "60 m sufficient for each rap, but barely at one station"
+   }
+  ],
+  "question": "Does a single 60 m reach every Liberty Traverse rappel, including the 31-32 m ones?"
+ },
+ {
+  "id": "wa_lincoln_peak_standard",
+  "name": "X Couloir (Southwest Face) / Standard Route",
+  "area_id": "wa_lincoln_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent",
+    "says": "about ten double-rope 2x60 m rappels"
+   },
+   {
+    "field": "descent_text",
+    "says": "bring a single 60 m rope plus spare cord"
+   }
+  ],
+  "question": "Does the X Couloir descent need two 60 m ropes, or one?"
+ },
+ {
+  "id": "wa_little_sister_south_couloir",
+  "name": "South Couloir",
+  "area_id": "wa_little_sister",
+  "discipline": "ice",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "pro_tips",
+    "says": "a single 60 m covers the documented rappels"
+   },
+   {
+    "field": "rappels",
+    "says": "whether a single 60 m reaches the top rappel is not documented"
+   },
+   {
+    "field": "descent_text",
+    "says": "says both unknown at the top rappel (two ropes were used) and one 60 m is enough for the documented rappels"
+   }
+  ],
+  "question": "Does a single 60 m rope reach the upper rappel on Little Sister's South Couloir?"
+ },
+ {
+  "id": "wa_live_free_or_die",
+  "name": "Live Free or Die!™",
+  "area_id": "wa_liberty_bell",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a single 60 m is the rope this route recommends"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "70 m rope"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "70 m rope"
+   }
+  ],
+  "question": "Which rope does Live Free or Die call for: 60 m or 70 m?"
+ },
+ {
+  "id": "wa_lower_castle_lower_castle",
+  "name": "Auto Immune Deficiency Syndrome Victim",
+  "area_id": "wa_lower_castle",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "length_m",
+    "says": "27 m single pitch"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "50 or 60 m rope; a 50 m cannot lower from 27 m"
+   }
+  ],
+  "question": "How long is this pitch, and can it be lowered from on a 50 m rope or does it need 60 m?"
+ },
+ {
+  "id": "wa_luna_peak_southwest_ridge",
+  "name": "Southwest Ridge",
+  "area_id": "wa_luna_peak",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "30 m optional glacier rope"
+   },
+   {
+    "field": "gear",
+    "says": "optional 30-35 m rope"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "50-60 m rope for a belayed crux"
+   },
+   {
+    "field": "pro_needs",
+    "says": "single 50 m rope for the crux"
+   }
+  ],
+  "question": "What rope length does Luna Peak's Southwest Ridge need for the summit crux: 30 m or 50-60 m?"
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "name": "East Face / East Buttress",
+  "area_id": "wa_mixup_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "4-5 rappels on a single 60 m"
+   },
+   {
+    "field": "descent",
+    "says": "single 60 m, yet includes an overhanging double-rope rappel"
+   },
+   {
+    "field": "itinerary",
+    "says": "double-rope rappel off the summit"
+   },
+   {
+    "field": "descent_text",
+    "says": "the overhang is done in two rappels on a single 60 m"
+   }
+  ],
+  "question": "Does any East Face descent rappel need two ropes, or is one 60 m enough throughout?"
+ },
+ {
+  "id": "wa_monkey_on_a_woodpile",
+  "name": "Monkey On A Woodpile",
+  "area_id": "wa_megadike_north",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "70 m single"
+   },
+   {
+    "field": "descent_text",
+    "says": "well within a 60 m rope"
+   }
+  ],
+  "question": "Is a 60 m rope enough for Monkey On A Woodpile, or should the header say 70 m?"
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "name": "Challenger Glacier",
+  "area_id": "wa_mount_challenger",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "a 40 m may be needed, so carry 40 m"
+   },
+   {
+    "field": "descent_text",
+    "says": "a 30 m rope is sufficient with a few feet to spare"
+   },
+   {
+    "field": "pro_tips",
+    "says": "30-40 m is enough with rope to spare"
+   }
+  ],
+  "question": "Does a 30 m rope reach on the Challenger summit rappel, or is 40 m needed?"
+ },
+ {
+  "id": "wa_mount_clark_standard",
+  "name": "Standard Route",
+  "area_id": "wa_mount_clark",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "detailed_rack",
+    "says": "30 m rope for a rappel of about 60 ft (18 m), but 30 m doubled reaches only 15 m"
+   },
+   {
+    "field": "pro_tips",
+    "says": "a 30 m rope is enough for the single rappel"
+   }
+  ],
+  "question": "How long is the Mount Clark summit-block rappel, and does a doubled 30 m rope reach it?"
+ },
+ {
+  "id": "wa_mount_goode_northeast_buttress",
+  "name": "Northeast Buttress",
+  "area_id": "wa_mount_goode",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "single 60 m is standard and sufficient"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "60 m suffices for every station"
+   },
+   {
+    "field": "rappels",
+    "says": "60 m rope barely sufficient"
+   },
+   {
+    "field": "descent",
+    "says": "barely sufficient for the longest"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on the Goode descent with margin, or only barely?"
+ },
+ {
+  "id": "wa_mount_index_north_face",
+  "name": "North Face (North Peak)",
+  "area_id": "wa_north_peak_2",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a single 70 m rope has been used"
+   },
+   {
+    "field": "gear",
+    "says": "two ropes; the descent needs double-rope rappels"
+   }
+  ],
+  "question": "Can the North Face of North Index be descended on a single 70 m rope, or are two ropes required?"
+ },
+ {
+  "id": "wa_mount_mystery_standard",
+  "name": "Standard Scramble (Deception Creek / Royal Basin)",
+  "area_id": "wa_mount_mystery",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "60 m"
+   },
+   {
+    "field": "descent_text",
+    "says": "a single 60 m is sufficient for each rappel"
+   },
+   {
+    "field": "rack",
+    "says": "30 m rope"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "some carry a 30 m rope"
+   }
+  ],
+  "question": "Do the Mount Mystery summit rappels need a 60 m rope, or is 30 m enough?"
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "name": "Blue Glacier (Standard Route)",
+  "area_id": "wa_mount_olympus",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a 60 m rope is needed to reach the base"
+   },
+   {
+    "field": "descent_text",
+    "says": "a 40-50 m single strand reaches the notch most of the season"
+   },
+   {
+    "field": "descent_text",
+    "says": "a 60 m rope is needed to rappel the summit block"
+   }
+  ],
+  "question": "Is a 60 m rope required for the Olympus summit block, or does a 40-50 m reach?"
+ },
+ {
+  "id": "wa_mount_rainier_nisqually_icefall",
+  "name": "Nisqually Icefall",
+  "area_id": "wa_mount_rainier",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "45 m single"
+   },
+   {
+    "field": "rope_note",
+    "says": "a modern party would carry a 50-60 m single rope"
+   }
+  ],
+  "question": "What glacier rope length should the Nisqually Icefall header show: 45 m or 50-60 m?"
+ },
+ {
+  "id": "wa_mount_stickney_scramble",
+  "name": "Standard Scramble",
+  "area_id": "wa_mount_stickney",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent_text",
+    "says": "rappel of 50-60 ft; a 30 m rope is more than sufficient doubled (reaches only about 49 ft)"
+   },
+   {
+    "field": "rope_length_m",
+    "says": "30 m"
+   }
+  ],
+  "question": "How long is the Stickney gully rappel, and does a doubled 30 m rope reach it?"
+ },
+ {
+  "id": "wa_mount_terror_southeast_face",
+  "name": "East Ridge",
+  "area_id": "wa_mount_terror",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "about 4 rappels on a single 60 m"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "a single 50-60 m is sufficient for every station"
+   },
+   {
+    "field": "rack",
+    "says": "two 60 m ropes for double-rope rappels"
+   },
+   {
+    "field": "rope_type",
+    "says": "double ropes"
+   }
+  ],
+  "question": "Is one 60 m rope enough for the West Ridge descent from Mount Terror, or are two needed?"
+ },
+ {
+  "id": "wa_mount_torment_south_ridge",
+  "name": "South Ridge",
+  "area_id": "wa_mount_torment",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "50 m rope sufficient"
+   },
+   {
+    "field": "rappels",
+    "says": "about 6 rappels on a single 60 m"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "60 m rope"
+   }
+  ],
+  "question": "Is a 50 m rope enough for the Torment South Ridge rappels, or is 60 m needed?"
+ },
+ {
+  "id": "wa_mount_torment_torment_forbidden_traverse",
+  "name": "Torment-Forbidden Traverse",
+  "area_id": "wa_mount_torment",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "about 9 rappels on a single 60 m"
+   },
+   {
+    "field": "gear",
+    "says": "50 m rope generally sufficient"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "two ropes for the rappels"
+   },
+   {
+    "field": "what_to_bring",
+    "says": "two ropes"
+   }
+  ],
+  "question": "Does the Torment-Forbidden Traverse need one rope (50 or 60 m) or two for the descent?"
+ },
+ {
+  "id": "wa_mount_washington_olympic_winter_direct",
+  "name": "Winter Direct",
+  "area_id": "wa_mount_washington_olympic",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "single 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "carry a 60 m rope"
+   },
+   {
+    "field": "gear",
+    "says": "two 60 m ropes"
+   },
+   {
+    "field": "pro_tips",
+    "says": "single-rope rappels will not reach"
+   },
+   {
+    "field": "descent",
+    "says": "two 60 m ropes for double-rope rappels"
+   }
+  ],
+  "question": "Does the Winter Direct descent need one 60 m rope or two?"
+ },
+ {
+  "id": "wa_mr_bo_jangles",
+  "name": "Mr Bo Jangles",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "25 m single rope"
+   },
+   {
+    "field": "length_m",
+    "says": "15 m route, so lowering needs at least 30 m"
+   },
+   {
+    "field": "watch_out",
+    "says": "some area routes require 60 m; verify rope reach"
+   }
+  ],
+  "question": "What rope length is needed to lower from this 15 m route? The stored 25 m cannot reach (it looks like length + 10)."
+ },
+ {
+  "id": "wa_needle_peak_south_route",
+  "name": "North Ridge",
+  "area_id": "wa_needle_peak",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "a light 30 m rope is enough for the notch"
+   },
+   {
+    "field": "rope_note / longest_rappel_m",
+    "says": "back off the notch with a single rappel of about 30 m (needs a 60 m rope doubled)"
+   }
+  ],
+  "question": "How long is the notch rappel on Needle Peak's North Ridge, and does a single 30 m rope cover it?"
+ },
+ {
+  "id": "wa_north_face_of_the_mole",
+  "name": "North Face of The Mole",
+  "area_id": "wa_hook_creek_drainage",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "two 60 m dynamic ropes"
+   },
+   {
+    "field": "descent_text",
+    "says": "three ~30 m rappels on a single 60 m rope, or two ropes"
+   },
+   {
+    "field": "pro_needs / rope_type",
+    "says": "a single 60 m rope is standard"
+   }
+  ],
+  "question": "Is a single 60 m rope enough for The Mole's North Face and its descent, or are two ropes needed?"
+ },
+ {
+  "id": "wa_northwest_face_2",
+  "name": "Northwest Face",
+  "area_id": "wa_kangaroo_temple",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "50 m or 60 m rope"
+   },
+   {
+    "field": "rappel_detail / descent_text",
+    "says": "two full 30 m single-rope rappels (a 50 m rope reaches only 25 m)"
+   },
+   {
+    "field": "rope_note / rack",
+    "says": "three raps to the notch with a 60 m rope; single 60 m"
+   }
+  ],
+  "question": "Does a single 50 m rope get down Kangaroo Temple's north-side rappels, or is a 60 m required?"
+ },
+ {
+  "id": "wa_phantom_peak_south_route",
+  "name": "South Route",
+  "area_id": "wa_phantom_peak",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "50 m single"
+   },
+   {
+    "field": "rappels / rappel_detail / descent_text",
+    "says": "two ~75 ft rappels on a single 60 m rope"
+   }
+  ],
+  "question": "Does a single 50 m rope reach both rappels below Phantom Peak's summit, or is a 60 m needed?"
+ },
+ {
+  "id": "wa_poltergeist_pinnacle",
+  "name": "Poltergeist Pinnacle",
+  "area_id": "wa_mount_challenger",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / gear / rack / rope_note",
+    "says": "single 60 m rope covers all pitch lengths"
+   },
+   {
+    "field": "rappel_detail / rappel_count_note",
+    "says": "reports differ between 30 m and 40 m; carry 40 m"
+   }
+  ],
+  "question": "What rope length does Poltergeist Pinnacle need: is a 40 m rope enough for the climb and rappel, or is a 60 m needed?"
+ },
+ {
+  "id": "wa_poltergeist_pinnacle_north_route",
+  "name": "East Face",
+  "area_id": "wa_poltergeist_pinnacle",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m",
+    "says": "60 m"
+   },
+   {
+    "field": "rappel_detail / rappel_count_note / descent_text",
+    "says": "a 30 to 40 m rope is enough; carry 40 m"
+   }
+  ],
+  "question": "What rope length does the East Face of Poltergeist Pinnacle need, 40 m or 60 m?"
+ },
+ {
+  "id": "wa_prusik_peak_solid_gold",
+  "name": "Solid Gold",
+  "area_id": "wa_prusik_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type / rope_note / descent_text / what_to_bring",
+    "says": "a single 60 m rope covers the descent rappel"
+   },
+   {
+    "field": "partner_requirements",
+    "says": "carry doubled ropes / double ropes for the steep face"
+   }
+  ],
+  "question": "Is Solid Gold climbed and descended on a single 60 m rope, or are double ropes needed?"
+ },
+ {
+  "id": "wa_ragged_ridge",
+  "name": "Ragged Ridge",
+  "area_id": "wa_mesahchie_peak",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "30 m rope for glacier travel and short technical sections"
+   },
+   {
+    "field": "rack / rope_length_m",
+    "says": "single 60 m rope"
+   }
+  ],
+  "question": "Is a 30 m rope enough for Ragged Ridge (glaciers and short steps), or is a 60 m needed?"
+ },
+ {
+  "id": "wa_roan_wall_center_stage",
+  "name": "Roan Wall - Center Stage",
+  "area_id": "wa_waterfall_basin",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / partner_requirements",
+    "says": "two 60 m ropes for the rappel descent"
+   },
+   {
+    "field": "descent_text",
+    "says": "verify that a single 60 m rope reaches each station"
+   }
+  ],
+  "question": "Can Center Stage be rappelled on a single 60 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "wa_roan_wall_stage_right",
+  "name": "Roan Wall - Stage Right",
+  "area_id": "wa_waterfall_basin",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / detailed_rack / pro_needs",
+    "says": "double 60 m ropes needed for the Center Stage rappel descent"
+   },
+   {
+    "field": "descent_text",
+    "says": "rappel Center Stage, confirming a single 60 m rope reaches each station"
+   }
+  ],
+  "question": "Can the Center Stage rappels used from Stage Right be done on a single 60 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "wa_sahale_mountain_r1",
+  "name": "Quien Sabe Glacier",
+  "area_id": "wa_sahale_mountain",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / pitch_detail",
+    "says": "summit block rappel of about 30 m on a single rope"
+   },
+   {
+    "field": "descent_text",
+    "says": "a single 30 m rope is generally sufficient for that rappel (doubled it reaches 15 m)"
+   }
+  ],
+  "question": "How long is the Sahale summit block rappel, and does a single 30 m rope reach it?"
+ },
+ {
+  "id": "wa_se_ridge_aka_shield_wall",
+  "name": "SE Ridge AKA Shield Wall",
+  "area_id": "wa_mount_washington_olympic",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "detailed_rack",
+    "says": "60 m rope minimum recommended"
+   },
+   {
+    "field": "gear / pro_tips",
+    "says": "a 40 m lead line plus 30 m rap line works and covers the rappels"
+   }
+  ],
+  "question": "Is a 40 m lead rope with a 30 m tag line enough for the Shield Wall, or is 60 m the minimum?"
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "name": "Standard Scramble",
+  "area_id": "wa_sheep_gap_mountain",
+  "discipline": "scrambling",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note / gear / detailed_rack / rope_length_m",
+    "says": "150 ft (45 m) needed; a 30 m / 100 ft rope cannot do the rappel"
+   },
+   {
+    "field": "rack",
+    "says": "30 m rope (100 to 150 ft sufficient) for the roped pitch and rappel"
+   }
+  ],
+  "question": "Does a 30 m rope reach the summit-step rappel on Sheep Gap Mountain, or is 45 m needed?"
+ },
+ {
+  "id": "wa_sherpa_peak_east_ridge",
+  "name": "East Ridge",
+  "area_id": "wa_sherpa_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "West Ridge descent needs two ropes for a final ~50 m double-rope rappel"
+   },
+   {
+    "field": "rappels / descent_text / what_to_bring",
+    "says": "about four rappels on a single 60 m rope; the last can be split into two singles"
+   },
+   {
+    "field": "descent_text / approach",
+    "says": "a 50 m rope was reported sufficient"
+   }
+  ],
+  "question": "Can the West Ridge rappel descent from Sherpa Peak be done entirely on a single 60 m rope, or are two ropes needed for the last rappel?"
+ },
+ {
+  "id": "wa_sherpa_peak_west_ridge",
+  "name": "West Ridge",
+  "area_id": "wa_sherpa_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent",
+    "says": "about four rappels, the last a double-rope rappel"
+   },
+   {
+    "field": "rappels / descent_text",
+    "says": "four rappels on a single 60 m rope; the last can be split in two"
+   },
+   {
+    "field": "pro_tips",
+    "says": "a 50 m rope is enough"
+   },
+   {
+    "field": "beta / pitch_detail",
+    "says": "a 60 m rope is needed to reach the first belay"
+   }
+  ],
+  "question": "On Sherpa Peak's West Ridge, is a single rope enough for every rappel, and is 50 m enough or is 60 m required?"
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "name": "Southwest Route",
+  "area_id": "wa_sinister_peak",
+  "discipline": "mountaineering",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / descent_text",
+    "says": "single 60 m rope, one 60 m rappel"
+   },
+   {
+    "field": "detailed_rack / rack",
+    "says": "50 m single or 60 m double rope"
+   },
+   {
+    "field": "pro_needs",
+    "says": "50 m rope"
+   }
+  ],
+  "question": "What rope does Sinister Peak's Southwest Route need: a 50 m single, a 60 m single, or a 60 m double, and does a 50 m reach the schrund rappel?"
+ },
+ {
+  "id": "wa_smears_jugs_and_rock_roll",
+  "name": "Smears, Jugs, and Rock & Roll",
+  "area_id": "wa_viviane_campsite",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type / gear / descent_text",
+    "says": "a single 60 m rope (30 to 60 m is sufficient)"
+   },
+   {
+    "field": "detailed_rack / rack",
+    "says": "two 60 m ropes"
+   }
+  ],
+  "question": "Does Smears, Jugs, and Rock & Roll need one rope or two 60 m ropes?"
+ },
+ {
+  "id": "wa_south_face_5",
+  "name": "South Face",
+  "area_id": "wa_inspiration_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent / rappel_count_note",
+    "says": "about 14 rappels on a single 60 to 70 m rope, stations about every 30 m"
+   },
+   {
+    "field": "descent_text / rappel_detail",
+    "says": "rappels of 30 to 35 m, the last using nearly the full length of a 70 m rope (a 60 m reaches only 30 m)"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on Inspiration Peak's descent, or is a 70 m required?"
+ },
+ {
+  "id": "wa_south_ridge",
+  "name": "South Ridge",
+  "area_id": "wa_south_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "rope of 50 m or more"
+   },
+   {
+    "field": "rappel_count_note / descent_text / partner_requirements",
+    "says": "first rappel about 35 m needs a single 70 m rope; a 60 m falls short"
+   },
+   {
+    "field": "rope_type / rack",
+    "says": "double 60 m ropes"
+   }
+  ],
+  "question": "What rope does South Peak's South Ridge need: is a 50 m enough, or a single 70 m, or double 60 m ropes?"
+ },
+ {
+  "id": "wa_southwest_buttress",
+  "name": "Southwest Buttress",
+  "area_id": "wa_dorado_needle",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "a 60 m rope for a double-rope rappel off the summit"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "the summit boulder rappel is not documented for one rope; use the gully"
+   },
+   {
+    "field": "descent",
+    "says": "the boulder option is a double-rope rappel"
+   }
+  ],
+  "question": "Can the ring anchor rappel off Dorado Needle's summit boulder be done with one 60 m rope, or does it need two ropes?"
+ },
+ {
+  "id": "wa_spontaneous_distraction",
+  "name": "Spontaneous Distraction",
+  "area_id": "wa_le_petit_cheval",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_note / pro_tips / descent",
+    "says": "a single 70 m rope is sufficient to rappel the whole route"
+   },
+   {
+    "field": "rappels / descent_text",
+    "says": "a 70 m does not reach from the trees above pitch 3; needs an intermediate station or another way down"
+   }
+  ],
+  "question": "Is there a usable intermediate anchor that lets a single 70 m rope rappel pitch 3 of Spontaneous Distraction?"
+ },
+ {
+  "id": "wa_the_horn_scramble",
+  "name": "Southeast Route",
+  "area_id": "wa_the_horn",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type",
+    "says": "single dynamic 60 m"
+   },
+   {
+    "field": "rappels / gear / descent_text",
+    "says": "a single rope does not reach; two ropes for a double-rope rappel off the summit notch"
+   }
+  ],
+  "question": "Does The Horn's descent need two ropes, or is a single 60 m enough?"
+ },
+ {
+  "id": "wa_the_pillar_under_pale_streaks",
+  "name": "The Pillar Under Pale Streaks",
+  "area_id": "wa_east_face",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / length_m",
+    "says": "30 m rope for a 20 m sport pitch (a 30 m rope cannot lower 20 m)"
+   },
+   {
+    "field": "descent_text",
+    "says": "within a 60 m rope"
+   }
+  ],
+  "question": "What rope length is needed to lower off The Pillar Under Pale Streaks: is 30 m enough, or is 40 m or more (a 60 m) needed?"
+ },
+ {
+  "id": "wa_the_scoop_2",
+  "name": "The Scoop",
+  "area_id": "wa_colchuck_balanced_rock",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "descent / itinerary / bail",
+    "says": "rappel with two 60 m ropes"
+   },
+   {
+    "field": "partner_requirements",
+    "says": "single-rope rappel from a slung horn"
+   }
+  ],
+  "question": "Is The Scoop's standard descent a single-rope rappel with a walk-off, or does it take two 60 m ropes?"
+ },
+ {
+  "id": "wa_the_tempest",
+  "name": "The Tempest",
+  "area_id": "wa_colchuck_balanced_rock",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "bail",
+    "says": "two 60 m ropes are effectively mandatory for a workable retreat"
+   },
+   {
+    "field": "descent_text",
+    "says": "no single-rope count documented; check that one rope reaches each tree"
+   }
+  ],
+  "question": "Can The Tempest be retreated or rappelled on a single rope, or are two 60 m ropes required?"
+ },
+ {
+  "id": "wa_the_tooth_fairy",
+  "name": "The Tooth Fairy",
+  "area_id": "wa_summer_fall_rock_2",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "pro_tips",
+    "says": "bring a 60 m rope for the final double-rope rappel off pitch 6"
+   },
+   {
+    "field": "rappels / rappel_detail / rappel_count_note",
+    "says": "six single-rope rappels, one per pitch"
+   }
+  ],
+  "question": "Does The Tooth Fairy's descent include any double-rope rappel, or are all six done on one 60 m rope?"
+ },
+ {
+  "id": "wa_the_tooth_south_face",
+  "name": "South Face (Standard)",
+  "area_id": "wa_the_tooth_climbs",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / gear / descent_text",
+    "says": "four rappels on a single 60 m rope, each under 30 m"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "a doubled 60 m comes up slightly short of the tree at the top of pitch 2"
+   },
+   {
+    "field": "itinerary",
+    "says": "four double-rope rappels"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on The Tooth's South Face, or are two ropes needed?"
+ },
+ {
+  "id": "wa_the_west_face",
+  "name": "The West Face",
+  "area_id": "wa_north_early_winters_spire",
+  "discipline": "alpine",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a 60 m rope is adequate, 70 m more comfortable"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "a 60 m is only just barely sufficient at one station"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "the line is rigged for a single 70 m rope"
+   }
+  ],
+  "question": "Does a 60 m rope reach every station on The West Face of North Early Winters Spire, or is a 70 m needed?"
+ },
+ {
+  "id": "wa_three_fingers_r1",
+  "name": "North Peak",
+  "area_id": "wa_three_fingers",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "30 m optional glacier rope"
+   },
+   {
+    "field": "rappels / rappel_detail / descent_text",
+    "says": "two to three rappels on a single 60 m rope"
+   }
+  ],
+  "question": "Do the North Peak of Three Fingers rappels need a 60 m rope, or will a 30 m do?"
+ },
+ {
+  "id": "wa_tooth_and_claw",
+  "name": "Tooth and Claw",
+  "area_id": "wa_lexington_tower",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "pro_tips",
+    "says": "60 m ropes will leave you short on route and on the rappel descent"
+   },
+   {
+    "field": "descent_text",
+    "says": "two 60 m ropes work for the rappels if you stop them above pitch 5"
+   },
+   {
+    "field": "rope_note / rack",
+    "says": "70 m lead rope plus 70 m tagline"
+   }
+  ],
+  "question": "Do two 60 m ropes get a party down Tooth and Claw, or are 70 m ropes required?"
+ },
+ {
+  "id": "wa_vanishing_point",
+  "name": "Vanishing Point",
+  "area_id": "wa_dolomite_tower",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear",
+    "says": "a 60 m single rope"
+   },
+   {
+    "field": "rappels / bail",
+    "says": "the approach anchors can be reversed with a single 70 m rope"
+   }
+  ],
+  "question": "Is a 60 m rope enough to retreat down the approach and descend Vanishing Point, or is a 70 m needed?"
+ },
+ {
+  "id": "wa_watching_squirrels_fly",
+  "name": "Watching Squirrels fly",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / length_m",
+    "says": "24 m rope on a 14 m sport route (lowering needs at least 28 m)"
+   },
+   {
+    "field": "watch_out",
+    "says": "some routes in the area require a 60 m rope; check reach"
+   }
+  ],
+  "question": "What rope length is needed to lower off Watching Squirrels Fly safely?"
+ },
+ {
+  "id": "wa_waterfall_buttress",
+  "name": "Waterfall Buttress",
+  "area_id": "wa_waterfall_basin",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / descent / partner_requirements",
+    "says": "rappel the route with two 60 m ropes"
+   },
+   {
+    "field": "descent_text",
+    "says": "rappel on a single 60 m rope where each station is within reach"
+   }
+  ],
+  "question": "Can Waterfall Buttress be rappelled on a single 60 m rope, or are two ropes needed?"
+ },
+ {
+  "id": "wa_west_face",
+  "name": "West Face",
+  "area_id": "wa_south_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type / rack",
+    "says": "double 60 m ropes"
+   },
+   {
+    "field": "rappels / rappel_detail / rappel_count_note",
+    "says": "a single 70 m rope is needed for the 35 m rappel"
+   }
+  ],
+  "question": "Is South Peak's West Face done on double 60 m ropes or a single 70 m rope?"
+ },
+ {
+  "id": "wa_west_face_2",
+  "name": "West Face",
+  "area_id": "wa_north_peak",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / rope_note / descent",
+    "says": "two 60 m ropes; one rope will not complete the descent"
+   },
+   {
+    "field": "detailed_rack / rack",
+    "says": "a single 60 m rope"
+   }
+  ],
+  "question": "Does the West Face of North Peak require two ropes for its rappels?"
+ },
+ {
+  "id": "wa_west_twin_needle_south_route",
+  "name": "South Route",
+  "area_id": "wa_west_twin_needle",
+  "discipline": "alpine",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / itinerary / pro_needs",
+    "says": "two 60 m ropes for the roped pitch and col rappels"
+   },
+   {
+    "field": "descent_text",
+    "says": "confirm a single 60 m rope reaches each station"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every rappel station on West Twin Needle's South Route, or are two needed?"
+ },
+ {
+  "id": "wa_wetside_lover",
+  "name": "Wetside Lover",
+  "area_id": "wa_a_wall",
+  "discipline": "sport",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / length_m",
+    "says": "36 m rope on a 26 m sport route (lowering needs at least 52 m)"
+   },
+   {
+    "field": "watch_out",
+    "says": "some routes in the area require a 60 m rope; check reach"
+   }
+  ],
+  "question": "What rope length is needed to lower off Wetside Lover safely?"
+ },
+ {
+  "id": "wa_winter_spring_ice_snow_mixed_2_northeast_slabs",
+  "name": "Northeast Slabs",
+  "area_id": "wa_winter_spring_ice_snow_mixed_2",
+  "discipline": "ice",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappels / rappel_count_note / descent_text",
+    "says": "four rappels on a single 60 m rope, each under 30 m"
+   },
+   {
+    "field": "rappel_detail / rappel_count_note",
+    "says": "a doubled 60 m finishes short of a tree; the third rappel has come up short; a 70 m gives margin"
+   }
+  ],
+  "question": "Does a single 60 m rope reach every station on the South Face rappel line, or is a 70 m needed?"
+ },
+ {
+  "id": "wy_3_stringer_slow_turning_area_desperate_for_lovin",
+  "name": "Desperate for Lovin'",
+  "area_id": "wy_3_stringer_slow_turning_area",
+  "discipline": "ice",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "a single rope does not reach the stations"
+   },
+   {
+    "field": "overview",
+    "says": "two ropes are probably wanted"
+   }
+  ],
+  "question": "Are two ropes required to descend Desperate for Lovin', or can it be done with one?"
+ },
+ {
+  "id": "wy_durrance",
+  "name": "Durrance",
+  "area_id": "wy_durrance_approach",
+  "discipline": "trad",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "four rappels on a single 70 m rope"
+   },
+   {
+    "field": "detailed_rack",
+    "says": "carry two ropes"
+   }
+  ],
+  "question": "Is one 70 m rope enough for the Durrance descent, or are two ropes needed?"
+ }
+]

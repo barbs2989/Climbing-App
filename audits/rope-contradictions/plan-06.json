@@ -1,0 +1,214 @@
+[
+ {
+  "id": "wa_north_face_of_the_mole",
+  "name": "North Face of The Mole",
+  "area_id": "wa_hook_creek_drainage",
+  "answer": "One 60 m rope is enough: the east-side descent is done as single-rope rappels; a second rope is optional.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Two 60m dynamic ropes",
+    "replace": "One 60 m dynamic rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_northwest_face_2",
+  "name": "Northwest Face",
+  "area_id": "wa_kangaroo_temple",
+  "answer": "A 60 m rope covers the rappels. A single 50 m has got parties down in three shorter rappels, but it only just reaches, and it does not give the two 30 m rappels.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "50m or 60m rope",
+    "replace": "60 m rope (a 50 m only just reaches, using three shorter rappels)"
+   }
+  ]
+ },
+ {
+  "id": "wa_poltergeist_pinnacle",
+  "name": "Poltergeist Pinnacle",
+  "area_id": "wa_mount_challenger",
+  "answer": "Both figures are about different things: the East Face pitches were led at up to 60 m, so bring a 60 m rope; the 30-40 m figures are for the short rappel off Mount Challenger's summit on the descent, which a 30 m rope has just reached.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "Reports differ on the rope: some found a 30 m rope just enough, another needed most of a 40 m rope.",
+    "replace": "This is the rappel off Mount Challenger's summit: a 30 m rope has only just reached, so the 60 m rope carried for the climb is ample."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "Reports differ on rope length, from a 30 m rope being just enough to a 40 m rope being needed, so carry 40 m.",
+    "replace": "The rappel off Mount Challenger's summit has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample."
+   }
+  ]
+ },
+ {
+  "id": "wa_poltergeist_pinnacle_north_route",
+  "name": "East Face",
+  "area_id": "wa_poltergeist_pinnacle",
+  "answer": "Bring a 60 m rope for the climb (pitches were led at up to 60 m). The 30-40 m figures belong to the short rappel off Mount Challenger's summit on the descent, which a 30 m rope has just reached.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "Reports differ on the rope: some found a 30 m rope just enough, another needed most of a 40 m rope.",
+    "replace": "This is the rappel off Mount Challenger's summit: a 30 m rope has only just reached, so the 60 m rope carried for the climb is ample."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "Reports differ on rope length, from a 30 m rope being just enough to a 40 m rope being needed, so carry 40 m.",
+    "replace": "The rappel off Mount Challenger's summit has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample."
+   },
+   {
+    "field": "descent_text",
+    "find": "Reports differ on the rope this needs, from a 30 m rope being just enough to a 40 m rope with a few feet to spare, so carry 40 m.",
+    "replace": "The summit rappel has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample."
+   }
+  ]
+ },
+ {
+  "id": "wa_prusik_peak_solid_gold",
+  "name": "Solid Gold",
+  "area_id": "wa_prusik_peak",
+  "answer": "A single 60 m rope is enough for the north-side rappel; no page calls for double ropes.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "partner_requirements",
+    "find": "carrying a fuller rock rack and doubled ropes for the steep face",
+    "replace": "carrying a fuller rock rack for the steep face and a single 60 m rope"
+   },
+   {
+    "field": "partner_requirements",
+    "find": "(rack, double ropes, overnight gear if camping)",
+    "replace": "(rack, rope, overnight gear if camping)"
+   }
+  ]
+ },
+ {
+  "id": "wa_roan_wall_center_stage",
+  "name": "Roan Wall - Center Stage",
+  "area_id": "wa_waterfall_basin",
+  "answer": "Rappelling the wall takes two 60 m ropes; a single 60 m rope does not reach from the fixed belays. Some parties instead leave over the top without rappelling the route.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "No source gives the number of rappels or any station length, so it is not known whether a single 60 m rope reaches each belay from the one above on this 10-pitch wall.",
+    "replace": "The number of rappels is not recorded, and a single 60 m rope is not enough to rappel this 10-pitch wall."
+   },
+   {
+    "field": "descent_text",
+    "find": "verify that a single 60 m rope reaches each one.",
+    "replace": "plan on two 60 m ropes, since a single 60 m rope does not reach between them."
+   }
+  ]
+ },
+ {
+  "id": "wa_roan_wall_stage_right",
+  "name": "Roan Wall - Stage Right",
+  "area_id": "wa_waterfall_basin",
+  "answer": "The Center Stage rappels used from Stage Right need two 60 m ropes; a single 60 m is not enough.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "No source gives a rappel count or station lengths, so it is not known whether a single 60 m rope reaches each of those stations;",
+    "replace": "A single 60 m rope is not enough for these rappels;"
+   },
+   {
+    "field": "descent_text",
+    "find": "From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open), confirming a single 60 m rope reaches each station.",
+    "replace": "From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open) with two 60 m ropes; a single 60 m rope does not reach."
+   }
+  ]
+ },
+ {
+  "id": "wa_se_ridge_aka_shield_wall",
+  "name": "SE Ridge AKA Shield Wall",
+  "area_id": "wa_mount_washington_olympic",
+  "answer": "A 40 m lead rope with a 30 m rappel line is enough; a 60 m rope is also adequate and is not a stated minimum.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "60m rope minimum recommended;",
+    "replace": "60 m rope, or a 40 m lead rope with a 30 m rappel line;"
+   }
+  ]
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "name": "Standard Scramble",
+  "area_id": "wa_sheep_gap_mountain",
+  "answer": "Plan on a 45 m (150 ft) rope for the short summit step and its rappel; a rope somewhat over 100 ft is reported as adequate, which a 30 m rope is not.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rack",
+    "find": "30m rope (100-150ft sufficient) for the short roped pitch/rappel",
+    "replace": "45 m (150 ft) rope for the short roped pitch and rappel"
+   }
+  ]
+ },
+ {
+  "id": "wa_sherpa_peak_east_ridge",
+  "name": "East Ridge",
+  "area_id": "wa_sherpa_peak",
+  "answer": "The West Ridge rappel descent goes on a single 60 m rope; the long last rappel can be split in two, so two ropes are not required.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Single 30-40 m rope covers the technical sections and the Balanced Rock;",
+    "replace": "A single 30-40 m rope covers the ascent's technical sections and the Balanced Rock;"
+   },
+   {
+    "field": "gear",
+    "find": "the stored West Ridge descent needs two ropes for its final ~50 m double-rope rappel to the west notch",
+    "replace": "the West Ridge rappel descent goes on a single 60 m rope, with its long last rappel to the west notch split in two"
+   },
+   {
+    "field": "descent_text",
+    "find": "a 50m rope was reported as sufficient.",
+    "replace": "a 60 m rope covers the West Ridge line."
+   },
+   {
+    "field": "approach",
+    "find": "a 50m rope is worth carrying from here",
+    "replace": "a 60 m rope is worth carrying from here"
+   }
+  ]
+ },
+ {
+  "id": "wa_sherpa_peak_west_ridge",
+  "name": "West Ridge",
+  "area_id": "wa_sherpa_peak",
+  "answer": "A single 60 m rope does every rappel, splitting the long last one in two; a 50 m rope is not confirmed for the rappels and does not give the 60 m reach to the first belay.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Reverse the route by rappel (about four rappels, the last a double-rope rappel), then descend the approach slopes.",
+    "replace": "Reverse the route by rappel (about four rappels on a single 60 m rope; the long last one can be split in two), then descend the approach slopes."
+   },
+   {
+    "field": "pro_tips",
+    "find": "The rock pitches are short, so a 50 m rope is enough;",
+    "replace": "The rock pitches are short, but bring a 60 m rope to reach the first belay;"
+   }
+  ]
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "wa_goode_mountain_northeast_face",
+  "answer": "One 60 m rope reaches every rappel on the Southwest Couloir descent, but one of the couloir rappels uses nearly its full length.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/thunder-slam/",
+    "says": "60m rope; slings straight down were at the very end of it, just long enough",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/110103763/northeast-buttress",
+    "says": "A 60m rope is just barely long enough for one of the raps.",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2020/07/18/mt-goode-ne-buttress-5-5/",
+    "says": "A 60 m rope works fine for the rappels",
+    "kind": "page"
+   },
+   {
+    "url": "https://engineeredforadventure.com/goode-mountain-northeast-buttress/",
+    "says": "A 60m rope for 30m rappels is sufficient",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60m rope suffices for every station.",
+    "replace": "A single 60 m rope reaches every station, though one rappel uses nearly its full length."
+   },
+   {
+    "field": "descent_text",
+    "find": "a single 60m rope is sufficient at every station.",
+    "replace": "a single 60 m rope reaches every station, though one rappel uses nearly its full length."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+    "replace": "it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit"
+   }
+  ],
+  "note": "Not a true contradiction: the rope reaches, with one full-stretch rappel. The rappel_detail edit also removes wording about 'accounts'; the same word appears in the hazard sentence ('stuck-rope accounts'), left as is. None of the pages opened describes a 5.8 Northeast Face line on Goode; the descent evidence is from Northeast Buttress parties using the same couloir."
+ },
+ {
+  "id": "wa_goode_mountain_southwest_couloir",
+  "answer": "One 60 m rope reaches every rappel, but one of the couloir rappels uses nearly its full length.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/thunder-slam/",
+    "says": "60m rope; slings straight down were at the very end of it, just long enough",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/110103763/northeast-buttress",
+    "says": "A 60m rope is just barely long enough for one of the raps.",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2020/07/18/mt-goode-ne-buttress-5-5/",
+    "says": "A 60 m rope works fine for the rappels",
+    "kind": "page"
+   },
+   {
+    "url": "https://engineeredforadventure.com/goode-mountain-northeast-buttress/",
+    "says": "A 60m rope for 30m rappels is sufficient",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60m rope suffices for every station.",
+    "replace": "A single 60 m rope reaches every station, though one rappel uses nearly its full length."
+   },
+   {
+    "field": "descent_text",
+    "find": "a 60 m rope is enough.",
+    "replace": "a 60 m rope is enough, though one rappel uses nearly its full length."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+    "replace": "it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit"
+   }
+  ],
+  "note": "Not a true contradiction: the rope reaches, with one full-stretch rappel. The rappel_detail edit also removes wording about 'accounts'; the hazard sentence still says 'stuck-rope accounts', left as is."
+ },
+ {
+  "id": "wa_gunrunner",
+  "answer": "The traverse has been rappelled on a single rope: 8 single-rope rappels of 30 m or less (a 60 m rope). No published source found asks for two ropes on this route.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://boealps.org/wp-content/uploads/Q2_Echo.pdf",
+    "says": "8 single rope rappels (<= 30 m each) to complete the traverse",
+    "kind": "page"
+   },
+   {
+    "url": "https://americanalpineclub.org/publications/aaj/north-america-united-states-gunsight-peaks-traverse-gunrunner/",
+    "says": "We did the rappel descent to the Blue Glacier in total darkness",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/106402140/gunrunner",
+    "says": "Double rack of cams ... set of nuts (no rope or descent note)",
+    "kind": "page"
+   },
+   {
+    "url": "https://alpinist.com/?p=56505",
+    "says": "rappelled the south sides; free-hanging rappel over a moat (no rope length)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "Carry two ropes for the rappel descent.",
+    "replace": "The rappels can be done on a single 60 m rope; none is longer than 30 m."
+   },
+   {
+    "field": "pro_tips",
+    "find": "Use two ropes for rappels to maintain safety margin and enable quick evacuation if needed.",
+    "replace": "A single 60 m rope covers the rappels; many anchors have to be built or replaced, so carry spare cord and slings."
+   },
+   {
+    "field": "gear",
+    "find": "50-60m rope (double recommended)",
+    "replace": "Single 60 m rope"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "The first-ascent party describes climbing the north faces of the four summits and rappelling their south sides, then rappelling from South Peak to the Blue Glacier, but gives no count or rope length for any of it.",
+    "replace": "Climb the north faces of the four summits and rappel their south sides, then rappel from South Peak to the Blue Glacier, all on a single 60 m rope."
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ],
+  "note": "Only one party's report states the rope detail (August 2022: most stations had to be built). Header rope_type 'single dynamic' is not an allowed value, set to single. The rappel_count_note edit also removes its wording about what the first-ascent party describes. Other Gunsight routes do use double-rope rappels, which may be where the two-rope text came from."
+ }
+]

@@ -1,0 +1,279 @@
+[
+ {
+  "id": "wa_lane_peak_r1",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "30 m single"
+   },
+   {
+    "field": "rope_note / gear / detailed_rack",
+    "says": "30 m is only for the ascent; the rappel takes two ropes, or a single 70 m in high snow"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "Needs a single 70 m and deep snow; otherwise walk off from the summit"
+   }
+  ],
+  "question": "What rope should The Zipper's header give: is a 30 m single rope right (with the walk-off), or is the rappel part of the standard descent needing a 70 m or two ropes?"
+ },
+ {
+  "id": "wa_lane_peak_r3",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_liberty_and_injustice_for_all",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_liberty_bell_independence_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_liberty_crack",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_liberty_traverse",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_lincoln_peak_standard",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_little_sister_south_couloir",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_live_free_or_die",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_lower_castle_lower_castle",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_luna_peak_southwest_ridge",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_mount_clark_standard",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "gear / what_to_bring / pro_tips",
+    "says": "A 30 m rope is enough for the summit-block rappel (15 m doubled)"
+   },
+   {
+    "field": "detailed_rack / longest_rappel_m",
+    "says": "The rappel off the summit block is about 60 ft / 18 m"
+   }
+  ],
+  "question": "How long is the Mount Clark summit-block rappel, and does a 30 m rope doubled reach, or is a longer rope needed?"
+ },
+ {
+  "id": "wa_mount_goode_northeast_buttress",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_mount_mystery_standard",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_needle_peak_south_route",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_note / rack",
+    "says": "A 30 m rope covers the notch rappel (15 m doubled)"
+   },
+   {
+    "field": "longest_rappel_m",
+    "says": "Longest rappel is 30 m"
+   }
+  ],
+  "question": "How long is the notch rappel on Needle Peak's North Ridge, and does a single 30 m rope reach?"
+ },
+ {
+  "id": "wa_north_face_of_the_mole",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_northwest_face_2",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_poltergeist_pinnacle",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_poltergeist_pinnacle_north_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_prusik_peak_solid_gold",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_roan_wall_center_stage",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_roan_wall_stage_right",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_sahale_mountain_r1",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_se_ridge_aka_shield_wall",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_sherpa_peak_east_ridge",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type / descent_text",
+    "says": "Single 60 m rope (used for the bergschrund rappel)"
+   },
+   {
+    "field": "detailed_rack / rack",
+    "says": "50 m single or 60 m double rope"
+   },
+   {
+    "field": "pro_needs",
+    "says": "50 m rope"
+   }
+  ],
+  "question": "What rope does Sinister Peak's Southwest Route need: a single 60 m, or is a single 50 m enough (and are double ropes relevant at all)?"
+ },
+ {
+  "id": "wa_south_face_5",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_south_ridge",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "60 m, double 60 m x 9 mm"
+   },
+   {
+    "field": "rack",
+    "says": "Double 60 m x 9 mm ropes"
+   },
+   {
+    "field": "rappels / rappel_count_note",
+    "says": "Single 70 m rope; a single 60 m does not reach the first rappel"
+   }
+  ],
+  "question": "Is the summit descent for South Peak's South Ridge done on a single 70 m rope, or on double 60 m ropes (and what should the header say)?"
+ },
+ {
+  "id": "wa_southwest_buttress",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_spontaneous_distraction",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_the_horn_scramble",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type",
+    "says": "single dynamic"
+   },
+   {
+    "field": "rappels",
+    "says": "A single rope does not reach the stations on this descent"
+   },
+   {
+    "field": "gear / descent_text",
+    "says": "Two ropes for a double-rope rappel off the summit notch"
+   }
+  ],
+  "question": "Are two ropes needed to descend The Horn, or can a single rope do it?"
+ },
+ {
+  "id": "wa_the_scoop_2",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_the_tempest",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_the_west_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_tooth_and_claw",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_vanishing_point",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_waterfall_buttress",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_west_face",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "60 m, double 60 m x 9 mm"
+   },
+   {
+    "field": "rack",
+    "says": "Double 60 m x 9 mm ropes"
+   },
+   {
+    "field": "rappels / rappel_count_note",
+    "says": "Single 70 m rope; a single 60 m does not reach the first rappel"
+   }
+  ],
+  "question": "Is the summit descent for South Peak's West Face done on a single 70 m rope, or on double 60 m ropes (and what should the header say)?"
+ },
+ {
+  "id": "wa_west_face_2",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_west_twin_needle_south_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_winter_spring_ice_snow_mixed_2_northeast_slabs",
+  "verdict": "consistent"
+ }
+]
