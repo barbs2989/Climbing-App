@@ -80,7 +80,7 @@ export default function VerifyEmailPanel({ email, nudge, onVerified }) {
       <span><span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>Verify your email</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2 }}>Get the ✓ other climbers see — we email you a code.</span></span>
       <span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span>
     </button> : <div>
-      {nudged ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.blue, marginBottom: 3 }}>Finish setting up</div> : null}
+      {nudged ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.label, marginBottom: 3 }}>Finish setting up</div> : null}
       <div style={{ fontSize: 14, fontWeight: 700, color: C.text, marginBottom: 4 }}>Verify your email</div>
       {nudged ? <div style={{ fontSize: 13, color: C.textSub, marginBottom: 8, lineHeight: 1.45 }}>Other climbers see a ✓ on your profile, so they know a working email is behind the account.</div> : null}
       {!sent ? <div>
