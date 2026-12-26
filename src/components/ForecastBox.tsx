@@ -334,9 +334,9 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
         <div style={{ fontSize: 11, color: C.textMuted }}>{d.sum.hi != null ? uTemp(d.sum.hi) + "/" + uTemp(d.sum.lo) : ""}</div>
       </button>;
     })}</div></div>
-    <div style={box}>
+    <div style={{...(box),border:"none",boxShadow:"none"}}>
     <DayHead title={"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()} dayLabel={dayName(day, di)} nav={nav} />
-    {startEl || sunEl ? <div style={{ ...noteBox(null, C.surface), marginBottom: 12 }}>{startEl}{pubStart ? <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, marginTop: 8 }}><b>{"This route’s usual start: "}</b>{pubStart}</div> : null}{sunEl}</div> : null}
+    {startEl || sunEl ? <div style={{...noteBox(null, C.surface),marginBottom: 12,background:"none",border:"none",borderRadius:0,boxShadow:"none",paddingLeft:0,paddingRight:0}}>{startEl}{pubStart ? <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, marginTop: 8 }}><b>{"This route’s usual start: "}</b>{pubStart}</div> : null}{sunEl}</div> : null}
     <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 12 }}>
       {day.flags.length ? day.flags.map(function (f: ForecastBoxFlag, i: number) { const col = f.level === "warn" ? C.red : C.amber; return <div key={f.key + i} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: C.text, lineHeight: 1.45 }}><span aria-hidden="true" style={{ flexShrink: 0, marginTop: 4, width: 8, height: 8, borderRadius: "50%", background: col }} /><span><b style={{ color: col }}>{f.level === "warn" ? "Warning: " : "Caution: "}</b>{flagText(f, fc)}</span></div>; })
         : <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5 }}>Nothing in the forecast flags this day.</div>}

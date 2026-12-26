@@ -24,7 +24,7 @@ export default function SnowfallSection({ fc, day, dayLabel, nav }: SnowfallSect
   const raw = localDays(fc).find(function (d) { return d.date === day.date; });
   const hist = snowHistory(fc, todayOf(fc)), lvl = raw ? snowLevel(fc, raw) : null;
   const when = function (n: number) { return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; };
-  return <div style={BOX}>
+  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
     <DayHead title="SNOWFALL & SNOW LEVEL" dayLabel={dayLabel} nav={nav} />
     <TileGrid min={150}>
       <Tile label="Last measurable snow" when="at the forecast point" value={!hist ? NOT_MEASURED : hist.none ? "None" : when(hist.daysAgo)} sub={!hist ? null : hist.none ? "none of the last " + hist.days + " days reached " + uSnowfall(LIMITS.snowMeasurableIn) : dayText(hist.lastDate,"day") + " · " + uSnowfall(hist.lastIn)} />

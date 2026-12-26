@@ -56,7 +56,7 @@ export default function DayByDay<D extends DayByDayDay>({ days, di, pick, dayNam
   // Keep the selected card in view when the day is stepped from elsewhere; scrollLeft only, so the page never jumps.
   useEffect(function () { const row = rowRef.current; const card = row && (row.children[di] as HTMLElement | undefined); if (!row || !card) return; const l = card.offsetLeft - row.offsetLeft, r = l + card.offsetWidth; if (l < row.scrollLeft) row.scrollLeft = Math.max(0, l - 14); else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 14; }, [di]);
   const date = function (d: DayByDayDay) { return dayText(d.date,"day"); };
-  return <div style={BOX}>
+  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
     <CardHead style={{ marginBottom: 8 }}>DAY BY DAY</CardHead>
     <div ref={rowRef} data-day-table="1" data-cm-scroll-x="" style={{ display: "flex", gap: 8, overflowX: "auto", margin: "0 -16px", padding: "0 16px 8px", scrollSnapType: "x proximity" }}>
     {days.map(function (d: D, i: number) {

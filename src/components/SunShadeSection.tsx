@@ -26,7 +26,7 @@ export default function SunShadeSection({ route, kind, terrain, pt, fc, day, isT
   const rise = day.sunrise * 1000, set = day.sunset * 1000, now = Date.now();
   const at0 = isToday && now >= rise && now <= set ? now : Math.min(set, rise + 3 * 3600e3);
   const steep = kind === "glacier" || kind === "alpineice" || kind === "waterfall" || kind === "cragmixed" || hasSnowLegs(kind, terrain);
-  return <div style={BOX}>
+  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
     <DayHead title="SUN AND SHADE" dayLabel={dayLabel} nav={nav} />
     <ShadeMap lat={ctr.lat} lng={ctr.lng} pins={pins.length ? pins : null} steep={steep} place={pins.length ? "climb" : "area"} rise={rise} set={set} at0={at0} dayKey={day.date} clock={function (u) { return clockOf(fc, Math.round(u / 1000)); }} local={function (u) { return localAt(fc, u / 1000); }} C={C} />
   </div>;
