@@ -44462,3 +44462,53 @@ from this session for direct fetch; WebSearch snippets plus AAJ/blog sources wer
 or refute every claim checked this batch.
 
 Next batch continues id-ascending from `wa_gilbert_peak_conrad_glacier`.
+
+---
+
+## 2026-12-26 — Pass 10, Batch 672
+
+Eight routes continuing id-ascending from `wa_gilbert_peak_conrad_glacier`: Gilbert Peak (Meade
+Glacier, West Route), Glacier Peak (Cool Glacier/Gerdine Ridge, Frostbite Ridge, Kennedy Glacier,
+Sitkum Glacier, South Tahoma Headwall, Tahoma Cleaver).
+
+5 clean, 3 flagged for human review (0 fixes -- nothing here was confirmed wrong against an
+authoritative source, only unconfirmed or internally inconsistent).
+
+Clean/confirmed (5): **wa_gilbert_peak_meade_glacier** and **wa_gilbert_peak_west_route** --
+shared summit elevation (8,184 ft) matches Wikipedia/WTA/Mountaineers (older USFS maps' 8,201 ft
+is the same normal datum-era variance noted for this peak in batch 671); Meade Glacier's dist_km
+(16.09 km / ~10 mi) doubles cleanly to match its own hazards text ("~20 miles round trip") under
+the one-way-distance convention, not a conflict. **wa_glacier_peak_cool_glacier_gerdine** and
+**wa_glacier_peak_sitkum_glacier** -- both give the Glacier Peak FA as the 1897 USGS survey party
+(Gerdine, Strom, Dubor, Bard); a historical first-ascents-of-Washington's-volcanoes source
+independently names the same four climbers in June 1897 (Wikipedia's "1898" is the outlier here,
+not the stored value). Glacier Peak's summit elevation (10,541 ft) matches USGS exactly.
+**wa_glacier_peak_kennedy_glacier** -- general route description, approach via White Chuck/North
+Fork Sauk, and the FR-23 closure note are consistent with current trip-report and Forest Service
+material; nothing found to confirm or refute at the pitch/measurement level, a content-depth gap
+rather than an error.
+
+Flagged for human review (3): **wa_glacier_peak_south_tahoma_headwall** and
+**wa_glacier_peak_tahoma_cleaver** -- both rows' `area_id` is `wa_mount_rainier`, but their `id`
+is prefixed `wa_glacier_peak_...`, an id/area mismatch (these are real Mount Rainier routes,
+correctly placed in the area hierarchy, just misnamed as IDs) -- flagged via the route-identity
+procedure rather than fixed here, since repointing a primary key is outside this audit's
+column-value-fix scope. Separately, **wa_glacier_peak_south_tahoma_headwall**'s stored FA ("Steve
+Marts and Fred Beckey, July 12, 1963") could not be confirmed by any source found this run; one
+source places Beckey and Marts together in 1963 on the Complete North Ridge of Mount Stuart
+instead, not this route -- not treated as a contradiction (both could be true in the same year)
+but unconfirmed, flagged for human verification. **wa_glacier_peak_frostbite_ridge**'s `dist_km`
+(51.5 km / ~32 mi) runs noticeably short of both its own `watch_out` text ("Total mileage 40+
+miles") and an independent Alpine Institute trip page (~45 mi round trip); given this project's
+own caveat that `dist_km` holds two conventions at once and a through-route's "one-way" distance
+doesn't double the way an out-and-back's does, this wasn't confident enough to fix, just flagged.
+Also noted but not flagged on its own: `wa_glacier_peak_frostbite_ridge` and
+`wa_glacier_peak_kennedy_glacier` share an identical `length_m` (1311) despite being different
+lines (AI2 ridge/ice vs Class 3 glacier) -- no source gives a precise meterage for either to
+confirm or refute, so left as a flagged oddity rather than a finding.
+
+Network note: `mountainproject.com` and `summitpost.org` continue to resist direct fetch from this
+session; WebSearch snippets (including AAC/AAJ obituaries and historical blogs) covered every
+claim checked this batch.
+
+Next batch continues id-ascending from `wa_glacier_peak_tahoma_cleaver`.
