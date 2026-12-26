@@ -160,6 +160,8 @@ try {
   for (let t = 0; t < 60 && VAGUE.test(await panel.innerText()); t++) await pg.waitForTimeout(500);
   check(!VAGUE.test(await panel.innerText()), "every row names its climber and climb once loaded", (await panel.innerText()).split("\n").filter((l) => VAGUE.test(l)).join(" | "));
 
+  /* Since 2026-12-26 a tap UNFOLDS the row; the button inside it goes there. A plain notice has no such button. */
+  const goThere = async () => { const b = pg.locator("[data-cm-notif-more] button").filter({ hasText: "›" }).first(); if (await b.waitFor({ timeout: 5000 }).then(() => true, () => false)) await b.click(); };
   let n = 0;
   for (const [what, row, want] of CASES.filter((c) => !ONLY || ONLY.split(",").some((o) => c[0].includes(o)))) {
     n++; const shot = path.join(OUT, String(n).padStart(2, "0") + "-" + what.replace(/\W+/g, "-") + ".png");
@@ -167,7 +169,7 @@ try {
       if (n > 1) await bell();
       const r = panel.getByText(row).first();
       if (!(await r.waitFor({ timeout: 60000 }).then(() => true, () => false))) { check(false, `${what}: the row is in the bell`); await pg.screenshot({ path: shot }); continue; }
-      const before = errs.length; const popup = want ? null : ctx.waitForEvent("page", { timeout: 60000 }).catch(() => null); await r.click();
+      const before = errs.length; const popup = want ? null : ctx.waitForEvent("page", { timeout: 60000 }).catch(() => null); await r.click(); await goThere();
       if (!want) { const w = await popup; await w?.waitForURL(/review\.html#reports/, { timeout: 30000 }).catch(() => {}); check(/review\.html#reports$/.test(w?.url() || ""), `${what}: the tap opens the Review desk in its own window`, w ? w.url() : "no window opened"); await w?.close(); continue; }
       let text = "", hit = false;
       for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = want.test(text) && (/plain notice|declined request/.test(what) || !(await panel.count())); }
@@ -193,7 +195,7 @@ try {
     check(there.length >= 5, "Home lists notifications", there.length + " known kinds");
     for (const [i, c] of there.entries()) {
       if (i) { await pg.goto(base, { waitUntil: "domcontentloaded" }); await homeBtn.click(); }
-      await pg.getByText(c[1]).first().click(); let hit = false, text = "";
+      await pg.getByText(c[1]).first().click(); await goThere(); let hit = false, text = "";
       for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = c[2].test(text) && !(await panel.count()); }
       check(hit, "Home, " + c[0] + ": the tap opens it", text.slice(0, 300));
     }
