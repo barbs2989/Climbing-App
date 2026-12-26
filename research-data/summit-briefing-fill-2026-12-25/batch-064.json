@@ -1,0 +1,31 @@
+{
+ "wy_southwest_couloir_3": {
+  "area": "wy_middle_teton",
+  "set": {
+   "dist_km": 10.86
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.86,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://thenextsummit.org/hiking-middle-teton/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 13.5 miles round trip, so 6.75 mi one way = 10.86 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/hiking-middle-teton/"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH, standard Southwest Couloir; matches our approach."
+  }
+ },
+ "_skipped": {}
+}
