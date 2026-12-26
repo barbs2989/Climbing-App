@@ -1,0 +1,3856 @@
+{
+ "ab_lady_macdonald_east_south_east_ridge": {
+  "area": "ab_lady_macdonald",
+  "set": {
+   "gain_ft": 4400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,350 m (4,400 ft) gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-lady-macdonald-ab-canada",
+    "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979"
+   ],
+   "confidence": "medium",
+   "notes": "Cougar Creek lot. The 10.7 km is up the ESE Ridge and down the Lady Mac trail, halved, so the one-way figure is approximate. Mountain Project's 909 m is not a trailhead gain."
+  }
+ },
+ "ca_finger_peak_standard_route": {
+  "area": "ca_finger_peak",
+  "set": {
+   "dist_km": 40.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 40.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mountain/154910",
+      "retrieved_at": "2026-12-25",
+      "fact": "shortest approach roughly 50-mile round trip (from Wishon Reservoir), so 25 mi one way = 40.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/154910",
+    "https://www.snwburd.com/bob/trip_reports/finger_n1_1.html"
+   ],
+   "confidence": "medium",
+   "notes": "Wishon Reservoir side (Woodchuck/Rancheria trails). Both figures are round-number round trips. The same report cites Secor roughly 20mi and Harrison 25mi."
+  }
+ },
+ "ca_shastina_lightning_couloir": {
+  "area": "ca_shastina",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/shastina/151251",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4 1/2 miles and 5400 feet of gain to the summit (Lightning Bolt, from Bunny Flat) = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/shastina/151251",
+    "https://shastaguides.com/articles/shastina"
+   ],
+   "confidence": "medium",
+   "notes": "Bunny Flat. Neither page says 'one way' in words; both describe the ascent. The two use identical figures. Sibling Cascade Gulch holds 3.6 km, shorter than the straight line from Bunny Flat, so that stored figure looks wrong (likely half of 4.5 mi)."
+  }
+ },
+ "ut_gilbert_peak_north_ridge": {
+  "area": "ut_gilbert_peak",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/north-ridge/163424",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 22 miles round trip via the Elkhorn Crossing bridge route, so 11 mi one way = 17.70 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/north-ridge/163424"
+   ],
+   "confidence": "medium",
+   "notes": "Henrys Fork trailhead via Elkhorn Crossing, matching our approach text. The page says wading instead of using the bridge is two miles shorter. No page opened gave a total gain."
+  }
+ },
+ "co_north_buttress_el_diente_peak": {
+  "area": "co_el_diente_peak_mount_wilson",
+  "set": {
+   "dist_km": 12.07
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.07,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/north-buttress/536678",
+      "retrieved_at": "2026-12-25",
+      "fact": "15 miles from trailhead (round trip), so 7.5 mi one way = 12.07 km; 5,000 feet from trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/north-buttress/536678"
+   ],
+   "confidence": "medium",
+   "notes": "Navajo Lake trailhead. 14ers (route.php?route=eldi8) gives only 5 mi RT measured from Navajo Lake, not from the car."
+  }
+ },
+ "ny_whiteface_chiller_pillar": {
+  "area": "ny_whiteface",
+  "set": {
+   "dist_km": 0.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/chiller-pillar-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.3 mi out-and-back, so 0.15 mi one way = 0.24 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myhikes.org/trails/chiller-pillar-ice-climb"
+   ],
+   "confidence": "medium",
+   "notes": "Roadside walk-in from the pull-out near the Auto Road toll booth, approach to base. Gain left blank: the page's 77 ft is the walk-in only, not to the top of the climb."
+  }
+ },
+ "wa_cashmere_mountain_se_route": {
+  "area": "wa_cashmere_mountain",
+  "set": {
+   "gain_ft": 5200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/se-route/990512",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 5,200 feet of gain, Eightmile Lake trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/se-route/990512"
+   ],
+   "confidence": "medium",
+   "notes": "Eightmile Lake trailhead. Consistent with 8,501 ft summit minus 3,280 ft trailhead (SummitPost mountain page)."
+  }
+ },
+ "wa_mount_price_northwest_route": {
+  "area": "wa_mount_price",
+  "set": {
+   "gain_ft": 4100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-price/153442",
+      "retrieved_at": "2026-12-25",
+      "fact": "Northwest Route gain: about 4,100 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-price/153442"
+   ],
+   "confidence": "medium",
+   "notes": "Dingford Creek Trailhead, same as ours."
+  }
+ },
+ "ca_split_mountain_north_slope": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500,
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip, so 7 mi one way = 11.27 km"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://shedreamsofalpine.com/blog/split-mountain-hike"
+   ],
+   "confidence": "medium",
+   "notes": "Red Lake Trailhead. SummitPost 1021002 and shedreamsofalpine use identical wording, counted as one publisher. theoutbound prints 19.7 mi / 9274 ft with no trailhead; not used."
+  }
+ },
+ "co_northeast_ridge_knife_edge": {
+  "area": "co_capitol_peak",
+  "set": {
+   "dist_km": 13.68
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.68,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=capi1",
+      "retrieved_at": "2026-12-25",
+      "fact": "17 mi round trip, so 8.5 mi one way = 13.68 km"
+     },
+     {
+      "url": "https://www.summitpost.org/capitol-peak/150528",
+      "retrieved_at": "2026-12-25",
+      "fact": "Capitol Creek Trailhead 17.0 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=capi1",
+    "https://www.summitpost.org/capitol-peak/150528"
+   ],
+   "confidence": "high",
+   "notes": "Capitol Creek Trailhead (9,450 ft)."
+  }
+ },
+ "co_northwest_face": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://www.mountainproject.com/route/106251157/northwest-face",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_west_ridge_direct": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://mountainproject.com/route/108376829/west-ridge-direct",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_north_buttress_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "gain_ft": 4810,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/snake-couloir/794418",
+      "retrieved_at": "2026-12-25",
+      "fact": "From East Dallas Trailhead - 9.9 miles round trip, 4,810 feet elevation gain (Snake Couloir, same summit)"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/213886/north-face-direct.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4 miles to the base of the North Face (approach to base) = 6.44 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/snake-couloir/794418",
+    "https://www.mountainproject.com/route/107508316/north-buttress",
+    "https://www.summitpost.org/route/213886/north-face-direct.html"
+   ],
+   "confidence": "medium",
+   "notes": "East Dallas Creek trailhead, as our page names. Distance is approach to base of the north face, from the North Face Direct page (which notes it is also known as North Buttress). Gain is the Snake Couloir figure to the same summit from the same trailhead."
+  }
+ },
+ "co_direct_north_rib": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "gain_ft": 4810,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/snake-couloir/794418",
+      "retrieved_at": "2026-12-25",
+      "fact": "From East Dallas Trailhead - 9.9 miles round trip, 4,810 feet elevation gain (Snake Couloir, same summit)"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/213886/north-face-direct.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4 miles to the base of the North Face (approach to base) = 6.44 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/snake-couloir/794418",
+    "https://www.mountainproject.com/route/113548656",
+    "https://www.summitpost.org/route/213886/north-face-direct.html"
+   ],
+   "confidence": "medium",
+   "notes": "East Dallas Creek trailhead, as our page names. Distance is approach to base of the north face, from the North Face Direct page (which notes it is also known as North Buttress). Gain is the Snake Couloir figure to the same summit from the same trailhead."
+  }
+ },
+ "co_southwest_ridge_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "dist_km": 5.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snef2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4WD Outhouse Parking 11,350 ft: 2,950 ft gain, 6.5 mi round trip, so 3.25 mi one way = 5.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snef2"
+   ],
+   "confidence": "medium",
+   "notes": "Yankee Boy Basin, 4WD outhouse lot (matches the 2,950 ft gain already on the route). 2WD start is 8.25 mi RT; upper 4WD trailhead 3 mi RT."
+  }
+ },
+ "id_mt_borah_north_face_of_mount_borah": {
+  "area": "id_mt_borah",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/167558/north-face.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "parking to North Face base approximately 5 miles (approach to base) = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/167558/north-face.html",
+    "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/"
+   ],
+   "confidence": "medium",
+   "notes": "Rock Creek parking by the diversion dam, matching our approach text. Approach to base; no gain figure from this trailhead found."
+  }
+ },
+ "id_psycho_therapy": {
+  "area": "id_mt_borah",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/psycho-therapy/899803",
+      "retrieved_at": "2026-12-25",
+      "fact": "total mileage to bottom of NF = +-5 miles (approach to base) = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/psycho-therapy/899803",
+    "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/",
+    "https://mountainproject.com/route/109645307/psycho-therapy"
+   ],
+   "confidence": "medium",
+   "notes": "Upper Rock Creek parking above the diversion dam. Approach to base of the north face; no gain figure found."
+  }
+ },
+ "or_east_side_2_wy_east": {
+  "area": "or_east_side_2",
+  "set": {
+   "gain_ft": 5454
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5454,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain, Timberline Lodge start (South Side, same summit)"
+     },
+     {
+      "url": "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,239 ft gain from Timberline Lodge (South Side, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+    "https://mountainproject.com/route/106202622/wyeast"
+   ],
+   "confidence": "medium",
+   "notes": "Timberline Lodge trailhead, as our approach text says. Gain is the South Side's to the same summit, not a Wy'East track. No Wy'East distance found. MP also prints 5000 ft as the route length, not used."
+  }
+ },
+ "ca_mt_langley_core_shot": {
+  "area": "ca_mt_langley",
+  "set": {
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123606146/core-shot",
+      "retrieved_at": "2026-12-25",
+      "fact": "roughly seven miles from the Horseshoe Meadows trailhead (approach to base); 7 mi = 11.27 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123606146/core-shot"
+   ],
+   "confidence": "medium",
+   "notes": "Horseshoe Meadows trailhead. Approach to base of the Tiki Face; figure is approximate. No page gave approach gain and the route does not reach the summit."
+  }
+ },
+ "ca_mt_langley_standard_route_south_slopes": {
+  "area": "ca_mt_langley",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.hikespeak.com/trails/mount-langley-hike-sequoia/",
+      "retrieved_at": "2026-12-25",
+      "fact": "22 miles (out and back); 11 mi one way = 17.70 km"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/g8zl0ep0lz1w/mount-langley-via-new-army-pass",
+      "retrieved_at": "2026-12-25",
+      "fact": "23.3 miles there and back; 11.65 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.hikespeak.com/trails/mount-langley-hike-sequoia/",
+    "https://www.onxmaps.com/hiking/g8zl0ep0lz1w/mount-langley-via-new-army-pass",
+    "https://www.mountainproject.com/route/118039690/standard-route-south-slopes"
+   ],
+   "confidence": "medium",
+   "notes": "Cottonwood Lakes / Horseshoe Meadows trailhead via New Army Pass. onX gives 5,263 ft for the whole out-and-back (includes return reclimbs), not used."
+  }
+ },
+ "ca_north_east_couloir": {
+  "area": "ca_mt_langley",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/northeast-couloir/397820",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 miles of cross country travel (with more than 7,000 ft of gain); 4.5 mi = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-couloir/397820"
+   ],
+   "confidence": "medium",
+   "notes": "Tuttle Creek trailhead. SummitPost's Tuttle Creek route page prints the same 4.5 mi (same publisher)."
+  }
+ },
+ "ca_rest_be_thankful_aka_north_arete": {
+  "area": "ca_mt_langley",
+  "set": {
+   "gain_ft": 7100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 7,100' gain, Tuttle Creek trailhead to Mount Langley summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+    "https://summitpost.org/rest-and-be-thankful-iv-5-10-a/157312"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the Tuttle Creek route to the same summit from the same trailhead. The page prints it as 'over 7,100', and the road end has since moved lower. No approach distance published."
+  }
+ },
+ "ca_north_rib": {
+  "area": "ca_mt_tyndall",
+  "set": {
+   "dist_km": 19.31
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 19.31,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-tyndall-north-rib-y3682yx306gm",
+      "retrieved_at": "2026-12-25",
+      "fact": "24 mi there and back; 12 mi one way = 19.31 km"
+     },
+     {
+      "url": "https://summitpost.org/tyndall-via-north-rib-dayhike/550492",
+      "retrieved_at": "2026-12-25",
+      "fact": "24.5 miles round trip; 12.25 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-tyndall-north-rib-y3682yx306gm",
+    "https://summitpost.org/tyndall-via-north-rib-dayhike/550492"
+   ],
+   "confidence": "high",
+   "notes": "Shepherd Pass trailhead. gain_ft left out: the 9,000 / 9,116 ft figures are round-trip totals including return reclimbs, and onX's 7,700 ft is net height, not total gain."
+  }
+ },
+ "ca_san_gorgonio_mountain_north_face_middle_east_chute": {
+  "area": "ca_san_gorgonio_mountain",
+  "set": {
+   "gain_ft": 4600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountaineeringreview.blogspot.com/2012/03/san-gorgonio-northside-chute.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4600+ vertical feet, South Fork trailhead, chute second from left"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountaineeringreview.blogspot.com/2012/03/san-gorgonio-northside-chute.html"
+   ],
+   "confidence": "medium",
+   "notes": "South Fork trailhead. The report's 'second from left' chute matches Mountain Project's description of this line. No total distance printed (only legs)."
+  }
+ },
+ "ca_san_gorgonio_mountain_sky_high_trail": {
+  "area": "ca_san_gorgonio_mountain",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://hundredpeaks.org/?p=7223",
+      "retrieved_at": "2026-12-25",
+      "fact": "Route 3, South Fork via Dry Lake, Mineshaft Saddle and Sky High Trail: 22 mi round trip; 11 mi = 17.70 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hundredpeaks.org/?p=7223"
+   ],
+   "confidence": "medium",
+   "notes": "South Fork trailhead. 5,350 ft is Hundred Peaks' whole-outing gain, printed identically for its Dollar Lake route and well above the sibling South Fork Trail's 4,622 ft.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "co_arapaho_peaks_traverse": {
+  "area": "co_indian_peaks_traverses",
+  "set": {
+   "gain_ft": 3650
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3650,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11788",
+      "retrieved_at": "2026-12-25",
+      "fact": "3650 ft gain/loss, ~9.5 miles round trip"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet, 10.4 miles out-and-back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11788",
+    "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse"
+   ],
+   "confidence": "high",
+   "notes": "Fourth of July Trailhead, both Arapaho summits, out and back."
+  }
+ },
+ "co_audubon_arapaho_traverse": {
+  "area": "co_indian_peaks_traverses",
+  "set": {
+   "gain_ft": 8500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 8500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 17 miles with 8,500' elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse"
+   ],
+   "confidence": "medium",
+   "notes": "Whole traverse, Mitchell Lake TH to 4th of July TH. dist_km not set: 17 mi is trailhead to trailhead."
+  }
+ },
+ "co_kelso_ridge": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 5.43
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.43,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr4",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.75 miles round trip, so 3.375 mi one way = 5.43 km"
+     },
+     {
+      "url": "https://www.cmc.org/@@resolveuid/7476f2e3fc414add8013c37142f7f61a",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.5 miles round trip, so 3.25 mi one way = 5.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr4",
+    "https://www.cmc.org/@@resolveuid/7476f2e3fc414add8013c37142f7f61a"
+   ],
+   "confidence": "high",
+   "notes": "Grays Peak trailhead (14ers). The Outbound lists a shorter 5.79 mi out-and-back (user listing, not used)."
+  }
+ },
+ "co_torrey_s_peak_dead_dog_couloir": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 4.83
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.83,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr7",
+      "retrieved_at": "2026-12-25",
+      "fact": "6 miles round trip, so 3 mi one way = 4.83 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr7"
+   ],
+   "confidence": "medium",
+   "notes": "Grays Peak trailhead. CMC page lists 6.5 mi without saying one way or round trip, so not used."
+  }
+ },
+ "co_torreys_peak_south_slopes": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 6.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr2",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.75 miles round trip, so 3.875 mi one way = 6.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr2"
+   ],
+   "confidence": "high",
+   "notes": "Grays Peak trailhead."
+  }
+ },
+ "ny_eagle_slide": {
+  "area": "ny_giant_mountain",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/eagle-slide-on-giant-mountain/346654",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet total vertical, Roaring Brook trailhead, up Eagle Slide, down Roaring Brook Trail"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/giant-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roaring Brook Trail: 3,375 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/eagle-slide-on-giant-mountain/346654",
+    "https://www.lakeplacid.com/hiking/giant-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Roaring Brook trailhead. Second figure is the trail route from the same trailhead to the same summit. dist_km left out: Mountain Project gives only separate legs (about 2 mi trail, about 1 mi bushwhack); SummitPost 6.5 mi is a loop."
+  }
+ },
+ "ny_bottle_slide": {
+  "area": "ny_giant_mountain",
+  "set": {
+   "gain_ft": 3375
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3375,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/giant-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roaring Brook Trail: 3,375 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.lakeplacid.com/hiking/giant-mountain",
+    "https://www.adirondackhub.com/story/2014/05/hiking-giant-mountains-bottle-slide"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Roaring Brook Trail figure to the same summit; the second page only establishes the shared trailhead. dist_km left out: no published car-to-base or summit distance."
+  }
+ },
+ "or_west_ridge_2": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-thielsen/150419",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles to the summit (Mount Thielsen Trail); 5 mi = 8.05 km"
+     },
+     {
+      "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles +/- car to summit"
+     },
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hiking Distance: 5 miles"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://mountainproject.com/area/109205346/mt-thielsen",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/109205359/west-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Mount Thielsen Trailhead on Hwy 138. Mountain Project community track shows 4.45 mi and our text says the horn is about 4.5 mi; the written figures say 5 mi."
+  }
+ },
+ "or_h_mt_thielsen_northwest_arete": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "dist_km": 8.05,
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles +/- car to summit"
+     },
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hiking Distance: 5 miles"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://mountainproject.com/area/109205346/mt-thielsen",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/116768281/northwest-arete"
+   ],
+   "confidence": "medium",
+   "notes": "Mount Thielsen Trailhead; the arete starts off the standard route just below the summit. Same 5 mi caveat as West Ridge (GPX track 4.45 mi)."
+  }
+ },
+ "or_h_mt_thielsen_east_face_aka_brainless_child_tyler_adams_memorial_rout": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/125238657/east-face-aka-brainless-child-tyler-adams-memorial-route"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the standard-route figure from the same trailhead (brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+  }
+ },
+ "or_h_mt_thielsen_western_gulch": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/125238267/western-gulch",
+    "https://mountainproject.com/area/109205346/mt-thielsen"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the standard-route figure from the same trailhead; no page states the gully's own distance, so dist_km left blank."
+  }
+ },
+ "or_west_side_3_leuthold_couloir": {
+  "area": "or_west_side_3",
+  "set": {
+   "dist_km": 5.94
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.94,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/leuthold-couloir/156300",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.69 mi one-way from Timberline Lodge parking lot (GPS track); = 5.94 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/leuthold-couloir/156300"
+   ],
+   "confidence": "medium",
+   "notes": "Timberline Lodge."
+  }
+ },
+ "or_west_side_3_reid_glacier_headwall": {
+  "area": "or_west_side_3",
+  "set": {
+   "gain_ft": 5466
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5466,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/leuthold-couloir/156300",
+      "retrieved_at": "2026-12-25",
+      "fact": "+5,466 ft from Timberline Lodge parking lot (Leuthold Couloir track)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/leuthold-couloir/156300",
+    "https://www.summitpost.org/reid-glacier-headwall/764768"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the Leuthold Couloir track (same trailhead and summit, brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+  }
+ },
+ "wa_ingalls_peak_north_peak_southwest_face": {
+  "area": "wa_ingalls_peak",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+     },
+     {
+      "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+    "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+    "https://summitpost.org/mountain/151160"
+   ],
+   "confidence": "medium",
+   "notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit (7,662 ft) from the same trailhead. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree."
+  }
+ },
+ "wa_ellen_pea": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ },
+ "wa_golden_age": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific. gain_ft left blank: only figure found (1,285 ft) is road to base."
+  }
+ },
+ "wa_the_tiger": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ },
+ "wa_silver_peak_standard_scramble_route": {
+  "area": "wa_silver_peak",
+  "set": {
+   "gain_ft": 1945
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1945,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+      "retrieved_at": "2026-12-25",
+      "fact": "593m (1,945 Ft.)"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,000 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+    "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Both start at Windy Pass (PCT / FR 9070, about 3,800 ft), the trailhead our approach text describes, and use the Silver-Tinkham saddle."
+  }
+ },
+ "wa_vesper_peak_north_face": {
+  "area": "wa_vesper_peak",
+  "set": {
+   "gain_ft": 4100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,100 ft"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/111130491/vesper-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain from trailhead to summit is 4115'."
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+    "https://www.mountainproject.com/area/111130491/vesper-peak"
+   ],
+   "confidence": "high",
+   "notes": "Sunrise Mine trailhead. First page is for the North Face itself; the Mountain Project figure is the area page's trailhead-to-summit gain."
+  }
+ },
+ "ak_denali_west_buttress": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/"
+   ],
+   "confidence": "high",
+   "notes": "From Kahiltna base camp. Mountain Project's 12,500 ft rejected: less than summit minus landing elevation. dist_km left out: see _skipped."
+  }
+ },
+ "ak_denali_the_west_rib": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/",
+    "https://www.mountainproject.com/route/105982748/the-west-rib"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the West Buttress figure to the same summit from the same airstrip, as the brief allows; not a West Rib-specific figure."
+  }
+ },
+ "co_gash_ridge": {
+  "area": "co_blanca_peak",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/gash-ridge/210098",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roundtrip Distance: 9 miles (Lily Lake Trailhead), so 4.5 mi one way = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/gash-ridge/210098"
+   ],
+   "confidence": "medium",
+   "notes": "Lily Lake trailhead, matching our approach text. The page's 3,665' gain was not set: it is less than the rise from our stated ~10,600 ft trailhead to the 14,345 ft summit."
+  }
+ },
+ "co_mt_meeker_the_loft_route": {
+  "area": "co_mt_meeker",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/mount-meeker",
+      "retrieved_at": "2026-12-25",
+      "fact": "RT From Longs Peak: 11mi / 4,510', so 5.5 mi one way = 8.85 km"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/find-trips/scramble-2013-mount-meeker",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.0 mi, return by the same route (leader notes say 12 miles), Longs Peak Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/mount-meeker",
+    "https://www.cmc.org/education-adventure/trips/find-trips/scramble-2013-mount-meeker",
+    "https://summitpost.org/loft-route/157252"
+   ],
+   "confidence": "high",
+   "notes": "Longs Peak trailhead, Loft route to Meeker's summit."
+  }
+ },
+ "ny_wright_peak_wright_peak_spur_trail_from_algonquin_trail": {
+  "area": "ny_wright_peak",
+  "set": {
+   "dist_km": 5.63
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/wright-peak-trail/164148",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.5 miles total (3.1 from ADK Loj + 0.4) to summit = 5.63 km"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/wright-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "7 miles (11.3 km) round trip, so 3.5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/wright-peak-trail/164148",
+    "https://www.lakeplacid.com/hiking/wright-peak"
+   ],
+   "confidence": "high",
+   "notes": "Trailhead: Adirondak Loj / Heart Lake."
+  }
+ },
+ "mt_phantom_creek_trail": {
+  "area": "mt_granite_peak",
+  "set": {
+   "dist_km": 18.27
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 18.27,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/montana/granite-peak-trail-east-ridge-9e7qew820q1y",
+      "retrieved_at": "2026-12-25",
+      "fact": "22.7 miles round trip, so 11.35 mi one way = 18.27 km"
+     },
+     {
+      "url": "https://globalsummitguide.com/mountains-granite-peak-montana-usa/",
+      "retrieved_at": "2026-12-25",
+      "fact": "~22 mi round trip (Mystic Lake TH, Froze-to-Death Plateau), so ~11 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/montana/granite-peak-trail-east-ridge-9e7qew820q1y",
+    "https://globalsummitguide.com/mountains-granite-peak-montana-usa/"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead: West Rosebud / Mystic Lake (West Rosebud Trail #19 then Phantom Creek #17); our page names none. The East Rosebud start is a different, longer option. Second source is approximate and of modest quality. Gain left out: onX 8,210 ft (round-trip cumulative possible) vs ~7,000 ft total disagree by more than 10%."
+  }
+ },
+ "ut_north_ridge_4": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/157968/east-ridge.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "White Pine TH to Summit via Red Pine: 3,700 ft gain (East Ridge, same summit and trailhead)"
+     },
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/164300/north-ridge.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach from White Pine TH: 4 miles (approach to base) = 6.44 km"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106001823/north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "Distance: 4 miles (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001823/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "White Pine trailhead. Gain is the published summit figure via the East Ridge from the same trailhead. Distance is approach to the upper Maybird Gulch bowl; MP and SummitPost may share an author, so counted as one publisher."
+  }
+ },
+ "ut_northeast_face": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/157968/east-ridge.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "White Pine TH to Summit via Red Pine: 3,700 ft gain (East Ridge, same summit and trailhead)"
+     },
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001829/northeast-face"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_northwest_face_2": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001833/northwest-face"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_northwest_ramp": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://mountainproject.com/route/106001852/northwest-ramp"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_west_face_couloir": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001842/west-face-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "wa_forbidden_peak_east_ledges": {
+  "area": "wa_forbidden_peak",
+  "set": {
+   "gain_ft": 5615
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5615,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.jamesjusthiking.com/2013-trip-reports/forbidden-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain - 5,615' (West Ridge ascent, same summit, Cascade River Road trailhead)"
+     },
+     {
+      "url": "https://www.climbhigherground.com/forbidden-peak-west-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,500 feet (West Ridge, Boston Basin trail)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.jamesjusthiking.com/2013-trip-reports/forbidden-peak",
+    "https://www.climbhigherground.com/forbidden-peak-west-ridge",
+    "https://www.summitpost.org/route/166482/east-ledges.html"
+   ],
+   "confidence": "medium",
+   "notes": "Boston Basin trailhead. Gain is borrowed from West Ridge pages (same summit, same Boston Basin approach); no page gives a gain for East Ledges itself. dist_km left blank: no trailhead-to-base or summit distance stated for East Ledges."
+  }
+ },
+ "wa_summer_fall_rock_2_east_face": {
+  "area": "wa_summer_fall_rock_2",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+    "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+    "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+   ],
+   "confidence": "medium",
+   "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+  }
+ },
+ "wa_the_tooth_north_ridge": {
+  "area": "wa_summer_fall_rock_2",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+    "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+    "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+   ],
+   "confidence": "medium",
+   "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+  }
+ },
+ "me_baxter_peak_abol_trail": {
+  "area": "me_baxter_peak",
+  "set": {
+   "gain_ft": 3967
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3967,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/katahdin-baxter-state-park/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Abol Trail: elevation gain 3,967 feet"
+     },
+     {
+      "url": "https://www.summitpost.org/abol-trail/162388",
+      "retrieved_at": "2026-12-25",
+      "fact": "Total 3.6 miles. +3960/-40 ft."
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=560",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,982 Feet (heading says 3,900 foot gain)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/katahdin-baxter-state-park/",
+    "https://myoutdoorbasecamp.com/?p=560",
+    "https://www.summitpost.org/abol-trail/162388"
+   ],
+   "confidence": "medium",
+   "notes": "Abol Campground. Maine Trail Finder prints 3,365 ft, which is less than summit minus trailhead (about 3,967 ft), so not used. SummitPost total may end at the Hunt Trail junction."
+  }
+ },
+ "me_baxter_peak_saddle_trail": {
+  "area": "me_baxter_peak",
+  "set": {
+   "dist_km": 8.28
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.28,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/maine/hiking/hike-mt-katahdin-via-chimney-pond-and-saddle-trails",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.29 miles, Out-and-Back from Roaring Brook Campground, so 5.145 mi = 8.28 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/maine/hiking/hike-mt-katahdin-via-chimney-pond-and-saddle-trails"
+   ],
+   "confidence": "medium",
+   "notes": "Roaring Brook. Maine Trail Finder legs (3.3 + 2.2 mi, not used) imply about 7% longer. gain_ft left out: The Outbound prints 3730 ft and 3714 ft, slightly under summit minus trailhead (about 3,780 ft)."
+  }
+ },
+ "nh_mount_washington_summit_huntington_ravine_trail": {
+  "area": "nh_mount_washington_summit",
+  "set": {
+   "dist_km": 6.12
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.12,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=1148",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.8 miles to summit (7.6 miles roundtrip) = 6.12 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myoutdoorbasecamp.com/?p=1148"
+   ],
+   "confidence": "medium",
+   "notes": "Pinkham Notch. gain_ft left out: the same page prints 4,186, slightly under summit minus trailhead (about 4,250 ft)."
+  }
+ },
+ "or_mt_jefferson_southwest_ridge": {
+  "area": "or_mt_jefferson",
+  "set": {
+   "gain_ft": 7400,
+   "dist_km": 11.1
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7400,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,400 ft vertical gain"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7400' of elevation gain roundtrip, Southwest Ridge, Pamelia Lake Trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.1,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-jefferson",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.8 mi out and back from Pamelia Lake Trailhead, so 6.9 mi = 11.10 km one way"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~15 miles roundtrip, so 7.5 mi = 12.07 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-jefferson",
+    "https://www.summitpost.org/mount-jefferson/150576"
+   ],
+   "confidence": "high",
+   "notes": "Pamelia Lake trailhead, as our page. Distances differ 8.7%; FKT figure (this exact line) stored."
+  }
+ },
+ "or_south_sister_south_side_route": {
+  "area": "or_south_sister",
+  "set": {
+   "dist_km": 9.98
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.98,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/150455/South-Sister.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Round trip 12.4 miles from Devils Lake, so 6.2 mi one way = 9.98 km"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36",
+      "retrieved_at": "2026-12-25",
+      "fact": "12.2 miles out and back from Devil's Lake Trailhead, so 6.1 mi one way = 9.82 km"
+     },
+     {
+      "url": "https://stephabegg.com/trip-reports/oregon/south-sister/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 12.5 miles round trip, so 6.25 mi one way = 10.06 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150455/South-Sister.html",
+    "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36",
+    "https://stephabegg.com/trip-reports/oregon/south-sister/"
+   ],
+   "confidence": "high",
+   "notes": "Devils Lake trailhead, the one our approach text names."
+  }
+ },
+ "ab_mount_louis_the_kain_route": {
+  "area": "ab_mount_louis",
+  "set": {
+   "dist_km": 9,
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "18 km, starts and ends at Fireside Day Use Area, so 9 km one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada"
+   ],
+   "confidence": "medium",
+   "notes": "Fireside trailhead. FKT page: Kain Route with Perren Crack finish. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_the_gargoyle": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://www.summitpost.org/route/637177/gargoyle-iii-5-10a.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit from the same trailhead. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_homage_to_the_spider": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://stephabegg.com/?p=7872"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit; Edith Pass trailhead is the Fireside one. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ca_mount_lamarck_christine": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126612938/christine",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126612938/christine"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_nicole": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613497/nicole",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613497/nicole"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_paige": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613626/paige",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613626/paige"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_petra": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/route/126613136/petra",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base: 3.85 miles from North Lake Trailhead parking = 6.20 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/route/126613136/petra"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead. Approach to base of wall. The Mindy page on the same site prints roughly 6 miles for the same wall. gain_ft left blank: no gain printed; the wall tops out on the Lamorck subpeak."
+  }
+ },
+ "ca_mount_lamarck_standard_route": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 9.66
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mount-lamarck-from-north-lake-trailhead/739382",
+      "retrieved_at": "2026-12-25",
+      "fact": "12 miles roundtrip, so 6 mi one way = 9.66 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mount-lamarck-from-north-lake-trailhead/739382"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake trailhead."
+  }
+ },
+ "ca_mount_lamarck_north_couloir": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "dist_km": 10.06,
+   "gain_ft": 4500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.06,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california",
+      "retrieved_at": "2026-12-25",
+      "fact": "12.5-miles round trip, so 6.25 mi one way = 10.06 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california",
+      "retrieved_at": "2026-12-25",
+      "fact": "Vertical from car: 4,500 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://snowbrains.com/trip-report-13417-mt-lamarck-north-couloir-eastern-sierra-nevada-mountains-california"
+   ],
+   "confidence": "medium",
+   "notes": "North Lake. Gain exceeds the net of the page's own elevations (9,300 to 13,400), possibly counting reascents."
+  }
+ },
+ "ab_mount_kidd_wedge_smear": {
+  "area": "ab_mount_kidd",
+  "set": {
+   "dist_km": 1.75,
+   "gain_ft": 755
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.75,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/wedge-smear-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.5 km out-and-back, so 1.75 km one way (approach to base)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 755,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/wedge-smear-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "230m elevation gain (= 755 ft), Galatea Creek parking to the ice"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myhikes.org/trails/wedge-smear-ice-climb"
+   ],
+   "confidence": "medium",
+   "notes": "Galatea Creek parking; climb is on The Wedge, approach to base. Mountain Project (https://www.mountainproject.com/route/108695461/wedge-smear) gives only walking times (about 4 + 7-8 min to see the smear), which suggests a possibly shorter walk; no distance there."
+  }
+ },
+ "or_south_side_devil_s_kitchen_headwall_dkh_left_variation": {
+  "area": "or_south_side",
+  "set": {
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/south-side-hogsback/155408",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Side route, Elevation Gain: 5300 feet (from Timberline Lodge)"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-side-hogsback/155408",
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.mountainproject.com/area/125594589/south-side",
+    "https://www.summitpost.org/devil-s-kitchen-headwall/157894"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line."
+  }
+ },
+ "or_south_side_devil_s_kitchen_headwall_dkh_right_variation": {
+  "area": "or_south_side",
+  "set": {
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/south-side-hogsback/155408",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Side route, Elevation Gain: 5300 feet (from Timberline Lodge)"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-side-hogsback/155408",
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.mountainproject.com/area/125594589/south-side",
+    "https://www.summitpost.org/devil-s-kitchen-headwall/157894"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line."
+  }
+ },
+ "or_south_side_east_crater_wall_dkh_v4": {
+  "area": "or_south_side",
+  "set": {
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-side-hogsback/155408",
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.mountainproject.com/area/125594589/south-side"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line."
+  }
+ },
+ "or_south_side_icefall_chute_boy_scouts_chute": {
+  "area": "or_south_side",
+  "set": {
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-side-hogsback/155408",
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.mountainproject.com/area/125594589/south-side"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line."
+  }
+ },
+ "or_south_side_men_of_steel": {
+  "area": "or_south_side",
+  "set": {
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-side-hogsback/155408",
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.mountainproject.com/area/125594589/south-side"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line."
+  }
+ },
+ "wa_labor_pains": {
+  "area": "wa_north_early_winters_spire",
+  "set": {
+   "dist_km": 4.02
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.02,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/119406478/approach-to-north-early-winter-spire",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach to North Early Winter Spire length 2.5 mi (4.1 km), from the Blue Lake Trail; 2.5 mi = 4.02 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/119406478/approach-to-north-early-winter-spire",
+    "https://www.mountainproject.com/route/110902345/labor-pains"
+   ],
+   "confidence": "medium",
+   "notes": "Blue Lake Trailhead, as our page. Figure is the general west-side approach to the spire; the route page places Labor Pains between the Chockstone Route and The West Face."
+  }
+ },
+ "co_central_ramp": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=23544",
+      "retrieved_at": "2026-12-25",
+      "fact": "~17 miles RT from Wild Basin (Central Ramp), so 8.5 mi one way = 13.68 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=23544"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin / Thunder Lake trailhead. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_sheryl_s_peryl": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/106527161/sheryls-peryl",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Shares the Central Ramp start; 9 mi is the Central Ramp approach figure. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_bodenhamer_lester_torrisi_blt": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/107807586/bodenhamer-lester-torrisi-blt",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Base is beside the Central Ramp start; 9 mi is the Central Ramp approach figure. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_chimney_sweep": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/119568188/chimney-sweep",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "East face route; 9 mi is the published approach to the east face, not written for this route. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_mt_alice_the_mad_hatter": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://americanalpineclub.org/publications/aaj/mt-alice-east-face-the-mad-hatter/",
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin; the AAJ report does not name the trailhead, the MP area page does. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_hourglass_ridge": {
+  "area": "co_mt_alice",
+  "set": {
+   "gain_ft": 4810
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/151575/mount-alice.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain: 4,810 feet, Wild Basin Trailhead (Hourglass Ridge listed among its routes)"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=15416",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,800' vertical, about 8 miles from the trailhead, via Hourglass Ridge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/151575/mount-alice.html",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=15416",
+    "https://www.mountainproject.com/route/108324323/hourglass-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin trailhead. Distance left out: 9 mi (SummitPost) vs about 8 mi (two trip reports, apparently using the campground shortcut) differ by more than 10%."
+  }
+ },
+ "ut_mt_timpanogos_moist_and_juicy": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Aspen Grove start; approximate approach-to-base figure."
+  }
+ },
+ "ut_mt_timpanogos_twin_daggers": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202082009/twin-daggers",
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Figure is printed on the Moist and Juicy page; the Twin Daggers page says the approach is the same."
+  }
+ },
+ "ut_east_face_of_the_robert_s_horn": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "gain_ft": 4143
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4143,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/robert-s-horn-ut/583574",
+      "retrieved_at": "2026-12-25",
+      "fact": "Aspen Grove route to Robert's Horn: 4,143 feet of gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/robert-s-horn-ut/583574",
+    "https://www.mountainproject.com/v/106088450"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the hiking route's figure to the same summit from the same trailhead. Its 4.7 mi distance was not used for this line."
+  }
+ },
+ "wa_mount_baker_coleman_ski_descent": {
+  "area": "wa_mount_baker",
+  "set": {
+   "gain_ft": 7175
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7175,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106060607/colman-ski-descent",
+      "retrieved_at": "2026-12-25",
+      "fact": "total climb 7,000 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.alpineinstitute.com/articles/summit-mt-baker-your-guide-to-the-easton-squak-and-coleman-deming-routes/",
+    "https://www.mountainproject.com/route/106060607/colman-ski-descent"
+   ],
+   "confidence": "medium",
+   "notes": "Heliotrope trailhead. The guide figure was kept over the ski page's rounded 7,000 because 7,000 is just under summit minus trailhead. The AAI page is for the Coleman-Deming ascent, the same way up."
+  }
+ },
+ "ca_casaval_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Casaval Ridge, Bunny Flat: 7300 Feet"
+     },
+     {
+      "url": "https://snowbrains.com/trip-report-shasta-casaval-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "approx 7,300′"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188",
+    "https://snowbrains.com/trip-report-shasta-casaval-ridge"
+   ],
+   "confidence": "high",
+   "notes": "Bunny Flat. No route-specific distance found."
+  }
+ },
+ "ca_mt_shasta_green_butte_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Green Butte Ridge, Bunny Flat (Old Ski Bowl): 7300 Feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188"
+   ],
+   "confidence": "medium",
+   "notes": "Bunny Flat. No trailhead-to-summit distance found."
+  }
+ },
+ "ca_mt_shasta_hotlum_bolam_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7200,
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7200,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-bolam-ridge/155586",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Gate: 7200 feet elevation gain one way"
+     },
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "7200 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-bolam-ridge/155586",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Gate: 5 miles one way = 8.05 km"
+     },
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 miles out-and-back, so 5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/hotlum-bolam-ridge/155586",
+    "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge"
+   ],
+   "confidence": "high",
+   "notes": "North Gate. The SummitPost page also carries an auto-seeded OSM GPX figure (5.92 mi), not used."
+  }
+ },
+ "ca_mt_shasta_hotlum_glacier_route": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6900,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-glacier/161508",
+      "retrieved_at": "2026-12-25",
+      "fact": "Brewer Creek: 6900 feet elevation gain one way"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-glacier/161508",
+      "retrieved_at": "2026-12-25",
+      "fact": "Brewer Creek: 4 miles one way = 6.44 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/hotlum-glacier/161508"
+   ],
+   "confidence": "medium",
+   "notes": "Brewer Creek, as our page. SummitPost route table also gives 6900 ft (same publisher)."
+  }
+ },
+ "ca_mt_shasta_hotlum_wintun_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6900,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hotlum-Wintun Ridge, Brewer Creek: 6900 Feet"
+     },
+     {
+      "url": "https://hikefordays.com/mt-shasta/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,070 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188",
+    "https://hikefordays.com/mt-shasta/"
+   ],
+   "confidence": "high",
+   "notes": "Brewer Creek. Distance left out: pages give 8.9 mi and 12 mi totals."
+  }
+ },
+ "ca_sargents_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sargents Ridge, Old Ski Bowl (Bunny Flat): 6400 Feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188"
+   ],
+   "confidence": "medium",
+   "notes": "Old Ski Bowl start, matching our approach text. From Bunny Flat (winter) the gain is larger."
+  }
+ },
+ "co_apache_peak_queen_s_way": {
+  "area": "co_apache_peak",
+  "set": {
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/queens-way-apache-peak/162380",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 miles one way (3,000 feet gain) = 7.40 km"
+     },
+     {
+      "url": "https://api.theoutbound.com/colorado/hiking/climb-apache-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 miles round trip, Queens Way, Long Lake TH = 5 mi one way = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/queens-way-apache-peak/162380",
+    "https://api.theoutbound.com/colorado/hiking/climb-apache-peak"
+   ],
+   "confidence": "high",
+   "notes": "Long Lake trailhead, matches our approach. Early-season road closure adds distance."
+  }
+ },
+ "wy_middle_teton_glacier_route": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/108487407/middle-teton-glacier-route"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_north_ridge_3": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/106006216/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_southwest_couloir_3": {
+  "area": "wy_middle_teton",
+  "set": {
+   "dist_km": 10.86
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.86,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://thenextsummit.org/hiking-middle-teton/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 13.5 miles round trip, so 6.75 mi one way = 10.86 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/hiking-middle-teton/"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH, standard Southwest Couloir; matches our approach."
+  }
+ },
+ "ca_east_buttress": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_hairline": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_left_wing_extremist": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_mount_whitney_direct_east_face": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_mount_whitney_the_great_book": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_mt_whitney_hairline_free": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree)."
+  }
+ },
+ "ca_mt_whitney_mount_whitney_trail_the": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "dist_km": 17.22
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.22,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.7 miles (17.1km) long = 17.22 km"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 11 miles (18 km) one way = 17.70 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+   ],
+   "confidence": "high",
+   "notes": "Whitney Portal, standard trail."
+  }
+ },
+ "ca_north_face_14": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+    "https://www.mountainproject.com/route/108074413/north-face"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree). Mountain Project says it tops out at the summit."
+  }
+ },
+ "ca_southwest_edge": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6100 feet vertically one-way from Whitney Portal"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 feet; infobox 6,145 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal via the Whitney Trail. Gain is the trail's to the same summit. No published distance for this line."
+  }
+ },
+ "ca_southwest_ridge": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6100 feet vertically one-way from Whitney Portal"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 feet; infobox 6,145 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal via the Whitney Trail. Gain is the trail's to the same summit. No published distance for this line."
+  }
+ },
+ "ca_the_mountaineer_s_route": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+    "https://www.mountainproject.com/route/108074413/north-face"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. dist_km left out: onX 9.6 mi round trip (4.8 one way) vs Steph Abegg ~6 mi ascent disagree by more than 10%."
+  }
+ },
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_snowfield": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 1.61,
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate from Summit Lake TH: 2 miles round trip, so 1 mile one way = 1.609 km"
+     },
+     {
+      "url": "https://frontrangeskimo.squarespace.com/evans/",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 'From Summit Lake TH: 1 mile'"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 1,500 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan7",
+    "https://frontrangeskimo.squarespace.com/evans/"
+   ],
+   "confidence": "medium",
+   "notes": "Summit Lake trailhead. 14ers' North Face Moderate follows the snow up the middle of the face to the summit ridge, taken to be this snowfield line."
+  }
+ },
+ "wy_direct_petzoldt_ridge": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/direct-petzoldt-ridge/816713"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows but does not say it reaches the summit. No distance to the base published.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_east_ridge_4": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/east-ridge/158026"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows. No distance to the base published (only '4 or so miles' to the turnoff).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_north_face_standard": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.mountainproject.com/route/105934549/north-face-standard"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows. No distance to the base published.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_pownall_gilkey": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/pownall-gilkey/162574"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Distance is approach to the Upper Saddle, taken from the Owen-Spalding page.",
+   "doubtful": [
+    "gain_ft",
+    "dist_km"
+   ]
+  }
+ },
+ "wy_the_grand_traverse": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 12000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 12000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-traverse-wy",
+      "retrieved_at": "2026-12-25",
+      "fact": "cumulative elevation gain is about 12,000'; starts and finishes at Lupine Meadows"
+     },
+     {
+      "url": "https://mountainproject.com/route/106565238/the-grand-traverse?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "12,000 ft; park at Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-traverse-wy",
+    "https://mountainproject.com/route/106565238/the-grand-traverse?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Cumulative gain of the whole traverse over several summits; no one-way distance (about 14 mi is the whole outing).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ }
+}
