@@ -400,7 +400,8 @@ function sessionState(id) {
   const s = list.find((x) => x.id === id || String(x.sessionId || "").startsWith(id));
   // `claude agents --json` says working | blocked | done. A blocked session waits on a prompt nobody will answer,
   // so it counts as ended: the problem is tried once more and then goes to the owner.
-  return !s ? "ended" : s.state === "working" ? "busy" : "ended";
+  // Any state not known to be an end counts as still going (a session that has only just started may say something else).
+  return !s || ["done", "exited", "failed", "stopped", "blocked"].includes(s.state) ? "ended" : "busy";
 }
 const today = () => new Date().toLocaleDateString("en-CA");
 const fixesToday = () => state.launches.filter((l) => l.day === today() && l.role !== "reviewer").length;
