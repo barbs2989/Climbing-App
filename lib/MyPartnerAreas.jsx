@@ -130,7 +130,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
   const [suggestOpen, setSuggestOpen] = useState(false);
   const pill = (on, disabled) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: disabled ? C.textMuted : on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.55 : 1 });
   const field = { width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 16 };
-  const card = { background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
+  const card = { background: C.card, borderRadius: 12 };
   /* SWIPE LEFT TO REMOVE a listing on a phone (owner note 2026-11-26), as Notifications do; the ✕ stays on the website (phoneX). */
   const wide = useWideScreen(), px = phoneX(wide);
   const searchRef = useRef(null);
