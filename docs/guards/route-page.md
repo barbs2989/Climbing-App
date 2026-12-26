@@ -122,6 +122,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     one block; it renders through `renderProse`. `approachHours` leaves "About 25 minutes from…" alone.
   - **Structurally blind to whether `primary` is TRUE on the ground.** That is research data; this
     proves only that the screen honours the column.
+  - **Section 8 (2026-12-25, owner note on Zig Zag at Mount Erie):** a crag walk-in is an approach card under the one
+    heading (no WALK-IN box); a paragraph that repeats the walk-in prints once; the climb's own paragraph sits inside
+    the card; the stock approach and descent sentences are recognised and real ones kept (`lib/fillerText.js`), and
+    `dbRouteToCamel` applies them (read from its SOURCE: the mapper imports without extensions, so plain node cannot
+    load it); the main card lists what it lacks; BETA keeps its heading over one-line tips. Blind to: a stock
+    sentence in a wording not in the pattern list (rerun `scripts/oneoff/audit-section-consistency.mjs` and read the
+    DESCENT share on single-pitch groups), and to whether a walk-in is TRUE.
 - **`check:field-renders`** asks, for every enriched `routes` column, whether its value ever
   reaches a screen. A column can be mapped in `dbRouteToCamel`, offered in the fix form, and
   displayed **nowhere**: `descent_text` was populated on 1,021 routes and rendered on none

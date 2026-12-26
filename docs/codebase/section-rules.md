@@ -216,6 +216,9 @@ shows none of it.
 
 ### Auditing what is already stored (cheapest first; none of it needs web research)
 
+0. **Done at the reader, 2026-12-25:** the stock `approach` and `descent_text` sentences are read as nothing on
+   file (`lib/fillerText.js` in `dbRouteToCamel`), so the page already shows the Add prompt. The rows still hold
+   them; step 1 deletes them, and can reuse that file's patterns.
 1. **Clear the filler** by exact-string census: the templated sentences above, per column. One job per column
    through `runDataJob`, previewed, with an undo file. Largest single cleanup; no judgement needed for an exact
    template match.
