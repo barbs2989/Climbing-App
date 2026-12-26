@@ -6,13 +6,8 @@
 import fs from "node:fs";
 const DIR = "research-data/list-pages-2026-12-25";
 const [, , prefix, out] = process.argv;
-// field drops: [route id, field, why]
-const DROP = [
-  ["ca_owens_peak_indian_wells_canyon", "dist_km", "two pages give 7 and 5.9 miles round trip"],
-  ["ca_homers_nose_standard_route", "gain_ft", "one outing's recorder gave 6,500 and 7,306 ft on the same page"],
-  ["ca_north_maggie_mountain_saddle_route_from_long_meadow", "season", "a campground's opening months, not the peak's or its road's"],
-  ["ca_moses_mountain_standard_route", "season", "a campground's opening months, not the peak's or its road's"],
-];
+// field drops: [route id, field, why], kept in round5-drops.json beside the batches
+const DROP = JSON.parse(fs.readFileSync(`${DIR}/round5-drops.json`, "utf8"));
 // rewrites: whole-field replacements written at review, facts unchanged
 const SET = {
 };
