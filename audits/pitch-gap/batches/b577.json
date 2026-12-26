@@ -1,0 +1,110 @@
+{
+ "ut_north_east_face_regular_route": {
+  "area": "ut_storm_mountain",
+  "set": {
+   "rappels": "None. Hike a short way south-east from the summit, then go down a steep gully into Stairs Gulch.",
+   "descent_text": "From the summit, hike south-east for a short distance, then drop down a steep gully that leads into Stairs Gulch."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106089370"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106089370": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_north_east_face_regular_route.txt"
+   },
+   "changed": "Descent lines only; upper face pitches are not described one by one."
+  }
+ },
+ "ca_bavarian_tower": {
+  "area": "ca_bavarian_wall_and_the_far_side",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108770331"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108770331": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bavarian_tower.txt"
+   },
+   "changed": "Two-rope sentence only; pitches are not described one by one."
+  }
+ },
+ "ca_blinded_by_the_light_2": {
+  "area": "ca_5_higher_cathedral_rock",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116813038"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116813038": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_blinded_by_the_light_2.txt"
+   },
+   "changed": "Two-rope sentence only; the climb starts on another route and pitches are barely described."
+  }
+ },
+ "ca_checkered_demon_kindergarten_gully": {
+  "area": "ca_checkered_demon",
+  "set": {
+   "rappels": "None. In summer or fall, downclimb, or take the sandy slopes south of the couloir around the peak.",
+   "descent_text": "Summer and fall options, depending on conditions, are to climb back down, or to follow sandy slopes on the south side of the couloir, working east and then north-east around the peak to the car."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108536598"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108536598": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_checkered_demon_kindergarten_gully.txt"
+   },
+   "changed": "Descent lines only.",
+   "unsure": "The walk-down is given for summer and fall; in winter and spring the text speaks of skiing the couloir."
+  }
+ },
+ "co_crescent_ridge": {
+  "area": "co_pagoda_mountain",
+  "set": {
+   "rappels": "None. Go north-east to the Longs-Pagoda saddle and follow talus and snow down into the basin.",
+   "descent_text": "From the summit, head north-east to the Longs-Pagoda saddle, then take talus and snow down into the basin east of Crescent Ridge and return to Sandbeach Lake. An ice axe and possibly crampons may be needed, depending on the snow."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106473883"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106473883": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_crescent_ridge.txt"
+   },
+   "changed": "Descent lines only; the buttress pitches are not divided.",
+   "approach_figures": [
+    "hike 4.5 miles to Sandbeach Lake, then bushwhack another 2 miles northwest"
+   ]
+  }
+ },
+ "skip_reasons": {
+  "ut_heroes_get_remembered": "no per-pitch text",
+  "ab_grand_sentinel_cardiac_arete": "no per-pitch text; descent already stored",
+  "bc_nesakwatch_spires_nesakwatch_enchainment_d": "no per-pitch text",
+  "bc_slhanay_photophobia": "only pitch 1 of 4 described; no descent given",
+  "bc_takakkaw_falls_area_takakkaw_falls_winter": "no per-pitch text; rope reach for the descent not given",
+  "ca_feather_peak_feather_couloir_north_couloir": "no per-pitch text",
+  "ca_fingertip_traverse": "lead ends unclear (only one firm belay); no descent",
+  "ca_powerline": "no per-pitch text",
+  "co_blackwalk": "text describes a single pitch",
+  "co_east_ridge_direct": "no per-pitch text; the rappel is part of the climb, no descent given",
+  "co_etch_a_sketch": "no per-pitch text",
+  "co_princess_ella_s_magical_adventure": "only pitch 1 of 4 described; gear note suggests double ropes, so no descent_text",
+  "co_total_psycho": "text is empty",
+  "id_ramshorn_canyon_main_wall_totoro_tower": "no per-pitch text",
+  "ut_bunker_williams_route": "no per-pitch text; rappel stations below the top are named only in the gear notes and the shorter rope is hedged, so no descent line",
+  "bc_bugaboo_spire_kain_route_south_ridge": "the text is relayed word for word from a book, not climbed by the writer; descent already stored",
+  "ca_angel_s_fright": "pitches not each described: no end for pitch 1, pitches 2 and 3 given together, the last lead unnumbered; no descent given",
+  "co_south_ridge_5": "only one belay placed; the rappel to the ground is another climber's relayed update and differs from the writer's own rappel",
+  "id_theater_of_shadows": "no per-pitch text; the text does not say which anchor the rappels start from"
+ }
+}
