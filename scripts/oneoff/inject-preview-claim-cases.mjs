@@ -26,10 +26,12 @@ const sum = (f = F) => crypto.createHash("sha1").update(fs.readFileSync(f)).dige
 
 // Real historical strings (as they stood before 2026-09-30), restored one at a time.
 const CASES = [
-  { name: "kudos", file: FRIENDS,
+  // The kudos toast itself is gone (2026-12-26: Kudos just fills its button), so the historical wording is put
+  // back on a toast that still stands, the group invite. The property proved is unchanged: 'this preview' fails.
+  { name: "kudos",
     why: "the friends-feed kudos toast as it stood: 'this preview doesn’t deliver it'",
-    find: 'onKudos={it=>showToast("Kudos sent to "+pubFirst(it.f))}',
-    repl: 'onKudos={it=>showToast("Kudos noted — this preview doesn’t deliver it to "+it.f.name.split(" ")[0]+".")}',
+    find: 'showToast("Invited "+_first+" to the group")',
+    repl: 'showToast("Kudos noted — this preview doesn’t deliver it to "+_first+".")',
     expect: /this preview/ },
   { name: "democrew",
     why: "a signed-in climber messaging a seed crew was told 'Demo crew'",
@@ -38,7 +40,7 @@ const CASES = [
     expect: /Demo crew/ },
   { name: "fornow",
     why: "the group member removal suffix '— on this device only for now' (the toast moved into the 0260 remove sheet, memberAction)",
-    find: 'showToast("Removed "+ma.name+" from the group"+(uid?"":" on this device — sign in to keep it"));',
+    find: 'if(!uid)showToast("Removed "+ma.name+" from the group on this device — sign in to keep it");',
     repl: 'showToast("Removed "+ma.name+" from the group"+(ma.db?"":" — on this device only for now"));',
     expect: /only for now/ },
   { name: "simulated",
@@ -53,8 +55,8 @@ const CASES = [
     expect: /promises an outcome of approving/ },
   { name: "signedout", silent: true,
     why: "the signed-out caveat is true in the finished app and must NOT be flagged",
-    find: 'showToast("RSVP cancelled");',
-    repl: 'showToast("RSVP cancelled on this device — sign in to keep it");' },
+    find: 'showToast("Link copied")',
+    repl: 'showToast("Link copied on this device — sign in to keep it")' },
   { name: "renamed", dead: true,
     why: "if the toast function is renamed the guard reads nothing — it must say so, not pass",
     all: (s) => s.split("showToast(").join("showT0ast(") },
