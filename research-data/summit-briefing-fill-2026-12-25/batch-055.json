@@ -1,0 +1,270 @@
+{
+ "co_central_ramp": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=23544",
+      "retrieved_at": "2026-12-25",
+      "fact": "~17 miles RT from Wild Basin (Central Ramp), so 8.5 mi one way = 13.68 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=23544"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin / Thunder Lake trailhead. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_sheryl_s_peryl": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106527161/sheryls-peryl",
+      "retrieved_at": "2026-12-25",
+      "fact": "starts up the Central Ramp route's two approach pitches"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105746042/mt-alice",
+      "retrieved_at": "2026-12-25",
+      "fact": "Mt. Alice Getting There: Thunder Lake trailhead in Wild Basin"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/106527161/sheryls-peryl",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Shares the Central Ramp start; 9 mi is the Central Ramp approach figure. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_bodenhamer_lester_torrisi_blt": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/107807586/bodenhamer-lester-torrisi-blt",
+      "retrieved_at": "2026-12-25",
+      "fact": "begins on the large ledges left of the start of Central Ramp"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105746042/mt-alice",
+      "retrieved_at": "2026-12-25",
+      "fact": "Mt. Alice Getting There: Thunder Lake trailhead in Wild Basin"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/107807586/bodenhamer-lester-torrisi-blt",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Base is beside the Central Ramp start; 9 mi is the Central Ramp approach figure. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_chimney_sweep": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/119568188/chimney-sweep",
+      "retrieved_at": "2026-12-25",
+      "fact": "east face of Mt. Alice, starts at the snow tongue"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105746042/mt-alice",
+      "retrieved_at": "2026-12-25",
+      "fact": "Mt. Alice Getting There: Thunder Lake trailhead in Wild Basin"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/119568188/chimney-sweep",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "East face route; 9 mi is the published approach to the east face, not written for this route. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_mt_alice_northeast_ridge": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/114520129/northeast-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "starts at the top of the large gully on the right side of the east face"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105746042/mt-alice",
+      "retrieved_at": "2026-12-25",
+      "fact": "Mt. Alice Getting There: Thunder Lake trailhead in Wild Basin"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/route/114520129/northeast-ridge",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "low",
+   "notes": "9 mi is the published approach to the east face; this route starts up a gully above it. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_mt_alice_the_mad_hatter": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://americanalpineclub.org/publications/aaj/mt-alice-east-face-the-mad-hatter/",
+      "retrieved_at": "2026-12-25",
+      "fact": "nine-mile slog into the Mt. Alice cirque; 9 mi = 14.48 km, approach to base"
+     },
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://americanalpineclub.org/publications/aaj/mt-alice-east-face-the-mad-hatter/",
+    "https://stephabegg.com/?p=11746",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin; the AAJ report does not name the trailhead, the MP area page does. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%."
+  }
+ },
+ "co_hourglass_ridge": {
+  "area": "co_mt_alice",
+  "set": {
+   "gain_ft": 4810
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/151575/mount-alice.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain: 4,810 feet, Wild Basin Trailhead (Hourglass Ridge listed among its routes)"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=15416",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,800' vertical, about 8 miles from the trailhead, via Hourglass Ridge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/151575/mount-alice.html",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=15416",
+    "https://www.mountainproject.com/route/108324323/hourglass-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Wild Basin trailhead. Distance left out: 9 mi (SummitPost) vs about 8 mi (two trip reports, apparently using the campground shortcut) differ by more than 10%."
+  }
+ },
+ "_skipped": {
+  "co_left_of_left": "Route page gives no location or approach (2 pitches, base and top unknown). Gain sources also disagree.",
+  "co_left_side": "Route page gives no location or approach, so no published distance can be tied to its base. Gain sources also disagree."
+ }
+}
