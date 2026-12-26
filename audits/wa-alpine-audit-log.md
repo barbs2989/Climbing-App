@@ -44781,3 +44781,52 @@ do-not-guess rule.
 Next batch continues id-ascending from `wa_huckleberry_mountain_north_spur`, starting with Huckleberry's
 remaining 3 routes (South Face, Southwest Slope, West Route) before Hurry Up Peak, Icy Peak and Indian
 Head/Indian Mountain.
+
+---
+
+## 2026-12-26 — Pass 10, Batch 679
+
+Eight routes across 5 peaks, continuing id-ascending from `wa_huckleberry_mountain_north_spur`:
+Huckleberry Mountain's remaining 3 routes (South Face, Southwest Slope, West Route), Hurry-Up Peak
+(South Ridge), Icy Peak (Ruth-Icy Traverse, Southwest Route), Indian Head Peak (Southwest Slopes) and
+Indian Mountain (Scramble).
+
+- **wa_huckleberry_mountain_south_face**, **wa_huckleberry_mountain_west_route** — the shared summit
+  elevation (6,320 ft) matches Wikipedia and Wikidata exactly (Peakbagger gives 6,327 ft, SummitPost
+  6,230 ft; 6,320 ft is the most-cited figure). `west_route`'s `fa` (Gary Hehn & Dave Stephens,
+  September 2001) is partially corroborated — Mountain Project confirms the West Face's first ascent
+  year (September 2001) but names no climbers — not independently confirmed, not contradicted.
+  `south_face`'s `fa` (Mark Bunker & Mike Press, 1998) could not be confirmed or contradicted by any
+  source found. Noted but not fixed: `west_route`'s `data_quality.gaps` text says "left on-file value
+  (6,327 ft) unchanged," but the live `high_point_ft` is 6,320 — stale internal research-note prose
+  that no longer matches the field it describes. Not user-facing and out of scope to silently rewrite,
+  left for a human.
+- **wa_huckleberry_mountain_southwest_slope** — boilerplate/placeholder content (generic template
+  text, no fa/grade specifics) — not flaggable, not fixable, same content-depth gap seen in recent
+  batches.
+- **wa_hurry_up_peak_south_ridge** — stored summit elevation (7,821 ft) matches Wikipedia, Wikidata and
+  Yellowleaf exactly (Peakery's 7,844 ft and TopoZone's 7,812 ft are the outliers). Not fixed. The
+  row's own `data_quality` already hedges the route name and `fa` as unconfirmed against Beckey's
+  Cascade Alpine Guide, appropriately.
+- **wa_icy_peak_ruth_icy_traverse**, **wa_icy_peak_southwest_route** — stored summit elevation
+  (7,073 ft) matches Wikipedia exactly, and the southeast-summit waypoint coordinate (48.835294,
+  -121.525779) lands almost exactly on the area row's own peak coordinate. Not fixed.
+- **wa_indian_head_peak_southwest_slopes** — stored `fa` (D.C. Linsley and John A. Tennant, railroad
+  survey party, July 2, 1870) matches Wikipedia and the Skagit River Journal's Linsley biography almost
+  word for word; stored summit elevation (7,447 ft) matches Peakbagger's lidar-derived figure
+  (7,447.4 ft) and is within 1 ft of Wikipedia's 7,448 ft. Both confirmed, not fixed.
+- **wa_indian_mountain_baker_scramble** — flagged. Stored summit elevation (7,133 ft) matches
+  Wikipedia and ListsOfJohn exactly — confirmed. But the area's stored hierarchy path files this peak
+  under `wa_picket_range`; Wikipedia places Indian Mountain in the Skagit Range (not the Picket Range),
+  and Beckey's own 1945 Mountaineer guide to the area groups it under the "Chilliwack Group" instead —
+  three different range/group assignments across sources, none of which is "Picket Range." This adds to
+  the row's own existing `corrections` note about a possible duplicate-peak-name mixup. Genuine source
+  conflict on the correct parent grouping, not resolved — flagged for a human with access to Beckey's
+  Cascade Alpine Guide Vol. 3 (the likely definitive source) rather than guessed at; no SQL fix
+  proposed, since an area-hierarchy reassignment needs the route-identity rules in
+  `docs/codebase/route-identity.md` applied by a human, not an id-matching heuristic.
+
+No confirmed errors this batch.
+
+Next batch continues id-ascending from `wa_indian_mountain_baker_scramble`, starting with the Ingalls
+Peak cluster (6 routes) before Inner Constance and Inspiration Peak/Traverse.
