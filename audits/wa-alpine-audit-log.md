@@ -44555,3 +44555,50 @@ a site-side block) — this time `en.wikipedia.org` did too; WebSearch snippets 
 checked this batch.
 
 Next batch continues id-ascending from `wa_golden_horn_northeast_arete`.
+
+## 2026-12-26 — Pass 10, Batch 674
+
+Eight routes continuing id-ascending from `wa_golden_horn_northeast_arete`: Golden Horn (Southwest
+Route), Mount Goode (Megalodon Ridge, Northeast Face, Southwest Couloir), Mount Stuart (Gorillas
+Direct), Granite Mountain (Beargrass Rib, Winter Route First South Rib), Gray Wolf Ridge
+(Southeast Slopes / Standard Scramble).
+
+5 clean, 1 flagged for human review, 2 content-depth gaps, 0 fixes.
+
+Clean/confirmed (5): **wa_golden_horn_southwest_route** — FA (Fred Beckey, Keith Rankin, and
+Charles Welsh, September 18, 1946) and Golden Horn's 8,366 ft elevation are confirmed by
+Wikipedia and corroborated in timing by an AAC 1948 Cascades first-ascents report naming a
+September 1946 Washington Pass camp by the same party. **wa_goode_mountain_megalodon_ridge** —
+FA (Blake Herrington and Sol Wertkin, September 6, 2007) confirmed by Alpinist and an AAC 2008
+report written by Herrington himself; Mount Goode's 9,220 ft elevation matches Wikipedia and
+Mountain Project exactly. **wa_goode_mountain_southwest_couloir** — FA (Wolf Bauer, Philip
+Dickert, Joe Halwax, Jack Hossack, and George MacGowan, July 5, 1936) confirmed by Wikipedia and
+an AAC obituary crediting Bauer with the 1936 Goode first ascent alongside his 1935 Ptarmigan
+Ridge traverse. **wa_gorillas_direct** — FA (Sol Wertkin, Jens Holsten, and Mark Westman, 2011)
+matches Mountain Project and OpenBeta against a single first-person blog giving 2010; the stored
+value already matches the majority/most-cited sources, so not flagged. Its 8 pitches / 273 m /
+900 ft and Mount Stuart's 9,415 ft summit elevation are confirmed exactly by Mountain Project and
+Wikipedia. **wa_gray_wolf_ridge_se_slopes** — `high_point_ft` (7,218) matches Wikipedia's NGVD29
+figure exactly (LiDAR-based lists run a few feet higher, normal datum variance), and its FA
+(Leigh B. Lint, 1928) is corroborated by a Wikipedia mirror naming him explicitly for the summit.
+
+Content-depth gap, not flaggable (2): **wa_granite_mountain_beargrass_rib** and
+**wa_granite_mountain_winter_route_first_south_rib** are boilerplate/placeholder content
+(identical generic "confirm the individual line, current conditions, and descent before
+climbing" template, no specific grade/length/FA detail beyond a bare label) — the same gap as
+Garfield Mountain North Route (batch 671) and the Goat Mountain boilerplate trio (batch 673).
+
+Flagged for human review (1): **wa_goode_mountain_northeast_face**'s stored FA (Fred Beckey and
+John Parrott, 1954) could not be corroborated by any source found: Parrott does appear in an AAC
+report of a Goode ascent (via the northwest notch/north summit, with Fix, Henry, and Claunch) but
+with no date surfacing and not described as the northeast face, and Beckey's documented 1954
+season was in Alaska, not the Cascades. "Northeast Face" as a named line is itself ambiguous in
+the literature, overlapping with a 1978 Mendenhall–Ferrens variation on the lower Northeast
+Buttress — flagged rather than trusted or fixed.
+
+Network note: `mountainproject.com`, `summitpost.org`, and `en.wikipedia.org` resisted direct
+WebFetch from this session (DNS resolution failures against the session's network allowlist, not
+a site-side block), same signature as prior batches; WebSearch snippets covered every claim
+checked this batch.
+
+Next batch continues id-ascending from `wa_gray_wolf_ridge_se_slopes`.
