@@ -45,7 +45,7 @@ import { SUPABASE_URL, requireServiceKey, headers, patchRow } from "../lib/supab
 import { mpGet } from "../lib/paced-fetch.mjs";
 import { stripRouteTopoLabel } from "../lib/route-topo-label.mjs";
 import { gradeNumFrom } from "../../lib/grade.js";
-import { renamedTwin } from "../lib/renamed-climb.mjs";
+import { mergedAway, renamedTwin } from "../lib/renamed-climb.mjs";
 
 const arg = k => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : null; };
 const AREA = arg("area"), MP = arg("mp"), STATE = arg("state"), APPLY = process.argv.includes("--apply"), FACTS = process.argv.includes("--facts");
@@ -151,6 +151,8 @@ async function planWall({ html, area, ours, idMap, elsewhere, usedIds, wallName 
     if (!boulder && (!ROCK(p.tags) || !FIFTH(p.yds))) { p.kind = "SKIP"; p.why = !ROCK(p.tags) ? "not a sport, trad, top-rope or boulder climb" : "no 5.x grade (a slide or a scramble)"; continue; }
     const other = elsewhere(p.mpId, area.id);
     if (other) { p.kind = "ELSEWHERE"; p.why = `ours on another wall: ${other.id} (${other.area_id})`; continue; }
+    const away = mergedAway(area.id, p.name);
+    if (away) { p.kind = "ELSEWHERE"; p.why = "merged into " + away; continue; }
     const nn = loose(p.name);
     const near = ours.find(r => !taken.has(r.id) && nn.length >= 4 && loose(r.name).length >= 4 && (loose(r.name).includes(nn) || nn.includes(loose(r.name))));
     if (near) { p.kind = "REVIEW"; p.why = "may be our " + JSON.stringify(near.name) + " (" + near.id + ")"; continue; }

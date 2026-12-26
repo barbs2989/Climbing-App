@@ -21,7 +21,7 @@ const betaOut = fs.existsSync(dir + "out-beta.json") ? readJson(dir + "out-beta.
 for (const x of betaOut) outs.set(x.id, x);
 
 // The text and the table count pitches differently on these, so a detail could land on the wrong row: left alone.
-const SKIP = new Set(["wa_rikki_tikki_tavi", "az_scoopin_booty", "co_direct_south_ridge", "wy_death_canyon_ice_climbs_prospector_falls"]);
+const SKIP = new Set(["wa_rikki_tikki_tavi"]); // three more were skipped on the first run; research found their tables right (flags/), so their details go in too
 // The text described a pitch the table has no row for. Its facts go on the nearest row, in our words.
 const BY_HAND = {
   co_right_of_passage: { pitch: "1", text: "Before it, a bonus pitch (5.easy) reaches the ledge from the Abyss Trail." },

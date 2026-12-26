@@ -1,0 +1,14 @@
+[
+ {
+  "op": "merge",
+  "kind": "route",
+  "keep": "wa_the_tooth_south_face",
+  "keepName": "South Face (Standard)",
+  "keepIn": "wa_the_tooth_climbs",
+  "drop": "wa_summer_fall_rock_2_south_face",
+  "dropName": "South Face",
+  "dropIn": "wa_summer_fall_rock_2",
+  "moveRefs": true,
+  "why": "The Tooth's South Face, merged once already; the wall-order tool added it back as missing the same night."
+ }
+]

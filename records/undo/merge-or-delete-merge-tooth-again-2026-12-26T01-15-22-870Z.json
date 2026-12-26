@@ -1,0 +1,2169 @@
+{
+ "job": "merge-or-delete",
+ "plan": "audits/duplicate-routes-2026-12-25/merge-tooth-again.json",
+ "steps": [
+  {
+   "step": {
+    "op": "merge",
+    "kind": "route",
+    "keep": "wa_the_tooth_south_face",
+    "keepName": "South Face (Standard)",
+    "keepIn": "wa_the_tooth_climbs",
+    "drop": "wa_summer_fall_rock_2_south_face",
+    "dropName": "South Face",
+    "dropIn": "wa_summer_fall_rock_2",
+    "moveRefs": true,
+    "why": "The Tooth's South Face, merged once already; the wall-order tool added it back as missing the same night."
+   },
+   "before": {
+    "keep": {
+     "id": "wa_the_tooth_south_face",
+     "area_id": "wa_the_tooth_climbs",
+     "name": "South Face (Standard)",
+     "discipline": "alpine",
+     "grade": "5.4",
+     "grade_system": "yds",
+     "grade_num": 4,
+     "pitches": 4,
+     "length_m": 101,
+     "sort_order": null,
+     "stars": 2.8,
+     "fa": "Lloyd Anderson & Herman Wunderling, 1928",
+     "lat": null,
+     "lng": null,
+     "aspect": "S",
+     "season": "Jun-Sep",
+     "description": null,
+     "gear": [
+      "Single rack of nuts (~10) and cams ~0.3-3 in",
+      "60m single rope",
+      "6-8 shoulder-length slings, 4-5 double-length slings",
+      "Helmet",
+      "Ice axe (early season)",
+      "Light crampons (early season, if firm)"
+     ],
+     "hazards": [
+      "Heavy weekend crowding — widely cited as WA's most popular alpine rock climb, causing queues on the route and at rappels",
+      "Snow moat at the Pineapple Pass notch up to ~8 ft deep in early season",
+      "Rockfall in the rappel/descent gully, worsened by parties climbing above",
+      "Aging tree anchors at some belay/rappel stations",
+      "Afternoon thunderstorms possible in July-August"
+     ],
+     "verif": null,
+     "overview": "The Tooth is a fin-like andesite pinnacle above Source Lake, one of the most popular alpine rock objectives in Washington. Its South Face was first climbed in 1928 by Lloyd Anderson (who later co-founded REI) and Herman Wunderling, and remains a classic entry-level multi-pitch alpine rock route thanks to its short approach from Alpental, solid rock, and low commitment (rappel anchors at nearly every ledge). The route's signature feature is an airy 'catwalk' traverse along a narrow ledge near the top. Expect company on any nice summer weekend — it's regarded as the busiest alpine rock route in the state.",
+     "beta": "Climb starts at the saddle atop Pineapple Pass, the notch separating The Tooth from the smaller pinnacle immediately south of it. Four pitches of low-5th-class climbing (a short 4th-class section included) wind up ledges and flakes to the summit; the crux 4th pitch has multiple options from juggy 5.4 flakes to a steeper 5.8 crack for those seeking harder climbing. Expect crowds, some loose rock, and outstanding summit views of the Stuart Range, Chair/Snoqualmie Mountain, and Mount Rainier.",
+     "turnaround": "Because this is one of the most crowded alpine rock routes in the state, set a turnaround time that accounts for queuing at belays and Pineapple Pass, not just climbing time, and factor in the risk of afternoon thunderstorms building over the Cascade crest.",
+     "auto_generated": true,
+     "alpine_grade": "PD+",
+     "rock_grade": "5.4",
+     "ice_grade": null,
+     "gain_ft": 2500,
+     "loss_ft": 2500,
+     "dist_km": 4.8,
+     "max_angle": null,
+     "rappels": "4 rappels (roughly 25-30m / under 100ft each) on a single 60m rope, from slung tree, horn and block anchors back down to Pineapple Pass.",
+     "commitment": "II",
+     "face": "South Face, above Pineapple Pass",
+     "permit": "Free self-issue Alpine Lakes Wilderness permit at the trailhead; no quota or fee. Northwest Forest Pass to park at most trailheads.",
+     "comms": null,
+     "descent": "Rappel the route from fixed anchors",
+     "obj_haz": [
+      "Rockfall in the approach gully",
+      "Loose/dirty rock in sections",
+      "Aged sling/tree anchors",
+      "Crowding and stuck parties on weekends"
+     ],
+     "waypoints": [
+      {
+       "lat": 47.44565,
+       "lng": -121.42365,
+       "elev": 3100,
+       "name": "Alpental / Snow Lake Trailhead",
+       "note": "Large gravel lot at the end of Alpental Road (1.5 mi past I-90 Exit 52); Northwest Forest Pass required to park.",
+       "type": "Trailhead",
+       "distMi": 0,
+       "directions": "Take I-90 to Exit 52 and follow Alpental Road to its end, about 1.5 miles, where a large gravel lot at roughly 3,100 ft serves as the trailhead. You need a Northwest Forest Pass to park."
+      },
+      {
+       "lat": 47.455605,
+       "lng": -121.452107,
+       "elev": 3780,
+       "name": "Source Lake basin, Alpental valley",
+       "type": "Campsite",
+       "distMi": 1.8
+      },
+      {
+       "lat": 47.456863,
+       "lng": -121.443809,
+       "elev": 4100,
+       "name": "Source Lake junction",
+       "note": "Signed spur splits toward the Source Lake overlook; leave the Snow Lake Trail here and head off-trail toward Great Scott Bowl for the South Face approach.",
+       "type": "Junction",
+       "distMi": null,
+       "directions": "From the lot follow the Snow Lake Trail (#1013) north, climbing steadily through forest for about two miles and 1,000 ft to the small signed fork where the Source Lake spur splits off. Bear toward Source Lake. This is the last of the maintained tread — everything above it is off-trail."
+      },
+      {
+       "lat": 47.455841,
+       "lng": -121.455524,
+       "elev": 4700,
+       "name": "Great Scott Bowl talus/snow field",
+       "note": "Off-trail talus (snow-covered into early summer) beneath The Tooth's south side; loose rock and overhead rockfall risk from parties above, helmet recommended once you leave the trail.",
+       "type": "Hazard",
+       "distMi": 2.7,
+       "directions": "Watch on the left as the trail curves for the point where a continuous talus field starts running alongside it, and leave the tread there. Traverse west into the boulders, losing a little height at first, then climb back up toward The Tooth's obvious south-facing wall by whatever line through talus and lingering snow gives least resistance. Helmets go on here: the bowl is loose and parties above will knock rock down it."
+      },
+      {
+       "lat": 47.448642,
+       "lng": -121.453493,
+       "elev": 5100,
+       "name": "Notch south of Pineapple Pass",
+       "note": "Gain this notch on the ridge just south of the true pass, then contour clockwise (exposed sidewalk traverse) to reach Pineapple Pass proper.",
+       "type": "Junction",
+       "distMi": 3.4,
+       "directions": "Work up the bowl aiming for the gully just left (south) of the prominent pointed rock partway up, and follow that up to the second notch lying south of the south face rather than trying to gain the pass directly. Early in the season this is a sustained steep snow climb that warrants an axe and sometimes crampons. A moat where the snow has pulled back from the rock often guards the last step onto the crest."
+      },
+      {
+       "lat": 47.44534,
+       "lng": -121.45407,
+       "elev": 5280,
+       "name": "Pineapple Pass",
+       "note": "Named saddle where pitch 1 of the South Face begins; a moat where seasonal snow pulls away from the rock can make the final step onto the col tricky into midsummer.",
+       "type": "Junction",
+       "distMi": 3.7,
+       "directions": "From the notch drop a short way down the far side, contour clockwise around beneath The Tooth, and climb back up to the pass. It is Class 3 to 4 but short and not exposed. The col is where the first pitch starts, so this is the place to rope up and sort the rack."
+      },
+      {
+       "lat": null,
+       "lng": null,
+       "elev": 5550,
+       "name": "The Catwalk",
+       "note": "Narrow, exposed rock traverse near the top of pitch 4 — the real crux of the climb despite the 5.4 rating; stay roped and protect it well.",
+       "type": "Hazard",
+       "distMi": 3.9,
+       "directions": "Four short pitches of low fifth-class lead up from the pass: a groove trending right on juggy rock, connecting ledges past a pair of trees, an easy fourth-class ramble, then the steeper headwall. The Catwalk is the left-hand finish of that last pitch — a narrow, balancy ledge with a great deal of air beneath it. Two easier finishes exist to the right, and a steeper crack further left for parties wanting harder climbing."
+      },
+      {
+       "lat": 47.44595,
+       "lng": -121.454655,
+       "elev": 5606,
+       "name": "The Tooth summit",
+       "note": "Small, exposed summit block with views of Chair Peak, Bryant Peak and the Alpental valley; begin the four-rappel descent back to Pineapple Pass from anchors here.",
+       "type": "Summit",
+       "distMi": 4,
+       "directions": "From the end of the Catwalk a few metres of unroped scrambling tops out on the small summit block. There is no continuation off the far side — everyone comes back down the face they climbed — so keep the party gathered and organised for the rappels rather than spread across the top."
+      }
+     ],
+     "gpx": [
+      [
+       47.44525,
+       -121.423559
+      ],
+      [
+       47.445758,
+       -121.423409
+      ],
+      [
+       47.445753,
+       -121.423422
+      ],
+      [
+       47.44576,
+       -121.42342
+      ],
+      [
+       47.44635,
+       -121.42331
+      ],
+      [
+       47.446491,
+       -121.423258
+      ],
+      [
+       47.446522,
+       -121.423247
+      ],
+      [
+       47.446825,
+       -121.423135
+      ],
+      [
+       47.447093,
+       -121.42313
+      ],
+      [
+       47.447224,
+       -121.423688
+      ],
+      [
+       47.447217,
+       -121.423712
+      ],
+      [
+       47.44731,
+       -121.42383
+      ],
+      [
+       47.44731,
+       -121.42401
+      ],
+      [
+       47.447309,
+       -121.424024
+      ],
+      [
+       47.447238,
+       -121.424289
+      ],
+      [
+       47.447325,
+       -121.424675
+      ],
+      [
+       47.447301,
+       -121.424647
+      ],
+      [
+       47.44729,
+       -121.42469
+      ],
+      [
+       47.44737,
+       -121.4249
+      ],
+      [
+       47.44736,
+       -121.42504
+      ],
+      [
+       47.447321,
+       -121.425126
+      ],
+      [
+       47.447322,
+       -121.425123
+      ],
+      [
+       47.44731,
+       -121.42515
+      ],
+      [
+       47.447335,
+       -121.425483
+      ],
+      [
+       47.447336,
+       -121.425493
+      ],
+      [
+       47.44736,
+       -121.42581
+      ],
+      [
+       47.447365,
+       -121.425833
+      ],
+      [
+       47.447427,
+       -121.426349
+      ],
+      [
+       47.447616,
+       -121.426778
+      ],
+      [
+       47.447964,
+       -121.427207
+      ],
+      [
+       47.44796,
+       -121.427212
+      ],
+      [
+       47.44811,
+       -121.42748
+      ],
+      [
+       47.448379,
+       -121.427802
+      ],
+      [
+       47.448391,
+       -121.427817
+      ],
+      [
+       47.448685,
+       -121.428168
+      ],
+      [
+       47.44869,
+       -121.428174
+      ],
+      [
+       47.44872,
+       -121.42821
+      ],
+      [
+       47.44872,
+       -121.42842
+      ],
+      [
+       47.44876,
+       -121.42852
+      ],
+      [
+       47.448899,
+       -121.428687
+      ],
+      [
+       47.448896,
+       -121.428684
+      ],
+      [
+       47.44891,
+       -121.4287
+      ],
+      [
+       47.449088,
+       -121.428838
+      ],
+      [
+       47.449096,
+       -121.42916
+      ],
+      [
+       47.44898,
+       -121.429224
+      ],
+      [
+       47.448998,
+       -121.429224
+      ],
+      [
+       47.44899,
+       -121.42925
+      ],
+      [
+       47.44902,
+       -121.42933
+      ],
+      [
+       47.4494,
+       -121.42983
+      ],
+      [
+       47.44945,
+       -121.429913
+      ],
+      [
+       47.449459,
+       -121.429929
+      ],
+      [
+       47.44952,
+       -121.43003
+      ],
+      [
+       47.44959,
+       -121.43018
+      ],
+      [
+       47.44961,
+       -121.43031
+      ],
+      [
+       47.449687,
+       -121.430421
+      ],
+      [
+       47.449698,
+       -121.430437
+      ],
+      [
+       47.449797,
+       -121.43058
+      ],
+      [
+       47.450155,
+       -121.431005
+      ],
+      [
+       47.45059,
+       -121.431434
+      ],
+      [
+       47.450592,
+       -121.431427
+      ],
+      [
+       47.450637,
+       -121.431458
+      ],
+      [
+       47.450644,
+       -121.431481
+      ],
+      [
+       47.45065,
+       -121.43151
+      ],
+      [
+       47.450587,
+       -121.431617
+      ],
+      [
+       47.450588,
+       -121.431615
+      ],
+      [
+       47.45052,
+       -121.43173
+      ],
+      [
+       47.45052,
+       -121.43178
+      ],
+      [
+       47.45054,
+       -121.431841
+      ],
+      [
+       47.450574,
+       -121.43189
+      ],
+      [
+       47.450794,
+       -121.432071
+      ],
+      [
+       47.450808,
+       -121.432083
+      ],
+      [
+       47.451203,
+       -121.432408
+      ],
+      [
+       47.451207,
+       -121.432411
+      ],
+      [
+       47.45123,
+       -121.43243
+      ],
+      [
+       47.45144,
+       -121.43257
+      ],
+      [
+       47.451531,
+       -121.432714
+      ],
+      [
+       47.451555,
+       -121.432751
+      ],
+      [
+       47.45158,
+       -121.43279
+      ],
+      [
+       47.45165,
+       -121.43297
+      ],
+      [
+       47.45174,
+       -121.43315
+      ],
+      [
+       47.451817,
+       -121.433343
+      ],
+      [
+       47.451835,
+       -121.433388
+      ],
+      [
+       47.45184,
+       -121.4334
+      ],
+      [
+       47.45194,
+       -121.433787
+      ],
+      [
+       47.451942,
+       -121.433797
+      ],
+      [
+       47.452,
+       -121.43402
+      ],
+      [
+       47.452231,
+       -121.43438
+      ],
+      [
+       47.45227,
+       -121.434427
+      ],
+      [
+       47.45238,
+       -121.43452
+      ],
+      [
+       47.45245,
+       -121.4345
+      ],
+      [
+       47.45249,
+       -121.43463
+      ],
+      [
+       47.452534,
+       -121.434666
+      ],
+      [
+       47.452549,
+       -121.434679
+      ],
+      [
+       47.45261,
+       -121.43473
+      ],
+      [
+       47.45271,
+       -121.43491
+      ],
+      [
+       47.452937,
+       -121.435227
+      ],
+      [
+       47.452948,
+       -121.435243
+      ],
+      [
+       47.45321,
+       -121.43561
+      ],
+      [
+       47.453265,
+       -121.435707
+      ],
+      [
+       47.453288,
+       -121.435749
+      ],
+      [
+       47.45339,
+       -121.43593
+      ],
+      [
+       47.453705,
+       -121.43665
+      ],
+      [
+       47.453703,
+       -121.436645
+      ],
+      [
+       47.45374,
+       -121.43673
+      ],
+      [
+       47.45393,
+       -121.43693
+      ],
+      [
+       47.453964,
+       -121.436991
+      ],
+      [
+       47.453976,
+       -121.437011
+      ],
+      [
+       47.45402,
+       -121.43709
+      ],
+      [
+       47.45406,
+       -121.43734
+      ],
+      [
+       47.454089,
+       -121.437426
+      ],
+      [
+       47.454099,
+       -121.437456
+      ],
+      [
+       47.454264,
+       -121.437952
+      ],
+      [
+       47.454295,
+       -121.43801
+      ],
+      [
+       47.45447,
+       -121.43829
+      ],
+      [
+       47.454648,
+       -121.438532
+      ],
+      [
+       47.454659,
+       -121.438547
+      ],
+      [
+       47.45475,
+       -121.43867
+      ],
+      [
+       47.4548,
+       -121.43871
+      ],
+      [
+       47.45491,
+       -121.43891
+      ],
+      [
+       47.455,
+       -121.43901
+      ],
+      [
+       47.4551,
+       -121.4392
+      ],
+      [
+       47.45517,
+       -121.43941
+      ],
+      [
+       47.455178,
+       -121.439424
+      ],
+      [
+       47.455625,
+       -121.440232
+      ],
+      [
+       47.456017,
+       -121.440747
+      ],
+      [
+       47.456234,
+       -121.440961
+      ],
+      [
+       47.456236,
+       -121.440959
+      ],
+      [
+       47.45634,
+       -121.44113
+      ],
+      [
+       47.45649,
+       -121.44158
+      ],
+      [
+       47.456492,
+       -121.441583
+      ],
+      [
+       47.456757,
+       -121.44227
+      ],
+      [
+       47.456844,
+       -121.442657
+      ],
+      [
+       47.456844,
+       -121.442656
+      ],
+      [
+       47.45684,
+       -121.44272
+      ],
+      [
+       47.45686,
+       -121.44287
+      ],
+      [
+       47.45687,
+       -121.44298
+      ],
+      [
+       47.45685,
+       -121.44308
+      ],
+      [
+       47.456851,
+       -121.443086
+      ],
+      [
+       47.456771,
+       -121.443386
+      ],
+      [
+       47.456902,
+       -121.443987
+      ],
+      [
+       47.456901,
+       -121.443987
+      ],
+      [
+       47.45706,
+       -121.44463
+      ],
+      [
+       47.45719,
+       -121.44491
+      ],
+      [
+       47.457197,
+       -121.444933
+      ],
+      [
+       47.457211,
+       -121.444982
+      ],
+      [
+       47.457456,
+       -121.445832
+      ],
+      [
+       47.457461,
+       -121.445849
+      ],
+      [
+       47.457608,
+       -121.446358
+      ],
+      [
+       47.45764,
+       -121.44647
+      ],
+      [
+       47.45781,
+       -121.4467
+      ],
+      [
+       47.45797,
+       -121.44686
+      ],
+      [
+       47.457977,
+       -121.446881
+      ],
+      [
+       47.457991,
+       -121.446919
+      ],
+      [
+       47.45811,
+       -121.44725
+      ],
+      [
+       47.458108,
+       -121.447313
+      ],
+      [
+       47.458106,
+       -121.447356
+      ],
+      [
+       47.4581,
+       -121.44751
+      ],
+      [
+       47.45811,
+       -121.447635
+      ],
+      [
+       47.458135,
+       -121.448236
+      ],
+      [
+       47.458052,
+       -121.448085
+      ],
+      [
+       47.45811,
+       -121.448557
+      ],
+      [
+       47.458126,
+       -121.448566
+      ],
+      [
+       47.458091,
+       -121.448781
+      ],
+      [
+       47.458091,
+       -121.448782
+      ],
+      [
+       47.45808,
+       -121.44885
+      ],
+      [
+       47.45807,
+       -121.44912
+      ],
+      [
+       47.45806,
+       -121.449168
+      ],
+      [
+       47.458058,
+       -121.449177
+      ],
+      [
+       47.457925,
+       -121.449832
+      ],
+      [
+       47.457924,
+       -121.449837
+      ],
+      [
+       47.45781,
+       -121.4504
+      ],
+      [
+       47.457786,
+       -121.45051
+      ],
+      [
+       47.457725,
+       -121.450961
+      ],
+      [
+       47.457631,
+       -121.451272
+      ],
+      [
+       47.457507,
+       -121.451669
+      ],
+      [
+       47.457413,
+       -121.451808
+      ],
+      [
+       47.457404,
+       -121.451797
+      ],
+      [
+       47.45737,
+       -121.45187
+      ],
+      [
+       47.457312,
+       -121.452211
+      ],
+      [
+       47.457312,
+       -121.452213
+      ],
+      [
+       47.45728,
+       -121.4524
+      ],
+      [
+       47.457307,
+       -121.452624
+      ],
+      [
+       47.457309,
+       -121.45264
+      ],
+      [
+       47.457373,
+       -121.45316
+      ],
+      [
+       47.457374,
+       -121.453169
+      ],
+      [
+       47.45738,
+       -121.45322
+      ],
+      [
+       47.457412,
+       -121.453621
+      ],
+      [
+       47.457413,
+       -121.453631
+      ],
+      [
+       47.45744,
+       -121.45397
+      ],
+      [
+       47.457458,
+       -121.454004
+      ],
+      [
+       47.457463,
+       -121.454012
+      ],
+      [
+       47.45752,
+       -121.45412
+      ],
+      [
+       47.457506,
+       -121.454159
+      ],
+      [
+       47.457505,
+       -121.454162
+      ],
+      [
+       47.45744,
+       -121.45434
+      ],
+      [
+       47.457429,
+       -121.454464
+      ],
+      [
+       47.457449,
+       -121.454705
+      ],
+      [
+       47.457391,
+       -121.454909
+      ],
+      [
+       47.457439,
+       -121.455166
+      ],
+      [
+       47.456554,
+       -121.455102
+      ],
+      [
+       47.455872,
+       -121.455531
+      ],
+      [
+       47.455117,
+       -121.455359
+      ],
+      [
+       47.454377,
+       -121.455038
+      ],
+      [
+       47.454,
+       -121.454673
+      ],
+      [
+       47.453782,
+       -121.454973
+      ],
+      [
+       47.453405,
+       -121.454973
+      ],
+      [
+       47.453013,
+       -121.454523
+      ],
+      [
+       47.452665,
+       -121.454973
+      ],
+      [
+       47.452389,
+       -121.454523
+      ],
+      [
+       47.451969,
+       -121.454329
+      ],
+      [
+       47.451301,
+       -121.453986
+      ],
+      [
+       47.450721,
+       -121.454051
+      ],
+      [
+       47.450024,
+       -121.4539
+      ],
+      [
+       47.449923,
+       -121.453729
+      ],
+      [
+       47.449618,
+       -121.453686
+      ],
+      [
+       47.449299,
+       -121.453471
+      ],
+      [
+       47.449067,
+       -121.453643
+      ],
+      [
+       47.448762,
+       -121.453493
+      ],
+      [
+       47.448312,
+       -121.453493
+      ],
+      [
+       47.448022,
+       -121.453621
+      ],
+      [
+       47.447746,
+       -121.453471
+      ],
+      [
+       47.447456,
+       -121.453428
+      ],
+      [
+       47.447137,
+       -121.453536
+      ],
+      [
+       47.446774,
+       -121.453471
+      ],
+      [
+       47.446484,
+       -121.453235
+      ],
+      [
+       47.446266,
+       -121.453106
+      ],
+      [
+       47.446188,
+       -121.453139
+      ],
+      [
+       47.44605,
+       -121.453053
+      ],
+      [
+       47.445996,
+       -121.452967
+      ],
+      [
+       47.445901,
+       -121.452956
+      ],
+      [
+       47.445829,
+       -121.452908
+      ],
+      [
+       47.445767,
+       -121.452838
+      ],
+      [
+       47.44572,
+       -121.452801
+      ],
+      [
+       47.445709,
+       -121.452742
+      ],
+      [
+       47.445626,
+       -121.452688
+      ],
+      [
+       47.44552,
+       -121.452677
+      ],
+      [
+       47.445484,
+       -121.452645
+      ],
+      [
+       47.445426,
+       -121.452645
+      ],
+      [
+       47.445328,
+       -121.452543
+      ],
+      [
+       47.44527,
+       -121.452549
+      ],
+      [
+       47.445223,
+       -121.452516
+      ],
+      [
+       47.44515,
+       -121.452463
+      ],
+      [
+       47.445089,
+       -121.452388
+      ],
+      [
+       47.445013,
+       -121.452388
+      ],
+      [
+       47.444969,
+       -121.452323
+      ],
+      [
+       47.444846,
+       -121.452339
+      ],
+      [
+       47.444871,
+       -121.452436
+      ],
+      [
+       47.444933,
+       -121.45243
+      ],
+      [
+       47.444947,
+       -121.452516
+      ],
+      [
+       47.444951,
+       -121.452613
+      ],
+      [
+       47.444962,
+       -121.452693
+      ],
+      [
+       47.444951,
+       -121.452827
+      ],
+      [
+       47.445013,
+       -121.452908
+      ],
+      [
+       47.445074,
+       -121.452929
+      ],
+      [
+       47.445092,
+       -121.45308
+      ],
+      [
+       47.445114,
+       -121.453171
+      ],
+      [
+       47.445143,
+       -121.453241
+      ],
+      [
+       47.445114,
+       -121.453342
+      ],
+      [
+       47.44511,
+       -121.453423
+      ],
+      [
+       47.445158,
+       -121.453632
+      ],
+      [
+       47.445176,
+       -121.453729
+      ],
+      [
+       47.445172,
+       -121.453777
+      ],
+      [
+       47.445139,
+       -121.45382
+      ],
+      [
+       47.445063,
+       -121.453884
+      ],
+      [
+       47.44506,
+       -121.453959
+      ],
+      [
+       47.445038,
+       -121.454067
+      ],
+      [
+       47.445038,
+       -121.454158
+      ],
+      [
+       47.445031,
+       -121.454211
+      ],
+      [
+       47.445118,
+       -121.45426
+      ],
+      [
+       47.445089,
+       -121.454319
+      ],
+      [
+       47.445096,
+       -121.454388
+      ],
+      [
+       47.445129,
+       -121.454426
+      ],
+      [
+       47.445205,
+       -121.454335
+      ],
+      [
+       47.445292,
+       -121.454287
+      ],
+      [
+       47.445339,
+       -121.454254
+      ],
+      [
+       47.445299,
+       -121.454217
+      ],
+      [
+       47.445364,
+       -121.454163
+      ],
+      [
+       47.445455,
+       -121.454136
+      ],
+      [
+       47.445458,
+       -121.454147
+      ],
+      [
+       47.445529,
+       -121.454209
+      ],
+      [
+       47.445565,
+       -121.45423
+      ],
+      [
+       47.445587,
+       -121.454249
+      ],
+      [
+       47.445623,
+       -121.454284
+      ],
+      [
+       47.445665,
+       -121.454329
+      ],
+      [
+       47.445663,
+       -121.454356
+      ],
+      [
+       47.445695,
+       -121.454405
+      ],
+      [
+       47.445701,
+       -121.454458
+      ],
+      [
+       47.445746,
+       -121.45449
+      ],
+      [
+       47.445761,
+       -121.454515
+      ],
+      [
+       47.445768,
+       -121.454576
+      ],
+      [
+       47.44579,
+       -121.454568
+      ],
+      [
+       47.445804,
+       -121.454622
+      ]
+     ],
+     "elev_pts": [
+      3129,
+      3159,
+      3158,
+      3158,
+      3198,
+      3205,
+      3208,
+      3239,
+      3263,
+      3267,
+      3267,
+      3264,
+      3264,
+      3264,
+      3263,
+      3270,
+      3267,
+      3266,
+      3269,
+      3271,
+      3272,
+      3272,
+      3271,
+      3277,
+      3277,
+      3275,
+      3275,
+      3267,
+      3274,
+      3305,
+      3304,
+      3304,
+      3303,
+      3303,
+      3309,
+      3310,
+      3312,
+      3317,
+      3322,
+      3347,
+      3346,
+      3349,
+      3350,
+      3356,
+      3332,
+      3335,
+      3335,
+      3339,
+      3357,
+      3359,
+      3359,
+      3364,
+      3375,
+      3369,
+      3373,
+      3373,
+      3377,
+      3398,
+      3403,
+      3405,
+      3407,
+      3407,
+      3409,
+      3412,
+      3411,
+      3420,
+      3423,
+      3424,
+      3427,
+      3436,
+      3436,
+      3454,
+      3455,
+      3452,
+      3459,
+      3459,
+      3459,
+      3459,
+      3458,
+      3461,
+      3463,
+      3464,
+      3464,
+      3470,
+      3470,
+      3469,
+      3477,
+      3477,
+      3478,
+      3479,
+      3479,
+      3480,
+      3481,
+      3481,
+      3485,
+      3492,
+      3493,
+      3498,
+      3501,
+      3502,
+      3506,
+      3512,
+      3511,
+      3513,
+      3519,
+      3522,
+      3522,
+      3525,
+      3528,
+      3529,
+      3529,
+      3529,
+      3530,
+      3540,
+      3541,
+      3540,
+      3543,
+      3543,
+      3547,
+      3548,
+      3548,
+      3552,
+      3553,
+      3569,
+      3601,
+      3620,
+      3620,
+      3629,
+      3645,
+      3645,
+      3666,
+      3685,
+      3685,
+      3688,
+      3702,
+      3704,
+      3700,
+      3700,
+      3707,
+      3733,
+      3733,
+      3751,
+      3763,
+      3764,
+      3767,
+      3793,
+      3794,
+      3810,
+      3813,
+      3838,
+      3841,
+      3841,
+      3842,
+      3854,
+      3855,
+      3857,
+      3860,
+      3863,
+      3885,
+      3862,
+      3878,
+      3882,
+      3885,
+      3885,
+      3885,
+      3887,
+      3887,
+      3888,
+      3899,
+      3900,
+      3917,
+      3916,
+      3940,
+      3943,
+      3967,
+      3967,
+      3964,
+      3966,
+      3977,
+      3977,
+      3978,
+      3992,
+      3993,
+      4012,
+      4013,
+      4015,
+      4030,
+      4030,
+      4043,
+      4047,
+      4048,
+      4052,
+      4055,
+      4055,
+      4062,
+      4066,
+      4081,
+      4082,
+      4120,
+      4026,
+      3996,
+      3996,
+      4032,
+      4092,
+      4152,
+      4229,
+      4211,
+      4302,
+      4336,
+      4403,
+      4443,
+      4470,
+      4531,
+      4559,
+      4582,
+      4597,
+      4604,
+      4615,
+      4661,
+      4684,
+      4718,
+      4755,
+      4798,
+      4849,
+      4886,
+      4917,
+      4936,
+      4959,
+      4967,
+      4984,
+      4998,
+      5009,
+      5021,
+      5023,
+      5043,
+      5064,
+      5072,
+      5083,
+      5105,
+      5119,
+      5130,
+      5149,
+      5166,
+      5185,
+      5197,
+      5236,
+      5229,
+      5207,
+      5201,
+      5197,
+      5194,
+      5194,
+      5179,
+      5160,
+      5155,
+      5157,
+      5158,
+      5181,
+      5192,
+      5200,
+      5258,
+      5298,
+      5314,
+      5243,
+      5228,
+      5208,
+      5193,
+      5178,
+      5197,
+      5183,
+      5167,
+      5164,
+      5194,
+      5221,
+      5245,
+      5234,
+      5270,
+      5330,
+      5331,
+      5381,
+      5421,
+      5441,
+      5454,
+      5481,
+      5486,
+      5512,
+      5497,
+      5544,
+      5560,
+      5558,
+      5563,
+      5556
+     ],
+     "disciplines": [
+      "alpine"
+     ],
+     "timing": {
+      "totalHrs": 10,
+      "summitTimeHrs": 10,
+      "descentTimeHrs": null,
+      "approachTimeHrs": null,
+      "recommendedStart": "4:30 AM from the trailhead",
+      "sectionBreakdown": [
+       {
+        "hrs": 10,
+        "note": "Approach via the Source Lake trail and Pineapple Basin to Pineapple Pass, then climb 4 pitches of low 5th-class (5.4) alpine rock to the summit, including the exposed 'Catwalk' tra…",
+        "fromTo": "South Face, car-to-car",
+        "section": "Climb"
+       }
+      ]
+     },
+     "detailed_rack": "Single rack of nuts (~10 pieces) and cams from about 0.3 to 3 in (BD sizing), 6-8 shoulder-length (60cm) slings, 4-5 double-length (120cm) slings, single 60m rope. A pared-down rack of cams 0.5-2 in plus a nut set is workable for confident leaders.",
+     "what_to_bring": [
+      "rock rack to 2 inches",
+      "helmet",
+      "rappel gear",
+      "ice axe and light crampons — early-season snow on the approach and at the Pineapple Pass notch"
+     ],
+     "pro_tips": [
+      "A classic first alpine rock climb",
+      "Go on a weekday to avoid crowds"
+     ],
+     "watch_out": [
+      "Route-finding at the Pitch 4 fork (easiest line vs. 'The Flakes' 5.5 vs. 'The Catwalk' 5.4) — pick the option matching your party's ability",
+      "Loose blocks on high-traffic ledges",
+      "Getting stacked up behind slower parties — start at first light on weekends"
+     ],
+     "pro_needs": "Protection is straightforward low-5th-class trad gear — small-to-medium cams and nuts protect the cracks, flakes, and grooves; the ledgy nature of the climbing keeps runouts short, though the rock is not fully solid everywhere, so test placements and be cautious with loose blocks.",
+     "best_season": "Dry-rock conditions generally run July through September; the approach and the Pineapple Pass notch often still hold lingering snow (and a moat up to ~8 ft deep) into late June/early July, so an ice axe is worth carrying early season. Popular on any sunny summer weekend, so an early start matters more for avoiding crowds than for weather.",
+     "high_point_ft": 5606,
+     "aid_grade": null,
+     "approach": "From the Alpental (Snow Lake) trailhead at the end of Alpental Road (~3,100–3,250 ft), follow the Snow Lake Trail (Trail #1013) north for about 2 miles, climbing steadily through forest to roughly 4,100 ft, where a small signed junction splits the Source Lake fork from the Snow Lake fork (bear toward Source Lake). Watch on your left as the trail curves for the point where a continuous talus field begins running alongside it — this is where you leave the maintained tread. Cut off-trail into the talus and traverse west, dropping slightly at first, then climbing back up toward The Tooth's obvious south-facing wall, working up through Great Scott Bowl (Pineapple Basin) by whatever line of least resistance through talus and/or lingering snow. Aim for the gully just left (south) of a prominent pointed rock formation partway up the basin; in early season this slope is a steep, sustained snow climb that can warrant an axe and even crampons. The bowl funnels up to the notch/saddle between The Tooth and a smaller pinnacle immediately south of it — Pineapple Pass (~5,400 ft) — reached after crossing a moat at the top of the snow that can be tricky and, depending on the year, corniced; probe it carefully or look for a rock detour around its edge. From the pass, a short, unexposed Class 3–4 scramble contours clockwise around the south side of The Tooth to the start of the South Face route. Figure 2–3 hours and roughly 2,300–2,500 ft of gain car-to-base (one trip report logged 4.0 mi / 2,450 ft for the full day including the descent). There's no reliable water past the trailhead area/Source Lake outlet, so carry what you need — the loose talus underfoot and the upper snow-slope/moat crossing are the two spots that most commonly slow down or catch out unprepared parties.",
+     "descent_text": "Most parties reverse the South Face itself: four rappels straight back down the face to Pineapple Pass on a single 60m rope (used doubled — each rappel comes in under 30m). The stations are natural anchors kept well equipped with fixed slings, cord and rap rings: from the top down, a station with three rap rings backed by slings/cord around a tree or horn, then an 8mm doubled cordelette with two quicklinks, then two slung trees, then a lowest station with several slings and three rap rings around a block. A second, less-crowded rappel line exists on the southwest side with bolted chain-and-ring anchors, built specifically so ascending and descending parties don't have to share the same gully — also doable on a single 60m rope in a similar number of rappels. Once back at Pineapple Pass, the safest and most common way out is to skip further rappelling and simply reverse the Class 3–4 scramble and talus/snow descent through Great Scott Bowl back to the Source Lake junction on the Snow Lake Trail, then walk the 2 miles out to Alpental — this avoids rockfall exposure and is usually faster for parties larger than two. A separate bail option drops climbers from Pineapple Pass down the East Gully via two rappels off bolted chain anchors (single 60m rope) directly toward the Source Lake basin, but that gully sees rockfall from above and from parties climbing up it, so it's generally treated as an emergency/bail line rather than the standard way down. The moat/snow bridge at the base of the pass can again be the crux of the whole descent in early season — downclimb carefully or detour onto rock.",
+     "bail": "The route is easy to retreat from at any point by downclimbing the low-angle, ledgy terrain back toward Pineapple Pass; the bolted rappel stations at the top of the east gully also allow a full bail via rappel in the event of weather or a stuck party ahead.",
+     "pitch_detail": [
+      {
+       "crux": false,
+       "belay": "A slung block.",
+       "bolts": 0,
+       "grade": "5.3",
+       "notes": "From Pineapple Pass, climb up and trend right through the main groove/line of weakness on solid, juggy andesite. The small tree historically used for the belay at the top of this pitch is dead and sketchy, so sling a solid horn or block instead.",
+       "pitch": 1,
+       "anchor": "Gear (slung horn/block)",
+       "lengthM": 30
+      },
+      {
+       "crux": false,
+       "belay": "Trees to the left, which carry rappel slings.",
+       "bolts": 0,
+       "grade": "5.4",
+       "notes": "Climb right onto a ledge and follow connecting ledges back and forth (several sub-variations exist) to a stance near a pair of trees on the left, which serve as the rappel anchor for the descent.",
+       "pitch": 2,
+       "anchor": "Slung trees",
+       "lengthM": 30
+      },
+      {
+       "crux": false,
+       "belay": "A stance below the final steep wall.",
+       "bolts": 2,
+       "grade": "4th Class",
+       "notes": "An easy, low-angle scramble up short steps and connecting ledges (choose-your-own-adventure terrain, path of least resistance trends right) leads to a belay stance below the final steep headwall.",
+       "pitch": 3,
+       "anchor": "Cordelette + quicklinks",
+       "lengthM": 21
+      },
+      {
+       "crux": true,
+       "bolts": 0,
+       "grade": "5.4",
+       "notes": "The technical crux, with three finish options: most parties go slightly right up a juggy right-facing flake (5.3); a steeper splitter crack (5.8) exits further left for harder climbing; the classic line continues left on balancey, exposed 5.4 moves across the narrow 'Catwalk' ledge before an unroped scramble tops out on the summit block.",
+       "pitch": 4,
+       "anchor": "3-ring anchor (tree/horn sling)",
+       "lengthM": 15
+      }
+     ],
+     "itinerary": {
+      "cal": "Best conditions run June-September once the Pineapple Pass gully has melted out or firmed up; an early-season snow-filled pass may call for an ice axe.",
+      "days": [
+       {
+        "n": 1,
+        "note": "Approach via the Source Lake trail and Pineapple Basin to Pineapple Pass, then climb 4 pitches of low 5th-class (5.4) alpine rock to the summit, including the exposed 'Catwalk' traverse near the top. Descend via four double-rope rappels back to the pass and hike out the same way. This is one of the busiest alpine rock routes in Washington, so expect other parties and possible pitch queues on summer weekends.",
+        "hours": 10,
+        "miles": 6,
+        "title": "South Face, car-to-car",
+        "gainFt": 2500,
+        "lossFt": 2500,
+        "packLb": 15,
+        "schedule": [
+         {
+          "time": "4:30 AM",
+          "label": "Leave Alpental parking lot",
+          "detail": "Early start to beat crowds on this very popular route."
+         },
+         {
+          "time": "6:00 AM",
+          "label": "Pass Source Lake",
+          "detail": "Continue south into Pineapple Basin."
+         },
+         {
+          "time": "7:30 AM",
+          "label": "Reach Pineapple Pass",
+          "detail": "Rope up at the base of the South Face."
+         },
+         {
+          "time": "10:00 AM",
+          "label": "Summit",
+          "detail": "Via the Catwalk traverse, the route's crux."
+         },
+         {
+          "time": "10:30 AM",
+          "label": "Begin descent",
+          "detail": "Four double-rope rappels from fixed anchors back to Pineapple Pass."
+         },
+         {
+          "time": "2:30 PM",
+          "label": "Back at trailhead",
+          "detail": "Hike out via Pineapple Basin and Source Lake."
+         }
+        ],
+        "objective": "Summit The Tooth via the South Face and rappel back to Pineapple Pass"
+       }
+      ],
+      "totalNote": "A single long day car-to-car: roughly 10-12 hours round trip, about 6 miles and 2,500 ft of gain, with 4 pitches of easy 5th-class climbing and 4 rappels."
+     },
+     "access": {
+      "fees": "$5 day-use parking fee (or NW Forest/Interagency Pass) in summer; in winter the Alpental lot runs under the privately-operated 'Park at the Summit' program, which charges roughly $25/vehicle only on weekends and a handful of holidays (late Nov into spring) rather than a flat daily rate — the NW Forest Pass is not accepted on those specific paid days. Carpools of 3+ can often park free as space allows.",
+      "notes": "Climbable roughly June–October; heavy winter snowfall and frequent avalanche control closures on I-90 affect access the rest of the year.",
+      "rules": "Standard Alpine Lakes Wilderness rules apply — Leave No Trace, group size limits, no mechanized/motorized equipment.",
+      "permit": "Free self-issue day-use Wilderness Permit required at the trailhead, May 15-Oct 31 (Alpine Lakes Wilderness).",
+      "closures": "No standing closures known; check Mt. Baker-Snoqualmie NF alerts for seasonal trail or road conditions.",
+      "group_limit": 12,
+      "landManager": "Mount Baker-Snoqualmie National Forest, Snoqualmie Ranger District, within the Alpine Lakes Wilderness",
+      "land_manager": "Mt. Baker-Snoqualmie National Forest (Snoqualmie Ranger District)",
+      "parking_pass": "Northwest Forest Pass ($30/yr) or America the Beautiful pass, or a $5/day pass at developed trailheads.",
+      "passRequired": "Northwest Forest Pass, Interagency Pass, or $5 day-use parking fee at the Alpental/Snow Lake trailhead.",
+      "overnight_permit": {
+       "url": null,
+       "what": "Free self-issue Alpine Lakes Wilderness permit",
+       "where": "Fill one out at the Alpental trailhead kiosk. A Northwest Forest Pass is needed to park, and Denny Creek and Tinkham campsites are reserved on Recreation.gov."
+      }
+     },
+     "road": {
+      "name": "Alpental Road",
+      "status": "Paved, plowed year-round to the ski area/trailhead lot",
+      "driveNote": "From I-90 Exit 52, turn north onto Alpental Rd and continue about 1.5 miles to the large trailhead lot at 3,100 ft.",
+      "seasonalGate": "No seasonal gate, but in winter the Alpental lot runs under the paid 'Park at the Summit' program — charging roughly $25/vehicle on weekends and a handful of holidays only, not every day — rather than accepting a Forest Pass."
+     },
+     "climate": {
+      "typical": "Wet, maritime Cascade-crest weather; Alpental sits in one of the snowiest ski areas in the Northwest (roughly 300-400+ in of snow in an average winter), so snowpack lingers into early summer on shaded approach terrain.",
+      "bySeason": {
+       "fall": "Good rock conditions into September/early October before the first snow returns.",
+       "spring": "Snow-covered approach and possible moat at Pineapple Pass; axe/crampons often useful into June.",
+       "summer": "Typically the driest, most reliable window (July-Sept); afternoon thunderstorms possible.",
+       "winter": "Deep snowpack, avalanche terrain on the approach — a winter ascent of the South Face itself is uncommon; more relevant to the NE mixed line."
+      }
+     },
+     "emergency": {
+      "notes": "Cell coverage is inconsistent in the Source Lake basin. Serious trauma cases are typically transported or flown to Harborview Medical Center in Seattle.",
+      "county": "King County, Washington",
+      "rangerStation": "Mt. Baker-Snoqualmie National Forest, Snoqualmie Ranger District (North Bend, WA)",
+      "nearestHospital": "Snoqualmie Valley Hospital (24/7 ER), 9801 Frontier Ave SE, Snoqualmie, WA — roughly 30-40 minutes' drive from the Alpental trailhead via I-90.",
+      "sheriffDispatch": "King County Sheriff's Office / King County Search & Rescue — call 911; non-emergency (206) 296-3311."
+     },
+     "lists": null,
+     "crowds": {
+      "peakTraffic": "Weekends, July-August",
+      "solitudeRating": 1,
+      "estimatePerSeason": "Very high — widely cited as one of the most popular alpine rock climbs in Washington; commonly several parties per day on summer weekends, with reported queues at the rappels"
+     },
+     "partner_requirements": {
+      "fitnessSpec": {
+       "hiking": "~3 hours one-way from the Alpental/Source Lake trailhead to the base via Pineapple Pass, over talus/boulder terrain with meaningful elevation gain",
+       "packWeight": "Moderate — rope + light alpine rock rack + approach shoes/food, roughly 20-30 lb"
+      },
+      "approachTime": "~3 hours from Alpental trailhead to the base of the South Face",
+      "requiredSkills": [
+       "Multi-pitch rope management (3-4 pitches)",
+       "Rappelling, including patience/etiquette in crowded rappel queues",
+       "Basic talus/scree route-finding to Pineapple Pass",
+       "Composure on exposed low 5th-class rock",
+       "Awareness of rockfall from parties climbing above"
+      ],
+      "experienceLevel": "Solid beginner-to-intermediate alpine rock climber; comfortable leading or following low-5th-class traditional rock with real exposure. Commonly used as a first alpine rock objective (regularly run as a Mountaineers/Mazamas basic climb and by guide services)."
+     },
+     "seasonal_guidance": {
+      "optimalWindow": "August is the core optimal month, within a broader late-June-through-September window",
+      "monthBreakdown": {
+       "July": {
+        "reason": "Snow mostly cleared, rock drying out; crowding increases sharply as it becomes a go-to weekend objective",
+        "status": "good"
+       },
+       "June": {
+        "reason": "Late June opens the season, but lingering snow on the approach/route and wetter rock are common early in the month",
+        "status": "marginal"
+       },
+       "August": {
+        "reason": "In season — driest rock and most stable weather, but also the heaviest crowding and longest rappel queues",
+        "status": "optimal"
+       },
+       "September": {
+        "reason": "Still solid rock and generally stable weather with thinner crowds than August, though days shorten and early-season storms become more likely later in the month",
+        "status": "good"
+       }
+      }
+     },
+     "seasonal_hazards": {
+      "weather": {
+       "typical": "Typical Cascade summer alpine weather — warm/sunny days, cool nights",
+       "probability": "Afternoon thunderstorms are a recognized summer risk in the Cascades, particularly July-August"
+      },
+      "exposure": "3-4 pitches of low 5th-class climbing with genuine exposure; primary hazards are rockfall from parties climbing above and bottlenecks/queues at the rappels, both amplified by the route's popularity on summer weekends",
+      "avalanche": {
+       "zone": "N/A - non-glaciated summer route",
+       "byMonth": {
+        "July": "N/A",
+        "June": "N/A",
+        "August": "N/A",
+        "September": "N/A"
+       }
+      },
+      "crevasses": "N/A - no glacier travel"
+     },
+     "data_quality": {
+      "gaps": [
+       "Exact FA date (month/day) for the 1928 first ascent not confirmed, only the year and climbers.",
+       "Pitch 4 variation grades (5.0/5.5/5.6) are reported slightly differently across sources — treat as approximate.",
+       "GPS track sourced from public CalTopo map: https://caltopo.com/m/PVJ1",
+       "Difficulty breakdown (physical/technical/exposure/commitment/routefinding) is a computed starting estimate derived from grade, pitch count, and route data on file -- not a researched or crowd-sourced rating. Users can blend in their own read via the UI."
+      ],
+      "confidence": "HIGH",
+      "lastVerified": "2026-07"
+     },
+     "difficulty": {
+      "exposure": 4,
+      "physical": 4,
+      "technical": 1,
+      "commitment": 2,
+      "routefinding": 4
+     },
+     "approach_logistics": {
+      "peakLat": 47.445869,
+      "peakLng": -121.45449,
+      "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+      "trailheadLat": 47.44542,
+      "trailheadLng": -121.42353,
+      "trailheadPass": "$5 day fee or Northwest Forest Pass",
+      "trailheadParking": "Large gravel lot on the left of Alpental Road; the trailhead is across the road.",
+      "trailheadDirection": "From the Alpental / Snow Lake Trailhead (~3,100 ft), at the end of Alpental Road off I-90 Exit 52",
+      "trailheadFacilities": "Vault toilet; no drinking water."
+     },
+     "sling_rack": null,
+     "alpine_draws": null,
+     "rope_type": null,
+     "rope_length_m": null,
+     "rope_note": null,
+     "ascender": null,
+     "corrections": null,
+     "gear_confidence": null,
+     "rappel_detail": [
+      {
+       "n": 1,
+       "pull": "Decide which side you are pulling from before the last climber leaves, and keep both strands clear of the clefts.",
+       "notes": "Topmost station reversing the South Face.",
+       "anchor": "3 rap rings, backed by sling around tree/horn",
+       "hazards": [
+        "Large clefts flank the line that look purpose-built to catch a rope - feed the rope down rather than throwing it",
+        "Trip reports repeatedly record the rope sticking on this descent and needing tugging to free"
+       ],
+       "lengthM": 30,
+       "station": "A small step down from the summit leads to the notch where the easy version of pitch 4 ends, and the tree growing there is the top anchor. As of a 2021 inventory it carries three rap rings plus a quantity of slings and cord. About 25 m back down to the pitch-3 ledge."
+      },
+      {
+       "n": 2,
+       "notes": "Second rappel down the face.",
+       "anchor": "8mm doubled cordelette with 2 quicklinks",
+       "hazards": [
+        "A 60 m rope doubled comes up just slightly short of the tree at the top of pitch 2, so the last few metres are an unroped downscramble. An added pitch-3 anchor exists specifically to cut that exposure out on a 60 m"
+       ],
+       "lengthM": 30,
+       "station": "The station on the pitch-3 ledge, where the first rappel lands. Currently an 8 mm cordelette doubled around the anchor with two quicklinks."
+      },
+      {
+       "n": 3,
+       "pull": "The tree sits back from the lip, so the rope saws across the flat top of the ledge and this pull is stiff. Pull from immediately beside the slung rock horn at the top of pitch 1 - moving any further out before pulling is what jams it.",
+       "notes": "Third rappel, well-equipped fixed station.",
+       "anchor": "two slung trees",
+       "hazards": [
+        "The tree has taken most of the traffic on this peak for years and its long-term health is a stated concern - use the rock anchor beside it where it is in place",
+        "The lower rappels are lichen-covered and slippery when wet"
+       ],
+       "lengthM": 30,
+       "station": "The ledge at the top of pitch 2: the anchor is the large, straight tree on the skier's-left side. Two trees here each carry a few slings, and by August 2024 a rock-based anchor had been added alongside them."
+      },
+      {
+       "n": 4,
+       "notes": "Lowest station, reaching Pineapple Pass.",
+       "anchor": "several slings + 3 rap rings around a block",
+       "hazards": [
+        "A slung block rather than fixed hardware: load it in line with the pull rather than shifting it",
+        "A second, partly hidden set of bolts sits off to the side of pitches 1 and 2 so descending parties do not have to share ground with climbers. It is a different line, and it needs a small swing climber's-right at the bottom to put your feet on the ground; continuing along the ramp there creates rope drag that makes the pull difficult"
+       ],
+       "lengthM": 30,
+       "station": "Atop pitch 1, a block and horn carrying several slings and three rap rings - the same spot you pull the previous rope from. About 30 m returns you to exactly where you first roped up."
+      }
+     ],
+     "rappel_count_note": "Four rappels on a single 60 m rope used doubled, each under 30 m, reversing the four pitches back to Pineapple Pass - this is what almost every party does and how the stations are spaced. One 60 m rappel in the sequence comes up just short of the next tree, leaving a short unroped downscramble, which an added pitch-3 anchor now avoids. A separate, partly hidden bolted line beside pitches 1 and 2 exists so that ascending and descending parties are not in the same place; it is a different set of anchors, not a variation. Below Pineapple Pass the east gully holds two more bolted chain stations for two further rappels on a 60 m - optional, and many parties scramble out instead; there is meaningful rockfall hazard in that gully. Do not scramble directly up to Pineapple Pass on the way in: that ground is the rappel route.",
+     "rack": null,
+     "features": null,
+     "classic": false,
+     "gear_bucket": null,
+     "assumed_gear": null,
+     "gps_contributor_name": null,
+     "outing_shape": null,
+     "approach_variants": [
+      {
+       "name": "Snow Lake Trail to Great Scott Bowl and Pineapple Pass",
+       "hours": "2-3",
+       "notes": "Upper Alpental lot at the end of Alpental Road (about 3,100 ft), I-90 exit 52. Take the Snow Lake Trail (#1013) north; a cat track runs up the valley from the end of the lot, just left of the stream, before the tread narrows to normal trail. At roughly 1.5-1.6 miles a small signed junction splits Source Lake from Snow Lake — bear left toward Source Lake. Cross the Source Lake basin contouring near 4,000 ft, then at about 4,400 ft you crest a lip and drop into Great Scott Bowl (also called Pineapple Basin). Work up the bowl on talus, or on snow if any remains, toward Pineapple Pass at the head of it, passing beneath the Fang — the pinnacle on the bowl's west side that carries the Edge of Time route. The common error is here, not lower down: a boot path running around the back of the Fang leads into the gully between the Fang and the Tooth. Parties who take it have to backtrack several hundred feet through trees and rock fields to get back onto the right ground. The second error is going straight up to Pineapple Pass itself — that col is the rappel line down, not the way up.",
+       "gainFt": 2300,
+       "season": "Jul-Sep (snow-free)",
+       "hazards": [
+        "loose talus underfoot the whole length of Great Scott Bowl",
+        "steep sustained snow slope below Pineapple Pass in early season - axe, sometimes crampons",
+        "moat, and in some years a cornice, where the bowl's snow meets rock at the pass",
+        "rockfall from parties above on a face that is often busy",
+        "no reliable water past the Source Lake outlet"
+       ],
+       "primary": true,
+       "baseFinding": "From Great Scott Bowl, scramble to the notch just south of Pineapple Pass, then contour clockwise around the Tooth's south side. The last part of that contour is short class 3-4 and is not exposed; if it feels serious you are on the wrong ground.\n\nYou are at the start when you are standing under a broad, blocky face roughly 400 ft high with an obvious big vertical crack system splitting it. The first moves are easy ramps that angle left to a large rectangular block, then back right into that crack system. About 100 ft up, the first belay is a slung rock horn with a balanced, flat-topped block sitting on it — that block is the confirmation you are on the standard line.\n\nTwo negative markers. If you are looking up a steep, narrow gully rather than an open face, you are in the gully between the Fang and the Tooth, one formation short — go back down and continue around. And if you scrambled straight up into a notch with rappel slings hanging above you, you are standing at Pineapple Pass on the descent route; downclimb and take the next notch south, then contour.\n\nIn early season a steeper gully runs up toward the base of the face. Do not use it unless it is filled with snow."
+      },
+      {
+       "name": "Winter and spring, snow-covered Alpental valley",
+       "hours": "3-5",
+       "notes": "Once there is meaningful snow the summer tread is not the route. The talus slopes the summer trail crosses are the Alpental valley's avalanche chutes — seventeen of them are counted along its length — and the winter line instead climbs the valley on the south side of the South Fork Snoqualmie toward Source Lake rather than following the summer switchbacks across those paths. From below Source Lake, traverse up into Great Scott Bowl, typically on an upward-traversing line on the west side of the bowl passing beneath the Fang, and join whatever track leads to Pineapple Pass. Most parties cache skis or snowshoes in the bowl before the final slope. The entire trip through the Source Lake and Snow Lake basins is avalanche terrain; this is a stability decision, not a route-finding one.",
+       "season": "winter to early summer, snow",
+       "hazards": [
+        "avalanche terrain the full length of the Alpental valley - roughly seventeen chutes cross the summer trail line",
+        "the summer boot path is not a safe winter line once snow is present",
+        "cornices at Pineapple Pass",
+        "moat between the snow and the rock at the top of the bowl",
+        "creek crossings near the Source Lake outlet at high early-season flow"
+       ],
+       "whyThisWay": "Once snow buries the summer trail, when the usual talus slopes become avalanche paths and the party travels the valley floor toward Source Lake instead.",
+       "baseFinding": "The finish is the same: the notch just south of Pineapple Pass, then a clockwise contour. Under snow the thing that decides where you can actually reach rock is the moat at the top of the bowl's snow. Probe it, and be ready to work around its edge on rock rather than force the direct step across.\n\nWith the base buried, the start, where easy ramps lead left to a large rectangular block, can be under snow. If you cannot find that block, you are probably below the true start — keep contouring around rather than climbing the first weakness above you, which is what puts parties into the gully between the Fang and the Tooth."
+      }
+     ],
+     "climbing_route": null,
+     "bivy": [
+      {
+       "elev": 2283,
+       "name": "Denny Creek Campground, I-90 exit 47",
+       "role": "main",
+       "type": "camp",
+       "notes": "The nearest developed campground to the Alpental trailhead, roughly a twenty-minute drive back down I-90 and then three miles up the Denny Creek road. The sensible answer for a party arriving late the night before a Tooth or Chair Peak day, since it needs no wilderness permit and no early-morning decisions. Sites go quickly on summer weekends; book ahead rather than driving up hoping. In winter this option disappears entirely and you are back to sleeping in the valley towns or driving up in the dark.",
+       "water": "Potable water provided during the operating season.",
+       "permit": "Standard campground fee, reserved through recreation.gov up to six months ahead; a small number of first-come sites. No wilderness permit needed, and no trailhead pass required to sleep here. Seasonal — closed outside the summer months, so it is not an option for a winter climb.",
+       "capacity": "About 33 sites, most reservable, including electric and double sites plus one group site"
+      },
+      {
+       "elev": 1535,
+       "name": "Tinkham Campground, I-90 exit 42",
+       "role": "main",
+       "type": "camp",
+       "notes": "Further down the valley than Denny Creek, about 1.5 miles in on Forest Road 55 from exit 42, and the usual fallback when Denny Creek is booked out. The extra driving costs perhaps fifteen minutes on the approach next morning, which matters little against a ten-hour climbing day. Like every developed site on this stretch of I-90 it is a summer-only option. It sits well below the pass, low in the South Fork valley.",
+       "water": "Water availability here varies by year and is not guaranteed — confirm before relying on it and carry enough for the night otherwise.",
+       "permit": "Campground fee via recreation.gov; seasonal operation only, closed outside the summer months. No wilderness permit or trailhead pass involved.",
+       "capacity": "Small forested Forest Service campground, reservable sites"
+      },
+      {
+       "elev": 3780,
+       "name": "Source Lake basin, Alpental valley",
+       "role": "route",
+       "type": "bivy",
+       "notes": "The honest finding for this zone is that all three peaks are day climbs from the Alpental lot at about 3,100 ft, and almost nobody camps for them — a full car-to-car day on Chair Peak's Northeast Buttress runs 10-12 hours, The Tooth is shorter, and Guye Peak's west face is barely an approach at all. Source Lake is where a party would sleep if it wanted a pre-dawn start without the drive, about an hour in on the Snow Lake trail. Ground here is rough and off the maintained tread, so choose rock or snow rather than making a new clearing. The slopes above the lake toward Chair are an active avalanche path, so this is a fair-weather summer bivy and not a winter one. Separately for Guye Peak: the old walking approach through the Alpental Community Club's private roads has been closed to climbers, so plan the talus approach from public ground.",
+       "water": "Reliable in summer: the lake and the South Fork Snoqualmie headwater creeks run all season. In winter the whole basin is snow-covered and you melt.",
+       "permit": "Free self-issue Alpine Lakes Wilderness permit at the Snow Lake trailhead, required for day and overnight use roughly May 15 to Oct 31. Parking takes a Northwest Forest Pass or Interagency pass, or a day fee; a Washington Discover Pass is NOT valid. Ski season changes this: on weekends and holidays the Alpental lots are run by the ski area under a paid permit, free for carpools of 3+ and for season-pass holders. No Sno-Park permit applies at Alpental.",
+       "capacity": "Informal — a handful of small tent spots on durable ground; no established or designated sites"
+      }
+     ],
+     "prot_rating": null,
+     "start_type": null,
+     "landing": null,
+     "pads": null,
+     "rock": "volcanic rock",
+     "crux": null,
+     "access_checked_at": null,
+     "name_search": "south face standard",
+     "ice_grade_num": null,
+     "mixed_grade_num": null,
+     "aid_grade_num": null,
+     "bolts": null,
+     "guide_stars": null,
+     "alt_names": null,
+     "variations": null,
+     "ffa": null,
+     "fwa": null,
+     "anchor": null,
+     "location": "The Tooth Routes, The Tooth, Washington",
+     "snow_grade_num": null,
+     "rack_items": null,
+     "sun": null,
+     "wet": null,
+     "rock_quality": null,
+     "fixed_gear": null,
+     "classic_score": null,
+     "approach_loss_ft": null,
+     "return_gain_ft": null,
+     "extra_facts": null,
+     "glacier_travel": "no",
+     "snow_in_season": "yes",
+     "snow_free_from": "07-01",
+     "rock_grade_num": null
+    },
+    "drop": {
+     "id": "wa_summer_fall_rock_2_south_face",
+     "area_id": "wa_summer_fall_rock_2",
+     "name": "South Face",
+     "discipline": "trad",
+     "grade": "5.4",
+     "grade_system": "yds",
+     "grade_num": 4,
+     "pitches": 0,
+     "length_m": null,
+     "sort_order": 5,
+     "stars": null,
+     "fa": null,
+     "lat": null,
+     "lng": null,
+     "aspect": null,
+     "season": null,
+     "description": null,
+     "gear": null,
+     "hazards": null,
+     "verif": null,
+     "overview": null,
+     "beta": null,
+     "turnaround": null,
+     "auto_generated": false,
+     "alpine_grade": null,
+     "rock_grade": null,
+     "ice_grade": null,
+     "gain_ft": null,
+     "loss_ft": null,
+     "dist_km": null,
+     "max_angle": null,
+     "rappels": null,
+     "commitment": null,
+     "face": null,
+     "permit": null,
+     "comms": null,
+     "descent": null,
+     "obj_haz": null,
+     "waypoints": null,
+     "gpx": null,
+     "elev_pts": null,
+     "disciplines": [
+      "trad"
+     ],
+     "timing": null,
+     "detailed_rack": null,
+     "what_to_bring": null,
+     "pro_tips": null,
+     "watch_out": null,
+     "pro_needs": null,
+     "best_season": null,
+     "high_point_ft": null,
+     "aid_grade": null,
+     "approach": null,
+     "descent_text": null,
+     "bail": null,
+     "pitch_detail": null,
+     "itinerary": null,
+     "access": null,
+     "road": null,
+     "climate": null,
+     "emergency": null,
+     "lists": null,
+     "crowds": null,
+     "partner_requirements": null,
+     "seasonal_guidance": null,
+     "seasonal_hazards": null,
+     "data_quality": null,
+     "difficulty": null,
+     "approach_logistics": null,
+     "sling_rack": null,
+     "alpine_draws": null,
+     "rope_type": null,
+     "rope_length_m": null,
+     "rope_note": null,
+     "ascender": null,
+     "corrections": null,
+     "gear_confidence": null,
+     "rappel_detail": null,
+     "rappel_count_note": null,
+     "rack": null,
+     "features": null,
+     "classic": false,
+     "gear_bucket": null,
+     "assumed_gear": null,
+     "gps_contributor_name": null,
+     "outing_shape": null,
+     "approach_variants": null,
+     "climbing_route": null,
+     "bivy": null,
+     "prot_rating": null,
+     "start_type": null,
+     "landing": null,
+     "pads": null,
+     "rock": null,
+     "crux": null,
+     "access_checked_at": null,
+     "name_search": "south face",
+     "ice_grade_num": null,
+     "mixed_grade_num": null,
+     "aid_grade_num": null,
+     "bolts": null,
+     "guide_stars": null,
+     "alt_names": null,
+     "variations": null,
+     "ffa": null,
+     "fwa": null,
+     "anchor": null,
+     "location": null,
+     "snow_grade_num": null,
+     "rack_items": null,
+     "sun": null,
+     "wet": null,
+     "rock_quality": null,
+     "fixed_gear": null,
+     "classic_score": null,
+     "approach_loss_ft": null,
+     "return_gain_ft": null,
+     "extra_facts": null,
+     "glacier_travel": null,
+     "snow_in_season": null,
+     "snow_free_from": null,
+     "rock_grade_num": null
+    }
+   },
+   "pointing": []
+  }
+ ]
+}

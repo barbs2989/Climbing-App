@@ -1,0 +1,102 @@
+[
+ {
+  "id": "co_direct_south_ridge",
+  "verdict": "change",
+  "why": "Mountain Project lists pitch 2 as 5.9, 130 ft, and a trip report gives the same. Its pitch list runs to six pitches as the table does (the old text only covered three), so the count stays.",
+  "sources": [
+   "https://www.mountainproject.com/route/105749044",
+   "https://stephabegg.com/?p=12179"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "lengthM": 40,
+     "notes": "Hand and fist crack at the dihedral's back, an airy roof turned with interesting moves, then face climbing right and back left to the belay. Excellent and exposed, about 130 feet."
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "wy_death_canyon_ice_climbs_prospector_falls",
+  "verdict": "leave",
+  "why": "Mountain Project's header says 2 pitches but its own text and the guidebooks describe four, noting that the upper two are rarely climbed or often do not form. The four rows match the pitch-by-pitch text.",
+  "sources": [
+   "https://mountainproject.com/route/123462891/prospector-falls",
+   "https://tenthousandtoofar.com/2024/11/28/still-classic-prospector-falls-wi4-ii-with-bobbi-death-canyon-gtnp-11-24-24/"
+  ],
+  "changes": [],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "co_north_face_cowboy_nudes",
+  "verdict": "change",
+  "why": "Mountain Project gives pitch 2 as about 55 ft, of which the splitter crack itself is only about 35 ft. Both figures are right: 35 ft is the crack, 55 ft the pitch.",
+  "sources": [
+   "https://www.mountainproject.com/route/203353250/cowboy-nudes"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "lengthM": 17,
+     "notes": "The splitter crack, only about 35 feet of the roughly 55-foot pitch, with 2 to 4 inch gear and some wider spots; hardest at the crack at about 5.8. Follow the good ledge around the corner and belay below a crack choked with vegetation."
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "co_main_wall_5_casual_route",
+  "verdict": "change",
+  "why": "Mountain Project lists the pitch 2 gear as 10 bolts and 0.3, 0.4, 0.75 and 2 cams, which reads as a list of cam sizes ending in a #2, not two 2-inch cams.",
+  "sources": [
+   "https://www.mountainproject.com/route/122359697/casual-route"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "notes": "Overhanging and steep with juggy holds, easing in angle but getting harder in the second half. Ten bolts plus cams in sizes 0.3, 0.4, 0.75 and 2. A large loose flake is bolted to the wall; climb it with care."
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "co_north_fortress_nobody_s_fault_but_my_own",
+  "verdict": "leave",
+  "why": "No published page for this route turned up in several searches, so the crux location cannot be checked. The row's sentences stay as they are.",
+  "sources": [],
+  "changes": [],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "wy_direct_southwest_face",
+  "verdict": "leave",
+  "why": "Mountain Project says the walk-around goes round the south side and up the gully to the top of the chimney. The text and the row each give half of that, so neither is wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/107950213/direct-southwest-face"
+  ],
+  "changes": [],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "ca_mosque_highway_to_heaven",
+  "verdict": "leave",
+  "why": "Mountain Project calls the starting wide crack moderate, which matches the row. No second source turned up.",
+  "sources": [
+   "https://www.mountainproject.com/route/126256835/highway-to-heaven"
+  ],
+  "changes": [],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ }
+]

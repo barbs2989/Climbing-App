@@ -1,0 +1,172 @@
+[
+ {
+  "id": "ak_3rd_4th_the_curtain_the_mammoth",
+  "verdict": "change",
+  "why": "The Mountain Project page gives pitch 2 as 5.11+/12-; the row had only the lower reading. No independent second pitch-level source was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/203880863/the-mammoth"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "grade": "5.11+/12-"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "ak_stoken_the_stove",
+  "verdict": "change",
+  "why": "The Mountain Project page gives pitch 2 as 5th class, which is higher than the row's 4th class. No second source for the pitch was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/112359237/stoken-the-stove"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "grade": "5th class",
+     "notes": "Leaves the belay going up and right past a few hangers to the next anchor. Easy fifth-class ground."
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "co_middle_fork_blue_headed_stepchild",
+  "verdict": "change",
+  "why": "The Mountain Project page gives pitch 2 as WI3/+ (the route overall is WI2-3); the higher reading is WI3+. No second source for the pitch was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/121753801/blue-headed-stepchild"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "grade": "WI3+"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "ak_going_commando",
+  "verdict": "change",
+  "why": "The Mountain Project page marks pitches 1, 2 and 3 R and leaves pitch 4 without it. No independent second source was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/117760433/going-commando"
+  ],
+  "changes": [
+   {
+    "pitch": "1",
+    "set": {
+     "grade": "5.7 R"
+    }
+   },
+   {
+    "pitch": "2",
+    "set": {
+     "grade": "5.8+ R"
+    }
+   },
+   {
+    "pitch": "3",
+    "set": {
+     "grade": "5.10- R"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "co_solar_arete",
+  "verdict": "change",
+  "why": "The Mountain Project page marks pitch 3 (5.10d), pitch 4 (5.10c) and pitch 5 (5.9) as S. Mirror listings of the same text are not independent.",
+  "sources": [
+   "https://www.mountainproject.com/route/105844233"
+  ],
+  "changes": [
+   {
+    "pitch": "3",
+    "set": {
+     "grade": "5.10d S"
+    }
+   },
+   {
+    "pitch": "4",
+    "set": {
+     "grade": "5.10c S"
+    }
+   },
+   {
+    "pitch": "5",
+    "set": {
+     "grade": "5.9 S"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "or_east_side_2_black_spider_three_little_monkeys_burkhardt_getlin",
+  "verdict": "change",
+  "why": "SummitPost gives pitch 2 as M4/5 X; the American Alpine Journal account calls the mud-chimney crux M5R, so the more serious X is kept. Pitch count left at six, as SummitPost lists and the journal account supports.",
+  "sources": [
+   "https://summitpost.org/three-little-monkeys-burkhardt-getlin/1018083",
+   "https://americanalpineclub.org/publications/aaj/mt-hood-three-little-monkeys/"
+  ],
+  "changes": [
+   {
+    "pitch": "2",
+    "set": {
+     "grade": "M4/5 X"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "wy_northeast_corners_variation",
+  "verdict": "change",
+  "why": "The Mountain Project page gives pitches 4 and 5 as 4th/easy 5th, higher than the rows' 4th class. No independent second source for those pitches was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/109436647/northeast-corners-variation"
+  ],
+  "changes": [
+   {
+    "pitch": "4",
+    "set": {
+     "grade": "4th/easy 5th"
+    }
+   },
+   {
+    "pitch": "5",
+    "set": {
+     "grade": "4th/easy 5th"
+    }
+   }
+  ],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ },
+ {
+  "id": "az_scoopin_booty",
+  "verdict": "leave",
+  "why": "The Mountain Project page lists four pitches one by one (its header says 3) and SummitPost titles it as 4 pitches, so the four rows are right. The removed text only covered the first two.",
+  "sources": [
+   "https://www.mountainproject.com/route/107459485/scoopin-booty",
+   "https://www.summitpost.org/ghost-dome/1073910"
+  ],
+  "changes": [],
+  "rows_to_add": [],
+  "rows_to_remove": []
+ }
+]

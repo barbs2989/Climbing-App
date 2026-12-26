@@ -1425,7 +1425,11 @@ that they had none — on the one screen whose whole subject is who you climb wi
     chunk's bytes through the worker, with a name that never existed still 404.
     The Near me crash that note names was a different bug (2026-12-01, `nearby.length` under `disc &&` while the moved
     map's read was out, hidden by an `as unknown[]` cast; gone since #4786): `scripts/oneoff/probe-nearme-disc-crash.mjs`
-    walks every chip and seven map moves against made-up data, no database.
+    walks every chip and eight map moves against made-up data, no database (`WIDE=1` for the website's width, where
+    Near me is a row in the areas search box; `REAL=1 PLACE=lat,lng` for live data, through the DB gate). Shown to FAIL
+    on the old behaviour (crash card at "Sport then pan"), and that takes BOTH old pieces: #4786 also made the panel keep
+    its last list while the next read is out, so putting back only the `.length` line passes. Passed 2026-12-25 on made-up
+    data at both widths and on live data at Index, Longs Peak, Rainier, Whitney and Mount Washington NH.
   - **`preventDefault()` makes the import resolve to UNDEFINED** (2026-11-18, signed-in walk). Vite rethrows only
     when the event is NOT prevented; prevented, the import yields `undefined`, and `React.lazy` throws its own
     *Cannot read properties of undefined (reading 'default')* into the boundary while the reload is in flight.

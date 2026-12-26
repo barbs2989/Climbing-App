@@ -1,0 +1,498 @@
+[
+ {
+  "id": "wa_mount_carrie_se_route",
+  "camps": [
+   {
+    "name": "Heart Lake",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "Several sites and easy water on maintained trail. The summit day from here is long, often nine hours or more round trip, but nothing has to be carried across the Catwalk."
+   },
+   {
+    "name": "Cat Basin",
+    "nights": [],
+    "role": "route",
+    "why": "Sleeping here starts you closer, with under five hours to the summit, but water is less handy than at Heart Lake and the carry in is longer."
+   },
+   {
+    "name": "Sol Duc Hot Springs Resort campground",
+    "nights": [],
+    "role": "route",
+    "why": "Drive-in camp near the trailhead for the night before; it is far too low to serve as a base for the climb."
+   },
+   {
+    "name": "Boston Charlie's Camp",
+    "nights": [],
+    "role": "route",
+    "why": "Just past the Catwalk and close under the peak, but cramped, exposed and uneven, with pond water to filter. Treat it as an emergency bivy."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": "Cat Basin is filed as main, but this three-day plan sleeps both nights at Heart Lake, so Cat Basin is now an alternative.",
+  "sources": [
+   "https://www.summitpost.org/mount-carrie/154767",
+   "https://trailcatjim.com/mt-carrie-via-southwest-ridge-seven-lakes-loop-bogachiel-peak/"
+  ]
+ },
+ {
+  "id": "wa_mount_barnes_scramble",
+  "camps": [
+   {
+    "name": "Upper Ferry Basin / Ferry Glacial Lake",
+    "nights": [
+     3
+    ],
+    "role": "main",
+    "why": "Lakeside ground high under Mount Ferry with water at the tent; the usual third stop before the crest run to Bear Pass."
+   },
+   {
+    "name": "Elwha Basin, Queets Basin and the upper cross-country bivy zones",
+    "nights": [
+     4,
+     5
+    ],
+    "role": "main",
+    "why": "Sleep on the Queets side by the lake just west of Dodwell-Rixon Pass: water, room to stay two nights, and Barnes is a day hike from the tent."
+   },
+   {
+    "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+    "nights": [],
+    "role": "route",
+    "why": "Only for splitting the long walk out down the Elwha, or if you do the trip from the Whiskey Bend end."
+   },
+   {
+    "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+    "nights": [],
+    "role": "route",
+    "why": "Mid-valley riverside camps that break the huge final day in two if you have a sixth night to spend."
+   },
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "nights": [],
+    "role": "route",
+    "why": "First established camp below the snowfinger. Stop here on the way out if the descent through Elwha Basin takes all day."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Cat Basin",
+    "elev_ft": 5000,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Last camp by maintained tread, just below the High Divide, so the Catwalk comes first thing on the second morning.",
+    "water": "",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Staging camp for the off-trail traverse."
+   },
+   {
+    "name": "Stephen Lake",
+    "elev_ft": 4998,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "A lakeshore camp with small flat spots and plenty of water, the natural stop after the Catwalk and the sidehill past Carrie.",
+    "water": "Lake water.",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Cross-country camp with no facilities."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "Day 4 names a meadow camp near Bear Pass; the party found climbing Barnes did so from a lake camp just beyond, west of Dodwell-Rixon Pass, so nights 4 and 5 use the on-file Queets Basin zone.",
+  "sources": [
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8025245",
+   "https://backcountrypost.com/threads/the-bailey-range-traverse-an-8-day-olympic-national-park-epic.9395",
+   "https://mountainflamingo.com/2020-08-29-09-04-bailey-range-traverse/",
+   "https://trailcatjim.com/mt-carrie-via-southwest-ridge-seven-lakes-loop-bogachiel-peak/",
+   "https://trailcatjim.com/olympus-bailey-traverse-mt-olympus-stephen-peak-mt-carrie/"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "nights 4-5 differ from the plan"
+ },
+ {
+  "id": "wa_mount_ferry_standard",
+  "camps": [
+   {
+    "name": "Ferry Basin",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Lakes and meadow directly below Mount Ferry. Drop packs, scramble the peak and sleep here before carrying on south."
+   },
+   {
+    "name": "Deer Lake",
+    "nights": [],
+    "role": "route",
+    "why": "A short first day for a late start, at the price of a much longer cross-country day to reach Ferry Basin."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Heart Lake",
+    "elev_ft": 4744,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "The last comfortable camp on trail: several sites and lake water, with the High Divide just above for an early start.",
+    "water": "Lake water; treat it.",
+    "capacity": "At least five campsites.",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Popular High Divide lake camp."
+   },
+   {
+    "name": "Queets Basin",
+    "elev_ft": 3372,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "Open, flat ground with water on the Queets side of Dodwell-Rixon Pass, which sets up the snowfinger descent for the next morning.",
+    "water": "Lakes and streams in the basin.",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "The height is the map figure for the basin; tent spots by the lake just west of the pass sit higher."
+   },
+   {
+    "name": "Low Divide",
+    "elev_ft": 3602,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "Trail camp at the pass between the Elwha and Quinault, the first built sites after the snowfinger and brush. The walk out from here is long.",
+    "water": "Treat all water.",
+    "capacity": "Three sites near the ranger cabin and two more about a quarter mile on.",
+    "permit": "An Olympic National Park wilderness permit and bear canister are needed.",
+    "notes": "Hanging food is not allowed."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "Day 5 shows a 5 mile exit, but Low Divide is about 16 trail miles from the North Fork Quinault trailhead, so the last day is far longer or needs another night on the river.",
+  "sources": [
+   "http://cwillett.imathas.com/local/bailey/index.html",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8025245",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1197446",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1133609",
+   "https://www.summitpost.org/mount-carrie/154767",
+   "https://topoquest.com/place-detail.php?id=1524760",
+   "https://www.nps.gov/olym/planyourvisit/north-for-quinault.htm"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "Queets Basin camp height is not the camp"
+ },
+ {
+  "id": "wa_mount_pulitzer_standard",
+  "camps": [
+   {
+    "name": "Ferry Basin",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Lakes and meadow under Mount Ferry, close enough to scramble Pulitzer early and still move on south the same day."
+   },
+   {
+    "name": "Heart Lake",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "The last comfortable camp on trail, with several sites and lake water, placed for an early start along the High Divide."
+   },
+   {
+    "name": "Upper Ferry Basin camp",
+    "nights": [],
+    "role": "route",
+    "why": "Higher lakeside ground in the same basin, a little nearer the col below Pulitzer for a shorter summit morning."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Queets Basin",
+    "elev_ft": 3372,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "Open, flat ground with water on the Queets side of Dodwell-Rixon Pass, leaving the snowfinger descent fresh for the morning.",
+    "water": "Lakes and streams in the basin.",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "The height is the map figure for the basin; tent spots by the lake just west of the pass sit higher."
+   },
+   {
+    "name": "Hayes River",
+    "elev_ft": 1692,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "Flat riverside camp on the Elwha trail once the basin brush is behind you, leaving a long but easy last walk to Whiskey Bend.",
+    "water": "River water; treat it.",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Beside the old guard station."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": null,
+  "sources": [
+   "http://cwillett.imathas.com/local/bailey/index.html",
+   "https://backcountrypost.com/threads/the-bailey-range-traverse-an-8-day-olympic-national-park-epic.9395",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8025245",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1197446",
+   "https://topoquest.com/place-detail.php?id=1524760",
+   "https://topoquest.com/place-detail.php?id=1520624"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "Queets Basin camp height is not the camp"
+ },
+ {
+  "id": "wa_mount_queets_south",
+  "camps": [
+   {
+    "name": "Elwha Basin, Queets Basin and the upper cross-country bivy zones",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "Camp by the river in Elwha Basin, below the snowfinger. You leave the tent up and go to Dodwell-Rixon Pass and the summit with a light pack."
+   },
+   {
+    "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+    "nights": [],
+    "role": "route",
+    "why": "An easier first or last stop if the road walk or a late start cuts the day short; it makes the next day longer."
+   },
+   {
+    "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+    "nights": [
+     1,
+     4
+    ],
+    "role": "main",
+    "why": "Level riverside camps that split the long valley walk, used going in and again on the way out."
+   },
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "nights": [],
+    "role": "route",
+    "why": "Strong walkers can push here on day one, or stop here for a built camp at the cost of a longer summit day."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": null,
+  "sources": [
+   "https://www.nwhikers.net/forums/viewtopic.php?p=748934",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1133609",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8001351",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=658639",
+   "https://www.countryhighpoints.com/most-remote-point-in-washington/"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "no Queets party at the camp"
+ },
+ {
+  "id": "wa_mount_seattle_south",
+  "camps": [
+   {
+    "name": "Low Divide — the pass camp for Mount Seattle and Mount Christie",
+    "nights": [],
+    "role": "route",
+    "why": "Built sites at the pass save the carry up to the meadows, but add distance and climbing to summit day."
+   },
+   {
+    "name": "Seattle Meadows",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "A knoll by a small pond high in Seattle Creek basin. The scramble starts from the tent, so summit day is short and light."
+   },
+   {
+    "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+    "nights": [],
+    "role": "route",
+    "why": "Far down the Elwha side of Low Divide; only for parties coming from or leaving toward Whiskey Bend."
+   },
+   {
+    "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+    "nights": [],
+    "role": "route",
+    "why": "Elwha-side valley camps, used only if you approach Low Divide from Whiskey Bend instead of the Quinault."
+   },
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "nights": [],
+    "role": "route",
+    "why": "Elwha-side camp below Low Divide, useful only to parties crossing the divide from that valley."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Halfway House Camp",
+    "elev_ft": 790,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     4
+    ],
+    "why": "An easy riverside stop about five miles up the North Fork, before the big ford and climb; handy again on the way out.",
+    "water": "River or side streams; treat it.",
+    "capacity": "Two sites beside the trail.",
+    "permit": "An Olympic National Park wilderness permit and bear canister are needed.",
+    "notes": "Elip Creek, about a mile and a half farther, is the other river camp."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": "Low Divide is filed as main, but this plan sleeps nights 2 and 3 at Seattle Meadows, so Low Divide is now an alternative.",
+  "sources": [
+   "https://trailcatjim.com/skyline-trail-loop-three-lakes-low-divide-mt-seattle/",
+   "https://mountainmadness.com/blog/olympic-traverse-a-wild-and-wooly-adventure-in-pure-wilderness",
+   "https://www.summitpost.org/christie-noyes-meany-seattle-martins-lakes/652442",
+   "https://topoquest.com/place-detail.php?id=1529917",
+   "https://www.nps.gov/olym/planyourvisit/north-for-quinault.htm"
+  ]
+ },
+ {
+  "id": "wa_inner_constance_northwest_buttress",
+  "camps": [
+   {
+    "name": "Home Lake, below Constance Pass — inside the park, and reached from the north",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "The established lake camp on this side. For a closer start, some parties carry on past the lake and sleep among big boulders on the peak’s northwest side."
+   },
+   {
+    "name": "Boulder Shelter — the last camp outside the national park",
+    "nights": [],
+    "role": "route",
+    "why": "Needs no park booking and shortens the first day, but leaves about three more miles to cover before you can start climbing."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://www.mountainproject.com/route/122778214/seans-routesecond-wind",
+   "https://www.mountainproject.com/area/122778097/inner-constance"
+  ]
+ },
+ {
+  "id": "wa_inner_constance_seans_route",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Home Lake",
+    "elev_ft": 5314,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "The lake camp below Constance Pass, with the face in view. For a closer start, some parties sleep among big boulders on the peak’s northwest side, past the lake.",
+    "water": "",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Reached from the Upper Dungeness trailhead."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": "The first-ascent description bases at the boulders northwest of the summit, while this plan sleeps at Home Lake.",
+  "sources": [
+   "https://www.mountainproject.com/route/122778214/seans-routesecond-wind",
+   "https://www.mountainproject.com/area/122778097/inner-constance",
+   "https://topoquest.com/place-detail.php?id=1520876"
+  ]
+ },
+ {
+  "id": "wa_mount_fricaba_standard",
+  "camps": [
+   {
+    "name": "Home Lake",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "The camp on the Dungeness side, a short climb under Constance Pass, though the summit day over into Deception Basin is long."
+   },
+   {
+    "name": "Camp Handy",
+    "nights": [],
+    "role": "route",
+    "why": "Low, sheltered camp a few miles in, for a late start or a broken walk out; too far back for summit day."
+   },
+   {
+    "name": "Boulder Shelter",
+    "nights": [],
+    "role": "route",
+    "why": "Shorter first day than Home Lake and no park booking, at the cost of extra miles and climbing before you reach the pass."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The camps found for Fricaba are in Royal Basin or Deception Basin; no party was found climbing it from Home Lake.",
+  "sources": [
+   "https://www.summitpost.org/mount-fricaba/226787",
+   "https://trailcatjim.com/gunsight-pass-loop-mt-clark-via-corkscrew-route/",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8006945"
+  ]
+ },
+ {
+  "id": "wa_mount_cruiser_nw_face_corner",
+  "camps": [
+   {
+    "name": "Flapjack Lakes — the base camp for the whole Sawtooth Ridge",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "Water and set sites about a mile and a half below the divide. Most parties stay both nights and climb to Needle Pass with light packs."
+   },
+   {
+    "name": "Black and White Lakes — the fallback when Flapjack is booked out",
+    "nights": [],
+    "role": "route",
+    "why": "Use it when Flapjack is full; it is off the line to Needle Pass, so the summit day gets longer."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "Day 2 moves to a primitive camp at Gladys Divide; some parties do camp there, but the accounts opened stay at Flapjack Lakes both nights and no height for the divide camp was confirmed.",
+  "sources": [
+   "https://trailcatjim.com/mt-cruiser-via-flapjack-lakes-needle-pass-beta-peak-south-corner-2023/",
+   "http://cwillett.imathas.com/local/cruiser/",
+   "https://fastestknowntime.com/route/mount-cruiser-0",
+   "https://www.summitpost.org/mt-cruiser-south-corner/553495"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 2 differs from the plan; camp from parties on another route"
+ }
+]
