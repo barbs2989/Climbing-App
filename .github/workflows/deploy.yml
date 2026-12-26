@@ -154,6 +154,15 @@ jobs:
           else
             echo "no offline state files in the cache yet — the app will use the live database path"
           fi
+      # The website's area pages: one ready-made HTML page per climbing area, plus the sitemap, built
+      # from the same offline state files (no database). Inside the app an area has no address and the
+      # app opens on a sign-in screen, so without these no search engine can read an area description.
+      # A failure here must not stop the app from publishing: the pages are an addition to the site.
+      - name: Build the area pages and the sitemap
+        if: steps.tip_early.outputs.current == 'true'
+        run: |
+          node scripts/build-area-pages.mjs --snap state-snapshots --out dist || echo "::warning::area pages were not built; the app publishes without them"
+          echo "site size: $(du -sh dist | cut -f1)"
       # Source maps (vite.config.js builds them HIDDEN). They leave dist/ before Pages sees it, so the
       # site ships exactly what it did, and are kept as an artifact named for the build's entry script
       # — the `build` app_errors stores — for 90 days, app_errors' own retention. `npm run errors:read`

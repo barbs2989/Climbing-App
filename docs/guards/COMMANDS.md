@@ -161,6 +161,7 @@ npm run check:area-name-embed # an areas() embed missing `name` prints "undefine
 npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a crag (in build)
 npm run check:area-edit-fields # the seven editable AREA fields are ONE list — constraint, applier, editor and page agree (in build)
 npm run check:area-page-honest # the area page prints only STORED facts, its chart headline is the sum of its bars, and it drives there ONCE (in build)
+npm run check:area-pages # the website's ready-made area pages: a described area gets its own title, description, address and breadcrumbs; thin and filler-only places get none; the sitemap matches (in build)
 npm run check:crag-guide # PRINT GUIDE on a crag or wall: stored facts only, walls A to Z and climbs left to right, in your units, escaped; a failed tick read or a cut guide is SAID; the window opens before the reads (in build)
 npm run check:route-sheet # SAVE AS PDF on a climb: every section of the route page reaches the sheet, escaped, in your units; no reporter named, only PUBLIC reports printed; a failed read is SAID; the window opens before the reads (in build)
 npm run check:photo-contract # route photos keep their ordering, refusal and gating promises (in build)
