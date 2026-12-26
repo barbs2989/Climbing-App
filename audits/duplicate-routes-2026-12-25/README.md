@@ -17,3 +17,6 @@ Result: 2,103 climbs merged (Austera and 14 other peak pairs among them) and 96 
 `scripts/oneoff/after-renamed-merges.mjs` carried the old names, unknown first ascents and list tags. The `"grade": "keep"`
 and `"base": "longer"` notes in `plan-*.json` were NOT followed: the higher grade stays (standing rule), and the longer
 text was mostly old filler.
+- `old-names-left-out.json`: 330 real old names the merges had left off *Also called* (offensive ones on purpose, others by
+  oversight), added by `scripts/oneoff/carry-left-out-names.mjs`. Owner: "i dont care about it being offensive". Only labels
+  ("Unknown 5.8", "Left") and respellings are not carried.
