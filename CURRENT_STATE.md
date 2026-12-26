@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Crews › Mine’s top wears Home’s look (2026-12-26)**: the contour band behind the figures and the Mine · Find switch on a phone, and figures (crews, next climb, past) in place of the sentence; owner picked look B. The figures row is one component now, `PageFigures`, shared with the Logbook. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **The Logbook’s top wears Home’s look (2026-12-26)**: the contour band behind the top of the page on a phone, and three figures (objectives, climbed, lists) in place of the sentence; owner picked look C of the more-branding mock-up. Detail in docs/features/logbook-crews-home.md.
 - **Safety desk: saved replies, a spot-check of the AI on closed reports, j / k keys (2026-12-26)**: one tap fills what a suspended or banned climber is shown; Closed says where the AI's suggestion differed from what was done. → [route-quality-control.md](docs/features/route-quality-control.md)
 - **Safety reports carry an AI suggestion; the owner decides (0693, 2026-12-26)**: a summary, the rule it thinks applies and what it would do, beside each open report. Reported text only, no names or images, no tools; a report that may concern a child or sexual content is never sent. Privacy Policy updated (version 2026-12-26). → [route-quality-control.md](docs/features/route-quality-control.md)
