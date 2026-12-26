@@ -298,6 +298,15 @@ let V;   // A's vouch for B
   check(!s.fn && !s.table && s.count === 0 && reword.error && climbs.length === 0,
     "blocked by its receiver: the vouch does not show or count, its voucher cannot reword it, and they share no climb to vouch from",
     `under a block: ${JSON.stringify(s)}, reword ${reword.error ? "refused" : "WROTE"}, shared climbs ${climbs.length}`);
+  // 0691: the block refuses the voucher's WORDS, not every write to the row. Hiding it, a team hold and the log's
+  // ON DELETE SET NULL are updates of the vouch too, and 0669's guard refused them all while the block stood.
+  const hideIt = await as("authenticated", B, `select set_vouch_hidden($1, true) as r`, [V]);
+  const showIt = await as("authenticated", B, `select set_vouch_hidden($1, false) as r`, [V]);
+  let held = null; try { await db.query(`update vouches set moderation = 'held' where id = $1`, [V]); await db.query(`update vouches set moderation = 'visible' where id = $1`, [V]); } catch (e) { held = e.message; }
+  let cleared = null; try { await db.exec(`begin`); await db.query(`update vouches set log_id = null, trip_crew = null, trip_date = null where id = $1`, [V]); await db.exec(`rollback`); } catch (e) { cleared = e.message; await db.exec(`rollback`).catch(() => {}); }
+  check(!hideIt.error && !showIt.error && !held && !cleared,
+    "under a block the vouch can still be hidden by its receiver, held by the team, and lose its climb when the log is deleted",
+    `hide ${hideIt.error || "ok"}, show ${showIt.error || "ok"}, team hold ${held || "ok"}, climb cleared ${cleared || "ok"}`);
   await db.exec(`delete from blocked_users`);
   await as("authenticated", A, `insert into blocked_users (blocker, blocked) values ($1, $2)`, [A, B]);
   const s2 = await shown(V, B);
