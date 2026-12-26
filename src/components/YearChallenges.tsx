@@ -123,7 +123,7 @@ function buildRows({ mine, logs, condReports, givenVouches, routeById }: YearCha
     community("snowflake", [5, 10, 25], routesOf(inYear.filter(l => l.text || (l.condTags && l.condTags.length)).concat((condReports || []).filter(l => String(l.date || "").slice(0, 4) === yr))), t => "Log conditions on " + t + " routes", C.teal),
     community("doc", [5, 10, 25], routesOf(inYear.filter(l => String(l.text || "").trim())), t => "Write a trip report on " + t + " climbs", C.teal),
     community("camera", [5, 10, 25], routesOf(inYear.filter(l => Array.isArray(l.photos) && l.photos.length > 0)), t => "Add photos to " + t + " climbs", C.teal),
-    givenVouches != null && community("partners", [5, 10, 25], givenVouches.filter(v => String((v as { date?: string | null } | null)?.date || "").slice(0, 4) === yr).length, t => "Vouch for " + t + " partners", C.green),
+    givenVouches != null && community("partners", [5, 10, 25], /* a vouch that is not showing (its climb is gone, or the team removed or holds it) is not one given, as the profile counts them (vouch audit, 2026-12-25) */ givenVouches.filter(v => { const g = v as { date?: string | null; needsClimb?: boolean; removed?: boolean; held?: boolean } | null; return !!g && !g.needsClimb && !g.removed && !g.held && String(g.date || "").slice(0, 4) === yr; }).length, t => "Vouch for " + t + " partners", C.green),
   );
   return rows.filter((r): r is ChallengeRow => !!r);
 }
