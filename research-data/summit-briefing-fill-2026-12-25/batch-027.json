@@ -1,0 +1,200 @@
+{
+ "co_kelso_ridge": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 5.43
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.43,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr4",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.75 miles round trip, so 3.375 mi one way = 5.43 km"
+     },
+     {
+      "url": "https://www.cmc.org/@@resolveuid/7476f2e3fc414add8013c37142f7f61a",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.5 miles round trip, so 3.25 mi one way = 5.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr4",
+    "https://www.cmc.org/@@resolveuid/7476f2e3fc414add8013c37142f7f61a"
+   ],
+   "confidence": "high",
+   "notes": "Grays Peak trailhead (14ers). The Outbound lists a shorter 5.79 mi out-and-back (user listing, not used)."
+  }
+ },
+ "co_torrey_s_peak_dead_dog_couloir": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 4.83
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.83,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr7",
+      "retrieved_at": "2026-12-25",
+      "fact": "6 miles round trip, so 3 mi one way = 4.83 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr7"
+   ],
+   "confidence": "medium",
+   "notes": "Grays Peak trailhead. CMC page lists 6.5 mi without saying one way or round trip, so not used."
+  }
+ },
+ "co_torrey_s_peak_north_face_aka_tuning_fork": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 8.45
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.45,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr9",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.5 miles round trip from I-70 parking, so 5.25 mi one way = 8.45 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr9"
+   ],
+   "confidence": "low",
+   "notes": "14ers starts at I-70 parking (matches the 4,500 ft gain already on the route) or Grizzly Gulch (3 mi round trip); our approach text names the Grays Peak trailhead. Held for review.",
+   "doubtful": [
+    "dist_km"
+   ]
+  }
+ },
+ "co_torreys_peak_south_slopes": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "dist_km": 6.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=torr2",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.75 miles round trip, so 3.875 mi one way = 6.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=torr2"
+   ],
+   "confidence": "high",
+   "notes": "Grays Peak trailhead."
+  }
+ },
+ "ny_eagle_slide": {
+  "area": "ny_giant_mountain",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/eagle-slide-on-giant-mountain/346654",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet total vertical, Roaring Brook trailhead, up Eagle Slide, down Roaring Brook Trail"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/giant-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roaring Brook Trail: 3,375 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/eagle-slide-on-giant-mountain/346654",
+    "https://www.lakeplacid.com/hiking/giant-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Roaring Brook trailhead. Second figure is the trail route from the same trailhead to the same summit. dist_km left out: Mountain Project gives only separate legs (about 2 mi trail, about 1 mi bushwhack); SummitPost 6.5 mi is a loop."
+  }
+ },
+ "ny_bottle_slide": {
+  "area": "ny_giant_mountain",
+  "set": {
+   "gain_ft": 3375
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3375,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/giant-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roaring Brook Trail: 3,375 feet elevation gain"
+     },
+     {
+      "url": "https://www.adirondackhub.com/story/2014/05/hiking-giant-mountains-bottle-slide",
+      "retrieved_at": "2026-12-25",
+      "fact": "Bottle Slide day hike of Giant starts at the Roaring Brook trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.lakeplacid.com/hiking/giant-mountain",
+    "https://www.adirondackhub.com/story/2014/05/hiking-giant-mountains-bottle-slide"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Roaring Brook Trail figure to the same summit; the second page only establishes the shared trailhead. dist_km left out: no published car-to-base or summit distance."
+  }
+ },
+ "_skipped": {
+  "co_torrey_s_peak_south_paw_couloir": "No page found giving distance or gain for South Paw.",
+  "nh_lincoln_s_pinnacle_s_via_guy_s_slide": "Mountain Project gives the approach from Lafayette Place but no distance or total gain.",
+  "nh_mt_lincoln_2_falling_water": "No page found with walk-in distance or gain for this ice pitch.",
+  "nh_mt_lincoln_2_lincoln_s_throat": "Mountain Project and SummitPost give no total distance or gain.",
+  "nh_mt_lincoln_2_mixed_idiot": "No page found with walk-in distance or gain.",
+  "ny_bottleneck": "Mountain Project gives no distance or gain and does not state the start trailhead.",
+  "ny_east_face_cirque_several_routes_for_the_explorer": "Only figures found are for a multi-day traverse from New Russia; OpenBeta page returned 502."
+ }
+}

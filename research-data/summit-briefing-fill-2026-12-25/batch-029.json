@@ -1,0 +1,138 @@
+{
+  "wa_ingalls_peak_friends_in_high_places": {
+    "area": "wa_ingalls_peak",
+    "set": {
+      "gain_ft": 3500
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3500,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+          },
+          {
+            "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/126665510/friends-in-high-places",
+            "retrieved_at": "2026-12-25",
+            "fact": "follow the standard South Ridge approach"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+        "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+        "https://www.mountainproject.com/route/126665510/friends-in-high-places"
+      ],
+      "confidence": "medium",
+      "notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit; this line shares that approach. Route-to-summit finish is not described on the route page. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree."
+    }
+  },
+  "wa_ingalls_peak_ingalls_error": {
+    "area": "wa_ingalls_peak",
+    "set": {
+      "gain_ft": 3500
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3500,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+          },
+          {
+            "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/126883520/ingalls-error",
+            "retrieved_at": "2026-12-25",
+            "fact": "approach: see Friends In High Places page"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/126665510/friends-in-high-places",
+            "retrieved_at": "2026-12-25",
+            "fact": "follow the standard South Ridge approach"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+        "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+        "https://www.mountainproject.com/route/126883520/ingalls-error",
+        "https://www.mountainproject.com/route/126665510/friends-in-high-places"
+      ],
+      "confidence": "medium",
+      "notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit; this line shares that approach. Route-to-summit finish is not described on the route page. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree."
+    }
+  },
+  "wa_ingalls_peak_north_peak_southwest_face": {
+    "area": "wa_ingalls_peak",
+    "set": {
+      "gain_ft": 3500
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3500,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+          },
+          {
+            "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+          },
+          {
+            "url": "https://summitpost.org/mountain/151160",
+            "retrieved_at": "2026-12-25",
+            "fact": "North Peak Southwest Face, reached from the North Fork Teanaway road-end trailhead"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+        "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+        "https://summitpost.org/mountain/151160"
+      ],
+      "confidence": "medium",
+      "notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit (7,662 ft) from the same trailhead. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree."
+    }
+  },
+  "_skipped": {
+    "wa_goat_mountain_eastern_route": "No page found describing this line; SummitPost covers only the West and East Peak trail-side scrambles and does not state this route's start.",
+    "wa_goat_mountain_southeast_face": "No page found describing this line; SummitPost covers only the West and East Peak trail-side scrambles and does not state this route's start.",
+    "wa_goat_mountain_southeast_route": "No page found describing this line; SummitPost covers only the West and East Peak trail-side scrambles and does not state this route's start.",
+    "wa_goat_mountain_southwest_route": "No page found describing this line; SummitPost covers only the West and East Peak trail-side scrambles and does not state this route's start.",
+    "wa_little_annapurna_boola_boola_buttress": "No page found describing this line or its trailhead.",
+    "wa_little_annapurna_northeast_face": "No page found describing this line or its trailhead.",
+    "wa_little_annapurna_northwest_buttress": "No page found describing this line or its trailhead.",
+    "wa_little_annapurna_south_face": "Ingalls Creek pages give about 8 mi / 5.5+2 mi to where the trail is left, not to the base, and print no total gain."
+  }
+}

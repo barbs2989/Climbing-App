@@ -1,0 +1,149 @@
+{
+ "or_west_ridge_2": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles +/- car to summit"
+     },
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hiking Distance: 5 miles"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://mountainproject.com/area/109205346/mt-thielsen",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/109205359/west-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Mount Thielsen Trailhead on Hwy 138. Mountain Project community track shows 4.45 mi and our text says the horn is about 4.5 mi; the written figures say 5 mi."
+  }
+ },
+ "or_h_mt_thielsen_northwest_arete": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "dist_km": 8.05,
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles +/- car to summit"
+     },
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hiking Distance: 5 miles"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://mountainproject.com/area/109205346/mt-thielsen",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/116768281/northwest-arete"
+   ],
+   "confidence": "medium",
+   "notes": "Mount Thielsen Trailhead; the arete starts off the standard route just below the summit. Same 5 mi caveat as West Ridge (GPX track 4.45 mi)."
+  }
+ },
+ "or_h_mt_thielsen_east_face_aka_brainless_child_tyler_adams_memorial_rout": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/125238657/east-face-aka-brainless-child-tyler-adams-memorial-route"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the standard-route figure from the same trailhead (brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+  }
+ },
+ "or_h_mt_thielsen_western_gulch": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,800 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-thielsen/150419",
+    "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+    "https://www.mountainproject.com/route/125238267/western-gulch",
+    "https://mountainproject.com/area/109205346/mt-thielsen"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the standard-route figure from the same trailhead; no page states the gully's own distance, so dist_km left blank."
+  }
+ }
+}
