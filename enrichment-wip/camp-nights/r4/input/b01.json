@@ -1,0 +1,332 @@
+[
+ {
+  "id": "wa_bear_mountain_chilliwack_north_buttress",
+  "name": "North Buttress",
+  "discipline": "alpine",
+  "peak": "Bear Mountain",
+  "area_id": "wa_bear_mountain_chilliwack",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_chilliwack_range.wa_bear_mountain_chilliwack",
+  "trip_plan": {
+   "totalNote": "A 5-day trip from the Hannegan Pass Trailhead: two approach days to a 6,480' saddle camp, a big 10+ hour summit day on the North Buttress, and two days back out - roughly 45 miles round trip with about 12,000 ft of gain and the same loss.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Pass to Indian Creek",
+     "objective": "Reach Indian Creek Camp on the Chilliwack River Trail",
+     "miles": 14,
+     "gainFt": 2100,
+     "note": "From the Hannegan Pass Trailhead climb about 4 miles to Hannegan Pass, then drop east past Boundary Camp into the Chilliwack valley, bearing right at the park boundary onto the Chilliwack River Trail. Continue past U.S. Cabin Camp, cross the Chilliwack River by the cable car, and keep down the valley to Indian Creek Camp, about 14 miles from the car. It is the last open camp before Bear Creek, and the park allows no camping beside the trail outside its camps; U.S. Cabin, about 10 miles in, is the shorter first day."
+    },
+    {
+     "n": 2,
+     "title": "Indian Creek to the high camp",
+     "objective": "Reach the 6,480' saddle camp on Bear's NW ridge",
+     "miles": 7,
+     "gainFt": 4400,
+     "note": "Follow the Chilliwack River Trail about 2.5 more miles down-valley to the Bear Creek confluence (the camp there is closed). Ford Bear Creek and climb steep, brushy timber and then huckleberry and slide alder east to the meadows above Ruta Lake, then cross beneath Points 6592 and 6822, passing a rock rib, to the saddle camp at 6,480'. The long off-trail climb makes this the hardest approach day."
+    },
+    {
+     "n": 3,
+     "title": "Summit via the North Buttress",
+     "objective": "Climb the North Buttress and tag the 7,931' summit",
+     "miles": 3,
+     "gainFt": 2500,
+     "note": "Descend a gully from camp to the toe of the North Buttress, then climb the glacier-couloir/buttress line to the summit before reversing the descent gully back to camp. This is the long day of the trip — most of it spent on 5th-class rock with some 3rd/4th-class terrain low and high on the route."
+    },
+    {
+     "n": 4,
+     "title": "High camp to Indian Creek",
+     "objective": "Descend to the Chilliwack River Trail and camp",
+     "miles": 7,
+     "gainFt": 300,
+     "note": "Reverse the traverse to the meadows above Ruta Lake, descend the brush and timber to re-ford Bear Creek, and walk back up the Chilliwack River Trail to Indian Creek Camp (or push on to U.S. Cabin or Copper Creek Camp to shorten the last day)."
+    },
+    {
+     "n": 5,
+     "title": "Hike out over Hannegan Pass",
+     "objective": "Return to the Hannegan Pass Trailhead",
+     "miles": 14,
+     "gainFt": 2700,
+     "note": "Recross the Chilliwack River by the cable car, climb back past Boundary Camp to Hannegan Pass, and descend the last 4 miles to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Meadow basin below the northwest-ridge saddle",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The standard and effectively the only high camp for the buttress, in heather meadow a little below the notch on the northwest ridge, where scattered trees give some wind shelter and flat grassy ground. Reached by climbing roughly 3,000 ft out of the Bear Creek valley to treeline on a rough climbers' path through open forest that gives way to blueberry brush. Around nine hours from the Chilliwack Lake road on the Canadian side; the American approach over Hannegan Pass and down the Chilliwack River is far longer, on the order of seventeen miles, but is the one that keeps the permit straightforward. Expect mosquitoes."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Bear Creek Camp (Chilliwack River Trail)",
+    "elev": 2300,
+    "distMi": 17
+   },
+   {
+    "name": "NW Ridge saddle high camp (6,480')",
+    "elev": 6480,
+    "distMi": 21
+   }
+  ]
+ },
+ {
+  "id": "wa_direct_north_buttress",
+  "name": "Direct North Buttress",
+  "discipline": "alpine",
+  "peak": "Bear Mountain",
+  "area_id": "wa_bear_mountain_chilliwack",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_chilliwack_range.wa_bear_mountain_chilliwack",
+  "trip_plan": {
+   "totalNote": "Two days over Hannegan Pass and down the Chilliwack to a saddle camp near 6,480 ft, two days on the 21-pitch buttress with a bivy, and two days back out over Hannegan Pass.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Pass to Indian Creek",
+     "objective": "Camp at Indian Creek on the Chilliwack River Trail",
+     "miles": null,
+     "gainFt": null,
+     "note": "Hike over Hannegan Pass and down the Chilliwack River Trail to Indian Creek Camp, about 14 miles in and the last open camp before Bear Creek, whose own camp is closed. The park allows no camping beside the trail outside its camps; U.S. Cabin, about 10 miles in, is the shorter first day."
+    },
+    {
+     "n": 2,
+     "title": "Ford Bear Creek to the saddle camp",
+     "objective": "Reach high camp near 6,480 ft",
+     "miles": null,
+     "gainFt": null,
+     "note": "Ford Bear Creek and climb steep, brushy timber to the meadows above Ruta Lake, then traverse the divide to the high camp on the broad saddle near 6,480 ft. The two approach days cover roughly 21 miles and 6,500 ft of gain."
+    },
+    {
+     "n": 3,
+     "title": "Start the Direct North Buttress",
+     "objective": "Climb the lower buttress and bivy",
+     "miles": null,
+     "gainFt": null,
+     "note": "Drop to the glacier remnant below the wall and tie in where the toe of the buttress meets the snow. Climb the 21-pitch buttress, which has historically taken about 2.5 days with a bivy on route."
+    },
+    {
+     "n": 4,
+     "title": "Summit and descend to camp",
+     "objective": "Finish the route and return to camp",
+     "miles": null,
+     "gainFt": null,
+     "note": "Finish the buttress, leave the rack and rope near the top, and solo easy terrain to the summit. Descend snow slopes through cliff bands back to camp."
+    },
+    {
+     "n": 5,
+     "title": "Hike back toward the Chilliwack",
+     "objective": "Reach a Chilliwack River Trail camp",
+     "miles": null,
+     "gainFt": null,
+     "note": "Break camp, drop to the Bear Creek ford and start the roughly 21-mile hike back out, stopping at Indian Creek Camp or, with time in hand, U.S. Cabin or Copper Creek."
+    },
+    {
+     "n": 6,
+     "title": "Hike out over Hannegan Pass",
+     "objective": "Return to Hannegan Trailhead",
+     "miles": null,
+     "gainFt": null,
+     "note": "Finish the hike out over Hannegan Pass to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Basin below the Bear Mountain saddle",
+    "elev_ft": 6500,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The launching point for the north side of Bear Mountain, reached by leaving the Chilliwack valley trail and following a lightly marked line up the ridge toward treeline and then over into the basin. It is a long way in — most parties treat it as a second or third night rather than something reachable from the road — and the ground above the trail is faint enough that route-finding matters. accounts disagree on how usable the alternative approach from Chilliwack Lake in British Columbia is, with the cross-border stretch reported at times as heavy bushwhacking, so the length of the trail-based approach from Hannegan Pass is the price of certainty."
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev_ft": 4663,
+    "type": "camp",
+    "role": "route",
+    "notes": "The obvious staging camp for a party that drives up Ruth Creek late and wants the pass behind them early. Because it sits on the forest side of the divide, the paperwork is entirely different from everything down the far side — parking pass only, no Marblemount errand. Road conditions on FS 32 have been unreliable in recent seasons and access has at times stopped short of the trailhead, so confirm before committing to a long drive. The 2022 Chilliwack Complex closures were written to include trails and camps entering the park from this trailhead, which can leave the camp reachable while the country beyond the pass is not."
+   },
+   {
+    "name": "Boundary Camp",
+    "elev_ft": 4400,
+    "type": "camp",
+    "role": "route",
+    "notes": "Boundary sits just over Hannegan Pass at the line where Forest Service ground becomes national park, which is exactly why it trips people up: you park under a Northwest Forest Pass and then sleep under an NPS permit. With only three sites it books out on summer weekends, and a party arriving without a reservation has no legal fallback nearby. It is the natural first night for anything heading down the Chilliwack or up onto Copper Ridge. The 2021 and 2022 fires closed camps and trails on this side of the pass for long stretches, so check the park's current closure page rather than assuming a reservation implies open ground."
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "route",
+    "notes": "A deep-forest valley camp rather than a climbing bivy, and its value is positional — it is roughly where a party bound for Bear Mountain or the peaks further up the drainage stops before leaving the trail. The lack of a food locker is worth planning around, because the neighbouring camps have them and it is easy to assume continuity. Old-growth valley bottom means it stays cool and damp, so expect wet gear in the morning. The Chilliwack River Trail was closed for a time after the 2021 and 2022 fires, so confirm its status before a trip is built around it."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev": 2608,
+    "distMi": null
+   },
+   {
+    "name": "Boundary Camp",
+    "elev": 4400,
+    "distMi": 5.1
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev": 4663,
+    "distMi": 4.1
+   }
+  ]
+ },
+ {
+  "id": "wa_castle_in_the_sky",
+  "name": "Castle in the Sky",
+  "discipline": "alpine",
+  "peak": "Whatcom Peak",
+  "area_id": "wa_whatcom_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_whatcom_peak",
+  "trip_plan": {
+   "totalNote": "Hike from Hannegan Trailhead to a bivy on Easy Peak, cross the Imperfect Impasse to Perfect Pass, climb the 12-pitch route and return to the bivy on day two, then hike out on day three.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Trailhead to Easy Peak bivy",
+     "objective": "Reach the Easy Peak bivy",
+     "miles": null,
+     "gainFt": null,
+     "note": "Hike up the Hannegan Pass Trail, drop to the Chilliwack River, and climb Easy Ridge to a bivy on Easy Peak."
+    },
+    {
+     "n": 2,
+     "title": "Cross the Impasse, climb the route, return to the bivy",
+     "objective": "Climb Castle in the Sky and get back to the Easy Peak bivy",
+     "miles": null,
+     "gainFt": null,
+     "note": "Follow Easy Ridge across the Imperfect Impasse to the Perfect Pass area, then cross or skirt the Challenger Glacier to the base of the south buttress. Leave the bivy set up and go light. It is a long day of 12 pitches plus about 1,000 ft of scrambling, and the descent is by snow and 3rd-class scrambling on the south side rather than rappelling the route, then back along Easy Ridge to the bivy. A party that carries its camp to Perfect Pass on day one starts about 45 minutes from the climb."
+    },
+    {
+     "n": 3,
+     "title": "Descend and hike out",
+     "objective": "Return to Hannegan Trailhead",
+     "miles": null,
+     "gainFt": null,
+     "note": "Pack up the bivy, descend Easy Ridge and hike all the way back out to Hannegan Trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [
+   {
+    "name": "Easy Peak bivy",
+    "elev": 6623,
+    "distMi": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_barnes_scramble",
+  "name": "Elwha Basin Scramble",
+  "discipline": "mountaineering",
+  "peak": "Mount Barnes",
+  "area_id": "wa_mount_barnes",
+  "path": "usa.washington.wa_olympics.wa_olympic_np.wa_central_olympics.wa_mount_barnes",
+  "trip_plan": {
+   "totalNote": "A 6-day, roughly 55-mile off-trail Bailey Range traverse with 17,000+ ft of cumulative gain; Mount Barnes itself is only a half-day out-and-back scramble tacked onto a high camp near Bear Pass, usually paired with (or offered as an alternative to) Mount Queets, and the trip finishes with a very long exit day down the Elwha.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Sol Duc to High Divide / Cat Basin",
+     "objective": "Reach the base of the Bailey Range crest",
+     "miles": 7.5,
+     "gainFt": 4300,
+     "note": "Well-graded trail from the Sol Duc trailhead up through Deer Lake and along High Divide to a camp near Cat Basin, staged at the start of the off-trail traverse. Last easy water and maintained tread of the trip."
+    },
+    {
+     "n": 2,
+     "title": "The Catwalk to Stephen Lake",
+     "objective": "Cross the Catwalk and flank Mount Carrie",
+     "miles": 7,
+     "gainFt": 3200,
+     "note": "Off-trail route-finding begins here: the exposed 'Catwalk' traverse between Cat Peak and Mount Carrie, then sidehilling brushy meadows and gullies down to a beach camp on Stephen Lake."
+    },
+    {
+     "n": 3,
+     "title": "Stephen Lake to Ferry Basin",
+     "objective": "Push south along the Bailey Range crest",
+     "miles": 5,
+     "gainFt": 2600,
+     "note": "Climb out of the Stephen Lake basin and traverse post-glacial moraine and meadow terrain to camp in Upper Ferry Basin, with Stephen Peak an optional short side-scramble along the way."
+    },
+    {
+     "n": 4,
+     "title": "Ferry Basin to a high camp near Bear Pass",
+     "objective": "Reach the meadow camp below Mount Barnes",
+     "miles": 5,
+     "gainFt": 2400,
+     "note": "Loose scree and talus lead over a shoulder near Mount Ferry into what parties often nickname 'Junkyard Basin,' then down to a grassy meadow camp near Bear Pass — the staging point for the Barnes side-trip."
+    },
+    {
+     "n": 5,
+     "title": "Side-trip: climb Mount Barnes",
+     "objective": "Tag the Mount Barnes summit and return to camp",
+     "miles": 5.5,
+     "gainFt": 2200,
+     "note": "Stash overnight gear in the meadow and go light. Scree and lingering snow patches lead southwest of the peak, then a moderate scree slope and a boot track curl left through brief brush to the summit, with big views of Olympus, Queets, Noyes, and Seattle — often shared with swarms of flying ants in late summer."
+    },
+    {
+     "n": 6,
+     "title": "Descend the Elwha Snowfinger and out to Whiskey Bend",
+     "objective": "Exit via the Elwha Basin maze and Elwha River Trail",
+     "miles": 32,
+     "gainFt": 1000,
+     "note": "A long, punishing grind: down the largely melted-out Elwha Snowfinger gully (steep scree, slabs and an icy snow hump) into the tangled brush and stream crossings of the Elwha Basin ('the maze') to Chicago Camp, then a fast, well-graded push down the Elwha River Trail to the Whiskey Bend trailhead near Madison Falls. Tired parties often split this into two days at Hayes River instead; if the southern trail is fire-closed, exit via Dodger Point, which adds mileage and elevation change. Then walk or bike the 6.5 closed miles of Olympic Hot Springs Road from Whiskey Bend down to the Madison Falls parking."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Elwha Basin, Queets Basin and the upper cross-country bivy zones",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "This is the working base for the Elwha Basin peaks and the only sensible way to reach the Bailey Range from the south. From Chicago Camp the route into Elwha Basin is a notorious bushwhack in low snow years, then the Elwha Snowfinger leads to Dodwell-Rixon Pass at 4,763 ft and over into Queets Basin. From a basin camp, Mount Barnes, Mount Noyes and Mount Queets are all short days, Mount Meany is usually taken from Seattle Basin or over the Noyes-Meany col, and a further push west from Queets Basin puts Mount Ferry and Mount Pulitzer within reach. Season is everything: the snowfinger in good condition is fast and pleasant, and the same ground in September is loose talus and alder. There is no shelter, no toilet and no established site, so pick ground that will not be flooded and leave nothing. If your party is not comfortable making its own camp on unimproved terrain, this zone is not the right objective."
+   },
+   {
+    "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "route",
+    "notes": "The whole Elwha approach now begins with a road walk, and it is the single biggest change to planning in this valley. Vehicles stop at the Madison Falls parking area; the Olympic Hot Springs Road and then the Whiskey Bend Road are closed by a washout that has stood for years with no repair date, which puts the old Whiskey Bend trailhead about six to seven miles away on foot. The park's own figure is seven. Bicycles are allowed on the closed road and cut that leg to well under an hour each way, and most parties heading deep now ride it and stash a bike. Lillian River is around four and a half miles past Whiskey Bend and Mary's Falls a little further, so either one turns a brutal first day into a civilised one when you are carrying enough food for a week in the interior. Going higher on day one is possible but you gain nothing except a shorter second day; the elevation profile of the Elwha barely rises for the first fifteen miles."
+   },
+   {
+    "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "route",
+    "notes": "Elkhorn sits about eleven miles up the Elwha from Whiskey Bend and Hayes River about sixteen, both on level ground and both far more pleasant than Canyon Camp between them, which has been badly hit by treefall and is worth walking past. Hayes River is the camp for Mount Norton: the peak's east side rises roughly 3,200 ft straight out of the Hayes River drainage in under a mile, and the ascent is a steep off-trail slog rather than a climb. It is also the last comfortable place to sleep before the valley narrows, so parties bound for Chicago Camp and the Elwha Basin peaks routinely take it as night two. Going further the same day is a real option in long daylight but the trail past Camp Wilder deteriorates and the camps beyond are rougher. Bugs are heavy in the meadows from late June into July."
+   },
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "route",
+    "notes": "Chicago Camp is where the trail effectively ends and the cross-country begins, roughly twenty-five miles from Whiskey Bend at the confluence of the Elwha and Delabarre Creek. It is the standard last-trail-camp for Mount Barnes, Mount Meany, Mount Noyes, Mount Queets and Mount Wilder, all of which are reached by pushing on into the Elwha Basin above. The ford at the camp can be genuinely hazardous in high water and is the crux of the walk in for many parties. A short way beyond, the upper Elwha has a cave-like recess under an overhanging wall that has served as emergency shelter for generations, but it is a bolthole and not a camp. Camping here rather than in the basin costs you three miles and a couple of thousand feet on summit day; the trade is a sheltered site with running water and a defined trail underfoot, which matters more than it sounds after four days of walking."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "elev": 2195,
+    "distMi": null
+   },
+   {
+    "name": "Upper Ferry Basin / Ferry Glacial Lake",
+    "elev": 5706,
+    "distMi": 19
+   }
+  ]
+ }
+]

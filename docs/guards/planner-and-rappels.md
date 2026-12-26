@@ -1405,6 +1405,18 @@ Total trip is the sum of its tiles.
 profiles agreed on all four figures already. 906 of 939 partial profiles timed a walk Full trip time lacked. 16 of 19
 loops and traverses printed their own way-up time beside a different time to the summit. After: 0 on all three.
 
+**The PUBLISHED TIMES card was the section this guard did not read (2026-12-25, second owner note: "does trip
+profile section times add up to other trip time mentions in the other sections").** Its tiles print the stored
+`timing` hours, and `planTimes()` printed a different figure for the same leg on 422 of the 894 routes that store
+one: the descent was the longer of stored and walked (105 routes 1.0-2x+ apart), so Total trip was not the published
+total (213), and on 271 the stored summit leg is the summit day from camp or the push and descent, which the tile
+called "Summit" and "Descent". Fixed in `planTimes()` (a published leg is the leg; `check:return-leg` holds the
+three cases) and in the tile names. `audits/trip-time-mentions/published-vs-printed.mjs` measures it on the
+snapshot; what is left after the fix is the two relabelled shapes (same hours, named stretch) and routes whose
+stored legs do not add to their stored total, each researched in that audit. Research finding worth keeping: of
+the stored descents the walk model exceeded by 1.3x or more, timed reports backed the STORED figure far more often
+than the model, so do not bring the longer-of-the-two rule back without re-measuring.
+
 **What it cannot see.** Numbers written inside PROSE (an approach paragraph saying "about 2,400 ft" beside pins that
 give 2,355) are not read; that is a data audit, not a render rule. A partial profile beside a PUBLISHED approach time
 longer than the walk (29 routes) is allowed: the approach runs past the last stated waypoint. The multi-day table

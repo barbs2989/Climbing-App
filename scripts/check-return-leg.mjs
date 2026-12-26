@@ -153,7 +153,12 @@ const storedNear = legs(T({ approachTimeHrs: 3, summitTimeHrs: 5, descentTimeHrs
 const push = legs(T({ approachTimeHrs: 3, summitTimeHrs: 10, totalHrs: 13 }));
 eq("ANCHOR: the stored-leg fixtures rendered", !!stored && !!storedNear && !!push, true);
 eq("Est. summit = depart + STORED approach + STORED summit leg, not the walk model's approach", stored ? stored.summit === (6 + 3 + 5) * 60 : null, true);
-eq("a stored descent SHORTER than the 20 km walk down is replaced by the walk down", stored ? stored.down > 4 * 60 : null, true);
+/* ...UNTIL 2026-12-25. PUBLISHED TIMES prints the stored descent as its own tile, so "the longer of the two" put
+   a second, longer Descent under it in Full trip time and TRIP PROFILE on 105 routes, and a Total trip that was not
+   the published total on 213 (audits/trip-time-mentions). The stored descents the reports had shown short were
+   repaired row by row (2026-10-08) and every row still 1.3x apart was researched again in that audit, so the
+   stored descent is now printed as stored. */
+eq("a stored descent beside stored legs is the Descent as published, even when the 20 km walk down models longer", stored ? stored.down === 4 * 60 : null, true);
 eq("...and a stored descent LONGER than a 2 km walk down is kept as stored", storedNear ? storedNear.down === 4 * 60 : null, true);
 /* 94 rows store "Summit push and full descent" in summitTimeHrs (approach + summit = total, no
    descent): the summit leg is the round trip from camp, and 0.59 of it is the way up. */
@@ -229,7 +234,17 @@ const loneShort = legs(T({ approachTimeHrs: 0.5, descentTimeHrs: 0.5 }));
 const walkOnly = legs(T(null));
 eq("ANCHOR: the lone-leg fixtures rendered", !!loneNoWalk && !!loneShort && !!walkOnly, true);
 eq("a stored approach and descent with no summit leg and no walk inputs are kept: summit 8.5 hr out, 4.5 hr down", loneNoWalk ? JSON.stringify([loneNoWalk.summit, loneNoWalk.down]) : null, JSON.stringify([(6 + 8.5) * 60, 4.5 * 60]));
-eq("...and lone stored legs SHORTER than the walk model leave the walk unchanged (a floor never shortens)", loneShort && walkOnly ? JSON.stringify([loneShort.summit, loneShort.down]) === JSON.stringify([walkOnly.summit, walkOnly.down]) : null, true);
+/* ...ON A WALK-UP. Before a climb of its own a lone stored approach is the walk to the BASE and a lone stored
+   descent the way down from the top, so they are the legs as published (2026-12-25, audits/trip-time-mentions). */
+const lonePitched = legs(T({ approachTimeHrs: 1.5, descentTimeHrs: 2 }, { pitches: 8, grade: "5.8" }));
+const walkPitched = legs(T(null, { pitches: 8, grade: "5.8" }));
+eq("ANCHOR: the pitched lone-leg fixtures rendered, and the walk model alone is longer than the lone legs", !!lonePitched && !!walkPitched && walkPitched.down > 2 * 60, true);
+eq("before a climb of its own, a lone stored descent is the Descent and a lone stored approach the Approach", lonePitched && walkPitched ? JSON.stringify([lonePitched.down, walkPitched.summit - lonePitched.summit > 0]) : null, JSON.stringify([2 * 60, true]));
+/* A walk-up that stores the way up, the way down AND a total that is their sum stores the whole day (Mount Si:
+   2 up, 1.5 down, 3.5 car to car), so the pair is printed as published. */
+const lonePair = legs(T({ approachTimeHrs: 2, descentTimeHrs: 1.5, totalHrs: 3.5 }));
+eq("a walk-up storing the way up, the way down and their sum as the total prints the pair as published", lonePair ? JSON.stringify([lonePair.summit, lonePair.down]) : null, JSON.stringify([(6 + 2) * 60, 1.5 * 60]));
+eq("...and lone stored legs SHORTER than the walk model leave the walk unchanged on a walk-up (a floor never shortens)", loneShort && walkOnly ? JSON.stringify([loneShort.summit, loneShort.down]) === JSON.stringify([walkOnly.summit, walkOnly.down]) : null, true);
 /* A stored approach is not a hole: with no distance or gain on file the Approach tile states the
    stored leg as a value, not a floor, and the lower-bound note stays away when both legs are stored. */
 const noWalkHtml = text(render(route({ distKm: null, timing: { approachTimeHrs: 3, summitTimeHrs: 5, descentTimeHrs: 2, totalHrs: 10 } })));
@@ -448,5 +463,5 @@ if (ran < FLOOR) {
 
 console.log(fail
   ? `\ncheck:return-leg: ${fail} FAILURE(S)`
-  : `\ncheck:return-leg: ok — the walk is split at the summit, stored legs win and the descent is the longer of stored and walked, every route walks out, and each red label names the day it lands on (${ran} assertions).`);
+  : `\ncheck:return-leg: ok — the walk is split at the summit, stored legs win and a stored descent prints as stored, every route walks out, and each red label names the day it lands on (${ran} assertions).`);
 process.exit(fail ? 1 : 0);
