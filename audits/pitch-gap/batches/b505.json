@@ -1,0 +1,681 @@
+{
+ "ny_the_ravines_buttermilk_falls": {
+  "area": "ny_the_ravines",
+  "set": {
+   "rappels": "Rappel from trees back down to the packs.",
+   "descent_text": "Rappel off the trees to return to your packs."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105924612"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105924612": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_the_ravines_buttermilk_falls.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text. Review: tightened rappel line."
+  }
+ },
+ "az_coatimundi_whiteout": {
+  "area": "az_middle_section",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Climb a slab for roughly 50 feet, then take a flake that becomes a left-facing corner. The hanging belay is around 120 feet up."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Offwidth and corner climbing, both steep, lead to a second hanging belay."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 6,
+    "notes": "A short, easy lead to the next belay."
+   },
+   {
+    "pitch": "4",
+    "crux": true,
+    "notes": "The crux lead. Angle rightward under the Great Roof and follow its crack leftward, jamming with feet smeared, to turn the lip. Stop as soon as you can afterwards to limit rope drag, at a very exposed belay."
+   },
+   {
+    "pitch": "5",
+    "notes": "Scramble up an easy gully and over one more small roof to finish by the triangular boulder. Linking into Candyland is an alternate finish that keeps the grade to 5.9+."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Get down by way of the Coke Bottle."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105863271"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105863271": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_coatimundi_whiteout.txt"
+   },
+   "changed": "Five leads numbered from running prose, plus a descent line. No rappels line: method of the descent not stated.",
+   "pitch_count_found": 5
+  }
+ },
+ "az_modern_day_warrior": {
+  "area": "az_table_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "1 bolt",
+    "notes": "An easy, weedy wall serves as the approach lead, ending at a bolt just left of where the S-shaped crack begins."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 44,
+    "anchor": "bolted belay",
+    "notes": "Follow the crack up to a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 52,
+    "bolts": 4,
+    "anchor": "bolted belay",
+    "notes": "Stay with the main crack system past an old bail bolt, then exit right through a roof, passing 4 bolts to the anchor. Ledges partway up can be used to split the lead."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 34,
+    "bolts": 1,
+    "notes": "Climb cracks and through a small roof, passing a bolt on the way to the belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8+",
+    "lengthM": 47,
+    "bolts": 2,
+    "notes": "Flakes lead out onto the face, past 2 bolts and back into the crack. The belay is where the route ends."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Hike to the climber's left to the original descent gully: 2 single-rope rappels and a downclimb, or 4 rappels when snowy or wet.",
+   "descent_text": "From the top, hike to the climber's left to reach the original descent gully. Get down it with 2 single-rope rappels and some downclimbing, or make 4 single-rope rappels when there is snow or the rock is wet."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106840925"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106840925": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_modern_day_warrior.txt"
+   },
+   "changed": "Five pitches and both descent lines. Review: descent lines reworded to match the text.",
+   "pitch_count_found": 5
+  }
+ },
+ "az_welcome_to_the_machine": {
+  "area": "az_end_pinnacle",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "anchor": "2 bolts",
+    "notes": "Climb straight up the rounded, bolted arete covered in chickenheads, with some blank slab sections. Each pitch ends at bolts with large rappel hangers, the second in an alcove where Endgame meets the route. The two can be linked."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "notes": "The crux pitch, tightly bolted so a fall is of little consequence. It is rated 5.10c/d, though facing out and to the right is said to bring it down to about 5.10a/b."
+   },
+   {
+    "pitch": "4",
+    "notes": "The angle starts to ease. Bring small to medium cams to cut down the runouts. Higher than the point where Endgame splits off rightward, the line passes over a bulge in the pinnacle and rejoins it at the large ledge where the south face routes come together."
+   },
+   {
+    "pitch": "5",
+    "notes": "From that ledge, pick whichever final pitch you like to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105901913"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105901913": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_welcome_to_the_machine.txt"
+   },
+   "changed": "Pitches 1-2 kept together; 3 and 4 per the text; pitch 5 is only a choice of finish. No descent information. Review: removed rope lengths for linking.",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_beckey_route": {
+  "area": "ca_el_segundo_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A very long, rope-stretching lead. Start up a dirty dihedral to a ledge, push through some brush, then climb a right-leaning layback and offwidth and pull a small, fairly stiff roof. Belay at a tree with a sling, using a flake as the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Trend rightward onto an arete that offers solid jams and protection, make a wild layback move through a roof and carry on roughly 30 feet. Build the anchor from .75 to 1 inch cams in an upright crack slightly higher on the right. Avoid belaying at the flake below, and resist drifting leftward, as the route heads directly upward."
+   },
+   {
+    "pitch": "3",
+    "notes": "An intermittent crack with some runout gives fun, technical climbing. Pass a fixed piton and a few further moves bring you leftward to the bolts."
+   },
+   {
+    "pitch": "4",
+    "notes": "Head straight up the fins; the bolts are hard to spot from below. Belay with 2 to 3 inch pieces at the foot of a large crack, from which fourth-class terrain leads to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk down over sand and brush to the southern notch and contour under the buttress.",
+   "descent_text": "Pick a way down through ledges covered in sand and then brushy ground, heading for the southern notch, and follow the base of El Segundo Buttress back to your packs. Do this while there is still daylight."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106477993"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106477993": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_beckey_route.txt"
+   },
+   "changed": "Four numbered pitches; the fourth-class finish is mentioned in pitch 4. Descent lines added.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored count 5; text numbers 4 pitches plus fourth class to the top."
+  }
+ },
+ "ca_schools_out": {
+  "area": "ca_tuttle_obelisk",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 61,
+    "notes": "Just rightward of where Rowell-Jones begins, follow a ramp slanting right until a large corner rises above. A harder direct variation, 5.10+, uses a corner with paired cracks, found around the corner from the ramp on its right."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "Two crack pitches up the enormous dihedral, ending on a very large ledge."
+   },
+   {
+    "pitch": "4",
+    "notes": "Of the three options above the ledge, take the right-hand one, a curving crack shaped like a quarter moon. Above it the line joins the original route."
+   },
+   {
+    "pitch": "5",
+    "notes": "A splitter leads directly to the summit block, where a wild hand traverse under the block brings you to its far side. The last 20 feet up a chimney, with an exposed step across a gap to the tiny summit, have no protection and no anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the ledge just under the summit, go 50 to 100 feet west to a rappel sling around a chockstone. Make one 30 m rappel north into the gully and follow its easy ground around to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111312173"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111312173": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_schools_out.txt"
+   },
+   "changed": "Pitches taken from the prose account (ramp, two corner pitches, curving crack, original final pitch); descent text added. Rappels already filled.",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_southeast_buttress_2": {
+  "area": "ca_southeast_slopes",
+  "set": {
+   "rappels": "None. Downclimb the summit chute, then follow third-class ground to the base of Eichorn Pinnacle and the trail back to the notch."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105835705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105835705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_southeast_buttress_2.txt"
+   },
+   "changed": "Rappels line only; no per-pitch text. Descent text already filled."
+  }
+ },
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_road": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short, easy mixed step that leads out onto snow in the gully."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3",
+    "notes": "Good ice gives way to a thin strip tucked into a corner; getting into it is delicate. A small ledge just inside the corner serves as a belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Mellow terrain mixing ice with rock. Stop once a rope is no longer needed, then scramble about 250 feet to reach the upper gully."
+   },
+   {
+    "pitch": "4",
+    "notes": "First lead in the upper gully, with a comfortable stance off the ice on its right."
+   },
+   {
+    "pitch": "5",
+    "notes": "A short lead to where the ice runs out, followed by scrambling up onto the buttress crest."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Scramble to the top of the buttress, head up and left to the ridge col, drop down the far side to the road and walk back to Echo Lake."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106594570"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106594570": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_road.txt"
+   },
+   "changed": "Five leads from the prose (opening mixed step, pitch two, next pitch, two in the upper gully); rappels line added. Review: rappel line reworded; WI3 kept (text gives grade 3 ice for pitch 2).",
+   "pitch_count_found": 5
+  }
+ },
+ "mt_tears_of_a_clown": {
+  "area": "mt_tears_of_a_clown",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "cold shut eye bolts",
+    "notes": "A 5.9 opening, which is optional, climbs the steep bolted face straight from the river bank, balancing on flakes to reach the slab, then runs it out between cold shuts. Pass the first anchors and continue to the next set about 90 feet further. To avoid that start, walk rightward below the wall and ascend a gully that leads onto the ramp."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "anchor": "1 cold shut",
+    "notes": "Traverse beneath the roof to a lone cold shut under two roofs and belay on the easy ground."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb through both roofs, or skirt them if you want nothing above 5.7. Taken directly, the upper one feels nearer 5.9+, with a heady sloping mantle above the bolt."
+   },
+   {
+    "pitch": "4-5",
+    "notes": "Two more pitches of fairly consistent, easy slab with 15 to 20 feet between bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off up and right from the last anchor and follow a gully down to the base.",
+   "descent_text": "From the final anchor, walk off up and to the right, then follow a gully down to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112857487"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112857487": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_tears_of_a_clown.txt"
+   },
+   "changed": "Leads numbered from the prose, last two kept together; walk-off lines added. No rappel line for the two-rope option.",
+   "pitch_count_found": 5
+  }
+ },
+ "nc_grand_funk_railroad": {
+  "area": "nc_stone_mountain_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Good edges and smearing lead up to the first bolt, which sits by a bowl. Make a long rightward slab traverse to the dikes and follow them past a second bolt to the belay. Going straight up past the first bolt instead is an optional 5.10 R/X variation."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the dike more or less past two bolts, then make a strange sideways passage through a water streak to reach a comfortable belay ledge."
+   },
+   {
+    "pitch": "3",
+    "anchor": "bolted belay",
+    "notes": "A short stretch of friction regains the dike, where horns can be slung for protection. Continue to a small ledge."
+   },
+   {
+    "pitch": "4-6",
+    "notes": "The dike leads all the way up; the last anchor sits atop big flakes. These can be simulclimbed or combined."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106311253"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106311253": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_grand_funk_railroad.txt"
+   },
+   "changed": "Pitches 1-3 and the grouped 4-6. No descent information. Review: fixed variation start and water streak wording.",
+   "pitch_count_found": 6,
+   "other_findings": "Stored count 5; text labels pitches up to 6."
+  }
+ },
+ "nc_scott_fischer_memorial": {
+  "area": "nc_north_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in a curving corner that faces right, pass a fixed pin, and gain a second corner system. A bolt leads to some hooking under a short roof; rivets take you over it and a last short section reaches the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Synapse Ramp and Slot of Delight. Heads and rivets off the belay gain the ramp, where large beaks and a single rivet get you to where the slot begins. Free and aid up the slot to a fixed belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "The Movie Screen and Navel. Rivets, circleheads and bathooks reach the foot of the Navel, then further rivets and heads exit outward to an anchor above the roof."
+   },
+   {
+    "pitch": "4",
+    "notes": "Weave up the face on many circleheads and a few rivets. Beyond two rivets, traverse a short way left and hook across a creaky flake into the Autobahn Crack. Belay with .75 to 3 inch gear where the crack turns horizontal."
+   },
+   {
+    "pitch": "5",
+    "notes": "Climb to a rivet and bathook left into a corner that faces left. Aid to the end of its crack and finish free. Splitting this lead is advised, with a belay just before the crack ends."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112356845"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112356845": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_scott_fischer_memorial.txt"
+   },
+   "changed": "Five numbered pitches. No pitch grades and no descent information. Review: removed unsupported wording in pitches 1 and 5.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored grade 5.8; text describes hard aid climbing (beaks, heads, hooks)."
+  }
+ },
+ "nv_cobre_new_normal_on_cobre": {
+  "area": "nv_cobre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "bolts": 12,
+    "anchor": "2 bolts",
+    "notes": "Climb the black water runnel past the first bolt and up smooth slab, over a step or depression, to the anchor. The full lead is more than 70 m; an intermediate station with two bolts, usable for rappelling, lets you break it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 50,
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Make a long leftward traverse, rising a little, to a wide, bolt-protected cleft leading to another rock spur. Its rounded arete leads to a little roof that you skirt leftward."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 45,
+    "bolts": 10,
+    "anchor": "2 bolts",
+    "notes": "Go over a roof and crimp up a left-trending dihedral to the long, comfortable ledge. Near the top of the corner, ignore the anchor belonging to Tenderline and continue leftward and higher, clipping further bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 50,
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "notes": "Follow the airy arete into a faint crack system to a prominent cleft with a fine belay ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 75,
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "notes": "A long, rope-stretching lead directly up a buttress with plenty of features, tracing the bolts to the anchor and register about 20 m below the true summit. The last moves are easy, so the second can move up a little if the rope runs out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Scramble a short third-class section to the rappels on the north face, then make two rappels with one 70 m rope.",
+   "descent_text": "A brief third-class scramble brings you to the rappel line on the north face. Two rappels with a single 70 m rope put you on the slope on the north side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127409268"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127409268": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_cobre_new_normal_on_cobre.txt"
+   },
+   "changed": "Five numbered pitches and descent lines. Pitch 1 length is given only as over 70 m.",
+   "pitch_count_found": 5
+  }
+ },
+ "nv_northeast_arete": {
+  "area": "nv_bridge_mountain",
+  "set": {
+   "rappels": "None. Walk down by the trail.",
+   "descent_text": "The usual way off is the hiking trail, which crosses bare rock at first and can be hard to find. Without a ride from the trailhead, expect to walk the road back to Willow Springs, a total of roughly 8 to 10 miles from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732404"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732404": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_northeast_arete.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text."
+  }
+ },
+ "ut_needles_nirvana_2": {
+  "area": "ut_needles_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8-",
+    "lengthM": 55,
+    "bolts": 12,
+    "anchor": "2 bolts",
+    "notes": "Climb firm quartzite, meeting a pale band and an enjoyable roof, then a long, varied run of edging with one more short, well-protected hard section."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 20,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Scramble over the apex of the triangular wall, downclimb to a clear arete and follow it to its end. Afterwards, scramble about 20 m of third class along the ridge to a small saddle under the White Overhang."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 8,
+    "notes": "Surmount the White Overhang, then thin face moves pass a bulge with bushes. Climb solid rock left of a faint, rotten left-facing dihedral where a gentle roof and additional bolts gain the ledge. Fixed pitons are mostly flagged with webbing. Then scramble the exposed, crumbly crest to a gully and descend right about 10 m to the last step."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 20,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Round the corner and climb the solid face right of a rotten-looking right-facing pillar, trending up and right to a belay and rappel station."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 35,
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Go up to a small ledge and steeper rock, follow the left edge briefly, then take the more compact rock over an easy roof on good holds to the flat summit and register. Linking this with pitch 4 is easy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One rappel from the summit with one 70 m rope, then scramble back to the saddle below the final Needle.",
+   "descent_text": "Rappel from the summit with a single 70 m rope and regain, by scrambling, the notch beneath the final Needle. A short downclimb there meets a trail that leads back to the gondola."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108235703"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108235703": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_needles_nirvana_2.txt"
+   },
+   "changed": "Five numbered pitches, scrambling links noted, and descent lines. Review: rappel line reworded.",
+   "pitch_count_found": 5
+  }
+ },
+ "az_dislocation_buttress": {
+  "area": "az_swamp_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Where the Swamp Slabs trail meets the wall, climb the obvious crack and chimney, which runs about 100 feet. The later pitches are all short and could be linked, at the cost of rope drag."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short traverse to the left leads to the next belay."
+   },
+   {
+    "pitch": "3-4",
+    "notes": "Go straight up, except where pitch 4 briefly goes sideways on the hands. Taking the seam on the left instead of traversing is the Dislocation Direct variation at 5.6. The final pitch is fourth class; be cautious near the finish. Belay ledges protect well, though some flakes sound suspect."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk and scramble off to the left.",
+   "descent_text": "From the top, head off to the left, walking with some scrambling."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105880614"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105880614": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_dislocation_buttress.txt"
+   },
+   "changed": "Leads from the prose, upper two kept together; walk-off lines added. Review: walk-off lines reworded.",
+   "pitch_count_found": 4
+  }
+ },
+ "bc_slhanay_godforsaken_direct": {
+  "area": "bc_slhanay",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 40,
+    "notes": "Shared with Great Game. A layback ramp trending left leads to a finger crack and traverse crux of typical Squamish style, then straight-in hand jamming."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "lengthM": 40,
+    "notes": "Traverse on finger locks and mantle into the gold corner. Technical and sustained past closely spaced bolts; where the angle eases, a last 5.10+ crux leads back into the corner, and an opening finger crack gives about 20 m of easier climbing to a good belay ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 25,
+    "notes": "Go right and up a flake to an undercling crack splitting the steep headwall. Good holds lead back left to the arete, and a final bulge with twin finger cracks ends at a small stance."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 35,
+    "notes": "A curving crack crosses the slab into the main corner; pass the intermediate anchor. Climb to the beak-shaped flake, commit rightward on exposed moves into an offset corner, and finish with a steep, juggy overhanging traverse."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124987386"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124987386": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_godforsaken_direct.txt"
+   },
+   "changed": "Four pitches as listed. No descent information. Review: removed crux flag (text mentions cruxes on several pitches).",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_central_pillar_of_easy": {
+  "area": "ca_crystal_wall_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "anchor": "2 bolts",
+    "notes": "From the foot of the pillar, clip 3 or 4 bolts (a single cam may fit) up to the anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Climb roughly 25 feet inside the huge crack with 3 to 4 inch cams, then exit directly upward, clipping two bolts, to a pair of small roofs, each of which takes cams. Pulling them is the crux; one more bolt leads to the belay."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 35,
+    "anchor": "2 bolts",
+    "notes": "Gentler climbing with a single bolt reaches Ice House Roof. Bear slightly right to a shallow part of the roof with a slab and wide crack above it, which takes cams, and continue to the anchor."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 15,
+    "bolts": 1,
+    "notes": "Angle leftward, clipping the lone bolt, to finish where a narrow dark streak ends, using the same anchor as the neighboring Ice House Roof."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One 70 m rope is enough to rappel the route. Watch the rope when pulling at the first belay; the large crack can swallow and trap it.",
+   "descent_text": "Rappel back down the route on a single 70 m rope. When pulling at the first belay, have someone on a long sling stand inside the wide fissure and grab the line before it drops in and sticks."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114469105"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114469105": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_central_pillar_of_easy.txt"
+   },
+   "changed": "Four leads from the prose and descent lines. No rappel table: no station list. Review: removed the needed-rope claim from pitch 1.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_crying_time_again": {
+  "area": "ca_northwest_face_2",
+  "set": {
+   "rappels": "None. Walk off across the summit slab and loop around.",
+   "descent_text": "Cross the summit slab on foot and circle round to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105923367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105923367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_crying_time_again.txt"
+   },
+   "changed": "Walk-off lines only; no per-pitch text."
+  }
+ },
+ "skip_reasons": {
+  "bc_left_central_main_wall_sisyphus_220": "prose leads cannot be matched to the stored 5 pitches (lower slab start is any other route); descent already filled",
+  "bc_mount_dennis_pilsner_pillar": "only pitch 1 of 5 described; no descent stated",
+  "ca_bircheff_williams": "only pitch 1 of 5 described; no descent for this route",
+  "nv_cayenne_corners": "no per-pitch text; descent not described",
+  "ut_mean_high_tide": "no per-pitch text; descent not described",
+  "nv_the_velvet_tongue": "no per-pitch table (first three pitches are another route, last not climbed); tag line only advised, so no rappel line",
+  "ut_aurora_borealis_lunar_power": "text describes a link-up of two separate routes"
+ }
+}

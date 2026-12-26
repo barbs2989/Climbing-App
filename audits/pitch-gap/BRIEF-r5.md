@@ -41,3 +41,7 @@ skips); and any route you were unsure about, in one line each.
 - A "None." line only when the text clearly says walk off or downclimb.
 - A two-rope sentence only when the DESCENT needs two ropes, not a retreat option.
 - A link-up of separate climbs, or a route numbered from a feature part-way up a wall, is a skip.
+- `crux: true` only where the text itself calls that ONE pitch the crux. No descent line that only points at another
+  route's descent. "Recommended" rope length for the climb is not a statement about the descent.
+- Whatever you are unsure about on a route you DID write goes in that entry's `review.unsure` (one sentence): the
+  reviewer reads it. Do not put it only in your reply.

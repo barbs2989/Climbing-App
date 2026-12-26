@@ -36,3 +36,14 @@ You did not write this draft. Your job is to find what is wrong with it and fix 
    check-facts flag is one you have read and can explain.
 5. Reply in under 250 words: entries kept (tables / rappel tables / set lines), entries removed and why (one line
    each), remaining check-facts flags with your explanation, and stored values the texts contradict (id: what).
+
+## Added during round 5 (binding)
+- Never state a rope length, or "a 70 m rope is needed", that the text does not state as needed for the descent
+  ("70 m recommended" for the climb is not that). If one rope's reach is not clear from the text, remove the line.
+- A two-rope sentence only when the DESCENT needs two ropes: a retreat option or a tag line merely advised is not
+  that (remove the line).
+- A "None." walk-off line when the text ALSO gives a rappel as the normal way down is wrong: remove it.
+- A link-up of separate climbs is a skip. A table built from prose is removed if any belay is the drafter's reading.
+- Look hardest at whatever the entry's own `review.changed` / `other_findings` admits to being unsure about.
+- An entry's `review.unsure` is the drafter's own doubt: settle each one against the text (fix, remove, or keep and
+  say why in `review.changed`).
