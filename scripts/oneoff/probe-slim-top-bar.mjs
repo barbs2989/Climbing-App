@@ -6,6 +6,8 @@ import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-slim-top-bar.mjs");
 const port = 5437, base = `http://127.0.0.1:${port}/Climbing-App/`, log = console.log;
 const DIR = (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/shots"; mkdirSync(DIR, { recursive: true });
 let bad = 0; const want = (ok, what) => { if (!ok) bad++; log(ok ? "ok   " : "FAIL ", what); };
