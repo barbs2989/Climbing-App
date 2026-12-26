@@ -9,6 +9,7 @@ import fs from "node:fs";
 import { validateEntry } from "../lib/research-ledger.mjs";
 const D = "research-data/summit-briefing-fill-2026-12-25";
 const KM_PER_MI = 1.609344;
+const DROPS = fs.existsSync(`${D}/drops.json`) ? JSON.parse(fs.readFileSync(`${D}/drops.json`, "utf8")) : {};
 const cache = new Map();
 async function page(url) {
   if (cache.has(url)) return cache.get(url);
@@ -22,7 +23,7 @@ async function page(url) {
   cache.set(url, text); return text;
 }
 // the figures a fact states: "3,950 ft" -> 3950; "8.0 mi round trip" -> 8, 8.0
-const figures = (fact) => [...String(fact).matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m => m[0].replace(/,/g, "")).filter(n => Number(n) >= 1 && !/^20\d\d$/.test(n) || /\./.test(n));
+const figures = (fact) => [...String(fact).replace(/\b202\d-\d\d-\d\d\b/g, " ").matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m => m[0].replace(/,/g, "")).filter(n => Number(n) >= 1 || /\./.test(n));
 const onPage = (text, n) => {
   const [i, f] = n.split("."); const withComma = Number(i).toLocaleString("en-US");
   const pats = f != null ? [`${i}\\.${f}`, `${withComma}\\.${f}`, ...(Number(f) === 0 ? [`\\b${i}\\b`] : [])] : [`\\b${i}\\b`, `\\b${withComma}\\b`, `\\b${i}\\.0\\b`];
@@ -40,8 +41,13 @@ for (const n of process.argv.slice(2)) {
     if (!w) { held.push(`${id}: not in ctx-${n}`); continue; }
     if (spec.area !== w.area_id) { held.push(`${id}: area ${spec.area} is not ${w.area_id}`); continue; }
     const set = {}, ledger = [];
+    // the researcher's own doubt holds a figure: a blank is better than a guess. `drops.json` is the lead's list.
+    const doubt = new Set([...(spec.review && Array.isArray(spec.review.doubtful) ? spec.review.doubtful : []), ...((DROPS[id] && DROPS[id].fields) || [])]);
+    const low = spec.review && /^low/i.test(String(spec.review.confidence || ""));
     for (const [k, v] of Object.entries(spec.set || {})) {
       const at = `${id}.${k}`;
+      if (low) { held.push(`${at}=${v}: the researcher rated it low confidence`); continue; }
+      if (doubt.has(k)) { held.push(`${at}=${v}: doubtful (${(DROPS[id] && DROPS[id].why) || "flagged by the researcher"})`); continue; }
       if (!w.fill.includes(k)) { held.push(`${at}: not in this route's fill`); continue; }
       const e = (spec.ledger || []).find(x => x && x.field === k);
       if (!e) { held.push(`${at}: no ledger entry`); continue; }

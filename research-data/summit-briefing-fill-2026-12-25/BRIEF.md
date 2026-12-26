@@ -42,9 +42,17 @@ number as your ctx file) in the folder above `ctx/`.
   distance is not shorter than the straight line from the trailhead to the peak.
 - A roadside ice climb, a boulder, or a crag pitch filed under a peak: if no page gives a walk-in distance
   or gain, skip it and say so.
+- A LOOP or a TRAVERSE over several summits: half the loop is NOT a one-way distance. Set `dist_km` only when a
+  page gives the distance from the car to this route's summit; otherwise leave it out. `gain_ft` may be the
+  published gain of the whole outing as this route is normally done.
+- Sources disagree by more than 10%, or a page does not say whether its distance is one-way or round trip:
+  leave the field out.
+- If you would call a figure doubtful, do not set it: put the route (or the field) under `_skipped` with the
+  reason. If a figure is in `set` and you still have a reservation, list the field in
+  `review.doubtful` (for example `"doubtful": ["dist_km"]`); it will be held back.
 - Cannot find it on a real page you opened? Leave the field out. A blank is better than a guess. Never
   estimate, never measure off a map yourself, never answer from memory.
-- Sites that answer 403 (SummitPost, Peakbagger, The Mountaineers, CascadeClimbers): skip them, do not retry.
+- A site that answers 401/403/429: skip it for the rest of your run, do not retry.
   Good sources: 14ers.com, land-manager trail pages (USFS, NPS, Parks Canada), AllTrails-style pages only
   when the track is this exact route, Mountain Project route and area "Getting There" text, climbing club
   and guide-service route pages, personal trip reports that state car-to-summit figures.

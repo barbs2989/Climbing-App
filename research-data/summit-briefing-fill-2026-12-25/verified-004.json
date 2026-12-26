@@ -1,0 +1,228 @@
+{
+ "co_mount_massive_southwest_slopes": {
+  "area": "co_mount_massive",
+  "set": {
+   "gain_ft": 4000,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mass2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,000 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mass2",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mi round trip"
+     },
+     {
+      "url": "https://trails.colorado.gov/routes/21",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.3 mi out and back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=mass2",
+    "https://trails.colorado.gov/routes/21"
+   ],
+   "confidence": "high",
+   "notes": "North Halfmoon Creek trailhead, 10,500 ft, matches our text."
+  }
+ },
+ "co_mount_shavano_angel_of_shavano": {
+  "area": "co_mount_shavano",
+  "set": {
+   "gain_ft": 4600,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav4",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,600 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav4",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=shav4",
+    "https://www.summitpost.org/angel-of-shavano/166352"
+   ],
+   "confidence": "high",
+   "notes": "Blank Gulch (Shavano/Tabeguache) trailhead."
+  }
+ },
+ "co_mount_shavano_east_slopes": {
+  "area": "co_mount_shavano",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav1",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 mi round trip"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=13489",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.2 mi round trip, standard trail from Blank Gulch"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=shav1",
+    "https://myoutdoorbasecamp.com/?p=13489"
+   ],
+   "confidence": "high",
+   "notes": "Shavano/Tabeguache trailhead."
+  }
+ },
+ "co_north_maroon_peak_maroon_bells_traverse": {
+  "area": "co_north_maroon_peak",
+  "set": {
+   "gain_ft": 4850
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4850,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=nmar4",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,850 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=nmar4",
+    "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007"
+   ],
+   "confidence": "medium",
+   "notes": "Maroon Lake trailhead. Both sources do the traverse South to North; ours goes North first (same trailhead and summits). Distance is half the whole outing."
+  }
+ },
+ "co_snowmass_mountain_east_slopes": {
+  "area": "co_snowmass_mountain",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow1",
+      "retrieved_at": "2026-12-25",
+      "fact": "22 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snow1",
+    "https://summitpost.org/east-slopes-standard-route/445174"
+   ],
+   "confidence": "high",
+   "notes": "Snowmass Creek trailhead."
+  }
+ },
+ "co_snowmass_mountain_west_slope": {
+  "area": "co_snowmass_mountain",
+  "set": {
+   "gain_ft": 4500,
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,500 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow2",
+      "retrieved_at": "2026-12-25",
+      "fact": "9 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snow2",
+    "https://summitpost.org/west-face-snowmass-mountain/800454"
+   ],
+   "confidence": "high",
+   "notes": "Lead King Basin / Geneva Lake trailhead."
+  }
+ }
+}

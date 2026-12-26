@@ -1,0 +1,45 @@
+{
+ "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt": {
+  "fields": [
+   "gain_ft",
+   "dist_km"
+  ],
+  "why": "figures are for the whole loop with a different return"
+ },
+ "co_mt_audubon_crooked_couloir": {
+  "fields": [
+   "gain_ft"
+  ],
+  "why": "another route's gain, and it disagrees with the sibling's"
+ },
+ "co_north_maroon_peak_maroon_bells_traverse": {
+  "fields": [
+   "dist_km"
+  ],
+  "why": "half the whole traverse outing"
+ },
+ "ab_mt_rundle_summit_mount_rundle_traverse": {
+  "fields": [
+   "gain_ft"
+  ],
+  "why": "two sources 7,500 vs 6,700"
+ },
+ "ak_mount_foraker_sultana_ridge": {
+  "fields": [
+   "dist_km"
+  ],
+  "why": "page does not say one-way or round trip"
+ },
+ "ab_lady_macdonald_east_south_east_ridge": {
+  "fields": [
+   "dist_km"
+  ],
+  "why": "half a loop"
+ },
+ "bc_mount_begbie_east_ridge_from_the_north_glacier": {
+  "fields": [
+   "gain_ft"
+  ],
+  "why": "the glacier route's gain, not this ridge's"
+ }
+}
