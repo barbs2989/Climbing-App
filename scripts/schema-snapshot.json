@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -1155,6 +1155,18 @@
       "waypoints",
       "wet",
       "what_to_bring"
+    ],
+    "safety_ai_suggestions": [
+      "account_action",
+      "checked_at",
+      "content_action",
+      "model",
+      "reasoning",
+      "report_hash",
+      "report_id",
+      "rule",
+      "summary",
+      "urgent"
     ],
     "saved_areas": [
       "area_id",

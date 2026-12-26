@@ -13,11 +13,12 @@
 // App Store and Google Play reviewers expect a developer to follow (docs/APP-STORE-READINESS-AUDIT.md).
 import { useState } from "react";
 import {
-  useSafetyReports, reviewUserReport, moderateContent, setAccountStanding, usePhotoReports, dismissPhotoReport,
+  useSafetyReports, useSafetySuggestions, reviewUserReport, moderateContent, setAccountStanding, usePhotoReports, dismissPhotoReport,
   takeDownReportedPhoto, useSafetyAppeals, decideAppeal, isAccountId, useAdminQueueCounts,
 } from "../lib/db";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
+import { SAFETY_RULES, neverSend } from "../lib/safetyRules.js";
 
 const BASE = import.meta.env.BASE_URL;
 const KIND = {
@@ -74,16 +75,40 @@ function ClosedList() {
   return <ReportList q={q} open={false} />;
 }
 
+// THE AI'S SUGGESTION (0693; owner 2026-12-26): beside a report, never in place of the owner's decision. It read the
+// reason, the reporter's note and the copied text, with no names and no images. A report that may concern a child or
+// sexual content is never sent to it (the written rule below), and the card says so in its place.
+const RULE_LABEL = { threat_or_danger: "Threats, violence, or someone in danger", harassment_hate_or_private_info: "Harassment, hate, or private information", spam_scam_or_fake: "Spam, a scam, a fake profile or impersonation",
+  unsafe_or_false_information: "Dangerous or false safety information", not_a_rule_break: "Not a rule break", unclear: "Unclear from what was reported" };
+function Suggestion({ r, s, failed }) {
+  const line = { fontSize: 12.5, color: C.textSub, lineHeight: 1.5 };
+  const wrap = { marginTop: 8, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", background: C.surface };
+  const head = <div style={{ fontSize: 10.5, fontWeight: 800, color: C.textMuted, letterSpacing: 0.4, marginBottom: 3 }}>AI SUGGESTION — YOU DECIDE</div>;
+  if (neverSend(r)) return <div style={wrap}>{head}<div style={line}>Not sent to the AI: this report may concern a child or sexual content, and that is never shown to an AI tool. It is yours alone; see How to decide.</div></div>;
+  if (failed) return <div style={wrap}>{head}<div style={{ ...line, color: C.amber }}>The AI’s suggestions could not be read. Decide from the report itself.</div></div>;
+  if (!s) return <div style={wrap}>{head}<div style={line}>Not read by the AI yet. It reads new reports every hour; you do not need to wait for it.</div></div>;
+  const content = { remove: "remove it", hide: "hide it while you look further", keep: "keep it up", none: "nothing to act on" }[s.content_action] || s.content_action;
+  const account = { none: "no account action", suspend: "suspend the account", ban: "ban the account" }[s.account_action] || s.account_action;
+  return <div style={{ ...wrap, borderColor: s.urgent ? C.red : C.border }}>{head}
+    {s.urgent ? <div style={{ fontSize: 12.5, fontWeight: 700, color: C.red, marginBottom: 3 }}>It reads this as urgent: someone may be in danger.</div> : null}
+    <div style={{ ...line, color: C.text }}>{s.summary}</div>
+    <div style={line}><b>Rule it thinks applies:</b> {RULE_LABEL[s.rule] || s.rule}</div>
+    <div style={line}><b>It would:</b> {content}; {account}.</div>
+    <div style={line}><b>Why:</b> {s.reasoning}</div>
+  </div>;
+}
+
 function ReportList({ q, open }) {
+  const sugQ = useSafetySuggestions(!!open);
   const rows = (q.data || []).slice();
   if (open) rows.sort((a, b) => (SEVERE.test(b.reason || "") ? 1 : 0) - (SEVERE.test(a.reason || "") ? 1 : 0) || String(a.created_at).localeCompare(String(b.created_at)));
   return <div>
     <Err e={q.error} what="reports" />
-    {q.isLoading ? <p style={small}>Loading…</p> : !q.error && !rows.length ? <p style={small}>{open ? "No reports waiting." : "No closed reports yet."}</p> : rows.map((r) => <ReportCard key={r.id} r={r} open={open} />)}
+    {q.isLoading ? <p style={small}>Loading…</p> : !q.error && !rows.length ? <p style={small}>{open ? "No reports waiting." : "No closed reports yet."}</p> : rows.map((r) => <ReportCard key={r.id} r={r} open={open} suggestion={open ? <Suggestion r={r} s={(sugQ.data || {})[r.id]} failed={!!sugQ.error} /> : null} />)}
   </div>;
 }
 
-function ReportCard({ r, open }) {
+function ReportCard({ r, open, suggestion }) {
   const { busy, act, Msg } = useAct();
   const [note, setNote] = useState("");
   const [acct, setAcct] = useState(null); // null | "suspended" | "banned" | "active"
@@ -118,6 +143,7 @@ function ReportCard({ r, open }) {
         <span style={small}>Blurred; open one to see it full size.</span></div> : null}
     </div> : null}
     {r.detail ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, whiteSpace: "pre-wrap" }}><b>Reporter’s note:</b> {r.detail}</div> : null}
+    {suggestion}
     <Msg />
     {open ? <>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 9, alignItems: "center" }}>
@@ -204,19 +230,8 @@ function AppealList({ q }) {
 
 // The enforcement guide. Kept short and concrete so it is followed; the reasoning and sources are in
 // docs/APP-STORE-READINESS-AUDIT.md.
-const RULES = [
-  ["Every report: within 24 hours", "Open it, read what the server copied, decide, and press one of the buttons. If you need longer, press “I’m looking at this” so the reporter sees it is being handled. Severe reasons are listed first, whatever their age."],
-  ["A child at risk, or sexual content involving a minor", "Do not download, screenshot, forward or re-share it. Remove it, ban the account with “also remove everything they posted”, and report it to the NCMEC CyberTipline (report.cybertip.org) the same day; US law requires it once you know. Keep the report row: it is the record. Never send such an image to any AI tool."],
-  ["Threats, violence, or someone in danger", "If anyone may be in immediate danger, call 911 (or the local emergency number) first. Remove the content and ban or suspend. Note what you did in the decision note."],
-  ["Harassment, hate, sexual content between adults, doxxing (private information)", "Remove the content. First time: suspend 7 days. Again, or severe: ban."],
-  ["Spam, scams, fake profiles, impersonation", "Ban and remove everything they posted. A real person impersonated: clear the profile and ban."],
-  ["Dangerous or false safety information, wrong photos", "Remove it, or keep it up if it is a fair disagreement about conditions. Usually no account action."],
-  ["Not a rule break", "Keep it up / Dismiss. The reporter can still block the person; blocking is theirs to choose."],
-  ["Appeals", "Read the appeal and what was done. Reverse if the decision was wrong or too harsh, otherwise keep it. Add a note; it is kept with the decision."],
-  ["What the reporter sees", "That ClimbMatch Safety reviewed it (“Closed”), never what was decided about someone else."],
-];
 function Rules() {
   return <div>
-    {RULES.map(([h, t]) => <div key={h} style={{ ...card, padding: "12px 12px" }}><b style={{ fontSize: 13.5 }}>{h}</b><div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginTop: 3 }}>{t}</div></div>)}
+    {SAFETY_RULES.map(([h, t]) => <div key={h} style={{ ...card, padding: "12px 12px" }}><b style={{ fontSize: 13.5 }}>{h}</b><div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginTop: 3 }}>{t}</div></div>)}
   </div>;
 }
