@@ -41,7 +41,7 @@ export function DataRequestQueue({ notify }) {
         {r.note ? <div style={{ fontSize: 13, color: C.textSub, marginTop: 8, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.note}</div> : null}
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>{"From " + (r.requester_name || "a climber") + (r.reply_to ? " · " + r.reply_to : " · no email on the account")}</div>
         <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background:"transparent", color: C.text, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
           <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
         </div>
       </div>;

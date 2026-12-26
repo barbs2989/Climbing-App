@@ -263,7 +263,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
               <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginBottom: 8 }}>You aren’t listed at these yet. List yourself at one and climbers looking for a partner there will find you.</div>
               {suggestions.map((s) => <div key={s.areaId} style={{ ...card, display: "flex", alignItems: "center", gap: 8, padding: "4px 8px 4px 4px", marginBottom: 8 }}>
                 <span style={{ flex: 1, minWidth: 0, padding: "8px 12px" }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{s.name}</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{[TYPE_LABEL[s.areaType] || "", s.parentName || "", suggestWhy(s)].filter(Boolean).join(" · ")}</span></span>
-                <button type="button" onClick={() => startEdit(s)} aria-label={"List me at " + s.name} style={{ flexShrink: 0, minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>+ List</button>
+                <button type="button" onClick={() => startEdit(s)} aria-label={"List me at " + s.name} style={{ flexShrink: 0, minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background:"transparent", color: C.text, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>+ List</button>
               </div>)}
             </div> : null}
           </div> : null}
