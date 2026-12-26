@@ -203,8 +203,8 @@ try {
   await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
   // ---- THIRD PASS (2026-12-26): the pop-ups the second pass could not open. Their boxes were read from the source
   // (list-boxes-in-source.mjs); these steps photograph the ones sample data can reach.
-  // NOT reached: the wall order sheet (its button did not draw on the sample wall) and the full tracks page (needs more rows
-  // than the Plan tab shows; it draws the same rows). A shared list needs an all-hex id in ?list=.
+  // NOT reached: the full tracks page (needs more rows than the Plan tab shows; it draws the same rows). A shared list needs an
+  // all-hex id in ?list=. Since 2026-12-26 every other step opens its screen: a full run ends "all ok".
   const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
   await pop("past-crews", mineCrews, /^Past crews/);
   await pop("all-crews", mineCrews, /All crews/);
