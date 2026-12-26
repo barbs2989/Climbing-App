@@ -94,8 +94,9 @@ try {
     for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; }
     want(await until(/Godzilla/), "crews drawn"); await shot("crews-mine");
     const c = page.locator(`[id="crewcard-db_${CREW}"]`); const b = c.locator('[data-crew-step="day"]'); if (await b.count()) { await b.first().click().catch(() => {}); await page.waitForTimeout(900); await shot("crews-mine-day"); }
-    await page.locator("button:visible", { hasText: /^Find$/i }).first().click(); await page.waitForTimeout(4000); await shot("crews-find");
+    
   });
+  await step("find", async () => { await go(""); await until(/Find partners/); await page.getByRole("button", { name: /Find partners/ }).first().click(); await page.waitForTimeout(5000); await shot("crews-find"); });
   await step("requests", async () => { await menu(/^Requests/); want(await until(/Dana/), "requests drawn"); await shot("requests"); });
   await step("friends", async () => { await menu(/^Friends/); want(await until(/River|Find more friends/), "friends drawn"); await shot("friends"); });
   await step("groups", async () => {
