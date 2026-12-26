@@ -50,3 +50,5 @@ You did not write this draft. Your job is to find what is wrong with it and fix 
 - No word in all capitals may remain in any note or line (the apply refuses it): an abbreviated route name is written
   out in full only if the text gives the full name, otherwise reworded ("the neighbouring route").
 - Confirm every id in the batch's list file is an entry or in `skip_reasons`, and no id outside the list is in the file.
+- A descent line that states drops of 31 to 35 m says a 70 m rope is needed (that much is arithmetic, not inference);
+  one with any drop over 35 m is replaced by the fixed sentence.

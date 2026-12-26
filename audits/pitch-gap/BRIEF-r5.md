@@ -45,3 +45,5 @@ skips); and any route you were unsure about, in one line each.
   route's descent. "Recommended" rope length for the climb is not a statement about the descent.
 - Whatever you are unsure about on a route you DID write goes in that entry's `review.unsure` (one sentence): the
   reviewer reads it. Do not put it only in your reply.
+- No word in all capitals in anything you write (the apply refuses it): an abbreviated route name is written out only
+  if the text gives the full name, else reworded.
