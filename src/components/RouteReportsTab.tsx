@@ -47,7 +47,7 @@ interface ReportsTabRow extends Pick<LogEntry, "avatar" | "date" | "tickType" | 
 const FEEL: Record<string,string>={soft:"Felt soft",right:"Grade felt right",stiff:"Felt stiff"};
 
 export interface RouteReportsTabProps {
-  /** WHAT TO EXPECT (TypicalConditions), on an alpine route only: its Overview conditions card is one line now (owner, 2026-12-09). */
+  /** WHAT TO EXPECT (TypicalConditions): only on a route off the crag that has a picture written for it; every other route shows what climbers reported and no stock text (owner, 2026-12-25). */
   typicalEl?: ReactNode;
   /** Opens the Safety tab, where the route's STANDING hazards are (this tab lists what climbers saw lately). */
   onSeeSafety?: (() => void) | null;
