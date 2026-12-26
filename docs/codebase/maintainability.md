@@ -12,6 +12,7 @@ cleaning up, is in `docs/codebase/cleanup-priorities.md`; read it before startin
 | Symptom | First move |
 |---|---|
 | A climber saw "This screen hit a bug", or anything threw on a phone | `npm run errors:read` — every error filed to `app_errors` in the last 7 days, grouped, each minified frame mapped back to `file:line:column in function` with the code at that column (hidden source maps, kept 90 days as the deploy artifact `sourcemaps-<entry script>`). A stack copied from anywhere else: `npm run errors:read -- --stack "<stack>" --build index-XXXX.js` |
+| Is anything broken right now, and is anyone on it? | the Review desk's **System map** (`review.html#system`), or `npm run system:watch -- status`: every failing test and every open problem, with the agent it was handed to. [system-map.md](system-map.md) |
 | The live site does not show what was merged | `npm run check:drift` |
 | A screen shows nothing, or "you have none" | it is usually a failed read shown as empty: `docs/guards/outage-and-read-failures.md` |
 | One section of a page is blank but the rest works | `lib/SectionErrorBoundary.jsx` caught it — the error is in `app_errors` too |
@@ -115,6 +116,7 @@ of this audit:
 
 ### The routine, once live
 
+- **Since 2026-12-26 an agent team does the watching** (a manager script every 5 minutes on the owner's Mac, five specialists and a Reviewer; [system-map.md](system-map.md)). The owner's part is the Review desk's System map: approve what waits there, read the daily summary. The routine below is what to fall back on when the Mac is off or the team is paused.
 - **Daily (1 minute):** is the `ops-status` issue open? If it is, it names the red workflow and links its last run. `npm run ops:status` prints the same locally.
 - **Weekly:** `npm run errors:read` (crashes on phones, grouped); merge the grouped Dependabot minor/patch PR once `build` is green; glance at the Supabase dashboard's Database report (Disk IO budget has been exhausted by bulk jobs before).
 - **Per major upgrade:** one PR per package, read its migration guide, run `lint` + `type-check` + the guards that read what it touches.

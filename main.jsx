@@ -1,12 +1,12 @@
 import { createRoot } from "react-dom/client";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./ClimbMatch.jsx";
 import AppErrorBoundary from "./AppErrorBoundary.jsx";
 import { AuthProvider } from "./src/AuthContext.tsx";
 import { restoreQueryCache, persistQueryCache } from "./lib/query-persist.js";
 import { setQueryClient } from "./lib/queryClientRef.js";
 import { installTapSlop } from "./lib/tapSlop.js";
-import { installErrorReporting } from "./lib/errorReport.js";
+import { installErrorReporting, reportFailedRead } from "./lib/errorReport.js";
 import { refreshProfileReadsOnSignIn } from "./lib/auth.js";
 import { noteReloadPending } from "./lib/chunkReload.js";
 import { framedByAnotherSite, showFramedNotice } from "./lib/frameGuard.js";
@@ -75,6 +75,9 @@ import { framedByAnotherSite, showFramedNotice } from "./lib/frameGuard.js";
 // (walkthrough 2026-11-14).
 const isTimeout = (err) => (err && err.code === "57014") || /TimeoutError|AbortError|aborted due to timeout|signal is aborted|canceling statement due to statement timeout/i.test(String((err && err.message) || err || ""));
 const queryClient = new QueryClient({
+  // A read that failed after its retries is reported (lib/errorReport.js, 0694): the Review desk's System map
+  // shows which part of the app it belongs to. The screen still says it could not load; this tells the team.
+  queryCache: new QueryCache({ onError: (error, query) => reportFailedRead(error, query.queryKey) }),
   defaultOptions: {
     queries: {
       networkMode: "always",
