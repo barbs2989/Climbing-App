@@ -1,0 +1,923 @@
+{
+ "ny_dix_mtn_beckhorn_trail_from_elk_lake": {
+  "area": "ny_dix_mtn",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_gray_peak_via_lake_tear_of_the_clouds": {
+  "area": "ny_gray_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: published figures are either net rise only or look like round-trip totals."
+  }
+ },
+ "ny_iroquois_peak_via_algonquin_peak": {
+  "area": "ny_iroquois_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_basin_mountain_shoreys_shortcut": {
+  "area": "ny_basin_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_gothics_beaver_meadow_falls_trail_to_the_range_trail": {
+  "area": "ny_gothics",
+  "set": {
+   "season": "Jun-Oct",
+   "gain_ft": 3400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3400,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/233488/West-River-Trail-Adirondacks.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Gothics via Beaver Meadow Trail from the gate, 3,400 ft"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/gothics",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,600 ft to the summit from the reserve side"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.summitpost.org/route/233488/West-River-Trail-Adirondacks.html",
+    "https://www.lakeplacid.com/hiking/gothics"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_trap_dike_summer": {
+  "area": "ny_mt_colden",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the High Peaks Jun-Oct window, not one specific to the dike."
+  }
+ },
+ "ny_giant_mountain_ridge_trail": {
+  "area": "ny_giant_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_nipple_top_elk_pass_trail": {
+  "area": "ny_nipple_top",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: one published figure is below the net climb; the other is the whole loop over Dial."
+  }
+ },
+ "ny_santanoni_peak_santanoni_express": {
+  "area": "ny_santanoni_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_redfield_uphill_brook_herd_path": {
+  "area": "ny_mount_redfield",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_wright_peak_wright_peak_spur_trail_from_algonquin_trail": {
+  "area": "ny_wright_peak",
+  "set": {
+   "season": "Jun-Oct",
+   "overview": "Wright Peak stands at 4,580 feet beside Algonquin, reached from Heart Lake by a short, steep branch off the Algonquin Trail. The hike is Class 1 but stiff: a sustained climb through forest, then a rock slab, a rocky ledge and a bare, windswept cone where cairns mark the way to the top.",
+   "approach": "Begin at Adirondak Loj on Heart Lake, at the end of Adirondack Loj Road off Route 73, where parking carries a fee. Take the Van Hoevenberg Trail toward Marcy Dam for about a mile, then carry straight on for Algonquin. Climb past MacIntyre Falls to the Wright junction, 3.1 miles in, and take the leftmost path up the slab for the last 0.4 mile.",
+   "descent_text": "Go down the way you came. Follow the cairns off the open summit to the trees, ease down the ledge and slab to the junction, then turn downhill on the Algonquin Trail past MacIntyre Falls and back to Heart Lake, about 3.5 miles in all.",
+   "hazards": [
+    "Summit cone fully open to strong wind and fast weather changes",
+    "Cairns above treeline are easy to lose in fog",
+    "Steep rock slab and a rocky ledge on the spur",
+    "The turn at the Wright junction is easy to get wrong"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/wright-peak",
+    "https://pureadirondacks.com/blogs/adirondack-hiking/wright-peak"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_saddleback_mountain_ore_bed_trail": {
+  "area": "ny_saddleback_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_panther_peak_panther_brook_herd_path": {
+  "area": "ny_panther_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: only a round-trip total found."
+  }
+ },
+ "ny_table_top_mountain_herd_path_from_the_van_hoevenberg_trail": {
+  "area": "ny_table_top_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_rocky_peak_ridge_via_giant_mountain": {
+  "area": "ny_rocky_peak_ridge",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: published figures are for the New Russia (East Trail) line, not over Giant."
+  }
+ },
+ "ny_macomb_mountain_macomb_slide": {
+  "area": "ny_macomb_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_armstrong_mountain_great_range_trail_from_the_lake_road": {
+  "area": "ny_armstrong_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_hough_peak_dix_range_herd_path": {
+  "area": "ny_hough_peak",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 10.06
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.06,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://pureadirondacks.com/blogs/adirondack-hiking/hough-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 12.5 miles round trip for Hough only; halved to 6.25 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://pureadirondacks.com/blogs/adirondack-hiking/hough-peak"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_seward_mountain_seward_herd_path": {
+  "area": "ny_seward_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/seward-range",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit sign reached after about 7 miles"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/seward-range"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_marshall_herbert_brook_herd_path": {
+  "area": "ny_mount_marshall",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_allen_mountain_allen_brook_herd_path": {
+  "area": "ny_allen_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "descent_text": "Turn back down the way you came: descend beside Allen Brook, where the wet slide is very slick, to the unmarked turn, then follow the trail and old roads over the Opalescent crossing, past Lake Jimmy and across the Hudson to the trailhead. It is a long walk out."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/allen-mountain",
+    "https://www.adirondackhub.com/hiking/allen-mountain"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_big_slide_mtn_the_brothers_trail": {
+  "area": "ny_big_slide_mtn",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_esther_mountain_herd_path_from_marble_mountain": {
+  "area": "ny_esther_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 5.15
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.15,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "research center trailhead to Esther summit 3.2 mi"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/esther-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.3 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html",
+    "https://www.lakeplacid.com/hiking/esther-mountain"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_upper_wolfjaw_mountain_wedge_brook_trail": {
+  "area": "ny_upper_wolfjaw_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_lower_wolfjaw_wedge_brook_and_range_trail_from_st_huberts": {
+  "area": "ny_lower_wolfjaw",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_street_mountain_via_indian_pass_brook": {
+  "area": "ny_street_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/street-and-nye-mountains",
+      "retrieved_at": "2026-12-25",
+      "fact": "Street is 4.0 miles from the Loj"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/street-and-nye-mountains"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_phelps_mountain_phelps_trail": {
+  "area": "ny_phelps_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_donaldson_mountain_seward_range_herd_path": {
+  "area": "ny_donaldson_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: only three-peak loop figures."
+  }
+ },
+ "ny_seymour_mountain_ward_brook_herd_path": {
+  "area": "ny_seymour_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_sawteeth_weld_trail": {
+  "area": "ny_sawteeth",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_cascade_mountain_slide": {
+  "area": "ny_cascade_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "descent_text": "Rather than reversing the slide, leave the summit by the Cascade hiking trail, roughly 2.4 miles down to Route 73. It comes out away from the lakes, so plan on a stretch of highway walking, or a second car, to get back to the day-use lot."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://saratogaskier.blogspot.com/2015/10/cascade-mountain-lucky-7-slide-10262015.html",
+    "https://en.wikipedia.org/wiki/Cascade_Mountain_(New_York)"
+   ],
+   "confidence": "medium",
+   "notes": "Descent is from a party's blog plus the general trailhead location; slide-season uses the High Peaks window."
+  }
+ },
+ "ny_south_dix_dix_range_herd_path": {
+  "area": "ny_south_dix",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 7.72,
+   "gain_ft": 2645
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.72,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/dix-range-traverse/724896",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elk Lake to Macomb 4.1 mi, Macomb to South Dix 0.7 mi (4.8 mi one way)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 2645,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/dix-range-traverse/724896",
+      "retrieved_at": "2026-12-25",
+      "fact": "legs to South Dix ascend 2,365 and 280 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://summitpost.org/dix-range-traverse/724896"
+   ],
+   "confidence": "medium",
+   "notes": "Another page gives about 17 mi round trip and 3,050 ft, which does not fit its own route; trip-report legs used."
+  }
+ },
+ "ny_porter_mountain_cascade_mountain_trail_to_porter_spur": {
+  "area": "ny_porter_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_colvin_gill_brook_trail": {
+  "area": "ny_mount_colvin",
+  "set": {
+   "season": "Jun-Oct",
+   "gain_ft": 2900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2900,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/mount-colvin",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,900 ft gain"
+     },
+     {
+      "url": "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Lake Road trailhead to Colvin summit 2,717 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/mount-colvin",
+    "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_emmons_seward_range_herd_path": {
+  "area": "ny_mount_emmons",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: only three-peak loop figures."
+  }
+ },
+ "ny_dial_mountain_via_bear_den": {
+  "area": "ny_dial_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 7.56,
+   "gain_ft": 3400
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.56,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://pureadirondacks.com/blogs/adirondack-hiking/dial-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.4 mi round trip; 4.7 one way"
+     },
+     {
+      "url": "https://www.lakeplacid.com/hiking/dial-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Dial to Lake Road 3.6 mi, then 0.7 mi to the gate, 0.5 mi road from parking"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 3400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://pureadirondacks.com/blogs/adirondack-hiking/dial-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,400 ft total ascent"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://pureadirondacks.com/blogs/adirondack-hiking/dial-mountain",
+    "https://www.lakeplacid.com/hiking/dial-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "The stored approach says about 2.5 mi of road before the Bear Den trail; both pages read put the Dial turn about 0.7 mi along Lake Road from the gate. Worth a fix."
+  }
+ },
+ "ny_grace_peak_dix_range_herd_path": {
+  "area": "ny_grace_peak",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 9.5,
+   "gain_ft": 2957
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.5,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/dix-range-traverse/724896",
+      "retrieved_at": "2026-12-25",
+      "fact": "legs 4.1 + 0.7 + 1.1 mi = 5.9 mi one way to East Dix (Grace)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 2957,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/dix-range-traverse/724896",
+      "retrieved_at": "2026-12-25",
+      "fact": "legs ascend 2,365 + 280 + 312 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://summitpost.org/dix-range-traverse/724896"
+   ],
+   "confidence": "medium",
+   "notes": "Another page says about 10 mi round trip; disputed."
+  }
+ },
+ "ny_blake_peak_via_mount_colvin": {
+  "area": "ny_blake_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: only a round-trip total found."
+  }
+ },
+ "ny_cliff_mountain_uphill_brook_herd_path": {
+  "area": "ny_cliff_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 12.47
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.47,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/cliff-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "15.5 mi round trip; 7.75 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://www.lakeplacid.com/hiking/cliff-mountain",
+    "https://adirondackhub.com/hiking/cliff-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "15.5 mi Upper Works figure is on the second page listed (same text on both, counted once). Gain skipped: 3,450 ft looks like a whole-hike total."
+  }
+ },
+ "ny_nye_mountain_via_indian_pass_brook": {
+  "area": "ny_nye_mountain",
+  "set": {
+   "season": "Jun-Oct",
+   "gain_ft": 1805,
+   "dist_km": 5.79
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1805,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Adirondak Loj to Nye summit 1,805 ft"
+     },
+     {
+      "url": "https://pureadirondacks.com/blogs/adirondack-hiking/nye-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,963 ft total gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.79,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.lakeplacid.com/hiking/street-and-nye-mountains",
+      "retrieved_at": "2026-12-25",
+      "fact": "Street 4.0 mi from the Loj, junction 0.6 mi short of it, Nye 0.2 mi from junction = 3.6 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/guide/3360548/hiking-in-high-peaks-wilderness",
+    "https://adk.org/mud-season-quick-facts/",
+    "https://pureadirondacks.com/pages/46-adirondack-high-peaks",
+    "https://thedogteam.com/Adirondacks-Web_Pages/Adirondacks-Vertical_and_Mileage.html",
+    "https://pureadirondacks.com/blogs/adirondack-hiking/nye-mountain",
+    "https://www.lakeplacid.com/hiking/street-and-nye-mountains"
+   ],
+   "confidence": "medium",
+   "notes": "A table estimating herd paths off a map gives 4.2 mi."
+  }
+ }
+}
