@@ -1,0 +1,50 @@
+{
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_snowfield": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 1.61,
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate from Summit Lake TH: 2 miles round trip, so 1 mile one way = 1.609 km"
+     },
+     {
+      "url": "https://frontrangeskimo.squarespace.com/evans/",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 'From Summit Lake TH: 1 mile'"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 1,500 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan7",
+    "https://frontrangeskimo.squarespace.com/evans/"
+   ],
+   "confidence": "medium",
+   "notes": "Summit Lake trailhead. 14ers' North Face Moderate follows the snow up the middle of the face to the summit ridge, taken to be this snowfield line."
+  }
+ }
+}
