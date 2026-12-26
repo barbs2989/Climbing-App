@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useCatalogAreaSearch } from "../../lib/db.js";
 import { USE_DB } from "../../lib/supabase";
-import { MOUNTAINS } from "../../ClimbMatchCore.jsx";
+import { MOUNTAINS, fuzzyMatch } from "../../ClimbMatchCore.jsx";
+import ListPage, { ListPageEmpty } from "./ListPage.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 /** A peak, as the pickers hand it on. */
@@ -22,9 +23,11 @@ export interface PeakPickerProps {
 /* PICK A PEAK — Partners › A peak and Join a crew › By Peak (owner 2026-11-18: "allow users to find partners and crews
    by peaks as well. So probably needs by peak tab"). The catalog search every area picker uses (useCatalogAreaSearch,
    every state, the Climbs tab's spelling rules), kept to rows whose type is peak; saved peaks sit above it as chips. */
-const LIM = 40;
+const LIM = 40, CHIPS = 3;
 export default function PeakPicker({ C, value, onPick, savedPeaks, label }: PeakPickerProps) {
   const [q, setQ] = useState("");
+  const [allOpen, setAllOpen] = useState(false);
+  const [allQ, setAllQ] = useState("");
   const searchQ = useCatalogAreaSearch(USE_DB ? q : "", LIM, "peak");
   const dbHits: PeakHit[] = ((searchQ.data && searchQ.data.rows) || []).filter((a: PeakHit) => a && a.id && a.area_type === "peak");
   const seedHits: PeakHit[] = !USE_DB && q.trim().length >= 2 ? MOUNTAINS.filter((m) => m.areaType === "peak" && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: "peak" })) : [];
@@ -37,9 +40,18 @@ export default function PeakPicker({ C, value, onPick, savedPeaks, label }: Peak
     </div>
   );
   const qOk = q.trim().length >= 2;
+  const allQl = allQ.trim().toLowerCase();
+  const allRows = (savedPeaks || []).filter((p) => !allQl || fuzzyMatch(allQl, p.name));
   return (
     <div style={{ marginBottom: 12 }}>
-      {savedPeaks && savedPeaks.length ? <div role="group" aria-label="Your saved peaks" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>{savedPeaks.map((p) => <button key={p.id} type="button" onClick={() => onPick(p)} style={chip(false)}>{p.name}</button>)}</div> : null}
+      {/* THREE CHIPS, THEN ONE BUTTON (long-list audit, 2026-12-26; the owner's own example: "finding crews by your peaks it could
+          take too much room on the screen"). Every saved peak was a chip here, so forty saved peaks were a screen of chips
+          above the search box and the results. Past four, the first three stay one tap away and the rest open as a page
+          with a search box, as Your places does. */}
+      {savedPeaks && savedPeaks.length ? <div role="group" aria-label="Your saved peaks" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>{(savedPeaks.length > CHIPS + 1 ? savedPeaks.slice(0, CHIPS) : savedPeaks).map((p) => <button key={p.id} type="button" onClick={() => onPick(p)} style={chip(false)}>{p.name}</button>)}{savedPeaks.length > CHIPS + 1 ? <button type="button" data-all-saved-peaks="" aria-haspopup="dialog" onClick={() => setAllOpen(true)} style={{ ...chip(false), color: C.blue }}>{"All " + savedPeaks.length + " saved peaks ›"}</button> : null}</div> : null}
+      {allOpen && savedPeaks ? <ListPage title={"Your saved peaks · " + savedPeaks.length} onClose={() => { setAllOpen(false); setAllQ(""); }} search={{ value: allQ, onChange: setAllQ, label: "Search your saved peaks", placeholder: "Search your saved peaks" }}>
+        {allRows.length ? allRows.map((p) => <button key={p.id} type="button" onClick={() => { setAllOpen(false); setAllQ(""); onPick(p); }} style={{ display: "block", width: "100%", textAlign: "left", minHeight: 52, padding: "12px 0", border: "none", borderBottom: "1px solid " + C.borderLight, background: "none", color: C.text, fontSize: 14, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", overflowWrap: "anywhere" }}>{p.name}</button>) : <ListPageEmpty>{"None of your saved peaks match “" + allQ.trim() + "”."}</ListPageEmpty>}
+      </ListPage> : null}
       <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={label} placeholder="Search any peak — Rainier, Shuksan, Hood…" style={{ width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13 }} />
       {!q.trim() ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, lineHeight: 1.5 }}>{savedPeaks && savedPeaks.length ? "Tap one of your saved peaks, or search for another." : "Type a peak’s name."}</div>
         : !qOk ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>Keep typing — at least two letters.</div>

@@ -1,3 +1,4 @@
+import FirstFew from "../src/components/FirstFew.tsx";
 // What a climber can see of the safety reports they have filed (0075/0077).
 //
 // The reviewer's queues that used to live beside this -- Safety reports, Appeals and, in
@@ -43,14 +44,14 @@ export function MyFiledReports() {
         control.
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        {data.map((r) => (
+        <FirstFew items={data} first={3} noun="reports">{(r) => (
           <div key={r.id} style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{r.reason || "Report"}</span>
             <span style={{ fontSize: 12, color: C.textSub }}>{"about " + (r.reported_name || "a climber")}</span>
             <span style={{ fontSize: 11, fontWeight: 700, color: r.status === "reviewing" ? C.amber : C.textMuted, marginLeft: "auto" }}>{label(r.status)}</span>
             <span style={{ fontSize: 11, color: C.textMuted, width: "100%" }}>{AGES(r.created_at)}</span>
           </div>
-        ))}
+        )}</FirstFew>
       </div>
     </div>
   );
