@@ -9,6 +9,7 @@ for b in "$@"; do
   node $D/scan-sources.mjs $f > /tmp/pre.$$ 2>&1 || { echo "$b scan-sources:"; tail -8 /tmp/pre.$$; rc=1; continue; }
   node $D/validate.mjs $f > /tmp/pre.$$ 2>&1 || { echo "$b validate:"; tail -8 /tmp/pre.$$; rc=1; continue; }
   npm run -s audit:copied-prose -- $f > /tmp/pre.$$ 2>&1 || { echo "$b copied-prose:"; tail -8 /tmp/pre.$$; rc=1; continue; }
+  node $D/check-facts.mjs $f | grep -q "all-caps" && { echo "$b: all-caps word (the apply refuses it)"; node $D/check-facts.mjs $f | grep all-caps; rc=1; continue; }
   echo "$b check-facts: $(node $D/check-facts.mjs $f | tail -n +2 | tr '\n' ';' | cut -c1-900)"
   echo "$b stored-diff: $(node $D/stored-diff.mjs $f 2>&1 | tail -n +2 | tr '\n' ';' | cut -c1-400)"
   node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1]));const e=Object.entries(d).filter(([k])=>k!=="skip_reasons").map(x=>x[1]);console.log(process.argv[2]+": entries",e.length,"tables",e.filter(x=>x.pitch_detail).length,"pitches",e.reduce((a,x)=>a+(x.pitch_detail||[]).length,0),"rap tables",e.filter(x=>x.rappel_detail).length,"set.rappels",e.filter(x=>x.set&&x.set.rappels).length,"set.descent",e.filter(x=>x.set&&x.set.descent_text).length,"skips",Object.keys(d.skip_reasons||{}).length)' $f $b

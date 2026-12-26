@@ -47,3 +47,6 @@ You did not write this draft. Your job is to find what is wrong with it and fix 
 - Look hardest at whatever the entry's own `review.changed` / `other_findings` admits to being unsure about.
 - An entry's `review.unsure` is the drafter's own doubt: settle each one against the text (fix, remove, or keep and
   say why in `review.changed`).
+- No word in all capitals may remain in any note or line (the apply refuses it): an abbreviated route name is written
+  out in full only if the text gives the full name, otherwise reworded ("the neighbouring route").
+- Confirm every id in the batch's list file is an entry or in `skip_reasons`, and no id outside the list is in the file.
