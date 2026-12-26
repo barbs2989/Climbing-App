@@ -298,7 +298,9 @@ try {
   // THE STEPS BEFORE "What do you climb?" (#2687): a photo step (signed in), then the home area.
   // The photo is left for later ("Not now"); the home area is TYPED, so the walk can ask the
   // database for it below -- the step writes profiles.location, which partner rows print.
-  const HOME = "Leavenworth, WA";
+  // THE HOME STEP IS A TOWN LOOKED UP IN THE CATALOG since #3993: type it, press the search button, pick the
+  // match. The walk kept filling the old area box, found none, and reported a missing step.
+  let HOME = "Leavenworth, WA";
   let typedHome = false;
   for (let i = 0; i < 5; i++) {
     const body = await page.evaluate(() => document.body.innerText || "");
@@ -306,8 +308,14 @@ try {
     // USERNAME (required, saved on Continue): wait out the live availability check, then keep the suggestion.
     if (body.toLowerCase().includes("choose your username")) await page.waitForFunction(() => !/Checking…/.test(document.body.innerText || ""), null, { timeout: 15000 }).catch(() => {});
     if (body.toLowerCase().includes("where do you mainly climb?")) {
-      const box = page.locator('input[aria-label="Search a range, canyon, or peak"]');
-      if (await box.count()) { await box.fill(HOME); typedHome = true; }
+      const box = page.locator('input[aria-label="Your home town or city"]');
+      if (await box.count()) {
+        await box.fill("Leavenworth");
+        await page.locator('button[aria-label="Look up this town"]').click();
+        const pick = page.locator('[aria-label="Matching towns"] button', { hasText: "Leavenworth, WA" }).first();
+        await pick.waitFor({ timeout: 30000 }).catch(() => {});
+        if (await pick.count()) { HOME = ((await pick.innerText()) || "").split("\n")[0].trim(); await pick.click(); typedHome = true; }
+      }
       if (!(await clickText("Continue"))) dead("the home-area step offers no 'Continue'");
     } else if (!(await clickText("Skip for now")) && !(await clickText("Continue"))) {
       dead("a setup step before 'What do you climb?' offers neither 'Skip for now' nor 'Continue'. Screen: " + body.slice(0, 300));
@@ -353,6 +361,9 @@ try {
   // ALERTS is the last step for a guest ("Finish setup"). A signed-in climber gets one more, "Pick a first
   // objective" (2026-12-25): alerts then says "Continue", and the objective step is skipped here with its own
   // "Skip for now", which finishes setup. Its "Finish setup" is disabled until a climb is picked.
+  let objectiveName = "";
+  const objCount = async () => { const r = await fetch(`${SUPABASE_URL}/rest/v1/objectives?select=route_id&user_id=eq.${uid}`, { headers: H }); if (!r.ok) dead(`could not read the objectives: ${r.status} ${await r.text()}`); return (await r.json()).length; };
+  const objBefore = await objCount();
   const lastIsAlerts = await page.evaluate(() => [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Finish setup" && !b.disabled));
   if (lastIsAlerts) {
     if (!(await clickText("Finish setup"))) dead("'Finish setup' was not clickable on the last step");
@@ -361,7 +372,25 @@ try {
     await settledText(page);
     if (!(await page.evaluate(() => (document.body.innerText || "").toLowerCase().includes("pick a first objective")))) dead("after notifications the walk expected 'Pick a first objective'");
     ok("setup asks for a first objective");
-    if (!(await clickText("Skip for now"))) dead("the first-objective step offers no 'Skip for now'");
+    if (!(await page.evaluate(() => [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Skip for now")))) bad("the first-objective step offers no 'Skip for now'");
+    // PICK ONE, and ask the database below. The ideas are read from the catalog near the typed home area, so
+    // they are waited for; if none come, the search is used. Skipping here would leave the one write this
+    // step makes unwalked, which is how it shipped on 2026-12-26 with only a guest's look at it.
+    const ideaName = async () => page.evaluate(() => { const b = document.querySelector("button[aria-pressed]"); return b ? (b.innerText || "").split("\n")[0].trim() : ""; });
+    for (let i = 0; i < 30 && !(await ideaName()); i++) await new Promise((r) => setTimeout(r, 1000));
+    if (await ideaName()) ok("the step suggests climbs near the home area");
+    else {
+      bad("no climbs were suggested near " + HOME + " within 30s; searching instead");
+      await clickText("Search for another climb");
+      await page.fill("#cm-onb-objective", "Outer Space");
+      for (let i = 0; i < 30 && !(await ideaName()); i++) await new Promise((r) => setTimeout(r, 1000));
+    }
+    objectiveName = await ideaName();
+    if (!objectiveName) dead("the first-objective step lists no climb to pick, by suggestion or by search");
+    await page.evaluate(() => { const b = document.querySelector("button[aria-pressed]"); if (b) b.click(); });
+    await settledText(page);
+    if (!(await clickText("Finish setup"))) dead("'Finish setup' is not clickable after a climb is picked");
+    ok(`picked a first objective: ${objectiveName}`);
   }
   await settledText(page);
   // THE FINISH SCREEN: "You're all set" on a summit, and a register to sign (2026-12-25). Go to Home and the
@@ -370,6 +399,11 @@ try {
   else bad("no \"You’re all set\" screen after Finish setup");
   if (!(await clickText("Sign the register"))) bad("the finish screen offers no 'Sign the register'");
   await settledText(page);
+  // The objective is named once the register is signed, beside Go to Home.
+  if (objectiveName) {
+    if ((await page.evaluate(() => document.body.innerText || "")).toLowerCase().includes(objectiveName.toLowerCase())) ok("the finish screen names the objective");
+    else bad(`the finish screen does not name the picked objective (${objectiveName})`);
+  }
   if (!(await clickText("Go to Home"))) bad("the finish screen offers no 'Go to Home'");
   await settledText(page);
   ok("finished onboarding");
@@ -393,6 +427,13 @@ try {
     if (after && after.location === HOME) ok(`the home area reached the database: ${after.location}`);
     else bad(`the typed home area did not reach profiles.location (it holds ${JSON.stringify(after && after.location)})`);
   }
+  if (objectiveName) {
+    // The fixture account already owns an objective, so the question is whether there is ONE MORE.
+    let n = objBefore;
+    for (let i = 0; i < 30 && n === objBefore; i++) { n = await objCount(); if (n === objBefore) await new Promise((res) => setTimeout(res, 1000)); }
+    if (n === objBefore + 1) ok(`the first objective reached the database (${objBefore} → ${n} objectives)`);
+    else bad(`the picked first objective is not in objectives (${objBefore} before, ${n} after)`);
+  }
   if (after && after.gender === "woman") ok("the gender reached the database: woman");
   else bad(`the picked gender did not reach profiles.gender (it holds ${JSON.stringify(after && after.gender)})`);
 
@@ -403,6 +444,37 @@ try {
   // ON THE PROFILE TAB, not Home. Home does not display your disciplines at all, so the first
   // version of this assertion searched a screen that never shows them and reported a false
   // failure -- against a write that had demonstrably landed one assertion earlier.
+  // HOME'S FIRST PITCHES (2026-12-26) leaves Home once a climb is saved, a partner found and a climb logged.
+  // This account owns all three (the fixture gives it a partner and logs; setup just saved the objective),
+  // so the section must be absent. The half-done states are walked by probe-first-pitches.mjs.
+  if (objectiveName) {
+    if ((await page.evaluate(() => document.body.innerText || "")).toLowerCase().includes("first pitches")) bad("Home shows First pitches to an account that has done all three");
+    else ok("Home does not show First pitches once all three are done");
+    // AND WITH ONE LEFT TO DO. The account's own logged climb is taken away through the service key, Home is
+    // loaded again and must show the rope at 2 of 3 with the log row open; then the row is put back as it was,
+    // because the fixture's log is what later screens of this walk and the cleanup expect.
+    const lr = await fetch(`${SUPABASE_URL}/rest/v1/climb_logs?user_id=eq.${uid}`, { method: "DELETE", headers: { ...H, Prefer: "return=representation" } });
+    const taken = lr.ok ? await lr.json() : [];
+    if (!lr.ok || !taken.length) bad(`could not take the account's log away to walk First pitches: ${lr.status}`);
+    else {
+      await page.goto(base, { waitUntil: "domcontentloaded", timeout: GOTO_MS });
+      let home = "";
+      for (let i = 0; i < 60; i++) { home = (await page.evaluate(() => document.body.innerText || "")).toLowerCase(); if (home.includes("first pitches")) break; await new Promise((r) => setTimeout(r, 1000)); }
+      if (home.includes("first pitches")) ok("with no logged climb, Home shows First pitches");
+      else bad("with no logged climb, Home does not show First pitches. Screen: " + home.slice(0, 400));
+      if (home.includes("2 of 3")) ok("First pitches reads 2 of 3 (objective saved, partner found)");
+      else bad("First pitches does not read '2 of 3'");
+      if (home.includes("log your first climb") && home.includes("on log a climb")) ok("the one row left, Log your first climb, is open with its hint");
+      else bad("the Log your first climb row is not open with its hint");
+      if (home.includes("take the quick tour")) bad("Finish setting up still offers the tour while First pitches shows");
+      else ok("Finish setting up does not repeat the tour beside First pitches");
+      if (await clickText("Log a climb")) { await settledText(page); ok("the row's button, Log a climb, is clickable"); } else bad("First pitches offers no 'Log a climb' button");
+      const back = await fetch(`${SUPABASE_URL}/rest/v1/climb_logs`, { method: "POST", headers: { ...H, Prefer: "return=representation" }, body: JSON.stringify(taken) });
+      if (!back.ok) bad(`could not put the account's log back: ${back.status} ${await back.text()}`);
+      await page.goto(base, { waitUntil: "domcontentloaded", timeout: GOTO_MS });
+      await settledText(page);
+    }
+  }
   if (!(await openFromMenu(page, "Profile"))) dead("no Profile card in the Menu after the reload");
   await settledText(page);
   const reloaded = await page.evaluate(() => document.body.innerText || "");
@@ -461,7 +533,7 @@ try {
 
     const mateClick = async (t) => mp.evaluate((txt) => {
       const el = [...document.querySelectorAll("button,a,[role=button]")]
-        .find((e) => (e.innerText || "").trim() === txt);
+        .find((e) => (e.innerText || "").trim().toLowerCase() === txt.toLowerCase());
       if (!el) return false; el.click(); return true;
     }, t);
 
@@ -524,17 +596,17 @@ try {
     if (msgBefore.length === 0) ok("no messages between the two accounts yet");
     else bad(`expected 0 messages before the share, found ${msgBefore.length} — the assertion below would be vacuous`);
 
-    // ?zr=1 calls the app's OWN openRoute(), so no browse drill-in can defeat it. Waiting on
-    // __routeOpen as WELL as on the text settling: settling says nothing about whether the
-    // navigation has happened yet, which is what check:selected-state's first CI run got wrong.
-    await page.goto(base + "?zr=1", { waitUntil: "domcontentloaded", timeout: GOTO_MS });
-    await page.waitForFunction(() => window.__routeOpen === true, null, { timeout: 60000 })
-      .catch(() => dead("the route page never opened — ?zr=1 did not land, so there is no share sheet to reach"));
+    // THE APP'S OWN LINK TO A CLIMB (`?route=`), which is what a shared link opens. `?zr=1`, the config's opener,
+    // set __routeOpen and left this walk on the Climbs list (2026-12-26, with the database on), so the share
+    // sheet was never reached and the phase read as a missing Share control.
+    await page.goto(base + "?route=" + JOURNEY_ROUTE, { waitUntil: "domcontentloaded", timeout: GOTO_MS });
+    await page.waitForFunction(() => [...document.querySelectorAll("button")].some((e) => /^share$/i.test((e.innerText || "").trim())), null, { timeout: 120000 })
+      .catch(() => dead("the route page never opened from its own link, so there is no share sheet to reach"));
     await settledText(page);
 
     const openedShare = await page.evaluate(() => {
       const b = [...document.querySelectorAll("button")]
-        .filter((e) => /Share$/.test((e.innerText || "").trim()) && (e.innerText || "").trim().length <= 10);
+        .filter((e) => /share$/i.test((e.innerText || "").trim()) && (e.innerText || "").trim().length <= 10);
       if (b.length !== 1) return b.length;
       b[0].click(); return -1;
     });

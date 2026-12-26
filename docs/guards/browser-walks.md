@@ -955,6 +955,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     local state renders perfectly — which is precisely why each needed its own census to find.
     `check:signed-in` walks an account that ALREADY OWNS THINGS and asserts what renders; this one
     performs an action and then asks whether it survived.
+  - **SETUP AS A CLIMB (#4886) AND FIRST PITCHES (#4890) BROKE IT AGAIN, THE SAME WAY** (2026-12-26).
+    Run by hand after both shipped, it stopped four times, every stop a fault in the walk: the home
+    step is a town LOOKUP now (type, *Look up this town*, pick the match), setup ends on a first
+    objective and a register to sign, the Crews switch prints *Mine · Find* in capitals (`innerText`
+    reflects `text-transform`, so match case-insensitively), and `?zr=1` lands on the Climbs LIST when
+    the database is on, so the share step opens the climb by its real link, `?route=<id>`. It now also
+    asks: did the objective picked in setup reach `objectives` (the fixture already owns one, so the
+    count is before + 1), is First pitches ABSENT when all three are done, and with the account's logs
+    removed does it read *2 of 3* with the Log row open and no second tour row. The logs are put back.
   - **THE STEPPED SETUP (#2687) BROKE THE WALK, AND ONLY RUNNING IT SHOWED THAT** (2026-10-24). It
     picked chips and clicked *Finish setup* on what had been ONE screen; setup is now welcome →
     photo → home area → climbing → gender → alerts, so the walk now clicks through the steps, TYPES a
