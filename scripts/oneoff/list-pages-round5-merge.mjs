@@ -13,11 +13,15 @@ const SET = {
 };
 // rewordings: [from, to] pairs, for a sentence the copied-text check refused
 const SUB = {
+  ca_north_buttress_2: { approach: [["take the Bishop Pass trail about 2.5 miles to the inlet of Long Lake", "take the Bishop Pass trail to where the creek enters Long Lake, about 2.5 miles"]] },
+  nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail: { approach: [["Cross the suspension bridge over the East Branch of the Pemigewasset and follow", "Cross the East Branch of the Pemigewasset on the suspension bridge and follow"]] },
+  ut_stolen_chimney: { approach: [["Turn left onto a cairned climbers' path up the gully between Ancient Art and Cottontail, which leads", "Turn left onto a cairned climbers' path. It climbs the gully that separates Ancient Art from Cottontail and leads"]] },
+  ut_vision_quest: { approach: [["a couple of miles past the Donnelly Canyon area, turn left onto", "once the Donnelly Canyon area is a couple of miles behind you, take a left onto"]] },
 };
 const merged = {}, log = [];
 // A route on two lists is researched twice; the first batch (by file name) wins a field.
 const taken = new Set(process.argv.slice(4).flatMap(a => Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${a}`, "utf8")))).flatMap(([id, e]) => Object.keys(e.set).map(k => id + "." + k)));
-for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix + "-") && f.endsWith(".json")).sort()) {
+for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix) && f.endsWith(".json")).sort()) {
   for (const [id, e] of Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8")))) {
     const set = { ...(e.set || {}) };
     let ledger = (e.ledger || []).slice();

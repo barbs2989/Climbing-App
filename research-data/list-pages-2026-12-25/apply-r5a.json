@@ -1,0 +1,1113 @@
+{
+ "ca_spanish_needle_north_ridge": {
+  "area": "ca_spanish_needle",
+  "set": {
+   "overview": "A long walk on the Pacific Crest Trail leads to a saddle north of Spanish Needle, where the real work begins: a rough, brushy scramble along the north ridge and its east flank, over gullies, ribs and false summits, to a small exposed summit block. The hardest moves are class 3 and come right at the top.",
+   "approach": "From the Canebrake Road crossing of the Pacific Crest Trail, about 0.2 miles south of Chimney Peak Campground, park at the campground and follow the trail south for about 7 miles to the saddle on the crest north of Spanish Needle. Leave the trail there; the summit is a little over half a mile to the south. Canebrake Road is a graded dirt road that is not plowed in winter.",
+   "descent_text": "Reverse the climb to the saddle, following any cairns and faint use trail across the east side of the ridge, then walk the Pacific Crest Trail back north to Canebrake Road. Downclimbing the summit moves is harder than going up, so a short rope is worth having. Allow plenty of time: the short traverse back is slow and the right gullies are easy to miss.",
+   "hazards": [
+    "Loose, crumbly rock in the gullies and along the ridge",
+    "Snow or ice on the north-facing slopes and summit ledges early in the season",
+    "Thick brush and scrub oak on the traverse from the saddle",
+    "Exposed step-across and sloping slab moves just below the summit",
+    "Routefinding is slow, with false summits hiding the true top"
+   ],
+   "dist_km": 12.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.climber.org/reports/2006/1559.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "7 miles of PCT to the crest saddle, summit about 0.6 miles beyond"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2020-04-29-spanish-needle",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 miles on the PCT to the saddle north of the massif"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sites.google.com/view/wacziarg-climbing/2020-04-29-spanish-needle",
+    "https://www.climber.org/reports/2006/1559.html",
+    "https://climber.org/reports/2013/1828.html",
+    "https://climber.org/reports/2000/687.html",
+    "https://climber.org/reports/2001/828.html",
+    "https://themtsarecalling.com/spanishneedle",
+    "https://climber.org/driving/canebrake.html"
+   ],
+   "confidence": "medium",
+   "notes": "Distance is 7 mi trail plus 0.6 mi ridge = 7.6 mi one way, a sum, so unconfirmed. Gain skipped: only figure (3,250 ft) covers a day including North Spanish Needle. Season skipped: no months stated. Some pages rate the summit gully class 4."
+  }
+ },
+ "ca_rockhouse_peak_standard_route": {
+  "area": "ca_rockhouse_peak",
+  "set": {
+   "dist_km": 13.68
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.68,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Rockhouse_Peak.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.5 to 18 miles round trip from Big Meadow, South Manter trailhead shortest; 8.5 miles one way used"
+     },
+     {
+      "url": "https://www.climber.org/reports/2004/1357.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 17 miles round trip from South Manter trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://kernriversierra.com/hike/Rockhouse_Peak.html",
+    "https://www.climber.org/reports/2004/1357.html"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: only combined Rockhouse plus Taylor Dome or traverse figures. Season skipped: only spring/fall, no months."
+  }
+ },
+ "ca_smith_mountain_albanita_trail_and_northeast_ridge": {
+  "area": "ca_smith_mountain",
+  "set": {
+   "gain_ft": 1100,
+   "dist_km": 2.74
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "1100 feet of climbing"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,130 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 2.74,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.3 miles for the hike, taken as round trip; 1.7 miles one way"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.52 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+    "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "The second page's ascent is labelled North Slope but also follows the Albanita Trail. Season skipped: only a note that the Monache road opens late July or August, no end month."
+  }
+ },
+ "ca_kern_peak_kern_peak_trail_east_face": {
+  "area": "ca_kern_peak",
+  "set": {
+   "season": "May-Oct",
+   "dist_km": 20.92
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 20.92,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://sierrapeaks.org/archives/sps01528.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9 miles to Redrock Meadows plus 8 miles round trip to the summit: 13 miles one way"
+     },
+     {
+      "url": "https://hikingwithtj.com/southern-sierra-nevada-05-22-2020-05-24-2020/",
+      "retrieved_at": "2026-12-25",
+      "fact": "27.71 miles round trip from Blackrock: 13.9 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps01528.htm",
+    "https://hikingwithtj.com/southern-sierra-nevada-05-22-2020-05-24-2020/",
+    "https://en.wikipedia.org/wiki/Kern_Peak"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: sources disagree (about 4,500 vs 5,902 ft cumulative)."
+  }
+ },
+ "ca_coyote_peaks_via_coyote_pass_and_the_saddle": {
+  "area": "ca_coyote_peaks",
+  "set": {
+   "approach": "Begin at the Mineral King trailhead at the end of Mineral King Road and follow the Farewell Gap trail up to the gap. Keep south on the trail, past the creek crossings, to Coyote Pass; the distance makes this an overnight outing for most. Beyond the pass, head for the peaks, going left around the west summit to reach the notch between the two tops, where the boulder scramble starts.",
+   "descent_text": "Scramble back down the boulders to the notch between the summits, pass around the west top to pick up the way in, and return over Coyote Pass and Farewell Gap to Mineral King. Tread and signs are unreliable near the pass, so note the key turns on the way out.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Faint tread with fallen logs and confusing junctions on the way to Coyote Pass",
+    "Thick whitethorn and ceanothus brush where the trail is lost",
+    "Long dry stretches; fill water at the creeks before the pass",
+    "Deep snow can cover the trail and saddle below the summits"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://climber.org/reports/1997/240.html",
+    "https://valhikes.blogspot.com/2015/07/coyote-pass.html",
+    "https://www.nps.gov/seki/planyourvisit/road-information.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Mineral King Road window (late May to last Wednesday of October); late May rounded to Jun. Gain and distance skipped: the only summit figures for this line were on SummitPost; the other figures start at Lewis Camp or stop before the pass."
+  }
+ },
+ "ca_vandever_mountain_south_slope_from_farewell_gap": {
+  "area": "ca_vandever_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/seki/planyourvisit/road-information.htm",
+    "https://www.nps.gov/thingstodo/mineral-king-trails.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead road window: late May to end of October."
+  }
+ },
+ "ca_variation_to_the_great_chimney": {
+  "area": "ca_florence_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/seki/planyourvisit/road-information.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the trailhead road window. Gain skipped: only about 4,000 ft to the base of the route is published; the other totals are for the Franklin Pass ridge."
+  }
+ },
+ "ca_northwest_ridge_7": {
+  "area": "ca_sawtooth_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/seki/planyourvisit/road-information.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the trailhead road window. Gain skipped: no opened page states a figure for this peak alone (the 6,500 ft figure includes Needham)."
+  }
+ },
+ "ca_needham_mountain_standard_route": {
+  "area": "ca_needham_mountain",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/seki/planyourvisit/road-information.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Mineral King Road window."
+  }
+ },
+ "ca_cartago_peak_standard_route": {
+  "area": "ca_cartago_peak",
+  "set": {
+   "dist_km": 7.93
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.93,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://hikingwithtj.com/cartago-peak-06-11-2021/",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.85 mi full hike, about 4.93 mi one way from the aqueduct side"
+     },
+     {
+      "url": "https://www.climber.org/reports/2006/1479.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "nearly 10 mi round trip from Cartago aqueduct, about 5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hikingwithtj.com/cartago-peak-06-11-2021/",
+    "https://www.climber.org/reports/2006/1479.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: pages give single outing dates and heat or snow remarks, no month window."
+  }
+ },
+ "ca_north_ridge_5": {
+  "area": "ca_cirque_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://hikingguy.com/hiking-trails/hikes-around-mt-whitney/cottonwood-lakes-hike/"
+   ],
+   "confidence": "medium",
+   "notes": "Season rests on one page giving late June through October for the Cottonwood Lakes trailhead hike."
+  }
+ },
+ "ca_mount_guyot_guyot_pass_route": {
+  "area": "ca_mount_guyot",
+  "set": {
+   "overview": "Mount Guyot is a sandy, rounded summit of about 12,300 feet just west of the Pacific Crest Trail above Rock Creek. The climb leaves the trail at Guyot Pass and follows the northeast ridge over sand and boulders, with only brief easy scrambling. The top is a broken crest with several high points, and the highest is the far one to the west.",
+   "approach": "Start at the Cottonwood Pass trailhead in Horseshoe Meadow, at the end of Horseshoe Meadow Road above Lone Pine. Climb 3.5 miles to Cottonwood Pass and turn north on the Pacific Crest Trail, passing Chicken Spring Lake and the Siberian Pass junction. Drop to the Rock Creek crossing near mile 14, then climb to Guyot Pass at about mile 16.8. Leave the trail there and head west up the ridge, under a mile to the summit.",
+   "descent_text": "Go back down the northeast ridge to Guyot Pass, or drop off its face through the sand between the boulders to rejoin the trail. Follow the Pacific Crest Trail down to Rock Creek, climb back out of the canyon and return over Cottonwood Pass to Horseshoe Meadow.",
+   "hazards": [
+    "Several summit points look alike, and the true high point is the far western one",
+    "Loose, tiring sand on the ridge and the trail",
+    "A long return with a steep climb back out of the Rock Creek canyon",
+    "Little water on the upper mountain apart from lingering snow patches"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "http://mountwhitney.sierra-hikes.com/",
+    "https://www.sierradescents.com/hiking/pacific-crest-trail/onion-to-cottonwood.html",
+    "http://drdirtbag.com/2018/11/06/guyot/",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/",
+    "https://sierrapeaks.org/archives/sps01424.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Distance is trail mileage to Guyot Pass (16.8) plus just under 1 mi to the top = about 17.7 mi. Another page calls the usual outing a 30 mi round trip (15 mi one way), so unconfirmed. Season skipped: no page fixes months for the Cottonwood Pass side. Existing gain not touched. One page reports a little class 3 at the top; row says Class 1."
+  }
+ },
+ "ca_joe_devel_peak_standard_route": {
+  "area": "ca_joe_devel_peak",
+  "set": {
+   "approach": "Start at the Cottonwood Pass trailhead at the end of Horseshoe Meadow Road above Lone Pine. Hike over Cottonwood Pass and follow the Pacific Crest Trail past Chicken Spring Lake down to Rock Creek, the usual place to camp. From the creek crossing, head northeast above the wet meadows, cross Perrin Creek and climb the southwest side of the peak, choosing rock over sand where you can.",
+   "descent_text": "Return down the sandy southwest side and take a direct line back to the Pacific Crest Trail at Rock Creek. From the summit plateau, follow the long southwest ridge for several hundred feet before dropping off, and avoid the chutes that leave the plateau directly. Then retrace the trail over Cottonwood Pass.",
+   "hazards": [
+    "Chutes off the summit plateau look inviting but end in cliffs",
+    "Loose sand and scree on the upper slopes",
+    "False summits on the ridge; the true top is the leftmost point",
+    "Afternoon thunderstorms, with exposure to lightning above the trees",
+    "Stream crossings run high after a big snow year"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps01438.htm",
+    "https://sierrapeaks.org/archives/sps01529.htm",
+    "https://sierrapeaks.org/archives/sps00687.htm",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/"
+   ],
+   "confidence": "medium",
+   "notes": "Distance skipped: no reliable trailhead-to-summit figure (one old outing sums to about 19 mi, which conflicts with other legs). Season skipped: no month window for this side."
+  }
+ },
+ "ca_asleep_at_the_wheel_2": {
+  "area": "ca_mt_chamberlin",
+  "set": {
+   "descent_text": "From the summit, head down and to the right and descend a scree gully back into the Crabtree Lakes basin; early in the season this can hold enough snow to need snow gear. An easier-angled alternative is the sandy southwest side of the mountain. From the basin, reverse whichever approach you used back to the trailhead."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/trip-reports/california/chamberlin-and-miter/",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/"
+   ],
+   "confidence": "medium",
+   "notes": "Descent is the peak's standard way off, not specific to this route's top-out. Gain and distance skipped: published figures are approach mileage to the basin, not to the summit. Season skipped: no month window."
+  }
+ },
+ "ca_mount_corcoran_standard_route": {
+  "area": "ca_mount_corcoran",
+  "set": {
+   "overview": "Mount Corcoran is a jagged granite summit on the Sierra crest next to Mount LeConte, usually gained from the notch beside it. The climb from Tuttle Creek is a long, rough approach followed by loose chutes to the notch and a short gully to the top. Expect mostly class 2 scree with some class 3 moves, loose rock and careful route-finding among the summit towers.",
+   "approach": "From Lone Pine, drive to the Tuttle Creek campground area, then take the dirt Granite View Drive west and keep right at the fork near the houses; low cars should stop short of the trailhead. A trail leads about a mile to a stone cabin, then a faint, steep use path climbs above the south side of Tuttle Creek, crossing it higher up, to benches near treeline for camp. Continue up the cirque between Corcoran and LeConte to a chute that reaches the notch.",
+   "descent_text": "Come down the short gully to the notch and descend the loose chute back into the cirque, staying together to limit rockfall. Lower on the scree, stay high until directly above the chute leading to the meadows to avoid large talus, then pick up the use path down Tuttle Creek to the trailhead.",
+   "hazards": [
+    "Loosely bound rock in the upper chute below the notch",
+    "Steep, icy snow on shaded slopes and in the gullies",
+    "Faint use paths along Tuttle Creek that are easy to lose on the way out",
+    "Lightning on the exposed crest during afternoon storms",
+    "Chockstones in the gullies and a confusing cluster of summit towers"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps00583.htm",
+    "https://sierrapeaks.org/archives/sps01659.htm",
+    "https://climber.org/reports/2002/965.html",
+    "https://summitborn.com/mount-corcoran-mountain-guide/"
+   ],
+   "confidence": "medium",
+   "notes": "Row does not say which side; used the Tuttle Creek line the SPS reports describe (fits the stored gain). Meysan Lake is the other common start. Season from one generic guide page saying midsummer through early fall (low confidence). Distance skipped: no trailhead-to-summit figure."
+  }
+ },
+ "ca_mount_leconte_northwest_chute": {
+  "area": "ca_mount_leconte",
+  "set": {
+   "descent_text": "Go back the way you came. Scramble down the summit blocks into the chute to the chockstone step, the hardest part of the way down, where a short rappel or handline is worth having. Below it, regain the plateau toward Mount Mallory, then drop down the talus and chute to Meysan Lake and follow the Meysan Lakes Trail out to Whitney Portal Road."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/trip_reports/leconte_1.html",
+    "https://www.climber.org/reports/2009/1710.html",
+    "https://climber.org/reports/2001/783.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: only figures found run to Meysan Lake, not the summit. Season skipped: no page fixes months."
+  }
+ },
+ "ca_mount_mallory_east_slopes_from_meysan_lake": {
+  "area": "ca_mount_mallory",
+  "set": {
+   "overview": "A Class 2 scramble up the Meysan Lake side of Mount Mallory. From the lake, a steep gully near the south side of the east ridge leads up to the plateau and the summit blocks. The ground is loose scree, sand and talus, so the work is mostly in the footing, and snow can linger in the chutes well into summer.",
+   "descent_text": "Come back down the same chute you climbed; it goes much faster than on the way up, but the loose rock still needs care. Pick out the line carefully from the top, because neighbouring chutes can run into cliffs or cost hours. At the bottom, pass around Meysan Lake, easier along its east shore, and follow the Meysan Lakes Trail to Whitney Portal Road."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "http://www.firstchurchofthemasochist.com/2018/07/mount-mallory-and-lone-pine-peak-from.html",
+    "https://www.snwburd.com/bob/trip_reports/leconte_1.html",
+    "https://www.climber.org/reports/2009/1710.html",
+    "https://climber.org/reports/2012/1806.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain/distance skipped: the one summit-trip figure appeared only in a search summary and was not on the opened page; other figures are split by camp. Season skipped."
+  }
+ },
+ "ca_mt_irvine_stone_meysan": {
+  "area": "ca_mt_irvine",
+  "set": {
+   "hazards": [
+    "A loose ledge and a blocky, loose crack on the first pitch",
+    "The finishing ridge is blocky third to low fifth class terrain",
+    "The descent by way of Green Pass is strenuous, more so with heavy packs"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/127363035/stone-meysan"
+   ],
+   "confidence": "medium",
+   "notes": "Gain, distance and season skipped: no page gives them (the May-Oct note is an access rule, not a season)."
+  }
+ },
+ "ca_mount_mcadie_via_arc_pass": {
+  "area": "ca_mount_mcadie",
+  "set": {
+   "descent_text": "Reverse the climb. Follow the ramp back to the notch and climb the steep Class 3 step up to the south summit, then work down the talus and scree to Arc Pass. Descend the loose pass to Consultation Lake and walk the Mount Whitney Trail down to Whitney Portal. Note the way across the summit ridge on the way in, as it is harder to find going back.",
+   "hazards": [
+    "Steep, exposed Class 3 downclimb into the summit notch; some parties will want a rope",
+    "Arc Pass is a steep slope of loose rock and scree",
+    "A broad snowfield can lie below Arc Pass above Consultation Lake",
+    "The line near the summit is hard to follow, especially on the way down"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://climber.org/reports/2001/783.html",
+    "https://climber.org/reports/2009/1715.html",
+    "https://www.scaruffi.com/travel/mcadie.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain, distance and season skipped: none found. Pages differ in naming the summits (south/middle); the row's naming was kept."
+  }
+ },
+ "ca_mount_young_standard_route": {
+  "area": "ca_mount_young",
+  "set": {
+   "overview": "Mount Young is a granite summit just southwest of Mount Hale, west of the Mount Whitney group. The standard line is a Class 1 walk up its south side on sand, scree and small talus, with no real climbing moves. The John Muir Trail passes below the mountain, and Young is easily paired with neighbouring Hale.",
+   "approach": "Reach the John Muir Trail on the west side of Mount Whitney, either from Whitney Portal over Trail Crest or from the Crabtree Meadow side, and head for the Guitar Lake and Timberline Lake area below the peak. Leave the trail there and climb the broad chute and talus slopes that lead up toward Mount Young and Mount Hale.",
+   "descent_text": "Walk back down the sand and talus slopes you came up to the John Muir Trail, then follow the trail back to camp or out the way you came in. If you are continuing to Mount Hale, cross the saddle between the two and come down from there.",
+   "hazards": [
+    "Thunderstorms can build fast enough to force a retreat from the open slopes",
+    "Snow on the upper slopes can be very hard in the morning and soft by afternoon early in the season"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Young_(California)",
+    "https://www.ethangoldblum.com/posts/jmt/week3/",
+    "https://www.trailnamebackstroke.com/guyot-young-hale-2018/",
+    "https://www.climber.org/TripReports/1998/373.html"
+   ],
+   "confidence": "low",
+   "notes": "Wikipedia rates the south slope Class 2 while the row says Class 1. Gain, distance and season skipped: no trailhead-to-summit figure or months."
+  }
+ },
+ "ca_mount_hale_standard_route": {
+  "area": "ca_mount_hale",
+  "set": {
+   "overview": "Mount Hale is a granite summit west of the Sierra crest near Mount Russell and Mount Whitney. Its easiest line climbs the south side from the John Muir Trail, a Class 1 hike over sandy ground between large boulders. The north side is far steeper, and Mount Young sits close by to the southwest for an easy second summit.",
+   "approach": "Get to the John Muir Trail on the west side of Mount Whitney, from Whitney Portal over Trail Crest or from Crabtree Meadow, and make for Guitar Lake. From near the lake, cross the low ridge to the foot of Hale's south slopes and climb the sandy, bouldery ground to the summit.",
+   "descent_text": "Return down the south slopes; the sand makes for a quick descent to the trail, then cross the low rise back to Guitar Lake. Parties adding Mount Young drop a few hundred feet and climb to it over easy ground before heading down.",
+   "hazards": [
+    "Afternoon thunderstorms can force a retreat from the open upper slopes",
+    "Early in the season snow can be hard in the morning and soft later in the day"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Hale_(California)",
+    "http://www.sierrapeaks.org/archives/sps01739.htm",
+    "https://www.snwburd.com/bob/trip_reports/hale_1.html",
+    "https://www.climber.org/TripReports/1998/373.html",
+    "https://www.ethangoldblum.com/posts/jmt/week3/"
+   ],
+   "confidence": "low",
+   "notes": "Wikipedia rates the south slope Class 2 while the row says Class 1. Distance and season skipped: none found for this line."
+  }
+ },
+ "ca_west_ridge_direct": {
+  "area": "ca_mt_carillon",
+  "set": {
+   "approach": "From Whitney Portal, start up the Mount Whitney Trail and turn off onto the unofficial North Fork of Lone Pine Creek track, which involves some Class 3 scrambling on the way to Lower Boy Scout Lake. Continue up past talus and slabs toward Clyde Meadow, turn off before Upper Boy Scout Lake, and climb sandy slopes to the Russell-Carillon col at about 13,250 feet, where the ridge begins.",
+   "descent_text": "From the summit, scramble a short way down the south or southwest side until you reach talus and sand, then head south down the sandy slopes to rejoin the approach. Follow the North Fork of Lone Pine Creek past the Boy Scout Lakes and back down to Whitney Portal.",
+   "hazards": [
+    "Long, loose talus and sand on the climb to the Russell-Carillon col",
+    "Class 3 ledges on the North Fork approach need care, especially with packs",
+    "Exposure on the ridge crest when the difficulties are taken head-on",
+    "No fixed anchors on the ridge"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112086512/west-ridge-indirect",
+    "https://mountainproject.com/area/109359907/mt-carillon",
+    "https://climber.org/reports/1996/96.html"
+   ],
+   "confidence": "medium",
+   "notes": "Approach and descent come from the Indirect route page, which shares the same col start and finish as the Direct. Gain and season skipped: none found."
+  }
+ },
+ "ca_tunnabora_peak_south_slope_from_tulainyo_lake": {
+  "area": "ca_tunnabora_peak",
+  "set": {
+   "overview": "Tunnabora is a 13,563-foot granite peak on the Sierra crest north of Mount Russell. This line approaches from Whitney Portal over the Russell-Carillon pass, drops to Tulainyo Lake and finishes up the sandy south slopes. The final climb is an easy but tedious slog in loose footing; the harder ground is on the way in, at the pass.",
+   "approach": "From Whitney Portal, take the North Fork of Lone Pine Creek track off the Mount Whitney Trail to Lower Boy Scout Lake and on past Clyde Meadow. Climb the sandy slopes to the Russell-Carillon pass, drop about 500 feet on its north side to Tulainyo Lake, and go around the shore to the foot of the south slopes. Staying left on the slope gives slightly firmer footing.",
+   "descent_text": "Go down the sandy south slopes to Tulainyo Lake and climb the roughly 500 feet back to the Russell-Carillon pass. From there descend the loose slopes toward Upper Boy Scout Lake and follow the North Fork of Lone Pine Creek back to Whitney Portal.",
+   "hazards": [
+    "Class 3 ground on the north side of the Russell-Carillon pass",
+    "Loose sand and sidehill rock around Tulainyo Lake and on the climb back to the ridge",
+    "Creek crossings on the North Fork can be iced over late in the season",
+    "The climb back to the pass comes late in a long day above 13,000 feet"
+   ],
+   "dist_km": 10.46
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.46,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mtnmouse.com/california/sn00t0314p124tunnabora_peak1976.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13 miles round trip from Whitney Portal via the Russell-Carillon saddle; halved to 6.5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mtnmouse.com/california/sn00t0314p124tunnabora_peak1976.html",
+    "https://en.wikipedia.org/wiki/Tunnabora_Peak",
+    "https://thehikingviking.tumblr.com/TunnaboraCarillon",
+    "https://www.scaruffi.com/travel/tunnabor.html"
+   ],
+   "confidence": "medium",
+   "notes": "Class 3 on the north side of the pass is taken from the row's own description. Gain skipped: the only total found (7,750 ft) is a round trip over Cleaver Col, a different line. Season skipped."
+  }
+ },
+ "co_north_ridge_3": {
+  "area": "co_arrow_peak",
+  "set": {
+   "approach": "Start at the Molas Pass trailhead and drop on the Colorado Trail to the Animas River, then follow it up Elk Creek to the large beaver ponds. At the far east end of the ponds, take the unmaintained Vestal Creek trail steeply up into Vestal Basin, about 2.5 miles and 1,400 feet of climbing. Just before the first meadow, leave the trail, cross the creek on logs, and pick up a faint path. A treed ramp leads up and right to Arrow's north side.",
+   "descent_text": "From the summit, come down by the standard ramp system on the Vestal Basin side rather than reversing the ridge. Stay toward the east side high up, over slabs, then follow the upper ramp down to where it meets the large lower ramp and take that into the basin. The slabs and long ramps are a bad place to slip, especially with snow on them. Return down Vestal Creek and Elk Creek to Molas Pass, saving strength for the climb back up from the river."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://drdirtbag.com/2020/09/30/arrow-vestal-trinity-storm-king/",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=22797",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=22327",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=10939"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: only whole-trip totals. Season skipped: no opened non-SummitPost page fixes months. The drop to the Animas and climb back are from the row's waypoints and general geography of the Molas approach; verify. drdirtbag says the line is a north ridge and feels easier than 5.6."
+  }
+ },
+ "ut_jah_man": {
+  "area": "ut_sister_superior_group",
+  "set": {
+   "overview": "A desert tower climb in six pitches up Sister Superior, the thin, tallest spire of its group above Castle Valley. A rockfall in January 2020 took the original start. The replacement lower pitches are far harder than the old 5.10c rating, with a traverse around 5.11+ and a calcite finger crack around 5.12, before easier corners, a thin-hands crack and bolted face moves to the summit.",
+   "approach": "From Moab, drive River Road (Highway 128) to the unmarked dirt Ida Gulch road, about 0.9 miles past the Castle Valley turnoff. Park near the start or drive up the wash as far as the vehicle allows; the road is often rough. Walk the road and wash, nearly 1.5 miles from the bottom, to cairns where a trail climbs to a low saddle, crosses easier ground, then goes steeply up talus to the base. It is a much harder walk than the one to Castleton.",
+   "descent_text": "Rappel the Jah Man line. With a single 70 m rope it goes in four rappels: a short one off the summit, two more down the upper and middle anchors, and a last one to the ground past the rockfall scar. A single 60 m rope needs more stations, so do not assume it reaches; knot the ends. Clip the newest anchors and back away from old hardware. Then walk out the way you came.",
+   "hazards": [
+    "Detached pillar and poor rock on the first pitch",
+    "Large loose blocks on ledges that can hit the belayer",
+    "Unstable rock around the 2020 rockfall scar at the base",
+    "Old star-drive bolts and piton among the fixed gear",
+    "Sandstone breaks easily when wet; stay off for days after heavy rain"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105717373/jah-man",
+    "https://www.mountainproject.com/area/105716949/sister-superior-group",
+    "https://stephabegg.com/?p=55482",
+    "https://gripped.com/news/new-start-to-collapsed-pitches-of-jahman-in-moab/"
+   ],
+   "confidence": "medium",
+   "notes": "The row grade 5.10c predates the 2020 rockfall; current free grade is about 5.11+/5.12 and the grade field should be reviewed. Season, gain, distance skipped. Rappel count: 4 with one 70 m (one page also says 3 with 70 m)."
+  }
+ },
+ "ut_stolen_chimney": {
+  "area": "ut_ancient_art",
+  "set": {
+   "approach": "From Moab, take Highway 128 to the signed Fisher Towers turnoff and follow the dirt road about 2.2 miles to the small campground and parking lot. Walk the Fisher Towers trail for about a mile, until just past Ancient Art. Turn left onto a cairned climbers' path. It climbs the gully that separates Ancient Art from Cottontail and leads to broken rock below the south-face chimney. Allow 20 to 35 minutes.",
+   "descent_text": "From the corkscrew summit, lower or make the short rappel, cross back over the Sidewalk, and use the three-bolt anchor to rappel to the top of pitch two. Two more single-rope rappels follow: to the top of pitch one, then to the ground. Bring a 70 m rope and knot the ends; do not count on a 60 m to make the two lower rappels. Expect parties climbing below, and check before throwing the rope. Walk back down the gully and trail.",
+   "hazards": [
+    "Muddy, crumbling rock and loose pebbles, mostly on the first pitch",
+    "Extreme exposure on the Sidewalk, diving board and summit corkscrew",
+    "Fixed bolts in soft rock can be weathered or damaged; falls on some pitches could be fatal",
+    "Frost or ice on holds in cold weather, and wind near the summit",
+    "Sandstone breaks easily when wet; do not climb during or just after rain"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105717310/stolen-chimney",
+    "https://www.mountainproject.com/area/105716859/ancient-art",
+    "https://stephabegg.com/?p=4146",
+    "https://www.roadtripryan.com/go/t/utah/moab/ancientarts"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: pages give only spring and fall. Distance skipped (about a mile plus the gully). Rope length: one page says 60 m needs two ropes; others give three single-rope rappels without a length."
+  }
+ },
+ "ut_vision_quest": {
+  "area": "ut_king_of_pain",
+  "set": {
+   "approach": "Driving into Indian Creek, once the Donnelly Canyon area is a couple of miles behind you, take a left onto the signed Beef Basin Road. Cross the creek, go over a cattle guard and turn right at once. Follow that road until you are below the serrated ridge of the Bridger Jacks; a truck is best. A large cairn between two campsites marks the climbers' trail, a fairly moderate walk up to the towers. King of Pain is the tallest of the spires apart from the butte.",
+   "hazards": [
+    "Ropes often jam on the pull during the descent",
+    "Poorly protected face moves on the last pitch, where a fall would be serious",
+    "Seasonal raptor closures apply in the area; check current notices",
+    "Desert sandstone is fragile when wet; stay off after rain"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105717655/vision-quest",
+    "https://mountainproject.com/area/105716886/the-bridger-jacks",
+    "https://chossclimbers.com/testing/us/utah/moab-area/vision-quest"
+   ],
+   "confidence": "medium",
+   "notes": "Single 70 m in four rappels rests on one page (chossclimbers); Mountain Project describes the fixed rappels with two ropes. Verify before relying on it. Season, gain, distance skipped."
+  }
+ },
+ "ca_florence_peak_standard_route": {
+  "area": "ca_florence_peak",
+  "set": {
+   "overview": "Florence Peak is a 12,432-foot summit above Franklin Lakes in the Mineral King country of Sequoia National Park. The usual way up follows the trail to Franklin Pass, then heads south along the ridge over talus and big boulders. The going is mostly Class 2, with the odd harder move depending on the line, and the view takes in the Kaweahs and the Whitney region.",
+   "approach": "Drive the narrow, winding Mineral King Road to its end and start on the Franklin Pass trail, passing the Farewell Gap junction. It is about 5.6 miles and 2,750 feet to Franklin Lakes, a common camp with bear boxes. Keep climbing the switchbacks to Franklin Pass near 11,800 feet, leave the trail there, and follow the ridge or the slopes just east of it south to the summit.",
+   "descent_text": "Return the same way, north along the ridge to Franklin Pass, where the east side of the crest gives slightly easier walking. Then take the trail down past Franklin Lakes to Mineral King. Dropping off the west side instead means short Class 3 cliff bands and careful routefinding.",
+   "gain_ft": 4850,
+   "dist_km": 11.91,
+   "season": "Jun-Oct",
+   "hazards": [
+    "Large talus and boulders on the ridge, with occasional Class 3 moves off the easiest line",
+    "Short cliff bands if you leave the ridge on the west side",
+    "Strong wind on the exposed pass and ridge",
+    "Marmots at the Mineral King parking area chew vehicle hoses and wiring in spring and early summer"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4850,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://climber.org/reports/2001/755.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,750 ft to Franklin Lakes plus about 2,100 ft on to the summit"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.91,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://climber.org/reports/2001/755.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "5.6 mi to Franklin Lakes plus 1.8 mi to the summit, 7.4 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://climber.org/reports/2001/755.html",
+    "https://climber.org/reports/2004/1352.html",
+    "https://valhikes.blogspot.com/2013/07/franklin-pass.html",
+    "https://themtsarecalling.com/vandever/",
+    "https://nps.gov/seki/planyourvisit/mineral-king.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the road window (late May-Oct)."
+  }
+ },
+ "ca_east_buttress_2": {
+  "area": "ca_mt_irvine",
+  "set": {
+   "approach": "Start at the Meysan Lakes trailhead by the family campground at Whitney Portal and follow the Meysan Lake trail up its steep switchbacks to the head of the drainage. Camp at Camp Lake, Grass Lake or upper Meysan Lake, the last being closest; with overnight loads plan on more than three hours. From the lake, cross to the buttress and begin in a chimney system set back to the right of its toe. Overnight stays need a permit.",
+   "descent_text": "From the top, go down one of the gullies back to Meysan Lake. The east chute is mostly easy sand followed by big talus, with a short Class 3 step. The north chute is steep, loose and dirty, and is better when filled with snow. Carry spare cord to back up the rappel station partway up the route, above the eighth pitch.",
+   "hazards": [
+    "Loose rock on the ledgy buttress can strike the belayer and rope",
+    "Old bail slings and fixed anchors need backing up",
+    "Loose scree and shifting boulders in the descent chutes, with possible snow or running water",
+    "Seasonal access limits apply to some high peaks in this watershed; check current forest rules"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/109449472/east-buttress",
+    "https://www.mountainproject.com/area/109449456/mt-irvine",
+    "https://shirtandtieadventures.blogspot.com/2024/08/unfinished-business-on-mt-irvine.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped. Gain and distance skipped: figures only reach Meysan Lake. Replaces the thin descent_text, keeping the rappel back-up cord fact."
+  }
+ },
+ "ca_south_slope_to_southeast_ridge": {
+  "area": "ca_mt_gardiner",
+  "set": {
+   "approach": "From Road's End at the end of Highway 180 in Kings Canyon, hike the Bubbs Creek trail past the Sphinx Creek junction to Charlotte Creek. Leave the trail and follow a use path on the west side of the creek, past the foot of Charlotte Dome. Cross granite slabs, then head northeast up the drainage through pines into a talus basin below the broad south side of the mountain, where the long climb to the south summit begins.",
+   "descent_text": "Recross the knife-edge to the south summit and go back down the south side much as you came, aiming toward Charlotte Dome. Watch for the use trail near the dome, which is easy to lose in the brush, and stay low enough to avoid the steeper slabs. Once back on the Bubbs Creek trail, it is about 7 miles out to Road's End.",
+   "dist_km": 17.46,
+   "season": "Jun-Oct",
+   "hazards": [
+    "Steep, loose scree and talus on the upper slopes",
+    "Exposed knife-edge between the south and north summits, worse with fresh snow",
+    "Dense manzanita and brushy creek crossings below Charlotte Dome",
+    "Slabs near the dome reach low fifth class if you climb too high",
+    "Hard frozen snow can linger on the steeper upper ground"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.46,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://themtsarecalling.com/gardiner/",
+      "retrieved_at": "2026-12-25",
+      "fact": "21.7 mi round trip from Road's End; halved to 10.85 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://themtsarecalling.com/gardiner/",
+    "https://www.snwburd.com/bob/trip_reports/gardiner_2.html",
+    "https://www.climber.org/reports/2000/598.html",
+    "https://www.nps.gov/seki/planyourvisit/cedar-grove.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season is inside the Cedar Grove road window (May to mid-Nov), matching trip dates Jul-Oct. Gain skipped: figures are approximate or include descent regain. Pages rate the summit ridge class 3; row says 4th."
+  }
+ },
+ "ca_mt_harrington_north_ridge": {
+  "area": "ca_mount_harrington",
+  "set": {
+   "overview": "Mount Harrington is a steep granite summit of about 11,000 feet on the Monarch Divide in Kings Canyon. After a long, rough walk in by way of Frypan Meadow and Grizzly Lakes, the north ridge gives a short, airy scramble to the top. It is rated anywhere from 3rd to stiff 4th class, and the exposure is real enough that some parties will want a rope.",
+   "approach": "Start at the Lewis Creek trailhead on Highway 180, near 4,500 feet. Follow the Lewis Creek trail about 6 miles to Frypan Meadow, where a permit is needed to enter the park. Beyond, a steep, unmaintained path leads toward Grizzly Lakes and often disappears. From the lakes, climb slabs and boulders toward Harrington Pass, and near its crest turn left to reach the north ridge.",
+   "descent_text": "Downclimb the north ridge to the notch and retrace the slabs and watercourse past Grizzly Lakes, then the faint trail to Frypan Meadow and the Lewis Creek trail to the car. Take care finding the path below the lakes. Carry a rope if anyone may not want to downclimb exposed 4th-class rock.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Exposed granite on the north ridge and summit block",
+    "Faint, unmaintained tread above Frypan Meadow that is easy to lose",
+    "Steep loose slopes on the climb toward Grizzly Lakes",
+    "Rattlesnakes and heat on the low part of the trail"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107031975/mt-harrington-north-ridge",
+    "https://www.mountainproject.com/approach-trail/120874562/approach-to-mount-harrington",
+    "https://climber.org/reports/1995/42.html",
+    "https://thehikingviking.tumblr.com/Harrington",
+    "http://www.firstchurchofthemasochist.com/2015/08/mount-harrington-via-lewis-creek-deer.html",
+    "https://www.snwburd.com/bob/trip_reports/harrington_1.html",
+    "https://www.nps.gov/seki/planyourvisit/cedar-grove.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Distance page does not name its trailhead. Gain skipped: 6,388 ft figure is below the net climb from Lewis Creek and 7,000 ft is from another start. Season is inside the Highway 180 road window, matching Aug-Sep trip dates. Row discipline is trad."
+  }
+ },
+ "ca_mendenhall_couloir": {
+  "area": "ca_temple_crag",
+  "set": {
+   "descent_text": "Head for Contact Pass. The top of the peak has very exposed third class, then ledges and a gully lead down; stay high at first and drop before the gully steepens and bends right. At the pass, use the short Contact Crack or rappel, checking any old slings, then cross talus back to the lakes and the North Fork trail.",
+   "season": "May-Jun",
+   "hazards": [
+    "Steep snow in the lower couloir",
+    "A tight slot jammed with chockstones is the crux",
+    "The descent gully is easy to misread: it steepens and bends away to the right",
+    "Loose blocks and sandy rubble on the way down from Contact Pass",
+    "Snow can linger on the north side of Contact Pass into summer"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/mendenhall-couloir/106786116",
+    "https://www.mountainproject.com/route/105944489/dark-star",
+    "https://www.mountainproject.com/route/201790398/contact-pass-crack",
+    "https://www.snwburd.com/bob/trip_reports/temple_crag_1.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season rests on the route page's late May to early June. Gain skipped: no page gives a trailhead-to-summit figure. The existing overview's 'notch' finish is consistent with the route page."
+  }
+ },
+ "ca_north_buttress_2": {
+  "area": "ca_mt_goode",
+  "set": {
+   "approach": "From the South Lake trailhead, reached by Highway 168 out of Bishop, take the Bishop Pass trail to where the creek enters Long Lake, about 2.5 miles. Cross the creek and follow faint paths west and uphill to Margaret Lake. From its north side, contour west up the drainage to the right of the scree on climber trails, avoiding the steep, loose moraine, then cross about a quarter mile of talus to the buttress. It is roughly 4.5 miles and 2,500 feet of gain to the base, where a snow patch can turn to hard, dirty ice late in the season.",
+   "descent_text": "Walk off down the second class southeast slope over talus, sand and use trails. Aim for the ground between Saddlerock Lake and Bishop Lake, rejoin the Bishop Pass trail there, and follow it north to South Lake, about 5.5 miles in all."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105805911/mount-goode?print=1",
+    "https://www.mountainproject.com/area/105805911/mt-goode",
+    "https://stephabegg.com/?p=6974",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=12257"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: published figures are to the base of this route (2,500 ft) or for the southeast slope hike (about 3,300 ft, one outing), not for this line to the summit. Season skipped: no opened page fixes months."
+  }
+ },
+ "ca_mount_lamarck_standard_route": {
+  "area": "ca_mount_lamarck",
+  "set": {
+   "overview": "The usual hiking line up Mount Lamarck leaves North Lake, climbs past Lower and Upper Lamarck Lakes, follows the path toward Lamarck Col and finishes up the southeast side of the peak. It needs no technical climbing, but the upper part is off the maintained trail, with talus, boulder fields, some hand-and-foot scrambling near the top and possible snow.",
+   "approach": "Drive up from Bishop to North Lake; the last couple of miles of road are steep and narrow. Take the Lamarck Lakes trail, which switchbacks steeply to Lower Lamarck Lake at about 2.2 miles and goes on to the upper lake at about 2.9. From there follow the Lamarck Col use path south up a ridge and into the next drainage, then leave it for the southeast slopes of the peak.",
+   "descent_text": "Go back down the southeast slopes, pick up the use path and cross-country line to Upper Lamarck Lake, and follow the maintained trail past the lower lake to North Lake.",
+   "hazards": [
+    "Snowfields can last well into summer on the way toward Lamarck Col",
+    "At the head of the drainage, the gap on the left is not Lamarck Col",
+    "Boulder fields and scrambling below the summit",
+    "Summer afternoons often bring thunderstorms; be off high ground by midday"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106606130/mt-lamarck",
+    "https://mountainproject.com/route/106606135/north-couloir",
+    "https://en.wikipedia.org/wiki/Mount_Lamarck",
+    "https://www.onxmaps.com/hiking/edq070mrp6ov/lamarck-col",
+    "https://sayawe.com/trail-guide-lamarck-lakes-bishop-ca/",
+    "https://www.komoot.com/smarttour/e2813572419/mount-lamarck-summit"
+   ],
+   "confidence": "medium",
+   "notes": "Row grade is Class 1; Wikipedia says class 2 and another page class 2-3 at the top. Grade looks wrong and should be checked. Trail mileages to the lakes come from the row's own waypoints."
+  }
+ },
+ "ca_east_buttress_3": {
+  "area": "ca_seven_gables",
+  "set": {
+   "approach": "Start at the Pine Creek Pass trailhead and hike past Pine Lake and Upper Pine Lake toward Honeymoon Lake and into Granite Park. Cross Granite Bear Pass, about 12,400 feet, and travel west through the Bear Lakes, then southwest past small tarns to Vee Lake. Follow its outlet to the East Fork of Bear Creek, cross, and take slabs, talus and snow up to the foot of the east buttress. Count on about 13 miles and more than 4,000 feet of climbing.",
+   "descent_text": "Leave the summit by the easy side: find the second class way around the summit block, follow the long talus slope down to the plateau, and descend the chute of talus, sandy scree and snow toward the Vee Lake basin. Then reverse the approach over Granite Bear Pass to Pine Creek.",
+   "dist_km": 20.92,
+   "hazards": [
+    "Poorer rock and thinly protected options on parts of the buttress",
+    "A loose notch sits between a gendarme and the main ridge",
+    "Snow on the approach below the buttress",
+    "Steep sandy scree and ankle-turning talus in the descent chute"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 20.92,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/117722016/seven-gables",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 13 miles from the Pine Creek Pass trailhead, one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117722016/seven-gables",
+    "https://americanalpineclub.org/publications/aaj/seven-gables-east-buttress/",
+    "https://www.calipidder.com/?p=2907"
+   ],
+   "confidence": "medium",
+   "notes": "Descent is the ordinary hikers' way off back to Vee Lake (one trip write-up); no page gives a descent for this buttress itself. Gain skipped: only 'over 4,000 ft'. Season skipped: no months."
+  }
+ },
+ "ca_the_flying_buttress": {
+  "area": "ca_merriam_peak",
+  "set": {
+   "approach": "From the Pine Creek trailhead off Highway 395, hike the old switchbacking road up to Pine Lake, then continue past Upper Pine Lake and Honeymoon Lake into Granite Park. Leave the trail and cross Royce Pass, about 11,680 feet, to the Royce Lakes, roughly an hour below the north side of Merriam. The trip is about 8 to 9 miles. The line starts just right of the first pitch of the North Buttress, on the toe of the peak.",
+   "descent_text": "From the true summit, scramble down the third class west ridge, then swing around the north side to the saddle between Merriam and Royce Peaks and drop back to the Royce Lakes. Return over Royce Pass to Granite Park and the Pine Creek trail.",
+   "hazards": [
+    "A balanced loose block sits by the first belay ledge",
+    "Brittle flakes on one of the middle crack pitches",
+    "Many loose blocks on a higher ledge",
+    "North-facing and cold, with parts that get no sun",
+    "Retreat is awkward and the summit ridge is exposed if a storm builds"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107697059/the-flying-buttress",
+    "https://www.mountainproject.com/v/merriam-peak/106086810",
+    "https://stephabegg.com/?p=7050"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: the published 4,400 ft is for the approach and is less than summit minus trailhead. Distance skipped: only a range (8-9 miles) to the peak. Season skipped. Grade: route page now reads 5.11a, row says 5.11b."
+  }
+ },
+ "ca_royce_peak_ne_face": {
+  "area": "ca_royce_peak",
+  "set": {
+   "overview": "The northeast face of Royce Peak rises above the Royce Lakes, on the Pine Creek side of the High Sierra. The route takes the most continuous part of the wall, about 500 feet of mostly good rock along the largest crack system, at around 5.6. Snow or talus leads to the base, and the face tops out where the north ridge ends, with the summit still to be gained from there.",
+   "descent_text": "From the summit, walk off to the south on easy class 2 terrain toward the saddle shared with Merriam Peak, then curl around the east side of the mountain to the Royce Lakes. Cross back over Royce Pass to Granite Park and follow the trail down to the Pine Creek trailhead.",
+   "hazards": [
+    "Pine Creek can run fast and high early in the season, making the crossing a wade",
+    "Snow below the Royce-Merriam saddle, steep near its top, turns to mush in afternoon sun",
+    "Sandy, loose footing and boulders on the walk-off"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://americanalpineclub.org/publications/aaj/royce-lakes-basin-royce-peak-two-new-routes/",
+    "https://en.wikipedia.org/wiki/Royce_Peak",
+    "https://climber.org/reports/1999/512.html",
+    "https://www.mountainproject.com/area/124685942/royce-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: no opened page gives a figure to the summit (only a search summary of 21 mi round trip / 6,100 ft, which the page itself did not show). Season skipped."
+  }
+ },
+ "nh_mt_liberty_franconia_notch_liberty_spring_trail": {
+  "area": "nh_mt_liberty_franconia_notch",
+  "set": {
+   "overview": "Liberty Spring Trail is the direct hike up Mount Liberty, a 4,459-foot peak on Franconia Ridge with a bare rocky crown and views all round. Part of the Appalachian Trail, it climbs through forest on long flights of steep rock steps, passes the Liberty Spring tentsite, then meets the ridge for a short final push and an easy scramble to the top. No technical climbing is involved.",
+   "approach": "Park at the trailhead lot just north of the Flume Visitor Center, off Interstate 93 in Franconia Notch. A short link leads to the paved bike path; cross the bridge and find Liberty Spring Trail on the right, about 0.9 mile in all. At 0.6 mile up it, stay right where Flume Slide Trail splits off, cross Spring Brook and climb steeply past the tentsite to Franconia Ridge Trail. Turn right for 0.3 mile to the summit, about 4 miles from the car.",
+   "descent_text": "Return the same way. From the summit, follow Franconia Ridge Trail back 0.3 mile and turn left onto Liberty Spring Trail; going straight leads on toward Little Haystack. Descend the rock steps with care to the bike path and follow it back to the parking lot.",
+   "hazards": [
+    "Long stretches of steep rock steps, slick when wet or muddy",
+    "Spring Brook can mean wet feet in early spring or after heavy rain",
+    "Strong wind and cold above treeline, even on mild days in the valley",
+    "Ice on the upper section outside summer",
+    "Do not use Flume Slide Trail as a way down: it is steep, rocky and usually wet"
+   ],
+   "gain_ft": 3250,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3250,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://bmhatfield.github.io/white-mountains/liberty.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Liberty only via Liberty Spring: 3,250 ft gain"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/mount-liberty/",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,150 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://bmhatfield.github.io/white-mountains/liberty.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.0 miles round trip, so 4.0 one way"
+     },
+     {
+      "url": "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mile round trip from the Flume, 4 mile ascent"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://bmhatfield.github.io/white-mountains/liberty.html",
+    "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/",
+    "https://4000footers.com/liberty.shtml",
+    "https://www.northeasthikes.com/liberty-springs-trail-hike-franconia-notch-new-hampshire/",
+    "https://myoutdoorbasecamp.com/mount-liberty/",
+    "https://nh48.info/peak/mount-liberty",
+    "https://hikernerd.com/peaks/mount-liberty/best-time"
+   ],
+   "confidence": "high",
+   "notes": "The stored description says the hike starts at Lafayette Place; the pages read start it at the Flume / Liberty Spring lot (only one mentions Lafayette Place), so that sentence looks wrong and should be fixed. Season is from observed-condition ratings."
+  }
+ },
+ "nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail": {
+  "area": "nh_bondcliff",
+  "set": {
+   "overview": "This is the usual way to Bondcliff, a 4,265-foot summit deep in the Pemigewasset Wilderness. Miles of nearly level old logging railroad from Lincoln Woods lead to the Bondcliff Trail, which follows a brook before turning steep and rocky, with a scramble where it breaks out of the trees. The top is an open shelf of ledges above sheer drops. It is a very long walking day with no technical climbing.",
+   "approach": "Start at the Lincoln Woods trailhead on the Kancamagus Highway, about 5 miles east of Interstate 93; parking carries a fee. Cross the East Branch of the Pemigewasset on the suspension bridge and follow the flat Lincoln Woods Trail to the Franconia Brook footbridge, around 2.9 miles. Continue into the Wilderness to about 4.7 miles, where Bondcliff Trail bears sharply left. It climbs about 4.4 miles beside Black Brook to the summit, roughly 9.1 miles from the car.",
+   "descent_text": "Return by the same trails: down the ledges and Bondcliff Trail to the junction, then right along the old railroad grade and back over the suspension bridge. Allow daylight and energy for the roughly 9 miles out, and fill water at the brook crossings while they are running.",
+   "hazards": [
+    "Exposed summit ledges above big drops, dangerous in high wind, lightning or poor visibility",
+    "Several Black Brook crossings, awkward when the water is up",
+    "Water can be dry or absent on the upper part of Bondcliff Trail",
+    "About 9 miles from the trailhead, so help and retreat are slow",
+    "A rock scramble near treeline that can ice over"
+   ],
+   "gain_ft": 3100,
+   "dist_km": 14.65
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mountainproject.com/area/107894067/bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,100 ft gain from the Kancamagus Highway"
+     },
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,110 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 14.65,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://unnecessaryclimb.wordpress.com/bondcliff-4265/",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit at 9.1 miles; 18.2 miles round trip"
+     },
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "18 miles out and back, so about 9 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107894067/bondcliff",
+    "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff",
+    "https://unnecessaryclimb.wordpress.com/bondcliff-4265/",
+    "http://kaibab.org/kaibab.org/nh12j/nh12j.htm",
+    "https://www.northeasthikes.com/winter-hike-bondcliff-trail/",
+    "https://nh48.info/peak/bondcliff",
+    "https://hikernerd.com/routes/bondcliff-via-lincoln-woods",
+    "https://hikernerd.com/peaks/bondcliff/best-time",
+    "https://www.komoot.com/guide/2449907/hiking-in-pemigewasset-wilderness",
+    "https://myoutdoorbasecamp.com/bondcliff/"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the weakest item: one page names June-August and September-October as the good seasons for the Wilderness, while observed-condition ratings are best Aug-Sep and weak in October. Lincoln Woods bridge/closure notices were seen and left out as they go stale."
+  }
+ }
+}
