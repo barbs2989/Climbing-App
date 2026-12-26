@@ -1,0 +1,385 @@
+{
+ "nc_iguana_crack": {
+  "area": "nc_amphitheater",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Work up the dihedral, which is dirty and covered in lichen, and set the belay where the corner tops out. Medium and small gear protects."
+   },
+   {
+    "pitch": "2",
+    "notes": "Pull out of the corner onto the slab and follow it to the top. The two pitches can also be run together as one long lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121458993"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121458993": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_iguana_crack.txt"
+   },
+   "changed": "Two pitches from the stated belay at the corner top; no descent for this route given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_the_legacy": {
+  "area": "nc_south_side_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the rappel rings on Sentry Box Ledge, climb on small crimps to a flake that gives poor protection. Small holds and smears lead past it to a delicate move into an undercling at an eyebrow; get the feet set and move up to ring anchors at the bulge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step carefully up off the flake and climb through eyebrows with some runout, then join First Return and continue to the rappel station."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel from the station reached along First Return, using one 70 m rope.",
+   "descent_text": "Finish along First Return to the rappel station and rappel with one 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111416350"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111416350": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_legacy.txt"
+   },
+   "changed": "Two pitches split at the ring anchors on the bulge; one-rope rappel written. Review: kept the rappel lines: the text sends you to the rappel station and names one 70 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_brad_and_tom_s_climb": {
+  "area": "nh_04_central_tongue",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow ramps with a shallow corner that takes protection, and belay at the top of the corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "Head left through a steep bulge with little protection, where small camming units work best, then carry on to the summit on 5.1 ground. The finishing belay has to be improvised from pockets and small bushes."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106491287"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106491287": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_brad_and_tom_s_climb.txt"
+   },
+   "changed": "Two pitches; the variation is left out of the table. No descent given.",
+   "pitch_count_found": 2,
+   "other_findings": "A variation skips the corner-top belay and goes slightly right past a bolt on 5.6 friction to a ledge, then 5.1 to the top."
+  }
+ },
+ "nh_flying_moose_arete": {
+  "area": "nh_5_lost_boys_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the sharp arete with the bolts on its left to a bulge, then move left onto good holds. Pull over, follow cracks and seams to a second bulge, and finish up the slab above it to a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short extension clips a few more bolts to the top. Most parties stop at the first anchor and leave this off."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112004285"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112004285": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_flying_moose_arete.txt"
+   },
+   "changed": "Two pitches: main climb to the first anchor and the short extension. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_murphy_s_rule": {
+  "area": "nh_cone_head_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "notes": "Climb the unprotected face, get over the arch and belay about 20 ft above it. The belay is makeshift, with a stopper and very little to back it up."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Move up and left across one ceiling to the next and pass it on its right side, then finish on very dirty face climbing. The ceilings protect very well; cams are essential there."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106492131"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106492131": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_murphy_s_rule.txt"
+   },
+   "changed": "Two pitches split at the belay above the arch.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_something_fishy": {
+  "area": "nh_buffalo_pit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "At the far left end of the cliff, climb the crack that breaks the wall into a groove leaning right, and belay at a two-bolt anchor. The line is overgrown."
+   },
+   {
+    "pitch": "2",
+    "notes": "Ramble up and right to a large pine at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106289977"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106289977": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_something_fishy.txt"
+   },
+   "changed": "Two pitches split at the bolted anchor. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_standard_route_8": {
+  "area": "nh_06_square_ledge_pinkham_notch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start by the prominent corner at the far left of Square Ledge, anchored to a birch, and climb the middle of three cracks. Belay on a small ledge about two thirds of the way up the face, where the leader stays in sight."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on to the summit, either sticking with the crack system or using the big holds on the face. The climbing takes a wide range of gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105973013"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105973013": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_standard_route_8.txt"
+   },
+   "changed": "Two pitches split at the usual small ledge. No descent given. Review: kept the split: the text states where the usual first belay is.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_they_come_and_they_go": {
+  "area": "nh_apocalypse_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Go up the right side of the offwidth with a tricky step right outside the crack, gain a ledge, then come back left for another awkward move to good footholds. Clip the small oak in the crack, step left to the knobs on the face, where it is a long way to the next bolt, move carefully left on blocks, then head right past another bolt to a small slanting corner and a two-bolt belay. Expect heavy lichen."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.2",
+    "lengthM": 21,
+    "notes": "Climb about 70 ft of very dirty slab, with two points of protection, to trees, then rappel back to the bolt belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106932264"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106932264": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_they_come_and_they_go.txt"
+   },
+   "changed": "Two pitches; no whole descent line since the way down from the bolt belay is not clear. Review: confirmed no descent line; the walk down mentioned has no clear starting point.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_lichen_to_liken": {
+  "area": "nm_beastie_alley",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Thin face climbing beside Thunder Toad, on its right, leads into broad cracks under a little roof; exit leftward up a big seam. The awkward moves are at the start. Belay after about 85 ft at the chain anchors shared with Thunder Toad and Danger Mouse, or build a gear anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the ledge bear slightly right up an easier layback seam, about 5.5 or below. Near 190 ft above the ground, a pothole just under the summit takes gear for an anchor, including larger cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106551455"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106551455": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_lichen_to_liken.txt"
+   },
+   "changed": "Two pitches at the optional chain anchors. Review: removed rappels and descent lines: hedged, no rope named, only a pitch length.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_normal_route_2": {
+  "area": "nm_lesser_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start from the saddle, or from a higher stance in the brush, slightly left, which reduces rope drag. Climb out left, then up toward the left edge of a fairly large roof on low fifth class rock, and belay once past it."
+   },
+   {
+    "pitch": "2",
+    "notes": "Scramble right then left to a broad ledge. Either follow the ledge to its far left end, where one airy but simple move leads around rightward, or tackle the headwall: flakes on the right, then hand traverse leftward into an upright crack. Belay among large boulders, then scramble to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107012521"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107012521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_normal_route_2.txt"
+   },
+   "changed": "Two roped pitches at the two belays described; final scramble kept in pitch 2 notes. No rappel line: no rope reach.",
+   "pitch_count_found": 2,
+   "other_findings": "Three rappels back to the col are mentioned, with old slings; no rope length given."
+  }
+ },
+ "nm_tooth_decay": {
+  "area": "nm_tooth_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Layback a flake choked with grass to three bolts below an overlapping roof. The second to third bolt is very delicate and the crux is going from the third bolt to the overlap. Once in the crack, turn the corner into the wide hands to offwidth section and belay on two bolts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the wide crack until you can break right before the next overlap, then face climb to a bushy ledge shared with most routes going higher. Bring large cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105802733"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105802733": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_tooth_decay.txt"
+   },
+   "changed": "Two pitches split at the two-bolt belay. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_urban_fantasy": {
+  "area": "nm_main_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Thin, varied climbing from the ground leads to a big ledge and belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the overhanging finger crack into the thin hands crack above. Finish here, below the loose offwidth that carries on to the cliff top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108416036"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108416036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_urban_fantasy.txt"
+   },
+   "changed": "Two pitches split at the big ledge; the loose offwidth above is left out of the table. Review: removed rappels and descent lines: two rappels with a 60 m rope but the stations are not given.",
+   "pitch_count_found": 2,
+   "other_findings": "A further 5.11 offwidth pitch to the cliff top is described (large cams, no anchor, loose blocks and poor rock), with rappelling advised instead."
+  }
+ },
+ "nm_whole_lota_rosie": {
+  "area": "nm_main_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Left of Widowmaker, a flake has a finger crack leading to a hand-sized slot along its right edge; continue with more fingers and hands through a couple of small features to a belay ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 21,
+    "notes": "A crack widening from thin hands to wide hands leads to the anchors. The two pitches can be linked as one."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108414637"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108414637": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_whole_lota_rosie.txt"
+   },
+   "changed": "Two pitches split at the ledge. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_a_nasty_gash": {
+  "area": "nv_south_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "lengthM": 15,
+    "notes": "Pull over the first roof and go up the very thin crack deep in the left-facing corner. A comfortable ledge on the left holds the belay anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 18,
+    "notes": "Stem and layback the wide, steeply overhanging crack above the belay surmounting the final overhangs. The anchor sits just below the rim, on the right-hand side."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732797"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732797": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_a_nasty_gash.txt"
+   },
+   "changed": "Two numbered pitches. No rappel line: a 60 m rope only barely reaches.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nc_ob_groove": "writer climbed only the second pitch; first is not described",
+  "nc_survival_of_the_fittest": "no per-pitch text; starts on another route and no belay is placed; no clear descent",
+  "nh_chimney_sweeps": "no per-pitch text; rappels given with no rope reach for the descent",
+  "nh_muffin_man": "first pitch is another route; rap down has no rope reach",
+  "nh_passing_on_the_right": "toprope variation starting from another route",
+  "nh_the_mean_lean": "no per-pitch text; two raps with no rope reach",
+  "nm_helioseismic": "second pitch not described; descent given uses a two-rope rappel but no outright need",
+  "nm_south_ridge": "no clear pitch division; rappel has no rope reach",
+  "nh_fireside_crack": "no per-pitch text; rappels given with a single rope of no stated length",
+  "nh_time_machine": "approach pitch not described; two rappels given without stations or the anchor they start from",
+  "nm_peggy_sue_s_first_time": "writer does not recall the climbing and gives nothing showing the optional second pitch was climbed"
+ }
+}

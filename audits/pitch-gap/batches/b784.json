@@ -1,0 +1,557 @@
+{
+ "nh_once_upon_a_climb": {
+  "area": "nh_lower_left_wall_ventilator_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 12,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Begin left of the three birches on a little ramp for feet and scramble to the first bolt. A tough move reaches good holds and a corner, where the pitch's single gear placement (or old pins) goes. Easier ground leads to bolt two, then a hard slab move, the low crux, gains the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 37,
+    "bolts": 7,
+    "anchor": "Tree",
+    "notes": "Step right from the belay to the first bolt, make a stiff slab move and follow six more bolts up the face; the hardest climbing is above the small overlap where it steepens. Join Starfire at a finger crack slanting right and take its dirty corner to the ledge. Carry finger-size gear for the crack."
+   }
+  ],
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106824407"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106824407": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_once_upon_a_climb.txt"
+   },
+   "changed": "Two pitches; two-rope sentence for the tree rappel. No descent_text. Review: kept the two-rope sentence; the text gives a two-rope tree rappel as the way down. Seven bolts is one plus six.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_owl_be_seeing_ya": {
+  "area": "nh_rgc_open_spaces_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11d",
+    "anchor": "Bolts",
+    "notes": "Steep, technical crimping on bolts with a powerful start on crystals. Clip, swing left onto a large flake and go up to the first ledge; the crux above it may need a small deadpoint. More crimps, sidepulls and slopers lead to the anchor, with a #3 Camalot placement just before it. Stick clipping the first bolt is advised."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "anchor": "Bolted anchor",
+    "notes": "Go up and right past bolts into a wide stemming slot in a large corner leaning left, then stem and layback twin cracks, the crux of this lead, with blind cam placements. Easier climbing heads for a right-facing corner; go up it briefly, move left along a flake and crack system and let a crack near the top lead back right to the anchors."
+   }
+  ],
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope reach the ground.",
+   "descent_text": "From the bolted anchors at the top, two rappels on a single 60 m rope get you back to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107087018"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107087018": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_owl_be_seeing_ya.txt"
+   },
+   "changed": "Two pitches plus descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_percival_s_quest": {
+  "area": "nh_table_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Clip the first bolt, step left on a few brushed footholds onto the golden rock, and pass the second bolt on its left at the crux. Good climbing carries on into darker clean rock toward a pale bulge that sits some 25 ft to the right of where Merlin belays. The two belay bolts are stacked vertically, have no rappel hardware and are hard to spot until close."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6+",
+    "lengthM": 30,
+    "notes": "Surmount the pale bulge and reach a corner facing left; it has some little trees and may accept cams. Step onto the block and over the overlap, protected by a bolt with a possible cam below, and continue to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108412395"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108412395": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_percival_s_quest.txt"
+   },
+   "changed": "Two pitches. No descent line: the text only mentions reaching the start by another route's rappel.",
+   "pitch_count_found": 2,
+   "other_findings": "A 70 m rope lets both pitches be linked as one rope-stretching lead."
+  }
+ },
+ "nh_peregrine_arete": {
+  "area": "nh_eaglet_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Ledge",
+    "notes": "Start as for West Chimney but soon head right, following old pins up and right to the slab under the roof. Cross to a very suspect buttonhead bolt with a pin above, pass right around an undercling feature and work up a right-facing finger crack in a corner to a ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Head left from the belay past a bolt and rusty pin to a pillar with a hidden pin on the face above. Move right into a hand-crack corner up to a ledge, then follow a crack arching left, which feels at least 5.9, to a last ledge. A couple of awkward moves reach the two-bolt anchor on top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109087586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109087586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_peregrine_arete.txt"
+   },
+   "changed": "Two pitches; single-rope descent option written, the double-rope option left out. Review: removed rappels and descent_text: one-rope option only points at another route and names no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_picnic_table": {
+  "area": "nh_table_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "bolts": 2,
+    "anchor": "Gear (#1 and #2 Camalots)",
+    "notes": "Angle left up an easy slab, about 5.4, to the low end of the vegetated ramp and follow the ramp to the dike. Clip a bolt above it and climb the dike past a second bolt, with little other protection and poor conditions when wet. Belay just left of where the dike cuts the overlap, using #1 and #2 Camalots, after about 180 to 200 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "lengthM": 37,
+    "anchor": "Tree",
+    "notes": "Follow the dike for 60 to 70 ft until it is possible to move up and right to the rappel tree used by Bugs. Protection along the dike is sparse."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108342606"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108342606": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_picnic_table.txt"
+   },
+   "changed": "Two pitches. No descent line: the text only names a rappel tree.",
+   "pitch_count_found": 2,
+   "other_findings": "Optional belays exist above the dike and before the overlap."
+  }
+ },
+ "nh_pillars_of_dickulese": {
+  "area": "nh_1_left_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "From the ground, climb past a bolt above a small overhang to the far right end of the big tree ledge, where a belay is optional. Go up the steep, featured pillars to a second bolt; the crux past it can feel stiff for the grade. Follow a flake and trend right to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108955484"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108955484": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pillars_of_dickulese.txt"
+   },
+   "changed": "Two pitches; single-rope option written, two-rope rappel of the route left out. Review: removed pitch 2 (writer may have gone the wrong way at the overlap) and both descent lines (another route's station, which another text reports as tending to vanish; no rappel count).",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_pine_tree_crack": {
+  "area": "nh_jimmy_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Tree",
+    "notes": "From a comfortable perch at the left base, climb smooth, sticky slab and a natural staircase with good gear at the top of the bulge. Follow slabs and cracks to a clear crack higher up, climb it until forced right onto the slab, and finish at the tree belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Trees",
+    "notes": "A short slab above the tree leads to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106057097"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106057097": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pine_tree_crack.txt"
+   },
+   "changed": "Two pitches, no grades given. No descent in text.",
+   "pitch_count_found": 2,
+   "other_findings": "The route can be split into 3 or 4 short pitches for practice."
+  }
+ },
+ "nh_pleistocene": {
+  "area": "nh_5_the_main_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "Tree",
+    "notes": "About 30 ft right of the Deadline corner, climb the blocky chimney or notch to the top of the buttress, or go a little farther to the foot of the second-pitch slab. Either spot has a tree belay; the pitch is 80 to 100 ft. Shared with The Root of All Evil."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 43,
+    "bolts": 1,
+    "anchor": "Gear in the notch or at the top",
+    "crux": true,
+    "notes": "Get over the blocks to a slab with one bolt; those clipping moves can be guarded with a nut placed off to the right, though you may want to take it back out. The crux traverses up and left past the bolt to a weak spot in the overlap, and is poorly protected for the second. Very exposed cracks continue left to a notch; belay there or on top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117850694"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117850694": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pleistocene.txt"
+   },
+   "changed": "Two pitches. No descent line: the text says a second rope would have helped on the rappel.",
+   "pitch_count_found": 2,
+   "other_findings": "Some loose rock and lichen noted."
+  }
+ },
+ "nh_psychotic_realization": {
+  "area": "nh_9_the_dream_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Tree",
+    "notes": "Easy cracks lead to the big ledge dividing the wall, the same start as Ten Years Later."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Anchors",
+    "crux": true,
+    "notes": "Climb up and left on easy ground, about 5.6, with some small gear to a high first bolt. Wander leftward, then return right to a solid hold where clipping is a bit awkward, then boulder through the technical crux, around V4 to V5, to get under the roof. Gear is good before the one stiff pull over it, and easy climbing reaches the anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108209539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108209539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_psychotic_realization.txt"
+   },
+   "changed": "Two pitches. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_rain_dance_2": {
+  "area": "nh_wonder_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "Tree",
+    "notes": "Go up the gully beyond the first belay of Lost Souls, then move right to a big tree at the foot of the fourth-class gully leading to upper Wonderwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Climb awkwardly beneath the huge roof to a massive flake jutting from its underside, climb the flake and belay at its end. To finish, move right into Wonderwall's third pitch and take its offwidth to the tree ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106610140"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106610140": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rain_dance_2.txt"
+   },
+   "changed": "Two pitches; the finish up Wonderwall noted, not listed as a pitch. No descent in text. Review: finish wording no longer presented as optional.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_rib_rider": {
+  "area": "nh_6_upper_patina_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "notes": "Follow the obvious rib, clipping a couple of bolts and placing a piece or two, to the belay. Its anchor is uncertain: possibly a tree, possibly bolts."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 34,
+    "anchor": "2 bolts",
+    "notes": "Keep following the rib; the hardest moves seem to come right at the start of this lead. Belay at the anchor on top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114589305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114589305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rib_rider.txt"
+   },
+   "changed": "Two pitches, no grades given. No descent in text. Review: removed the hedged crux flag; belay anchor stated as uncertain.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_rich_s_roof": {
+  "area": "nh_sugarloaf_north_mtn",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Ledge",
+    "crux": true,
+    "notes": "Layback up the left-leaning ramp, hand traverse to the right beneath the ceiling and mantle onto a ledge; the mantle is the crux."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 12,
+    "notes": "An easy crack leads to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111879761"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111879761": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rich_s_roof.txt"
+   },
+   "changed": "Two pitches, no grades given. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_right_side_route": {
+  "area": "nh_artist_s_bluff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 pins (may be missing)",
+    "notes": "Climb the left-facing corner until you can leave it to the right, then follow a good offwidth crack that takes #2 and #3 Camalots. Belay at its top on a low-angle slab; the two pins there may be gone, so bring small gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up and right on the slab, then follow cracks and blocks up and left to a bulge and on to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106092660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_right_side_route.txt"
+   },
+   "changed": "Two pitches, no grades given. No descent in text.",
+   "pitch_count_found": 2,
+   "other_findings": "Artist's Arete is a popular alternative second pitch."
+  }
+ },
+ "nh_road_to_lhasa": {
+  "area": "nh_2_height_of_land",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 23,
+    "anchor": "2 bolts",
+    "notes": "From the flattish slab, move left up a short shallow corner to the left end of the arching crack and place small gear. Traverse right past a superb handhold that takes a purple (0.5) Camalot, make a thoughtful move to a flake, stand on it, then go back left and up the moon-shaped scoops. As a variation, after placing gear in the crack, step left instead of traversing right and head directly to the anchor, with a run-out stretch around 5.4 to 5.5."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "lengthM": 49,
+    "anchor": "Tree",
+    "notes": "Continue up the slab to the trees. There is no fixed anchor at the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109545393"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109545393": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_road_to_lhasa.txt"
+   },
+   "changed": "Two pitches. descent_text left out: the direct descent needs two ropes and the single 70 m alternative uses a tree station the text says tends to vanish. Review: corrected the variation description.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored rappels says no single-rope stations are recorded; the text mentions a possible 70 m single-rope descent from a pine near Birthday Brushings that may need rebuilding."
+  }
+ },
+ "nh_run_don_t_walk": {
+  "area": "nh_2_the_cakewalk_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Climb a broken corner and face to a good crack that takes medium gear, such as a #2, and reach a ledge. Move over to a small pine, then make high, delicate moves to a bolt and pull the bulge past two more. This bulge is the crux and can feel serious, so commit."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Crimp straight up the thin face past three bolts, adding cams or tricams, until it eases and reaches the right end of a ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107268090"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107268090": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_run_don_t_walk.txt"
+   },
+   "changed": "Two pitches plus descent lines. Review: removed rappels and descent_text: the text does not say which anchor the rappels start from.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_saber": {
+  "area": "nh_middle_sugarloaf_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 37,
+    "anchor": "Large pine tree",
+    "crux": true,
+    "notes": "Climb the right-slanting groove, with poorly protected opening moves at 5.6 to 5.7 that are the crux, until it turns into a crack and reaches a horizontal ledge about 30 ft up. Move left to a hollow flake and shallow corner, get past a small stubborn pine, and go up and then left to the big wind-blown pine."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111271554"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111271554": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_saber.txt"
+   },
+   "changed": "Two pitches. No descent in text. Review: removed pitch 2, which is relayed from a book.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_shining_path": {
+  "area": "nh_4_middle_forist_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Start up the dark quartz dike, follow bolts to the right, then go straight up to a flake where there may be a fixed cam and room for more gear, and continue to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 37,
+    "anchor": "2 bolts",
+    "notes": "Climb about 25 ft to a bolt then gain the bulge at its left side, where gear fits, then step back right onto clean rock to get over it. Head to the left edge of the big overlap, pull it and angle up and right to the anchor shared with Middle Forest."
+   }
+  ],
+  "set": {
+   "rappels": "Two rappels down Middle Forest with a single 70 m rope; a 60 m rope may be too short.",
+   "descent_text": "Rappel the line of Middle Forest in two rappels on a single 70 m rope. A 60 m rope may not reach."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112027539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112027539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_shining_path.txt"
+   },
+   "changed": "Two pitches plus descent lines. Review: kept the 70 m descent lines; fixed-cam wording.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_sir_bors_dream": {
+  "area": "nh_table_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 46,
+    "anchor": "Small pine tree",
+    "notes": "The pale streak is climbed on its left, unprotected, a fall from 20 ft or higher hitting the ground, then continue more easily. A small right-facing flake around 40 to 45 ft takes a small cam or tricam. Go up and slightly right to a small pine with a burl among its roots."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "anchor": "Trees",
+    "notes": "Step right and up, passing left of a big pine with an old rappel anchor, and climb diagonally up the slab at about 5.7+ to 5.8 to a small overlap. Step over it, around 5.6 to 5.7, and go up to the trees. Tricams, small wires, a few mid-size cams and a wire brush help."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108342498"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108342498": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_sir_bors_dream.txt"
+   },
+   "changed": "Two pitches. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_slaba_daba_do": {
+  "area": "nh_ethan_s_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "anchor": "Bolts",
+    "notes": "Head up the slab from left of the tree island to a scoop."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 46,
+    "bolts": 2,
+    "crux": true,
+    "notes": "Pull out of the scoop, the crux, and continue up the slab past two bolts to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111840485"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111840485": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_slaba_daba_do.txt"
+   },
+   "changed": "Two pitches. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nh_pts_crack_the_patridge_town_send": "Pitch 1 is only another route up to the ledge; no descent beyond a lowering anchor mention.",
+  "nh_rhino_skin": "Pitch 1 is any other route to the ledge, leaving only one own lead; no descent given.",
+  "nh_pencilneck_geek": "Table has more pitches than stored: stored count 2 but the text describes a third lead.",
+  "nh_rubberneck": "Table has more pitches than stored: stored count 2 but the text describes a third lead.",
+  "nh_silver_surfer_2": "Table has more pitches than stored: stored count 2 but the text describes three leads; rappel line also gives no rope length.",
+  "nh_skyline_promenade_5_9_r_x": "Writer is hazy on where pitch 1 goes, so no table can start at pitch 1; no descent in text."
+ }
+}
