@@ -1,0 +1,72 @@
+{
+  "ab_mount_alberta_japanese_route": {
+    "area": "ab_mount_alberta",
+    "set": {
+      "approach": "Park at a pullout on the east side of the Icefields Parkway (Highway 93), about 7.8 miles north of the Columbia Icefield centre in Jasper National Park. Ford the Sunwapta River, which can be a serious obstacle, and pick up the faint trail on the south side of Woolley Creek. Follow the valley upstream, turn up the scree to Woolley Shoulder, and cross a short piece of glacier to the Lloyd MacKay (Mount Alberta) hut, the usual base for the climb. The walk to the hut is about 6.8 miles with roughly 4,300 feet of gain and fills most people's first day.",
+      "season": "Jul-Sep"
+    },
+    "review": {
+      "sources": [
+        "https://alpineclubofcanada.ca/hut/lloyd-mackay-mt-alberta-hut/",
+        "https://www.mountainproject.com/area/122955984/mount-alberta",
+        "https://www.mountainproject.com/v/122955984",
+        "https://ridgelineguiding.com/private-guide/mt-alberta/"
+      ],
+      "confidence": "medium",
+      "notes": "Gain and distance skipped: published figures (11 km, 1320 m) are trailhead to hut only, not to the summit. Approach stops at the hut; no opened page described hut to the base of the Japanese gully."
+    }
+  },
+  "ab_mount_temple_east_ridge": {
+    "area": "ab_mount_temple",
+    "set": { "season": "Jul-Sep" },
+    "review": {
+      "sources": ["https://www.oocities.org/truedino/mttemple.htm"],
+      "confidence": "medium",
+      "notes": "Season window (mid-July to mid-September) is stated for Mount Temple on a page about its scramble route, not the East Ridge itself. Gain and distance skipped: no page gave unambiguous trailhead to summit figures for the East Ridge (the 16 km / 1650 m listing mixes it with the southwest ridge; the 5000 ft figure is unlabelled route length)."
+    }
+  },
+  "bc_mount_waddington_south_face": {
+    "area": "bc_mount_waddington",
+    "set": {
+      "descent_text": "Plan on a long day or night of rappelling back to the camp on the Dais Glacier. One way is to go back down the face and its couloir. Another leaves the summit tower by the gully and chimney on the northeast side, rappels toward the Tooth to a notch, then continues down skier's left and over a large bergschrund to the Stroll. From there, traverse north to Angel Shoulder, regaining some height, descend the upper Angel Glacier among large crevasses, and drop down a snow couloir to the Dais. Anchors are hard to find in the dark and the rock is loose.",
+      "season": "Jul-Aug"
+    },
+    "review": {
+      "sources": [
+        "https://lemkeclimbs.com/mount-waddington",
+        "https://americanalpineclub.org/publications/aaj/north-america-canada-british-columbia-coast-range-mount-waddington-south-face-third-ascent/",
+        "https://en.wikipedia.org/wiki/Mount_Waddington",
+        "https://summitmountainguides.com/trips/mount-waddington/",
+        "https://www.summitpost.org/mount-waddington/153091"
+      ],
+      "confidence": "medium",
+      "notes": "The northeast-side descent comes from one 2024 ascent of the Wiessner route (same south face); the down-the-face option from the 1936 and 1977 ascents. Gain and distance skipped: flown-in base, no page gave a figure for this line. A recent journal article says late July and August may no longer be the best window."
+    }
+  },
+  "ak_east_ridge_via_southeast_face": {
+    "area": "ak_devil_s_thumb",
+    "set": { "season": "May-Aug" },
+    "review": {
+      "sources": ["https://alaskapublic.org/news/2023-08-22/first-climber-born-and-raised-in-petersburg-summits-devils-thumb"],
+      "confidence": "medium",
+      "notes": "Window is stated for the peak in general, not this ridge. Gain and distance skipped: only an unlabelled 3000 ft route height found; no distance from a landing site."
+    }
+  },
+  "nt_lotus_flower_tower_southeast_face": {
+    "area": "nt_lotus_flower_tower",
+    "set": {
+      "approach": "Fly by chartered float plane to Glacier Lake in Nahanni National Park Reserve, after registering with the park. From the lake it is a strenuous hike of about 3.7 miles to Fairy Meadows, the usual base camp, on a route the park does not maintain. A newer trail climbs steeply through trees on the climber's right of the creek, with bushy going near the top. From camp, allow about an hour to the foot of the southeast face. Snow or ice must be crossed near the end, and the ice can be hidden under rubble.",
+      "season": "Jul-Aug"
+    },
+    "review": {
+      "sources": [
+        "https://www.parks.canada.ca/pn-np/nt/nahanni/activ/escalade-climbing",
+        "https://www.mountainproject.com/area/105905649/the-cirque-of-the-unclimbables",
+        "https://www.mountainproject.com/area/105905652/lotus-flower-tower",
+        "https://www.summitpost.org/route/499790/lotus-flower-tower.html"
+      ],
+      "confidence": "high",
+      "notes": "Gain and distance skipped: published figures run only to Fairy Meadows, not to the summit."
+    }
+  }
+}

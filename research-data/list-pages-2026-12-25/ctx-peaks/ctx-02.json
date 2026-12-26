@@ -1,0 +1,388 @@
+[
+ {
+  "list": "ca14",
+  "peak": "Mount Russell",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_east_arete_3",
+   "area_id": "ca_mt_russell",
+   "name": "East Arete",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "Russell's east arete is a Class 3 ridge climb that begins at the saddle with Carillon and runs west over the east summit to the true west summit. The route stays mostly on the right side of the ridge, with sustained exposure and a steep north side, and a few minor technical moves. Many parties camp at Upper Boy Scout Lake and climb it in a day.",
+   "description": null,
+   "approach": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it, then use the Ebersbacher Ledges past Lower Boy Scout Lake to Upper Boy Scout Lake, the usual camp for this route. Climb the scree north of the lake up to the Russell-Carillon saddle, then head west up the ridge, keeping right where needed, to the east summit. The summit ridge is crossed mostly on its right side to the west summit. A permit is required: an overnight North Fork permit if you camp, or a Whitney Zone day-use permit.",
+   "descent_text": "Descend the way you climbed: back along the East Ridge, with exposed but solid third class near the summits, to the Russell-Carillon pass, then easy scree down to Upper Boy Scout Lake. From the west summit you can alternatively use the South Gully, via a third-class ramp just before the east summit, if camped at Iceberg Lake; it is loose but quick.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Sustained exposure along the ridge, with a steep north side and some no-fall zones",
+    "Loose scree and sand on both the ascent and descent",
+    "A misleading cairn can lead onto the north ridge instead of the east ridge",
+    "Loose talus and boulder fields on the south-side descent",
+    "Snow and ice can cover the ridge later in the year"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Whitney Portal",
+     "type": "Trailhead",
+     "elev": 8371,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Russell",
+     "type": "Summit",
+     "elev": 14088,
+     "distMi": 4.5
+    }
+   ],
+   "areas": {
+    "lat": 36.59,
+    "lng": -118.291,
+    "name": "Mt. Russell",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Split Mountain",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_st_jeans_couloir",
+   "area_id": "ca_split_mountain",
+   "name": "St Jeans Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A snow and ice couloir on the east side of Split Mountain, reached from the Red Lake basin. It sits just right of the east-central couloir and climbs roughly 1,200 feet; it bends as it rises, so the top stays hidden from below. Expect firm snow near 50 degrees, steeper in places, with a bergschrund at the foot. At the top, bear left over two or so false summits to the summit.",
+   "description": null,
+   "approach": "Drive the rough dirt road to the Red Lake trailhead; high clearance is needed and washouts are common near the end. The trail leaves the road a short way north of Red Mountain Creek, switchbacks uphill, then turns west to Red Lake, where most parties camp. From the lake, cross talus and snow toward the base of Split Mountain and cross the debris fan to the foot of the couloir.",
+   "descent_text": "The couloir tops out on the broad northwest talus plain. Cross the talus and any snow patches to the standard north slope route (class 2) and follow it back down to Red Lake and the trailhead. The standard route can be hard to find without having seen it before.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the couloir, steady enough to need a helmet",
+    "Snow and ice vary widely by month, from soft snow to hard alpine ice to bare scree",
+    "Bergschrund at the base of the couloir",
+    "Finding the standard descent route in poor visibility"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 14058,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0209,
+    "lng": -118.4224,
+    "name": "Split Mountain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Tyndall",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_atop_the_northwest_ridge",
+   "area_id": "ca_mt_tyndall",
+   "name": "Atop The Northwest Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The line takes the broad northwest slope beside the ridge up to the summit ridge, then follows the crest over large granite blocks to the top. Two short stretches along the crest are exposed. It is the gentlest way up the peak from the north.",
+   "description": null,
+   "approach": "From Shepherd Pass, follow the trail southwest for about half a mile, then angle southeast across the slope toward the base of the northwest ridge.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Short exposed sections along the summit ridge."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6556,
+    "lng": -118.3369,
+    "name": "Mt. Tyndall",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Muir",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_from_trail_by_w_n_ridge",
+   "area_id": "ca_mt_muir",
+   "name": "From Trail by W + N ridge",
+   "grade": "5.6",
+   "discipline": "alpine",
+   "overview": "Be ready to down-climb: no rappel anchors are known near the top. Two 5.6 moves, an overhang and a narrow gap, are hard to reverse. Beforehand come sculpted granite (about 5.4), talus and a weakness in a short wall; afterward a slab traverse southward to the Normal route and then a wide crack to the crest.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Whitney Portal Trailhead",
+     "type": "Trailhead",
+     "elev": 8360,
+     "distMi": 0
+    },
+    {
+     "name": "Trail Crest",
+     "type": "Junction",
+     "elev": 13777,
+     "distMi": 8.5
+    }
+   ],
+   "areas": {
+    "lat": 36.5647,
+    "lng": -118.2912,
+    "name": "Mt. Muir",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Middle Palisade",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_northeast_face_4",
+   "area_id": "ca_middle_palisade",
+   "name": "Northeast Face",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The most-used way up Middle Palisade, a third-class line of roughly 1,000 ft on the peak's northeast side in the Palisades of the High Sierra. From the moraine beside the Middle Palisade Glacier, the route crosses a red rock band, enters a long gully and works up broken granite to the summit crest. The summit block sits just along the ridge. Expect loose rock low down and a glacier that has shrunk, so late-season trips lean on the moraine instead.",
+   "description": null,
+   "approach": "Start at the Big Pine Creek trailhead and follow the South Fork Big Pine Creek trail up an old dirt road, then switchbacks, into the John Muir Wilderness. The trail passes above Willow Lake and ends at Brainerd Lake, about 5 miles and 2,700 ft up; many parties camp here. A rough social path continues past Finger Lake onto a broad moraine, about 2 miles and 2,000 ft more, which leads toward the Middle Palisade Glacier and the base of the face.",
+   "descent_text": "Downclimb the way you came up: the main gully, then the red rock band and the moraine, and back down the South Fork Big Pine Creek trail to the trailhead. The gully feels easier going down than up. Fix a prominent tower in your mind on the way up and drop to its left on the return so you do not wander into steeper side gullies.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose, rough rock on the red band that starts the route",
+    "Bergschrund crossing at the base when snow and ice remain on the glacier",
+    "Sustained exposure on the upper granite scramble, with little room for error",
+    "Slow route-finding over boulders and talus on the moraine"
+   ],
+   "gain_ft": null,
+   "dist_km": 11.51,
+   "high_point_ft": 14040,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.07,
+    "lng": -118.47,
+    "name": "Middle Palisade",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Adams",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "nh_mount_adams_king_ravine_trail",
+   "area_id": "nh_mount_adams",
+   "name": "King Ravine Trail",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Very steep, rugged route up King Ravine on Mount Adams, rated class 1-3. It branches from Lowe's Path. The ravine floor holds boulders the size of cars and houses. The trail itself is 2.4 mi and reaches a high point of 5,070 ft where it meets the Air Line. The headwall is an extremely steep boulder and small-rock scramble that gains 1,300 ft in 0.4 mi, with loose rock. The last stretch climbs under a tall polished granite face to the Air Line junction.",
+   "description": null,
+   "approach": "The King Ravine Trail branches left from Lowe's Path. After 0.7 mi you reach Spur Brook and Pentadoi, a five-trail junction. Short Line joins at 1.3 mi from Lowe's Path at Mossy Falls. Then comes constant boulder scrambling. After 0.3 mi of boulders, Chemin des Dames goes left and the Subway, with ice all year, goes right; the easier Elevated route is the alternative. About 0.2 mi on are the Great Gully trail and the Ice Caves detour. After 0.1 mi more you reach the headwall. The trail network is complex, so take care at junctions.",
+   "descent_text": "Descending the same route is steep with poor footing, so take care. The headwall's loose rock is a danger to anyone below you.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Falling rock endangers people below; loose rock on the headwall",
+    "Slick rock is extremely dangerous in wet weather; do not climb it wet",
+    "Ice in the Subway all year"
+   ],
+   "gain_ft": 4400,
+   "dist_km": 3.9,
+   "high_point_ft": 5793,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.3206,
+    "lng": -71.2914,
+    "name": "Mount Adams",
+    "elevation_ft": 5793
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Jefferson",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "nh_13_mt_jefferson_castle_ravine_flatirons_summit_caps_ridge_trail",
+   "area_id": "nh_13_mt_jefferson_castle_ravine_flatirons_summit",
+   "name": "Caps Ridge Trail",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Mount Jefferson is 5,712 ft, third highest in New Hampshire. Caps Ridge Trail is one of the shortest 4,000-footer climbs, about 2.5 mi to the summit and 2,700 ft of gain. The first half is fairly easy on dirt and rock. The second half is steep and rough, with scrambles over ledges and a degree of exposure.",
+   "description": null,
+   "approach": "At 3,008 ft on Jefferson Notch Road, the height of land holds the trailhead; no other White Mountains trailhead on a public road sits higher. Caps Ridge Trail rises 2.1 mi to the Cornice junction; go straight there. Scrambling over rock makes up the upper half. Beyond the junction it is 0.4 mi more to the summit.",
+   "descent_text": "Going back the same way is simplest and totals 5.0 mi round trip. A shorter loop descends via the Castle Trail onto the Link, which rejoins the Caps Ridge Trail (6.7 mi, 2,900 ft). The Link is very rough along this section.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rock scrambles and exposure on the upper half",
+    "Very rough stretch of the Link on the loop return",
+    "Severe weather can come at any time of year on the exposed Northern Presidentials"
+   ],
+   "gain_ft": 2700,
+   "dist_km": 4,
+   "high_point_ft": 5712,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.3042,
+    "lng": -71.3169,
+    "name": "Mount Jefferson Summit",
+    "elevation_ft": 5712
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Monroe",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "nh_mount_monroe_ammonoosuc_ravine_trail",
+   "area_id": "nh_mount_monroe",
+   "name": "Ammonoosuc Ravine Trail",
+   "grade": null,
+   "discipline": "mountaineering",
+   "overview": null,
+   "description": "Climbs beside the Ammonoosuc River cascades to the Lakes of the Clouds hut, then follows the Crawford Path to the short spur up Monroe. Starts at the Cog Railway base road.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.25506,
+    "lng": -71.3215,
+    "name": "Mount Monroe",
+    "elevation_ft": 5384
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Madison",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "nh_mount_madison_valley_way_and_osgood_trail",
+   "area_id": "nh_mount_madison",
+   "name": "Valley Way and Osgood Trail",
+   "grade": "Class 2",
+   "discipline": "mountaineering",
+   "overview": "Valley Way to Madison Spring Hut, then the Osgood Trail to the summit, is the most direct and most used route up Madison. It is 8.4 mi round trip with 4,100 ft of gain. Madison is 5,367 ft, the northernmost Presidential. Above the hut the Osgood Trail climbs the bare rocky cone to the top.",
+   "description": null,
+   "approach": "Start at the Appalachia trailhead and follow Valley Way to Madison Spring Hut. The trail is in the trees and sheltered from wind almost to the hut. It is steep but smoother than other trails in the Northern Presidentials. The hut is 0.4 mi below the summit, and the hut is a fallback objective if the weather is bad.",
+   "descent_text": "The easy option is returning on Valley Way. A variation climbs Valley Way, then uses the Watson Path to reach the summit, drops to the hut, and finishes on Valley Way; that circuit has the same gain but is 0.1 mi shorter. The Watson Path is rougher, steeper and more exposed than Valley Way.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Open alpine zone above Madison Hut exposed to wind and weather",
+    "Severe storms, including snow, possible any time of year",
+    "Watson Path steeper, rougher and more exposed than Valley Way"
+   ],
+   "gain_ft": 4100,
+   "dist_km": 6.8,
+   "high_point_ft": 5367,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.3288,
+    "lng": -71.2768,
+    "name": "Mount Madison",
+    "elevation_ft": 5367
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Lafayette",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "nh_mt_lafayette_greenleaf_trail",
+   "area_id": "nh_mt_lafayette",
+   "name": "Greenleaf Trail",
+   "grade": "Class 1",
+   "discipline": "mountaineering",
+   "overview": "The Greenleaf Trail is an out-and-back to Mount Lafayette (5,260 ft), 7.6 mi round trip. It passes through the wild Eagle Pass and lacks the views of the Old Bridle Path, but is much less crowded. Greenleaf Hut sits at 4,200 ft just above treeline, and the last mile to the summit is above treeline and exposed to weather.",
+   "description": null,
+   "approach": "Follow the Greenleaf Trail to Greenleaf Hut, 2.7 mi one way with 2,250 ft of gain. The hut sits just above treeline at 4,200 ft. From the hut the Greenleaf Trail continues 1.1 mi to the summit, all above treeline.",
+   "descent_text": "Either go back down the Greenleaf Trail or take the Old Bridle Path to Lafayette Place, 2.9 mi from the hut, all of it downhill. A bike path through Franconia Notch connects Lafayette Place and the tramway lot, which are 2.8 mi apart.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Last mile above treeline exposed to weather",
+    "Notch parking lots fill early, and parking along I-93 is illegal"
+   ],
+   "gain_ft": 3300,
+   "dist_km": 6.1,
+   "high_point_ft": 5260,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.16083,
+    "lng": -71.64446,
+    "name": "Mt. Lafayette",
+    "elevation_ft": null
+   }
+  }
+ }
+]

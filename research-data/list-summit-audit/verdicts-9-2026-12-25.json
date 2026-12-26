@@ -1,0 +1,198 @@
+{
+ "note": "2026-12-25: routes added since the 2026-12-17 pass, and the routes on Starlight and Polemonium (California 14ers now counts fifteen).",
+ "routes": [
+  {
+   "id": "ca_middle_palisade_farquhar_route",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ca_mount_leconte_northwest_chute",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ca_southwest_chute",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ca_traverse_from_mt_sill",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ca_v_notch_couloir",
+   "summits": false,
+   "confidence": "medium",
+   "reason": "ca_polemonium_peak: couloir ends at the V-Notch on the crest between Polemonium and Sill; either summit is an optional extra and the usual way down is off Sill"
+  },
+  {
+   "id": "ca_northwest_chute_2",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ca_starlight_buttress",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "long buttress line finishing on the Starlight summit crest"
+  },
+  {
+   "id": "ca_starlight_peak_piper_at_the_gates_of_dawn",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "west face line finishing on the Starlight summit crest"
+  },
+  {
+   "id": "ca_starlight_peak_the_x",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "face line finishing on the Starlight summit crest"
+  },
+  {
+   "id": "ca_starlight_peak_west_pillar",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "west face pillar finishing on the Starlight summit crest"
+  },
+  {
+   "id": "ca_starlight_peak_west_rib",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "west face rib finishing on the Starlight summit crest"
+  },
+  {
+   "id": "co_castle_peak_north_face_couloir",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_crestone_needle_crestone_traverse_peak_to_needle",
+   "summits": true,
+   "confidence": "high",
+   "reason": "traverse ends on the Crestone Needle summit"
+  },
+  {
+   "id": "co_humboldt_peak_east_ridge",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_kit_carson_peak_east_ridge_from_colony_lakes",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_longs_peak_loft_route",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_antero_little_browns_creek",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_harvard_south_face",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_lincoln_east_slopes",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_massive_southwest_slopes",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_shavano_angel_of_shavano",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_wilson_east_face",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_mount_wilson_north_slopes",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_snowmass_mountain_west_slope",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_uncompahgre_peak_matterhorn_creek",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "co_wetterhorn_peak_east_face",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "id_leatherman_peak_north_face_and_northeast_ridge",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ny_mount_marcy_phelps_trail",
+   "summits": true,
+   "confidence": "high",
+   "reason": "named route to the summit"
+  },
+  {
+   "id": "ut_south_face_angling_crack",
+   "summits": false,
+   "confidence": "low",
+   "reason": "ut_south_six_shooter_peak: single pitch on a tower whose south face is two pitches; not shown to reach the top"
+  },
+  {
+   "id": "ut_south_face_direct",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "two-pitch south face line to the summit, rappel descent"
+  },
+  {
+   "id": "ut_south_face_even_more_right",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "two-pitch south face line; descent is a rappel from the summit"
+  },
+  {
+   "id": "ut_south_face_right",
+   "summits": true,
+   "confidence": "medium",
+   "reason": "two-pitch south face line to the summit, rappel descent"
+  }
+ ],
+ "areas": []
+}
