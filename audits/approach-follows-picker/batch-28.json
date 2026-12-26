@@ -1,0 +1,177 @@
+[
+ {
+  "id": "co_laughing_at_the_moon",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_ministry_of_fear",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_modern_defense",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_muscular_dystrophy",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_prince_of_darkness",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_purple_haze",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_red_house",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_s_m",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_sirens_of_titan",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_speakeasy",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_superstone",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_sylvia_s_bush",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_tales_of_ulysses",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_the_bat",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_tilt_right",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_whiplash",
+  "single": true,
+  "why": "Milton Boulder creek crossing and east-end ramp are only named in passing in one sentence, with no real description."
+ },
+ {
+  "id": "co_central_ramp",
+  "single": true,
+  "why": "Snow tongue or joining ramp are two ways onto the same start, above the terrace; lines on the climb."
+ },
+ {
+  "id": "co_the_wall_the_wakizashi_cracks",
+  "single": true,
+  "why": "Same lot and same walk up to the ridge; the two rappel ways in split only at the top of the crag."
+ },
+ {
+  "id": "co_nymph_lake_the_road_less_traveled",
+  "single": true,
+  "why": "'Linked in several ways' is about lines on the ice, not the approach."
+ },
+ {
+  "id": "co_hallett_south_side_chaos_couloir",
+  "single": false,
+  "why": "Text gives a real early-season path from the Loch/Mills split (Glacier Gorge trailhead per outside winter trip accounts and OSM winter route) and a separate Emerald Lake gully start to the upper couloir.",
+  "ways": [],
+  "mainCard": {
+   "name": "Lake Haiyaha trail from the Bear Lake side"
+  },
+  "newCards": [
+   {
+    "name": "Early-season path from the Glacier Gorge side",
+    "notes": "Start up the Glacier Gorge trail and take the unofficial path that begins close to where the Mills Lake and Loch trails split. From the left side of Lake Haiyaha pick the easiest way up the canyon, over boulders, to the base of the couloir.",
+    "whyThisWay": "Take it early in the season, when the trail from the Dream Lake side is icy and deep in snow.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Glacier Gorge Trailhead",
+     "lat": 40.31034,
+     "lng": -105.64037
+    },
+    "sources": [
+     "OpenStreetMap highway=trailhead node 40.31034,-105.64037 and 'Winter Route' way",
+     "https://www.backpacker.com/trips/colorado/rocky-mountain-national-park/rocky-mountain-national-park-loch-vale/?scope=anon (40.31039,-105.64034)",
+     "row approach text"
+    ],
+    "confidence": "high"
+   },
+   {
+    "name": "Gully south of Emerald Lake to the upper couloir",
+    "notes": "Climb the gully south of Emerald Lake to the east ridge, then scramble around the south side of the ridge, just under the cliffs, to the upper half of the couloir. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "whyThisWay": "Take it to join the couloir halfway up instead of coming up through Chaos Canyon.",
+    "kind": "same",
+    "sources": [
+     "row approach text: Emerald Lake is on the same Bear Lake side trail system"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "Reach Chaos Canyon from the Bear Lake side by the trail to Lake Haiyaha, which leaves the Dream Lake trail. Early in the season that route can be icy and deep in snow. From the left side of Lake Haiyaha pick the easiest way up the canyon, over boulders, to the base of the couloir, which becomes obvious as you gain ground. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_ghost",
+  "single": true,
+  "why": "First pitch of Silhouette or walking down the left flank split only at the wall itself; same start."
+ },
+ {
+  "id": "co_east_face_arrowhead",
+  "single": true,
+  "why": "Both options split far in, near the face, from the same trailhead, each given half a sentence; not a choice made at the car."
+ },
+ {
+  "id": "co_air_mail",
+  "single": false,
+  "why": "Two starts with different parking: west end of the park by the Rincon turnoff, or the Milton Boulder pullout across the creek (footbridge there). No stored trailhead, lots differ, so trailhead.",
+  "ways": [],
+  "mainCard": {
+   "name": "Canyon trail and Rincon turnoff from the west end of the park"
+  },
+  "newCards": [
+   {
+    "name": "Across the creek from the Milton Boulder pullout",
+    "notes": "Start at the Milton Boulder pullout and reach the base across the creek, by the footbridge or on foot when the water allows.",
+    "whyThisWay": "Take it for a start from below the ridge instead of coming over from the Rincon and dropping down.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Milton Boulder pullout",
+     "lat": 39.9302,
+     "lng": -105.2871
+    },
+    "sources": [
+     "catalog: co_milton_boulder area pin 39.9302,-105.2871",
+     "OpenStreetMap: footbridge at 39.93024,-105.28709 and parking at 39.92993,-105.28785",
+     "https://www.mountainproject.com/area/105807736/west-ridge-part-d-xanadu-to-pony-express"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "From the park's west end, follow the canyon trail to the Rincon turnoff, then scramble across talus and drop down to this section of the ridge. Allow well over 25 minutes.",
+  "cardNotesNew": []
+ }
+]
