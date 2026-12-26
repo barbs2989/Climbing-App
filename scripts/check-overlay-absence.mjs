@@ -223,6 +223,7 @@ if (!rows.some((r) => r.name === "inboxOpen")) {
    Each entry is a REASON, verified by reading the component, not a pass. A name here that starts
    naming a flag is stale bookkeeping and is reported as such below. */
 const CHECKED = {
+  logModal: 'renders no such copy of its own: "no recent crew report" is FireMap\'s line about the OLDER fires it left off the map, printed only when it has fires in hand (`oldCount`), and FireMap is fireMapOpen\'s, gated by its own error. The 3000-char window reaches it from logModal since the confetti overlay that sat between the two render sites was removed (#4920)',
   dataReq: 'the "No areas" copy is AreaTree\'s in-memory seed search (no DB read); "no route carries one yet" and "no longer message" are static Help / Legal prose, not counts of the reader\'s own data (same components as privacyOpen)',
   feedbackOpen: 'the "No areas" phrases are search-result copy: AreaTree\'s "No areas match" filters the seed MOUNTAINS tree in memory (no DB read to fail); DbAreaTree\'s "No areas." sits beneath its own `if (error)` branch ("Couldn’t load the area tree.")',
   settingsOpen: 'the "No crew invites" copy is an <option> value in SettingsPrivacySheet (a setting, not a count); the one empty-state with that text is CrewRequestsView, which shows "Couldn’t load your crew invites" instead whenever the invites read errored (crewInvitesUnavailable, ClimbMatch.jsx) — the error branch is checked first. "no friend" is SettingsPrivacySheet\'s help for the inbox setting ("no friend request needed"), not a count',
