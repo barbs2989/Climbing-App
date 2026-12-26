@@ -19,6 +19,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { NPM, NPM_PRE } from "../lib/npx.mjs";
 import { fileURLToPath } from "node:url";
 import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } from "./batch.mjs";
 import { fieldOf, needsWriter } from "./fields.mjs";
@@ -299,7 +300,7 @@ async function main() {
     const name = opt("--name") || AUDITS[rot.i % AUDITS.length];
     if (!AUDITS.includes(name)) throw new Error(`${name} is not in the rotation (${AUDITS.join(", ")})`);
     return withSlot(async () => {
-      const r = spawnSync("npm", ["run", "--silent", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 30 * 60e3 });
+      const r = spawnSync(NPM, [...NPM_PRE, "run", "--silent", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 30 * 60e3 });
       const text = (r.stdout || "") + (r.stderr || ""), tail = text.trim().split("\n").slice(-6).join("\n"), file = path.join(dir("runs"), `audit-${name.replace(/[^a-z0-9]+/gi, "-")}-${new Date().toISOString().slice(0, 10)}.txt`);
       fs.writeFileSync(file, text);
       const was = rot.last[name];
