@@ -2,6 +2,7 @@ import FirstFew from "../src/components/FirstFew.tsx";
 import { knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { VIEW_TAB } from "./buttonStyles.js";
+import { HOME_GLOW } from "./ScreenHero";
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
 import { tx } from "./tapWords.js";
