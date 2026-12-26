@@ -1,3 +1,4 @@
+import { useCloseOwnPages } from "./lib/pageBus.js";
 // The route-detail screen and every helper used only by it — split out of
 // ClimbMatchCore.jsx so this ~290KB of source loads as its own lazy chunk the
 // first time a route is opened, not at startup. Mechanically extracted (the
@@ -469,7 +470,7 @@ function RouteDetail({route:routeRow,findKit,partnerReqPanel,onResume,onBlockCli
   const trackRows=useMemo(function(){return (tracksQ.data||EMPTY_ARR).map(function(r){var st=trackStats(r.gpx_track,r.car_to_car_minutes);return st?{id:r.id,user_id:r.user_id,date:r.date_climbed,stats:st,pts:trackPoints(r.gpx_track),gpx:r.gpx_track}:null;}).filter(Boolean);},[tracksQ.data]);
   const _trackerQ=useProfilesByIds(useMemo(function(){return [...new Set(trackRows.map(function(r){return r.user_id;}).filter(Boolean))];},[trackRows]));
   const trackProfiles=useMemo(function(){var m={};(_trackerQ.data||EMPTY_ARR).forEach(function(p){m[p.id]=p;});return m;},[_trackerQ.data]);
-  const [shownTrk,setShownTrk]=useState({rid:route.id,on:[]});const shownIds=shownTrk.rid===route.id?shownTrk.on:EMPTY_ARR;/* THE FULL PAGE of tracks and trip reports (owner, 2026-11-19), opened by the list's See all row. It belongs to one route, so it closes when the route changes. */const [tracksOpen,setTracksOpen]=useState(false);useEffect(function(){setTracksOpen(false);},[route.id]);
+  const [shownTrk,setShownTrk]=useState({rid:route.id,on:[]});const shownIds=shownTrk.rid===route.id?shownTrk.on:EMPTY_ARR;/* THE FULL PAGE of tracks and trip reports (owner, 2026-11-19), opened by the list's See all row. It belongs to one route, so it closes when the route changes. */const [tracksOpen,setTracksOpen]=useState(false);useEffect(function(){setTracksOpen(false);},[route.id]);/* ...and when App opens something that would draw under it (lib/pageBus.js) */useCloseOwnPages(function(){setTracksOpen(false);});
   const trackColor=useCallback(function(id){var e=shownIds.find(function(x){return x.id===id;});return e?e.color:null;},[shownIds]);
   const toggleTrack=useCallback(function(id){setShownTrk(function(p){var on=p.rid===route.id?p.on:[];if(on.some(function(x){return x.id===id;}))return {rid:route.id,on:on.filter(function(x){return x.id!==id;})};var color=TRACK_COLORS.find(function(c){return !on.some(function(x){return x.color===c;});});return color?{rid:route.id,on:on.concat([{id:id,color:color}])}:p;});},[route.id]);
   const dbReports=useMemo(function(){

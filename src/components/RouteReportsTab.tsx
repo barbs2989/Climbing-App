@@ -1,3 +1,4 @@
+import { useCloseOwnPages } from "../../lib/pageBus.js";
 import type { LogEntry } from "../types/app.ts";
 import { ROUTE_GAP, C, RSL as SL, RECENT_DAYS, MOUNTAINS, realAuthor, seedAuthor, shortDate, isRoadTag, renderMD } from "../../ClimbMatchCore.jsx";
 import { logHasReport } from "../../lib/logReport.js";
@@ -82,7 +83,7 @@ export interface RouteReportsTabProps {
    every binding it read from RouteDetail is a prop of the same name. Lifted verbatim from RouteDetail.jsx (PR60); only the types were added. */
 export default function RouteReportsTab({typicalEl,activity,climberN,condActivity,cragOnly,hzVotes,logged,onLog,onOpenPhoto,onOpenReport,onVoteHazard,recentN,reportsPackedAt,reportsSavedWith,reportsUnavailable,roadEl,route,starSum,tripQ,onSeeSafety}: RouteReportsTabProps){
   /* The list shows the newest TRIP_FIRST and folds the rest behind "Show all", as ROAD CONDITIONS does: every report drew its whole text, so a popular route was one long scroll with the reports — what the tab is for — under a tall consensus card. */
-  const TRIP_FIRST=5;const [allTrips,setAllTrips]=useState(false);const trips=activity||[];const shownTrips=trips.slice(0,TRIP_FIRST);
+  const TRIP_FIRST=5;const [allTrips,setAllTrips]=useState(false);/* App closes this page before it opens something that would draw under it (lib/pageBus.js) */useCloseOwnPages(function(){setAllTrips(false);});const trips=activity||[];const shownTrips=trips.slice(0,TRIP_FIRST);
   /* ALL REPORTS IS A PAGE (owner 2026-11-19): "Show all N trip reports" unfolded every report in place; a popular climb has hundreds and nothing to find one by. A report opens on top of the page (TripReport stacks above it). */
   const [q,setQ]=useState("");const [order,setOrder]=useState("new");
   /* FILTER BY HOW IT WAS CLIMBED (theCrag lists ascents by tick type): chips for each tick the reports carry, shown only when there are two kinds to tell apart. */

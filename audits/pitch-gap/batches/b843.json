@@ -1,0 +1,136 @@
+{
+ "ca_sanitarium_2": {
+  "area": "ca_summit_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12a",
+    "notes": "Takes the steep overhanging arete on the right of the deep alcove, with the steep climbing beginning about 30 feet off the ground. The hardest moves come where the angle relents to gently overhanging; easier ground then goes right along the sharp, airy arete to a large ledge under a big roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "notes": "Head left from the anchor bolts onto a gently overhanging face where the holds are far apart. Pulling the small roof on the right is the hardest part, followed by enjoyable face moves to a bolted belay just under the huge ledge beneath the Irie Headwall."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "notes": "Start at the far left end of the large ledge and climb the face."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11+",
+    "notes": "Several bouldery stretches lead toward the western margin of the Irie Headwall, ending on a very exposed stance below the anchors on a huge summit boulder. A brief 20 foot traverse to the right gains the ledge that held the original headwall anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120880906"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120880906": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_sanitarium_2.txt"
+   },
+   "changed": "Wrote four pitches; no lengths given, no descent described. Review: kept; the text numbers all four pitches and ends the last at a stance below the summit boulder anchors.",
+   "pitch_count_found": 4,
+   "other_findings": "",
+   "unsure": "The text speaks of the original headwall anchors in the past tense and does not make clear where the final belay is."
+  }
+ },
+ "ca_the_serpent_midgard": {
+  "area": "ca_valhalla_area_main",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From a small, solid ledge, a thin crack goes up a short ramp to a bolt, then harder moves ease off to a spot just below a small roof. Where The Viper continues straight up, this line trends right past another bolt, mantles up to a little ledge with a bolt, and passes a couple more bolts to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow a short ramp leftward to knobs and a bolt; one knob before the bolt takes a sling. Knobs and bolts lead to a mantle and a left-trending ramp, then a hard section needing concentration reaches a good hold over a crack that takes the one cam. Finish leftward to the belay bolts."
+   },
+   {
+    "pitch": "3",
+    "notes": "Go up and left to bolts, then back right to a ledge; with extra small cams, the crack above reaches the same ledge. Bolts then lead through knobs and smears with many small footholds to a tiny standing ledge called the Oasis, with a bolted belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Move slightly left onto small knobs and climb up to a dike. Cross it and continue on knobs and smears to a short, steep headwall and a very good ledge with a bolted belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113856657"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113856657": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_serpent_midgard.txt"
+   },
+   "changed": "Wrote four pitches. No rappel line: the text advises a second rope as an option or requirement. Review: kept; the detailed account numbers four leads, matching the stored count, and is written by the party that set the route up.",
+   "pitch_count_found": 4,
+   "other_findings": "Text puts the start a little above the base, below the Valhalla Traverse; only three pitches if started from the fixed-rope ledge.",
+   "unsure": "The text does not say which pitch starts at the fixed-rope ledge, so the four leads are taken as counted from the bottom."
+  }
+ },
+ "nv_fevered": {
+  "area": "nv_lost_creek_canyon",
+  "set": {
+   "rappels": "None. Scramble down slabs and sheep trails to the northeast.",
+   "descent_text": "From the top, scramble northeast down the slabs, following sheep trails back down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107782448"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107782448": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_fevered.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text.",
+   "pitch_count_found": 0,
+   "other_findings": ""
+  }
+ },
+ "co_stroke_of_luck": {
+  "area": "co_weathering_heights_dome",
+  "set": {
+   "descent_text": "Walk off from the top of the dome; it is an easy way back to the packs at the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110790259"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110790259": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_stroke_of_luck.txt"
+   },
+   "changed": "Descent lines only. The single 60 m rope rappel is a rain retreat, so it is left out. Review: removed the None rappels line because the text offers a rappel in rain; the walk-off descent line stays.",
+   "pitch_count_found": 0,
+   "other_findings": "No fixed anchor on top; gear goes in a nearby crack."
+  }
+ },
+ "skip_reasons": {
+  "mt_call_of_the_pika": "no per-pitch text",
+  "nm_upper_south_ridge": "no per-pitch text; approach counted as part of the pitch total",
+  "nv_ms_management": "no per-pitch text beyond the first belay",
+  "nv_velveeta": "starts part-way up Sour Mash; pitches not numbered from the ground; descent uses a fixed rope",
+  "ut_tower_butte": "no per-pitch text",
+  "va_buzzard_guts": "no per-pitch text",
+  "wy_fire_and_sage": "no per-pitch text",
+  "ca_anasazi": "only pitch lengths, no description of the climbing",
+  "ca_double_stop": "no per-pitch text; rappel has no rope reach",
+  "ca_escape_route_2": "no per-pitch text",
+  "ca_four_play": "no per-pitch text; no way down from the top described",
+  "ca_frightful_variation": "variation start only; leads not divided to the stored count",
+  "ca_unknown_face_climb_to_nowhere": "no per-pitch text; way down not stated",
+  "ca_voodoo_child_5": "no per-pitch text",
+  "co_bulges": "no per-pitch text; rappel covers only part of the way down",
+  "co_dirty_minds": "no per-pitch text; rappels need rope stretch",
+  "co_long_john_direct_original_aid_start": "no per-pitch text",
+  "me_radio_nowhere": "no per-pitch text",
+  "nc_cluck_defiance": "no per-pitch text; starts part-way up another route",
+  "co_ooohahhh": "no table: text reads as three leads against a stored four, so descent lines are left out too",
+  "co_stewart_s_crack": "page reads as a single lead against a stored four; rappel has no rope length"
+ }
+}

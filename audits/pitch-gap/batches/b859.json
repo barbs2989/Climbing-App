@@ -1,0 +1,290 @@
+{
+ "ny_diagonal_chockstone_chimney": {
+  "area": "ny_lower_beer_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble the grubby chimney, which faces right and slants left, up to a ledge. Stop and belay there so the rope does not drag."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the corner overhead to a large ledge off to the left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108012039"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108012039": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_diagonal_chockstone_chimney.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2,
+   "other_findings": "Text warns the rock is poor."
+  }
+ },
+ "ny_grand_ole_osprey": {
+  "area": "ny_cloudspin_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Go up the cracked corner to a bulge, then take the finger crack to a ledge with a big flake. Protect with traditional gear and belay here; it is also possible to run both pitches together."
+   },
+   {
+    "pitch": "2",
+    "notes": "At the left end of the ledge, a big flake sits below a pair of bolts and a pin; climb past these, adding traditional gear. The stretch above the last bolt can feel run out and demands a cool head."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120644297"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120644297": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_grand_ole_osprey.txt"
+   },
+   "changed": "Two pitches and the walk-off. The rappel needs two ropes and is an alternative, so no rappels line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_hawkeye_2": {
+  "area": "ny_h_the_arrow_wall_cck",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Go up the face, passing a grassy horizontal to the right of a tall block resting on a ledge. Angle right beyond an overhang to a tree and belay; the tree can instead be slung and passed.",
+    "lengthM": 12
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue past a smaller tree and head directly up to a small crack and on to the slanting cleft that splits the roof. A committing high step and lieback is one way through, with other options; the top is a move or two higher. The steep face below the roof has thinner, less protected moves, and tricams may help."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109546911"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109546911": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_hawkeye_2.txt"
+   },
+   "changed": "Two pitches, belaying at the first tree. Descent only points at other routes, so left out. Review: checked the drafter's doubt against the text and kept; belays are the text's own default and the count matches.",
+   "pitch_count_found": 2,
+   "unsure": "The tree belay can be skipped to make one pitch."
+  }
+ },
+ "ny_nescafe": {
+  "area": "ny_nestle_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the clear crack onto a ramp rising to the right. Work up rightward into a shallow V-shaped corner and a flaring crack, then step up right to a small ledge and place gear before the runout slab. Move back left and up over a sill and some good pockets.",
+    "grade": "5.5"
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the hand crack, then step left onto a steep slab with a dirty corner crack and follow it to its top, watching for a loose block. Wander up over several small walls and ledges to the top.",
+    "grade": "5.6"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106907177"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106907177": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_nescafe.txt"
+   },
+   "changed": "Two pitches. No descent line: the lower rappel only just reaches on a 60 m rope. Review: checked the drafter's doubt against the text and kept; belays are the text's own default and the count matches.",
+   "pitch_count_found": 2,
+   "unsure": "The text also gives 5.4R beside 5.5 for pitch 1.",
+   "other_findings": "Text: rappel from a tree at the top, a 70 m rope is needed to reach the middle anchors, and a 60 m barely reaches the ground from there."
+  }
+ },
+ "ny_unclaimed": {
+  "area": "ny_unnamed_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the tilted block to its end, then smear without protection up brown rock until it gets dirty. Cross the dirt rightward, then head up and left to the headwall and belay behind a spruce at the foot of a 6 ft vertical crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up the crack into the corner, then step right over a left-facing flake that holds a good crack and climb the knobby, unprotected slab above it. As the angle relents, weave upward, using the odd crack for gear, toward a spruce blocking the last 20 ft of easy slab. Breaking through the headwall is the crux of the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109568840"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109568840": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_unclaimed.txt"
+   },
+   "changed": "Two pitches. Tree rappel has no rope reach, so no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_unnamed_2": {
+  "area": "ny_unnamed_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the slab to an oak tree and belay. A small pine at the foot of the headwall once served as this belay but has died."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb to the dead pine and get through the short headwall behind it by cracks in a shallow scoop. Move onto the rounded outer corner and follow the edge of a steeper slope on the right, with no gear for roughly 80 ft. Carry on up the vague nose, go right of a spruce, and finish up easy slab to a small open stance."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "One option is to walk up and to the right across more slab sections to the gully next to the Bella Vista slab, then go down that gully."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109568825"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109568825": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_unnamed_2.txt"
+   },
+   "changed": "Two pitches and the walk-off. Tree rappel has no rope reach. Review: checked the drafter's doubt against the text and kept; belays are the text's own default and the count matches.",
+   "pitch_count_found": 2,
+   "unsure": "The second pitch is long in the text and no other belay is named; rappelling off trees is also offered."
+  }
+ },
+ "or_case_of_the_blues": {
+  "area": "or_elements_of_style_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The start is immediately left of the route Elements of Style. Take the principal cracks, trending rightward, as far as some ledges at half height. Belay here, or continue in one push."
+   },
+   {
+    "pitch": "2",
+    "notes": "Finish up the splitter crack to the top; the upper section may need brushing. Small gear, including micro sizes, is useful on the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109646476"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109646476": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_case_of_the_blues.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_the_shaft": {
+  "area": "sd_shaft_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the south, climb an easy, low-angle chimney, wrap around the spire and belay behind it on top of some chockstones."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the crack, which has one piton, to the upper face with a star drive bolt. Another star drive sits on top but should not be used as the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111785065"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111785065": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_the_shaft.txt"
+   },
+   "changed": "Two pitches. Simul rappel has no rope reach, so no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_totem_pole_2": {
+  "area": "sd_totem_pole",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From just above the guardrail, climb a chimney and flake and set up a belay at a bolt.",
+    "anchor": "bolt"
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the flake, move left around the corner and up a second chimney that takes large gear, then take the face to the top. Some think the chimney section is as hard as 5.10b."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105977887"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105977887": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_totem_pole_2.txt"
+   },
+   "changed": "Two pitches. No descent given. Review: checked the drafter's doubt against the text and kept; belays are the text's own default and the count matches.",
+   "pitch_count_found": 2,
+   "unsure": "The order of flake and belay bolt in the text is terse."
+  }
+ },
+ "sd_where_the_sky_hangs": {
+  "area": "sd_crocket_tor",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the chimney at the base of the gully between Crocket Tor and The Fist. Stem up, exit right onto a knobby face, and belay by slinging a small spire just under the crescent arete.",
+    "grade": "5.6",
+    "lengthM": 21
+   },
+   {
+    "pitch": "2",
+    "notes": "Downclimb from the belay until a step across to the ramp leading to the arete is possible, stemming left to place gear. A bolt guards a small bulge, then large holds lead upward with slung horns and occasional cam placements. The second bolt protects the crux, and the climbing eases to the top.",
+    "grade": "5.8+",
+    "lengthM": 40
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111332713"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111332713": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_where_the_sky_hangs.txt"
+   },
+   "changed": "Two numbered pitches. No descent line: the 80 m rope rappel has no stated drop.",
+   "pitch_count_found": 2,
+   "other_findings": "Text requires one 80 m rope to rappel north back into the gully."
+  }
+ },
+ "skip_reasons": {
+  "ny_slim_pickins": "only an optional belay; pitch count would not match",
+  "ny_the_shadow_nose": "first belay not clearly placed; no usable descent",
+  "or_bag_full_of_hammers": "variation starting on another route",
+  "or_country_and_western": "no per-pitch text",
+  "or_drew_s_cruise": "belay only optional",
+  "or_full_circle_2": "no per-pitch text",
+  "or_taken": "no per-pitch text",
+  "or_x_marks_the_spot": "belay only optional",
+  "sd_big_e_s_two_project": "second pitch is only a pointer to another route",
+  "sd_brain_drain": "writer did not climb the second pitch; top rappel not first-hand",
+  "sd_snake_hipped_mistress": "only one pitch of its own; descent ends by pointing at another route's rappel",
+  "tn_green_eggs_ham": "no per-pitch text",
+  "or_yeti_s_betty": "no belay stated at the hidden ledge; the split would be a guess",
+  "sd_unknown_route_2_from_piana_guide": "writer may have been off the original line",
+  "ny_the_brown_banana_peel": "only an optional belay, reads as a single lead; descent line removed with it"
+ }
+}

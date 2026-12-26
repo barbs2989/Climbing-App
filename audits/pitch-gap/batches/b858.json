@@ -1,0 +1,392 @@
+{
+ "nm_taking_a_sight": {
+  "area": "nm_sextant_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow fin-like rock protrusions up a trough of positive holds. Where the bolts fork, the right branch goes to a neighboring line, so stay left past a second corded fin and climb big holds beneath a menacing shard to a belay on a ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and right below a roof to good jugs, then climb very large holds on fairly clean tuff until the line merges with Eaglebeak about halfway up that route. Protection is from bolts and threaded fins, so bring long slings."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116494842"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116494842": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_taking_a_sight.txt"
+   },
+   "changed": "Two-pitch table from running prose with one named ledge belay; no descent given. Review: kept: one stated ledge belay, second lead runs to where the route ends on Eaglebeak.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_three_little_birds": {
+  "area": "nm_hole_in_the_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 18,
+    "anchor": "Bolted anchor with rappel station",
+    "notes": "The line begins in a crack beside a large bush, on the Redeemer's north side and left of Rastafari, and ends on a ledge that faces west. Trad gear; the grade is given as 5.7 to 5.8."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 29,
+    "anchor": "Bolted anchor with rappel station",
+    "notes": "Follow the crack system straight above the belay to a big ledge, then climb the bolted arete to a second ledge. It mixes gear and bolts and is graded 5.9 to 5.10."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107300896"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107300896": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_three_little_birds.txt"
+   },
+   "changed": "Two pitches and a rappel line; grade ranges kept in notes; no rappel table (no station list, and a scramble off is stored). Review: rappel line removed (95 ft pitch, no rope length named).",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_unusual_suspects": {
+  "area": "nm_el_paisano",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin just right of the corner system with an old piton, on a pillar with a short hand crack. Climb cracks to a bulge at about 25 ft, go straight over it then enjoy open face moves until a little roof by a corner that faces right; pass the roof and angle up and slightly right to a ledge with a belay tree, about 150 ft up. There is no fixed gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Aim straight up for the compact headwall and the obvious tree at the top, mostly on face holds and short cracks. A slight bulge about 100 ft above the belay has a short crux, followed by more face climbing with spaced protection. Belay on good ledges just above the tree, a few feet below the true summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk east toward the crest to forested slopes that lead to the return routes.",
+   "descent_text": "From the top, stroll east toward the crest to the forested slopes, which connect with either the Torreon or the Sentinel return to the crest."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106467529"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106467529": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_unusual_suspects.txt"
+   },
+   "changed": "Two pitches, walk-off descent and a None rappel line.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_bear_my_soul": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Climb the left of the two approach pitches to an anchor in a large bowl."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Take the left line of bolts up a narrow rib. Delicate climbing at the top of the rib is the crux, after which easy ground leads to a chain anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612029"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612029": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_bear_my_soul.txt"
+   },
+   "changed": "Approach pitch and upper pitch, plus rappel and descent lines; no station list, so no rappel table. Review: rappel and descent lines removed (one 60 m rope with no rappel count or stations).",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_outlier": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Climb the right-hand approach pitch to an anchor beneath the huge corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "The corner's right wall is steep and carries two bolt lines; take the left one. It gets steeper near the end, where good crimps give way to big jugs, and finishes at chains."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612062"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612062": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_outlier.txt"
+   },
+   "changed": "Approach pitch and upper pitch, plus rappel and descent lines; no station list, so no rappel table. Review: rappel and descent lines removed (one 60 m rope with no rappel count or stations).",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_summer_session_2": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Climb the right-hand approach pitch to an anchor beneath the large corner."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Step right and clip up an arete on the right-hand bolt line, then thread an alley featuring huecos with ribs and sideways pinch holds to a full rest on top of a small pillar. Continue up and left around a roof; a thin stretch after a short traverse to the right is the crux. Chains at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612071"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612071": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_summer_session_2.txt"
+   },
+   "changed": "Approach pitch and upper pitch, plus rappel and descent lines; no station list, so no rappel table. Review: rappel and descent lines removed (one 60 m rope with no rappel count or stations).",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_skullduggery": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Climb the right-hand approach pitch to an anchor below the corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "The corner is steep, with small edges beside a crack that takes fingers to hands. Where the angle eases the crack suddenly widens and big holds show up on the right wall. Finish by building an anchor to walk off, or traverse across to the anchor on Outlier."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612055"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612055": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_skullduggery.txt"
+   },
+   "changed": "Two pitches and descent lines; rappel is an alternative to walking off, so no table. Review: rappel and descent lines removed (rappel is an alternative to walking off, no count or stations).",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_mz_why": {
+  "area": "nv_jackrabbit_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the right-leaning crack and then the face above it to a belay below the headwall."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move delicately up flakes on the headwall, which may be fragile, and drift left to an obvious wide crack. Climb it, possibly using a number 5 cam, then scramble to the top of the formation."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, leap across to the wall behind, then head up and right for a short pitch to a downclimb that drops into a descent gully."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109952463"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109952463": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_mz_why.txt"
+   },
+   "changed": "Two pitches split at the headwall belay, plus descent lines. Review: None line removed (leap, short pitch and downclimb is not a plain walk-off); descent text kept, it is what the text gives.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_tempest": {
+  "area": "nv_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Anchor bolts with carabiners",
+    "notes": "Start directly under the summit. Scramble 4th class to a ledge, then follow a right-facing corner to a belay at a block. Gear up to 3 inches."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Anchor bolts with hangers only",
+    "notes": "Climb the face into a chimney, then continue up the chimney and more face to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106933319"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106933319": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tempest.txt"
+   },
+   "changed": "Two pitches split at the block belay, with the stated anchors; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_the_owl": {
+  "area": "nv_owl_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin with a fingertip crack below a big roof on the south side. After about 25 ft pass a wedged block into a tight squeeze, which turns into a layback and fist crack in the roof corner heading east. Work right under the roof, make a strenuous exit at the lip into a scarcely protected offwidth, and about 20 ft higher use a small handrail on the left before continuing to a large belay ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 15,
+    "notes": "Follow an easy chimney to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "It is possible to downclimb the back of the formation, either by a tight cleft on the right or by a series of ramps farther down the back."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107081531"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107081531": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_owl.txt"
+   },
+   "changed": "Two pitches split at the large ledge, plus downclimb descent lines. Review: None line removed (downclimb difficulty not stated); descent text reworded and hedged.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_the_trailer_s_a_rock_n": {
+  "area": "nv_trailer_park_the",
+  "set": {
+   "rappels": "None. Walk off the back side of the wall.",
+   "descent_text": "Walk off down the back side of the wall."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108230957"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108230957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_trailer_s_a_rock_n.txt"
+   },
+   "changed": "Two pitches split at the chimney belay, plus walk-off lines. Review: table removed (second lead is not described); walk-off lines kept."
+  }
+ },
+ "nv_white_dream_slab_right": {
+  "area": "nv_white_dream",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Rope up at the cleft ledge, reached by walking about 40 ft up the polished low-angle slab. Exit the right side of the cleft using cracks under a long bulge, step right at its end and go up and right past flakes and seams to the corner on the cliff's right edge. Climb the wide crack leftward under a small roof, pull around the corner and follow easy broken rock to a roomy stance where the corner steepens."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the corner briefly, step left to flakes and cracks that lead all the way up. Belay on gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk right a short way and down the hillside south of the slab.",
+   "descent_text": "Walk a short distance to the right, then descend the hillside on the slab's south flank, which is steep but not difficult."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113977611"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113977611": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_white_dream_slab_right.txt"
+   },
+   "changed": "Two pitches split at the belay stance below the steeper corner, plus walk-off lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_49": {
+  "area": "ny_j_the_yellow_wall_and_the_seasons",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "A couple of fixed pins",
+    "notes": "Start up the corner that faces left, across from Double Crack, and at its top move right around overhangs onto a gentler face with much grass and lichen, where a fixed anchor sits."
+   },
+   {
+    "pitch": "2",
+    "notes": "Wander up from the anchor to the top over fairly vegetated rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107866811"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107866811": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_49.txt"
+   },
+   "changed": "Two pitches split at the fixed anchor; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_cat_on_a_wet_tin_roof": {
+  "area": "ny_panther_gorge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "notes": "Begin left of the mossy blocks with about 15 ft of unprotected 5.7 face, after which the angle relaxes and cracks and slabby rock lead to a roomy terrace for the belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "The crux is a 25 ft crack leading into a 20 ft chimney formed between a detached pinnacle and the wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off along the top of the cliff.",
+   "descent_text": "Walk off along the top of the cliff; expect roughly 15 minutes of fighting through dense krummholz."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110656926"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110656926": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_cat_on_a_wet_tin_roof.txt"
+   },
+   "changed": "Two pitches split at the large terrace, plus walk-off lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nm_south_summit_regular_route": "no per-pitch text; no way down described",
+  "nv_day_trippin": "only pitch grades listed; no way down",
+  "nv_drill_master": "no per-pitch text",
+  "nv_killa_whale": "lower section barely described, grade only rumored; rappel from oaks only hypothetical",
+  "nv_one_more_for_jules": "no belay location; descent only points at another route",
+  "nv_summer_vacation": "variation reached via another route; lowering beta covers only part of the way down",
+  "nm_southeast_gully": "no per-pitch text; rappels down the gully are not counted and their stations are not set out",
+  "nv_dogleg_crack": "page allows the climb as a single 200 ft lead, so no settled pitch split; table and descent removed",
+  "nv_michi_s_fear": "only one lead of an extension is described against a stored count of 2",
+  "nv_the_fright_of_the_phoenix": "one long pitch described against a stored count of 2",
+  "nv_white_book": "reads as a single lead with one belay against a stored count of 2"
+ }
+}

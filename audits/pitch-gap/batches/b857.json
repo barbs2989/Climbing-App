@@ -1,0 +1,337 @@
+{
+ "nh_standard_route_2": {
+  "area": "nh_jimmy_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin below a line of trees, about 20 feet rightward from the start of Lady and the Tramp. Work up the slab into a shallow groove, which has the best climbing and solid gear, and trace it to an obvious belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave from the ledge's left side through the crux, which takes good protection, then carry on up the slab to finish. An option is to move left past the crux and top out on Lady and the Tramp for its final 15 to 20 feet, which dodges the trees and lichen.",
+    "crux": true
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106397749"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106397749": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_standard_route_2.txt"
+   },
+   "changed": "Two pitches written from the prose split at the obvious ledge; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_tom_and_jay_s_climb": {
+  "area": "nh_04_central_tongue",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Head up the big, obvious corners on good granite, placing medium to medium-large gear. Set the belay once above them.",
+    "grade": "5.4"
+   },
+   {
+    "pitch": "2",
+    "notes": "An easy dike of brown granite, solid though a bit weathered, leads to the finish and offers no protection. Anchor using bushes and pockets.",
+    "grade": "5.2"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106491599"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106491599": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_tom_and_jay_s_climb.txt"
+   },
+   "changed": "Two pitches written with their stated grades; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_arch_rival": {
+  "area": "nm_citadel_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106133085"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106133085": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_arch_rival.txt"
+   },
+   "changed": "No pitch table (no belay point given for the first lead); two-rope sentence set."
+  }
+ },
+ "nm_dirty_diagonal": {
+  "area": "nm_mosaic_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble up slabs (3rd class) to reach the largest rightward-slanting crack on the south face. Climb it, keeping to the knobs and edges just right of the wide fissure, with gear between flakes. The pair of anchor bolts where the better climbing finishes is not always present, so check before trusting it to lower."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy cracks and ledges at a low angle lead on to the top of Mosaic Rock.",
+    "grade": "5.2"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Once on top, scramble down eastward.",
+   "descent_text": "Leave the top of Mosaic Rock by scrambling down its eastern flank, with a bit of 3rd class."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106031111"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106031111": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_dirty_diagonal.txt"
+   },
+   "changed": "Two pitches: the crack to the intermittent bolt anchor, then the summit continuation; walk-off lines written. Review: fixed a doubled word; kept both leads (anchor stated, summit continuation described) and the 3rd class walk-off.",
+   "pitch_count_found": 2,
+   "unsure": "The second pitch is presented as a continuation to the summit and the first belay anchor is unreliable."
+  }
+ },
+ "nm_icebreaker": {
+  "area": "nm_el_malpais",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "On the west side, take the easy-angled dihedral up to a notch, and set the belay under the huge prow."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go to the foot of a ramp slanting right just beneath the overhang. Layback this exposed ramp and swing around the corner to a big, welcome block from which the summit is reached.",
+    "grade": "5.10"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106599132"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106599132": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_icebreaker.txt"
+   },
+   "changed": "Two numbered pitches; no descent given. Review: west face changed to west side.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored route grade is 5.9+; the text rates the layback ramp on pitch 2 at 5.10."
+  }
+ },
+ "nm_in_the_pocket": {
+  "area": "nm_fin_the_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starting behind the oak, go about 12 feet up the crack, then break left before reaching its end and follow the weakness. Stop to belay just past a brief wide section."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on upward, trending mostly left, to a big ledge and the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Hike down northward.",
+   "descent_text": "From the top, walk down by heading north."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107924652"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107924652": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_in_the_pocket.txt"
+   },
+   "changed": "Two pitches and walk-off; variation to the right left out of the table.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_new_frontier": {
+  "area": "nm_el_malpais",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A fist crack leads to a comfortable alcove for the belay.",
+    "grade": "5.10c"
+   },
+   {
+    "pitch": "2",
+    "notes": "Stay with the crack system through chimneys and a twisting line to the top.",
+    "grade": "5.9"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106599106"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106599106": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_new_frontier.txt"
+   },
+   "changed": "Two numbered pitches; no descent given. Review: removed the whole-route rack from pitch 1.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_overdrive": {
+  "area": "nm_el_malpais",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin up a tidy corner with thin hand jams, pull over a bulge, then the crack widens, goes past a fixed pin and ends in an off-width. Belay on a big ledge with a bolted anchor.",
+    "grade": "5.10+",
+    "anchor": "bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "From the ledge, climb a thin fingers corner to easier terrain, then finish up and left on the Dakota arete."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106596499"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106596499": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_overdrive.txt"
+   },
+   "changed": "Two numbered pitches; descent left out.",
+   "pitch_count_found": 2,
+   "unsure": "No descent line: the rappel location is given only by pointing to Surfin' the Turf, and a 60 m rope leaves some down-climbing."
+  }
+ },
+ "nm_parallel_cracks": {
+  "area": "nm_vista_del_sol",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow cracks typical of the Dona Anas toward a short pair of side-by-side cracks, and belay just below them."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the twin cracks, the hardest part of the route.",
+    "crux": true
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off the back.",
+   "descent_text": "Walk off the back of the formation."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116173693"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116173693": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_parallel_cracks.txt"
+   },
+   "changed": "Two pitches split at the belay below the parallel cracks; walk-off lines written.",
+   "pitch_count_found": 2,
+   "unsure": "The walk-off is reported as what was done on the first ascent."
+  }
+ },
+ "nm_plan_b": {
+  "area": "nm_my_secret_garden",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a dihedral that slants from right to left, then head left and upward to the anchor. Protection is a mix of bolts and gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Make a traverse up and leftward to gain a meandering crack that takes you to the top. This is a gear pitch where at least one 3 inch cam is useful."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107014222"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107014222": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_plan_b.txt"
+   },
+   "changed": "Two numbered pitches; no descent given. Review: cam wording corrected to one 3 inch cam, not a minimum size.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_rotten_peach": {
+  "area": "nm_el_malpais",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the crack of the low-angle, right-facing dihedral past a dead tree, above which it gets wider and steeper before finishing in an alcove. Protection is sparse and calls for very large pieces."
+   },
+   {
+    "pitch": "2",
+    "notes": "Exit the alcove and keep following the crack until below a thick flake, then move across to the right and finish up a slender finger crack. Belay atop a block.",
+    "grade": "5.8"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106596256"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106596256": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_rotten_peach.txt"
+   },
+   "changed": "Two numbered pitches; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_sotol_roof": {
+  "area": "nm_checkerboard_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A well protected 5.7 corner system with plenty of stemming leads to the roof, the big move of the route, pulling past a brittle-looking horn. Back up the roof gear, since the rock there seems a little crumbly, and belay on the ledge just above, where there is no fixed anchor.",
+    "lengthM": 30
+   },
+   {
+    "pitch": "2",
+    "notes": "From the Sotol ledge follow a big crack system, possibly around 5.5, to the Checkmate anchor off to the left.",
+    "lengthM": 25
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105921429"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105921429": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_sotol_roof.txt"
+   },
+   "changed": "Two pitches split at the ledge above the roof; uncertain upper grade kept in notes; no descent method given.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nh_pro_choice": "only one lead to the cave belay is described and it is unclear how it maps to the two stored pitches; no descent",
+  "nh_the_big_crack": "first pitch is another climb with nothing of its own; no descent",
+  "nh_unforgettable_fire": "first belay is only optional and the split is unclear; rappel with two ropes offered, not stated as required",
+  "nh_way_off_route": "meandering account with no clear belays; way down not clearly given",
+  "nm_keyhole_ridge": "starts from the top of another climb, leads not divided; descent was a bail",
+  "nm_ne_face": "no per-pitch text",
+  "nm_royal_flush": "text gives three pitches against two stored, first two not described separately; no rope length for rappel",
+  "nm_solar_eclipse": "only one lead described (the other is an approach via another route); no rope length for rappel",
+  "nm_alchemy_2": "second lead is only a chain height and the page allows a single pitch; no descent",
+  "nm_high_seas": "one terse line, end of the second lead never stated; no descent",
+  "nm_pinky_mice": "no belay or second pitch is stated, the split at the ledge would be a guess; no descent",
+  "nm_chokecherry": "belay is only optional; rappel starting anchor not stated",
+  "nm_crescendo": "first pitch end not locatable; rappel is an alternative to another descent and number of rappels and stations not given"
+ }
+}
