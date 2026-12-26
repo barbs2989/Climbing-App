@@ -980,3 +980,22 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **What stays unpinned, and why, is a file, not a count**: `remaining-camps.csv` in the run dir.
     Of ~500 left, most are relative ("bench below the west face") with no published point; research
     is near-exhausted (of 197 leftover names only 56 named a findable feature, all searched, 14 found).
+
+- **`audit:log-camp-choices`** asks the owner's question of 2026-12-25: *"Audit where did you camp,
+  do they all match up all the campsites for all routes? Are all the campsites per route easily
+  feeding into that?"* The log form's chips are `campSites(route)` in `campsMainFirst` order, asked
+  when `campingGate(route)` is true: the three functions the Planner's CAMPING & BIVY list reads, so
+  the two cannot list different camps. What can differ is the data under them, and the audit counts
+  each way with the bundled functions: camps on a route the gate leaves out (A), a 2+ day plan with
+  nothing to pick (B), a nameless or doubled chip, or a row listed under a `hidden` stub's own name
+  (C), and logged camp names the list lacks (D, E).
+  - **Measured 2026-12-25:** 993 routes carry a camp, a Campsite pin or a trip plan; 951 are asked the
+    question, 845 have camps to pick (2,136 chips). A 0. C was 3 doubled lists plus 3 stale stubs, all
+    fixed by `scripts/oneoff/fix-doubled-camp-rows-2026-12-25.mjs`; C is 0 now. One log names a camp.
+  - **B is 9 and stays 9.** Those nine multi-day routes have no camp list because three research
+    passes (camp nights, its fix pass and round 3) found no account of where a party slept at a
+    confirmed height. The form asks them to name the camp. Do not run a fourth pass.
+  - **Trap:** one `or=(bivy…,itinerary…,waypoints.cs…)` filter is a whole-table scan the database
+    answers with HTTP 500. Scan ids filter by filter, then read rows by id, as `audit:camp-pins` does.
+  - It cannot see a camp that is missing from a route's list altogether: only a climber typing it
+    under *Somewhere else* (D) shows that, and so far nobody has.

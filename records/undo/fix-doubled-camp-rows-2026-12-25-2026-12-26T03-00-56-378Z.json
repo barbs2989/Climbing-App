@@ -1,0 +1,549 @@
+{
+ "job": "fix-doubled-camp-rows-2026-12-25",
+ "table": "routes",
+ "at": "2026-12-26T03:00:56.380Z",
+ "rows": [
+  {
+   "id": "wa_buckner_mountain_north_face",
+   "before": {
+    "bivy": [
+     {
+      "why": "Sandy camp with water in the basin, for a late start or a party unsure of conditions. It leaves a long crossing before the face on climbing day.",
+      "elev": 6300,
+      "name": "Boston Basin high camp",
+      "role": "route",
+      "notes": "The comfortable planned camp, roughly 6,300 to 6,400 ft on a sandy flat below a permanent snowfield, about three to four hours from the road. Everything on this route beyond it is committing, because the way onto the Boston Glacier goes over Sharkfin Col and that involves a rappel or a steep downclimb on poor rock that many parties describe as harder than the face itself. Coming back to this camp means reversing it. A lower camp at about 5,300 ft with its own composting toilet is the alternative if the upper sites are full.",
+      "water": "Meltwater creeks and the permanent snowfield behind camp, reliable through the season",
+      "nights": [],
+      "permit": "A National Park Service backcountry permit is required. Boston Basin is one of the small number of zones that accepts advance reservations, and composting toilets serve both the upper and lower camp areas.",
+      "capacity": "Hardened sites; the zone allows six parties per night and up to twelve people per party"
+     },
+     {
+      "why": "On the glacier about an hour from the face, so you start the ice early. It is bare and exposed; probe the platform before unroping.",
+      "elev": 7800,
+      "name": "Boston Glacier bivy",
+      "role": "main",
+      "notes": "A planned but fully exposed glacier bivy used to shorten summit day, on one of the largest glaciers in the lower 48. You are camping on a crevassed surface, so probe the platform and its surroundings before dropping the rope, and mark the perimeter. There is no shelter, no running water and no ground: everything is melted, and wind or a change in weather has nowhere to be dodged. The serious point is that it sits past Sharkfin Col — retreat from here means reclimbing that col, so committing to this bivy commits you to the route in a way that camping in Boston Basin does not.",
+      "water": "Melted snow only",
+      "nights": [
+       1
+      ],
+      "permit": "The glacier is its own cross-country zone on the park permit system, capped at six people per party and six parties per night; human waste on snow and glacier terrain has to be packed out in a blue bag",
+      "capacity": "Whatever platform you cut; the Boston Glacier cross-country zone allows six parties per night, six people per party"
+     },
+     {
+      "why": "Tiny perch on the col for a party that stops short of the glacier drop. Room is very limited, and the face is farther off in the morning.",
+      "name": "Sahale–Boston col bivy",
+      "role": "route",
+      "notes": "A tiny, spectacular perch on the col between Sahale and Boston, used by parties linking this face with other climbs in the basin or descending over Sahale Arm. It is an emergency-sized site, not a camp: there is room for one small tent, and cornices overhang the Davenport side, so probe out from the sleeping platform before settling in and do not wander in the dark. Wind exposure is total.",
+      "water": "Melted snow",
+      "nights": [
+       1
+      ],
+      "capacity": "One small two-person tent's worth of flat ground"
+     },
+     {
+      "name": "Sahale Glacier Camp",
+      "role": "hidden"
+     },
+     {
+      "why": "After the summit and the descent into Horseshoe Basin, climb to this camp for a short walk out. Parties too tired to reach it sleep in the upper basin.",
+      "elev": 7686,
+      "name": "Sahale Glacier Camp",
+      "role": "main",
+      "type": "camp",
+      "notes": "",
+      "water": "",
+      "nights": [
+       2
+      ],
+      "permit": "A national park backcountry permit is required for every overnight.",
+      "capacity": ""
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "Sandy camp with water in the basin, for a late start or a party unsure of conditions. It leaves a long crossing before the face on climbing day.",
+      "elev": 6300,
+      "name": "Boston Basin high camp",
+      "role": "route",
+      "notes": "The comfortable planned camp, roughly 6,300 to 6,400 ft on a sandy flat below a permanent snowfield, about three to four hours from the road. Everything on this route beyond it is committing, because the way onto the Boston Glacier goes over Sharkfin Col and that involves a rappel or a steep downclimb on poor rock that many parties describe as harder than the face itself. Coming back to this camp means reversing it. A lower camp at about 5,300 ft with its own composting toilet is the alternative if the upper sites are full.",
+      "water": "Meltwater creeks and the permanent snowfield behind camp, reliable through the season",
+      "nights": [],
+      "permit": "A National Park Service backcountry permit is required. Boston Basin is one of the small number of zones that accepts advance reservations, and composting toilets serve both the upper and lower camp areas.",
+      "capacity": "Hardened sites; the zone allows six parties per night and up to twelve people per party"
+     },
+     {
+      "why": "On the glacier about an hour from the face, so you start the ice early. It is bare and exposed; probe the platform before unroping.",
+      "elev": 7800,
+      "name": "Boston Glacier bivy",
+      "role": "main",
+      "notes": "A planned but fully exposed glacier bivy used to shorten summit day, on one of the largest glaciers in the lower 48. You are camping on a crevassed surface, so probe the platform and its surroundings before dropping the rope, and mark the perimeter. There is no shelter, no running water and no ground: everything is melted, and wind or a change in weather has nowhere to be dodged. The serious point is that it sits past Sharkfin Col — retreat from here means reclimbing that col, so committing to this bivy commits you to the route in a way that camping in Boston Basin does not.",
+      "water": "Melted snow only",
+      "nights": [
+       1
+      ],
+      "permit": "The glacier is its own cross-country zone on the park permit system, capped at six people per party and six parties per night; human waste on snow and glacier terrain has to be packed out in a blue bag",
+      "capacity": "Whatever platform you cut; the Boston Glacier cross-country zone allows six parties per night, six people per party"
+     },
+     {
+      "why": "Tiny perch on the col for a party that stops short of the glacier drop. Room is very limited, and the face is farther off in the morning.",
+      "name": "Sahale–Boston col bivy",
+      "role": "route",
+      "notes": "A tiny, spectacular perch on the col between Sahale and Boston, used by parties linking this face with other climbs in the basin or descending over Sahale Arm. It is an emergency-sized site, not a camp: there is room for one small tent, and cornices overhang the Davenport side, so probe out from the sleeping platform before settling in and do not wander in the dark. Wind exposure is total.",
+      "water": "Melted snow",
+      "nights": [
+       1
+      ],
+      "capacity": "One small two-person tent's worth of flat ground"
+     },
+     {
+      "why": "After the summit and the descent into Horseshoe Basin, climb to this camp for a short walk out. Parties too tired to reach it sleep in the upper basin.",
+      "elev": 7686,
+      "name": "Sahale Glacier Camp",
+      "role": "main",
+      "type": "camp",
+      "notes": "",
+      "water": "",
+      "nights": [
+       2
+      ],
+      "permit": "A national park backcountry permit is required for every overnight.",
+      "capacity": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_colchuck_peak_northeast_couloir",
+   "before": {
+    "bivy": [
+     {
+      "why": "The basecamp for the couloir: 4 miles in, and it saves the pre-dawn walk-in; an overnight permit is needed and hard to draw.",
+      "elev": 5570,
+      "name": "Colchuck Lake designated campsites",
+      "role": "main",
+      "type": "camp",
+      "notes": "This is the working basecamp for Backbone Ridge, Serpentine Arete and Colchuck Balanced Rock, and it cuts an hour or more off the pre-dawn walk-in. Access is the Stuart Lake trailhead at the end of FR 7601, off Icicle Creek Road out of Leavenworth; the last few miles are rough dirt, washboarded by late summer, and the road is gated through winter and into spring. Parking is small for the demand, so a party arriving the night before should expect to be squeezed. Campfires are banned here, so plan on stoves only.",
+      "water": "Reliable — the lake itself, plus inlet streams on the south shore through most of the season. Treat it; the shoreline is heavily used.",
+      "nights": [
+       1
+      ],
+      "permit": "Colchuck Lake zone of the Enchantment Permit Area. An overnight permit is required May 15–Oct 31 and comes either from the advance lottery on recreation.gov (applications open in February, success rates in the single digits) or the daily lottery run through the recreation.gov app inside a geofence around the Wenatchee River Ranger Station in Leavenworth. Day climbing needs no overnight permit, only the free self-issue Alpine Lakes Wilderness day slip at the trailhead and a parking pass.",
+      "capacity": "Roughly a dozen scattered hardened sites around the east and north shores and up the west side; each permit covers one party, and group size in this zone is capped at 8"
+     },
+     {
+      "why": "If no lake permit, sleep on the road the night before and start the long summit day from the trailhead in the small hours.",
+      "name": "Bridge Creek and Eightmile campgrounds, Icicle Creek Road",
+      "role": "route",
+      "type": "camp",
+      "notes": "Given how unlikely a Colchuck or Core permit is on any given weekend, most parties on Backbone Ridge, Serpentine Arete or Colchuck Balanced Rock end up sleeping down on Icicle Creek Road and starting for the trailhead in the small hours. Both campgrounds sit on the drive in, before the FR 7601 turnoff, so the extra driving in the morning is only a few miles of dirt. Expect a very long day from here — car to base of route commonly runs three to four hours, and finishing after dark is normal.",
+      "water": "Icicle Creek runs alongside both; check current potable-water status at the site, as it varies by year and season",
+      "nights": [
+       0
+      ],
+      "permit": "No wilderness permit at all — both are ordinary Forest Service campgrounds outside the Enchantment Permit Area, paid per night. This is what a party climbs from when it has no zone permit and is doing the route car-to-car, which is entirely legal: day use in the permit area needs only the free self-issue wilderness slip at the trailhead.",
+      "capacity": "Bridge Creek is small and rustic; Eightmile is much larger with roughly forty family sites. Both take a mix of reservations and first-come nights depending on the season."
+     },
+     {
+      "why": "Used for the Dragontail routes, not this one; a colder, windier night above the lake that is no closer to the couloir.",
+      "name": "Talus and boulder bivies below Dragontail's north side",
+      "role": "route",
+      "type": "bivy",
+      "notes": "Parties wanting to shorten the approach to Backbone Ridge or Serpentine Arete sometimes move above the lake into the boulders and moraine beneath the north face rather than staying at the shoreline camps. It buys perhaps half an hour and a clearer look at the route, at the cost of a colder, windier and rockier night. Whether that is worth it is genuinely contested: the time saved is small against a full day on either route, and the ground is poor. Because these are informal spots, camp on bare rock or gravel and leave no trace of a platform.",
+      "water": "Snowmelt runnels and pools early in the season; unreliable by late summer once the snowfields shrink, so many parties carry water up from the lake",
+      "nights": [],
+      "permit": "Still inside the Colchuck Lake zone, so an overnight permit is required exactly as it is at the lake — sleeping on rock rather than in a designated site does not exempt a party. The zone boundary with the Core Enchantment zone lies up toward Aasgard Pass, and a Core permit is valid in every zone, so a party unsure which side of the line it will sleep on is safest holding Core.",
+      "capacity": "Two to four people on flat granite blocks and sand patches; nothing established, and the good spots are scattered rather than clustered"
+     },
+     {
+      "name": "Colchuck Lake",
+      "role": "hidden"
+     },
+     {
+      "why": "The south end of the lake is closer to the glacier and the couloir but has fewer flat sites than the trail side.",
+      "name": "Colchuck Lake",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "The basecamp for the couloir: 4 miles in, and it saves the pre-dawn walk-in; an overnight permit is needed and hard to draw.",
+      "elev": 5570,
+      "name": "Colchuck Lake designated campsites",
+      "role": "main",
+      "type": "camp",
+      "notes": "This is the working basecamp for Backbone Ridge, Serpentine Arete and Colchuck Balanced Rock, and it cuts an hour or more off the pre-dawn walk-in. Access is the Stuart Lake trailhead at the end of FR 7601, off Icicle Creek Road out of Leavenworth; the last few miles are rough dirt, washboarded by late summer, and the road is gated through winter and into spring. Parking is small for the demand, so a party arriving the night before should expect to be squeezed. Campfires are banned here, so plan on stoves only.",
+      "water": "Reliable — the lake itself, plus inlet streams on the south shore through most of the season. Treat it; the shoreline is heavily used.",
+      "nights": [
+       1
+      ],
+      "permit": "Colchuck Lake zone of the Enchantment Permit Area. An overnight permit is required May 15–Oct 31 and comes either from the advance lottery on recreation.gov (applications open in February, success rates in the single digits) or the daily lottery run through the recreation.gov app inside a geofence around the Wenatchee River Ranger Station in Leavenworth. Day climbing needs no overnight permit, only the free self-issue Alpine Lakes Wilderness day slip at the trailhead and a parking pass.",
+      "capacity": "Roughly a dozen scattered hardened sites around the east and north shores and up the west side; each permit covers one party, and group size in this zone is capped at 8"
+     },
+     {
+      "why": "If no lake permit, sleep on the road the night before and start the long summit day from the trailhead in the small hours.",
+      "name": "Bridge Creek and Eightmile campgrounds, Icicle Creek Road",
+      "role": "route",
+      "type": "camp",
+      "notes": "Given how unlikely a Colchuck or Core permit is on any given weekend, most parties on Backbone Ridge, Serpentine Arete or Colchuck Balanced Rock end up sleeping down on Icicle Creek Road and starting for the trailhead in the small hours. Both campgrounds sit on the drive in, before the FR 7601 turnoff, so the extra driving in the morning is only a few miles of dirt. Expect a very long day from here — car to base of route commonly runs three to four hours, and finishing after dark is normal.",
+      "water": "Icicle Creek runs alongside both; check current potable-water status at the site, as it varies by year and season",
+      "nights": [
+       0
+      ],
+      "permit": "No wilderness permit at all — both are ordinary Forest Service campgrounds outside the Enchantment Permit Area, paid per night. This is what a party climbs from when it has no zone permit and is doing the route car-to-car, which is entirely legal: day use in the permit area needs only the free self-issue wilderness slip at the trailhead.",
+      "capacity": "Bridge Creek is small and rustic; Eightmile is much larger with roughly forty family sites. Both take a mix of reservations and first-come nights depending on the season."
+     },
+     {
+      "why": "Used for the Dragontail routes, not this one; a colder, windier night above the lake that is no closer to the couloir.",
+      "name": "Talus and boulder bivies below Dragontail's north side",
+      "role": "route",
+      "type": "bivy",
+      "notes": "Parties wanting to shorten the approach to Backbone Ridge or Serpentine Arete sometimes move above the lake into the boulders and moraine beneath the north face rather than staying at the shoreline camps. It buys perhaps half an hour and a clearer look at the route, at the cost of a colder, windier and rockier night. Whether that is worth it is genuinely contested: the time saved is small against a full day on either route, and the ground is poor. Because these are informal spots, camp on bare rock or gravel and leave no trace of a platform.",
+      "water": "Snowmelt runnels and pools early in the season; unreliable by late summer once the snowfields shrink, so many parties carry water up from the lake",
+      "nights": [],
+      "permit": "Still inside the Colchuck Lake zone, so an overnight permit is required exactly as it is at the lake — sleeping on rock rather than in a designated site does not exempt a party. The zone boundary with the Core Enchantment zone lies up toward Aasgard Pass, and a Core permit is valid in every zone, so a party unsure which side of the line it will sleep on is safest holding Core.",
+      "capacity": "Two to four people on flat granite blocks and sand patches; nothing established, and the good spots are scattered rather than clustered"
+     },
+     {
+      "name": "Colchuck Lake",
+      "role": "hidden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_lizard_mountain_south_route",
+   "before": {
+    "bivy": [
+     {
+      "why": "Scenic camp on the lake shore under Dana and Chickamin glaciers; reached after Lizard Pass, so most parties arrive with half a day left to rest or scramble.",
+      "name": "White Rock Lakes",
+      "role": "main",
+      "type": "camp",
+      "nights": [
+       3,
+       4
+      ]
+     },
+     {
+      "why": "The saddles either side of Sentinel Peak; highest sleeping spots on this stretch. Used when weather or a late start stops a party short of White Rock Lakes.",
+      "name": "Sentinel Pass and Lizard Col",
+      "role": "route",
+      "type": "bivy",
+      "notes": "The two saddles either side of Sentinel Peak, crossed one after the other on the way from the Le Conte Glacier to the South Cascade Glacier. These are the highest useful sleeping spots on this part of the crest and the direct bases for Sentinel Peak and for Lizard Mountain, which stands just east of the col that carries the route across to the far side. accounts disagree on the elevations of both saddles by several hundred feet, with Lizard quoted anywhere from the high 6,000s to the mid 7,000s, so no numbers are recorded. A camp here is a fair-weather decision and nothing else: there is no shelter, no water, and the ground on both sides is glaciated, so retreating in cloud means downclimbing snow you only saw once in daylight. Most parties cross both in a day and sleep at a lake; the ones who stop are the ones who came to climb the peaks rather than pass them.",
+      "water": "None running. Melt snow, or carry from the lakes below on whichever side you came from. In a late, thin season the snow at the saddles can be gone and then there is nothing at all.",
+      "nights": [],
+      "permit": "Glacier Peak Wilderness, free self-issue permit. Camp on snow, rock or ice only. Pack out human waste, which matters here because the meltwater below feeds the lakes people are drinking from.",
+      "capacity": "Snow platforms and small rock benches at each of the two saddles, one party at a time at either. Nothing built, no toilet, nothing sheltered."
+     },
+     {
+      "why": "Not set sites, only wherever a party gets to along the crest; they matter for longer traverses beyond this plan, not for an out-and-back to Lizard Mountain.",
+      "name": "Crest bivouacs above the South Cascade and Chickamin glaciers",
+      "role": "route",
+      "type": "bivy",
+      "notes": "Say it plainly: these are not sites, they are wherever a party gets to. Elephant Head is the southernmost peak, standing on the divide above the lakes at the south end of the crest with big cliffs dropping east into the head of the west fork of Agnes Creek, between the ice on either side. It gets a handful of ascents in a decade and there is no established camp for it, so parties climbing it either work out from the lake basin below or level a spot on the divide and accept a dry, exposed night. The same is true of anyone caught out on the South Cascade side by weather or by a slower day than planned. The season is short and matters more here than anywhere else: July into August has the glaciers covered and the bivouac snow usable, while September brings open crevasses, bare ice and no water at all. Anyone planning a night on this ground should carry the fuel to melt snow and treat the whole thing as an unplanned shelter that happens to be foreseeable.",
+      "water": "Snowmelt only, and unreliable after midsummer. The last certain water on this stretch is the lakes below, and everything east of the divide is snow, ice and bare rock.",
+      "nights": [],
+      "permit": "Glacier Peak Wilderness, free self-issue permit. Camp on snow, rock or ice, never on the heather benches. Pack out human waste. No fires; there is nothing to burn and nothing that would recover.",
+      "capacity": "Whatever the party can level. Rock rings, gravel benches and snow platforms for one party at a time, scattered along the divide. No toilet and no established sites of any kind."
+     },
+     {
+      "name": "Kool-Aid Lake",
+      "role": "hidden"
+     },
+     {
+      "name": "Yang Yang Lakes",
+      "role": "hidden"
+     },
+     {
+      "why": "Standard first camp: water from the tarn and a manageable first day over Cache Col with a full pack. It is the last easy night before the glacier and Red Ledge day.",
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1,
+       6
+      ]
+     },
+     {
+      "why": "Established sites at the lakes in a sheltered bowl with water, a day of glacier travel from Kool-Aid. Reaching it breaks the traverse into two sane days.",
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       2,
+       5
+      ]
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "Scenic camp on the lake shore under Dana and Chickamin glaciers; reached after Lizard Pass, so most parties arrive with half a day left to rest or scramble.",
+      "name": "White Rock Lakes",
+      "role": "main",
+      "type": "camp",
+      "nights": [
+       3,
+       4
+      ]
+     },
+     {
+      "why": "The saddles either side of Sentinel Peak; highest sleeping spots on this stretch. Used when weather or a late start stops a party short of White Rock Lakes.",
+      "name": "Sentinel Pass and Lizard Col",
+      "role": "route",
+      "type": "bivy",
+      "notes": "The two saddles either side of Sentinel Peak, crossed one after the other on the way from the Le Conte Glacier to the South Cascade Glacier. These are the highest useful sleeping spots on this part of the crest and the direct bases for Sentinel Peak and for Lizard Mountain, which stands just east of the col that carries the route across to the far side. accounts disagree on the elevations of both saddles by several hundred feet, with Lizard quoted anywhere from the high 6,000s to the mid 7,000s, so no numbers are recorded. A camp here is a fair-weather decision and nothing else: there is no shelter, no water, and the ground on both sides is glaciated, so retreating in cloud means downclimbing snow you only saw once in daylight. Most parties cross both in a day and sleep at a lake; the ones who stop are the ones who came to climb the peaks rather than pass them.",
+      "water": "None running. Melt snow, or carry from the lakes below on whichever side you came from. In a late, thin season the snow at the saddles can be gone and then there is nothing at all.",
+      "nights": [],
+      "permit": "Glacier Peak Wilderness, free self-issue permit. Camp on snow, rock or ice only. Pack out human waste, which matters here because the meltwater below feeds the lakes people are drinking from.",
+      "capacity": "Snow platforms and small rock benches at each of the two saddles, one party at a time at either. Nothing built, no toilet, nothing sheltered."
+     },
+     {
+      "why": "Not set sites, only wherever a party gets to along the crest; they matter for longer traverses beyond this plan, not for an out-and-back to Lizard Mountain.",
+      "name": "Crest bivouacs above the South Cascade and Chickamin glaciers",
+      "role": "route",
+      "type": "bivy",
+      "notes": "Say it plainly: these are not sites, they are wherever a party gets to. Elephant Head is the southernmost peak, standing on the divide above the lakes at the south end of the crest with big cliffs dropping east into the head of the west fork of Agnes Creek, between the ice on either side. It gets a handful of ascents in a decade and there is no established camp for it, so parties climbing it either work out from the lake basin below or level a spot on the divide and accept a dry, exposed night. The same is true of anyone caught out on the South Cascade side by weather or by a slower day than planned. The season is short and matters more here than anywhere else: July into August has the glaciers covered and the bivouac snow usable, while September brings open crevasses, bare ice and no water at all. Anyone planning a night on this ground should carry the fuel to melt snow and treat the whole thing as an unplanned shelter that happens to be foreseeable.",
+      "water": "Snowmelt only, and unreliable after midsummer. The last certain water on this stretch is the lakes below, and everything east of the divide is snow, ice and bare rock.",
+      "nights": [],
+      "permit": "Glacier Peak Wilderness, free self-issue permit. Camp on snow, rock or ice, never on the heather benches. Pack out human waste. No fires; there is nothing to burn and nothing that would recover.",
+      "capacity": "Whatever the party can level. Rock rings, gravel benches and snow platforms for one party at a time, scattered along the divide. No toilet and no established sites of any kind."
+     },
+     {
+      "why": "Standard first camp: water from the tarn and a manageable first day over Cache Col with a full pack. It is the last easy night before the glacier and Red Ledge day.",
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1,
+       6
+      ]
+     },
+     {
+      "why": "Established sites at the lakes in a sheltered bowl with water, a day of glacier travel from Kool-Aid. Reaching it breaks the traverse into two sane days.",
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       2,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_mount_steel_standard",
+   "before": {
+    "bivy": [
+     {
+      "why": "The high camp for Steel on this side: tent sites on a ridge above the lake with water, and a half-day scramble above. It sits at the top of the steep final miles.",
+      "elev": 4400,
+      "name": "Marmot Lake — the Duckabush-side high camp for Steel and Duckabush",
+      "role": "main",
+      "type": "camp",
+      "notes": "The eastern base for this group of peaks, about 20 miles up the Duckabush River trail from Brinnon and roughly 1.1 miles and 1,700 ft above the Upper Duckabush camp, in a saddle a little over a mile from O'Neil Pass. Mount Steel and Mount Duckabush both stand directly above it, and Steel's less-travelled route from this side leaves the trail a few miles above the Duckabush camp and follows a small creek up into an amphitheatre west of the summit, with easy slopes continuing to the top. Mount Duckabush is a scramble from the same basin. The approach is the obstacle, not the climbing. Twenty miles with the Big Hump early on, a river ford in the upper valley that is genuinely hazardous outside high summer, and a trail that goes long stretches between clearings — recent accounts describe dozens of downed trees between the trailhead and the upper ford and heavy brush. Most parties take two full days each way. The compensation is that this side stayed open when the Staircase side was closed by the 2025 Bear Gulch Fire: the park still lists the North Fork Skokomish and Home Sweet Home trails closed, with no reopening date, on the park's trail-conditions page updated September 14, 2026, and while they stay closed this is the direct way in to Steel and Duckabush. Hart and LaCrosse Lakes a mile or two above make excellent extensions if you have the days. Season is mid-July through September.",
+      "water": "Reliable — the lake, and the outlet creek below it",
+      "nights": [
+       2,
+       3
+      ],
+      "permit": "A wilderness permit is required and must be reserved through the federal recreation booking site. Not one of the named quota camps, but it is remote enough that availability is rarely the problem. Bear canisters are required. Campfires are prohibited at this elevation.",
+      "capacity": "A small subalpine camp with a few sites in and above the lake basin; a large slab above the lake is the traditional spot and the outlook from it is the reason people come"
+     },
+     {
+      "why": "A trail junction camp used by parties crossing from First Divide; on this out-and-back it is not a night, since Upper Duckabush Camp sits on your own route.",
+      "elev": 2694,
+      "name": "Upper Duckabush junction camp — the link between First Divide and the Duckabush head",
+      "role": "route",
+      "type": "camp",
+      "notes": "This is a connector rather than a destination, and it matters because of where it sits: the point where the trail down from First Divide and Home Sweet Home meets the Duckabush River trail coming up from the east and the O'Neil Pass trail heading west. If you are going for Mount Duckabush from Staircase, you come over First Divide, drop to this junction, and climb again toward Marmot Lake or O'Neil Pass — so the day involves losing about 1,600 ft off the divide and regaining it, which is the reason the peak feels harder than its distance suggests. Camping here is what makes that carry manageable. It is deep valley forest with no views, and it is a long way from anywhere in every direction; treat it as a place to sleep between two big days rather than a base for anything.",
+      "water": "Reliable — the Duckabush River at the junction",
+      "nights": [],
+      "permit": "A wilderness permit is required, reserved through the federal recreation booking site; not a quota camp and usually available. Bear canisters are required. Below the fire line, so fires are allowed in the established rings outside seasonal bans.",
+      "capacity": "A modest forested camp at the trail junction, a few sites; lightly used because almost everyone is passing through"
+     },
+     {
+      "name": "Marmot Lake",
+      "role": "hidden"
+     },
+     {
+      "why": "Flat, shaded camp with a toilet and bear wire about 10.7 miles in, past Big Hump; it splits the 21-mile approach and is the natural stop on the way back.",
+      "name": "Ten-Mile Camp",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     },
+     {
+      "why": "A toilet camp about 3 miles below Marmot Lake; use it to shorten day two or split the final 1,700 ft climb after a late start.",
+      "name": "Upper Duckabush Camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "The high camp for Steel on this side: tent sites on a ridge above the lake with water, and a half-day scramble above. It sits at the top of the steep final miles.",
+      "elev": 4400,
+      "name": "Marmot Lake — the Duckabush-side high camp for Steel and Duckabush",
+      "role": "main",
+      "type": "camp",
+      "notes": "The eastern base for this group of peaks, about 20 miles up the Duckabush River trail from Brinnon and roughly 1.1 miles and 1,700 ft above the Upper Duckabush camp, in a saddle a little over a mile from O'Neil Pass. Mount Steel and Mount Duckabush both stand directly above it, and Steel's less-travelled route from this side leaves the trail a few miles above the Duckabush camp and follows a small creek up into an amphitheatre west of the summit, with easy slopes continuing to the top. Mount Duckabush is a scramble from the same basin. The approach is the obstacle, not the climbing. Twenty miles with the Big Hump early on, a river ford in the upper valley that is genuinely hazardous outside high summer, and a trail that goes long stretches between clearings — recent accounts describe dozens of downed trees between the trailhead and the upper ford and heavy brush. Most parties take two full days each way. The compensation is that this side stayed open when the Staircase side was closed by the 2025 Bear Gulch Fire: the park still lists the North Fork Skokomish and Home Sweet Home trails closed, with no reopening date, on the park's trail-conditions page updated September 14, 2026, and while they stay closed this is the direct way in to Steel and Duckabush. Hart and LaCrosse Lakes a mile or two above make excellent extensions if you have the days. Season is mid-July through September.",
+      "water": "Reliable — the lake, and the outlet creek below it",
+      "nights": [
+       2,
+       3
+      ],
+      "permit": "A wilderness permit is required and must be reserved through the federal recreation booking site. Not one of the named quota camps, but it is remote enough that availability is rarely the problem. Bear canisters are required. Campfires are prohibited at this elevation.",
+      "capacity": "A small subalpine camp with a few sites in and above the lake basin; a large slab above the lake is the traditional spot and the outlook from it is the reason people come"
+     },
+     {
+      "why": "A trail junction camp used by parties crossing from First Divide; on this out-and-back it is not a night, since Upper Duckabush Camp sits on your own route.",
+      "elev": 2694,
+      "name": "Upper Duckabush junction camp — the link between First Divide and the Duckabush head",
+      "role": "route",
+      "type": "camp",
+      "notes": "This is a connector rather than a destination, and it matters because of where it sits: the point where the trail down from First Divide and Home Sweet Home meets the Duckabush River trail coming up from the east and the O'Neil Pass trail heading west. If you are going for Mount Duckabush from Staircase, you come over First Divide, drop to this junction, and climb again toward Marmot Lake or O'Neil Pass — so the day involves losing about 1,600 ft off the divide and regaining it, which is the reason the peak feels harder than its distance suggests. Camping here is what makes that carry manageable. It is deep valley forest with no views, and it is a long way from anywhere in every direction; treat it as a place to sleep between two big days rather than a base for anything.",
+      "water": "Reliable — the Duckabush River at the junction",
+      "nights": [],
+      "permit": "A wilderness permit is required, reserved through the federal recreation booking site; not a quota camp and usually available. Bear canisters are required. Below the fire line, so fires are allowed in the established rings outside seasonal bans.",
+      "capacity": "A modest forested camp at the trail junction, a few sites; lightly used because almost everyone is passing through"
+     },
+     {
+      "name": "Marmot Lake",
+      "role": "hidden"
+     },
+     {
+      "why": "Flat, shaded camp with a toilet and bear wire about 10.7 miles in, past Big Hump; it splits the 21-mile approach and is the natural stop on the way back.",
+      "name": "Ten-Mile Camp",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_northwest_arete",
+   "before": {
+    "bivy": [
+     {
+      "why": "Flat ground in the basin puts the approach couloir within an hour of camp and cuts the summit day; boulders give some shelter.",
+      "elev": 6400,
+      "name": "Argonaut north basin bivies, below the Colchuck-Argonaut col",
+      "role": "main",
+      "type": "bivy",
+      "notes": "From the bench in Mountaineer Creek the valley forks around 4,800 feet; take the easternmost fork and climb toward the col between Colchuck and Argonaut, and the flat ground in the basin at roughly this height is the high camp for the Northeast Couloir and the Northwest Arete. It puts the foot of the couloir within an easy start, which matters because that line is a snow route best climbed cold and early. The basin is rocky, open and exposed, with no shelter of any kind, so bring a real bivy sack or a tent rather than counting on finding a nook. The travel from the forks up is off-trail on moraine and slabs and takes longer than the distance suggests. Note that this camp serves only Argonaut's north side; the South Face and Southeast Ridge are approached from Ingalls Creek and there is no reasonable way to link the two in a day.",
+      "water": "Snowmelt runnels and meltwater off the permanent snow below the col, reliable in early and midsummer and unreliable late; by September expect to melt snow or carry up from the forks lower down",
+      "nights": [
+       1
+      ],
+      "permit": "Approached from the Stuart Lake trailhead, so the same unresolved boundary question applies as at the Mountaineer Creek bench. Assume the Stuart Zone overnight permit is required May 15 to October 31 unless the Wenatchee River Ranger District tells you otherwise. Day climbing needs only the free self-issued wilderness permit. No fires, no dogs.",
+      "capacity": "Several small gravel and slab platforms scattered through the upper basin; two or three parties fit if they spread out, and none of the spots is large"
+     },
+     {
+      "why": "The lower part of the same basin: easier to reach after the Mountaineer Creek bushwhack and nearer water, but a longer morning to the couloir.",
+      "name": "Lower basin below Argonaut's north face",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "Flat ground in the basin puts the approach couloir within an hour of camp and cuts the summit day; boulders give some shelter.",
+      "elev": 6400,
+      "name": "Argonaut north basin bivies, below the Colchuck-Argonaut col",
+      "role": "main",
+      "type": "bivy",
+      "notes": "From the bench in Mountaineer Creek the valley forks around 4,800 feet; take the easternmost fork and climb toward the col between Colchuck and Argonaut, and the flat ground in the basin at roughly this height is the high camp for the Northeast Couloir and the Northwest Arete. It puts the foot of the couloir within an easy start, which matters because that line is a snow route best climbed cold and early. The basin is rocky, open and exposed, with no shelter of any kind, so bring a real bivy sack or a tent rather than counting on finding a nook. The travel from the forks up is off-trail on moraine and slabs and takes longer than the distance suggests. Note that this camp serves only Argonaut's north side; the South Face and Southeast Ridge are approached from Ingalls Creek and there is no reasonable way to link the two in a day.",
+      "water": "Snowmelt runnels and meltwater off the permanent snow below the col, reliable in early and midsummer and unreliable late; by September expect to melt snow or carry up from the forks lower down",
+      "nights": [
+       1
+      ],
+      "permit": "Approached from the Stuart Lake trailhead, so the same unresolved boundary question applies as at the Mountaineer Creek bench. Assume the Stuart Zone overnight permit is required May 15 to October 31 unless the Wenatchee River Ranger District tells you otherwise. Day climbing needs only the free self-issued wilderness permit. No fires, no dogs.",
+      "capacity": "Several small gravel and slab platforms scattered through the upper basin; two or three parties fit if they spread out, and none of the spots is large"
+     },
+     {
+      "name": "Lower basin below Argonaut's north face",
+      "role": "hidden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_wolframite_mountain_scramble",
+   "before": {
+    "bivy": [
+     {
+      "why": "Forest sites near the Chewuch junction and up the lower Tungsten trail, a first night that leaves about six miles and 2,000 ft for day two. Bugs are bad in the valley.",
+      "name": "The Tungsten Creek trail camps below the Boundary Trail junction",
+      "role": "main",
+      "type": "camp",
+      "notes": "This is where a party climbing Wolframite from the Chewuch actually sleeps on the second night, and it matters because the arithmetic of the approach is punishing without it. The Tungsten Creek trail breaks off the Chewuch trail a little past eight miles and climbs steadily for about six more, with the creek on the left and the bulk of Wolframite ahead — so a party that has walked in from Thirtymile is looking at a long day before the climbing even begins. Breaking the climb here rather than pushing to the Boundary Trail junction puts you on running water, in shelter, and with the steep work done in the cool of the morning. It is also the sensible fallback when the ground at the junction is occupied by a horse party, which happens more often than the remoteness suggests. Expect burned forest in stretches, little shade, and blowdown that changes with every windstorm. Late July through September is the working season; snow holds on the north sides of the passes above into July.",
+      "water": "Tungsten Creek runs alongside for the whole climb and is the dependable supply on this approach, holding into the autumn. This is where you fill for the summit, because the Boundary Trail crest above the junction runs on tarns and snowmelt and is unreliable by August, and the peak itself carries nothing. Old iron pipe from the mining days is scattered along the trail, which tells you where the workings took their water and not that any of it is usable now. Treat everything.",
+      "nights": [
+       1
+      ],
+      "permit": "Pasayten Wilderness, national forest ground, and the permit expectation is the easy one: a free self-issued permit filled out at the trailhead kiosk, no quota, no reservation and nothing to arrange in advance. A Northwest Forest Pass or interagency pass is needed to park at Thirtymile. Stock parties need certified weed-free feed and may not tie animals to trees overnight — this is heavily used horse country. Campfires are legal in existing rings outside a burn ban, but bans run most of the summer in this dry drainage and the wood is scarce enough that most parties do without.",
+      "capacity": "Scattered informal sites along the climb beside the creek, most taking one or two tents, with the better ground in the lower half where the timber is still standing. Nothing developed and no facilities, and you are unlikely to meet anyone."
+     },
+     {
+      "name": "Tungsten Mine Camp / Boundary Trail #533 junction",
+      "role": "hidden"
+     },
+     {
+      "why": "Old mine cabins and flat ground at 6,750 ft, about a mile from where the west slopes begin. Two nights here give a light-pack summit day; the cabins are shelter in a hailstorm.",
+      "name": "Tungsten Mine Camp / Boundary Trail #533 junction",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "wrote": {
+    "bivy": [
+     {
+      "why": "Forest sites near the Chewuch junction and up the lower Tungsten trail, a first night that leaves about six miles and 2,000 ft for day two. Bugs are bad in the valley.",
+      "name": "The Tungsten Creek trail camps below the Boundary Trail junction",
+      "role": "main",
+      "type": "camp",
+      "notes": "This is where a party climbing Wolframite from the Chewuch actually sleeps on the second night, and it matters because the arithmetic of the approach is punishing without it. The Tungsten Creek trail breaks off the Chewuch trail a little past eight miles and climbs steadily for about six more, with the creek on the left and the bulk of Wolframite ahead — so a party that has walked in from Thirtymile is looking at a long day before the climbing even begins. Breaking the climb here rather than pushing to the Boundary Trail junction puts you on running water, in shelter, and with the steep work done in the cool of the morning. It is also the sensible fallback when the ground at the junction is occupied by a horse party, which happens more often than the remoteness suggests. Expect burned forest in stretches, little shade, and blowdown that changes with every windstorm. Late July through September is the working season; snow holds on the north sides of the passes above into July.",
+      "water": "Tungsten Creek runs alongside for the whole climb and is the dependable supply on this approach, holding into the autumn. This is where you fill for the summit, because the Boundary Trail crest above the junction runs on tarns and snowmelt and is unreliable by August, and the peak itself carries nothing. Old iron pipe from the mining days is scattered along the trail, which tells you where the workings took their water and not that any of it is usable now. Treat everything.",
+      "nights": [
+       1
+      ],
+      "permit": "Pasayten Wilderness, national forest ground, and the permit expectation is the easy one: a free self-issued permit filled out at the trailhead kiosk, no quota, no reservation and nothing to arrange in advance. A Northwest Forest Pass or interagency pass is needed to park at Thirtymile. Stock parties need certified weed-free feed and may not tie animals to trees overnight — this is heavily used horse country. Campfires are legal in existing rings outside a burn ban, but bans run most of the summer in this dry drainage and the wood is scarce enough that most parties do without.",
+      "capacity": "Scattered informal sites along the climb beside the creek, most taking one or two tents, with the better ground in the lower half where the timber is still standing. Nothing developed and no facilities, and you are unlikely to meet anyone."
+     },
+     {
+      "why": "Old mine cabins and flat ground at 6,750 ft, about a mile from where the west slopes begin. Two nights here give a light-pack summit day; the cabins are shelter in a hailstorm.",
+      "name": "Tungsten Mine Camp / Boundary Trail #533 junction",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
