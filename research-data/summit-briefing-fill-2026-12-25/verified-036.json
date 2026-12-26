@@ -1,0 +1,171 @@
+{
+ "ut_north_ridge_4": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106001823/north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "Distance: 4 miles (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001823/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "White Pine trailhead. Gain is the published summit figure via the East Ridge from the same trailhead. Distance is approach to the upper Maybird Gulch bowl; MP and SummitPost may share an author, so counted as one publisher."
+  }
+ },
+ "ut_northeast_face": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001829/northeast-face"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_northwest_face_2": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001833/northwest-face"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_northwest_ramp": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://mountainproject.com/route/106001852/northwest-ramp"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ },
+ "ut_west_face_couloir": {
+  "area": "ut_pfeifferhorn",
+  "set": {
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3684 ft, White Pine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/157968/east-ridge.html",
+    "https://www.theoutbound.com/utah/hiking/summit-the-pfeifferhorn",
+    "https://www.summitpost.org/route/164300/north-ridge.html",
+    "https://www.mountainproject.com/route/106001842/west-face-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead inferred from two pages: MP says approach from Maybird Gulch, SummitPost reaches Maybird Gulch from White Pine TH. Gain is the published summit figure via the East Ridge. No distance: the base lies beyond the published 4 mi bowl."
+  }
+ }
+}
