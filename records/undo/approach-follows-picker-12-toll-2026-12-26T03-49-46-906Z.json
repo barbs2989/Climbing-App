@@ -1,0 +1,49 @@
+{
+ "job": "approach-follows-picker-12-toll",
+ "table": "routes",
+ "at": "2026-12-26T03:49:46.907Z",
+ "rows": [
+  {
+   "id": "co_mount_toll_south_face",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Mitchell Lake and Blue Lake trail to the south face",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Over Pawnee Peak (link-up)",
+      "notes": "Start in the Brainard Lake area and climb the Pawnee ridge. It is class 3 with a few short class 4 moves if you also take Little Pawnee first.\n\nFrom Pawnee, drop to the Toll–Pawnee saddle by an easy descent and walk up the class 2 south slope to Toll.\n\nCompared with the direct approach, you leave Toll by its southeast slopes to Blue Lake (snow early in the season) and walk the lake trail out, or return to Pawnee Pass, making a loop instead of an out-and-back.",
+      "hazards": [
+       "Class 3 with short class 4 moves on the Pawnee ridge",
+       "Early-season snow on the Blue Lake descent",
+       "Timed-entry or day-use fee at the Brainard Lake area"
+      ],
+      "whyThisWay": "Take it when you want Pawnee as well and prefer a loop over retracing the Toll approach."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Mitchell Lake and Blue Lake trail to the south face",
+      "primary": true,
+      "storedRow": true
+     },
+     {
+      "name": "Over Pawnee Peak (link-up)",
+      "notes": "Start in the Brainard Lake area and climb the Pawnee ridge. It is class 3 with a few short class 4 moves if you also take Little Pawnee first.\n\nFrom Pawnee, drop to the Toll–Pawnee saddle by an easy descent and walk up the class 2 south slope to Toll.\n\nCompared with the direct approach, you leave Toll by its southeast slopes to Blue Lake (snow early in the season) and walk the lake trail out, or return to Pawnee Pass, making a loop instead of an out-and-back.",
+      "hazards": [
+       "Class 3 with short class 4 moves on the Pawnee ridge",
+       "Early-season snow on the Blue Lake descent",
+       "Timed-entry or day-use fee at the Brainard Lake area"
+      ],
+      "whyThisWay": "Take it when you want Pawnee as well and prefer a loop over retracing the Toll approach.",
+      "sameStart": true
+     }
+    ]
+   }
+  }
+ ]
+}

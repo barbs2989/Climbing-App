@@ -1,0 +1,412 @@
+{
+ "job": "approach-follows-picker-32",
+ "table": "routes",
+ "at": "2026-12-26T03:48:02.925Z",
+ "rows": [
+  {
+   "id": "co_the_crestones_the_prow_kit_carson",
+   "before": {
+    "approach": "The route can be reached from the Spanish Creek, Willow Lakes or South Colony Lakes trailheads. The Spanish Creek approach crosses private monastery land and needs a permit arranged ahead. The Prow is the fin on the southwest ridge of Kit Carson Mountain, of Crestone conglomerate. Scramble third class to the base of the fin, and the first move up a bulge begins the route.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The Spanish Creek approach crosses private monastery land and needs a permit arranged ahead. The Prow is the fin on the southwest ridge of Kit Carson Mountain, of Crestone conglomerate. Scramble third class to the base of the fin, and the first move up a bulge begins the route.",
+    "approach_variants": [
+     {
+      "name": "Up the Spanish Creek drainage",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the Willow Creek trailhead by way of Willow Lake",
+      "notes": "Start at the Willow Creek trailhead above Crestone and take the trail to Willow Lake, then cross Kit Carson Mountain to reach the southwest ridge.",
+      "whyThisWay": "Take it if you do not have a permit for the Spanish Creek side and accept crossing over the mountain.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Willow Creek Trailhead",
+        "trailheadLat": 37.98895,
+        "trailheadLng": -105.66262
+       }
+      }
+     },
+     {
+      "name": "From the South Colony Lakes trailhead",
+      "notes": "Start at the South Colony Lakes trailhead and cross to Kit Carson Mountain from the lakes. It is a long way round, with scrambling and lost height to regain.",
+      "whyThisWay": "Take it when you want to come in from the east side of the range and can give it the extra time.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "South Colony Lakes Trailhead",
+        "trailheadLat": 37.9767,
+        "trailheadLng": -105.50506
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_south_rock_creek_buttress_feel_the_rain_on_your_skin",
+   "before": {
+    "approach": "This north-facing buttress in the Gore Range can be reached two ways. The simpler way starts at the Rock Creek trailhead, follows the Freya Tower approach, and then drops southeast into the valley below to the buttress. The other follows the Gore Range Trail south to the bridge over South Rock Creek, then bushwhacks west up the creek past meadows and small outcrops to the base. The route starts at a small rock pillar at the foot of the climb, directly beneath the obvious offwidth on the second pitch.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The simpler way starts at the Rock Creek trailhead, follows the Freya Tower approach, and then drops southeast into the valley below to the buttress. The route starts at a small rock pillar at the foot of the climb, directly beneath the obvious offwidth on the second pitch.",
+    "approach_variants": [
+     {
+      "name": "Freya Tower approach from the Rock Creek trailhead",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Gore Range Trail and up South Rock Creek",
+      "notes": "Follow the Gore Range Trail south to the bridge over South Rock Creek, then bushwhack west up the creek past meadows and small outcrops to the base.",
+      "whyThisWay": "Take it to come at the buttress from below up the creek rather than dropping in from the Freya Tower side.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "id_sacajawea_peak_north_face_routes_broken_wings",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Over Borah Peak's standard route and saddle",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the West Fork trailhead in the Pahsimeroi valley",
+      "notes": "Start at the West Fork trailhead at the end of the forest road in the Pahsimeroi valley. Climb the hillside west of the road to the cliff bands on the east ridge and pass two lakes to reach the face.",
+      "whyThisWay": "Take it to reach the face without crossing Borah's ridge and descending from the saddle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "West Fork Upper Pahsimeroi Trailhead",
+        "trailheadLat": 44.12992,
+        "trailheadLng": -113.7263
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "id_sacajawea_peak_north_face_routes_grand_central_couloir",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Over Borah Peak's standard route and saddle",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the West Fork trailhead in the Pahsimeroi valley",
+      "notes": "Start at the West Fork trailhead at the end of the forest road in the Pahsimeroi valley. Climb the hillside west of the road to the cliff bands on the east ridge and pass two lakes to reach the face.",
+      "whyThisWay": "Take it to reach the face without crossing Borah's ridge and descending from the saddle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "West Fork Upper Pahsimeroi Trailhead",
+        "trailheadLat": 44.12992,
+        "trailheadLng": -113.7263
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "id_sacajawea_peak_north_face_routes_left_ventricle",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Over Borah Peak's standard route and saddle",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the West Fork trailhead in the Pahsimeroi valley",
+      "notes": "Start at the West Fork trailhead at the end of the forest road in the Pahsimeroi valley. Climb the hillside west of the road to the cliff bands on the east ridge and pass two lakes to reach the face.",
+      "whyThisWay": "Take it to reach the face without crossing Borah's ridge and descending from the saddle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "West Fork Upper Pahsimeroi Trailhead",
+        "trailheadLat": 44.12992,
+        "trailheadLng": -113.7263
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "id_sacajawea_peak_north_face_routes_right_ventricle",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Over Borah Peak's standard route and saddle",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From the West Fork trailhead in the Pahsimeroi valley",
+      "notes": "Start at the West Fork trailhead at the end of the forest road in the Pahsimeroi valley. Climb the hillside west of the road to the cliff bands on the east ridge and pass two lakes to reach the face.",
+      "whyThisWay": "Take it to reach the face without crossing Borah's ridge and descending from the saddle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "West Fork Upper Pahsimeroi Trailhead",
+        "trailheadLat": 44.12992,
+        "trailheadLng": -113.7263
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "me_baxter_peak_knife_edge",
+   "before": {
+    "approach": "The usual way in is the Helon Taylor Trail from Roaring Brook Campground: 3.2 miles and 3,413 ft of gain to Pamola Peak. The Knife Edge starts at Pamola. The other way is the Dudley Trail from Chimney Pond to Pamola, 1.3 miles.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The usual way in is the Helon Taylor Trail from Roaring Brook Campground: 3.2 miles and 3,413 ft of gain to Pamola Peak. The Knife Edge starts at Pamola.",
+    "approach_variants": [
+     {
+      "name": "Helon Taylor Trail from Roaring Brook Campground",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Chimney Pond and the Dudley Trail to Pamola",
+      "notes": "From Roaring Brook, walk in to Chimney Pond and take the Dudley Trail to Pamola, 1.3 miles from the pond. The Knife Edge starts at Pamola.",
+      "whyThisWay": "Take it if you are staying at Chimney Pond or want to go up to Pamola from there.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mt_cooke_city_park_gate",
+   "before": {
+    "approach": "Park in the village of Silver Gate and follow the plowed local street across from the outfitter south for a couple of blocks to where it bends left, then turn right onto a popular local ski trail through the forest. Keep going until the ice appears up to the left. Alternatively park near the park's northeast entrance and ski due south to the same spot. The route is inside Yellowstone, and Cooke City ice is often avalanche prone, so check the avalanche forecast.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Park in the village of Silver Gate and follow the plowed local street across from the outfitter south for a couple of blocks to where it bends left, then turn right onto a popular local ski trail through the forest. Keep going until the ice appears up to the left. The route is inside Yellowstone, and Cooke City ice is often avalanche prone, so check the avalanche forecast.",
+    "approach_variants": [
+     {
+      "name": "Ski trail from the village of Silver Gate",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Ski south from the park's northeast entrance",
+      "notes": "Park near the Northeast Entrance of Yellowstone and ski due south to where the ice appears.",
+      "whyThisWay": "Take it to ski straight in from the entrance instead of following the trail from the village.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Yellowstone Northeast Entrance",
+        "trailheadLat": 45.00454,
+        "trailheadLng": -110.01037
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mt_mount_gould_west_face_ledges",
+   "before": {
+    "approach": "The objective is the saddle between Gould and Haystack Butte on the Highline Trail. There are three ways in. The Highline Trail from Logan Pass is 6 miles total, 4 of them on the Highline, with 2,907 ft of gain. The Haystack Creek climber's trail off Going-to-the-Sun Road is about 3.5 miles with 3,793 ft of gain. The Loop through Granite Park Chalet is 9.6 miles with 5,256 ft of gain. From the saddle, scramble up toward the broad black cliffs, aiming where a stream runs down a broken couloir.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The objective is the saddle between Gould and Haystack Butte on the Highline Trail. The Haystack Creek climber's trail off Going-to-the-Sun Road is about 3.5 miles with 3,793 ft of gain. From the saddle, scramble up toward the broad black cliffs, aiming where a stream runs down a broken couloir.",
+    "approach_variants": [
+     {
+      "name": "Haystack Creek climber's trail off Going-to-the-Sun Road",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Highline Trail from Logan Pass",
+      "notes": "Start at Logan Pass and follow the Highline Trail to the saddle between Gould and Haystack Butte. It is 6 miles total, 4 of them on the Highline, with 2,907 ft of gain.",
+      "whyThisWay": "Take it for the least gain and maintained trail to the saddle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Logan Pass, Highline Trailhead",
+        "trailheadLat": 48.6966,
+        "trailheadLng": -113.71813
+       }
+      }
+     },
+     {
+      "name": "The Loop through Granite Park Chalet",
+      "notes": "Start at The Loop and go by way of Granite Park Chalet. It is 9.6 miles with 5,256 ft of gain.",
+      "whyThisWay": "Take it if you want to pass Granite Park Chalet and accept much more distance and gain.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "The Loop trailhead",
+        "trailheadLat": 48.75493,
+        "trailheadLng": -113.8004
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "or_south_sister_2_north_face_couloir",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Green Lakes and the Prouty Glacier from the south",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Pole Creek from the north",
+      "notes": "Start at the Pole Creek trailhead and approach the north face from the north. It is a long approach, and early in the season it can be skied.",
+      "whyThisWay": "Take it to come at the north face from the Sisters side rather than through Green Lakes.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Pole Creek Trailhead",
+        "trailheadLat": 44.18747,
+        "trailheadLng": -121.6999
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "or_south_sister_2_silver_couloir",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Green Lakes and the Prouty Glacier from the south",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Pole Creek from the north",
+      "notes": "Start at the Pole Creek trailhead and approach the north face from the north. It is a long approach, and early in the season it can be skied.",
+      "whyThisWay": "Take it to come at the north face from the Sisters side rather than through Green Lakes.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Pole Creek Trailhead",
+        "trailheadLat": 44.18747,
+        "trailheadLng": -121.6999
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "or_south_sister_2_north_face_of_the_northwest_ridge",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Green Lakes and the Prouty Glacier from the south",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Pole Creek from the north",
+      "notes": "Start at the Pole Creek trailhead and approach the north face from the north. It is a long approach, and early in the season it can be skied.",
+      "whyThisWay": "Take it to come at the north face from the Sisters side rather than through Green Lakes.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Pole Creek Trailhead",
+        "trailheadLat": 44.18747,
+        "trailheadLng": -121.6999
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "qc_04_le_triolet_le_triolet",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Frozen river from the Acropole des Draveurs parking",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over the dam from the Draveur visitor centre",
+      "notes": "Start at the Draveur visitor centre, pass over the dam and then return along the far bank toward the cliff.",
+      "whyThisWay": "Take it to cross at the dam instead of walking over the frozen river.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Le Draveur visitor centre",
+        "trailheadLat": 47.89197,
+        "trailheadLng": -70.47575
+       }
+      }
+     },
+     {
+      "name": "From the Pin Blanc campground to the south",
+      "notes": "Coming from the south, start at the Pin Blanc campground. This way also crosses the river on ice.",
+      "whyThisWay": "Take it if you are arriving from the south."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_hogum_s_heroes",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Red Pine trail and the col by the Pfeifferhorn",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Up the fork from the old power plant",
+      "notes": "Begin at the Power Plant, cross Little Cottonwood Creek and head east on the old roadbed until the canyon begins rising to your right. From there, bushwhack up the fork on game trails.",
+      "whyThisWay": "Take it to go straight up the fork from the canyon floor instead of crossing a col, if you do not mind bushwhacking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Power plant pullout, Little Cottonwood Canyon",
+        "trailheadLat": 40.57146,
+        "trailheadLng": -111.71673
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

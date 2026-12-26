@@ -1,0 +1,146 @@
+{
+ "job": "approach-follows-picker-33",
+ "table": "routes",
+ "at": "2026-12-26T03:48:17.462Z",
+ "rows": [
+  {
+   "id": "ut_super_troopers",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Red Pine trail and the col by the Pfeifferhorn",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Up the fork from the old power plant",
+      "notes": "Begin at the Power Plant, cross Little Cottonwood Creek and head east on the old roadbed until the canyon begins rising to your right. From there, bushwhack up the fork on game trails.",
+      "whyThisWay": "Take it to go straight up the fork from the canyon floor instead of crossing a col, if you do not mind bushwhacking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Power plant pullout, Little Cottonwood Canyon",
+        "trailheadLat": 40.57146,
+        "trailheadLng": -111.71673
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ut_thunderbolt_ridge",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Red Pine trail and the col by the Pfeifferhorn",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Up the fork from the old power plant",
+      "notes": "Begin at the Power Plant, cross Little Cottonwood Creek and head east on the old roadbed until the canyon begins rising to your right. From there, bushwhack up the fork on game trails.",
+      "whyThisWay": "Take it to go straight up the fork from the canyon floor instead of crossing a col, if you do not mind bushwhacking.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Power plant pullout, Little Cottonwood Canyon",
+        "trailheadLat": 40.57146,
+        "trailheadLng": -111.71673
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_north_star_mountain_cloudy_peak_traverse",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Phelps Creek and Spider Gap from the Chiwawa River side",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Boat to Lucerne, Holden Village and the Railroad Creek trail",
+      "notes": "Take the Lake Chelan boat to Lucerne, go up to Holden Village and follow the Railroad Creek trail to Lyman Lake. This side has been closed in recent seasons by storm-damaged roads, so check current Okanogan-Wenatchee National Forest closures before planning.",
+      "whyThisWay": "Take it to come in from Lake Chelan instead of crossing Spider Gap.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Fields Point Landing (boat to Lucerne)",
+        "trailheadLat": 47.97087,
+        "trailheadLng": -120.21457
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_remmel_mountain_southeast_slope",
+   "before": {
+    "approach": "From the Thirtymile Trailhead (end of FR 51, ~3,400 ft) or the Andrews Creek Trailhead (on FR 51 at the end of the pavement, ~3,050 ft), hike into the Pasayten Wilderness. Via Thirtymile: follow the Chewuch River Trail and Four Point Creek Trail to Four Point Lake (6,850 ft), then pick up the abandoned Coleman Ridge Trail; at roughly 7,070 ft a cairn marks the point to leave the trail and climb open meadow/talus up-valley to the summit on a well-trodden unofficial path. Via Andrews Creek: hike the Andrews Creek Trail roughly 9-11 miles (crossing heavy deadfall in an old 2003 burn in the lower miles) to a low saddle between Remmel and Coleman Ridge, then contour the west side of Coleman Ridge to reach the same upper slopes; alternatively continue to Andrews Pass (~6,700 ft) and climb one of several Class 3 west-facing gullies directly to the summit ridge.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Via Thirtymile: follow the Chewuch River Trail and Four Point Creek Trail to Four Point Lake (6,850 ft), then pick up the abandoned Coleman Ridge Trail; at roughly 7,070 ft a cairn marks the point to leave the trail and climb open meadow/talus up-valley to the summit on a well-trodden unofficial path.",
+    "approach_variants": [
+     {
+      "name": "Thirtymile Trailhead by Four Point Lake and the Coleman Ridge Trail",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Andrews Creek Trail",
+      "notes": "From the Andrews Creek Trailhead hike the Andrews Creek Trail roughly 9-11 miles, crossing heavy deadfall in an old 2003 burn in the lower miles, to a low saddle between Remmel and Coleman Ridge. Contour the west side of Coleman Ridge to the upper slopes, or continue to Andrews Pass and climb one of several class 3 west-facing gullies to the summit ridge.",
+      "whyThisWay": "Take it if you want the option of the west-facing gullies from Andrews Pass.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Andrews Creek Trailhead",
+        "trailheadLat": 48.7837,
+        "trailheadLng": -120.1086
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_chelan_butte_chelan_butte_trail",
+   "before": {
+    "approach": "From the town of Chelan, take SR 150 (E Woodin Rd), then Sanders St, Farnham St, S. Saunders St, and E. Iowa Ave to the WDFW Chelan Butte trailhead parking lot, and climb the Chelan Butte Trail directly toward the summit. Alternatively, from Highway 97A at Millard Street in Lakeside (between mileposts 232-233), follow Chelan Butte Road as it climbs the west side of the butte, staying on the road or the marked hiking-trail cutoff about 1/4 mile in.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "From the town of Chelan, take SR 150 (E Woodin Rd), then Sanders St, Farnham St, S. Saunders St, and E. Iowa Ave to the WDFW Chelan Butte trailhead parking lot, and climb the Chelan Butte Trail directly toward the summit.",
+    "approach_variants": [
+     {
+      "name": "Chelan Butte Trail from the WDFW trailhead",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Chelan Butte Road from Lakeside",
+      "notes": "From Highway 97A at Millard Street in Lakeside, between mileposts 232 and 233, follow Chelan Butte Road as it climbs the west side of the butte. Stay on the road or take the marked hiking-trail cutoff about 1/4 mile in.",
+      "whyThisWay": "Take it if you are starting from the Lakeside end of town.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Millard Street at Highway 97A, Lakeside",
+        "trailheadLat": 47.83601,
+        "trailheadLng": -120.0543
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

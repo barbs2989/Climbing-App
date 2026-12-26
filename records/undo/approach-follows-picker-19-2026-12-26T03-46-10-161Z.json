@@ -1,0 +1,36 @@
+{
+ "job": "approach-follows-picker-19",
+ "table": "routes",
+ "at": "2026-12-26T03:46:10.162Z",
+ "rows": [
+  {
+   "id": "wa_early_morning_spire_southwest_face",
+   "before": {
+    "approach": "Two approaches are in use. One climbs from the Eldorado trailhead to the base of Eldorado's East Ridge, crosses the Inspiration and McAllister glaciers (obvious crevasses that are easy to avoid) and reaches Dorado Col. The alternative goes by Sibley Pass and Triad Col. From Dorado Col, drop into the Marble Creek cirque over bare ice and snow to roughly 6,000 ft, contour west along a bench, then climb a snow gully to the foot of the southwest face. Good bivy sites are at the base of Eldorado's East Ridge, at Dorado Col, and on the 6,000 ft bench in the cirque.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "One climbs from the Eldorado trailhead to the base of Eldorado's East Ridge, crosses the Inspiration and McAllister glaciers (obvious crevasses that are easy to avoid) and reaches Dorado Col. From Dorado Col, drop into the Marble Creek cirque over bare ice and snow to roughly 6,000 ft, contour west along a bench, then climb a snow gully to the foot of the southwest face. Good bivy sites are at the base of Eldorado's East Ridge, at Dorado Col, and on the 6,000 ft bench in the cirque.",
+    "approach_variants": [
+     {
+      "name": "Eldorado approach, the glaciers and Dorado Col",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Sibley Pass and Triad Col from the Hidden Lake trailhead",
+      "notes": "Start at the Hidden Lake trailhead at the end of the Sibley Creek road (FS Road 1540). Go over Sibley Pass, past The Triad and across Triad Col, then drop down the glacier into the Marble Creek cirque below the southwest face.",
+      "whyThisWay": "Take it to come in from Sibley Creek instead of over the Eldorado glaciers.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Hidden Lake Trailhead (Sibley Creek Road)",
+        "trailheadLat": 48.51416,
+        "trailheadLng": -121.22158
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
