@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **An open group’s tabs are orange words (2026-12-26)**: *Events · Discussion · Members · About* use the app’s word switch, not small blue tabs. → [groups](docs/features/groups.md)
 - **Messages’ switch is words on Home’s band (2026-12-26)**: *All · Crews · Direct* are orange-underlined words, not three boxes, with the contour band behind them on a phone. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **Crews › Find, Friends and Requests wear Home’s look too (2026-12-26)**: on a phone the contour band sits behind Find’s switch, with the same figures Mine shows above it so *Mine · Find* does not move when tapped, and behind the way back, title and line on Friends and Requests. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **The profile top wears Home’s look (2026-12-26)**: on your Profile tab on a phone the contour band runs edge to edge with no box; the name is in the display face, the counts are figures (climbed, vouches, showed up), and the four tabs are orange-underlined words, on another climber’s profile too; owner picked look B. → [profile-and-settings](docs/features/profile-and-settings.md)
