@@ -4,7 +4,8 @@ import { C, WpIcon, wpColor, wpDivIcon, wpInk } from "../ClimbMatchCore.jsx";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useOverlays } from "./mapKit";
 import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 
-// A small map of a crag's walk in (0397): the line over the parking pin and the crag pin, on Topo, which draws the mapped footpaths. Used on the crag's own page (Getting there) and in
+// A small map of a crag's walk in (0397): the line over the parking pin and the crag pin. It OPENS ON STREET (owner note, 2026-12-25: "Default view should always be street view"): the
+// drive and the lot are what a climber reads first; Topo, which draws the mapped footpaths, is one tap away. `layer` picks another opening layer (the owner's trail queue: "topo"). Used on the crag's own page (Getting there) and in
 // the owner's trail queue. `pts` is [[lat,lng],...]; `park` and `crag` are {lat,lng} or null.
 /** @type {(gpx: unknown) => number[][]} */
 export const walkInPts = (gpx) => (Array.isArray(gpx) ? gpx : []).map((p) => (Array.isArray(p) ? [Number(p[0]), Number(p[1])] : p && typeof p === "object" ? [Number(p.lat), Number(p.lng)] : null)).filter((p) => p && isFinite(p[0]) && isFinite(p[1]));
@@ -23,13 +24,13 @@ export const walkInPts = (gpx) => (Array.isArray(gpx) ? gpx : []).map((p) => (Ar
 // `summit`: the place pin is a PEAK's summit, keyed "Summit" (owner note 2026-11-26: "Getting there
 // section on peaks map shows c for crag when it's a peak not a crag"). A peak's own coordinate is its top, the way
 // Peakbagger, CalTopo and our own route map (WP_STYLES "Summit") mark it; every other caller's pin is a crag or wall.
-/** @param {{ pts: any, park: any, crag: any, center?: { lat: number, lng: number } | null, height?: number, zoom?: number, label?: string, on3d?: () => void, expandable?: boolean, title?: string, summit?: boolean, disc?: string | null }} props */
-export default function WalkInMap({ pts, park, crag, center = null, height = 200, zoom, label, on3d, expandable = false, title, summit = false, disc = null }) {
+/** @param {{ pts: any, park: any, crag: any, center?: { lat: number, lng: number } | null, height?: number, zoom?: number, label?: string, on3d?: () => void, expandable?: boolean, title?: string, summit?: boolean, disc?: string | null, layer?: string }} props */
+export default function WalkInMap({ pts, park, crag, center = null, height = 200, zoom, label, on3d, expandable = false, title, summit = false, disc = null, layer = "street" }) {
   const [destType, destWords] = summit ? ["Summit", "Summit"] : ["Crag", "The crag"];
   const div = useRef(null), roRef = useRef(null), mapRef = useRef(null), tileRef = useRef(null), dialogRef = useRef(null), expandBtn = useRef(null);
   const [fail, setFail] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-  const [baseLayer, setBaseLayer] = useState("topo");
+  const [baseLayer, setBaseLayer] = useState(layer);
   // ONE MAP KIT (owner, 2026-12-02): the expandable map is one a climber stands on (the parking, the walk in), so it
   // carries the route map's "Me" button and its Slope and Relief switches, inline too since their key moved to the
   // bottom left (2026-12-23; on the right it covered Me at 180-200px). `mapObj` is the built map as state, so the overlay follows a rebuild into full screen.
@@ -104,7 +105,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
       <div style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>{mapDiv}{layers}{locateBtn}{failEl}</div>
       {geoErr}
       {legend}
-      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 8 }}>Zoom in on Topo to see the mapped trails; Satellite shows the ones that aren't mapped.</div>
+      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 8 }}>Switch to Topo and zoom in to see the mapped trails; Satellite shows the ones that aren't mapped.</div>
     </div>, document.body);
   }
   // The map's own box is the one the controls are placed in: the key under it is outside, or a control set from the

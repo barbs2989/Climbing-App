@@ -1010,7 +1010,12 @@ function wpDivIcon(L,t,size,ring,disc){
      outline. The only variation left is `ring`, the SELECTED state (the waypoint editor's active
      pin, the base-of-climb consensus spot). check:wp-styles section 5 holds this. */
   const box='background:'+col+';border:'+bw+'px solid '+(ring||"#fff")+';color:'+wpInk(col);
-  const shadow='0 1px 3px rgba(0,0,0,0.45)';
+  /* A DARK KEYLINE OUTSIDE THE WHITE RING (owner note, 2026-12-25: "The white icons on getting there map blends in too
+     well"). The pale Crag and Topout discs inside a white ring had no edge on a light street or topo map: white on
+     near-white. Every pin now carries a thin near-black line outside its ring, the way Google Maps, Apple Maps and
+     Gaia GPS edge a light marker, so it reads on light tiles and on satellite alike. It is a box-shadow spread, so the
+     pin's size, anchor and ring are unchanged. */
+  const shadow='0 0 0 1.5px rgba(18,17,15,0.9),0 1px 4px rgba(0,0,0,0.5)';
   return L.divIcon({className:"",iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2],
     html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;'+box+';box-shadow:'+shadow+';display:flex;align-items:center;justify-content:center">'+g+'</div>'});
 }
