@@ -30,7 +30,7 @@ export interface ApproachVariantsProps {
     /** The long-form `approach` paragraph. */
     approach?: string | null;
     /** The picked way in (lib/approaches.js), if any. */
-    _approach?: { key: string; stored?: boolean | null; lentProse?: boolean | null } | null;
+    _approach?: { key: string; stored?: boolean | null; described?: boolean | null; mainIndex?: number | null; lentProse?: boolean | null } | null;
     timing?: { approachTimeHrs?: string | number | null } | null;
   };
   /** Opens the editor at the approaches; none means the climber cannot edit them. */
@@ -41,7 +41,12 @@ export interface ApproachVariantsProps {
   canAdd?: boolean;
 }
 
-/* APPROACH — ONE section, holding every way in. It used to be two: "APPROACHES · N ways in"
+/* APPROACH — ONE section, showing ONE way in: the one picked under HOW YOU GET THERE (owner, 2026-12-25: "we are
+   showing all of the approach options. We should only show the approach based on what is selected on how you get
+   there at the top"). Every way in is an option there (lib/approaches.js approachOptions), so a card this section
+   does not draw is one tap away, and a line under the heading says so. A route with one way in draws it as before.
+   The history below is how the cards came to be shaped; "drawn first" now reads "drawn" for the picked one.
+   It used to be two: "APPROACHES · N ways in"
    (the `approach_variants` cards) and, under it, a separate APPROACH box holding the `approach`
    paragraph. Read top to bottom that paragraph looked like a THIRD way in, and nothing said which
    of the ways in people actually take. Measured 2026-09-24: 796 routes carry both, and on 771 of
@@ -130,7 +135,7 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse,canAdd
   const editFn=vars.length?onEdit:onEditProse;
   return <div style={{marginBottom:12}}>
     {noHead?null:<SL action={editFn?<EditIconButton onClick={editFn} title={vars.length?"Edit the approaches":"Edit approach information"}/>:null} wp="Approach">APPROACH</SL>}
-    {vars.length>1?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,margin:"-4px 0 8px"}}>{vars.length+" ways in."+(marked?" Most parties take the one marked Most used"+(vars.every(v=>v.primary===true||String(v.whyThisWay||"").trim())?"; each other one says when to take it instead.":"."):" Read the season window on each before you pick.")}</div>:null}
-    {order.map((i,k)=>card(i<0?{}:vars[i],i<0?-1:i,k===0))}
+    {vars.length>1?<div data-approach-one-of={vars.length} style={{fontSize:12,color:C.textMuted,lineHeight:1.5,margin:"-4px 0 8px"}}>{"Showing the way in picked under How you get there, 1 of "+vars.length+". Pick another there to read it here."}</div>:null}
+    {(vars.length>1?order.slice(0,1):order).map((i,k)=>card(i<0?{}:vars[i],i<0?-1:i,k===0))}
   </div>;
 }

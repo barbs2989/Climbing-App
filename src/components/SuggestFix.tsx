@@ -69,7 +69,7 @@ interface SFTrip { distKm?: number; outingShape?: string; gainFt?: number; gainM
 /** A GPX track as the way-in editor keeps it: the points and, when every point had one, the heights. */
 interface SFTrack { pts: number[][]; elev: number[] | null }
 /** A stored approach variant (approach_variants). */
-interface SFStoredVar { name?: string | null; season?: string | null; distMi?: number | null; gainFt?: number | null; hours?: SFNum | null; notes?: string | null; whyThisWay?: string | null; baseFinding?: string | null; primary?: boolean; longForm?: boolean; storedRow?: boolean; viaRouteId?: string | null; viaPitches?: Record<string, unknown> | null; trip?: SFTrip | null; camps?: string[]; hazards?: string[] | string | null }
+interface SFStoredVar { name?: string | null; season?: string | null; distMi?: number | null; gainFt?: number | null; hours?: SFNum | null; notes?: string | null; whyThisWay?: string | null; baseFinding?: string | null; primary?: boolean; longForm?: boolean; storedRow?: boolean; sameStart?: boolean; viaRouteId?: string | null; viaPitches?: Record<string, unknown> | null; trip?: SFTrip | null; camps?: string[]; hazards?: string[] | string | null }
 /** An approach row as the editor holds it. */
 interface SFVarRow { _x?: Record<string, unknown>; name: string; season: string; distMi: string; gainFt: string; _orig?: { distMi?: number | null; gainFt?: number | null }; hours: string; notes: string; whyThisWay: string; baseFinding?: string; primary?: boolean; longForm?: boolean; storedRow?: boolean; viaRouteId?: string; viaPitches?: Record<string, unknown> | null; _origVia?: string; trip?: SFTrip | null; campSel?: string[] | null; mode: string; thName: string; thLat: string; thLng: string; tDist: string; tGain: string; tLoss: string; tHrs: string; tGpx: SFTrack | null; _tSeed?: { dist: string; gain: string; loss: string; t: SFTrip }; _gpxErr?: string; hazards: string }
 /** One counted rack row (rack_items). */
@@ -442,7 +442,7 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
     const dS=t.distKm!=null?String(+(imp?t.distKm/KM_PER_MI:t.distKm).toFixed(1)):"";
     const gS=t.gainFt!=null?String(imp?t.gainFt:Math.round(t.gainFt/FT_PER_M)):"";
     const lS=t.lossFt!=null?String(imp?t.lossFt:Math.round(t.lossFt/FT_PER_M)):"";
-    return {mode:v&&v.viaRouteId?"via":(v&&v.trip?"own":""),...tripTrailheadDraft(t),
+    return {mode:v&&v.viaRouteId?"via":(v&&v.trip?"own":(v&&v.sameStart===true?"same":"")),...tripTrailheadDraft(t),
       tDist:dS,tGain:gS,tLoss:lS,tHrs:t.timing&&t.timing.approachTimeHrs!=null?String(t.timing.approachTimeHrs):"",
       tGpx:Array.isArray(t.gpxPts)&&t.gpxPts.length?{pts:t.gpxPts,elev:Array.isArray(t.elevPts)?t.elevPts:null}:null,
       _tSeed:{dist:dS,gain:gS,loss:lS,t:t}};};
@@ -648,8 +648,9 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
       {avars.length>1&&!av.primary?<textarea aria-label={"Approach "+(idx+1)+": why a party would go this way"} value={av.whyThisWay||""} onChange={function(e){setAvar(idx,"whyThisWay",e.target.value);}} rows={2} placeholder="Why go this way instead of the most used one, e.g. early season while the gully holds snow" style={Object.assign({},fld,{marginTop:8,marginBottom:0,resize:"vertical"})}/>:null}
       <div style={{marginTop:8,paddingTop:8,borderTop:"1px solid "+C.border}}>
         <div style={{fontSize:11,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:8}}>Where this way in starts</div>
-        <select aria-label={"Approach "+(idx+1)+": where it starts"} value={av.mode==="via"&&av.viaRouteId?"via:"+av.viaRouteId:av.mode==="own"?"own":""} onChange={function(e){const x=e.target.value;if(x.indexOf("via:")===0){setAvar(idx,"mode","via");setAvar(idx,"viaRouteId",x.slice(4));}else{setAvar(idx,"mode",x);}}} style={Object.assign({},fld,{marginBottom:8})}>
-          <option value="">Not set — show it as a description only</option>
+        <select aria-label={"Approach "+(idx+1)+": where it starts"} value={av.mode==="via"&&av.viaRouteId?"via:"+av.viaRouteId:av.mode==="own"?"own":av.mode==="same"?"same":""} onChange={function(e){const x=e.target.value;if(x.indexOf("via:")===0){setAvar(idx,"mode","via");setAvar(idx,"viaRouteId",x.slice(4));}else{setAvar(idx,"mode",x);}}} style={Object.assign({},fld,{marginBottom:8})}>
+          <option value="">Not set: its trailhead is not on file</option>
+          {avars.length>1?<option value="same">From the same trailhead as the main way in</option>:null}
           <option value="own">From its own trailhead</option>
           {(approachSibs||EMPTY_ARR).map(function(sr){return <option key={sr.id} value={"via:"+sr.id}>{"By climbing "+sr.name+" first"}</option>;})}
         </select>
@@ -743,6 +744,7 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
     if(x.primary===true)o.primary=true;
     if(x.longForm===true)o.longForm=true;
     if(x.storedRow===true)o.storedRow=true;
+    if(x.mode==="same")o.sameStart=true;/* leaves from the main way in's trailhead (lib/approaches.js): the picker then shows that trailhead as this way in's own */
     if(x.mode!=="via"&&x.mode!=="own"&&Array.isArray(x.campSel))o.camps=x.campSel.slice();
     /* WHERE IT STARTS (see tripDraft). The mode decides, so switching a way in from "own trailhead"
        to "by another route" really drops the typed trailhead rather than storing both. */
