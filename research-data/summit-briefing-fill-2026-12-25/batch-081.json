@@ -1,66 +1,4 @@
 {
- "co_continental_divide_tour": {
-  "area": "co_indian_peaks_traverses",
-  "set": {
-   "gain_ft": 28000
-  },
-  "ledger": [
-   {
-    "field": "gain_ft",
-    "value": 28000,
-    "method": "single-source",
-    "level": "unconfirmed",
-    "evidence": [
-     {
-      "url": "https://www.mountainproject.com/route/119495799/continental-divide-tour",
-      "retrieved_at": "2026-12-25",
-      "fact": "about 28,000 ft gain, about 60 mi, Trail Ridge Road to Rollins Pass Road"
-     }
-    ]
-   }
-  ],
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/route/119495799/continental-divide-tour"
-   ],
-   "confidence": "medium",
-   "notes": "Doubt answered: the route's own page was reopened and states the figure. Whole point-to-point traverse; approximate, one publisher."
-  }
- },
- "co_la_freeway_long_s_to_arapaho_traverse": {
-  "area": "co_indian_peaks_traverses",
-  "set": {
-   "gain_ft": 21000
-  },
-  "ledger": [
-   {
-    "field": "gain_ft",
-    "value": 21000,
-    "method": "agree-2",
-    "level": "locked",
-    "evidence": [
-     {
-      "url": "https://www.mountainproject.com/route/117783697",
-      "retrieved_at": "2026-12-25",
-      "fact": "about 38 mi with 21,000 ft gain, Longs Peak TH to 4th of July TH"
-     },
-     {
-      "url": "https://fastestknowntime.com/route/la-freeway-co",
-      "retrieved_at": "2026-12-25",
-      "fact": "20,000 ft gain, 35 mi, same trailheads"
-     }
-    ]
-   }
-  ],
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/route/117783697",
-    "https://fastestknowntime.com/route/la-freeway-co"
-   ],
-   "confidence": "high",
-   "notes": "Doubt answered: both pages reopened; both state the figures (within 5%)."
-  }
- },
  "co_stettner_s_ledges": {
   "area": "co_lower_east_face",
   "set": {
@@ -588,6 +526,8 @@
   "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt.dist_km": "No page gives the distance from Guanella Pass to the Blue Sky summit; only whole-loop mileage with a different return.",
   "co_north_maroon_peak_maroon_bells_traverse": "No page gives car-to-summit distance for the traverse; half the outing is not a one-way distance.",
   "co_little_pawnee_to_pawnee_traverse": "Only a loop mileage with a different descent; no page gives the distance along this line to the Pawnee summit.",
-  "co_torrey_s_peak_north_face_aka_tuning_fork": "No page gives a distance from the Grays Peak trailhead our text names; 14ers measures from I-70 parking or a 4WD Grizzly Gulch start."
+  "co_torrey_s_peak_north_face_aka_tuning_fork": "No page gives a distance from the Grays Peak trailhead our text names; 14ers measures from I-70 parking or a 4WD Grizzly Gulch start.",
+  "co_continental_divide_tour": "Closed by the lead: the published whole-traverse gain (about 28,000 ft, one publisher) is a multi-day point-to-point total above the 20,000 ft the gain field accepts; the writer refuses it.",
+  "co_la_freeway_long_s_to_arapaho_traverse": "Closed by the lead: the published whole-traverse gain (21,000 and 20,000 ft, two publishers) is a multi-day point-to-point total above the 20,000 ft the gain field accepts; the writer refuses it."
  }
 }
