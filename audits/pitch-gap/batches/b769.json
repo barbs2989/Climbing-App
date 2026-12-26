@@ -1,0 +1,36 @@
+{
+ "co_vanishing_ink": {
+  "area": "co_vanishing_point",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 18,
+    "anchor": "2 bolts",
+    "notes": "A short approach lead follows the corner, taking a few medium pieces, to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12b",
+    "crux": true,
+    "notes": "Leave the leftward bolt line near the belay alone and instead run it out about 20 ft on 5.7 to a bolt below the big roof. Pull the roof past three bolts, recover, then work up and slightly left along the bolts just right of the arete for sustained technical climbing. A long sling under the roof reduces rope drag."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105846334"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105846334": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_vanishing_ink.txt"
+   },
+   "pitch_count_found": 2,
+   "changed": "Both pitches. No descent is described."
+  }
+ },
+ "skip_reasons": {
+  "co_the_derrickman": "pitch 1 is only a choice of other starts with no clear belay; the one rappel option has no stated rope reach and the other needs two ropes",
+  "co_unknown_67": "no per-pitch text and no descent given",
+  "co_that_70s_route": "no belay is stated between the first two leads, so a table would rest on a reading of the prose; the two 100 ft rappels name no rope and no anchor and fall short of the stated climbing length"
+ }
+}
