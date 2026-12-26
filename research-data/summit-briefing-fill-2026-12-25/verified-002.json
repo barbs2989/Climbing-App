@@ -1,0 +1,60 @@
+{
+ "ca_mount_dana_2_standard_route": {
+  "area": "ca_mount_dana_2",
+  "set": {
+   "dist_km": 4.83
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.83,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://americansouthwest.net/california/yosemite/mount-dana-trail.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3 miles, one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/an-august-stroll-on-dana/438376",
+    "https://americansouthwest.net/california/yosemite/mount-dana-trail.html"
+   ],
+   "confidence": "high",
+   "notes": "Trailhead at Tioga Pass, across from the Yosemite east entrance."
+  }
+ },
+ "ca_mount_mills_north_face": {
+  "area": "ca_mount_mills",
+  "set": {
+   "dist_km": 9.66
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119042514/north-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach from Mosquito Flat just over 6 miles = 9.66 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119042514/north-face",
+    "https://summitpost.org/north-face/157714"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base from Mosquito Flat. The two pages are treated as one publisher chain (MP says the author read the figure). Gain left out: the only car-to-summit gains are for the East Couloir, which does not cross Mono Pass and drop into Fourth Recess as this line does."
+  }
+ }
+}
