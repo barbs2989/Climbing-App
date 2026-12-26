@@ -27,7 +27,6 @@ import { useAuth } from "../src/AuthContext.tsx";
 import { supabase } from "../lib/supabase";
 import SafetySection from "./SafetySection";
 import ReportLeadsSection from "./ReportLeadsSection";
-import DataTeamSection from "./DataTeamSection";
 import { HealthStrip, HistorySection, ClimbersSection, AppealsSection, LocksSection, WorklistSection, BasePinsSection, FieldHistory, WordDiff } from "./DeskSections";
 import {
   useCanReview, useFieldContributions, useOpenRouteFlags, useContributionFields, useRouteRowsByIds,
@@ -196,7 +195,7 @@ export default function ReviewDesk() {
 // FROM TRIP REPORTS (review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
 const SECTIONS = [["home", "Needs you"], ["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
-  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"], ["datateam", "Data team"]];
+  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : admin ? "home" : "edits"; };
 function Desk({ admin }) {
   const [sec, setSec] = useState(() => fromHash(admin));
@@ -235,7 +234,7 @@ function Desk({ admin }) {
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
     </div> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
-      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "datateam" ? <DataTeamSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
+      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
   </div>;
 }
 

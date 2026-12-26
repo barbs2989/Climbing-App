@@ -392,16 +392,12 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   second apart. Without the AI reviewer account it still marks *Needs you* and acts on nothing.
 - **Contributor standing** moved off the Menu on 2026-11-24, to the bottom of the Review desk's *Climbers* section
   (`ContributorStandingQueue` in `lib/RouteQualityQueues.jsx`): reset, warn, restrict 90 days, ban, each with a reason.
-- **The data team and its dashboard (2026-12-26, `review/DataTeamSection.jsx`, `review.html#datateam`, admin only)**:
-  a team of agents researches and fills blank route and area fields and re-checks live ones
-  ([data-team.md](../codebase/data-team.md): the roles, the steps, what a fact is worth, the copy check). The desk
-  section is its activity log and has no buttons: the week's totals (batches finished, facts found, how many held
-  up when checked, fields published, locked, left blank by the copy check, needing the owner), where each batch of
-  the last three days is waiting, the publishers the confirmed facts rest on with each one's share, the research
-  log's totals (*Already looked at*), the newest 40 finished steps, the newest lessons, and *Needs you*: values
-  where publishers disagree with each other or with the page. The team never changes a stored value, so the owner
-  settles those on the climb itself. It reads `data_team_activity` (0695) through `useDataTeamActivity`
-  (`lib/db-admin.js`); a missing table says so in words, and a failed read never reads as "nothing done".
+- **The data team (2026-12-26)**: a team of agents researches and fills blank route and area fields and re-checks
+  live ones ([data-team.md](../codebase/data-team.md): the roles, the steps, what a fact is worth, the copy check).
+  It logs each finished step to `data_team_activity` (0695), which admins read and only the service key writes. The
+  desk's *Data team* section over that table is a separate pull request that lands once the table is live:
+  `check:schema-drift` refuses a read of a table the database does not have yet. The team never changes a stored
+  value, so the owner settles a disagreement between publishers on the climb itself.
 - **The Review desk's other sections (2026-11-24, `review/DeskSections.jsx`)**: a health strip (oldest waiting item,
   median time to decide over 30 days, when the AI check last ran, app errors in the last 24 h, whether the live site
   serves the newest `main` via GitHub's public API; a part that cannot be read says so, never zero). *History*: every
@@ -657,7 +653,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `review/DeskSections.jsx` | `HealthStrip`, `HistorySection`, `FieldHistory`, `ClimbersSection`, `AppealsSection`, `LocksSection`, `WorklistSection`, `WordDiff` (2026-11-24), `BasePinsSection` (0547: base-of-the-climb check-in spots held > 200 m from the route's Base pin, `review.html#basepins`, Move the pin here / Keep the pin on file via the resolve_base_pin_hold RPC) |
 | `supabase/migrations/0530_route_edits_private_checked_undoable.sql`, `scripts/oneoff/verify-0530-route-edits-pglite.mjs` | the read policy, `_field_value_problem`, `withdraw_approval`, `prior_value`, `can_review` / `set_reviewer`, `review_worklist`; and its offline proof |
 | `scripts/review-worklist-load.mjs` | fills `review_worklist` from the data audits |
-| `review/DataTeamSection.jsx`, `useDataTeamActivity` in `lib/db-admin.js`, `supabase/migrations/0695_data_team_activity.sql` | The desk's Data team section and the admin-read log table behind it |
+| `supabase/migrations/0695_data_team_activity.sql` | The admin-read log table the data team writes each finished step to |
 | `scripts/data-team/`, `.claude/agents/data-*.md`, `.claude/workflows/data-team.js`, `data/research/data-team/` | The data team itself: its scripts (`cli.mjs` is `npm run data-team`), the eight roles, the agent stages, and what it remembers (research log, source scoreboard, lessons, queue) |
 | `scripts/oneoff/probe-route-edit-gates.mjs` | every gate a climber meets, against the live database, with no admin needed |
 | `lib/RouteProposals.jsx` | `RouteProposalQueue`, `AreaProposalQueue`, `PossibleDuplicates`, `RejectBox`, `AiNote` (proposal review, 0505), `AreaWarningQueue` (0662) |
@@ -729,7 +725,8 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 2026-12-26 (0695, owner: "setup a team of agents that each has their own purpose ... for researching and filling
 out data in the app automatically", with a manager, a copied-text checker, agents that review live data, and "a
 dashboard of activities on the review desk"): the data team (`scripts/data-team/`, eight roles in
-`.claude/agents/`) and the desk's *Data team* section. Fill-only: it never changes a stored value.
+`.claude/agents/`) and its activity table; the desk's *Data team* section follows once the table is live.
+Fill-only: it never changes a stored value.
 
 2026-12-09 (0611, owner after a design review of route-field editing): a climber takes back or replaces their own
 waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. 0641, the same review: a locked
