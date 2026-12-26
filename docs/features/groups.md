@@ -9,6 +9,7 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **The page top wears Home’s look** (owner picked look B of the Groups more-branding mock-up, 2026-12-26): on a phone the contour band (`HOME_GLOW`) sits behind the figures, *+ Create group* and the three-word switch. The figures (`PageFigures`) are your groups and the next event you said yes to; they stand where *Communities with their own events and members.* used to. A groups read that is loading or failed draws a dash, never a 0; the next event is left out when there is none or the events could not be read. The website shows the figures without the band. `check:ui`’s Groups landmark is the figure’s label now.
 - **A member's day, audited** (owner note "Audit and review groups", 2026-12-25). The moderator, joiner, settings and create
   passes had not covered posting, slow reads or repeating events:
   - **A draft belongs to its group** (`groupDrafts`, keyed by group id). One app-wide draft, with its photos and topic, used to
