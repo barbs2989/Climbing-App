@@ -308,7 +308,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         {candidates.length?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:16}}>
           {candidates.map(function(c){return <TopoThumb key={c.id} p={c} label="Draw on this photo" onOpen={function(){setChoosing(false);setDrawFor(c);}}/>;})}
         </div>:null}
-        <button onClick={function(){setChoosing(false);openPicker();}} style={{...BTN,width:"100%",border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Upload a new photo</button>
+        <button onClick={function(){setChoosing(false);openPicker();}} style={{...BTN,width:"100%",border:"1px solid "+C.border,background:"transparent",color:C.text}}>Upload a new photo</button>
         </>}
       </div>
     </div>,document.body):null}

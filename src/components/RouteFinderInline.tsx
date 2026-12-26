@@ -2,7 +2,7 @@ import { useState } from "react";
 import { scaleOptions, DISC_GRADE_SCALES } from "./RouteFinderPanel.tsx";
 import type { RouteFinderPanelFilters } from "./RouteFinderPanel.tsx";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
-import { BTN_LG } from "../../lib/buttonStyles.js";
+import { BTN_LG, SOLID_FILL } from "../../lib/buttonStyles.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 /** The climber's own grades as the profile holds them ("5.10a", "V4"); any may be unset. */
@@ -81,7 +81,7 @@ export default function RouteFinderInline({ discs, myGrades, onFind, C }: RouteF
             {opts.map((o, i) => <option key={o[0]} value={o[0]} disabled={iLo >= 0 && i < iLo}>{o[0]}</option>)}
           </select>
         </label>
-        <button onClick={() => onFind({ discs: p.disc ? [p.disc] : [], gSys: scale, gLo: p.gLo, gHi: p.gHi, sortBy: p.sortBy })} style={{ ...BTN_LG, gridColumn: "1 / -1", border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, whiteSpace: "nowrap" }}>Find climbs</button>
+        <button onClick={() => onFind({ discs: p.disc ? [p.disc] : [], gSys: scale, gLo: p.gLo, gHi: p.gHi, sortBy: p.sortBy })} style={{ ...BTN_LG, gridColumn: "1 / -1", border:"none", ...SOLID_FILL(C), color: C.onSolid, whiteSpace: "nowrap" }}>Find climbs</button>
       </div>
     </div>
   );

@@ -53,7 +53,7 @@ export function AccessibilityReportQueue({ notify }) {
         {r.screen || r.assistive ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>{[r.screen ? "Screen: " + r.screen : null, r.assistive ? "Uses: " + r.assistive : null].filter(Boolean).join(" · ")}</div> : null}
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>{r.reply_to ? "Reply to " + r.reply_to : "No address on file — the account has no email."}</div>
         <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background:"transparent", color:C.text, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
           <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
         </div>
       </div>;

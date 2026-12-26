@@ -229,7 +229,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       <div style={{display:"flex",justifyContent:"center",marginBottom:8}}><ActionIcon name="calendar" size={22} color={C.textMuted}/></div>
       <div style={{fontSize:14,fontWeight:700,color:C.text,marginBottom:4}}>No trip plan yet</div>
       <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:12}}>Climbed this? Add the day-by-day timing (approach, camps, car to car).</div>
-      <button onClick={()=>onContribute&&onContribute()} style={{...BTN,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Add a trip plan</button>
+      <button onClick={()=>onContribute&&onContribute()} style={{...BTN,border:"1px solid "+C.border,background:"transparent",color:C.text}}>Add a trip plan</button>
     </div>:null}
     {onSaveMyItin?<div>
       <SL>My itinerary</SL>
@@ -241,7 +241,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
           <button onClick={function(){startBuilder(hasMine?myItin:null);}} style={{...BTN,background:hasMine?C.card:C.blueBg,color:hasMine?C.blue:C.onSolid,border:"1px solid "+(hasMine?C.border:C.blueDim)}}>{hasMine?"Edit my plan":"+ Plan your own itinerary"}</button>
           {hasMine?<button onClick={function(){shareOrCopy(route.name+" — plan",itinShareText(myItin,route),notify);}} aria-label="Share my plan" style={{...BTN,background:C.card,color:C.blue,border:"1px solid "+C.border}}>{"Share…"}</button>:null}
           {hasMine?<button onClick={function(){printSheet(route.name+" — plan",itinSheetHtml(myItin,route),notify);}} aria-label="Save my plan as a PDF" style={{...BTN,background:C.card,color:C.blue,border:"1px solid "+C.border}}>{"Save as PDF"}</button>:null}
-          {(hasMine&&crewsForRoute&&crewsForRoute.length)?(pickCrew?<div style={{display:"flex",gap:4,flexWrap:"wrap",alignItems:"center"}}>{crewsForRoute.map(function(c,ci: number){return <button key={c.id} onClick={function(){(onShareItinToCrew as NonNullable<ItineraryViewProps["onShareItinToCrew"]>)(c.id,myItin);setPickCrew(false);}} style={{...BTN,background:C.blueBg,color:C.onSolid,border:"1px solid "+C.blueDim}}>{/* Crews have no name column, so every button used to read "→ Crew". The agreed day tells two crews on one route apart. */"→ "+(c.date?"Crew · "+shortDate(c.date):crewsForRoute.length>1?"Crew "+(ci+1):"Your crew")}</button>;})}</div>:<button onClick={function(){setPickCrew(true);}} style={{...BTN,background:C.card,color:C.green,border:"1px solid "+C.green+"55"}}>Share with crew</button>):null}
+          {(hasMine&&crewsForRoute&&crewsForRoute.length)?(pickCrew?<div style={{display:"flex",gap:4,flexWrap:"wrap",alignItems:"center"}}>{crewsForRoute.map(function(c,ci: number){return <button key={c.id} onClick={function(){(onShareItinToCrew as NonNullable<ItineraryViewProps["onShareItinToCrew"]>)(c.id,myItin);setPickCrew(false);}} style={{...BTN,background:"transparent",color:C.text,border:"1px solid "+C.border}}>{/* Crews have no name column, so every button used to read "→ Crew". The agreed day tells two crews on one route apart. */"→ "+(c.date?"Crew · "+shortDate(c.date):crewsForRoute.length>1?"Crew "+(ci+1):"Your crew")}</button>;})}</div>:<button onClick={function(){setPickCrew(true);}} style={{...BTN,background:C.card,color:C.green,border:"1px solid "+C.green+"55"}}>Share with crew</button>):null}
         </div>
       </div>:<div>
         {avail.length?<div style={{marginBottom:12}}>

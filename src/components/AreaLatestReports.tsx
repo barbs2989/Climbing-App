@@ -149,7 +149,7 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
         </div>
       </div>
       {onOpenReport ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8, paddingLeft: 40 }}>
-        <button onClick={openReport} aria-label={"View " + what + ": " + climb + ", by " + a.user} style={{ ...BTN_SM, minHeight: 34, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{"View " + what}</button>
+        <button onClick={openReport} aria-label={"View " + what + ": " + climb + ", by " + a.user} style={{ ...BTN_SM, minHeight: 34, border: "1px solid " + C.border, background:"transparent", color: C.text }}>{"View " + what}</button>
         <button onClick={openRoute} aria-label={"Open the route page for " + climb} style={{ ...BTN_SM, minHeight: 34, border: "1px solid " + C.border, background: C.surface, color: C.text }}>Route page</button>
       </div> : null}
     </div>;

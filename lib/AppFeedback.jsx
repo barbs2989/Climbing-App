@@ -166,7 +166,7 @@ export function AppFeedbackQueue({ notify }) {
           {r.message ? <div style={{ fontSize: 13, color: C.textSub, marginTop: 8, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.message}</div> : null}
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>{[r.platform, r.app_version ? "v" + r.app_version : null, r.reply_to ? "Reply to " + r.reply_to : "No address to reply to"].filter(Boolean).join(" · ")}</div>
           <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-            {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+            {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background:"transparent", color:C.text, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
             <button disabled={busy === r.id} onClick={() => done(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as read"}</button>
           </div>
         </div>;

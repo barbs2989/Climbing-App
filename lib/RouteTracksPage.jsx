@@ -10,7 +10,7 @@
 // is the two flex children under that header: the scroll pane and the bottom bar.
 import { useMemo, useState } from "react";
 import { C } from "../ClimbMatchCore.jsx";
-import { BTN_PRIMARY, BTN_SECONDARY } from "./buttonStyles.js";
+import { BTN_MAIN, BTN_SECONDARY } from "./buttonStyles.js";
 import { SEASONS, TRACK_OUTCOMES, TRACK_SORTS, filterTrackRows, sortTracks, trackYears } from "./routeTracks.js";
 import { TRACK_LINK, TrackFootnote, TrackRow, TracksEmpty, TracksFailedNotes, trackChip, useTrackRows } from "./RouteTracksPanel.jsx";
 
@@ -72,7 +72,7 @@ export default function RouteTracksPage({ gpsFirst, reports, seedTracks, tracks,
       </>}
     </div>
     {n ? <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 12, padding: "12px 16px calc(10px + env(safe-area-inset-bottom))", borderTop: "1px solid " + C.border, background: C.surface }}>
-      <button onClick={onViewMap} style={{ ...BTN_PRIMARY(C), flex: 1, minHeight: 44 }}>{"View " + n + (n === 1 ? " track" : " tracks") + " on the map"}</button>
+      <button onClick={onViewMap} style={{ ...BTN_MAIN(C), flex: 1, minHeight: 44 }}>{"View " + n + (n === 1 ? " track" : " tracks") + " on the map"}</button>
       <button onClick={onClear} aria-label="Take every track off the map" style={{ ...BTN_SECONDARY(C), minHeight: 44 }}>Clear</button>
     </div> : null}
   </>;
