@@ -343,6 +343,15 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   `node scripts/review-worklist-load.mjs` (built-in impossible-numbers finder, plus `audit:expiring-closures` (its
   expired tier only: the other 965 WA candidates on 2026-11-24 may age but are not wrong today),
   `audit:prose-length` and `audit:partner-grade`; a re-run closes what it no longer finds and reopens what comes back).
+  *From trip reports* (`review/ReportLeadsSection.jsx`, `review.html#reportleads`, owner 2026-12-25): what climbers
+  reported that the climb's page does not hold at all, worked out in the owner's browser by `lib/reportLeads.js` from
+  the newest 2,000 PUBLIC reports (`usePublicReportsForLeads`; a private report is never read): a camp the camp list
+  lacks, rappels from 2+ parties where the page has no rappel text, a logged day-by-day plan where the page has none,
+  gear notes where the page has no gear, a hazard chip from 2+ parties where the page lists none, a full write-up where
+  the page has no approach or descent. Two partners logging one day are one party. A lead carries no sentence a
+  climber wrote and writes nothing: the owner opens the climb and edits the page. It clears itself once the page has
+  the fact. Done / Ignore (remembered in `review_worklist`, audit `trip-reports`) wait on migration 0691, branch
+  `log-form-0691-db`.
   Inside an expanded edit: a word-level diff of the page's text against the climber's, and every edit the field has
   ever had. Keys on the table: j / k next and previous, a approve, r turn down, Escape close.
 - **The climber's standing on the edit sheet** (`ContributionStandingNotice` in `lib/SafetyNotices.jsx`):

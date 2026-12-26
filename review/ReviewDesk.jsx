@@ -178,7 +178,7 @@ export default function ReviewDesk() {
 // BASE CHECK-INS (0547, 0672, review.html#basepins): spots held for the owner (the tab's count), pins check-ins moved on their own, and every climb checked in at.
 // AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
 // DATA REQUESTS (0685, review.html#datarequests): what climbers asked for from Settings, Your data; admin only.
-// FROM TRIP REPORTS (0691, review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
+// FROM TRIP REPORTS (review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
 const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];

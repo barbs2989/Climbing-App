@@ -177,7 +177,9 @@ try {
   // ── B. a new log: sections, glacier, rope, party ──
   console.log("\nB. a new log: where a section opens, and what the sections hold");
   await openRoute("wa_mount_baker_coleman_deming");
-  must(await tap("Log this climb"), "opened the form");
+  // the climb is already logged once (A), so its button reads as logging it AGAIN: found by what its label holds
+  const logBtn = await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((e) => /log this climb/i.test(e.getAttribute("aria-label") || e.textContent || "")); if (!b) return null; b.scrollIntoView({ block: "center" }); b.click(); return (b.getAttribute("aria-label") || b.textContent || "").trim(); });
+  must(!!logBtn, `opened the form (${logBtn})`);
   await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
   await sleep(600);
   await tap("Summit", DLG); await sleep(200);
@@ -201,7 +203,8 @@ try {
   must(await tap("Single 40 m", DLG), "picked a 40 m rope");
   must(await openSec("Your party"), "opened Your party");
   const t3 = await secTop("party");
-  must(!!t3 && t3.open && Math.abs(t3.off) <= 12, `Your party opened at its own top (${t3 && t3.off}px)`);
+  // the LAST section: the sheet ends under it, so it can only come as high as the sheet scrolls; its heading must be on screen
+  must(!!t3 && t3.open && t3.off >= -4 && t3.off <= 120, `Your party, the last section, opened with its heading on screen (${t3 && t3.off}px from the top; the sheet ends under it)`);
   const who = DLG + ' input[aria-label^="Search friends, crews or ClimbMatch"]';
   must(!!(await page.$(who)), "Your party has the people picker, not only a number");
   must(/you can say here that you would climb with them again/.test(await dlgText()), "and says how to vouch when nobody is tagged");
@@ -216,8 +219,8 @@ try {
   await sleep(500);
   await sleep(2500);
   must(row.itinerary == null, `a plan opened and left blank is not saved as a plan (${JSON.stringify(row.itinerary)})`);
-  await page.fill(DLG + ' input[aria-label="Day title"]', "Trailhead to high camp");
-  await page.fill(DLG + ' input[aria-label="Hours"]', "5");
+  await page.fill(DLG + ' [aria-label="Day title"]', "Trailhead to high camp");
+  await page.fill(DLG + ' [aria-label="Hours"]', "5");
   must(await until(() => row.itinerary && Array.isArray(row.itinerary.days) && row.itinerary.days.length === 1 && row.itinerary.days[0].title === "Trailhead to high camp"), `the plan was saved on the log, day by day (${JSON.stringify(row.itinerary && row.itinerary.days)})`);
 
   // ── D. a GPX file, a photo, a topo photo ──
