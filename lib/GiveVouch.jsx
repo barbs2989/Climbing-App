@@ -3,11 +3,12 @@
 import PopupFrame from "../src/components/PopupFrame.tsx";
 import { knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
-import { SOLID_FILL, BTN_SECONDARY } from "./buttonStyles.js";
+import { SOLID_FILL, BTN_SECONDARY, BTN_QUIET } from "./buttonStyles.js";
+import ListPage, { ListPageEmpty } from "../src/components/ListPage.tsx";
 import { tx } from "./tapWords.js";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { C, ME, SKILLS, SKILL_GROUPS, VOUCH_RATINGS, VOUCH_RATINGS_RETIRED, shortDate } from "../ClimbMatchCore.jsx";
+import { C, ME, SKILLS, SKILL_GROUPS, VOUCH_RATINGS, VOUCH_RATINGS_RETIRED, shortDate, localYmd } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
 
 /* One shared climb, whichever kind it is. */
@@ -19,17 +20,21 @@ const climbKey=c=>c?(c.kind==="log"?"log:"+c.logId:"trip:"+c.crewId+"@"+c.date):
    it and the vouch stores the one picked, so the card can print it and the database can check it. The catalog search
    this replaced let a vouch name any climb at all. `climbs` is undefined while the list loads (`climbsLoading`) or
    when its read failed (`climbsError`) -- never read as "none". With NO shared climb a new vouch cannot be given: the
-   sheet says so and offers `onLogClimb`, which opens the log form with this climber already set as the partner. */
-export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLoading,climbsError,onLogClimb}){
+   sheet says so and offers `onLogClimb`, which opens the log form with this climber already set as the partner.
+   `prefer` ({routeId, date}) is the climb the sheet was opened from, when there is one. */
+export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLoading,climbsError,onLogClimb,prefer}){
   // `initial` is the vouch you already gave this climber: the form opens on YOUR earlier answers, so editing a one-tap vouch adds to it rather than starting over.
   const [pickKey,setPickKey]=useState("");
+  // The list of shared climbs, open as a page (Change), and what is typed in its search box.
+  const [picking,setPicking]=useState(false);
+  const [pickQ,setPickQ]=useState("");
   // EMPTY, not five stars each: a default rating is a rating the voucher never gave, published as theirs.
   const [ratings,setRatings]=useState(initial?Object.assign({},initial.ratings):{});
   const [skills,setSkills]=useState(initial?(initial.skills||[]).slice():[]);
   const [text,setText]=useState(initial?initial.text||"":"");
   const [again,setAgain]=useState(!!(initial&&initial.wouldClimbAgain));
   /* "We practiced these together" (owner 2026-11-14, after the technique research): a vouch can record a PRACTICE SESSION -- when you two drilled the ticked skills -- which is evidence of practice, never a rating of competence. Hawley 2019: experienced climbers' confidence did not predict their rescue performance. */
-  const _today=new Date().toISOString().slice(0,10);
+  /* The climber's own day, not the UTC one: on a North American evening the UTC day is already tomorrow, so the date opened on a day that had not happened (vouch audit, 2026-12-25). */const _today=localYmd();
   const [practiced,setPracticed]=useState(!!(initial&&initial.practicedOn));
   const [practicedOn,setPracticedOn]=useState(initial&&initial.practicedOn?initial.practicedOn:_today);
   // An older vouch can hold stars for a category the form no longer asks (Punctuality, Gear prep, Belay). Show those rows when editing it, so the voucher can keep, change or clear them -- otherwise they would ride along unseen on every save. Fixed at open, so clearing one does not make its row vanish mid-edit.
@@ -53,8 +58,15 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   /* ONE ROW PER DAY OUT (walk 2026-12-25): a crew trip you logged came back twice, as your log and as the crew's trip, so the sheet
      asked which of two identical climbs it was. The log is kept; the trip stays when it is the one this vouch already rests on. */
   const list=_all.filter(c=>c.kind!=="trip"||climbKey(c)===_cur||!_all.some(l=>l.kind==="log"&&l.date===c.date&&(l.routeId&&c.routeId?l.routeId===c.routeId:l.place===c.place)));
-  const picked=list.find(c=>climbKey(c)===pickKey)||list.find(c=>climbKey(c)===_cur)||list[0]||null;
+  /* OPENED FROM A CLIMB (a past crew's card, the sheet after a shared climb): `prefer` is that climb, and a new vouch opens on it. It used to open on the newest climb the two share, so a vouch tapped on last month's crew was posted on last week's climb unless the climber noticed (vouch audit, 2026-12-25). */
+  const _pref=prefer&&prefer.routeId!=null?(list.find(c=>c.routeId===String(prefer.routeId)&&!!prefer.date&&c.date===prefer.date)||list.find(c=>c.routeId===String(prefer.routeId))):null;
+  const picked=list.find(c=>climbKey(c)===pickKey)||list.find(c=>climbKey(c)===_cur)||_pref||list[0]||null;
   const ready=Array.isArray(climbs);
+  /* A shared climb as two lines: its name, then how you share it and the day. The search reads the same two lines. */
+  const climbSub=c=>(c.kind==="trip"?"Crew trip":"You logged it with "+fn)+(c.date?" · "+shortDate(c.date):"");
+  const climbLines=(c,on)=><><span style={{display:"block",fontSize:14,fontWeight:700,overflowWrap:"anywhere"}}>{c.place||"A climb you did together"}</span><span style={{display:"block",fontSize:12,color:on?C.text:C.textMuted,marginTop:1}}>{climbSub(c)}</span></>;
+  const _q=pickQ.trim().toLowerCase();
+  const shown=_q?list.filter(c=>((c.place||"")+" "+climbSub(c)+" "+(c.date||"")).toLowerCase().indexOf(_q)>=0):list;
   /* A vouch says at least one thing (the database refuses an empty one, 0640). */
   const says=again||!!text.trim()||skills.length>0||Object.keys(ratings).some(k=>Number(ratings[k])>=1);
   /* Editing a vouch whose climb is gone, with no other shared climb: the words can still be saved; it stays not shown. */
@@ -80,7 +92,8 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
 
     {H("Climb you did together")}
     {!ready?<div role="status" style={{padding:"12px 2px",color:climbsError?C.amber:C.textMuted,fontSize:13,lineHeight:1.45}}>{climbsError&&!climbsLoading?"Couldn’t load the climbs you share. Check your connection, then close this and try again.":"Loading the climbs you share…"}</div>
-    :list.length?<><div style={sub}>{list.length>1?"Pick the one this vouch rests on. It shows on the vouch.":"This shows on the vouch."}</div><div role="radiogroup" aria-label="Climb you did together" style={{maxHeight:216,overflowY:"auto",overscrollBehavior:"contain",border:"1px solid "+C.border,borderRadius:12,marginBottom:8}}>{list.slice(0,30).map((c,ix)=>{const on=picked===c;return <button key={climbKey(c)} role="radio" aria-checked={on} onClick={()=>setPickKey(climbKey(c))} style={{display:"flex",alignItems:"center",gap:12,width:"100%",minHeight:48,padding:"8px 12px",border:"none",borderTop:ix?"1px solid "+C.borderLight:"none",background:on?"transparent":"transparent",color:C.text,textAlign:"left",cursor:"pointer",boxSizing:"border-box"}}><span aria-hidden="true" style={{flexShrink:0,width:18,height:18,borderRadius:9,border:"2px solid "+(on?C.blue:C.field),background:on?C.blue:"transparent",boxSizing:"border-box"}}/><span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14,fontWeight:700,overflowWrap:"anywhere"}}>{c.place||"A climb you did together"}</span><span style={{display:"block",fontSize:12,color:on?C.text:C.textMuted,marginTop:1}}>{(c.kind==="trip"?"Crew trip":"You logged it with "+fn)+(c.date?" · "+shortDate(c.date):"")}</span></span></button>;})}</div></>
+    :list.length?<>{/* ONE ROW, WHATEVER THE LOGBOOK HOLDS (owner note, 2026-12-25: "what if your logbook is very long. That would fill up the screen"). The sheet used to draw every shared climb here, in a small box that scrolled inside the scrolling sheet, and dropped the ones past 30 without a word. It now shows the ONE the vouch rests on (the newest, until another is picked), and Change opens the rest as a page with a search box. */}<div style={sub}>{list.length>1?"This shows on the vouch. It’s your latest climb together unless you change it.":"This shows on the vouch."}</div><div data-cm-vouch-climb style={{display:"flex",alignItems:"center",gap:12,minHeight:48,padding:"8px 12px",border:"1px solid "+C.border,borderRadius:12,marginBottom:8,boxSizing:"border-box"}}><span style={{flex:1,minWidth:0}}>{climbLines(picked,false)}</span>{list.length>1?<button type="button" onClick={()=>{setPickQ("");setPicking(true);}} aria-haspopup="dialog" aria-label={"Change the climb: "+list.length+" climbs together"} style={{...BTN_QUIET(C),flexShrink:0,padding:"0 16px"}}>Change</button>:null}</div>{list.length>1?<div style={{fontSize:12,color:C.textMuted,margin:"0 2px 8px"}}>{list.length+" climbs together"}</div>:null}
+    {picking?<ListPage title="Climb you did together" zIndex={9860} onClose={()=>setPicking(false)} search={list.length>8?{value:pickQ,onChange:setPickQ,label:"Search the climbs you did together",placeholder:"Search by climb or date"}:undefined} intro={"Pick the one this vouch rests on. Newest first."}>{shown.length?<div role="radiogroup" aria-label="Climb you did together" style={{border:"1px solid "+C.border,borderRadius:12}}>{shown.map((c,ix)=>{const on=picked===c;return <button type="button" key={climbKey(c)} role="radio" aria-checked={on} onClick={()=>{setPickKey(climbKey(c));setPicking(false);}} style={{display:"flex",alignItems:"center",gap:12,width:"100%",minHeight:48,padding:"8px 12px",border:"none",borderTop:ix?"1px solid "+C.borderLight:"none",background:"transparent",color:C.text,textAlign:"left",cursor:"pointer",boxSizing:"border-box",fontFamily:"inherit"}}><span aria-hidden="true" style={{flexShrink:0,width:18,height:18,borderRadius:9,border:"2px solid "+(on?C.blue:C.field),background:on?C.blue:"transparent",boxSizing:"border-box"}}/><span style={{flex:1,minWidth:0}}>{climbLines(c,on)}</span></button>;})}</div>:<ListPageEmpty>{"No climb together matches “"+pickQ.trim()+"”."}</ListPageEmpty>}</ListPage>:null}</>
     :<div style={{padding:"12px 12px",borderRadius:12,border:"1px solid "+C.amber,background:C.surface,marginBottom:8}}><div style={{fontSize:13,fontWeight:700,color:C.text,lineHeight:1.45,marginBottom:8}}>The climb this vouch rested on no longer counts, so it isn’t showing.</div><div style={{fontSize:13,color:C.textSub,lineHeight:1.5,marginBottom:logBtn?12:0}}>{"Log a climb with "+fn+" as a partner and it can rest on that. Your words and stars are kept."}</div>{logBtn}</div>}
 
     {H("How were they?","22px 0 4px")}

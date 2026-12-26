@@ -16,6 +16,8 @@ export interface CreateCrewSheetPick {
 
 /** Past this many saved climbs the list offers a filter box. */
 const FILTER_AT = 10;
+/** How many saved climbs the list draws before the filter box has to find the rest. */
+const SAVED_CAP = 10;
 
 const ROW = { display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 44, boxSizing: "border-box" as const, textAlign: "left" as const, padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, color: C.text, fontFamily: "inherit", cursor: "pointer" };
 const SUB = { display: "block", fontSize: 12, color: C.textMuted, marginTop: 1, overflowWrap: "anywhere" as const };
@@ -41,7 +43,12 @@ export function SavedClimbList({ picks, formedIds = [], onRoute, disabled = fals
   const [q, setQ] = useState("");
   const total = picks.reduce((n, g) => n + g.rs.length, 0);
   const ql = q.trim().toLowerCase();
-  const shown = ql ? picks.map(g => ({ list: g.list, rs: g.rs.filter(r => (r.name || "").toLowerCase().includes(ql)) })).filter(g => g.rs.length) : picks;
+  const found = ql ? picks.map(g => ({ list: g.list, rs: g.rs.filter(r => (r.name || "").toLowerCase().includes(ql)) })).filter(g => g.rs.length) : picks;
+  /* TEN ROWS AT MOST (long-list audit, 2026-12-25): every saved climb was a row, so a few hundred of them pushed the search under this list out of reach. The first ten show, in the same order; the filter box finds the rest by name. */
+  const foundN = found.reduce((n, g) => n + g.rs.length, 0);
+  let left = SAVED_CAP;
+  const shown = foundN > SAVED_CAP ? found.map(g => { const rs = g.rs.slice(0, left); left -= rs.length; return { list: g.list, rs }; }).filter(g => g.rs.length) : found;
+  const hiddenN = foundN - shown.reduce((n, g) => n + g.rs.length, 0);
   return <div>
     <SL>{heading || ("From your saved climbs" + (total ? " · " + total : ""))}</SL>
     <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "-4px 0 8px" }}>
@@ -58,6 +65,7 @@ export function SavedClimbList({ picks, formedIds = [], onRoute, disabled = fals
           </button>; })}
       </div>
     </div>)}
+    {hiddenN > 0 ? <div style={{ fontSize: 12, color: C.textMuted, margin: "0 2px 8px" }}>{"and " + hiddenN + " more: " + (ql ? "keep typing to narrow it down" : "filter by name above to find them")}</div> : null}
     {ql && !shown.length ? <div style={{ fontSize: 12, color: C.textMuted }}>No saved climb by that name.</div> : null}
   </div>;
 }
