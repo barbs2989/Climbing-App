@@ -516,11 +516,10 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         </>
       ) : <>
       {/* PICK AN AREA FIRST on a state (FINDER_NEEDS_AREA). The filters still apply once one is
-          picked; typing a climb's name searches the whole state straight away. */}
+          picked; typing a climb's name searches the whole state straight away.  The heading
+          is the only instruction: the owner asked for no paragraph explaining the finder here. */}
       {needsArea ? <>
         <SL C={C}>{"Pick an area in " + loc.name}</SL>
-        <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginBottom: 4 }}>{"Pick an area to list its climbs, or type a climb's name above to search all of " + loc.name + "."}</div>
-        <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginBottom: 12 }}>A Peak elevation or Prominence filter also searches the whole of it.</div>
         {lk ? <LoadingRows C={C} label="Loading…"/> : null}
         {ek && !(locKids && locKids.length) ? <div style={{ color: C.red, fontSize: 13 }}>{"Couldn't load the areas in " + loc.name + " — check your connection and try again."}</div> : null}
         {(locKids || []).filter(a => a.route_count > 0).map(a => (
