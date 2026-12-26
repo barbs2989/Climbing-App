@@ -184,6 +184,36 @@
    "notes": "Doubt answered: this is the whole outing's published gain as the route is normally done, which the brief allows for gain."
   }
  },
+ "co_pacific_peak_north_face_couloirs": {
+  "area": "co_pacific_peak",
+  "set": {
+   "gain_ft": 2870
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2870,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,870 ft gain to the summit from the upper (4WD) Spruce Creek TH; 3,570 ft from 2WD parking"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+    "https://www.mountainproject.com/route/105756508/north-face-couloirs",
+    "https://www.mountainproject.com/area/105745921/pacific-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: route finishes on the summit and our text says to park as high as the road allows, which is the upper trailhead figure."
+  }
+ },
  "co_neathawk_collett": {
   "area": "co_petit_grepon",
   "set": {
