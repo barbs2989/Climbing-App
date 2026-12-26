@@ -1,0 +1,591 @@
+{
+ "wy_blood_drive": {
+  "area": "wy_cowboy_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 18,
+    "notes": "From an alcove, follow a slab crack formed by rounded folds up to a ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the ledge up a crack slanting right, using side pulls and underclings. Pull the roof, stay with the crack to its end, and make a few more moves on the headwall to the anchor. Bolted, and can be linked with the first pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111061855"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111061855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_blood_drive.txt"
+   },
+   "changed": "Two pitches written; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_blue_eyed_sandbagger": {
+  "area": "wy_main_moonstone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts with rap rings",
+    "notes": "Start on some blocks and climb past many bolts, with friction moves and several cruxes, until you can anchor slightly right of where Floating World belays."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts with rap rings",
+    "notes": "Go up the trough directly above on friction, with more hard moves near the start of the pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106361264"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106361264": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_blue_eyed_sandbagger.txt"
+   },
+   "changed": "Two pitches written; two-rope sentence for the rappel.",
+   "pitch_count_found": 2,
+   "unsure": "The text says two 60 m ropes are needed if you rappel the route and names no other way down.",
+   "other_findings": "Stored length 122 m; the text asks for a 60 m rope and about 14 clips."
+  }
+ },
+ "wy_boardwalk": {
+  "area": "wy_coke_bottle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "notes": "Climb the Bell Crack chimney, about 5.9, to an obvious horizontal crack, then hand traverse left some 30 ft to below the Boardwalk Crack. The traverse is strenuous with very few footholds. The belay is fully hanging; set it well left of the vertical crack if possible so a falling leader misses the belayer."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "crux": true,
+    "notes": "About 25 ft of flared crack, the crux, leads to a rest and takes cams that shrink and then widen slightly. Another 80 ft or so of easy hands and chimney follows; there is a hangerless bolt around 90 ft and a possible ledge belay around 120 ft. A class 3 scramble continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105757831"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105757831": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_boardwalk.txt"
+   },
+   "changed": "Two pitches written; lengths hedged so left in notes; the final scramble goes up, so no descent line.",
+   "pitch_count_found": 2,
+   "other_findings": "The text warns that the hanging belay is potentially dangerous."
+  }
+ },
+ "wy_boy_toy": {
+  "area": "wy_hightower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "notes": "From the second major ramp, climb the face above to a sloping belay ledge at the foot of the overhanging Driess Wall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "notes": "The steep Driess Wall is taken centrally, with bolts and small cams for protection."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107480736"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107480736": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_boy_toy.txt"
+   },
+   "changed": "Two pitches written; the approach to the second ramp is not counted.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_broken_tree": {
+  "area": "wy_east_and_northeast_buttress_approach",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 eye bolts",
+    "notes": "Scramble up to a ledge, then climb a low-angled, easy crack that begins as a left-facing dihedral, probably around 5.6. Belay at two eye bolts on the left."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up a pair of cracks that get somewhat harder and trickier near the top, with good rest stances, to a nice ledge. Assembly Line is reached by moving left about 20 ft."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715166"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715166": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_broken_tree.txt"
+   },
+   "changed": "Two pitches written; the hedged grade on pitch 1 is kept in notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_bushwhack": {
+  "area": "wy_holdout",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Behind the flake, under the arch on 19th Nervous Breakdown, is a roomy slot to begin in. Climb the offwidth or squeeze chimney, with big gear, to the top of the flake, then take the easy vertical part of 19th to a wide ledge just below the summit of the rock."
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk along the wide ledge to the top. It is sloping, dirty, crumbly and fairly exposed. Finish near the Wide and Ugly rappel anchors, which may be missing."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106182422"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106182422": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_bushwhack.txt"
+   },
+   "changed": "Two pitches written; possible rap anchors are another route's and may be missing, so no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_cave": {
+  "area": "wy_south_and_east_faces",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "crux": true,
+    "notes": "From a good ledge left of the dihedral under the roof, climb the dihedral, which is the crux. Move onto a friction slab and pull the roof on the left, watching for rope drag, then continue about 25 ft to a horizontal crack and belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Follow a jam crack up to the meadows."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106397694"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106397694": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_cave.txt"
+   },
+   "changed": "Two pitches written; the climb up to the starting ledge is approach. Review: dropped a protection remark drawn from a rating tag.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_chalking_nervously": {
+  "area": "wy_glen_dome",
+  "set": {
+   "rappels": "None. Walk off the summit to climber's right, toward Land of the Rising Moon.",
+   "descent_text": "From the summit, walk off to climber's right toward Land of the Rising Moon. From the ledge below the chimney, low-angle slabs on the right can also be walked or downclimbed."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106281588"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106281588": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_chalking_nervously.txt"
+   },
+   "changed": "No pitch table: the writer did not climb the offwidth second pitch. Walk-off lines written.",
+   "pitch_count_found": 0
+  }
+ },
+ "wy_coffee_grinder": {
+  "area": "wy_reynolds_hill",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 43,
+    "notes": "From a large right-facing recess, work through cracks and fins for about 40 ft, where a bail sling marks the last chance to retreat. Squirm up the bulging slot until the angle eases, run out about 50 ft of 5.8 chimney, and exit by a short hand crack in a headwall to a belay shelf."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "A short, easy pitch to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off and downclimb to the back of the formation, then contour around to the front.",
+   "descent_text": "A convoluted walk and downclimb leads off the rear of the formation, then circles back around to the front."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105832415"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105832415": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_coffee_grinder.txt"
+   },
+   "changed": "Two pitches and walk-off written.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_confucius_says": {
+  "area": "wy_chinatown",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the right-facing dihedral and climb to a roomy ledge. Stopping here avoids rope drag; protection is plentiful."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear",
+    "notes": "Climb over blocks into twin corners, then set a gear belay where the rock at the top forms a seat. With careful rope management both pitches can be run together."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120938523"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120938523": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_confucius_says.txt"
+   },
+   "changed": "Two pitches written; no grades or descent given. Review: pitch 2 is not stated to be a scramble; reworded.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_cracked_crown": {
+  "area": "wy_north_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Climb a tight corner with a widening crack, mostly hand-size gear, to a ledge; a #4 protects the move onto it. After roughly 40 to 50 ft, build a gear belay at the ledge's right end, under the prominent corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the left-facing corner by a finger crack that steepens with height, about 45 ft. Stoppers work well low down and save small cams for the crux higher up. Ends at hand-drilled anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, you can walk off to the climber's right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121237300"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121237300": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_cracked_crown.txt"
+   },
+   "changed": "Two pitches written; length ranges kept in notes; rappel line left out, walk-off given.",
+   "pitch_count_found": 2,
+   "unsure": "A rappel of about 100 ft from the top anchors is also offered, but the text speaks of pulling ropes, so no rappel line was written."
+  }
+ },
+ "wy_da_jesus": {
+  "area": "wy_bowling_ball_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 30,
+    "anchor": "chains",
+    "notes": "Climb a low-angle slab toward the wide dihedral and take on the awkward corner, which accepts good but odd gear. Chains here allow retreat."
+   },
+   {
+    "pitch": "2",
+    "notes": "Weave up a technical slab for some 50 ft, keeping the large corners to your left, place gear, and break left up and over the corner. Belay there, or carry on another 100 ft or more of easy fifth class to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off the top, heading back in the direction of the power plant."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109673610"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109673610": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_da_jesus.txt"
+   },
+   "changed": "Two pitches, rappel line and descent written; the two-rope option is left out; no table since walking off is possible. Review: rappel line removed and descent cut to the walk-off, since the rappels are only alternatives to walking.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_danse_macabre": {
+  "area": "wy_south_and_east_faces",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The original start begins one crack left of the main crack, where 2 pitons protect a short, spicy traverse right; a direct start up flared, leaning fingers and hands is an alternative and feels hard. Past a bush the main crack takes large cams for about 100 ft, turns into double cracks, traverses left about 20 ft below a roof, and finishes up a short offwidth to a big ledge. The anchor wants a #4 or larger cam."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "gear",
+    "notes": "Continue up the wide, dirty, pigeon-inhabited chimney to a body-length roof, protected by #3 and #4 cams. The meadows are just above; build a gear anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113654901"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113654901": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_danse_macabre.txt"
+   },
+   "changed": "Two pitches and a descent line written; no rappel line without rope reach. Review: descent line removed; it only pointed at other rappels with no rope reach.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 grade is omitted because the text only grades the direct start variation (10c), and the writer climbed the direct start, not the original.",
+   "other_findings": "A large loose flake sits just down and left of the start of the main crack."
+  }
+ },
+ "wy_deceitful_business": {
+  "area": "wy_north_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy, low-angle climbing to the start of the harder pitch."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "The main pitch: an overhang early on, then good slab moves above it to the anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107786230"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107786230": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_deceitful_business.txt"
+   },
+   "changed": "Two pitches written from a brief description; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_diagonal_crack": {
+  "area": "wy_john_s_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 9,
+    "notes": "A short, splitter diagonal crack leaning right, lichen-covered for both hands and feet. Hand-size gear protects it."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the offwidth that leans left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109241979"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109241979": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_diagonal_crack.txt"
+   },
+   "changed": "Two pitches written; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_direct_southeast": {
+  "area": "wy_south_and_east_faces",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "anchor": "bolts",
+    "notes": "Small-finger crack with intricate liebacking; either trust a foot and step out to the arete or stick with the crack. Good protection with a couple of fixed pins, and a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 40,
+    "anchor": "gear: #2, #3 and #4 cams",
+    "crux": true,
+    "notes": "The sustained finger crack continues to a distinct crux at around 100 ft, then eases and widens into a pleasant hand crack. There are a couple of fixed pins, and the anchor takes #2, #3 and #4 cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107182908"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107182908": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_direct_southeast.txt"
+   },
+   "changed": "Two pitches written; the descent is only a pointer to another route, so no line.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_double_edged_blade": {
+  "area": "wy_durrance_approach",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6 A3",
+    "lengthM": 79,
+    "anchor": "pins and cams",
+    "crux": true,
+    "notes": "About 50 ft of easy free climbing gives way to aid. Tricky placements lead to the double roof; the roof and the 20 ft above it are the crux, with marginal gear. A long blade seam follows, with some arrow work high up. It has been run as one very long lead with the belayer scrambling as high as possible; build a pin and cam belay about 15 ft short of where the crack fades."
+   },
+   {
+    "pitch": "2",
+    "grade": "A2",
+    "lengthM": 15,
+    "notes": "Clean aid on cams off the belay, tension right into Blade City, nail briefly, then tension right again to Blue Stem Skyway and follow it clean to a big ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106281423"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106281423": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_double_edged_blade.txt"
+   },
+   "changed": "Two aid pitches written; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_drain_pipe": {
+  "area": "wy_land_of_the_rising_moon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a hand crack in a shallow chimney that angles left, halfway up, into a deeper flaring chimney. Climb that offwidth-style to a big ledge, where a slung horn may be found."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse the ledge leftward until you are in the corners over Straight and Narrow. Climb an easy chimney until it pinches too tight, then work out and around a bulge in a #5-size crack, the hard part; wide stemming can solve it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the east; the way down is short and easy."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113090802"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113090802": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_drain_pipe.txt"
+   },
+   "changed": "Two pitches and walk-off written; no rappels line because a sling station is mentioned on the first ledge.",
+   "pitch_count_found": 2,
+   "other_findings": "The text says both pitches feel harder than 5.6."
+  }
+ },
+ "wy_edward_s_crack": {
+  "area": "wy_walt_s_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in a dihedral at the middle of the wall, just left of the two Friction Slide bolts, and gain a well-protected hand crack trending left to a narrow ledge. Step up and left to the main crack with good friction moves and follow it to a comfortable ledge about halfway up."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Keep following the main crack to a short, slightly overhanging offwidth of about 10 ft; smaller climbers can get inside, others can stem and use holds above to pull through. The pine at the lip is uprooting and not secure, so belay from another tree 10 m to the left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105751021"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751021": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_edward_s_crack.txt"
+   },
+   "changed": "Two pitches written; the descent is only a pointer to another route, so no line.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_el_cracko_diablo": {
+  "area": "wy_south_and_east_faces",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A good lead of around 5.7 that takes medium and larger gear, well suited to newer trad leaders."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "crux": true,
+    "notes": "A longer, very sustained crack that swallows hand to fist size gear. The crux is a small bulge about two thirds up, and the crack narrows slightly near the top before reaching the Meadows."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715556"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715556": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_el_cracko_diablo.txt"
+   },
+   "changed": "Two pitches written; rappel options rely on two ropes or give no rope length, so no line.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_everlasting": {
+  "area": "wy_east_and_northeast_buttress_approach",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8+",
+    "notes": "Start in a low-angle crack just right of Broken Tree. As the crack peters out, move left onto a line of bolts that leads to the anchors."
+   },
+   {
+    "pitch": "2",
+    "anchor": "rappel anchors",
+    "notes": "A very exposed bolted pitch taking 11 quickdraws, finishing at rappel anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105813870"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105813870": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_everlasting.txt"
+   },
+   "changed": "Two pitches written; pitch 2 has little description; no rope reach for the rappel. Review: removed an empty anchor value on pitch 1.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is described only by its quickdraw count and exposure."
+  }
+ },
+ "skip_reasons": {
+  "wy_colorado_cable_cutter": "no clear belays between leads; descent has no anchors and no rope reach",
+  "wy_colors_of_heaven": "pitch 1 is only another route's start; rappel has no rope length",
+  "wy_design_model": "no per-pitch text (starts on another route, no second belay)",
+  "wy_donkey_day": "little beyond bolt counts per pitch"
+ }
+}
