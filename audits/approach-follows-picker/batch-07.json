@@ -1,0 +1,265 @@
+[
+ {
+  "id": "wa_mount_shuksan_northwest_arete",
+  "single": false,
+  "why": "Both cards start at the same White Salmon Road parking.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'The alternative from the same parking'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_shuksan_white_salmon_glacier",
+  "single": false,
+  "why": "Card 0 is the row's hairpin gate. Card 1 starts at the base of Chair 8, reached from the White Salmon base area lot, a different parking from the hairpin pull-off.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Mt. Baker Ski Area White Salmon base area parking",
+     "lat": 48.86194,
+     "lng": -121.65389,
+     "elevFt": 3500
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "https://www.mtbaker.us/getting-here/directions/ (48.861944,-121.653889, MP 52)",
+     "OSM way 147063468 White Salmon Day Lodge 48.86196,-121.65385; Chair 8 lift and base station also in OSM"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_skokomish_standard",
+  "single": false,
+  "why": "Card 1 starts at the Mildred Lakes trailhead at the end of Hamma Hamma Road, not the Putvin trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Mildred Lakes Trailhead",
+     "lat": 47.57501,
+     "lng": -123.26121
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OSM node 2326441656 / parking way 1131235926",
+     "https://www.wta.org/go-hiking/hikes/mildred-lakes (47.5753,-123.2612)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_spickard_silver_glacier",
+  "single": false,
+  "why": "The row's stored trailhead is the Depot Creek washout, so card 1 is main. Card 0 already carries its own Ross Dam trailhead.",
+  "ways": [
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_spickard_southwest",
+  "single": false,
+  "why": "The row's stored trailhead and paragraph are Depot Creek, so card 0 is main. Card 1 already carries its own Ross Dam trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_stuart_cascadian_couloir",
+  "single": false,
+  "why": "Spring snow version of the same Longs Pass line from the same lot.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card name and text: same Esmeralda trailhead and same line"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_stuart_ice_cliff_glacier",
+  "single": false,
+  "why": "Card 1 starts at the winter gate on Eightmile Road, which is at Bridge Creek Campground. NOTE: card 1 says about 2.5 mi of added road, but the gate at Bridge Creek is about 3.7 to 4 mi below the trailhead; the card's figure looks wrong (or assumes a higher snow line). [reviewer: the pinned gate does not match the road distance the card gives; left unplaced] [second pass: Same road and same trail: a gated Eightmile Road only means parking lower and walking through the stored trailhead. Data oddity: the card says about 2.5 mi of added road, while the first pass put the usual gate near Bridge Creek, roughly 4 road miles below; not verified.]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "card text: added road before the trail proper, then the Stuart Lake trail",
+     "stored approach_logistics: Stuart Lake Trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_washington_olympic_standard",
+  "single": false,
+  "why": "Card 1 climbs Mount Ellinor first and crosses the ridge; Ellinor's standard route is in the catalog with its Upper Trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_mount_ellinor_standard",
+    "sources": [
+     "catalog index: Upper Trailhead 47.5105,-123.2479; card text names Trail #812"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_north_star_mountain_east_route",
+  "single": false,
+  "why": "Card 0 is the Holden / Lyman Lakes way the row's trailhead describes. Card 1 already carries the Phelps Creek trailhead. NOTE: card 0's notes also tell the reader to use the Phelps Creek side instead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_pinnacle_peak_tatoosh_r1",
+  "single": false,
+  "why": "Card 1 is the Tatoosh traverse, which begins at the Snow Lake trailhead, not Reflection Lakes.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Snow Lake Trailhead (Stevens Canyon Road, Mount Rainier NP)",
+     "lat": 46.7678,
+     "lng": -121.7076
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_classic_route_2 thLat/thLng",
+     "OSM node 881129353 Snow And Bench Lake Trailhead 46.76779,-121.70815"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_plummer_peak_r1",
+  "single": false,
+  "why": "Card 1 climbs Pinnacle Peak first and returns to the saddle; same trailhead as the Pinnacle route.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_pinnacle_peak_tatoosh_r1",
+    "sources": [
+     "catalog index: same Pinnacle Saddle trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "ny_mount_haystack_phelps_trail_from_the_garden",
+  "single": false,
+  "why": "Ridge traverse starts at Rooster Comb. The only Basin row starts at The Garden, so not 'via'.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+     "lat": 44.1855,
+     "lng": -73.78671
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap way 419336783 'Roostercomb Parking Area' (44.18550,-73.78671)",
+     "https://www.backpacker.com/trips/adirondack-park-rooster-comb-snow-mountain-loop?scope=anon (44.185411,-73.786981)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Phelps Trail from The Garden"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_panther_peak_panther_brook_herd_path",
+  "single": false,
+  "why": "Paragraph is the direct way; link-up climbs Santanoni first from the same stored trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "via",
+    "viaRouteId": "ny_santanoni_peak_santanoni_express",
+    "sources": [
+     "catalog index: ny_santanoni_peak_santanoni_express",
+     "card text: Santanoni Express herd path to Santanoni first"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Santanoni Road to the Panther Brook herd path"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "or_north_ridge_2",
+  "single": false,
+  "why": "Link-up starts at Santiam Pass. Three Fingered Jack is not in the catalog.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Santiam Pass Trailhead (Pacific Crest Trail)",
+     "lat": 44.42548,
+     "lng": -121.8493
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap node 40345454 'Santiam Pass Trailhead' (44.42548,-121.84930)",
+     "https://www.oregonhikers.org/field_guide/SANTIAM_PASS_TRAILHEAD (44.42568,-121.84988)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Pacific Crest Trail from the Big Lake trailhead"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_icy_peak_ruth_icy_traverse",
+  "single": true,
+  "why": "The route is itself the traverse over Ruth; paragraph and card describe the same way."
+ },
+ {
+  "id": "wy_southwest_couloir_3",
+  "single": false,
+  "why": "Same Lupine Meadows start. South Teton is not in the catalog.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: both peaks use the South Fork of Garnet Canyon",
+     "row paragraph: Lupine Meadows, south fork"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Garnet Canyon south fork from Lupine Meadows"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

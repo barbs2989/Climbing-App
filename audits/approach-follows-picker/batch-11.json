@@ -1,0 +1,211 @@
+[
+ {
+  "id": "ca_se_arete_2",
+  "single": true,
+  "why": "Row has no trailhead and no paragraph; the Blacksmith link-up is the only way described."
+ },
+ {
+  "id": "ca_north_face_23",
+  "single": true,
+  "why": "Row has no stored trailhead or paragraph (only a Cathedral Lakes pin, the same place the card starts)."
+ },
+ {
+  "id": "ca_northeast_face_4",
+  "single": false,
+  "why": "Paragraph is the direct walk in. Link-up goes over Disappointment, whose standard route stores the same South Fork trailhead. That sibling row has no approach paragraph of its own. [reviewer: the via route could not be confirmed as the line taken; same trailhead, so marked same]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "catalog index: ca_disappointment_peak_standard_route",
+     "card text: starts at the South Fork Big Pine Creek trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "South Fork Big Pine Creek trail to the Middle Palisade Glacier"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_mount_gibbs_standard_route",
+  "single": true,
+  "why": "Row has no stored trailhead or paragraph. Note: its Mono Pass pin differs from the link-up's start at the Tioga Pass entrance."
+ },
+ {
+  "id": "ca_mount_maclure_standard_route",
+  "single": false,
+  "why": "Stored trailhead serves the direct climb; link-up leaves from the same place. Not 'via': ca_lyell_glacier stores no trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: Lyell Canyon trail from Tuolumne Meadows",
+     "stored trailhead: Lyell Canyon Trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Lyell Canyon trail from Tuolumne Meadows"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_north_ridge_13",
+  "single": false,
+  "why": "Paragraph reaches the saddle from partway up North Peak; the card goes over its summit from Saddlebag Lake. North Peak couloir row stores no trailhead, so not 'via'.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Saddlebag Lake Trailhead (at the dam)",
+     "lat": 37.96583,
+     "lng": -119.27062
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap node 89761615 'Saddlebag Lake Trailhead' (37.96583,-119.27062)",
+     "https://naturalatlas.com/trailheads/saddlebag-lake-1529831 (37.96595,-119.27155)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Traverse to the saddle from partway up North Peak"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_south_ridge_7",
+  "single": false,
+  "why": "Paragraph starts at Kearsarge Pass; link-up starts at Onion Valley via Golden Trout Lakes. No stored trailhead on this row.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Onion Valley Trailhead",
+     "lat": 36.772538,
+     "lng": -118.341244
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: ca_center_peak_standard_route thLat/thLng",
+     "https://topoquest.com/place-detail.php?id=2547677 (36.772814,-118.340270)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "From the top of Kearsarge Pass up the south ridge"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_unicorn_peak_normal_route",
+  "single": false,
+  "why": "Both ways leave the Cathedral Lakes parking. No Cockscomb route in the catalog.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: starts at the Cathedral Lakes trailhead",
+     "row paragraph: Cathedral Lakes trail from the parking area"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Budd Creek climbers' path to Budd Lake"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_challenger_point_north_slope",
+  "single": false,
+  "why": "Paragraph is the direct walk in; link-up climbs Kit Carson first, same Willow Creek trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "via",
+    "viaRouteId": "co_north_ridge_of_kit_carson",
+    "sources": [
+     "catalog index: co_north_ridge_of_kit_carson",
+     "card text: climb Kit Carson by its north ridge"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Willow Creek trail past Willow Lake"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_crestone_needle_south_face",
+  "single": false,
+  "why": "Paragraph is the direct way; the traverse climbs Crestone Peak first from the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "via",
+    "viaRouteId": "co_crestone_peak_south_face",
+    "sources": [
+     "catalog index: co_crestone_peak_south_face",
+     "card text: climb Crestone Peak by its south face"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "South Colony Lakes trail to Broken Hand Pass"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "co_jones_mountain_northeast_ridge",
+  "single": false,
+  "why": "Same Burns Gulch start. American Peak is not in the catalog.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: starts from Burns Gulch",
+     "row paragraph: Burns Gulch trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Burns Gulch to the saddle and ridge"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

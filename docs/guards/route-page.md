@@ -93,6 +93,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `document.body` and crash the whole render, so every folded field read as "nowhere" until portals were stubbed; and
   the panels App hands the page (`partnerReqPanel`, `condPanels`, `safetyPanels`, `crowdsPanel`) must be passed in or
   their columns read as unshown.
+- **`check:approach-section` §0, one way in at a time** (owner note, 2026-12-25). With two or more ways in the
+  section draws ONLY the picked card, the picker offers every way in (linked, stored or described), picking
+  another swaps the card, and a described way in says either *Same trailhead as the main way in* (`sameStart`)
+  or that its trailhead is not on file. Every later section of the guard that reads "the other card" therefore
+  renders the page with that way in picked (`_linkApproach`). Blind to: whether a `sameStart` mark or a way
+  in's trailhead is TRUE on the ground; that is research (`audits/approach-follows-picker/`).
+  `check:approach-overlay` holds the model side: every way in is an option, one way in alone is no picker,
+  and a described way in keeps the row's data with its own camps and hazards.
 - **`check:approach-section`** renders the real `RouteDetail` and pins that the Plan tab has
   **one** APPROACH section. There used to be two: "APPROACHES · N ways in" (`approach_variants`)
   and, under it, a separate APPROACH box holding the `approach` paragraph, which read as a third

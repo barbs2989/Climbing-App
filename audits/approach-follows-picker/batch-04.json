@@ -1,0 +1,315 @@
+[
+ {
+  "id": "wa_glacier_peak_sitkum_glacier",
+  "single": false,
+  "why": "Card 1 is the closed White Chuck way, which starts at its own trailhead at the end of FR 23, not at North Fork Sauk. TopoQuest named locale 'White Chuck Trailhead' (2,349 ft, matches the card's 2,350 ft) and WTA coordinates agree within 30 m. Road is closed at MP 3.7, so this trailhead cannot be driven to.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "White Chuck River Trailhead at the end of FR 23 (road closed)",
+     "lat": 48.15511,
+     "lng": -121.26622,
+     "elevFt": 2350
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "https://topoquest.com/place-detail.php?id=1530028",
+     "https://www.wta.org/go-hiking/hikes/kennedy-hotsprings"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_gothic_peak_standard",
+  "single": false,
+  "why": "Card 1 climbs Del Campo first; the Del Campo standard scramble is in the catalog with the identical Barlow Pass pin.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_del_campo_peak_standard",
+    "sources": [
+     "catalog index: same Barlow Pass coordinates",
+     "card text"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_gray_wolf_ridge_se_slopes",
+  "single": false,
+  "why": "Card 1 names the Upper Dungeness Trailhead; catalog pin and WTA agree.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Upper Dungeness Trailhead",
+     "lat": 47.877572,
+     "lng": -123.136927
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_inner_constance_northwest_buttress thLat/thLng",
+     "https://www.wta.org/go-hiking/hikes/upper-dungeness-river"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_gunn_peak_southeast_route",
+  "single": false,
+  "why": "Snow-season couloir shares the start.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'The same start'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_helmet_butte_standard_route",
+  "single": false,
+  "why": "Variant stays on the same trail from Trinity to Buck Creek Pass.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: stays on the trail past the off-trail turn"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_ingalls_peak_south_ridge",
+  "single": false,
+  "why": "Headlight Basin branch splits past Ingalls Pass, same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: identical to Ingalls Pass"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_inner_constance_standard",
+  "single": false,
+  "why": "Both ways start at the Dosewallips washout. Note: the stored trailheadLat/Lng and the trailhead pin differ by about 1.4 km in longitude.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'From the Dosewallips washout'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_ives_peak_r1",
+  "single": false,
+  "why": "Card 1 starts at Berry Patch, a different lot from Snowgrass. Old Snowy catalog route starts at Snowgrass Flats, so 'via' would show the wrong trailhead. Forest Service listing (seen in a search summary, page not opened) also agrees.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Berry Patch Trailhead",
+     "lat": 46.4669,
+     "lng": -121.5265,
+     "elevFt": 4650
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/goat-ridge",
+     "https://www.oregonhikers.org/field_guide/Berry_Patch_Trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_jack_mountain_nohokomeen_headwall",
+  "single": false,
+  "why": "Card 1 (water taxi) already carries Ross Dam in its trip data; repeated here. Card 2 parks at the winter closure, which WSDOT places at the Ross Dam trailhead, milepost 134; WTA puts the gate itself about half a mile short of that lot.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Ross Dam Trailhead (SR-20 milepost 134)",
+     "lat": 48.7278,
+     "lng": -121.0628
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_castle_peak_pasayten_scramble thLat/thLng",
+     "https://www.wta.org/go-hiking/hikes/ross-dam-trail",
+     "https://www.nps.gov/places/ross-dam-trail.htm (milepost 134)"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "SR 20 winter closure at milepost 134 (Ross Dam Trailhead)",
+     "lat": 48.7278,
+     "lng": -121.0628
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_castle_peak_pasayten_scramble thLat/thLng",
+     "https://www.wta.org/go-hiking/hikes/ross-dam-trail",
+     "https://www.nps.gov/places/ross-dam-trail.htm (milepost 134)",
+     "WSDOT winter closure notice via search: closure between Ross Dam trailhead MP 134 and MP 171"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_jack_mountain_south_face",
+  "single": false,
+  "why": "Camp choice only; same approach. The row has no stored trailhead name or coordinates in approach_logistics, only a Canyon Creek pin.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: the approach is identical as far as Jerry Lakes"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_jack_mountain_southeast_ridge_direct",
+  "single": false,
+  "why": "Camp choice only; same approach.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: the fork is only about where you sleep"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

@@ -18,6 +18,12 @@ export interface ApproachOption {
   key: string;
   index: number;
   variant: ApproachVariantRef;
+  /** A way in with no trailhead or numbers of its own: the row's stay on the page. */
+  described?: boolean;
+  /** ...and it leaves from the main way in's trailhead, so that trailhead is its own. */
+  sameStart?: boolean;
+  /** The main way in's name, whose trailhead a described way in is shown beside. */
+  mainName?: string | null;
 }
 /** A route the picker names or links to. */
 export interface ApproachRouteRef {
@@ -49,9 +55,11 @@ export interface ApproachPickerProps {
   onOpenRoute?: ((r: ApproachRouteRef) => void) | null;
 }
 
-/* HOW YOU GET THERE — the approach picker (lib/approaches.js). Rendered only when choosing
-   CHANGES something: a variant pointing at a sibling route, or carrying its own trip data. The 125
-   routes whose ways in are prose cards keep the cards and get no control that would change nothing.
+/* HOW YOU GET THERE — the approach picker (lib/approaches.js). It lists EVERY way in the route has,
+   and the APPROACH section shows the picked one alone (owner, 2026-12-25); before that it offered only
+   the ways in with data of their own, and the routes whose ways in were prose cards had no picker.
+   A way in with no trailhead of its own says so here: either it leaves from the main way in's
+   trailhead (`sameStart`), or its trailhead is not on file and the one shown is named as the main way in's.
    It sits UNDER the sub-tab bar, at the top of the tab (owner, 2026-10-21: above the bar it read as
    part of the header and crowded the top of the page). RouteDetail mounts it on Overview and Plan
    only (owner, 2026-11-26: "HOW YOU GET THERE, should only be on overview and plan tabs"; 2026-11-25 had taken it off Partners): those are where the way in
@@ -94,7 +102,8 @@ export default function ApproachPicker({route,opts,sel,onSel,sibs,sibsErr,finish
       {many?<div role="radiogroup" aria-label="Your way in" style={{display:"flex",flexDirection:"column",gap:8,marginTop:8,marginBottom:12}}>{opts.map(function(o: ApproachOption){const on=o.key===sel;return <button key={o.key} role="radio" aria-checked={on} onClick={function(){onSel(o.key);}} style={{display:"flex",alignItems:"center",gap:12,width:"100%",minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+(on?C.green:C.border),background:on?C.greenBg:C.surface,color:on?C.green:C.text,fontSize:13,fontWeight:on?800:600,cursor:"pointer",textAlign:"left"}}><span aria-hidden="true" style={{flexShrink:0,width:16,height:16,borderRadius:"50%",border:"2px solid "+(on?C.green:C.textMuted),display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box"}}>{on?<span style={{width:8,height:8,borderRadius:"50%",background:C.green}}/>:null}</span><span style={{flex:1,minWidth:0}}>{o.variant.name||("Approach "+(o.index+1))}{o.variant.primary===true?<span style={{display:"block",fontSize:10,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginTop:1}}>{" Most used"}</span>:null}</span>{on?<span aria-hidden="true" style={{flexShrink:0,fontSize:11,fontWeight:700,color:C.green}}>Showing</span>:null}</button>;})}</div>:null}
       {viaMissing?<div style={{fontSize:12,color:C.amber,lineHeight:1.5}}>{sibsErr?"Couldn’t load the route this approach follows, so the trailhead, map and numbers below are still the ones stored with this climb — try again in a moment.":"Loading the route this approach follows…"}</div>
       :<div style={{fontSize:13,color:C.textSub,lineHeight:1.55}}>
-        {th?<div><span style={{color:C.textMuted}}>Trailhead: </span>{th}</div>:null}
+        {th?<div><span style={{color:C.textMuted}}>{selOpt&&selOpt.described&&!selOpt.sameStart?"Main way in’s trailhead: ":"Trailhead: "}</span>{th}</div>:null}
+        {selOpt&&selOpt.described?<div data-approach-described={selOpt.sameStart?"same":"unplaced"} style={{marginTop:4,fontSize:12,color:C.textMuted,lineHeight:1.5}}>{selOpt.sameStart?"Same trailhead as the main way in.":"This way in has no trailhead of its own on file yet. The trailhead, map and numbers on this page are still those of the main way in"+(selOpt.mainName?": "+selOpt.mainName+".":".")}</div>:null}
         {/* WHY THIS WAY, at the choice itself: the picker is on every tab and the APPROACH cards are on Plan only. */}
         {many&&selOpt&&selOpt.variant.primary!==true&&(Array.isArray(route.approachVariants)?route.approachVariants:EMPTY_ARR).some(function(v: ApproachVariantRef){return v&&v.primary===true;})&&String(selOpt.variant.whyThisWay||"").trim()?<div data-approach-why="picker" style={{marginTop:8}}><span style={{color:C.textMuted}}>Why go this way: </span>{String(selOpt.variant.whyThisWay).trim()}</div>:null}
         {via&&ap&&ap.viaGrade?<div><span style={{color:C.textMuted}}>The way in: </span>{via.name+" · "+ap.viaGrade}</div>:null}

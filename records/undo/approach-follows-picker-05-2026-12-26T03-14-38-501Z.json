@@ -1,0 +1,722 @@
+{
+ "job": "approach-follows-picker-05",
+ "table": "routes",
+ "at": "2026-12-26T03:14:38.502Z",
+ "rows": [
+  {
+   "id": "wa_kyes_peak_glaciated_scramble",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Blanca Lake Trail to Virgin Lake, then the south-ridge climbers' path",
+      "notes": "From the Blanca Lake trailhead at the end of the North Fork road, follow the lake trail north into the wilderness. It climbs immediately in a long series of roughly thirty switchbacks, gaining most of the day's easy elevation over the first three miles to a ridge crest — muddy, rooty and icy in wet or early-season conditions. From the ridge the trail runs on through meadows to Virgin Lake, the trail's high point before it drops about six hundred feet to the big lake, and a good overnight camp and the last easy reliable water before the off-trail climbing. This is where the single most common navigation error happens.",
+      "season": "July to October. Early season adds snow on the ridge and makes the glacier variant the safer of the two.",
+      "hazards": [
+       "The unsigned turnoff at Virgin Lake is the commonest error on this peak",
+       "Route-finding on the faint ridge path, which is easy to lose in brush",
+       "Loose, crumbly rock on the summit block with real exposure",
+       "Dense blueberry brush and heather on the ridge, worse late in the season",
+       "A long single push with a likely after-dark return unless camped at the lake"
+      ],
+      "primary": true,
+      "baseFinding": "At Virgin Lake, do not continue downhill on the main tread — that goes to the big turquoise lake below and away from the peak. Instead pick up the faint, unsigned climbers' path leaving the lake into the woods toward the ridge. It gains the peak's south ridge and follows it northeast, staying on the ridge's east side to get round minor gendarmes, levels out around fifty-three hundred feet, crosses to the west side around fifty-eight hundred, then climbs steep heather and scree working around cliff bands. The technical ground starts at a notch beside a subsidiary point, reached across a boulder field — the notch is the first place the ridge is blocked by a rock step you cannot walk around, and above it the rock turns loose and pebbly for the scramble to the summit ridge. Negative markers: if you are on obvious maintained tread descending toward a turquoise, silty lake, you took the main trail at Virgin Lake and are heading away from the peak; if you are roped up on a glacier, you are on the alternative line rather than this one."
+     },
+     {
+      "name": "Columbia Glacier from the Blanca Lake basin",
+      "notes": "The alternative line onto the upper mountain, and several parties pair it with the ridge path — one for the way up, one for the way down. From Virgin Lake, take the main tread down into the basin, cross or skirt the lake's south shore on logs and boulders (poles help), then work up the boulder field and heather slopes above the north shore to the glacier toe. Stay on the glacier's east side; the west-side ice is noticeably steeper.",
+      "season": "July to October. Best when the glacier is snow-covered enough to bridge but firm enough to travel; midday summer slush makes it slow and sliding.",
+      "hazards": [
+       "Crevasses on the Columbia Glacier — low-angle but real, especially where snow is soft",
+       "Soft, sliding midday slush in summer",
+       "Wading or log-crossing the lake outlet stream",
+       "Loose, crumbly rock on the lateral moraine and at the glacier exit",
+       "Camping is banned within half a mile of the big lake, so plan the overnight around Virgin Lake"
+      ],
+      "whyThisWay": "When the glacier is snow-covered and firm enough to travel, often as the other half of a loop with the ridge path; early season it is the safer choice when the ridge is snowy.",
+      "baseFinding": "The base of the rock is the glacier's exit, and it is a specific and short one: about fifty feet of ledgy, somewhat loose third-class ground taking you off the ice onto rock, after which you traverse right toward the peak's southwest side and join the ridge line higher up. The test is the exit itself — a short ledgy step, not a long climb; if you are looking at hundreds of feet of rock rising straight off the ice, you are at the wrong point on the glacier's edge. Once on rock, the pebbly, loose 'kitty litter' ground and two narrow catwalks leading toward the summit block confirm you are on the standard line. Negative marker: if you are still gaining height on ice with cliffs above you and the summit off to the side, you have gone too far up the glacier past the exit."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Blanca Lake Trail to Virgin Lake, then the south-ridge climbers' path",
+      "notes": "From the Blanca Lake trailhead at the end of the North Fork road, follow the lake trail north into the wilderness. It climbs immediately in a long series of roughly thirty switchbacks, gaining most of the day's easy elevation over the first three miles to a ridge crest — muddy, rooty and icy in wet or early-season conditions. From the ridge the trail runs on through meadows to Virgin Lake, the trail's high point before it drops about six hundred feet to the big lake, and a good overnight camp and the last easy reliable water before the off-trail climbing. This is where the single most common navigation error happens.",
+      "season": "July to October. Early season adds snow on the ridge and makes the glacier variant the safer of the two.",
+      "hazards": [
+       "The unsigned turnoff at Virgin Lake is the commonest error on this peak",
+       "Route-finding on the faint ridge path, which is easy to lose in brush",
+       "Loose, crumbly rock on the summit block with real exposure",
+       "Dense blueberry brush and heather on the ridge, worse late in the season",
+       "A long single push with a likely after-dark return unless camped at the lake"
+      ],
+      "primary": true,
+      "baseFinding": "At Virgin Lake, do not continue downhill on the main tread — that goes to the big turquoise lake below and away from the peak. Instead pick up the faint, unsigned climbers' path leaving the lake into the woods toward the ridge. It gains the peak's south ridge and follows it northeast, staying on the ridge's east side to get round minor gendarmes, levels out around fifty-three hundred feet, crosses to the west side around fifty-eight hundred, then climbs steep heather and scree working around cliff bands. The technical ground starts at a notch beside a subsidiary point, reached across a boulder field — the notch is the first place the ridge is blocked by a rock step you cannot walk around, and above it the rock turns loose and pebbly for the scramble to the summit ridge. Negative markers: if you are on obvious maintained tread descending toward a turquoise, silty lake, you took the main trail at Virgin Lake and are heading away from the peak; if you are roped up on a glacier, you are on the alternative line rather than this one."
+     },
+     {
+      "name": "Columbia Glacier from the Blanca Lake basin",
+      "notes": "The alternative line onto the upper mountain, and several parties pair it with the ridge path — one for the way up, one for the way down. From Virgin Lake, take the main tread down into the basin, cross or skirt the lake's south shore on logs and boulders (poles help), then work up the boulder field and heather slopes above the north shore to the glacier toe. Stay on the glacier's east side; the west-side ice is noticeably steeper.",
+      "season": "July to October. Best when the glacier is snow-covered enough to bridge but firm enough to travel; midday summer slush makes it slow and sliding.",
+      "hazards": [
+       "Crevasses on the Columbia Glacier — low-angle but real, especially where snow is soft",
+       "Soft, sliding midday slush in summer",
+       "Wading or log-crossing the lake outlet stream",
+       "Loose, crumbly rock on the lateral moraine and at the glacier exit",
+       "Camping is banned within half a mile of the big lake, so plan the overnight around Virgin Lake"
+      ],
+      "whyThisWay": "When the glacier is snow-covered and firm enough to travel, often as the other half of a loop with the ridge path; early season it is the safer choice when the ridge is snowy.",
+      "baseFinding": "The base of the rock is the glacier's exit, and it is a specific and short one: about fifty feet of ledgy, somewhat loose third-class ground taking you off the ice onto rock, after which you traverse right toward the peak's southwest side and join the ridge line higher up. The test is the exit itself — a short ledgy step, not a long climb; if you are looking at hundreds of feet of rock rising straight off the ice, you are at the wrong point on the glacier's edge. Once on rock, the pebbly, loose 'kitty litter' ground and two narrow catwalks leading toward the summit block confirm you are on the standard line. Negative marker: if you are still gaining height on ice with cliffs above you and the summit off to the side, you have gone too far up the glacier past the exit.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_classic_route_3",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Tatoosh Creek, the timber band and the Lane-Denman saddle",
+      "notes": "Start from the Reflection Lakes pullout on Stevens Canyon Road, open roughly late May through mid-October, or from Narada Falls when the road is gated — from Narada Falls a short steep climb of about 200 ft through open timber gains the road.\n\nWalk the road roughly half a mile to where it bends sharply and begins heading east. Leave the pavement there and drop south through sparse open forest to Tatoosh Creek at about 4,500 ft, losing a couple of hundred feet. Cross the creek — a rock-hop most of the season, more involved at peak snowmelt — and angle up a broad talus slope of about 250 vertical feet.\n\nAt the top of the talus, continue up through trees staying right of a short cliff band. Roughly 700 ft above the creek, near 5,200 ft, you break out of the trees onto open slopes and continue to the broad Lane-Denman saddle at about 5,440 ft.\n\nFrom the saddle, turn right and climb moderate open ground to the gully weakness in the southeast face. Follow it up, trending left near the top for a final short scramble to the summit. Round trip is a bit over 3 miles with roughly 1,400-1,500 ft of gain, and no water past Tatoosh Creek.",
+      "season": "Roughly Jul-Sep",
+      "hazards": [
+       "Cliffing out in the brushy timber band if the line drifts left of the cliff band",
+       "Loose rock and rockfall in the narrow summit gully, especially with parties above",
+       "Exposed fourth-class moves just below the true summit",
+       "Tatoosh Creek can be difficult during high spring runoff",
+       "Afternoon thunderstorms are common over this range in summer",
+       "Inconsistent glissade conditions in the gully once it melts out"
+      ],
+      "baseFinding": "This route is on the other side of the mountain from the three couloirs, and the mistake it invites is walking into the north-face basin with the ice climbers. The single clearest separator is Tatoosh Creek: the couloir routes stay low in the basin. This route crosses the creek and climbs the other side.\n\nThe sequence, each item a check, in order:\n1. Off the road at the 90-degree bend, south, down to Tatoosh Creek at about 4,500 ft. Cross it.\n2. Up a talus slope of about 250 vertical feet.\n3. Into trees, staying right of a short cliff band. This is the one place on the route where an error commits you to bad ground — the timber is brushy and drifting left cliffs you out. If you find yourself under rock in the trees, traverse back right before gaining more height.\n4. Break out of the trees about 700 ft above the creek, near 5,200 ft.\n5. Arrive at the broad Lane-Denman Saddle at about 5,440 ft.\n\nThe saddle test is a count of peaks: you should have high ground on both sides of you — Lane on one hand, Denman on the other. A col with only one peak above it is not this saddle.\n\nFrom the saddle, turn right — west. Denman is the other way, and it is an easy mistake in cloud because both directions climb.\n\nThe base of the climbing is the obvious gully weakness in the southeast face, and it is the feature the route is named for. The confirmation inside it is an object: a sturdy tree roughly 200 ft up the climbing, which is the main anchor and the rappel point. Reaching a good tree in the gully means you are in the right gully.\n\nLast: trend left near the top for the final short scramble. Plentiful holds, minimal exposure — if it feels serious, you have drifted out of the gully onto the face."
+     },
+     {
+      "name": "Down from Denman Peak (Tatoosh traverse)",
+      "notes": "The traverse starts at the Snow Lake trailhead, heads west over Unicorn, Boundary, Foss, Castle and Pinnacle, then continues along the crest to Denman, whose final approach uses a couloir.\n\nFrom Denman, go back down into the saddle and climb a steep couloir made of small gullies to Lane. Climb one gully at a time so the party below is protected from loose rock.\n\nThis skips the Tatoosh Creek crossing and the timber band. Afterward the ridge continues to Wahpenayo, then bushy ground to Chutla and Eagle, with a trail finish.",
+      "hazards": [
+       "Rockfall onto the party below in the couloir",
+       "Steep small gullies",
+       "Dry crest"
+      ],
+      "whyThisWay": "Take it when Lane is part of the crest traverse and you are arriving from Denman, not via Tatoosh Creek."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Tatoosh Creek, the timber band and the Lane-Denman saddle",
+      "notes": "Start from the Reflection Lakes pullout on Stevens Canyon Road, open roughly late May through mid-October, or from Narada Falls when the road is gated — from Narada Falls a short steep climb of about 200 ft through open timber gains the road.\n\nWalk the road roughly half a mile to where it bends sharply and begins heading east. Leave the pavement there and drop south through sparse open forest to Tatoosh Creek at about 4,500 ft, losing a couple of hundred feet. Cross the creek — a rock-hop most of the season, more involved at peak snowmelt — and angle up a broad talus slope of about 250 vertical feet.\n\nAt the top of the talus, continue up through trees staying right of a short cliff band. Roughly 700 ft above the creek, near 5,200 ft, you break out of the trees onto open slopes and continue to the broad Lane-Denman saddle at about 5,440 ft.\n\nFrom the saddle, turn right and climb moderate open ground to the gully weakness in the southeast face. Follow it up, trending left near the top for a final short scramble to the summit. Round trip is a bit over 3 miles with roughly 1,400-1,500 ft of gain, and no water past Tatoosh Creek.",
+      "season": "Roughly Jul-Sep",
+      "hazards": [
+       "Cliffing out in the brushy timber band if the line drifts left of the cliff band",
+       "Loose rock and rockfall in the narrow summit gully, especially with parties above",
+       "Exposed fourth-class moves just below the true summit",
+       "Tatoosh Creek can be difficult during high spring runoff",
+       "Afternoon thunderstorms are common over this range in summer",
+       "Inconsistent glissade conditions in the gully once it melts out"
+      ],
+      "baseFinding": "This route is on the other side of the mountain from the three couloirs, and the mistake it invites is walking into the north-face basin with the ice climbers. The single clearest separator is Tatoosh Creek: the couloir routes stay low in the basin. This route crosses the creek and climbs the other side.\n\nThe sequence, each item a check, in order:\n1. Off the road at the 90-degree bend, south, down to Tatoosh Creek at about 4,500 ft. Cross it.\n2. Up a talus slope of about 250 vertical feet.\n3. Into trees, staying right of a short cliff band. This is the one place on the route where an error commits you to bad ground — the timber is brushy and drifting left cliffs you out. If you find yourself under rock in the trees, traverse back right before gaining more height.\n4. Break out of the trees about 700 ft above the creek, near 5,200 ft.\n5. Arrive at the broad Lane-Denman Saddle at about 5,440 ft.\n\nThe saddle test is a count of peaks: you should have high ground on both sides of you — Lane on one hand, Denman on the other. A col with only one peak above it is not this saddle.\n\nFrom the saddle, turn right — west. Denman is the other way, and it is an easy mistake in cloud because both directions climb.\n\nThe base of the climbing is the obvious gully weakness in the southeast face, and it is the feature the route is named for. The confirmation inside it is an object: a sturdy tree roughly 200 ft up the climbing, which is the main anchor and the rappel point. Reaching a good tree in the gully means you are in the right gully.\n\nLast: trend left near the top for the final short scramble. Plentiful holds, minimal exposure — if it feels serious, you have drifted out of the gully onto the face."
+     },
+     {
+      "name": "Down from Denman Peak (Tatoosh traverse)",
+      "notes": "The traverse starts at the Snow Lake trailhead, heads west over Unicorn, Boundary, Foss, Castle and Pinnacle, then continues along the crest to Denman, whose final approach uses a couloir.\n\nFrom Denman, go back down into the saddle and climb a steep couloir made of small gullies to Lane. Climb one gully at a time so the party below is protected from loose rock.\n\nThis skips the Tatoosh Creek crossing and the timber band. Afterward the ridge continues to Wahpenayo, then bushy ground to Chutla and Eagle, with a trail finish.",
+      "hazards": [
+       "Rockfall onto the party below in the couloir",
+       "Steep small gullies",
+       "Dry crest"
+      ],
+      "whyThisWay": "Take it when Lane is part of the crest traverse and you are arriving from Denman, not via Tatoosh Creek.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Snow Lake Trailhead (Stevens Canyon Road)",
+        "trailheadLat": 46.7678,
+        "trailheadLng": -121.7076
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_north_face_3",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Blue Lake Trail and the Concord-Lexington gully",
+      "hours": "1.5-2",
+      "notes": "Start at the Blue Lake Trailhead (~5,400 ft) on SR-20 just under a mile west of Washington Pass. Follow the maintained Blue Lake Trail until the terrain opens up — around a mile and a half to two miles — and pick up the well-established climbers' path branching left at a large cairn.\n\nFrom there, leave the line most parties take toward the Liberty Bell-Concord notch and work up into the next gully south, the one that separates Lexington Tower from Concord Tower. As you gain height in that gully a decent boot path shows up along its left side; use it. It brings you to the Concord-Lexington col.\n\nCarry water from the trailhead. Snowmelt trickles low in the basin dry up by mid-summer.",
+      "season": "Jul-Sep",
+      "hazards": [
+       "loose rock in the Concord-Lexington gully",
+       "lingering firm snow or névé in the upper gully into early summer — axe or traction useful",
+       "the descent uses slung horns rather than fixed anchors, so carry spare webbing"
+      ],
+      "primary": true,
+      "baseFinding": "The route does not start from the high point of the col. From the crest, move slightly west and drop a couple of feet: the first pitch begins at an obvious slanting, right-leaning crack in the Lexington side of the notch, and the 5.7 crux is the very first thing you climb — awkward moves straight off the ground. Follow the leaning crack for about 15 to 20 feet and it eases into stemming up a chimney at around 5.6. If your first moves are easy you are probably on the Concord wall opposite, which is the South Face of Concord and starts by walking gravelly ledges rather than pulling on a crack. A hard start on a right-leaning crack, just below and west of the col, is the confirmation."
+     },
+     {
+      "name": "Early-season snow to the Concord-Lexington col",
+      "hours": "1.5-2",
+      "notes": "Same approach, but the upper gully to the col commonly holds firm snow into early summer, which buries the boot path along its left side and turns the last stretch into a snow climb. Carry an axe, and crampons if it is refrozen.\n\nSR-20 is gated across Washington Pass through the winter — typically closing in late November or early December and reopening between mid-April and early May — so there is no drive-up access until the highway reopens.",
+      "season": "Highway opening through late Jun",
+      "hazards": [
+       "firm snow in the gully below the col",
+       "moat where snow meets the Lexington wall",
+       "SR-20 closed in winter — no vehicle access until reopening"
+      ],
+      "whyThisWay": "Early season, from when the highway opens until late June, while the gully to the col still holds firm snow that buries the boot path; bring an axe, and crampons if it is refrozen.",
+      "baseFinding": "With snow in the col the slanting crack that starts the route can be partly buried, and the couple of feet of drop west from the high point may instead be a step down into a moat. The feature to hold onto is that the start is on the Lexington side, slightly west of and just below the crest, at a right-leaning crack, and the hardest climbing of the first pitch is immediately off the deck. If snow has filled the crack's base, expect to start higher up it than the summer start and to be dealing with wet rock for the first body length."
+     },
+     {
+      "name": "Over Concord Tower to Lexington (link-up)",
+      "notes": "This is the third tower of a one-day chain: Liberty Bell first, then Concord, both reached from the Blue Lake trailhead and the climbers' path to the notch. Packs can be left at the base of the last tower.\n\nFrom the top of Concord, rappel into the next notch to the east, then follow the ridge crest to the summit of Lexington. The last pitch is mostly easy ridge scrambling. The link adds route-finding in the notches and a couple of rappels.\n\nThe plan differs from approaching Lexington directly: you come down by scrambling the ridge to the top of the second pitch, then rappel the route twice to the packs at the base, and walk the approach trail back to the highway. Early starts on a weekday avoid waits at the rappels.",
+      "season": "Midsummer–early fall",
+      "hazards": [
+       "Rappel into the notch between towers",
+       "Route-finding along the ridge crest",
+       "Queues at the rappels on weekends"
+      ],
+      "whyThisWay": "Choose it when you have already climbed Concord and want the third tower without hiking back to the base."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Blue Lake Trail and the Concord-Lexington gully",
+      "hours": "1.5-2",
+      "notes": "Start at the Blue Lake Trailhead (~5,400 ft) on SR-20 just under a mile west of Washington Pass. Follow the maintained Blue Lake Trail until the terrain opens up — around a mile and a half to two miles — and pick up the well-established climbers' path branching left at a large cairn.\n\nFrom there, leave the line most parties take toward the Liberty Bell-Concord notch and work up into the next gully south, the one that separates Lexington Tower from Concord Tower. As you gain height in that gully a decent boot path shows up along its left side; use it. It brings you to the Concord-Lexington col.\n\nCarry water from the trailhead. Snowmelt trickles low in the basin dry up by mid-summer.",
+      "season": "Jul-Sep",
+      "hazards": [
+       "loose rock in the Concord-Lexington gully",
+       "lingering firm snow or névé in the upper gully into early summer — axe or traction useful",
+       "the descent uses slung horns rather than fixed anchors, so carry spare webbing"
+      ],
+      "primary": true,
+      "baseFinding": "The route does not start from the high point of the col. From the crest, move slightly west and drop a couple of feet: the first pitch begins at an obvious slanting, right-leaning crack in the Lexington side of the notch, and the 5.7 crux is the very first thing you climb — awkward moves straight off the ground. Follow the leaning crack for about 15 to 20 feet and it eases into stemming up a chimney at around 5.6. If your first moves are easy you are probably on the Concord wall opposite, which is the South Face of Concord and starts by walking gravelly ledges rather than pulling on a crack. A hard start on a right-leaning crack, just below and west of the col, is the confirmation."
+     },
+     {
+      "name": "Early-season snow to the Concord-Lexington col",
+      "hours": "1.5-2",
+      "notes": "Same approach, but the upper gully to the col commonly holds firm snow into early summer, which buries the boot path along its left side and turns the last stretch into a snow climb. Carry an axe, and crampons if it is refrozen.\n\nSR-20 is gated across Washington Pass through the winter — typically closing in late November or early December and reopening between mid-April and early May — so there is no drive-up access until the highway reopens.",
+      "season": "Highway opening through late Jun",
+      "hazards": [
+       "firm snow in the gully below the col",
+       "moat where snow meets the Lexington wall",
+       "SR-20 closed in winter — no vehicle access until reopening"
+      ],
+      "whyThisWay": "Early season, from when the highway opens until late June, while the gully to the col still holds firm snow that buries the boot path; bring an axe, and crampons if it is refrozen.",
+      "baseFinding": "With snow in the col the slanting crack that starts the route can be partly buried, and the couple of feet of drop west from the high point may instead be a step down into a moat. The feature to hold onto is that the start is on the Lexington side, slightly west of and just below the crest, at a right-leaning crack, and the hardest climbing of the first pitch is immediately off the deck. If snow has filled the crack's base, expect to start higher up it than the summer start and to be dealing with wet rock for the first body length.",
+      "sameStart": true
+     },
+     {
+      "name": "Over Concord Tower to Lexington (link-up)",
+      "notes": "This is the third tower of a one-day chain: Liberty Bell first, then Concord, both reached from the Blue Lake trailhead and the climbers' path to the notch. Packs can be left at the base of the last tower.\n\nFrom the top of Concord, rappel into the next notch to the east, then follow the ridge crest to the summit of Lexington. The last pitch is mostly easy ridge scrambling. The link adds route-finding in the notches and a couple of rappels.\n\nThe plan differs from approaching Lexington directly: you come down by scrambling the ridge to the top of the second pitch, then rappel the route twice to the packs at the base, and walk the approach trail back to the highway. Early starts on a weekday avoid waits at the rappels.",
+      "season": "Midsummer–early fall",
+      "hazards": [
+       "Rappel into the notch between towers",
+       "Route-finding along the ridge crest",
+       "Queues at the rappels on weekends"
+      ],
+      "whyThisWay": "Choose it when you have already climbed Concord and want the third tower without hiking back to the base.",
+      "viaRouteId": "wa_concord_tower_north_face"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_liberty_bell_beckey_route",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Blue Lake Trail to the Liberty Bell-Concord notch",
+      "hours": "1.5-2.5",
+      "notes": "Park at the Blue Lake Trailhead on the south side of SR-20, roughly 1 mile west of Washington Pass, at about 5,400 ft. A Northwest Forest Pass or interagency pass is required and the lot is small enough that it fills on summer weekends.\n\nWalk the maintained Blue Lake Trail for about 1.7 miles. The turnoff is a signed junction — the sign points straight on for Blue Lake and left for Liberty Bell Trail #727, Climbing Access — and it sits just past a small stream in a meadow, with a large cairn beside it. That stream is the last water you can count on.\n\nTrail #727 climbs hard through granite slabs, talus and heather benches toward the gully that drains the notch between Liberty Bell and Concord Tower. In the gully itself the loose ground is least bad if you keep to climber's left for the lower two thirds, then cross and hug climber's right for the rest. Where the boot path forks a couple of hundred feet below the notch, take the left branch; the right branch leads on toward Lexington and Concord's south side.",
+      "distMi": 2,
+      "gainFt": 2100,
+      "season": "Jul-Sep (dry)",
+      "hazards": [
+       "loose rock and party-induced rockfall in the notch gully — helmets on before entering, and avoid stacking up under other parties",
+       "steep 3rd-class steps on the climbers' path when wet",
+       "trailhead lot fills early on summer weekends; roadside parking on SR-20 is limited"
+      ],
+      "primary": true,
+      "baseFinding": "Do not start climbing from the notch itself. The first pitch begins from a tree standing roughly 30 feet below the crest of the Liberty Bell-Concord notch, on the Liberty Bell (north) side. From that tree a small ledge runs left; walk it and it delivers you to the foot of a blocky chimney, and that chimney is pitch one. If you are stood on the low point of the notch looking for a crack going straight up, you are too high and too far right — drop back down to the tree. Concord Tower's North Face starts from the top of the same notch, on the opposite (south) wall, so two parties can be at the same notch climbing in opposite directions; check which wall you are facing before you rack up."
+     },
+     {
+      "name": "Early-season snow gully to the notch",
+      "hours": "1.5-2.5",
+      "notes": "The same line as the summer approach, but the upper gully below the Liberty Bell-Concord notch commonly holds snow into late June and the boot path through the slabs and heather may be buried lower down. Parties carry an ice axe, and crampons if the snow has refrozen overnight.\n\nSR-20 over Washington and Rainy Passes is gated every winter — it typically closes in late November or early December and reopens somewhere between mid-April and early May, with the exact dates set by snowpack and avalanche conditions rather than a calendar. Until the gate opens there is no drive-up access to the Blue Lake Trailhead at all.",
+      "season": "Highway opening (typically mid-late Apr or early May) through late Jun",
+      "hazards": [
+       "firm or refrozen snow in the gully — a slip runs a long way over rock",
+       "moat at the transition from snow to rock at the base of the first pitch",
+       "wet-loose and cornice debris in the gully during spring melt",
+       "SR-20 gated in winter — no vehicle access to the trailhead until the highway reopens"
+      ],
+      "whyThisWay": "Spring to late June after the highway opens, when the approach gully is still full of snow and the boot path is buried; carry an ice axe and crampons for the icy morning snow.",
+      "baseFinding": "Snow changes what the last hundred metres looks like. With the gully filled, the notch reads as a clean snow finish rather than a scree saddle, and the tree that marks the Beckey start — about 30 feet below the crest on the Liberty Bell side, with a small ledge running left to the blocky chimney — can be partly buried or standing above a moat. If you top out onto the notch crest and find no tree, you have gone above the start; downclimb the last stretch on the Liberty Bell side and look for it. Expect a moat where snow pulls away from the rock at the base of the chimney."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Blue Lake Trail to the Liberty Bell-Concord notch",
+      "hours": "1.5-2.5",
+      "notes": "Park at the Blue Lake Trailhead on the south side of SR-20, roughly 1 mile west of Washington Pass, at about 5,400 ft. A Northwest Forest Pass or interagency pass is required and the lot is small enough that it fills on summer weekends.\n\nWalk the maintained Blue Lake Trail for about 1.7 miles. The turnoff is a signed junction — the sign points straight on for Blue Lake and left for Liberty Bell Trail #727, Climbing Access — and it sits just past a small stream in a meadow, with a large cairn beside it. That stream is the last water you can count on.\n\nTrail #727 climbs hard through granite slabs, talus and heather benches toward the gully that drains the notch between Liberty Bell and Concord Tower. In the gully itself the loose ground is least bad if you keep to climber's left for the lower two thirds, then cross and hug climber's right for the rest. Where the boot path forks a couple of hundred feet below the notch, take the left branch; the right branch leads on toward Lexington and Concord's south side.",
+      "distMi": 2,
+      "gainFt": 2100,
+      "season": "Jul-Sep (dry)",
+      "hazards": [
+       "loose rock and party-induced rockfall in the notch gully — helmets on before entering, and avoid stacking up under other parties",
+       "steep 3rd-class steps on the climbers' path when wet",
+       "trailhead lot fills early on summer weekends; roadside parking on SR-20 is limited"
+      ],
+      "primary": true,
+      "baseFinding": "Do not start climbing from the notch itself. The first pitch begins from a tree standing roughly 30 feet below the crest of the Liberty Bell-Concord notch, on the Liberty Bell (north) side. From that tree a small ledge runs left; walk it and it delivers you to the foot of a blocky chimney, and that chimney is pitch one. If you are stood on the low point of the notch looking for a crack going straight up, you are too high and too far right — drop back down to the tree. Concord Tower's North Face starts from the top of the same notch, on the opposite (south) wall, so two parties can be at the same notch climbing in opposite directions; check which wall you are facing before you rack up."
+     },
+     {
+      "name": "Early-season snow gully to the notch",
+      "hours": "1.5-2.5",
+      "notes": "The same line as the summer approach, but the upper gully below the Liberty Bell-Concord notch commonly holds snow into late June and the boot path through the slabs and heather may be buried lower down. Parties carry an ice axe, and crampons if the snow has refrozen overnight.\n\nSR-20 over Washington and Rainy Passes is gated every winter — it typically closes in late November or early December and reopens somewhere between mid-April and early May, with the exact dates set by snowpack and avalanche conditions rather than a calendar. Until the gate opens there is no drive-up access to the Blue Lake Trailhead at all.",
+      "season": "Highway opening (typically mid-late Apr or early May) through late Jun",
+      "hazards": [
+       "firm or refrozen snow in the gully — a slip runs a long way over rock",
+       "moat at the transition from snow to rock at the base of the first pitch",
+       "wet-loose and cornice debris in the gully during spring melt",
+       "SR-20 gated in winter — no vehicle access to the trailhead until the highway reopens"
+      ],
+      "whyThisWay": "Spring to late June after the highway opens, when the approach gully is still full of snow and the boot path is buried; carry an ice axe and crampons for the icy morning snow.",
+      "baseFinding": "Snow changes what the last hundred metres looks like. With the gully filled, the notch reads as a clean snow finish rather than a scree saddle, and the tree that marks the Beckey start — about 30 feet below the crest on the Liberty Bell side, with a small ledge running left to the blocky chimney — can be partly buried or standing above a moat. If you top out onto the notch crest and find no tree, you have gone above the start; downclimb the last stretch on the Liberty Bell side and look for it. Expect a moat where snow pulls away from the rock at the base of the chimney.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_liberty_crack",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "East Face from the SR-20 hairpin pullout",
+      "hours": "0.5-1",
+      "notes": "This route is on the east side of the mountain and is not approached from the Blue Lake Trailhead. Drive to the hairpin turn on SR-20 a short way east of Washington Pass and park in the turnout there.\n\nWalk back along the road toward the pass until you see the small pond on the south side of the highway. The boot path starts at the pond's east end and goes north into the timber; it is cairned, but the cairns are easy to lose in the dark on a pre-dawn start, so scout the first few minutes in daylight the evening before if you can.\n\nThe path climbs steeply through forest and then breaks out onto the talus directly under the East Face. Reported times run from about half an hour to an hour of steep walking. There is no water on this approach — carry it from the car.\n\nOne consequence worth planning for: if you continue to the true summit and take the standard notch descent, you come down on the west side of the mountain and will need a shuttle or a road walk back to the hairpin. Some parties instead rappel the East Face to return directly to their packs.",
+      "season": "Jul-Sep (dry talus)",
+      "hazards": [
+       "loose talus and boulders at the base of the wall",
+       "cairned forest path is genuinely hard to follow before dawn",
+       "no water between the car and the wall",
+       "rockfall from parties on the East Face routes above"
+      ],
+      "primary": true,
+      "baseFinding": "From the talus, Liberty Crack is the obvious continuous vertical crack that passes to the right of the huge roof high on the wall — the roof is the Lithuanian Lip, and it is the single feature that identifies the line even in flat light. Do not scramble straight up beneath it. The standard entry traverses in from the left for roughly 40 feet on third- and fourth-class ledges to reach the ledges directly under the true first-pitch crack; there is also a fourth-class alternative that goes up the right-hand side of the block at the base. Parties that head straight up the fall line from the talus end up on the neighbouring East Face lines rather than on Liberty Crack — the East Face here holds a whole cluster of routes within a few rope lengths of each other, so pick the line by the roof above you, not by whichever crack is nearest."
+     },
+     {
+      "name": "Early-season snow and moat at the East Face base",
+      "hours": "0.5-1",
+      "notes": "Same trailhead and same cairned path from the pond's east end, but early in the season the talus under the wall is buried in snow that firms up hard overnight. Parties have reported chipping steps in icy snow to reach the rock, and finding the snow lying steeply enough that a slip would carry you a long way down the slope.\n\nCarry an axe and traction, and expect to be in boots for the walk in even when the wall itself is dry.",
+      "season": "Late spring / early summer after the highway opens, while snow still covers the talus",
+      "hazards": [
+       "deep moat between snow and rock at the base of the wall",
+       "hard refrozen snow over talus — a slip runs out badly",
+       "SR-20 is gated all winter, so this window only opens once the highway reopens (typically mid-late April to early May)"
+      ],
+      "whyThisWay": "Late spring and early summer, once the highway is open but snow still buries the talus under the wall; the snow firms up icy overnight, so bring an axe and traction.",
+      "baseFinding": "The identifier is still the big roof — Liberty Crack is the continuous crack running past the right side of the Lithuanian Lip. What changes is the last few metres: a deep moat opens where the snow pulls away from the base of the wall, and getting from snow into the rock can mean a committing step across or a short stemming move down and back up out of the gap. Scout along the base rather than dropping into the first moat you meet; parties have found the moat mellowing out within about thirty feet of where they first reached it."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "East Face from the SR-20 hairpin pullout",
+      "hours": "0.5-1",
+      "notes": "This route is on the east side of the mountain and is not approached from the Blue Lake Trailhead. Drive to the hairpin turn on SR-20 a short way east of Washington Pass and park in the turnout there.\n\nWalk back along the road toward the pass until you see the small pond on the south side of the highway. The boot path starts at the pond's east end and goes north into the timber; it is cairned, but the cairns are easy to lose in the dark on a pre-dawn start, so scout the first few minutes in daylight the evening before if you can.\n\nThe path climbs steeply through forest and then breaks out onto the talus directly under the East Face. Reported times run from about half an hour to an hour of steep walking. There is no water on this approach — carry it from the car.\n\nOne consequence worth planning for: if you continue to the true summit and take the standard notch descent, you come down on the west side of the mountain and will need a shuttle or a road walk back to the hairpin. Some parties instead rappel the East Face to return directly to their packs.",
+      "season": "Jul-Sep (dry talus)",
+      "hazards": [
+       "loose talus and boulders at the base of the wall",
+       "cairned forest path is genuinely hard to follow before dawn",
+       "no water between the car and the wall",
+       "rockfall from parties on the East Face routes above"
+      ],
+      "primary": true,
+      "baseFinding": "From the talus, Liberty Crack is the obvious continuous vertical crack that passes to the right of the huge roof high on the wall — the roof is the Lithuanian Lip, and it is the single feature that identifies the line even in flat light. Do not scramble straight up beneath it. The standard entry traverses in from the left for roughly 40 feet on third- and fourth-class ledges to reach the ledges directly under the true first-pitch crack; there is also a fourth-class alternative that goes up the right-hand side of the block at the base. Parties that head straight up the fall line from the talus end up on the neighbouring East Face lines rather than on Liberty Crack — the East Face here holds a whole cluster of routes within a few rope lengths of each other, so pick the line by the roof above you, not by whichever crack is nearest."
+     },
+     {
+      "name": "Early-season snow and moat at the East Face base",
+      "hours": "0.5-1",
+      "notes": "Same trailhead and same cairned path from the pond's east end, but early in the season the talus under the wall is buried in snow that firms up hard overnight. Parties have reported chipping steps in icy snow to reach the rock, and finding the snow lying steeply enough that a slip would carry you a long way down the slope.\n\nCarry an axe and traction, and expect to be in boots for the walk in even when the wall itself is dry.",
+      "season": "Late spring / early summer after the highway opens, while snow still covers the talus",
+      "hazards": [
+       "deep moat between snow and rock at the base of the wall",
+       "hard refrozen snow over talus — a slip runs out badly",
+       "SR-20 is gated all winter, so this window only opens once the highway reopens (typically mid-late April to early May)"
+      ],
+      "whyThisWay": "Late spring and early summer, once the highway is open but snow still buries the talus under the wall; the snow firms up icy overnight, so bring an axe and traction.",
+      "baseFinding": "The identifier is still the big roof — Liberty Crack is the continuous crack running past the right side of the Lithuanian Lip. What changes is the last few metres: a deep moat opens where the snow pulls away from the base of the wall, and getting from snow into the rock can mean a committing step across or a short stemming move down and back up out of the gap. Scout along the base rather than dropping into the first moat you meet; parties have found the moat mellowing out within about thirty feet of where they first reached it.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_little_annapurna_south_slopes",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Aasgard Pass and the Core, snow-free",
+      "hours": "6-8",
+      "notes": "Stuart Lake / Colchuck Lake Trailhead at about 3,500 ft, Stuart Lake Trail #1599 for roughly 2.5 miles to the signed fork, then left/south on the Colchuck Lake Trail for another 1.8 miles to Colchuck Lake at 5,570 ft, around 4.3 miles in. That is the last easy, reliable water.\n\nSkirt the lake's south and east shore on a braided cairned path over talus and slab to the foot of Aasgard Pass, the obvious steep headwall at the lake's south end. The pass gains roughly 2,000 ft in under a mile on dirt switchbacks, loose scree and boulder-hopping. Cairns get knocked over and the path braids; there are cairns marking more than one line, so follow the most worn tread and keep climber's left of the cliff bands. Drifting climber's right toward the waterfall terrain on Colchuck Peak's flank is how people get cliffed out and killed here. Near the top the path passes a small waterfall and climbs steeply beside a much bigger one — missing the turn there puts you on vertical rock.\n\nTop out at about 7,800-7,841 ft, roughly 5.3 miles from the car. Cross the grey talus and glacial till of the upper Core past Tranquil Lake and Isolation Lake, then drop slightly into the meadow-and-tarn complex sometimes called the Brisingamen Lakelets.\n\nLate September brings the larches, and with them the year's heaviest crowds and permit competition. A day scramble needs no lottery permit; camping in the Core does.",
+      "distMi": 5.3,
+      "gainFt": 4300,
+      "season": "late Jul-early Oct",
+      "hazards": [
+       "Aasgard Pass: cliffed-out terrain climber's right near the waterfalls, with fatalities on record",
+       "Misleading and duplicated cairns on the pass and on the peak itself",
+       "Loose rock and rockfall from parties above, on the pass and on the final slopes",
+       "No water past the Colchuck Lake outlet",
+       "Full sun and thunderstorm exposure on open talus above the pass — no shelter anywhere in the Core"
+      ],
+      "primary": true,
+      "baseFinding": "There are two separate 'find it' problems on this route and the first one is the trail junction, not the mountain.\n\nNear the far end of the meadows, watch for an unsigned path forking right (west) toward Little Annapurna. It is a use-path, not tread. The unambiguous overshoot marker is downstream of it: if you cross a small stream and pass a sign for the toilet, you have gone too far and need to come back. That pair — stream then toilet sign — is the single most useful navigational fact on this route, because the junction itself has nothing to see.\n\nFrom the pass at Aasgard, Little Annapurna lies to the southeast and reads as a gently rolling hill rather than a peak, which is part of why people walk past the turn.\n\nThe second problem is the mountain itself, and the honest answer is that there is no single line. The 'route' is a scatter of well-worn boot paths over broad north-facing slabs and talus. Cairns are present, easy to lose, and mark more than one option. The working rule reported by everyone: take the path of least resistance up the peak's left (east) side, switchbacking and scrambling, nothing harder than low 3rd class, to the summit at 8,485 ft.\n\nIf you find yourself on anything that feels like real climbing, you have drifted off the line — this is a walk-up with hands occasionally on rock, and any steepening means come back left and lower."
+     },
+     {
+      "name": "Aasgard Pass and the Core with snow",
+      "notes": "The same line with snow on the pass and on the upper slopes. An ice axe is worth carrying, and sometimes crampons, even though the peak itself is a scramble — the exposure is on Aasgard, not on Little Annapurna.\n\nEarly-season snow on the pass firms overnight and turns punchy through the day, hiding ice underneath; there is also a creek running beneath the talus that snow bridges. The pass is avalanche terrain in shoulder season.\n\nDescending the pass in the afternoon on softened snow, with tired legs and other parties below, is the well-documented incident scenario here. Glissade only where there is a genuine clean chute with a safe runout — by mid to late summer the pass is bare talus and there is nothing to glissade.",
+      "season": "late Jun-mid Jul, and shoulder season either side",
+      "hazards": [
+       "Avalanche terrain on Aasgard Pass in shoulder season",
+       "Creek running beneath the talus under snow bridges on the pass",
+       "Punchy afternoon snow over hidden ice",
+       "Patchy snow-to-slab transitions on the summit slopes",
+       "Uncontrolled glissade descending the pass — the classic afternoon incident here"
+      ],
+      "whyThisWay": "Early summer and the shoulder seasons, when the pass still holds snow; same line, but bring an ice axe and crampons and take care descending the softened snow in the afternoon.",
+      "baseFinding": "With snow covering the Core, the unsigned right-hand fork toward Little Annapurna and the stream-then-toilet-sign overshoot marker are all buried or unreliable, so navigate by the lakes instead: from the top of Aasgard, travel between Isolation Lake and Tranquil Lake and then head south toward the broad rolling summit mass that sits southeast of the pass.\n\nOn the peak, snow simplifies the problem — the braided boot paths and contradictory cairns that make the summer scramble confusing are gone, and the broad north-facing slopes go directly. Keep to the left (east) side of the mountain and take the easiest angle available.\n\nWhat to watch for instead: the transition from snow to bare slab, which happens patchily on a north-facing slope in early summer and is where an unroped slip becomes a slide."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Aasgard Pass and the Core, snow-free",
+      "hours": "6-8",
+      "notes": "Stuart Lake / Colchuck Lake Trailhead at about 3,500 ft, Stuart Lake Trail #1599 for roughly 2.5 miles to the signed fork, then left/south on the Colchuck Lake Trail for another 1.8 miles to Colchuck Lake at 5,570 ft, around 4.3 miles in. That is the last easy, reliable water.\n\nSkirt the lake's south and east shore on a braided cairned path over talus and slab to the foot of Aasgard Pass, the obvious steep headwall at the lake's south end. The pass gains roughly 2,000 ft in under a mile on dirt switchbacks, loose scree and boulder-hopping. Cairns get knocked over and the path braids; there are cairns marking more than one line, so follow the most worn tread and keep climber's left of the cliff bands. Drifting climber's right toward the waterfall terrain on Colchuck Peak's flank is how people get cliffed out and killed here. Near the top the path passes a small waterfall and climbs steeply beside a much bigger one — missing the turn there puts you on vertical rock.\n\nTop out at about 7,800-7,841 ft, roughly 5.3 miles from the car. Cross the grey talus and glacial till of the upper Core past Tranquil Lake and Isolation Lake, then drop slightly into the meadow-and-tarn complex sometimes called the Brisingamen Lakelets.\n\nLate September brings the larches, and with them the year's heaviest crowds and permit competition. A day scramble needs no lottery permit; camping in the Core does.",
+      "distMi": 5.3,
+      "gainFt": 4300,
+      "season": "late Jul-early Oct",
+      "hazards": [
+       "Aasgard Pass: cliffed-out terrain climber's right near the waterfalls, with fatalities on record",
+       "Misleading and duplicated cairns on the pass and on the peak itself",
+       "Loose rock and rockfall from parties above, on the pass and on the final slopes",
+       "No water past the Colchuck Lake outlet",
+       "Full sun and thunderstorm exposure on open talus above the pass — no shelter anywhere in the Core"
+      ],
+      "primary": true,
+      "baseFinding": "There are two separate 'find it' problems on this route and the first one is the trail junction, not the mountain.\n\nNear the far end of the meadows, watch for an unsigned path forking right (west) toward Little Annapurna. It is a use-path, not tread. The unambiguous overshoot marker is downstream of it: if you cross a small stream and pass a sign for the toilet, you have gone too far and need to come back. That pair — stream then toilet sign — is the single most useful navigational fact on this route, because the junction itself has nothing to see.\n\nFrom the pass at Aasgard, Little Annapurna lies to the southeast and reads as a gently rolling hill rather than a peak, which is part of why people walk past the turn.\n\nThe second problem is the mountain itself, and the honest answer is that there is no single line. The 'route' is a scatter of well-worn boot paths over broad north-facing slabs and talus. Cairns are present, easy to lose, and mark more than one option. The working rule reported by everyone: take the path of least resistance up the peak's left (east) side, switchbacking and scrambling, nothing harder than low 3rd class, to the summit at 8,485 ft.\n\nIf you find yourself on anything that feels like real climbing, you have drifted off the line — this is a walk-up with hands occasionally on rock, and any steepening means come back left and lower."
+     },
+     {
+      "name": "Aasgard Pass and the Core with snow",
+      "notes": "The same line with snow on the pass and on the upper slopes. An ice axe is worth carrying, and sometimes crampons, even though the peak itself is a scramble — the exposure is on Aasgard, not on Little Annapurna.\n\nEarly-season snow on the pass firms overnight and turns punchy through the day, hiding ice underneath; there is also a creek running beneath the talus that snow bridges. The pass is avalanche terrain in shoulder season.\n\nDescending the pass in the afternoon on softened snow, with tired legs and other parties below, is the well-documented incident scenario here. Glissade only where there is a genuine clean chute with a safe runout — by mid to late summer the pass is bare talus and there is nothing to glissade.",
+      "season": "late Jun-mid Jul, and shoulder season either side",
+      "hazards": [
+       "Avalanche terrain on Aasgard Pass in shoulder season",
+       "Creek running beneath the talus under snow bridges on the pass",
+       "Punchy afternoon snow over hidden ice",
+       "Patchy snow-to-slab transitions on the summit slopes",
+       "Uncontrolled glissade descending the pass — the classic afternoon incident here"
+      ],
+      "whyThisWay": "Early summer and the shoulder seasons, when the pass still holds snow; same line, but bring an ice axe and crampons and take care descending the softened snow in the afternoon.",
+      "baseFinding": "With snow covering the Core, the unsigned right-hand fork toward Little Annapurna and the stream-then-toilet-sign overshoot marker are all buried or unreliable, so navigate by the lakes instead: from the top of Aasgard, travel between Isolation Lake and Tranquil Lake and then head south toward the broad rolling summit mass that sits southeast of the pass.\n\nOn the peak, snow simplifies the problem — the braided boot paths and contradictory cairns that make the summer scramble confusing are gone, and the broad north-facing slopes go directly. Keep to the left (east) side of the mountain and take the easiest angle available.\n\nWhat to watch for instead: the transition from snow to bare slab, which happens patchily on a north-facing slope in early summer and is where an unroped slip becomes a slide.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_eldorado_peak_east_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Eldorado Creek climbers' path to Inspiration Glacier high camp",
+      "hours": "5-7 to high camp, 3-5 more to the summit",
+      "notes": "Drive Cascade River Road from Marblemount roughly 20 miles to the Eldorado parking area at about 2,100 ft. The first ten miles are paved; the rest is gravel and washboard.\n\nThe path does not leave from the parking area. Walk back down the road about 90 feet and look for the log (historically a large single log, sometimes a clump of trees) spanning the Cascade River. The crossing shifts year to year and is slick when wet — a handline is worth carrying for a party that is not confident on a log. On the far bank walk perpendicular to the river roughly 100 feet to pick up the boot path.\n\nThe path climbs steeply and relentlessly through old-growth timber with no water, gaining about 1,500 ft before it breaks out into the boulder field. Follow cairns and flagging up the boulders, staying climber's right so you do not cross Eldorado Creek unnecessarily. The boulder field is universally described as the worst part of the trip, and worse on the way down with a heavy pack.\n\nAbove the boulders the ground eases into Eldorado Creek Basin (roughly 5,400-5,600 ft, about 3 miles and 3,300 ft from the car), a common first camp. To continue, climb onto the rocky ridge at about 6,100 ft and drop a few hundred feet on the far side into Roush Creek Basin (6,100-6,400 ft, running water). From Roush, broken talus and slabs lead onto the toe of the Eldorado Glacier; rope up here. Moderate glacier slopes lead to high camp on the Eldorado-Inspiration saddle around 7,500-7,800 ft.\n\nOvernight stays need a North Cascades National Park backcountry permit. Eldorado is a high-use cross-country zone; there is an advance lottery and reservations on Recreation.gov, but permits for the areas off Cascade River Road (Eldorado, Boston Basin, Cascade Pass) must be picked up in person at the Marblemount Wilderness Information Center.",
+      "distMi": 5.5,
+      "gainFt": 5500,
+      "season": "Jul-Sep, once the talus is bare",
+      "hazards": [
+       "Cascade River log crossing — slick when wet, position shifts year to year",
+       "Boulder field is the crux of the walk, worse descending under a heavy pack",
+       "Crevasses on the Eldorado and Inspiration Glaciers, worsening as the day warms",
+       "Featureless flat glacier — whiteout navigation to The Gap",
+       "Exposed summit knife-edge; crevasses on the ridge crest itself"
+      ],
+      "primary": true,
+      "baseFinding": "There is no rock start on this route — the climbing is the summit snow arete, and finding it means finding one gap on an otherwise featureless glacier.\n\nFrom high camp on the Eldorado-Inspiration saddle the Inspiration Glacier runs away nearly flat to the west. Cross it aiming for the obvious low gap in Eldorado's lower East Ridge, universally called 'The Gap'. Once you have stepped through the gap you are on the East Ridge; before that you are still on flat glacier.\n\nThe confirmation underfoot is that the ground stops being flat and becomes a defined crest, with glacier falling away on both sides rather than one. From the gap, go a short way further up onto the snow until a distinct ramp leads leftward/rightward onto the ridge crest proper — parties consistently report a gentle ramp reaching the base of the knife edge from its far right side. That ramp, and the point where the crest narrows so that both sides drop, is the base of the climbing.\n\nThe common error is stopping short: the flat Inspiration is genuinely disorienting in cloud, parties describe an hour of whiteout walking to reach the gap, and parties drift too low into crevassed glacier instead of holding the line to the low point on the skyline. Take and hold a bearing from camp. Later in the season the crest melts out and parties move onto the steeper snow slope to the right of the bare ridge, where crevasses open — early season the same crest can be broad enough to skin.\n\nStay roped on the ridge. It is not a rock ridge you have escaped the glacier onto; the line travels back onto glacier and crevasses exist on the crest itself."
+     },
+     {
+      "name": "Late-spring snow cover",
+      "notes": "In late spring the upper approach is continuous snow and the boulder field problem largely disappears, which is why many parties prefer this window. It does not make the whole approach snow: a late-May park report described the route as snow-free until just before Eldorado Basin was gained around 5,000 ft, with the boulder fields completely melted out — so expect a dry, steep forest climb first and snow only above.\n\nSki parties commonly carry ski boots and walk the forest section in approach or running shoes, switching over at snow line.\n\nThe trade is avalanche exposure. Large avalanches sweep parts of this route in winter and spring, and Cascade River Road itself can be buried by avalanche debris miles below the trailhead in a heavy year, adding road miles before you even start.",
+      "season": "late May-June",
+      "hazards": [
+       "Avalanche paths across the approach and the road in spring",
+       "Snow-bridged creek channels in the lower basins — parties have punched through",
+       "Road may be closed or buried well below the trailhead"
+      ],
+      "whyThisWay": "Late May and June, when snow covers the upper approach and the boulder field, and parties accept avalanche exposure for faster ground; ski parties also choose it for the descent.",
+      "baseFinding": "Same gap in the lower East Ridge, but early season it is broader and more forgiving: the ridge is wide, sometimes wide enough to skin, and the knife edge that defines the route later in the summer may not have formed yet. Do not treat a wide, easy crest as evidence you are in the wrong place — the landmark is still The Gap, the low point on the ridge skyline reached by crossing the flat Inspiration."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Eldorado Creek climbers' path to Inspiration Glacier high camp",
+      "hours": "5-7 to high camp, 3-5 more to the summit",
+      "notes": "Drive Cascade River Road from Marblemount roughly 20 miles to the Eldorado parking area at about 2,100 ft. The first ten miles are paved; the rest is gravel and washboard.\n\nThe path does not leave from the parking area. Walk back down the road about 90 feet and look for the log (historically a large single log, sometimes a clump of trees) spanning the Cascade River. The crossing shifts year to year and is slick when wet — a handline is worth carrying for a party that is not confident on a log. On the far bank walk perpendicular to the river roughly 100 feet to pick up the boot path.\n\nThe path climbs steeply and relentlessly through old-growth timber with no water, gaining about 1,500 ft before it breaks out into the boulder field. Follow cairns and flagging up the boulders, staying climber's right so you do not cross Eldorado Creek unnecessarily. The boulder field is universally described as the worst part of the trip, and worse on the way down with a heavy pack.\n\nAbove the boulders the ground eases into Eldorado Creek Basin (roughly 5,400-5,600 ft, about 3 miles and 3,300 ft from the car), a common first camp. To continue, climb onto the rocky ridge at about 6,100 ft and drop a few hundred feet on the far side into Roush Creek Basin (6,100-6,400 ft, running water). From Roush, broken talus and slabs lead onto the toe of the Eldorado Glacier; rope up here. Moderate glacier slopes lead to high camp on the Eldorado-Inspiration saddle around 7,500-7,800 ft.\n\nOvernight stays need a North Cascades National Park backcountry permit. Eldorado is a high-use cross-country zone; there is an advance lottery and reservations on Recreation.gov, but permits for the areas off Cascade River Road (Eldorado, Boston Basin, Cascade Pass) must be picked up in person at the Marblemount Wilderness Information Center.",
+      "distMi": 5.5,
+      "gainFt": 5500,
+      "season": "Jul-Sep, once the talus is bare",
+      "hazards": [
+       "Cascade River log crossing — slick when wet, position shifts year to year",
+       "Boulder field is the crux of the walk, worse descending under a heavy pack",
+       "Crevasses on the Eldorado and Inspiration Glaciers, worsening as the day warms",
+       "Featureless flat glacier — whiteout navigation to The Gap",
+       "Exposed summit knife-edge; crevasses on the ridge crest itself"
+      ],
+      "primary": true,
+      "baseFinding": "There is no rock start on this route — the climbing is the summit snow arete, and finding it means finding one gap on an otherwise featureless glacier.\n\nFrom high camp on the Eldorado-Inspiration saddle the Inspiration Glacier runs away nearly flat to the west. Cross it aiming for the obvious low gap in Eldorado's lower East Ridge, universally called 'The Gap'. Once you have stepped through the gap you are on the East Ridge; before that you are still on flat glacier.\n\nThe confirmation underfoot is that the ground stops being flat and becomes a defined crest, with glacier falling away on both sides rather than one. From the gap, go a short way further up onto the snow until a distinct ramp leads leftward/rightward onto the ridge crest proper — parties consistently report a gentle ramp reaching the base of the knife edge from its far right side. That ramp, and the point where the crest narrows so that both sides drop, is the base of the climbing.\n\nThe common error is stopping short: the flat Inspiration is genuinely disorienting in cloud, parties describe an hour of whiteout walking to reach the gap, and parties drift too low into crevassed glacier instead of holding the line to the low point on the skyline. Take and hold a bearing from camp. Later in the season the crest melts out and parties move onto the steeper snow slope to the right of the bare ridge, where crevasses open — early season the same crest can be broad enough to skin.\n\nStay roped on the ridge. It is not a rock ridge you have escaped the glacier onto; the line travels back onto glacier and crevasses exist on the crest itself."
+     },
+     {
+      "name": "Late-spring snow cover",
+      "notes": "In late spring the upper approach is continuous snow and the boulder field problem largely disappears, which is why many parties prefer this window. It does not make the whole approach snow: a late-May park report described the route as snow-free until just before Eldorado Basin was gained around 5,000 ft, with the boulder fields completely melted out — so expect a dry, steep forest climb first and snow only above.\n\nSki parties commonly carry ski boots and walk the forest section in approach or running shoes, switching over at snow line.\n\nThe trade is avalanche exposure. Large avalanches sweep parts of this route in winter and spring, and Cascade River Road itself can be buried by avalanche debris miles below the trailhead in a heavy year, adding road miles before you even start.",
+      "season": "late May-June",
+      "hazards": [
+       "Avalanche paths across the approach and the road in spring",
+       "Snow-bridged creek channels in the lower basins — parties have punched through",
+       "Road may be closed or buried well below the trailhead"
+      ],
+      "whyThisWay": "Late May and June, when snow covers the upper approach and the boulder field, and parties accept avalanche exposure for faster ground; ski parties also choose it for the descent.",
+      "baseFinding": "Same gap in the lower East Ridge, but early season it is broader and more forgiving: the ridge is wide, sometimes wide enough to skin, and the knife edge that defines the route later in the summer may not have formed yet. Do not treat a wide, easy crest as evidence you are in the wrong place — the landmark is still The Gap, the low point on the ridge skyline reached by crossing the flat Inspiration.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_martin_peak_west_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Holden Village to Holden Pass, then east up the ridge",
+      "notes": "Access is by Lake Chelan ferry from Chelan or Field's Point Landing to Lucerne Landing, then the Holden Village shuttle bus up eleven miles of gravel road and twelve switchbacks into the village. Both have been closed since the December 2025 flood; confirm they are running before anything else.\n\nFrom the village, Railroad Creek Trail #1256 runs a mile up-valley to the fork, then the Holden Lake Trail climbs about four miles and 1,700 ft to Holden Lake at 5,278 ft. Above the lake the climbers' path gains a further 1,100 ft over heather benches and rocky terraces to Holden Pass near 6,400 ft. This is the same camp Bonanza's routes use, and it is effectively the last water.\n\nThe rock on this route is loose crumbly schist and marble all the way up, and parties route-find by cairn rather than by feature. There is a fixed rappel anchor near the top for the crux step.",
+      "season": "Roughly Jul-Sep, with August the most reliable",
+      "hazards": [
+       "Loose, crumbly schist and marble across the entire route, on and off the crest",
+       "A short, exposed Class 4 step just below the summit — a fixed anchor is present but is not maintained by anyone",
+       "One gully looking exactly like the next on a route where cairns, not features, are the navigation",
+       "Sharing a camp with Bonanza parties and a pass with two mountains' worth of routes leaving it in opposite directions",
+       "Ferry and shuttle access to Holden Village, closed since the December 2025 flood"
+      ],
+      "baseFinding": "Holden Pass serves two mountains and the direction you leave it is the whole route-finding problem. The pass is the saddle between Bonanza and Martin. Bonanza's routes go west from it, onto benches and the Mary Green Glacier. Martin's West Ridge goes east, straight up out of the pass. If you are traversing toward a glacier, you are on Bonanza's ground.\n\nSo the base is the pass itself: no approach across a glacier, no basin, no traverse. The ridge rises directly out of the saddle and the scrambling starts where the heather runs out.\n\nThe positive test is which side of the crest you are on, and it repeats. Gain the ridge by a series of gullies and scramble on the right — the south — side of the crest, then repeat that pattern upward. Right side, gully, back toward the crest, right side again. A party on the north flank has left the route, and the north side of this crest is not the easier ground.\n\nIn fog, follow cairns here rather than features. The rock is uniformly crumbly schist and beige marble and one gully looks like the next; on this particular route cairn-following is the documented method rather than a bad habit. That is the opposite of the advice for the scramble on Mount Pugh, where cairns lead to cliffs — do not carry one peak's rule to the other.\n\nThe arrival at the crux is an anchor, which is rare on this mountain. About 100 ft below the summit a steep, exposed Class 4 gully is the route's hardest ground, with good holds, and a fixed rappel anchor has been observed beside it. Finding fixed hardware on this peak means you are 100 ft from the top and on the standard line. Finding none, on ground much harder than Class 4, means you are not.\n\nThe loose beige-marble gully partway up is the other named feature and it is on the south side of the crest, so it doubles as a position check: you should meet it while traversing right, not while on the crest."
+     },
+     {
+      "name": "After Bonanza Peak, from the Holden Pass camp (link-up)",
+      "notes": "Both peaks are climbed from one camp just below Holden Pass. Bonanza goes first as the bigger day, by the Mary Green Glacier and its northeast ridge, so you get to the pass by way of Holden Village and the Holden Lake trail, as for Bonanza.\n\nAfter downclimbing Bonanza to camp, head up Martin's broad ridge the same afternoon or the next morning. It is shorter than Bonanza but loose and chossy, finishing with two short class 4 variations on the summit block.\n\nMartin takes one rappel off the summit, then careful downclimbing and the walk back to the pass. Beyond Bonanza alone, the link adds mainly time and a second summit push. Check whether the usual road and ferry access is open before planning.",
+      "hazards": [
+       "Loose, chossy rock on the ridge",
+       "Class 4 moves on the summit block",
+       "Rappel from the top",
+       "Road and village closure affecting access"
+      ],
+      "whyThisWay": "Take it when you are already camped at Holden Pass for Bonanza and want Martin without a separate trip in."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Holden Village to Holden Pass, then east up the ridge",
+      "notes": "Access is by Lake Chelan ferry from Chelan or Field's Point Landing to Lucerne Landing, then the Holden Village shuttle bus up eleven miles of gravel road and twelve switchbacks into the village. Both have been closed since the December 2025 flood; confirm they are running before anything else.\n\nFrom the village, Railroad Creek Trail #1256 runs a mile up-valley to the fork, then the Holden Lake Trail climbs about four miles and 1,700 ft to Holden Lake at 5,278 ft. Above the lake the climbers' path gains a further 1,100 ft over heather benches and rocky terraces to Holden Pass near 6,400 ft. This is the same camp Bonanza's routes use, and it is effectively the last water.\n\nThe rock on this route is loose crumbly schist and marble all the way up, and parties route-find by cairn rather than by feature. There is a fixed rappel anchor near the top for the crux step.",
+      "season": "Roughly Jul-Sep, with August the most reliable",
+      "hazards": [
+       "Loose, crumbly schist and marble across the entire route, on and off the crest",
+       "A short, exposed Class 4 step just below the summit — a fixed anchor is present but is not maintained by anyone",
+       "One gully looking exactly like the next on a route where cairns, not features, are the navigation",
+       "Sharing a camp with Bonanza parties and a pass with two mountains' worth of routes leaving it in opposite directions",
+       "Ferry and shuttle access to Holden Village, closed since the December 2025 flood"
+      ],
+      "baseFinding": "Holden Pass serves two mountains and the direction you leave it is the whole route-finding problem. The pass is the saddle between Bonanza and Martin. Bonanza's routes go west from it, onto benches and the Mary Green Glacier. Martin's West Ridge goes east, straight up out of the pass. If you are traversing toward a glacier, you are on Bonanza's ground.\n\nSo the base is the pass itself: no approach across a glacier, no basin, no traverse. The ridge rises directly out of the saddle and the scrambling starts where the heather runs out.\n\nThe positive test is which side of the crest you are on, and it repeats. Gain the ridge by a series of gullies and scramble on the right — the south — side of the crest, then repeat that pattern upward. Right side, gully, back toward the crest, right side again. A party on the north flank has left the route, and the north side of this crest is not the easier ground.\n\nIn fog, follow cairns here rather than features. The rock is uniformly crumbly schist and beige marble and one gully looks like the next; on this particular route cairn-following is the documented method rather than a bad habit. That is the opposite of the advice for the scramble on Mount Pugh, where cairns lead to cliffs — do not carry one peak's rule to the other.\n\nThe arrival at the crux is an anchor, which is rare on this mountain. About 100 ft below the summit a steep, exposed Class 4 gully is the route's hardest ground, with good holds, and a fixed rappel anchor has been observed beside it. Finding fixed hardware on this peak means you are 100 ft from the top and on the standard line. Finding none, on ground much harder than Class 4, means you are not.\n\nThe loose beige-marble gully partway up is the other named feature and it is on the south side of the crest, so it doubles as a position check: you should meet it while traversing right, not while on the crest."
+     },
+     {
+      "name": "After Bonanza Peak, from the Holden Pass camp (link-up)",
+      "notes": "Both peaks are climbed from one camp just below Holden Pass. Bonanza goes first as the bigger day, by the Mary Green Glacier and its northeast ridge, so you get to the pass by way of Holden Village and the Holden Lake trail, as for Bonanza.\n\nAfter downclimbing Bonanza to camp, head up Martin's broad ridge the same afternoon or the next morning. It is shorter than Bonanza but loose and chossy, finishing with two short class 4 variations on the summit block.\n\nMartin takes one rappel off the summit, then careful downclimbing and the walk back to the pass. Beyond Bonanza alone, the link adds mainly time and a second summit push. Check whether the usual road and ferry access is open before planning.",
+      "hazards": [
+       "Loose, chossy rock on the ridge",
+       "Class 4 moves on the summit block",
+       "Rappel from the top",
+       "Road and village closure affecting access"
+      ],
+      "whyThisWay": "Take it when you are already camped at Holden Pass for Bonanza and want Martin without a separate trip in.",
+      "viaRouteId": "wa_bonanza_peak_mary_green_glacier"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_mount_bigelow_scramble",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Eagle Lakes Trail #431 to Upper Eagle Lake",
+      "notes": "From the road-end trailhead at the top of the forest-road spur, fill out the self-issue wilderness permit and start up Eagle Lakes Trail #431. The tread crosses Crater Creek on a bridge early on — stay straight where the Crater Creek Trail splits — and climbs steadily, with an established camp roughly halfway. Past an overlook of the lower lake the trail reaches a junction: the left branch goes to the lower lake and the pass beyond, the right-hand spur climbs a half mile to Upper Eagle Lake. Take the spur. The upper lake sits in a cirque with established campsites and is the last reliable water and the staging point before the off-trail push, which starts from its northwest shore.",
+      "season": "Roughly July through October, once road and trail are snow-free. Snow lingers in the notch through the lower cliff band into summer and makes the route-finding harder.",
+      "hazards": [
+       "Route-finding through the cliff bands is genuinely tricky, especially with snow still lying in the notch",
+       "Steep, loose scree and rock between the bands, with a loose path worn straight up it",
+       "Pushing too far climber's right onto the better rock cliffs you out at the end of the ridge",
+       "An eight-foot chimney below the summit block with poor handholds in small pebbles and sand — a slip there would be serious",
+       "The summit rises over 1,300 ft above the upper lake in about a third of a mile",
+       "No water above the lake"
+      ],
+      "primary": true,
+      "baseFinding": "Go up through the larches and veer right to the notch, then cut left under the next band. From Upper Eagle Lake a path runs round the lake; above it the landmark is vegetation rather than rock. Climb up through the larch stand and veer right to a notch, then take easy slabby rock to get above the lower cliff band. Once above it, head left, staying beneath the next band, and only when past that is it a straight push up steep scree and rock to just below the summit block. That alternation — right through the larches, then left under the upper band — is the shape of the route, and the error parties actually make is the opposite: the better, more stable rock lies further climber's right and tempts parties onto it, where they get cliffed out at the end of the ridge and have to downclimb. At the block itself, look for a notch with a chimney step of about eight feet and a sandy gully above it. The step is climbed upward and its top holds are poor, in small pebbles and sand; there is an easier scramble round to the left at its base that rejoins the sandy gully just above the chimney, and taking it is the difference between a committing move and a walk."
+     },
+     {
+      "name": "Horsehead Pass and the west slopes",
+      "notes": "The easier alternative stays on the main trail past the Upper Eagle Lake spur, continues to the lower lake and climbs to Horsehead Pass, then gains the peak's west slopes from the far side of the crest. It trades the exposed scrambling for distance and a long, loose walk-up, and is the sensible choice for a party that does not want the cliff-band route-finding or that finds snow still lying in the notch above the upper lake.",
+      "season": "July through October. The west side melts out and stays passable later in the autumn than the shaded notch on the east side.",
+      "hazards": [
+       "Long and described as annoyingly loose underfoot for its whole length",
+       "No water once you leave the lake basin",
+       "Exposed crest with no shelter from afternoon weather"
+      ],
+      "whyThisWay": "When snow still fills the notch above the upper lake or the cliff-band route-finding is unwanted; a longer, looser walk-up from the west.",
+      "baseFinding": "This line is identified by what it does not have: no cliff bands and no scrambling. Carry on past the spur to the upper lake, stay on the main trail to the lower lake, and climb to Horsehead Pass on the crest. From the pass the peak's west slopes rise as continuous open scree and broken rock with a walkable line the whole way and nothing that needs hands. That is the confirmation you are on the right side of the mountain. If you find yourself traversing beneath a band of slabby rock, threading a notch, or looking at a short exposed step down into a sandy gully, you have ended up on the direct line from the upper lake instead and should reconsider whether the party is equipped for it. The west slopes are looser and longer than they look from the pass, so the trade is real: this variant removes the scrambling and adds a great deal of tedious ground."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Eagle Lakes Trail #431 to Upper Eagle Lake",
+      "notes": "From the road-end trailhead at the top of the forest-road spur, fill out the self-issue wilderness permit and start up Eagle Lakes Trail #431. The tread crosses Crater Creek on a bridge early on — stay straight where the Crater Creek Trail splits — and climbs steadily, with an established camp roughly halfway. Past an overlook of the lower lake the trail reaches a junction: the left branch goes to the lower lake and the pass beyond, the right-hand spur climbs a half mile to Upper Eagle Lake. Take the spur. The upper lake sits in a cirque with established campsites and is the last reliable water and the staging point before the off-trail push, which starts from its northwest shore.",
+      "season": "Roughly July through October, once road and trail are snow-free. Snow lingers in the notch through the lower cliff band into summer and makes the route-finding harder.",
+      "hazards": [
+       "Route-finding through the cliff bands is genuinely tricky, especially with snow still lying in the notch",
+       "Steep, loose scree and rock between the bands, with a loose path worn straight up it",
+       "Pushing too far climber's right onto the better rock cliffs you out at the end of the ridge",
+       "An eight-foot chimney below the summit block with poor handholds in small pebbles and sand — a slip there would be serious",
+       "The summit rises over 1,300 ft above the upper lake in about a third of a mile",
+       "No water above the lake"
+      ],
+      "primary": true,
+      "baseFinding": "Go up through the larches and veer right to the notch, then cut left under the next band. From Upper Eagle Lake a path runs round the lake; above it the landmark is vegetation rather than rock. Climb up through the larch stand and veer right to a notch, then take easy slabby rock to get above the lower cliff band. Once above it, head left, staying beneath the next band, and only when past that is it a straight push up steep scree and rock to just below the summit block. That alternation — right through the larches, then left under the upper band — is the shape of the route, and the error parties actually make is the opposite: the better, more stable rock lies further climber's right and tempts parties onto it, where they get cliffed out at the end of the ridge and have to downclimb. At the block itself, look for a notch with a chimney step of about eight feet and a sandy gully above it. The step is climbed upward and its top holds are poor, in small pebbles and sand; there is an easier scramble round to the left at its base that rejoins the sandy gully just above the chimney, and taking it is the difference between a committing move and a walk."
+     },
+     {
+      "name": "Horsehead Pass and the west slopes",
+      "notes": "The easier alternative stays on the main trail past the Upper Eagle Lake spur, continues to the lower lake and climbs to Horsehead Pass, then gains the peak's west slopes from the far side of the crest. It trades the exposed scrambling for distance and a long, loose walk-up, and is the sensible choice for a party that does not want the cliff-band route-finding or that finds snow still lying in the notch above the upper lake.",
+      "season": "July through October. The west side melts out and stays passable later in the autumn than the shaded notch on the east side.",
+      "hazards": [
+       "Long and described as annoyingly loose underfoot for its whole length",
+       "No water once you leave the lake basin",
+       "Exposed crest with no shelter from afternoon weather"
+      ],
+      "whyThisWay": "When snow still fills the notch above the upper lake or the cliff-band route-finding is unwanted; a longer, looser walk-up from the west.",
+      "baseFinding": "This line is identified by what it does not have: no cliff bands and no scrambling. Carry on past the spur to the upper lake, stay on the main trail to the lower lake, and climb to Horsehead Pass on the crest. From the pass the peak's west slopes rise as continuous open scree and broken rock with a walkable line the whole way and nothing that needs hands. That is the confirmation you are on the right side of the mountain. If you find yourself traversing beneath a band of slabby rock, threading a notch, or looking at a short exposed step down into a sandy gully, you have ended up on the direct line from the upper lake instead and should reconsider whether the party is equipped for it. The west slopes are looser and longer than they look from the pass, so the trade is real: this variant removes the scrambling and adds a great deal of tedious ground.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_mount_challenger_challenger_glacier",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Hannegan Pass, Chilliwack River and Whatcom Pass, then around Whatcom Peak to Perfect Pass",
+      "notes": "From the Hannegan Pass Trailhead at the end of FS Road 32 (Ruth Creek Road) off WA-542, Trail #674 climbs a well-graded 2,000 ft over 4 miles to Hannegan Pass at about 5,100 ft. That pass is the last easy water and the point where the two approaches to Challenger split.\n\nThis one drops the far side, losing roughly 2,500 ft into the Chilliwack River valley at Boundary Camp, crosses the Chilliwack, and follows the Chilliwack River Trail past Copper Creek Camp to the Whatcom Pass backcountry camp. Log crossings of the Chilliwack are unreliable and have caught out parties who lost the crossing and had to bushwhack.\n\nFrom Whatcom Pass you still have to get round Whatcom Peak. The direct North Ridge is loose, extremely exposed and not recommended for most parties; the standard workaround traverses the Whatcom Glacier on Whatcom Peak's east side. Treat that as glacier travel.",
+      "season": "Roughly Jul-Sep. The Whatcom Glacier traverse is the season-limiting piece: in low-snow years it has been reported down to bare ice with open crevasses",
+      "hazards": [
+       "Unreliable log crossings of the Chilliwack River; parties have lost the crossing and been forced to bushwhack",
+       "The Whatcom Glacier traverse has been found down to bare ice with open crevasses in low-snow years",
+       "About 200 ft of wet class 4 downclimbing, sometimes with a short rappel across a moat, just to get off Perfect Pass onto the glacier",
+       "A bergschrund on the Challenger Glacier and a moat below the summit rocks that can be impassable late season",
+       "No bailout worth the name once you are past Whatcom Pass"
+      ],
+      "whyThisWay": "When snow makes the Impasse on Easy Ridge impassable or wet; it trades that for a glacier traverse around Whatcom Peak, a late-season problem in low-snow years.",
+      "baseFinding": "Perfect Pass is the arrival, and you know it because the ground stops and the glacier starts. From the pass, getting down onto the Challenger Glacier at about 7,000-7,200 ft can involve roughly 200 ft of wet class 4 downclimbing and sometimes a short rappel across a moat, depending on melt-out. The exact entry point moves year to year with crevasse conditions, so do not look for a particular spot; look for the lowest place you can step from rock onto continuous ice.\n\nArrival at the climbing, which is not the same thing as arrival at the glacier: the technical climbing on this route is 50 ft long and it is the last 50 ft. Above the bergschrund the glacier steepens into a snow arete, then a clean 3rd-class scramble runs out at the base of a short, well-protected 5.5-5.7 pitch. That pitch is the route. If you are roping up anywhere lower than the foot of a single unbroken 50 ft wall with a rappel anchor visible at its top, you have roped up too early.\n\nThe moat is the marker you will meet first, and in fog it is the one that matters. Just below the summit rocks a moat has been reported up to about 5 ft wide and occasionally impassable, forcing a detour to hunt a snow bridge. Reaching an uncrossable gap where the snow has pulled away from the summit rock means you are at the base, not lost.\n\nWhat going too far looks like: continuing east along the crest away from the summit block puts you on the connecting ridge toward Poltergeist Pinnacle and Crooked Thumb, which is a different day entirely."
+     },
+     {
+      "name": "Hannegan Pass, then Easy Ridge and the Impasse to Perfect Pass",
+      "notes": "The alternative from the same trailhead. From the Chilliwack River Trail below Hannegan Pass, ford the Chilliwack again near Easy Ridge and climb steeply onto the ridge, site of an old fire lookout. A faint climbers' path follows the crest past tarns and slabby sections, over Easy Peak, to a notch known as the Impasse, then continues cross-country toward Perfect Pass.\n\nRound trip via Easy Ridge alone runs about 26 miles; the full car-to-summit distance by either line is roughly 37 miles, so most parties treat this as a 3-5 day trip with camps at Whatcom Pass or Perfect Pass, or both.",
+      "season": "Roughly Jul-Sep. Snow in the Impasse notch can make the direct crossing either easier or impossible depending on the year",
+      "hazards": [
+       "The Impasse: deep snow moats on both sides and wet down-sloping slabs, with an 800 ft drop-and-re-climb workaround on exposed class 4",
+       "Fords of the Chilliwack River",
+       "Whiteout navigation between the Impasse and Perfect Pass, where parties have mistaken Whatcom Peak's summit wall for the pass",
+       "Crevasses on the Challenger Glacier and the moat below the summit rocks"
+      ],
+      "primary": true,
+      "baseFinding": "The impasse is the checkpoint, not the base, and confusing the two is the common error in cloud. It is a notch in the ridge guarded by deep snow moats on both sides and down-sloping, often wet slabs. In many seasons the direct crossing is unsafe; the established workaround drops roughly 800 ft to about 4,400 ft and re-climbs an exposed class 4 step to regain the crest beyond.\n\nBeyond it, the test is the same as on the other approach: Perfect Pass, then step onto ice, then keep going until the walking stops at a 50 ft rock wall. Nothing on this route is technical until that wall.\n\nA named whiteout trap on this line: on the snowfields between the Impasse and Perfect Pass, parties in fog have headed for Whatcom Peak's summit wall instead of the pass. If the ground in front of you is steepening into a wall rather than levelling into a saddle, you are aimed at the wrong feature. Perfect Pass is a saddle with running water; Whatcom's wall has neither."
+     },
+     {
+      "name": "From Whatcom Peak via Perfect Pass (link-up)",
+      "notes": "The Picket Range traverse starts with a water taxi across Ross Lake to the Little Beaver trailhead and about 14 trail miles to a first camp. Whatcom Peak comes first by its north ridge, class 2–3.\n\nFrom Whatcom, drop to Perfect Pass, descend class 3 to the Challenger Glacier and cross it to the saddle below the Challenger Arm. The summit has about 50 feet of 5.5. Expect glacier travel and crevasse hazard.\n\nThe plan differs from a direct approach: the trip carries on south after the summit into the Luna Cirque for Mount Fury. The full traverse is long and committing, with spare days for storms. A shuttle is needed at the end.",
+      "season": "Late Jul–early Sep",
+      "hazards": [
+       "Crevasses on the Challenger Glacier",
+       "Class 3 descent from Perfect Pass",
+       "About 50 feet of 5.5 at the summit"
+      ],
+      "whyThisWay": "Take it when Challenger is the second stop of the full north to south traverse, not a round trip from Whatcom Pass."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Hannegan Pass, Chilliwack River and Whatcom Pass, then around Whatcom Peak to Perfect Pass",
+      "notes": "From the Hannegan Pass Trailhead at the end of FS Road 32 (Ruth Creek Road) off WA-542, Trail #674 climbs a well-graded 2,000 ft over 4 miles to Hannegan Pass at about 5,100 ft. That pass is the last easy water and the point where the two approaches to Challenger split.\n\nThis one drops the far side, losing roughly 2,500 ft into the Chilliwack River valley at Boundary Camp, crosses the Chilliwack, and follows the Chilliwack River Trail past Copper Creek Camp to the Whatcom Pass backcountry camp. Log crossings of the Chilliwack are unreliable and have caught out parties who lost the crossing and had to bushwhack.\n\nFrom Whatcom Pass you still have to get round Whatcom Peak. The direct North Ridge is loose, extremely exposed and not recommended for most parties; the standard workaround traverses the Whatcom Glacier on Whatcom Peak's east side. Treat that as glacier travel.",
+      "season": "Roughly Jul-Sep. The Whatcom Glacier traverse is the season-limiting piece: in low-snow years it has been reported down to bare ice with open crevasses",
+      "hazards": [
+       "Unreliable log crossings of the Chilliwack River; parties have lost the crossing and been forced to bushwhack",
+       "The Whatcom Glacier traverse has been found down to bare ice with open crevasses in low-snow years",
+       "About 200 ft of wet class 4 downclimbing, sometimes with a short rappel across a moat, just to get off Perfect Pass onto the glacier",
+       "A bergschrund on the Challenger Glacier and a moat below the summit rocks that can be impassable late season",
+       "No bailout worth the name once you are past Whatcom Pass"
+      ],
+      "whyThisWay": "When snow makes the Impasse on Easy Ridge impassable or wet; it trades that for a glacier traverse around Whatcom Peak, a late-season problem in low-snow years.",
+      "baseFinding": "Perfect Pass is the arrival, and you know it because the ground stops and the glacier starts. From the pass, getting down onto the Challenger Glacier at about 7,000-7,200 ft can involve roughly 200 ft of wet class 4 downclimbing and sometimes a short rappel across a moat, depending on melt-out. The exact entry point moves year to year with crevasse conditions, so do not look for a particular spot; look for the lowest place you can step from rock onto continuous ice.\n\nArrival at the climbing, which is not the same thing as arrival at the glacier: the technical climbing on this route is 50 ft long and it is the last 50 ft. Above the bergschrund the glacier steepens into a snow arete, then a clean 3rd-class scramble runs out at the base of a short, well-protected 5.5-5.7 pitch. That pitch is the route. If you are roping up anywhere lower than the foot of a single unbroken 50 ft wall with a rappel anchor visible at its top, you have roped up too early.\n\nThe moat is the marker you will meet first, and in fog it is the one that matters. Just below the summit rocks a moat has been reported up to about 5 ft wide and occasionally impassable, forcing a detour to hunt a snow bridge. Reaching an uncrossable gap where the snow has pulled away from the summit rock means you are at the base, not lost.\n\nWhat going too far looks like: continuing east along the crest away from the summit block puts you on the connecting ridge toward Poltergeist Pinnacle and Crooked Thumb, which is a different day entirely.",
+      "sameStart": true
+     },
+     {
+      "name": "Hannegan Pass, then Easy Ridge and the Impasse to Perfect Pass",
+      "notes": "The alternative from the same trailhead. From the Chilliwack River Trail below Hannegan Pass, ford the Chilliwack again near Easy Ridge and climb steeply onto the ridge, site of an old fire lookout. A faint climbers' path follows the crest past tarns and slabby sections, over Easy Peak, to a notch known as the Impasse, then continues cross-country toward Perfect Pass.\n\nRound trip via Easy Ridge alone runs about 26 miles; the full car-to-summit distance by either line is roughly 37 miles, so most parties treat this as a 3-5 day trip with camps at Whatcom Pass or Perfect Pass, or both.",
+      "season": "Roughly Jul-Sep. Snow in the Impasse notch can make the direct crossing either easier or impossible depending on the year",
+      "hazards": [
+       "The Impasse: deep snow moats on both sides and wet down-sloping slabs, with an 800 ft drop-and-re-climb workaround on exposed class 4",
+       "Fords of the Chilliwack River",
+       "Whiteout navigation between the Impasse and Perfect Pass, where parties have mistaken Whatcom Peak's summit wall for the pass",
+       "Crevasses on the Challenger Glacier and the moat below the summit rocks"
+      ],
+      "primary": true,
+      "baseFinding": "The impasse is the checkpoint, not the base, and confusing the two is the common error in cloud. It is a notch in the ridge guarded by deep snow moats on both sides and down-sloping, often wet slabs. In many seasons the direct crossing is unsafe; the established workaround drops roughly 800 ft to about 4,400 ft and re-climbs an exposed class 4 step to regain the crest beyond.\n\nBeyond it, the test is the same as on the other approach: Perfect Pass, then step onto ice, then keep going until the walking stops at a 50 ft rock wall. Nothing on this route is technical until that wall.\n\nA named whiteout trap on this line: on the snowfields between the Impasse and Perfect Pass, parties in fog have headed for Whatcom Peak's summit wall instead of the pass. If the ground in front of you is steepening into a wall rather than levelling into a saddle, you are aimed at the wrong feature. Perfect Pass is a saddle with running water; Whatcom's wall has neither."
+     },
+     {
+      "name": "From Whatcom Peak via Perfect Pass (link-up)",
+      "notes": "The Picket Range traverse starts with a water taxi across Ross Lake to the Little Beaver trailhead and about 14 trail miles to a first camp. Whatcom Peak comes first by its north ridge, class 2–3.\n\nFrom Whatcom, drop to Perfect Pass, descend class 3 to the Challenger Glacier and cross it to the saddle below the Challenger Arm. The summit has about 50 feet of 5.5. Expect glacier travel and crevasse hazard.\n\nThe plan differs from a direct approach: the trip carries on south after the summit into the Luna Cirque for Mount Fury. The full traverse is long and committing, with spare days for storms. A shuttle is needed at the end.",
+      "season": "Late Jul–early Sep",
+      "hazards": [
+       "Crevasses on the Challenger Glacier",
+       "Class 3 descent from Perfect Pass",
+       "About 50 feet of 5.5 at the summit"
+      ],
+      "whyThisWay": "Take it when Challenger is the second stop of the full north to south traverse, not a round trip from Whatcom Pass."
+     }
+    ]
+   }
+  }
+ ]
+}

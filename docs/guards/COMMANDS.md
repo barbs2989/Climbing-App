@@ -156,7 +156,7 @@ npm run check:no-rack-class-1-3 # RULE: a Class 1-3 route (headline grade, any d
 npm run check:trailhead-directions # ONE way to drive there, coordinates with it, labels that match (in build)
 npm run check:trailhead-direction-shape # ...and those directions END AT THE TRAILHEAD, not a hike narrative (in build; --live daily)
 npm run check:stored-facts-shown # Location on mountain routes, the when-to-go note, the rope note and a region's own facts reach the page (in build)
-npm run check:approach-section # ONE approach section; the most-used way in is first, marked, and carries the paragraph (in build)
+npm run check:approach-section # ONE approach section showing ONLY the picked way in; every way in is in the picker; the main one carries the paragraph (in build)
 npm run check:area-name-embed # an areas() embed missing `name` prints "undefined" at a climber (in build)
 npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a crag (in build)
 npm run check:area-edit-fields # the seven editable AREA fields are ONE list — constraint, applier, editor and page agree (in build)
@@ -182,6 +182,7 @@ npm run check:camping      # CAMPING & BIVY reaches Planner, and merges both sto
 npm run audit:camp-elevations # are the camp elevations already ON SCREEN right? (99% are)
 npm run audit:camp-route-fit  # is this camp plausibly usable FOR THIS ROUTE? (6 candidates)
 npm run audit:camp-pins       # is every camp the panel lists a PIN on the map, with a coordinate, ON the recorded track?
+npm run audit:log-camp-choices # does the log form's "Where did you camp?" offer every route's camps, once each? (service key, DB gate)
 
 # ── Planner estimates, gain and rappels — notes: docs/guards/planner-and-rappels.md ──
 npm run check:logged-times # a climber’s logged time reaches the planner (in build)

@@ -1,0 +1,311 @@
+[
+ {
+  "id": "wa_chair_peak_northeast_buttress",
+  "single": false,
+  "why": "Row paragraph and today's main is the winter card (snow gully); the other card leaves from the same Alpental lot.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: upper Alpental lot; winter card: same line up the valley"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_chikamin_peak_southeast_slopes",
+  "single": false,
+  "why": "Card 0 is the stored PCT trailhead. Card 1 is Mineral Creek. Link-up card exits via Glacier Lake and the saddle above Mineral Creek 'rather than reversing' the east col gully, so it walks in from Mineral Creek (matches a Mineral Creek, east col, Chikamin Lake trip on trailcatjim.com); the Lemah catalog route starts at Pete Lake, so it was not used as via. [reviewer: the link-up card never names its start; left unplaced]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Mineral Creek Trailhead",
+     "lat": 47.4176,
+     "lng": -121.2373
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: Mineral Creek Trailhead pin (also card 1 trip.approachLogistics)",
+     "https://adminonly.wta.org/go-hiking/hikes/mineral-creek"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Mineral Creek Trailhead",
+     "lat": 47.4176,
+     "lng": -121.2373
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: Mineral Creek Trailhead pin (also card 1 trip.approachLogistics)",
+     "https://adminonly.wta.org/go-hiking/hikes/mineral-creek",
+     "card text",
+     "https://trailcatjim.com/lemah-thumb-chikamin-peak-via-glacier-lake-chikamin-lake/"
+    ],
+    "confidence": "low"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_chiwawa_mountain_southwest",
+  "single": false,
+  "why": "Card 1 starts at Phelps Creek, not Trinity.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Phelps Creek Trailhead (Trail #1511)",
+     "lat": 48.0829,
+     "lng": -120.835
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_mount_maude_r1 thLat/thLng",
+     "https://adminonly.wta.org/go-hiking/hikes/spider-meadows"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_clark_mountain_west_ridge",
+  "single": false,
+  "why": "Both lines start at White River trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: White River trailhead, FR 6400"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_west_face",
+  "single": false,
+  "why": "Both cards use Stuart Lake trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: from Colchuck Lake, same walk in"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_let_it_burn",
+  "single": false,
+  "why": "Both cards use Stuart Lake trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: from Colchuck Lake, same walk in"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_the_scoop_2",
+  "single": false,
+  "why": "Both cards use Stuart Lake trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: from Colchuck Lake, same walk in"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_colchuck_peak_colchuck_glacier",
+  "single": false,
+  "why": "Bare-ice card is the same walk. The traverse card starts at Esmeralda and goes over Stuart first; Stuart West Ridge starts there (Argonaut routes start at Beverly Turnpike).",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: walk to Colchuck Lake is the same"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "via",
+    "viaRouteId": "wa_mount_stuart_west_ridge",
+    "sources": [
+     "card text: Esmeralda Basin start over Stuart; catalog index; sibling Sherpa card names Stuart's west ridge as an option"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_colonial_peak_west_ridge",
+  "single": false,
+  "why": "Link-up card starts on the same Pyramid Lake trail and reaches Colonial from a col camp, not over another summit.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: walk the Pyramid Lake trail"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_concord_tower_north_face",
+  "single": false,
+  "why": "Snow card is the same line; link-up goes over Liberty Bell by its most popular route.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: same line"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "via",
+    "viaRouteId": "wa_liberty_bell_beckey_route",
+    "sources": [
+     "card text and catalog index: Blue Lake trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_cosho_peak_scramble",
+  "single": false,
+  "why": "Kimtah card reaches the saddle after climbing Kimtah; Kimtah scramble shares the Easy Pass trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_kimtah_peak_scramble",
+    "sources": [
+     "card text; catalog index: Easy Pass Trailhead 48.5879,-120.8029"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

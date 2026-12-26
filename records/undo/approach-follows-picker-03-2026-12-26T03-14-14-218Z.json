@@ -1,0 +1,863 @@
+{
+ "job": "approach-follows-picker-03",
+ "table": "routes",
+ "at": "2026-12-26T03:14:14.219Z",
+ "rows": [
+  {
+   "id": "wa_crater_mountain_standard_route",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Canyon Creek trailhead, Jackita Ridge #738 and the Crater Lake trail #746",
+      "notes": "Park at the Canyon Creek trailhead at about 1,900 ft on Highway 20 near milepost 141, roughly fifty-five miles west of Winthrop or thirty-three east of Marblemount. Vault toilet, no drinking water. There is no bridge over Canyon Creek on Jackita Ridge trail #738, and the Forest Service describes the crossing as difficult and potentially hazardous in spring and early summer. How people get across changes from year to year — one season a shin-deep wade a hundred yards upstream, another a log fifty metres up — so do not plan on a fixed method. The first mile and a half is brushy. The trail then climbs steeply through timber on a long series of switchbacks to the junction with the Crater Lake trail #746. That junction is unsigned, reported by two separate parties, and its elevation is published as either 5,000 or 5,260 ft. Turn onto #746 and climb toward Crater Lake. There is a second unmarked junction just before the lake, leading to the old east lookout site; stay with the main path, which runs along the south shore. Crater Lake is the last water — the ground above is dry, and the lake itself is shallow enough that water filtered at the outlet comes out warm. The whole peak is commonly given as fourteen to fifteen miles round trip with about 6,300 ft of gain.",
+      "distMi": 7,
+      "gainFt": 6300,
+      "season": "Roughly Jul-Oct; the Canyon Creek ford is the constraint in spring and early summer",
+      "hazards": [
+       "An unbridged Canyon Creek ford, hazardous in spring and early summer, with no fixed crossing point",
+       "Yellow paint marks that lead into a steep, loose gully rather than along the better line",
+       "Loose rock through the scramble section, reported by most parties",
+       "No water above Crater Lake",
+       "Broken glass and nails around the old lookout remains on the east peak"
+      ],
+      "primary": true,
+      "baseFinding": "There are three markers above the lake and they come in order. First, at about 6,800 ft the grade mellows and the trail turns north. Two parties record the same elevation for it. Second, at about 7,600 ft the trail ends — it does not fade, it disappears into a loose gully, and three accounts agree on the height. That is where the scrambling starts. Third, and this is the thing you can see: a ribbon of white rock narrows downward through the gully, and beside it sits the earliest of numerous yellow X's painted on the stone. Once you know what to look for, it is hard to overlook. Negative marker, and it is important because the marking itself is the trap: the paint tempts you straight up that gully. It starts well and turns steep and loose with rolling pebbles higher up. A party who followed the paint up found on the way down that the better line traverses across the gully and around the corner, where cairns lead upward. Once you reach a yellow arrow, the ground improves markedly for the rest of the way. How you know you have finished the hard part, corroborated four ways and genuinely reassuring: the scrambling ends well below the summit and real trail resumes. A mellow path runs the last quarter mile to the top, past the remnants of an old tramway at the top of the cliff section. If you are still scrambling within sight of the summit, you are off the line. There is one false top, a bump on the south ridge, and the trail bypasses it to the west — the real summit sits directly behind it and is not visible from below. Two things to have straight before you go, because both are commonly stated wrongly. The historic lookout stood on the highest summit, not a lower one; the second, lower lookout site is on a peak about a mile east. And the lookout tender here was Gary Snyder in 1952 — Jack Kerouac was on Desolation Peak, a different mountain some fifteen miles away, four years later. The summit register itself carries a card that conflates the two."
+     },
+     {
+      "name": "Devils Dome loop from the East Bank trailhead",
+      "notes": "A genuinely different approach with a specific purpose: it exists to avoid the Canyon Creek ford. The party who wrote it up said so directly, having judged a day trip from Canyon Creek to involve a difficult crossing at the time they were there.\n\nIt starts from the East Bank trailhead near Ruby Creek and runs roughly forty-eight miles with about 13,100 ft of gain over three days, taking in Devils Dome. That is a very different undertaking from the day-trip standard, and it is chosen for access rather than for the mountain.\n\nNothing is published on a Granite Creek or East Creek approach, so do not assume one exists.",
+      "season": "Roughly Jul-Sep, as a multi-day trip",
+      "hazards": [
+       "A three-day committing loop with substantial cumulative gain",
+       "Same loose gully and misleading paint above",
+       "Long stretches with no bail-out"
+      ],
+      "whyThisWay": "When the Canyon Creek ford looks too risky, as in spring or early summer; it trades the day trip for a roughly 48-mile, three-day loop over Devils Dome.",
+      "baseFinding": "The summit end of the day is the same regardless of how you got into the basin: the trail dies around 7,600 ft into a loose gully marked by a ribbon of white rock and a yellow X, the paint leads you up rather than across, and the scrambling finishes well below the top where real trail resumes for the last quarter mile.\n\nWhat differs is your bearing on arrival. Coming round by Devils Dome you meet the peak from the north-east rather than up from Crater Lake, so identify the south-ridge false top and the white ribbon from a distance before dropping into the basin, rather than expecting to walk into them off a known trail."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Canyon Creek trailhead, Jackita Ridge #738 and the Crater Lake trail #746",
+      "notes": "Park at the Canyon Creek trailhead at about 1,900 ft on Highway 20 near milepost 141, roughly fifty-five miles west of Winthrop or thirty-three east of Marblemount. Vault toilet, no drinking water. There is no bridge over Canyon Creek on Jackita Ridge trail #738, and the Forest Service describes the crossing as difficult and potentially hazardous in spring and early summer. How people get across changes from year to year — one season a shin-deep wade a hundred yards upstream, another a log fifty metres up — so do not plan on a fixed method. The first mile and a half is brushy. The trail then climbs steeply through timber on a long series of switchbacks to the junction with the Crater Lake trail #746. That junction is unsigned, reported by two separate parties, and its elevation is published as either 5,000 or 5,260 ft. Turn onto #746 and climb toward Crater Lake. There is a second unmarked junction just before the lake, leading to the old east lookout site; stay with the main path, which runs along the south shore. Crater Lake is the last water — the ground above is dry, and the lake itself is shallow enough that water filtered at the outlet comes out warm. The whole peak is commonly given as fourteen to fifteen miles round trip with about 6,300 ft of gain.",
+      "distMi": 7,
+      "gainFt": 6300,
+      "season": "Roughly Jul-Oct; the Canyon Creek ford is the constraint in spring and early summer",
+      "hazards": [
+       "An unbridged Canyon Creek ford, hazardous in spring and early summer, with no fixed crossing point",
+       "Yellow paint marks that lead into a steep, loose gully rather than along the better line",
+       "Loose rock through the scramble section, reported by most parties",
+       "No water above Crater Lake",
+       "Broken glass and nails around the old lookout remains on the east peak"
+      ],
+      "primary": true,
+      "baseFinding": "There are three markers above the lake and they come in order. First, at about 6,800 ft the grade mellows and the trail turns north. Two parties record the same elevation for it. Second, at about 7,600 ft the trail ends — it does not fade, it disappears into a loose gully, and three accounts agree on the height. That is where the scrambling starts. Third, and this is the thing you can see: a ribbon of white rock narrows downward through the gully, and beside it sits the earliest of numerous yellow X's painted on the stone. Once you know what to look for, it is hard to overlook. Negative marker, and it is important because the marking itself is the trap: the paint tempts you straight up that gully. It starts well and turns steep and loose with rolling pebbles higher up. A party who followed the paint up found on the way down that the better line traverses across the gully and around the corner, where cairns lead upward. Once you reach a yellow arrow, the ground improves markedly for the rest of the way. How you know you have finished the hard part, corroborated four ways and genuinely reassuring: the scrambling ends well below the summit and real trail resumes. A mellow path runs the last quarter mile to the top, past the remnants of an old tramway at the top of the cliff section. If you are still scrambling within sight of the summit, you are off the line. There is one false top, a bump on the south ridge, and the trail bypasses it to the west — the real summit sits directly behind it and is not visible from below. Two things to have straight before you go, because both are commonly stated wrongly. The historic lookout stood on the highest summit, not a lower one; the second, lower lookout site is on a peak about a mile east. And the lookout tender here was Gary Snyder in 1952 — Jack Kerouac was on Desolation Peak, a different mountain some fifteen miles away, four years later. The summit register itself carries a card that conflates the two."
+     },
+     {
+      "name": "Devils Dome loop from the East Bank trailhead",
+      "notes": "A genuinely different approach with a specific purpose: it exists to avoid the Canyon Creek ford. The party who wrote it up said so directly, having judged a day trip from Canyon Creek to involve a difficult crossing at the time they were there.\n\nIt starts from the East Bank trailhead near Ruby Creek and runs roughly forty-eight miles with about 13,100 ft of gain over three days, taking in Devils Dome. That is a very different undertaking from the day-trip standard, and it is chosen for access rather than for the mountain.\n\nNothing is published on a Granite Creek or East Creek approach, so do not assume one exists.",
+      "season": "Roughly Jul-Sep, as a multi-day trip",
+      "hazards": [
+       "A three-day committing loop with substantial cumulative gain",
+       "Same loose gully and misleading paint above",
+       "Long stretches with no bail-out"
+      ],
+      "whyThisWay": "When the Canyon Creek ford looks too risky, as in spring or early summer; it trades the day trip for a roughly 48-mile, three-day loop over Devils Dome.",
+      "baseFinding": "The summit end of the day is the same regardless of how you got into the basin: the trail dies around 7,600 ft into a loose gully marked by a ribbon of white rock and a yellow X, the paint leads you up rather than across, and the scrambling finishes well below the top where real trail resumes for the last quarter mile.\n\nWhat differs is your bearing on arrival. Coming round by Devils Dome you meet the peak from the north-east rather than up from Crater Lake, so identify the south-ridge false top and the white ribbon from a distance before dropping into the basin, rather than expecting to walk into them off a known trail.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "East Bank Trailhead (SR 20 near milepost 138)",
+        "trailheadLat": 48.708,
+        "trailheadLng": -120.9779
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_dark_peak_dark_glacier_route",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Swamp Creek climbers' path to the col",
+      "notes": "This is the line most descriptions still call standard, and it is the brushy one. From the road end at the bridge, follow the crest trail south to the first creekside camp and on to the camp at the Swamp Creek fork. Leave the maintained trail there for the long-abandoned climbers' path: cross Swamp Creek on a large log to its east side and force about a quarter mile of dense slide alder and vine maple. Above that a headwall bars the basin; the way up it is at the far left, and the route then goes up steep forest that bends rightward at its top into a natural saddle around 5,040 ft. Past that is another, higher basin near 5,500 ft, under the slabs left by the shrinking glacier.",
+      "season": "Early to mid summer gives firm, well-bridged snow with least crevasse danger; by late summer more crevasses are open and the glacier is less stable.",
+      "hazards": [
+       "About a quarter mile of dense slide alder and vine maple on an officially abandoned path",
+       "A forested cut up the headwall to the right of the waterfall looks like the way and is not — taking it forces a Class 3/4 rock wall in the trees",
+       "The slab cut onto the glacier is easy snow early in the season and a gully with a stream running in it later, needing Class 2/3 slab work",
+       "The glacier is genuinely crevassed; roped travel with crevasse rescue capability is the expectation",
+       "Wet-loose runouts come off snow slabs perched on wet rock along the glacier margins",
+       "The moat crossing onto the summit rock varies through the season and can be the hardest move of the climb late in a dry year"
+      ],
+      "primary": true,
+      "baseFinding": "The headwall has a tempting wrong line on it, and the glacier has a tempting wrong line above it. Coming up the basin the headwall looks formidable; the way up is at its far left, through a brushy gully where the headwall corners, and there is an appetising forested cut up the wall to the right of the waterfall that must not be taken — cutting right early forces you onto the low end of the rock wall in the trees. Higher up, steep forest swings rightward at its top into a natural saddle around 5,040 ft, where a scrap of orange flagging has marked the way. Past it, a third and higher basin near 5,500 ft lies beneath the slabs left by the shrinking glacier, and a natural cut on that basin's southwest side leads through the slabs onto the ice: easy snow early in the season, later a gully with a stream in it. Once on the glacier, the second trap: the snow and talus slope beneath the summit's north side looks enticing and leads to the northeast ridge, which is far more exposed and saves nothing. Do not take it."
+     },
+     {
+      "name": "Crest trail to Hemlock Camp and the northwest climb",
+      "notes": "The newer variant continues farther south on the crest trail, roughly to the Hemlock camp, then leaves the trail and climbs northwest through open forest and slopes — about 3,500 ft of gain — to reach the glacier from the ridge above. It avoids nearly all of the Swamp Creek brush and is substantially easier ground, even though the Swamp Creek line is still the one usually called standard. It is the better choice for a party that wants to arrive with something left, and it is what the far side of the ridge separating this peak from its neighbour gives access to.",
+      "season": "Early to mid summer for the best glacier conditions, and tied to the boat and shuttle timetable at both ends.",
+      "hazards": [
+       "Trackless climbing through open forest and slopes with no established line",
+       "The drop-in onto the glacier off the ridge has needed a rappel",
+       "Crevasses, and the season-dependent moat crossing onto the summit rock",
+       "The gentle-looking snowfield on the north side of the summit ridge ends in a dead vertical rock face",
+       "Many unbalanced rocks on the final crest, and cornices along it early in the season"
+      ],
+      "whyThisWay": "To skip the thick Swamp Creek brush on easier forest slopes, though recent beetle deadfall at the old camp and on the climb to the col slows the steep start and makes it less attractive.",
+      "baseFinding": "Open forest and slopes, not brush, is the sign you are on this variant. Leaving the crest trail farther south, the climb northwest gains roughly 3,500 ft through timber and open slope that stays walkable; if you are fighting slide alder and vine maple you have started up the Swamp Creek drainage instead and are on the older, much harder line. Veer left near the top of the drainage to reach the drop-in point onto the glacier — parties have needed a rappel to get off the ridge here, so carry the means to do it. Once on the ice, pass up the snow and talus slope that climbs beneath the summit's north side: it looks enticing from the glacier and leads to the northeast ridge, which is much more exposed and saves no time. Leave the glacier by crossing the moat onto the rock instead, then make three step-ups, each trending up and to the left, onto the west spur at around 8,200 ft, which lies east of the true saddle."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Swamp Creek climbers' path to the col",
+      "notes": "This is the line most descriptions still call standard, and it is the brushy one. From the road end at the bridge, follow the crest trail south to the first creekside camp and on to the camp at the Swamp Creek fork. Leave the maintained trail there for the long-abandoned climbers' path: cross Swamp Creek on a large log to its east side and force about a quarter mile of dense slide alder and vine maple. Above that a headwall bars the basin; the way up it is at the far left, and the route then goes up steep forest that bends rightward at its top into a natural saddle around 5,040 ft. Past that is another, higher basin near 5,500 ft, under the slabs left by the shrinking glacier.",
+      "season": "Early to mid summer gives firm, well-bridged snow with least crevasse danger; by late summer more crevasses are open and the glacier is less stable.",
+      "hazards": [
+       "About a quarter mile of dense slide alder and vine maple on an officially abandoned path",
+       "A forested cut up the headwall to the right of the waterfall looks like the way and is not — taking it forces a Class 3/4 rock wall in the trees",
+       "The slab cut onto the glacier is easy snow early in the season and a gully with a stream running in it later, needing Class 2/3 slab work",
+       "The glacier is genuinely crevassed; roped travel with crevasse rescue capability is the expectation",
+       "Wet-loose runouts come off snow slabs perched on wet rock along the glacier margins",
+       "The moat crossing onto the summit rock varies through the season and can be the hardest move of the climb late in a dry year"
+      ],
+      "primary": true,
+      "baseFinding": "The headwall has a tempting wrong line on it, and the glacier has a tempting wrong line above it. Coming up the basin the headwall looks formidable; the way up is at its far left, through a brushy gully where the headwall corners, and there is an appetising forested cut up the wall to the right of the waterfall that must not be taken — cutting right early forces you onto the low end of the rock wall in the trees. Higher up, steep forest swings rightward at its top into a natural saddle around 5,040 ft, where a scrap of orange flagging has marked the way. Past it, a third and higher basin near 5,500 ft lies beneath the slabs left by the shrinking glacier, and a natural cut on that basin's southwest side leads through the slabs onto the ice: easy snow early in the season, later a gully with a stream in it. Once on the glacier, the second trap: the snow and talus slope beneath the summit's north side looks enticing and leads to the northeast ridge, which is far more exposed and saves nothing. Do not take it."
+     },
+     {
+      "name": "Crest trail to Hemlock Camp and the northwest climb",
+      "notes": "The newer variant continues farther south on the crest trail, roughly to the Hemlock camp, then leaves the trail and climbs northwest through open forest and slopes — about 3,500 ft of gain — to reach the glacier from the ridge above. It avoids nearly all of the Swamp Creek brush and is substantially easier ground, even though the Swamp Creek line is still the one usually called standard. It is the better choice for a party that wants to arrive with something left, and it is what the far side of the ridge separating this peak from its neighbour gives access to.",
+      "season": "Early to mid summer for the best glacier conditions, and tied to the boat and shuttle timetable at both ends.",
+      "hazards": [
+       "Trackless climbing through open forest and slopes with no established line",
+       "The drop-in onto the glacier off the ridge has needed a rappel",
+       "Crevasses, and the season-dependent moat crossing onto the summit rock",
+       "The gentle-looking snowfield on the north side of the summit ridge ends in a dead vertical rock face",
+       "Many unbalanced rocks on the final crest, and cornices along it early in the season"
+      ],
+      "whyThisWay": "To skip the thick Swamp Creek brush on easier forest slopes, though recent beetle deadfall at the old camp and on the climb to the col slows the steep start and makes it less attractive.",
+      "baseFinding": "Open forest and slopes, not brush, is the sign you are on this variant. Leaving the crest trail farther south, the climb northwest gains roughly 3,500 ft through timber and open slope that stays walkable; if you are fighting slide alder and vine maple you have started up the Swamp Creek drainage instead and are on the older, much harder line. Veer left near the top of the drainage to reach the drop-in point onto the glacier — parties have needed a rappel to get off the ridge here, so carry the means to do it. Once on the ice, pass up the snow and talus slope that climbs beneath the summit's north side: it looks enticing from the glacier and leads to the northeast ridge, which is much more exposed and saves no time. Leave the glacier by crossing the moat onto the rock instead, then make three step-ups, each trending up and to the left, onto the west spur at around 8,200 ft, which lies east of the true saddle.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_dome_peak_dome_glacier",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Downey Creek Trail #768 and the Bachelor Creek route",
+      "camps": [
+       "Itswoot Ridge",
+       "Dome-Dana col",
+       "Bachelor Creek forest camp",
+       "Cub Lake",
+       "Itswoot Ridge camp"
+      ],
+      "notes": "From the Suiattle River Road, take the Downey Creek Trail on the east bank through old growth — about six and a half miles to the Six Mile campsite at roughly 2,440 ft. The maintained trail effectively ends there.\n\nThe Bachelor Creek route continues on the north side of the creek and crosses to the south at about 4,000 ft on a log; some parties cross higher, nearer 4,400. Between roughly 3,800 and 4,400 ft the tread is genuinely overgrown — parties describe swimming through brush without being able to see their feet — but the important point is that the trail IS still there under it, so do not abandon it and start making your own line. At about 4,500 ft an old avalanche swath from 2002 wiped out the trail and this is the hardest stretch to get through.\n\nAbove that, cross the pass at about 5,900 ft north-west of Cub Lake and descend to the lake at 5,338 ft, around fourteen miles in. Good camping. A well-established trail then crosses flats and climbs heather beside a cascade to Itswoot Ridge at about 6,200 ft, which is the better-placed camp for summit day. Reported car-to-camp times have been nine to eleven hours; this is a multi-day approach, not a hike-in.",
+      "distMi": 14,
+      "objHaz": [
+       "avalanche",
+       "crevasses",
+       "exposed climbing",
+       "route-finding"
+      ],
+      "season": "Jul-Sep",
+      "hazards": [
+       "Brush so dense between roughly 3,800 and 4,400 ft that the trail is invisible underfoot",
+       "Bachelor Creek crossing on a log; trail destroyed by an old avalanche swath near 4,500 ft",
+       "Open avalanche paths below Spire Point in early-season snow",
+       "Crevasses and a bergschrund on the Dome Glacier",
+       "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+       "Cairned cross-country traverse to the glacier is easy to lose in cloud",
+       "Cornices on the upper ridge; remote, multi-day approach"
+      ],
+      "primary": true,
+      "baseFinding": "From Itswoot Ridge the traverse north-east toward the Dome Glacier goes through a basin that is well marked with cairns and is followable even with reduced visibility — so in cloud, look for cairns rather than trying to hold a bearing. Losing the cairns is the sign you have drifted.\n\nThe climbing starts where you rope up at the glacier's edge. The upper Dome Glacier is mellow, so the arrival is undramatic; the feature you are climbing to is the notch or col at 8,560 ft immediately north of the summit block. It is confirmed by what happens on the far side: from the col a snow slope of about three hundred feet and then a rock arete of about five hundred feet lead to the summit at 8,920 ft.\n\nThe useful cross-check in poor visibility is that the col also gives onto the Chickamin Glacier beyond — a much larger icefield than the one you came up. So a very big glacier appearing on the far side is correct and not a sign you are in the wrong place; the thing to verify is that the summit block is immediately to your south. If the ground on the far side does not drop away onto a large icefield, you are at a different notch."
+     },
+     {
+      "name": "Ptarmigan Traverse from Cascade Pass",
+      "trip": {
+       "bivy": [
+        {
+         "name": "Dome-Dana col",
+         "role": "main",
+         "type": "bivy",
+         "elevM": 2225,
+         "notes": "A high perch around 7,300 ft used by parties who want to shorten summit day or who are linking the Ptarmigan Traverse. It puts you above the traverse and its route-finding, with the upper Dome Glacier — which parties describe as mellow — immediately above. The trade is no running water and full exposure; the ridge camp lower down is the more common choice, and pushing this high is generally judged not to save enough time to be worth it.",
+         "water": "Snowmelt only",
+         "permit": "No permit or quota in Glacier Peak Wilderness",
+         "capacity": "Small; two parties have camped there at once"
+        }
+       ],
+       "approachLogistics": {
+        "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+        "trailheadLat": 48.47549,
+        "trailheadLng": -121.07504
+       }
+      },
+      "notes": "Dome Peak is the far end of the Ptarmigan Traverse, so it is also reached from the Cascade Pass trailhead by travelling the whole traverse south. This is the long way in by a wide margin and is undertaken as part of the traverse rather than as an approach to the peak; parties heading only for Dome use the Downey Creek side.",
+      "objHaz": [
+       "glacier travel",
+       "crevasses",
+       "route-finding",
+       "exposed climbing",
+       "cornices",
+       "remote"
+      ],
+      "season": "Jul-Sep",
+      "hazards": [
+       "Multi-day committing traverse from Cascade Pass with no easy bail-out",
+       "Several glacier crossings on the way south, including the Middle Cascade, South Cascade and Dana Glaciers",
+       "Constant route-finding on unmarked ridges, cols and glacier benches; map and compass needed in cloud",
+       "Crevasses on the Dome Glacier and a bergschrund below the notch",
+       "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+       "Cornices on the upper ridge",
+       "Remote terrain, long evacuation if injured; high camps have snowmelt water only"
+      ],
+      "whyThisWay": "When Dome is reached as part of the whole Ptarmigan Traverse, camping at White Rock Lakes; it is much longer and needs glacier skills, so it is not chosen for Dome alone.",
+      "baseFinding": "Arriving from the north along the traverse, the reference points are the same: the cairned basin traverse toward the Dome Glacier, and the 8,560 ft col north of the summit block with the Chickamin Glacier beyond it and the summit rock arete immediately to the south."
+     },
+     {
+      "name": "After Le Conte, the Dana Glacier (Ptarmigan link-up)",
+      "notes": "The Ptarmigan Traverse starts at Cascade Pass and runs south over Cache Col and past Spider and Le Conte. Parties camp en route and the group-size and permit rules vary, so check current rules.\n\nFrom Le Conte, cross the South Cascade Glacier to White Rock Lakes, descend to Agnes Creek and climb the Dana Glacier to the Dome–One Eyed Bull col. Leave overnight gear at the col and return for it. The northwest ridge is exposed and glaciated.\n\nThe plan differs from the Downey Creek approach: after Dome, camp on Itswoot Ridge, drop to Cub Lake and cross into the Bachelor Creek drainage to join the Downey Creek trail out to the Suiattle River road. The shuttle is long.",
+      "season": "Jul–early Sep",
+      "hazards": [
+       "Crevasses on the South Cascade and Dana glaciers",
+       "Exposed northwest ridge",
+       "Long carries between valleys"
+      ],
+      "whyThisWay": "Choose it when Dome is a half-day side trip with day packs on the full traverse rather than a separate trip from Downey Creek."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Downey Creek Trail #768 and the Bachelor Creek route",
+      "camps": [
+       "Itswoot Ridge",
+       "Dome-Dana col",
+       "Bachelor Creek forest camp",
+       "Cub Lake",
+       "Itswoot Ridge camp"
+      ],
+      "notes": "From the Suiattle River Road, take the Downey Creek Trail on the east bank through old growth — about six and a half miles to the Six Mile campsite at roughly 2,440 ft. The maintained trail effectively ends there.\n\nThe Bachelor Creek route continues on the north side of the creek and crosses to the south at about 4,000 ft on a log; some parties cross higher, nearer 4,400. Between roughly 3,800 and 4,400 ft the tread is genuinely overgrown — parties describe swimming through brush without being able to see their feet — but the important point is that the trail IS still there under it, so do not abandon it and start making your own line. At about 4,500 ft an old avalanche swath from 2002 wiped out the trail and this is the hardest stretch to get through.\n\nAbove that, cross the pass at about 5,900 ft north-west of Cub Lake and descend to the lake at 5,338 ft, around fourteen miles in. Good camping. A well-established trail then crosses flats and climbs heather beside a cascade to Itswoot Ridge at about 6,200 ft, which is the better-placed camp for summit day. Reported car-to-camp times have been nine to eleven hours; this is a multi-day approach, not a hike-in.",
+      "distMi": 14,
+      "objHaz": [
+       "avalanche",
+       "crevasses",
+       "exposed climbing",
+       "route-finding"
+      ],
+      "season": "Jul-Sep",
+      "hazards": [
+       "Brush so dense between roughly 3,800 and 4,400 ft that the trail is invisible underfoot",
+       "Bachelor Creek crossing on a log; trail destroyed by an old avalanche swath near 4,500 ft",
+       "Open avalanche paths below Spire Point in early-season snow",
+       "Crevasses and a bergschrund on the Dome Glacier",
+       "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+       "Cairned cross-country traverse to the glacier is easy to lose in cloud",
+       "Cornices on the upper ridge; remote, multi-day approach"
+      ],
+      "primary": true,
+      "baseFinding": "From Itswoot Ridge the traverse north-east toward the Dome Glacier goes through a basin that is well marked with cairns and is followable even with reduced visibility — so in cloud, look for cairns rather than trying to hold a bearing. Losing the cairns is the sign you have drifted.\n\nThe climbing starts where you rope up at the glacier's edge. The upper Dome Glacier is mellow, so the arrival is undramatic; the feature you are climbing to is the notch or col at 8,560 ft immediately north of the summit block. It is confirmed by what happens on the far side: from the col a snow slope of about three hundred feet and then a rock arete of about five hundred feet lead to the summit at 8,920 ft.\n\nThe useful cross-check in poor visibility is that the col also gives onto the Chickamin Glacier beyond — a much larger icefield than the one you came up. So a very big glacier appearing on the far side is correct and not a sign you are in the wrong place; the thing to verify is that the summit block is immediately to your south. If the ground on the far side does not drop away onto a large icefield, you are at a different notch."
+     },
+     {
+      "name": "Ptarmigan Traverse from Cascade Pass",
+      "trip": {
+       "bivy": [
+        {
+         "name": "Dome-Dana col",
+         "role": "main",
+         "type": "bivy",
+         "elevM": 2225,
+         "notes": "A high perch around 7,300 ft used by parties who want to shorten summit day or who are linking the Ptarmigan Traverse. It puts you above the traverse and its route-finding, with the upper Dome Glacier — which parties describe as mellow — immediately above. The trade is no running water and full exposure; the ridge camp lower down is the more common choice, and pushing this high is generally judged not to save enough time to be worth it.",
+         "water": "Snowmelt only",
+         "permit": "No permit or quota in Glacier Peak Wilderness",
+         "capacity": "Small; two parties have camped there at once"
+        }
+       ],
+       "approachLogistics": {
+        "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+        "trailheadLat": 48.47549,
+        "trailheadLng": -121.07504
+       }
+      },
+      "notes": "Dome Peak is the far end of the Ptarmigan Traverse, so it is also reached from the Cascade Pass trailhead by travelling the whole traverse south. This is the long way in by a wide margin and is undertaken as part of the traverse rather than as an approach to the peak; parties heading only for Dome use the Downey Creek side.",
+      "objHaz": [
+       "glacier travel",
+       "crevasses",
+       "route-finding",
+       "exposed climbing",
+       "cornices",
+       "remote"
+      ],
+      "season": "Jul-Sep",
+      "hazards": [
+       "Multi-day committing traverse from Cascade Pass with no easy bail-out",
+       "Several glacier crossings on the way south, including the Middle Cascade, South Cascade and Dana Glaciers",
+       "Constant route-finding on unmarked ridges, cols and glacier benches; map and compass needed in cloud",
+       "Crevasses on the Dome Glacier and a bergschrund below the notch",
+       "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+       "Cornices on the upper ridge",
+       "Remote terrain, long evacuation if injured; high camps have snowmelt water only"
+      ],
+      "whyThisWay": "When Dome is reached as part of the whole Ptarmigan Traverse, camping at White Rock Lakes; it is much longer and needs glacier skills, so it is not chosen for Dome alone.",
+      "baseFinding": "Arriving from the north along the traverse, the reference points are the same: the cairned basin traverse toward the Dome Glacier, and the 8,560 ft col north of the summit block with the Chickamin Glacier beyond it and the summit rock arete immediately to the south."
+     },
+     {
+      "name": "After Le Conte, the Dana Glacier (Ptarmigan link-up)",
+      "notes": "The Ptarmigan Traverse starts at Cascade Pass and runs south over Cache Col and past Spider and Le Conte. Parties camp en route and the group-size and permit rules vary, so check current rules.\n\nFrom Le Conte, cross the South Cascade Glacier to White Rock Lakes, descend to Agnes Creek and climb the Dana Glacier to the Dome–One Eyed Bull col. Leave overnight gear at the col and return for it. The northwest ridge is exposed and glaciated.\n\nThe plan differs from the Downey Creek approach: after Dome, camp on Itswoot Ridge, drop to Cub Lake and cross into the Bachelor Creek drainage to join the Downey Creek trail out to the Suiattle River road. The shuttle is long.",
+      "season": "Jul–early Sep",
+      "hazards": [
+       "Crevasses on the South Cascade and Dana glaciers",
+       "Exposed northwest ridge",
+       "Long carries between valleys"
+      ],
+      "whyThisWay": "Choose it when Dome is a half-day side trip with day packs on the full traverse rather than a separate trip from Downey Creek.",
+      "viaRouteId": "wa_le_conte_mountain_northern_aspect"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_northwest_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Inspiration to McAllister, then the small col at the toe of the ridge",
+      "notes": "Shared Eldorado approach: from the large trailhead parking area on Cascade River Road near 2,100 ft, about 20 miles from Marblemount, backtrack a short way downstream to a log or ford crossing of the Cascade River and pick up the climbers' path on the far bank. The unmaintained boot path climbs through forest and then talus, gaining roughly 1,500 ft, before breaking into open slopes; stay right of the large windfall area and avoid crossing Eldorado Creek. Cairns and flagging lead up and right into a broad basin around 5,500-5,800 ft with scattered camps near 6,100 ft. Most parties push on to an Inspiration Glacier high camp near 7,400-7,600 ft — roughly 5.3 miles and 5,300 ft, five to six hours car to camp.\n\nFrom high camp, rope up and cross the Inspiration Glacier, pass through or near the Tepeh Towers saddle, and drop onto the McAllister Glacier, favouring its left (south) side to dodge a large crevasse that opens on the right later in the season.\n\nAscend the McAllister's steep upper apron, about 30 degrees, trending northwest to its top. This is the easiest established route on the peak and is commonly used as the descent for the harder ones.",
+      "season": "Mid-July through September, depending on glacier and moat conditions",
+      "hazards": [
+       "Crevasses on the McAllister Glacier, variable by year and generally avoidable",
+       "A large moat where the route gains the ridge, which deteriorates significantly by late summer",
+       "Aging and degraded rappel webbing left by past parties — one party reported an anchor block dislodging during a rappel here",
+       "Fractured rock with loose flakes prone to catching or dislodging the rope on the way down"
+      ],
+      "baseFinding": "The base is a small col at the toe of the ridge, at the top of the McALLISTER glacier's 30-degree apron, and the thing directly above it is a line of gendarmes on the crest. Gendarmes on the skyline above a small col at the top of the apron is the confirmation.\n\nCross the moat at the col, not at the snow gully. There is an alternative snow gully nearby that parties sometimes use to gain the ridge, and it is guarded by a large moat that usually still needs a short rappel to bypass. The route's own start is easy fifth-class rock straight off the small col at the toe. If you are eyeing a snow gully with a big gap at its head, you are looking at the alternative, not the route.\n\nThe length test is decisive on this peak because the four routes are wildly different lengths: this one is three pitches, each well under 25 m. If you are running full rope lengths, or if you are still climbing after three, you are on the Southwest Buttress (nine pitches from the other side) or the East Ridge (a long day off a different col).\n\nA fixed-gear confirmation, and a warning with it: the crest carries a lot of old fixed slings on rock horns left by earlier parties, and higher up a piton marks a slabby section leading to a V-slot gully. Plenty of tat on horns is a sign you are on the trade line — but it is aging tat, an anchor block has failed here before, and it should be backed up rather than trusted.\n\nAnd know which side of the needle you are on: this route is reached by climbing the McAllister's apron northwest. The Southwest Buttress lines are reached by continuing to the Marble Creek-McALLISTER Pass and dropping about 700 vertical ft to a snow gully below it. The East Ridge starts from the col between Point 8386 and the Needle. Three different cols; check which one you crossed."
+     },
+     {
+      "name": "From Klawatti Peak over the Inspiration Glacier (link-up)",
+      "notes": "This is the last morning of a four-day glaciated route that starts at Thunder Creek and crosses the Klawatti ice cap, taking Tricouni, Primus, Austera and Klawatti on the way. The camp on the ice cap is where you set out for the needle.\n\nFrom the Klawatti camp, traverse the Inspiration Glacier to the base of Dorado Needle. The needle itself is class 5 with snow and ice on the rock, so expect mixed climbing, not a walk.\n\nThe plan differs from the shared approach from Cascade River road: two rappels come off the summit, then you cross the Inspiration Glacier to the saddle above Eldorado Creek and descend the creek to the Cascade River road. A car shuttle is needed.",
+      "season": "Late Jun–Sep",
+      "hazards": [
+       "Crevasses on the Inspiration Glacier",
+       "Snow and ice on class 5 rock",
+       "Two rappels off the summit"
+      ],
+      "whyThisWay": "Choose it when the needle is the finish of the ice cap traverse and you are already camped on the glacier."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Inspiration to McAllister, then the small col at the toe of the ridge",
+      "notes": "Shared Eldorado approach: from the large trailhead parking area on Cascade River Road near 2,100 ft, about 20 miles from Marblemount, backtrack a short way downstream to a log or ford crossing of the Cascade River and pick up the climbers' path on the far bank. The unmaintained boot path climbs through forest and then talus, gaining roughly 1,500 ft, before breaking into open slopes; stay right of the large windfall area and avoid crossing Eldorado Creek. Cairns and flagging lead up and right into a broad basin around 5,500-5,800 ft with scattered camps near 6,100 ft. Most parties push on to an Inspiration Glacier high camp near 7,400-7,600 ft — roughly 5.3 miles and 5,300 ft, five to six hours car to camp.\n\nFrom high camp, rope up and cross the Inspiration Glacier, pass through or near the Tepeh Towers saddle, and drop onto the McAllister Glacier, favouring its left (south) side to dodge a large crevasse that opens on the right later in the season.\n\nAscend the McAllister's steep upper apron, about 30 degrees, trending northwest to its top. This is the easiest established route on the peak and is commonly used as the descent for the harder ones.",
+      "season": "Mid-July through September, depending on glacier and moat conditions",
+      "hazards": [
+       "Crevasses on the McAllister Glacier, variable by year and generally avoidable",
+       "A large moat where the route gains the ridge, which deteriorates significantly by late summer",
+       "Aging and degraded rappel webbing left by past parties — one party reported an anchor block dislodging during a rappel here",
+       "Fractured rock with loose flakes prone to catching or dislodging the rope on the way down"
+      ],
+      "baseFinding": "The base is a small col at the toe of the ridge, at the top of the McALLISTER glacier's 30-degree apron, and the thing directly above it is a line of gendarmes on the crest. Gendarmes on the skyline above a small col at the top of the apron is the confirmation.\n\nCross the moat at the col, not at the snow gully. There is an alternative snow gully nearby that parties sometimes use to gain the ridge, and it is guarded by a large moat that usually still needs a short rappel to bypass. The route's own start is easy fifth-class rock straight off the small col at the toe. If you are eyeing a snow gully with a big gap at its head, you are looking at the alternative, not the route.\n\nThe length test is decisive on this peak because the four routes are wildly different lengths: this one is three pitches, each well under 25 m. If you are running full rope lengths, or if you are still climbing after three, you are on the Southwest Buttress (nine pitches from the other side) or the East Ridge (a long day off a different col).\n\nA fixed-gear confirmation, and a warning with it: the crest carries a lot of old fixed slings on rock horns left by earlier parties, and higher up a piton marks a slabby section leading to a V-slot gully. Plenty of tat on horns is a sign you are on the trade line — but it is aging tat, an anchor block has failed here before, and it should be backed up rather than trusted.\n\nAnd know which side of the needle you are on: this route is reached by climbing the McAllister's apron northwest. The Southwest Buttress lines are reached by continuing to the Marble Creek-McALLISTER Pass and dropping about 700 vertical ft to a snow gully below it. The East Ridge starts from the col between Point 8386 and the Needle. Three different cols; check which one you crossed."
+     },
+     {
+      "name": "From Klawatti Peak over the Inspiration Glacier (link-up)",
+      "notes": "This is the last morning of a four-day glaciated route that starts at Thunder Creek and crosses the Klawatti ice cap, taking Tricouni, Primus, Austera and Klawatti on the way. The camp on the ice cap is where you set out for the needle.\n\nFrom the Klawatti camp, traverse the Inspiration Glacier to the base of Dorado Needle. The needle itself is class 5 with snow and ice on the rock, so expect mixed climbing, not a walk.\n\nThe plan differs from the shared approach from Cascade River road: two rappels come off the summit, then you cross the Inspiration Glacier to the saddle above Eldorado Creek and descend the creek to the Cascade River road. A car shuttle is needed.",
+      "season": "Late Jun–Sep",
+      "hazards": [
+       "Crevasses on the Inspiration Glacier",
+       "Snow and ice on class 5 rock",
+       "Two rappels off the summit"
+      ],
+      "whyThisWay": "Choose it when the needle is the finish of the ice cap traverse and you are already camped on the glacier.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Thunder Creek Trailhead (Colonial Creek Campground)",
+        "trailheadLat": 48.6855,
+        "trailheadLng": -121.0925
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_dragontail_peak_r3",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Colchuck Glacier to Colchuck Col",
+      "notes": "Stuart Lake Trailhead at 3,400 ft, Stuart Lake Trail #1599 to the junction at 2.6 miles, then Colchuck Lake Trail #1599A to Colchuck Lake at 5,570 ft — roughly 4.3 miles and 2,200 ft.\n\nThis one does not use Aasgard Pass. Continue around the lake's west and south side toward the Colchuck Glacier under the Colchuck-Dragontail col. Ascend talus and then the glacier: mostly snow early in the season, turning to firmer neve and ice with talus showing through by late season. The east lobe is generally reported free of significant crevassing but gets hard enough to want crampons and an axe. Late in the season a band of blue ice can span most of the snowfield, and parties have found a continuous snow finger on the right to get past it.\n\nAllow three to four hours from the lake.",
+      "season": "May-Jul, best on a firm consolidated snowpack",
+      "hazards": [
+       "Firm morning snow and ice on the glacier — crampons and axe",
+       "A blue-ice band across the snowfield late in the season",
+       "The couloir is a fall-line funnel for rockfall and icefall from above — start early, before sun-loosened debris and softening snow"
+      ],
+      "baseFinding": "Climb the glacier to Colchuck Col. The couloir entrance is not at the col — it is a couple of hundred feet left of it, meaning east, toward Dragontail.\n\nThe confirmation is what the gully ends in. Pandora's Box is a notch that goes right through the ridge: standing in it you look down the far side, into the Colchuck basin on one hand and the Dragontail side on the other. If the gully you are in simply fades out onto a summit slope rather than opening into a slot you can see through, you are in the wrong feature.\n\nFrom the notch the summit is reached by descending a little and traversing left, north-east, toward the top; there is also an exit about thirty feet below the notch leading left onto twenty feet or so of class 4 rock and then the ridgeline.\n\nIf you have topped out at the col itself with Colchuck Peak on your right, you have simply reached the col and not yet started the route — walk left along the base of the ridge."
+     },
+     {
+      "name": "After Colchuck Peak, from Colchuck Col (link-up)",
+      "notes": "The link-up starts at the Stuart Lake and Colchuck Lake trailhead and gains Colchuck Col by the Colchuck Glacier above Colchuck Lake. Colchuck Peak is a short class 2–3 walk west from the col, so it comes first.\n\nBack at the col, climb a steep gully east to a notch on the ridge, downclimb the far side and make a rising traverse to the Dragontail summit. This is class 3 scrambling, with a steep snow finger just past the notch early in the season. An axe and crampons are standard, and late-season glacier ice is harder.\n\nThe descent changes: go southeast to a pass and down snowfields and loose ground to Aasgard Pass, then around Colchuck Lake to the trailhead. It is steep, with about 2,000 feet of descent.",
+      "hazards": [
+       "Steep snow finger beyond the notch early in the season",
+       "Hard ice on the glacier late in the season",
+       "Steep, loose descent to Aasgard Pass",
+       "Class 3 scrambling around the notch"
+      ],
+      "whyThisWay": "Take it to stack Colchuck and Dragontail in one day from the col and finish over Aasgard Pass instead of reversing the glacier."
+     },
+     {
+      "name": "Back over Colchuck Peak (Stuart Range link-up)",
+      "notes": "This is the last summit of the five-peak traverse that begins at the Esmeralda Basin trailhead with Mount Stuart; you reach Colchuck Col via Argonaut and Colchuck.\n\nReturn to the col from Colchuck, climb a steep gully to a notch on Dragontail's ridge, downclimb the far side, then make a rising traverse to the summit.\n\nThere is no approach from Colchuck Lake. The descent heads toward Aasgard Pass and Colchuck Lake and out to the Stuart Lake trailhead; some parties drop through the Snow Lakes basin to the Snow Lakes trailhead instead.",
+      "hazards": [
+       "Steep gully to the notch",
+       "Downclimb on the far side of the notch",
+       "Snow near the col",
+       "Tired party at the end of a long chain"
+      ],
+      "whyThisWay": "Take it when Dragontail finishes the Stuart Range traverse and you are already standing on Colchuck Col."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Colchuck Glacier to Colchuck Col",
+      "notes": "Stuart Lake Trailhead at 3,400 ft, Stuart Lake Trail #1599 to the junction at 2.6 miles, then Colchuck Lake Trail #1599A to Colchuck Lake at 5,570 ft — roughly 4.3 miles and 2,200 ft.\n\nThis one does not use Aasgard Pass. Continue around the lake's west and south side toward the Colchuck Glacier under the Colchuck-Dragontail col. Ascend talus and then the glacier: mostly snow early in the season, turning to firmer neve and ice with talus showing through by late season. The east lobe is generally reported free of significant crevassing but gets hard enough to want crampons and an axe. Late in the season a band of blue ice can span most of the snowfield, and parties have found a continuous snow finger on the right to get past it.\n\nAllow three to four hours from the lake.",
+      "season": "May-Jul, best on a firm consolidated snowpack",
+      "hazards": [
+       "Firm morning snow and ice on the glacier — crampons and axe",
+       "A blue-ice band across the snowfield late in the season",
+       "The couloir is a fall-line funnel for rockfall and icefall from above — start early, before sun-loosened debris and softening snow"
+      ],
+      "baseFinding": "Climb the glacier to Colchuck Col. The couloir entrance is not at the col — it is a couple of hundred feet left of it, meaning east, toward Dragontail.\n\nThe confirmation is what the gully ends in. Pandora's Box is a notch that goes right through the ridge: standing in it you look down the far side, into the Colchuck basin on one hand and the Dragontail side on the other. If the gully you are in simply fades out onto a summit slope rather than opening into a slot you can see through, you are in the wrong feature.\n\nFrom the notch the summit is reached by descending a little and traversing left, north-east, toward the top; there is also an exit about thirty feet below the notch leading left onto twenty feet or so of class 4 rock and then the ridgeline.\n\nIf you have topped out at the col itself with Colchuck Peak on your right, you have simply reached the col and not yet started the route — walk left along the base of the ridge."
+     },
+     {
+      "name": "After Colchuck Peak, from Colchuck Col (link-up)",
+      "notes": "The link-up starts at the Stuart Lake and Colchuck Lake trailhead and gains Colchuck Col by the Colchuck Glacier above Colchuck Lake. Colchuck Peak is a short class 2–3 walk west from the col, so it comes first.\n\nBack at the col, climb a steep gully east to a notch on the ridge, downclimb the far side and make a rising traverse to the Dragontail summit. This is class 3 scrambling, with a steep snow finger just past the notch early in the season. An axe and crampons are standard, and late-season glacier ice is harder.\n\nThe descent changes: go southeast to a pass and down snowfields and loose ground to Aasgard Pass, then around Colchuck Lake to the trailhead. It is steep, with about 2,000 feet of descent.",
+      "hazards": [
+       "Steep snow finger beyond the notch early in the season",
+       "Hard ice on the glacier late in the season",
+       "Steep, loose descent to Aasgard Pass",
+       "Class 3 scrambling around the notch"
+      ],
+      "whyThisWay": "Take it to stack Colchuck and Dragontail in one day from the col and finish over Aasgard Pass instead of reversing the glacier.",
+      "viaRouteId": "wa_colchuck_peak_colchuck_glacier"
+     },
+     {
+      "name": "Back over Colchuck Peak (Stuart Range link-up)",
+      "notes": "This is the last summit of the five-peak traverse that begins at the Esmeralda Basin trailhead with Mount Stuart; you reach Colchuck Col via Argonaut and Colchuck.\n\nReturn to the col from Colchuck, climb a steep gully to a notch on Dragontail's ridge, downclimb the far side, then make a rising traverse to the summit.\n\nThere is no approach from Colchuck Lake. The descent heads toward Aasgard Pass and Colchuck Lake and out to the Stuart Lake trailhead; some parties drop through the Snow Lakes basin to the Snow Lakes trailhead instead.",
+      "hazards": [
+       "Steep gully to the notch",
+       "Downclimb on the far side of the notch",
+       "Snow near the col",
+       "Tired party at the end of a long chain"
+      ],
+      "whyThisWay": "Take it when Dragontail finishes the Stuart Range traverse and you are already standing on Colchuck Col.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Esmeralda Basin Trailhead (FR-9737)",
+        "trailheadLat": 47.43656,
+        "trailheadLng": -120.93697
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_dumbell_mountain_west",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Phelps Creek Trail #1511 to Spider Meadow and upper Phelps Basin",
+      "notes": "From the Phelps Creek Trailhead at about 3,500 ft at the end of FR-6211, follow Phelps Creek Trail #1511 north up the east side of the creek. It climbs gently — roughly 1,900 ft over five or six miles — through old and second growth, with several small side streams giving reliable water the whole way. After a heavy avalanche winter the tread threads graveyards of downed timber pushed across it from the slopes to the west.\n\nSpider Meadow near 5,150-5,400 ft is the last easy, reliable water. Walk the length of the meadow to its head, where the trail forks. The fork is unsigned: the left branch carries on toward Spider Gap and Larch Knob, and the Dumbell path is the right-hand one, an old climbers' trail into lower Phelps Basin. Most parties camp in the basin around 5,700 to 6,000 ft.\n\nNote that FR-6200 has been closed beyond Atkinson Flat under a storm-damage order, which blocks the drive to this trailhead entirely.",
+      "season": "Late Jul-Sep. Before that the approach gully and the upper basin are full snow, wanting an axe and often crampons; snow returns to the upper mountain by late September",
+      "hazards": [
+       "Several parallel gullies and ledge systems on the south face that look identical and do not all go — the documented way to get cliffed out here",
+       "A reported truck-sized snow block perched on a slab near 8,000 ft in the direct south-face gully",
+       "Loose rock and rubble in the gully and on the summit ledges, with parties above you",
+       "Lookalike notches and false summits near the top",
+       "FR-6200 closed beyond Atkinson Flat under a storm-damage order, which blocks the standard drive entirely"
+      ],
+      "primary": true,
+      "baseFinding": "The approach to the climbing is a creek, and it is the only way through an otherwise cliffy face. From camp in upper Phelps Basin, leave the last of the boot path and head east-north-east beside a tumbling side creek. That creek cuts the one weakness in the cliffs above the basin; the broad talus-and-scree gully on Dumbell's south side follows it. If you are working up an open face with no water beside you, you are not in the breach.\n\nThe first arrival is a notch on the south-east shoulder, around 7,900 ft, reached by climbing that gully out of the basin directly south of the summit. Grass and heather give way to talus and — through about mid-August — moderate snow.\n\nThen comes the measurement that decides the day, and it is counted in yards rather than looked for: from the notch, go 100 to 200 yards left — west — and take the gully there. Not the gully at the notch. Aim for the right-hand side of the south face, where the easiest gully system starts. Several parallel gullies and ledge lines look alike here and they do not all go: the wrong one cliffs you out below the summit ridge.\n\nWhat confirms you chose right: a little scrambling above that gully gains a system of ledges which then zig-zags up onto the West Ridge. Ledges that zig-zag rather than a continuous line, and a ridge crest at the top of them, is the confirmation. A gully that runs out against steeper rock with no ledge system is the wrong one — go back down and try further west.\n\nThe summit warning is real and it is about lookalikes: from the west ridge a few hundred feet of easy but exposed Class 3 leads to the top, and similar-looking notches and false summits near the top have sent parties astray. Keep track of which top you are on rather than assuming the first one is it.\n\nOne object to know about: a party has reported an unstable, truck-sized snow block perched on a slab near 8,000 ft in the direct south-face gully. Treat the direct line under it as loaded ground rather than a shortcut."
+     },
+     {
+      "name": "Spider Gap from Railroad Creek and Lyman Lake (Holden Village)",
+      "notes": "A longer alternate reaches the same basin from the east over Spider Gap from Railroad Creek and Lyman Lake out of Holden Village. It is used by parties already doing that loop, not as a way in.",
+      "whyThisWay": "For parties already doing the Holden Village, Lyman Lake and Spider Gap loop who drop into Phelps Basin from the east; a much longer trip than walking up Phelps Creek."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Phelps Creek Trail #1511 to Spider Meadow and upper Phelps Basin",
+      "notes": "From the Phelps Creek Trailhead at about 3,500 ft at the end of FR-6211, follow Phelps Creek Trail #1511 north up the east side of the creek. It climbs gently — roughly 1,900 ft over five or six miles — through old and second growth, with several small side streams giving reliable water the whole way. After a heavy avalanche winter the tread threads graveyards of downed timber pushed across it from the slopes to the west.\n\nSpider Meadow near 5,150-5,400 ft is the last easy, reliable water. Walk the length of the meadow to its head, where the trail forks. The fork is unsigned: the left branch carries on toward Spider Gap and Larch Knob, and the Dumbell path is the right-hand one, an old climbers' trail into lower Phelps Basin. Most parties camp in the basin around 5,700 to 6,000 ft.\n\nNote that FR-6200 has been closed beyond Atkinson Flat under a storm-damage order, which blocks the drive to this trailhead entirely.",
+      "season": "Late Jul-Sep. Before that the approach gully and the upper basin are full snow, wanting an axe and often crampons; snow returns to the upper mountain by late September",
+      "hazards": [
+       "Several parallel gullies and ledge systems on the south face that look identical and do not all go — the documented way to get cliffed out here",
+       "A reported truck-sized snow block perched on a slab near 8,000 ft in the direct south-face gully",
+       "Loose rock and rubble in the gully and on the summit ledges, with parties above you",
+       "Lookalike notches and false summits near the top",
+       "FR-6200 closed beyond Atkinson Flat under a storm-damage order, which blocks the standard drive entirely"
+      ],
+      "primary": true,
+      "baseFinding": "The approach to the climbing is a creek, and it is the only way through an otherwise cliffy face. From camp in upper Phelps Basin, leave the last of the boot path and head east-north-east beside a tumbling side creek. That creek cuts the one weakness in the cliffs above the basin; the broad talus-and-scree gully on Dumbell's south side follows it. If you are working up an open face with no water beside you, you are not in the breach.\n\nThe first arrival is a notch on the south-east shoulder, around 7,900 ft, reached by climbing that gully out of the basin directly south of the summit. Grass and heather give way to talus and — through about mid-August — moderate snow.\n\nThen comes the measurement that decides the day, and it is counted in yards rather than looked for: from the notch, go 100 to 200 yards left — west — and take the gully there. Not the gully at the notch. Aim for the right-hand side of the south face, where the easiest gully system starts. Several parallel gullies and ledge lines look alike here and they do not all go: the wrong one cliffs you out below the summit ridge.\n\nWhat confirms you chose right: a little scrambling above that gully gains a system of ledges which then zig-zags up onto the West Ridge. Ledges that zig-zag rather than a continuous line, and a ridge crest at the top of them, is the confirmation. A gully that runs out against steeper rock with no ledge system is the wrong one — go back down and try further west.\n\nThe summit warning is real and it is about lookalikes: from the west ridge a few hundred feet of easy but exposed Class 3 leads to the top, and similar-looking notches and false summits near the top have sent parties astray. Keep track of which top you are on rather than assuming the first one is it.\n\nOne object to know about: a party has reported an unstable, truck-sized snow block perched on a slab near 8,000 ft in the direct south-face gully. Treat the direct line under it as loaded ground rather than a shortcut."
+     },
+     {
+      "name": "Spider Gap from Railroad Creek and Lyman Lake (Holden Village)",
+      "notes": "A longer alternate reaches the same basin from the east over Spider Gap from Railroad Creek and Lyman Lake out of Holden Village. It is used by parties already doing that loop, not as a way in.",
+      "whyThisWay": "For parties already doing the Holden Village, Lyman Lake and Spider Gap loop who drop into Phelps Basin from the east; a much longer trip than walking up Phelps Creek.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Holden Village (Railroad Creek)",
+        "trailheadLat": 48.1993,
+        "trailheadLng": -120.7741
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_scramble_route",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Longmire, the Nisqually suspension bridge and the Eagle Peak Trail to the saddle",
+      "notes": "The Eagle Peak trailhead is about 300 ft past the suspension bridge on the east side of the Nisqually River at Longmire, which is normally reachable year-round.\n\nThe maintained trail — about 7.2 miles round trip and nearly 3,000 ft of gain — climbs steeply through old-growth forest for roughly two miles to a stream crossing, continues about a mile to a meadow, then steepens over rocky ground for a final half mile to Eagle Peak Saddle at about 5,700-5,720 ft, where the maintained trail ends.\n\nThe saddle is exposed, with cliff edges that hold cornices into early summer. Everything above it is scrambling on a climbers' path.",
+      "season": "Roughly Jul-Sep; the saddle can be corniced with lingering snow into June",
+      "hazards": [
+       "Exposed terrain at the saddle with cliff edges and cornices into June — falls here are fatal",
+       "Loose holds on the class 4 rock step, which most parties should bypass",
+       "The crux step is harder to descend than to climb, with a blind foothold",
+       "Rockfall between parties on a narrow ridge",
+       "Steep meadow avalanche terrain in winter",
+       "Wet rock materially increases the scrambling difficulty"
+      ],
+      "baseFinding": "The maintained trail ends at the saddle, and the saddle is not the summit. Eagle Peak Saddle is about 5,700 ft; the summit is 5,958 ft, a short scramble north of the saddle. The trail ending is the start of the route, not the end of it.\n\nThe base of the technical ground is a rock step with loose holds, reached by following the climbers' path north from the saddle. That step is class 4 and it is harder coming down than going up.\n\nThe most useful finding here is about the bypass, because most parties want it and it is behind them by the time they need it: go left 100 to 200 feet into a short class 3 gully, climb it to a ledge, and rejoin the main line at the top of the rock step. So if you are standing under a loose class 4 step wondering whether it is harder than advertised, you walked past the bypass one to two hundred feet back on your left.\n\nThe false summit is on your left and the rule is simple: stay right. If the high ground ahead of you is off to the left, that is the false summit, not the top.\n\nThe ridge is exposed on both sides for the whole stretch above the saddle, on uneven ground. Ground that only falls away on one side means you are still on the approach path, not on the crest.\n\nAnd one thing worth fixing in your head before you commit, because it is the descent that catches people: the crux step is harder downwards, with a blind foothold. Face outward, pivot right to face into the rock, then step down. Deciding that at the top of it in the rain is too late."
+     },
+     {
+      "name": "Final summit after Chutla Peak (Tatoosh traverse)",
+      "notes": "The traverse starts at the Snow Lake trailhead and runs west to east along the crest, tagging peak after peak through Wahpenayo and Chutla.\n\nThe stretch before Eagle is the slowest: thick timber and bushwhacking, and Chutla is often just passed on the ridge. Eagle is the last summit, and an easy trail serves for the way off; a steep wall is there for those wanting more.\n\nMost parties finish down the Eagle Peak trail to the road, then use a shuttle car at Longmire or walk the road back to the start.",
+      "hazards": [
+       "Thick timber and bushwhacking before the summit",
+       "Steep wall if you choose it over the trail",
+       "Dry crest with little water"
+      ],
+      "whyThisWay": "Take it when Eagle is the closing summit of the Tatoosh traverse and the trail becomes your exit."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Longmire, the Nisqually suspension bridge and the Eagle Peak Trail to the saddle",
+      "notes": "The Eagle Peak trailhead is about 300 ft past the suspension bridge on the east side of the Nisqually River at Longmire, which is normally reachable year-round.\n\nThe maintained trail — about 7.2 miles round trip and nearly 3,000 ft of gain — climbs steeply through old-growth forest for roughly two miles to a stream crossing, continues about a mile to a meadow, then steepens over rocky ground for a final half mile to Eagle Peak Saddle at about 5,700-5,720 ft, where the maintained trail ends.\n\nThe saddle is exposed, with cliff edges that hold cornices into early summer. Everything above it is scrambling on a climbers' path.",
+      "season": "Roughly Jul-Sep; the saddle can be corniced with lingering snow into June",
+      "hazards": [
+       "Exposed terrain at the saddle with cliff edges and cornices into June — falls here are fatal",
+       "Loose holds on the class 4 rock step, which most parties should bypass",
+       "The crux step is harder to descend than to climb, with a blind foothold",
+       "Rockfall between parties on a narrow ridge",
+       "Steep meadow avalanche terrain in winter",
+       "Wet rock materially increases the scrambling difficulty"
+      ],
+      "baseFinding": "The maintained trail ends at the saddle, and the saddle is not the summit. Eagle Peak Saddle is about 5,700 ft; the summit is 5,958 ft, a short scramble north of the saddle. The trail ending is the start of the route, not the end of it.\n\nThe base of the technical ground is a rock step with loose holds, reached by following the climbers' path north from the saddle. That step is class 4 and it is harder coming down than going up.\n\nThe most useful finding here is about the bypass, because most parties want it and it is behind them by the time they need it: go left 100 to 200 feet into a short class 3 gully, climb it to a ledge, and rejoin the main line at the top of the rock step. So if you are standing under a loose class 4 step wondering whether it is harder than advertised, you walked past the bypass one to two hundred feet back on your left.\n\nThe false summit is on your left and the rule is simple: stay right. If the high ground ahead of you is off to the left, that is the false summit, not the top.\n\nThe ridge is exposed on both sides for the whole stretch above the saddle, on uneven ground. Ground that only falls away on one side means you are still on the approach path, not on the crest.\n\nAnd one thing worth fixing in your head before you commit, because it is the descent that catches people: the crux step is harder downwards, with a blind foothold. Face outward, pivot right to face into the rock, then step down. Deciding that at the top of it in the rain is too late."
+     },
+     {
+      "name": "Final summit after Chutla Peak (Tatoosh traverse)",
+      "notes": "The traverse starts at the Snow Lake trailhead and runs west to east along the crest, tagging peak after peak through Wahpenayo and Chutla.\n\nThe stretch before Eagle is the slowest: thick timber and bushwhacking, and Chutla is often just passed on the ridge. Eagle is the last summit, and an easy trail serves for the way off; a steep wall is there for those wanting more.\n\nMost parties finish down the Eagle Peak trail to the road, then use a shuttle car at Longmire or walk the road back to the start.",
+      "hazards": [
+       "Thick timber and bushwhacking before the summit",
+       "Steep wall if you choose it over the trail",
+       "Dry crest with little water"
+      ],
+      "whyThisWay": "Take it when Eagle is the closing summit of the Tatoosh traverse and the trail becomes your exit.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Snow Lake Trailhead (Stevens Canyon Road, Mount Rainier NP)",
+        "trailheadLat": 46.7678,
+        "trailheadLng": -121.7076
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_enchantment_peak_east_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Prusik Pass to the northeast summit",
+      "notes": "Prusik Pass is reached either from the west — Stuart Lake Trailhead, Colchuck Lake, Aasgard Pass, then across the core Enchantment basin — or from the north and east on the much longer Snow Creek / Snow Lakes trail (#1553) into the upper basin.\n\nFrom the pass the line heads west and up the peak's shoulder. Most of it is walking with occasional use of hands, class 2, along the eastern arm; there is a single steeper step at around 7,900 ft.",
+      "season": "Late Jun to early Oct for snow-free ground; outside that the basin travel needs snowshoes or skis",
+      "hazards": [
+       "A single steep step on the east arm around 7,900 ft",
+       "Snow lingering across the basin approach and the shoulder well into summer",
+       "Committing onto the crest toward the southwest summit turns the day into exposed 4th class"
+      ],
+      "baseFinding": "There is no rock base to find here — you walk onto the ridge from the pass. What you have to get right is which summit you finish on, and this is the trap on Enchantment Peak.\n\nThe climbing proper is the last fifteen feet or so: a short third-class pull onto a small flat block roughly six feet square. If your top-out was a short, fun scramble onto a table-sized block, you are on the northeast summit — and a 2023 survey put that summit six to seven feet higher than the southwest one, so this is the true high point despite being the easy one.\n\nThe negative marker: if you have traversed a long way southwest along the crest and are being drawn into sustained, very exposed fourth-class ground, you have left the northeast summit behind. The southwest summit lies about 1,500 ft further along the crest and is a serious exposed fourth-class scramble, not a continuation of this route.\n\nIf you top out on something broad and walkable with no scramble at all, you are on one of the intermediate bumps between the two summits, which are noticeably lower than the northeast top."
+     },
+     {
+      "name": "Over Cannon Mountain via the Druid Plateau (link-up)",
+      "notes": "The link-up starts at the Eightmile Road end and climbs Cannon Mountain by its northeast ridge, a class 3 scramble that ends on a plateau.\n\nFrom Cannon, cross the Druid Plateau, passing the tarns above Shield Lake and Coney Lake, to Prusik Pass, then walk west to Enchantment Peak. The final scramble is class 3, with a short steeper pillar near the top and exposed, vertical but easy moves close to the tiny summit. The plateau has little or no water, so refill at Coney Lake.\n\nThe descent differs from the direct way: head toward the top of Aasgard Pass, which is hard to find from the peak and has cliffed out several parties, then drop to Colchuck Lake and the car. This makes a loop of about 14 miles.",
+      "season": "Late summer–early fall",
+      "hazards": [
+       "Little or no water on the Druid Plateau",
+       "Hard-to-find top of Aasgard Pass",
+       "Exposed finish on the summit pillar",
+       "Finishing in the dark on Aasgard"
+      ],
+      "whyThisWay": "Take it when you are already on Cannon and want a loop that adds Enchantment Peak for modest extra distance and avoids retracing the scramble."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Prusik Pass to the northeast summit",
+      "notes": "Prusik Pass is reached either from the west — Stuart Lake Trailhead, Colchuck Lake, Aasgard Pass, then across the core Enchantment basin — or from the north and east on the much longer Snow Creek / Snow Lakes trail (#1553) into the upper basin.\n\nFrom the pass the line heads west and up the peak's shoulder. Most of it is walking with occasional use of hands, class 2, along the eastern arm; there is a single steeper step at around 7,900 ft.",
+      "season": "Late Jun to early Oct for snow-free ground; outside that the basin travel needs snowshoes or skis",
+      "hazards": [
+       "A single steep step on the east arm around 7,900 ft",
+       "Snow lingering across the basin approach and the shoulder well into summer",
+       "Committing onto the crest toward the southwest summit turns the day into exposed 4th class"
+      ],
+      "baseFinding": "There is no rock base to find here — you walk onto the ridge from the pass. What you have to get right is which summit you finish on, and this is the trap on Enchantment Peak.\n\nThe climbing proper is the last fifteen feet or so: a short third-class pull onto a small flat block roughly six feet square. If your top-out was a short, fun scramble onto a table-sized block, you are on the northeast summit — and a 2023 survey put that summit six to seven feet higher than the southwest one, so this is the true high point despite being the easy one.\n\nThe negative marker: if you have traversed a long way southwest along the crest and are being drawn into sustained, very exposed fourth-class ground, you have left the northeast summit behind. The southwest summit lies about 1,500 ft further along the crest and is a serious exposed fourth-class scramble, not a continuation of this route.\n\nIf you top out on something broad and walkable with no scramble at all, you are on one of the intermediate bumps between the two summits, which are noticeably lower than the northeast top."
+     },
+     {
+      "name": "Over Cannon Mountain via the Druid Plateau (link-up)",
+      "notes": "The link-up starts at the Eightmile Road end and climbs Cannon Mountain by its northeast ridge, a class 3 scramble that ends on a plateau.\n\nFrom Cannon, cross the Druid Plateau, passing the tarns above Shield Lake and Coney Lake, to Prusik Pass, then walk west to Enchantment Peak. The final scramble is class 3, with a short steeper pillar near the top and exposed, vertical but easy moves close to the tiny summit. The plateau has little or no water, so refill at Coney Lake.\n\nThe descent differs from the direct way: head toward the top of Aasgard Pass, which is hard to find from the peak and has cliffed out several parties, then drop to Colchuck Lake and the car. This makes a loop of about 14 miles.",
+      "season": "Late summer–early fall",
+      "hazards": [
+       "Little or no water on the Druid Plateau",
+       "Hard-to-find top of Aasgard Pass",
+       "Exposed finish on the summit pillar",
+       "Finishing in the dark on Aasgard"
+      ],
+      "whyThisWay": "Take it when you are already on Cannon and want a loop that adds Enchantment Peak for modest extra distance and avoids retracing the scramble.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Stuart Lake Trailhead (end of Eightmile Road)",
+        "trailheadLat": 47.5282,
+        "trailheadLng": -120.82036
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_forbidden_peak_west_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "South face couloir to the West Ridge notch",
+      "hours": "4–5 from camp",
+      "notes": "From the Boston Basin high camp, traverse up and east across talus and the remains of the Quien Sabe Glacier toward Forbidden's south face. Where the glacier is melted out, a class 3 rock spur on climber's right is usually faster and drier than staying on snow; where it is snow-covered or crevassed, rope up. The couloir itself runs about 500 ft and steepens to 40–50° near the top, which is where crampons and an axe stop being optional. Reaching the notch is roughly 2,000 ft above camp.",
+      "gainFt": 2065,
+      "season": "Jun–early Aug, while it still holds snow",
+      "hazards": [
+       "A moat where the snow pulls back from the rock guards the top of the couloir. Expect a short steep step or a band of loose rock to get over it, and expect it to be worse the later in the season you go.",
+       "Rockfall once the sun reaches the couloir — parties above are the usual source, so it pays to be off it early.",
+       "40–50° snow near the top, on ground where a slip does not stop on its own."
+      ],
+      "primary": true,
+      "baseFinding": "The notch is the gap in the crest at the foot of the West Ridge proper, and the couloir below it is the obvious continuous snow line splitting the left-hand edge of the south face. Navigate to the notch, not to the first gully you reach — several lines start off the same snowfield and only this one tops out at the crest. You are at the base of the climbing when you step through the notch onto the ridge crest; from there the route to the summit runs to climber's right."
+     },
+     {
+      "name": "Cat Scratch gullies",
+      "hours": "4–5 from camp",
+      "notes": "When the couloir has gone to loose talus and scree, the usual line moves off the snow onto the rock gully system immediately west — climber's left — of it. Roughly the first 200 ft is class 4, easing to grassy class 3 for the last 200 ft to the notch. It is loose the whole way, and it is slower than it looks on the approach.",
+      "gainFt": 2065,
+      "season": "Late Aug–Sep, dry conditions",
+      "hazards": [
+       "Loose rock from bottom to top. Keep the party out of one another's fall line rather than spread across the gully.",
+       "The parallel gullies are easy to confuse, and committing to the wrong one puts you on the ridge away from the notch with loose ground to traverse back."
+      ],
+      "whyThisWay": "Late summer, once the couloir has gone icy, rocky and prone to rockfall, and the rock gullies to its west offer a surer way to the notch without a snow-to-rock transition.",
+      "baseFinding": "Cat Scratch is not the snow couloir, and that mix-up is the usual reason parties lose time here: it is the parallel rock gully system just west (climber's left) of the couloir, and it tops out at the same notch. Several parallel gullies in that system look alike from below — the correct one finishes at the notch itself rather than on the ridge either side of it, so pick your line by where it ends on the skyline, not by which entrance looks easiest from the basin."
+     },
+     {
+      "name": "Along the crest from Mount Torment (traverse)",
+      "notes": "Start at the Boston Basin trailhead off the Cascade River road and walk several hours to the basin camps. Torment comes first by its south ridge, fourth and low fifth class rock above a bergschrund.\n\nFrom the Torment summit, drop its southeast face, cross the small glacier on the north side, then follow the crest east for about a mile over gendarmes and a knife-edge to the notch below the West Ridge. Glacier gear is needed; the crossing worsens through a warm summer as moats open.\n\nThe descent is the same either way: downclimb the West Ridge with a rappel off the tower or use the east ledges, then rappel gullies to the Boston Basin snow, roughly five to eight rappels in total.",
+      "season": "July–August",
+      "hazards": [
+       "Glacier moats opening late in a warm summer",
+       "Gendarmes and knife-edge on the crest",
+       "Exposed ledges",
+       "Many rappels on the descent"
+      ],
+      "whyThisWay": "Take it when Forbidden follows Torment as a single traverse and you reach the West Ridge notch along the crest instead of from the basin."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "South face couloir to the West Ridge notch",
+      "hours": "4–5 from camp",
+      "notes": "From the Boston Basin high camp, traverse up and east across talus and the remains of the Quien Sabe Glacier toward Forbidden's south face. Where the glacier is melted out, a class 3 rock spur on climber's right is usually faster and drier than staying on snow; where it is snow-covered or crevassed, rope up. The couloir itself runs about 500 ft and steepens to 40–50° near the top, which is where crampons and an axe stop being optional. Reaching the notch is roughly 2,000 ft above camp.",
+      "gainFt": 2065,
+      "season": "Jun–early Aug, while it still holds snow",
+      "hazards": [
+       "A moat where the snow pulls back from the rock guards the top of the couloir. Expect a short steep step or a band of loose rock to get over it, and expect it to be worse the later in the season you go.",
+       "Rockfall once the sun reaches the couloir — parties above are the usual source, so it pays to be off it early.",
+       "40–50° snow near the top, on ground where a slip does not stop on its own."
+      ],
+      "primary": true,
+      "baseFinding": "The notch is the gap in the crest at the foot of the West Ridge proper, and the couloir below it is the obvious continuous snow line splitting the left-hand edge of the south face. Navigate to the notch, not to the first gully you reach — several lines start off the same snowfield and only this one tops out at the crest. You are at the base of the climbing when you step through the notch onto the ridge crest; from there the route to the summit runs to climber's right."
+     },
+     {
+      "name": "Cat Scratch gullies",
+      "hours": "4–5 from camp",
+      "notes": "When the couloir has gone to loose talus and scree, the usual line moves off the snow onto the rock gully system immediately west — climber's left — of it. Roughly the first 200 ft is class 4, easing to grassy class 3 for the last 200 ft to the notch. It is loose the whole way, and it is slower than it looks on the approach.",
+      "gainFt": 2065,
+      "season": "Late Aug–Sep, dry conditions",
+      "hazards": [
+       "Loose rock from bottom to top. Keep the party out of one another's fall line rather than spread across the gully.",
+       "The parallel gullies are easy to confuse, and committing to the wrong one puts you on the ridge away from the notch with loose ground to traverse back."
+      ],
+      "whyThisWay": "Late summer, once the couloir has gone icy, rocky and prone to rockfall, and the rock gullies to its west offer a surer way to the notch without a snow-to-rock transition.",
+      "baseFinding": "Cat Scratch is not the snow couloir, and that mix-up is the usual reason parties lose time here: it is the parallel rock gully system just west (climber's left) of the couloir, and it tops out at the same notch. Several parallel gullies in that system look alike from below — the correct one finishes at the notch itself rather than on the ridge either side of it, so pick your line by where it ends on the skyline, not by which entrance looks easiest from the basin.",
+      "sameStart": true
+     },
+     {
+      "name": "Along the crest from Mount Torment (traverse)",
+      "notes": "Start at the Boston Basin trailhead off the Cascade River road and walk several hours to the basin camps. Torment comes first by its south ridge, fourth and low fifth class rock above a bergschrund.\n\nFrom the Torment summit, drop its southeast face, cross the small glacier on the north side, then follow the crest east for about a mile over gendarmes and a knife-edge to the notch below the West Ridge. Glacier gear is needed; the crossing worsens through a warm summer as moats open.\n\nThe descent is the same either way: downclimb the West Ridge with a rappel off the tower or use the east ledges, then rappel gullies to the Boston Basin snow, roughly five to eight rappels in total.",
+      "season": "July–August",
+      "hazards": [
+       "Glacier moats opening late in a warm summer",
+       "Gendarmes and knife-edge on the crest",
+       "Exposed ledges",
+       "Many rappels on the descent"
+      ],
+      "whyThisWay": "Take it when Forbidden follows Torment as a single traverse and you reach the West Ridge notch along the crest instead of from the basin.",
+      "viaRouteId": "wa_mount_torment_south_ridge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_fortress_mountain_east_ridge",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Trinity and the Chiwawa River Trail to the Chiwawa-Fortress col",
+      "notes": "From Trinity Trailhead near 2,800 ft at the end of FR-6200, follow the Buck Creek and Chiwawa River trails up-valley, staying left at the Red Mountain junction near 5 mi and fording the Chiwawa River. Beyond the ford leave the trail and climb open forest to a basin near 5,500 ft and a bench near 6,300 ft, then traverse diagonally up toward Chiwawa Mountain's east ridge, descending to the roughly 7,200 ft col between Chiwawa and Fortress. Some parties go over Chiwawa's summit first instead. Others approach by way of the Red Mountain Trail and Chiwawa Basin — the same basin the Chiwawa Mountain route uses, which puts you on the col from below rather than from along the ridge.\n\nThe col is a common high camp and this route is very often combined with Chiwawa Mountain from it, which is the practical reason to camp there rather than lower.\n\nRock quality is notably better on the East Ridge itself than in the gully that gains it or on Fortress's south-west face — the opposite of what most parties expect.\n\nStorm damage has closed FR-6200 to vehicles beyond Atkinson Flat, adding roughly seven miles of road-walking each way; check its status with the Wenatchee River Ranger District before you go.",
+      "season": "Jun-Oct. Crampons and an axe are commonly used on the snow slopes crossing to the col even in late summer",
+      "hazards": [
+       "Loose rock in the gully gaining the East Ridge from the col — the worst ground on the route, and reversed on the way down",
+       "An exposed, normally unroped fourth-class step on the final summit pitch",
+       "Cold thigh- to knee-deep fords of the Chiwawa River drainage on the approach",
+       "Steep firm snow crossing to the col, wanting crampons and an axe even late in the season",
+       "About seven extra miles of road-walking each way while FR-6200 is closed beyond Atkinson Flat"
+      ],
+      "primary": true,
+      "baseFinding": "The col is the camp and the gully is the route, and they are not the same place. From the roughly 7,200 ft Chiwawa-Fortress col, the East Ridge is gained by a loose class 3-4 gully. Standing on the col is not standing at the base; you still have a gully to find and climb before the ridge starts.\n\nThe rock itself is the confirmation, and it works backwards from what you would guess: the gully is the loose ground and the ridge above it is the solid ground. So the test that you have topped out of the correct gully onto the correct crest is that the rock gets better. If you have gained a crest and it is still rubble, you are on a subsidiary rib rather than the East Ridge.\n\nThe discriminator against the other route on this mountain: the south-west face is reached from an entirely different valley — Buck Creek Trail and Pass No Pass at about 6,400 ft — and never comes near this col. If your approach involved a way-trail and a pass rather than a cross-country traverse off the Chiwawa River Trail, you are on the other side of the peak.\n\nThe finish is one move and it is unprotected in practice: an exposed fourth-class step just below the summit, normally climbed unroped. That step is the route's crux and its arrival marker — reaching it means the ridge is behind you.\n\nComing back down, the head of the gully is the thing to find, and it is easier to walk past from above than from below. Follow the crest back until the ground drops away toward the col, and descend carefully; the gully is the loosest part of the day in both directions.\n\nIf you continue to Chiwawa Mountain from the col — which many parties do — note that its route works up the south-west side on slabs and talus from that same col, so the two climbs share a base and diverge immediately."
+     },
+     {
+      "name": "Red Mountain Trail into Chiwawa Basin, then up to the Chiwawa-Fortress col",
+      "notes": "Start at Trinity as for the main way, but at the fork where the valley trail splits, take the right branch onto the Red Mountain Trail instead of carrying on toward the river ford. About 3.7 miles up the Red Mountain Trail a smaller, less obvious path turns off downhill to the left; it drops a few hundred feet into the Chiwawa Basin meadows and fades out near the headwaters of the river. From the meadows climb toward the col between Chiwawa Mountain and Fortress at about 7,200 ft, which has good camping, and pick up the East Ridge from there.",
+      "whyThisWay": "To reach the Chiwawa-Fortress col from below through the Chiwawa Basin meadows, leaving the river trail early; a good camp option, and the same basin used for Chiwawa Mountain."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Trinity and the Chiwawa River Trail to the Chiwawa-Fortress col",
+      "notes": "From Trinity Trailhead near 2,800 ft at the end of FR-6200, follow the Buck Creek and Chiwawa River trails up-valley, staying left at the Red Mountain junction near 5 mi and fording the Chiwawa River. Beyond the ford leave the trail and climb open forest to a basin near 5,500 ft and a bench near 6,300 ft, then traverse diagonally up toward Chiwawa Mountain's east ridge, descending to the roughly 7,200 ft col between Chiwawa and Fortress. Some parties go over Chiwawa's summit first instead. Others approach by way of the Red Mountain Trail and Chiwawa Basin — the same basin the Chiwawa Mountain route uses, which puts you on the col from below rather than from along the ridge.\n\nThe col is a common high camp and this route is very often combined with Chiwawa Mountain from it, which is the practical reason to camp there rather than lower.\n\nRock quality is notably better on the East Ridge itself than in the gully that gains it or on Fortress's south-west face — the opposite of what most parties expect.\n\nStorm damage has closed FR-6200 to vehicles beyond Atkinson Flat, adding roughly seven miles of road-walking each way; check its status with the Wenatchee River Ranger District before you go.",
+      "season": "Jun-Oct. Crampons and an axe are commonly used on the snow slopes crossing to the col even in late summer",
+      "hazards": [
+       "Loose rock in the gully gaining the East Ridge from the col — the worst ground on the route, and reversed on the way down",
+       "An exposed, normally unroped fourth-class step on the final summit pitch",
+       "Cold thigh- to knee-deep fords of the Chiwawa River drainage on the approach",
+       "Steep firm snow crossing to the col, wanting crampons and an axe even late in the season",
+       "About seven extra miles of road-walking each way while FR-6200 is closed beyond Atkinson Flat"
+      ],
+      "primary": true,
+      "baseFinding": "The col is the camp and the gully is the route, and they are not the same place. From the roughly 7,200 ft Chiwawa-Fortress col, the East Ridge is gained by a loose class 3-4 gully. Standing on the col is not standing at the base; you still have a gully to find and climb before the ridge starts.\n\nThe rock itself is the confirmation, and it works backwards from what you would guess: the gully is the loose ground and the ridge above it is the solid ground. So the test that you have topped out of the correct gully onto the correct crest is that the rock gets better. If you have gained a crest and it is still rubble, you are on a subsidiary rib rather than the East Ridge.\n\nThe discriminator against the other route on this mountain: the south-west face is reached from an entirely different valley — Buck Creek Trail and Pass No Pass at about 6,400 ft — and never comes near this col. If your approach involved a way-trail and a pass rather than a cross-country traverse off the Chiwawa River Trail, you are on the other side of the peak.\n\nThe finish is one move and it is unprotected in practice: an exposed fourth-class step just below the summit, normally climbed unroped. That step is the route's crux and its arrival marker — reaching it means the ridge is behind you.\n\nComing back down, the head of the gully is the thing to find, and it is easier to walk past from above than from below. Follow the crest back until the ground drops away toward the col, and descend carefully; the gully is the loosest part of the day in both directions.\n\nIf you continue to Chiwawa Mountain from the col — which many parties do — note that its route works up the south-west side on slabs and talus from that same col, so the two climbs share a base and diverge immediately."
+     },
+     {
+      "name": "Red Mountain Trail into Chiwawa Basin, then up to the Chiwawa-Fortress col",
+      "notes": "Start at Trinity as for the main way, but at the fork where the valley trail splits, take the right branch onto the Red Mountain Trail instead of carrying on toward the river ford. About 3.7 miles up the Red Mountain Trail a smaller, less obvious path turns off downhill to the left; it drops a few hundred feet into the Chiwawa Basin meadows and fades out near the headwaters of the river. From the meadows climb toward the col between Chiwawa Mountain and Fortress at about 7,200 ft, which has good camping, and pick up the East Ridge from there.",
+      "whyThisWay": "To reach the Chiwawa-Fortress col from below through the Chiwawa Basin meadows, leaving the river trail early; a good camp option, and the same basin used for Chiwawa Mountain.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_glacier_peak_cool_glacier_gerdine",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "North Fork Sauk to White Pass, then the Foam Creek high traverse",
+      "notes": "From the North Fork Sauk River trailhead at about 2,050 ft, take Trail #649 up the valley and then the steep switchbacks to the Pacific Crest Trail at White Pass, roughly nine miles in.\n\nRather than dropping into the basin, continue east on the Foam Creek trail for about two miles, cross a ridge saddle near 6,600 ft, and traverse the White Chuck Glacier basin trending north-east to Glacier Gap at about 7,250 ft — where the Suiattle and White Chuck glaciers meet, and the standard high camp.\n\nSummit day from Glacier Gap is short in distance but has intermediate descent in it as well as gain: gentle snow above camp, then a climbers' track over volcanic scree onto the Gerdine and Cool glaciers.",
+      "season": "Jun-Sep",
+      "hazards": [
+       "rockfall corridor below Disappointment Peak on the traverse",
+       "crevasses on the Gerdine and Cool glaciers",
+       "loose volcanic scree on the connecting ground",
+       "long approach with no maintained trail above White Pass"
+      ],
+      "baseFinding": "Glacier Gap is confirmed the same way as for the cleaver — it is the col where two glaciers meet, not a saddle with ice on one side only.\n\nThis route deliberately avoids the fourth-class ground: the line skirts Disappointment Peak by staying on the upper edges of the Gerdine and then the Cool. So the test that you are on the right variation is that you are on snow and scree the whole way, working around the peak rather than over it. If you are scrambling rock and gaining a summit, you have drifted onto the direct line over Disappointment Peak.\n\nOn the Cool Glacier expect to end-run one or two crevasses before rejoining the climbers' track for the final steep pitch to the summit — that track, worn into scree and snow by traffic, is the most reliable confirmation you are on the standard line, so look for it rather than for a feature."
+     },
+     {
+      "name": "From the Glacier Gap camp after Kololo Peak (link-up)",
+      "notes": "The link-up uses the cross-country approach from the North Fork Sauk road to Glacier Gap, a long first day, so plan three to four days. Kololo is the easy outing, over the glacier from the high camp.\n\nOn another day, usually the next, climb from the Glacier Gap camp to the col above Disappointment Peak and follow the south ridge to the summit. Treat it as glacier travel, with crampons and glacier gear. Expect strong wind on the col.\n\nRetrace the south ridge to camp. The walk out is long, crossing toward Foam Basin or White Pass and down to the North Fork Sauk road. In spring, skis cover much of the way.",
+      "hazards": [
+       "Strong wind on the col",
+       "Glacier travel with crevasses",
+       "Long walk out at the end of the trip"
+      ],
+      "whyThisWay": "Take it when you are already camped at Glacier Gap for Kololo and give Glacier Peak its own day from the same high camp."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "North Fork Sauk to White Pass, then the Foam Creek high traverse",
+      "notes": "From the North Fork Sauk River trailhead at about 2,050 ft, take Trail #649 up the valley and then the steep switchbacks to the Pacific Crest Trail at White Pass, roughly nine miles in.\n\nRather than dropping into the basin, continue east on the Foam Creek trail for about two miles, cross a ridge saddle near 6,600 ft, and traverse the White Chuck Glacier basin trending north-east to Glacier Gap at about 7,250 ft — where the Suiattle and White Chuck glaciers meet, and the standard high camp.\n\nSummit day from Glacier Gap is short in distance but has intermediate descent in it as well as gain: gentle snow above camp, then a climbers' track over volcanic scree onto the Gerdine and Cool glaciers.",
+      "season": "Jun-Sep",
+      "hazards": [
+       "rockfall corridor below Disappointment Peak on the traverse",
+       "crevasses on the Gerdine and Cool glaciers",
+       "loose volcanic scree on the connecting ground",
+       "long approach with no maintained trail above White Pass"
+      ],
+      "baseFinding": "Glacier Gap is confirmed the same way as for the cleaver — it is the col where two glaciers meet, not a saddle with ice on one side only.\n\nThis route deliberately avoids the fourth-class ground: the line skirts Disappointment Peak by staying on the upper edges of the Gerdine and then the Cool. So the test that you are on the right variation is that you are on snow and scree the whole way, working around the peak rather than over it. If you are scrambling rock and gaining a summit, you have drifted onto the direct line over Disappointment Peak.\n\nOn the Cool Glacier expect to end-run one or two crevasses before rejoining the climbers' track for the final steep pitch to the summit — that track, worn into scree and snow by traffic, is the most reliable confirmation you are on the standard line, so look for it rather than for a feature."
+     },
+     {
+      "name": "From the Glacier Gap camp after Kololo Peak (link-up)",
+      "notes": "The link-up uses the cross-country approach from the North Fork Sauk road to Glacier Gap, a long first day, so plan three to four days. Kololo is the easy outing, over the glacier from the high camp.\n\nOn another day, usually the next, climb from the Glacier Gap camp to the col above Disappointment Peak and follow the south ridge to the summit. Treat it as glacier travel, with crampons and glacier gear. Expect strong wind on the col.\n\nRetrace the south ridge to camp. The walk out is long, crossing toward Foam Basin or White Pass and down to the North Fork Sauk road. In spring, skis cover much of the way.",
+      "hazards": [
+       "Strong wind on the col",
+       "Glacier travel with crevasses",
+       "Long walk out at the end of the trip"
+      ],
+      "whyThisWay": "Take it when you are already camped at Glacier Gap for Kololo and give Glacier Peak its own day from the same high camp.",
+      "viaRouteId": "wa_kololo_peaks_standard"
+     }
+    ]
+   }
+  }
+ ]
+}

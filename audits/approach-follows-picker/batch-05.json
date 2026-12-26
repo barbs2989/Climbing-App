@@ -1,0 +1,295 @@
+[
+ {
+  "id": "wa_kyes_peak_glaciated_scramble",
+  "single": false,
+  "why": "Columbia Glacier line leaves the same Blanca Lake trail at Virgin Lake.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'From Virgin Lake, take the main tread down into the basin'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_classic_route_3",
+  "single": false,
+  "why": "Traverse starts at the Snow Lake trailhead on Stevens Canyon Road, not Reflection Lakes or Narada Falls. No Denman Peak route in the catalog, so trailhead rather than via.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Snow Lake Trailhead (Stevens Canyon Road)",
+     "lat": 46.7678,
+     "lng": -121.7076
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_classic_route_2 thLat/thLng",
+     "OpenStreetMap trailhead node 'Snow And Bench Lake Trailhead' 46.76779,-121.70815"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_le_conte_mountain_northern_aspect",
+  "single": false,
+  "why": "Link-up is named as coming on from Spider Mountain; Spider's Spider-Formidable col route starts at the same Cascade Pass trailhead. Low: the card notes pass the Spider area but never say the Spider summit is climbed, so 'same' is the fallback if the caller wants no via. [second pass: The card's own notes start the traverse at Cascade Pass, the stored trailhead. It passes the Spider area but never says Spider Mountain's summit is climbed, so 'via' is not supported.]",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: the route 'starts at Cascade Pass'",
+     "stored approach_logistics: Cascade Pass Trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_north_face_3",
+  "single": false,
+  "why": "Snow variant shares the Blue Lake trailhead. Link-up climbs Concord Tower first; only Concord route in the catalog starts at the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'Same approach'"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 2,
+    "kind": "via",
+    "viaRouteId": "wa_concord_tower_north_face",
+    "sources": [
+     "catalog index (Blue Lake Trailhead 48.518965,-120.67436)",
+     "card text: 'From the top of Concord'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_liberty_bell_beckey_route",
+  "single": false,
+  "why": "Early-season variant is the same line from the Blue Lake trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'The same line as the summer approach'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_liberty_crack",
+  "single": false,
+  "why": "Same hairpin pullout.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'Same trailhead and same cairned path'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_little_annapurna_south_slopes",
+  "single": false,
+  "why": "Snow variant is the same line.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'The same line with snow'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_eldorado_peak_east_ridge",
+  "single": false,
+  "why": "Spring snow variant of the same climbers' path from the Eldorado trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: same upper approach under snow; road note refers to the same trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_martin_peak_west_ridge",
+  "single": false,
+  "why": "Link-up climbs Bonanza by the Mary Green Glacier first; that route starts at Holden Village like this one.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_bonanza_peak_mary_green_glacier",
+    "sources": [
+     "catalog index (Holden Village 48.1993,-120.7741)",
+     "card text: 'by the Mary Green Glacier and its northeast ridge'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_bigelow_scramble",
+  "single": false,
+  "why": "Horsehead Pass line uses the same Eagle Lakes trail from Crater Creek.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'stays on the main trail past the Upper Eagle Lake spur'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "single": false,
+  "why": "Row paragraph covers both Hannegan lines; card 1 stays main as today. Whatcom link-up starts across Ross Lake, so Whatcom's own catalog route (wa_north_ridge_2, from Hannegan) cannot be used as via; pin is the Ross Dam parking for the water taxi (card does not name Ross Dam, only the water taxi across Ross Lake).",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: 'From the Hannegan Pass Trailhead'"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   },
+   {
+    "index": 2,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Ross Dam Trailhead (water taxi to Little Beaver)",
+     "lat": 48.7278,
+     "lng": -121.0628,
+     "elevFt": 2100
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_mount_fury_east_southeast_glaciers thLat/thLng",
+     "OpenStreetMap trailhead 48.72777,-121.06260"
+    ],
+    "confidence": "low"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]
