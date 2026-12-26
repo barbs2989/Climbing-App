@@ -121,7 +121,7 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
                 const on = cur === k;
                 return <button key={k} onClick={() => pick(m, k)} disabled={!open || !!pending[m.id] || busy} aria-pressed={on} aria-label={label + " — " + nm}
                   style={{ padding: "8px 12px", borderRadius: 20, fontSize: 13, fontWeight: 700, cursor: open ? "pointer" : "default", whiteSpace: "nowrap",
-                    border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, opacity: open || on ? 1 : 0.55 }}>
+                    border: "1px solid " + (on ? C.brand : C.border), background: on ? "transparent" : C.surface, color: on ? C.text : C.textSub, opacity: open || on ? 1 : 0.55 }}>
                   {(on ? "✓ " : "") + label}
                 </button>;
               })}
