@@ -649,6 +649,22 @@ Landmark assertions in `check:ui` match whole lines, never substrings — a
 substring test passes `"RACK"` on the strength of `"ROUTE TRACK"`, which is exactly
 how a live section gets deleted while the check stays green.
 
+- **`check:area-pages`** (in build, no database, no network; added 2026-12-25 with the website's
+  area pages) builds a four-area catalog in a temp folder, runs the real
+  `scripts/build-area-pages.mjs` over it and reads the HTML. It exists because nothing else looks at
+  those pages: they are written at DEPLOY from the nightly offline state files, after every other
+  guard has run, and a broken one fails no screen in the app. It fails when a described area gets no
+  page; when a place with one climb and no text, or with only filler text, gets one (Google's
+  scaled-content policy: a thin page is worse than none, so such places are named on the page above
+  them); when a small place's climbs go missing from the page above; when a page lacks its own
+  title, description, canonical address or BreadcrumbList; when filler or a source name reaches a
+  page; when the sitemap and the written pages disagree; and when a missing snapshot makes the
+  generator fail instead of writing nothing (the deploy step must never stop the app publishing).
+  **Cannot see:** the live catalog, the page's look, or whether a search engine has indexed
+  anything (that is Search Console, the owner's account). Filler is defined once, in
+  `scripts/lib/area-filler.mjs`; `audits/area-pages/filler-cleanup/patterns.cjs` is the copy the
+  2026-12 cleanup's CommonJS tools read.
+
 ## Running the guards on Windows (since 2026-11-04)
 
 Every guard was written on a Mac. The first `npm run build` on a Windows machine failed **92 of

@@ -15,6 +15,7 @@ the architecture, and the working rules. The detail lives in `docs/`:
 | [docs/codebase/enrichment-prose.md](docs/codebase/enrichment-prose.md) | write researched text into any existing `routes` column |
 | [docs/codebase/scraping.md](docs/codebase/scraping.md) | fetch a web page from a script or research agent (Firecrawl fallback, its key and limits) |
 | [docs/codebase/research-ledger.md](docs/codebase/research-ledger.md) | research or verify route facts, or touch `route_field_evidence` / the lock rules (skills: `.claude/skills/route-research/`) |
+| [docs/codebase/seo.md](docs/codebase/seo.md) | touch the website's ready-made area pages (`scripts/build-area-pages.mjs`), the sitemap, a page title or description, or write catalog text "for SEO" |
 | [docs/codebase/deploy-and-icons.md](docs/codebase/deploy-and-icons.md) | touch `public/`, the manifest, the icons, or the Pages base path |
 | [docs/codebase/algorithms.md](docs/codebase/algorithms.md) | change the partner match score (`compat()`) |
 | [docs/codebase/maintainability.md](docs/codebase/maintainability.md) | debug something that broke on a climber's phone (`npm run errors:read`), look after the LIVE app (`npm run ops:status`, the post-launch runbook), or ask where code lives and why it is shaped the way it is |
