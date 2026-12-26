@@ -216,7 +216,7 @@ try {
   await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); }, /Tell your side/);
   await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
-  if (!ONLY || ONLY.includes("wide")) {
+  if (!ONLY || ONLY.some(n => /^wide/.test(n))) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
     await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
     await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); });
