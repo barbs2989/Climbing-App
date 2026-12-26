@@ -28,6 +28,14 @@ const DROP = [
   ["nh_mount_flume_flume_slide_trail", "season", "a thin page covering under a year"],
   ["me_mount_redington_logging_road_route", "dist_km", "approximate segments from one old log"],
   ["ut_egg_drop_soup", "descent_text", "inferred from a neighbouring route's note"],
+  ["ca_traverse_from_mt_sill", "season", "peak-level months from a generic forecast site"],
+  ["ca_st_jeans_couloir", "season", "peak-level months from a generic forecast site"],
+  ["ca_southwest_buttress_2", "season", "peak-level months from a generic forecast site"],
+  ["co_culebra_peak_northwest_ridge", "season", "the months a private ranch has allowed hikes, not a season"],
+  ["co_sunshine_peak_via_redcloud_peak", "gain_ft", "two pages give 4,800 and 4,240 ft"],
+  ["ny_grace_peak_dix_range_herd_path", "dist_km", "disputed by another page"],
+  ["ny_grace_peak_dix_range_herd_path", "gain_ft", "summed legs on a disputed line"],
+  ["ny_cascade_mountain_slide", "descent_text", "from one party's blog"],
   ["wy_east_ridge_9", "gain_ft", "a sum of two legs from one trip, and the distance beside it runs short of another page"],
   ["wy_east_ridge_9", "dist_km", "half a round trip that another page contradicts"],
   ["co_south_face", "gain_ft", "three reports give three figures"],
@@ -64,7 +72,7 @@ const SUB = {
 };
 const merged = {}, log = [];
 // A route on two lists is researched twice; the first batch (by file name) wins a field.
-const taken = new Set((process.argv[4] ? Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${process.argv[4]}`, "utf8"))) : []).flatMap(([id, e]) => Object.keys(e.set).map(k => id + "." + k)));
+const taken = new Set(process.argv.slice(4).flatMap(a => Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${a}`, "utf8")))).flatMap(([id, e]) => Object.keys(e.set).map(k => id + "." + k)));
 for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix + "-") && f.endsWith(".json")).sort()) {
   for (const [id, e] of Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8")))) {
     const set = { ...(e.set || {}) };
