@@ -248,3 +248,35 @@ same climb as `ab_northwest_low_wall_house_mountain` under a different grade (no
 been through a list. About 5,000 gap routes have saved text that never divides the climb into pitches, and about
 6,900 have no saved text. Each of those needs its own research (a guidebook or a published page per route), which is
 the `route-research` job and not this pipeline.
+
+### Round 5: every saved text read, not keyword-matched (2026-12-26)
+
+Rounds 1-4 picked their routes with keyword tests ("P2", "pitch 2", "second pitch", "first pitch ... next pitch").
+The census after round 4 (`census.mjs`): 22,133 routes with 2+ pitches, 13,897 roped ones with fewer pitches described
+than stored, 11,929 of them in no list yet. Two things were tried for those.
+
+**Web research, route by route: tried, 1 route in 16, stopped.** Lists `w001`/`w002` (the 16 top-ranked classics;
+`BRIEF-web.md`, `build-web-worklist.mjs`, `web-ctx.mjs`): one agent per 8 routes searched for a page that describes the
+pitches. 1 table came of it (`ca_sons_of_yesterday`; plus descent lines for `co_childhood_s_end`). The pages that hold
+pitch-by-pitch text for the rest either refuse a scripted read (SummitPost, theCrag, the Red River guide: HTTP 403) or
+do not exist. What the same agents reported instead: several of those classics DO describe their pitches in the saved
+text, in ways the keyword tests missed ("Pitch #1:", "P-1", "1)", "climb to the tree and belay, then ...").
+
+**So every saved text that mentions a pitch, belay or anchor is read by an agent** (`BRIEF-r5.md`). Of the 11,929:
+4,670 have saved text; 3,274 of those mention a pitch, belay or anchor (the other 1,396 cannot divide a climb and are
+left out); they are `lists/b501.txt` .. `b627.txt`, 25 per list (`build-list-ctx.mjs`, ranked: wider keyword hit, then
+classic, guide stars, stars, most pitches). 6,177 more have a Mountain Project page that was never saved: the licensed
+paced crawl (`~/dev/pitchgap-crawl/crawl-r5.mjs`, 5 s a page) is saving them, and they follow as later lists.
+
+Each list goes: a drafting agent (`BRIEF.md` + the all-sections addendum + `BRIEF-r5.md`, so the pitch table, the
+`rappels` line and the descent note are filled in one pass) -> an independent reviewing agent that checks every line
+against the text and edits the draft (`REVIEW.md`) -> `go.sh`: `pre.sh` (source scan, `validate.mjs`, the copy check,
+`check-facts.mjs`; an all-caps word or a "None" line that mentions a rappel stops the batch), `live-guard.mjs`,
+`apply-one.sh` at one write a second, re-read. `show.mjs` prints a draft for reading; `tally.mjs` totals a range.
+
+What the reviewers take out, list after list: a table whose belays are the drafter's reading of prose, a pitch the
+writer did not climb, leads that are an optional approach or another route's start, a route numbered from part-way up
+a wall, link-ups, crux flags the text does not give to one pitch (the most common edit), a single-rope descent line
+where the text does not show one rope reaches, a "None" walk-off line beside a normal rappel, a two-rope sentence
+resting on a retreat option. A stated 31-35 m drop names the 70 m rope it takes. Stored grades, lengths and pitch
+counts the texts contradict are in each entry's `review.other_findings`; nothing stored was changed for them.
