@@ -1,0 +1,197 @@
+{
+ "nh_pinnacle_direct_rock_climb": {
+  "area": "nh_05_huntington_ravine",
+  "set": {
+   "rappels": "None. Walk off down Huntington Ravine, or traverse across to the Lion Head trail.",
+   "descent_text": "Follow the ridge to the top, then walk down Huntington Ravine or cross over to the Lion Head trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106601602"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106601602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pinnacle_direct_rock_climb.txt"
+   },
+   "changed": "Descent lines only; no pitch breaks in the text.",
+   "pitch_count_found": 0
+  }
+ },
+ "ut_hellgate_highway": {
+  "area": "ut_main_hellgate",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 12,
+    "notes": "Bolted climbing with the difficulty at a small, obvious roof or bulge, which may be around 5.9."
+   },
+   {
+    "pitch": "2",
+    "bolts": 12,
+    "notes": "Move somewhat left and into a shallow corner. The line is bolted."
+   },
+   {
+    "pitch": "3",
+    "bolts": 16,
+    "notes": "A bolted pitch on pocketed rock."
+   },
+   {
+    "pitch": "4",
+    "notes": "Lower-angled, slabby climbing with some dirty patches, finishing close to the top on about 12 bolts. The anchor is shared with Walking with Giants."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112137271"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112137271": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_hellgate_highway.txt"
+   },
+   "changed": "Four pitches from the per-pitch list, and a rappel line. No rappel table: stations not listed. Review: removed rappels and descent_text: a longer rope is suggested, and the 60 m line names no stations.",
+   "pitch_count_found": 4,
+   "unsure": "Per-pitch descriptions are very short, and the mention of a 70 m rope giving more room suggests a 60 m has little to spare."
+  }
+ },
+ "ab_icefields_parkway_north_ice_melt_out": {
+  "area": "ab_icefields_parkway_north_ice",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107906287"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107906287": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_icefields_parkway_north_ice_melt_out.txt"
+   },
+   "changed": "Two-rope sentence only; no per-pitch text.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_bookmark": {
+  "area": "ca_central_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 43,
+    "notes": "Start up a prominent crack beneath the big white dihedral and climb it to a belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short lead that gains Main Ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Follow the large white dihedral above Main Ledge to the top of the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the left.",
+   "descent_text": "From the top, walk off to the left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105875495"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105875495": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bookmark.txt"
+   },
+   "changed": "Three leads from the running text, plus walk-off lines. Review: kept: the second lead is stated to end at Main Ledge, and the dihedral above finishes the three stored pitches.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_horsetail_falls_2_north_gully": {
+  "area": "ca_horsetail_falls_2",
+  "set": {
+   "descent_text": "Top out and walk off. Both the right and left sides work; pick one by whether your next stop is Horsetail Falls or the car."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108571266"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108571266": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_horsetail_falls_2_north_gully.txt"
+   },
+   "changed": "Walk-off descent text only; rappel options probably need two ropes or are uncertain with one. Review: reworded the walk-off line.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_one_line_no_waiting": {
+  "area": "ca_hairpin_wall",
+  "set": {
+   "rappels": "None. Walk off to the right, with some third class scrambling.",
+   "descent_text": "Scramble off to the right over third class terrain."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105928162"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105928162": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_one_line_no_waiting.txt"
+   },
+   "changed": "Walk-off lines only; no per-pitch text.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_pull_my_finger": {
+  "area": "ca_stoned_wheat_thin_cliff",
+  "set": {
+   "rappels": "None. Walk off to the left.",
+   "descent_text": "Walk off to the left from the flat summit. Going right is possible but exposed, with a fall of nearly 200 feet if you slip."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106068356"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106068356": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_pull_my_finger.txt"
+   },
+   "changed": "Walk-off lines only; pitch breaks are not described.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_serpentine_3": {
+  "area": "ca_m_the_weeping_wall",
+  "set": {
+   "descent_text": "Head right along the top until it is possible to scramble down, then return along the foot of the rock."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105789701"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789701": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_serpentine_3.txt"
+   },
+   "changed": "Descent text only; per-pitch text is little more than grades, and no rappel line without a rope length. Review: kept: walking and scrambling down is stated as a way down without the gully rappel.",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "mt_no_sweat_arete": "no per-pitch text; descent mentions are discouraged or ambiguous",
+  "nc_false_paradise": "only pitch 1 is its own; pitches 2-4 are another route",
+  "nc_little_corner": "no per-pitch text",
+  "ut_deep_voodoo": "no per-pitch text",
+  "ut_special_sauce_2": "no per-pitch text",
+  "ab_armadillo_buttress_a_fine_place_for_a_friend": "no per-pitch text; descent fields already filled",
+  "ab_bow_falls_area_bow_falls": "no per-pitch text; descent fields already filled",
+  "az_camptown_races_variation": "no per-pitch text",
+  "bc_bulletheads_north_wild_turkey": "only one pitch of the stored three is described; no descent given",
+  "ca_armando_s_stilletto": "no per-pitch text; descent fields already filled",
+  "ca_harding_s_chimney": "belay breaks ambiguous and do not resolve to the stored 3 pitches; no descent given",
+  "ca_knob_job": "no per-pitch text",
+  "ca_meat_grinder": "no per-pitch text",
+  "nv_fine_whine": "rope length appears only in the gear notes and the number of rappels is not given; no per-pitch table",
+  "or_brother_mike": "one-rope rappel with no rappel count or stations; no per-pitch text",
+  "ut_casual_route": "several unnumbered rappels or handlines with no stations; no per-pitch table"
+ }
+}

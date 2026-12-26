@@ -332,3 +332,13 @@ After b836 the leftover lists were tried. The four thin lists b686-b689 (`node a
 **Seventh part (same day): b837-b863.** The single-keyword tier of the newly saved pages, 27 lists (`node audits/pitch-gap/tally.mjs b837 b863`): 226 routes written, 181 pitch tables (383 pitch entries), 2 rappel tables, 57 rappels lines, 65 descent notes, 429 routes skipped. Yield is about 7 tables a list and uneven (b841, b842 and b844 gave none; b856 gave 13), so a low list is not a reason to stop a tier. Database writes paused once for ten minutes at b857 when the gate reported slow reads, then resumed. The rules this tier added are at the end of `AGENT-review-extra.md`.
 
 **Correction to the note above about b578-b627.** That note called the older single-keyword lists dry after one sample (b577). Two more samples say otherwise: b600 drafted 3 tables and b620 drafted 9. b577 is a list of long alpine classics whose pages summarise; it does not stand for the rest. b578-b627 are worked next as an eighth part.
+
+**Eighth part (same day): b578, b600, b620 written; b579-b590 reviewed and HELD.** The older single-keyword lists. Written: 18 routes, 11 pitch tables (27 pitch entries), 6 rappels lines, 7 descent notes, 0 refused. Then the database gate reported slow reads three times inside twenty minutes (1.6 s at 14:39, 2.0 s at 14:54, with healthy readings between), so writing stopped under the throttle rule and the slot was released.
+
+What is held, already drafted, checked by a second agent and read line by line, is in `audits/pitch-gap/ready/` (the `drafts/` folder is not kept by git): b580-b590 hold 71 pitch tables, 1 rappel table, 16 rappels lines and 23 descent notes; b579 holds nothing to write. Nothing in `ready/` has touched the database.
+
+To resume:
+1. Hold the database slot and see the gate healthy.
+2. `cp audits/pitch-gap/ready/*.json audits/pitch-gap/drafts/`
+3. For each list in order, `bash audits/pitch-gap/go.sh bNNN 2>&1 | tail -4`, expecting "refused: 0". A list that is applied leaves `drafts/` for `batches/` and gains a line in `applied.txt`; delete its copy from `ready/`.
+4. Then draft, review and apply b591-b599, b601-b619 and b621-b627 the same way (lists are in `lists/`). Yield so far in this tier: about 7 tables a list on the crag lists (b580-b587), none on the long alpine lists (b588-b590), which give only a few descent lines.

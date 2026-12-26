@@ -1,0 +1,81 @@
+{
+  "bc_psyche_slab_delusional_reality": {
+    "area": "bc_psyche_slab",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106216094"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106216094": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_psyche_slab_delusional_reality.txt"
+      },
+      "changed": "Two-rope sentence only; no per-pitch text, and no descent_text because the descent needs two ropes.",
+      "pitch_count_found": 0,
+      "unsure": "The call for two ropes sits just before the rappel directions, and is read as a descent requirement."
+    }
+  },
+  "bc_the_old_settler_central_peak_west_buttress_down_duck": {
+    "area": "bc_the_old_settler",
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106378502"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106378502": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_old_settler_central_peak_west_buttress_down_duck.txt"
+      },
+      "changed": "Rappels line only; descent_text already stored, no per-pitch text.",
+      "pitch_count_found": 0
+    }
+  },
+  "wy_sw_ridge_of_albright": {
+    "area": "wy_cathedral_buttress",
+    "set": {
+      "rappels": "None. Walk down by the Alaska Basin and Static Peak trail, or go down the East Slope of Albright.",
+      "descent_text": "Leave the top by the Alaska Basin and Static Peak trail or by the East Slope of Albright. The East Slope is clearly quicker, but it is relentless steep grass that is hard on the legs."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119608058"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119608058": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_sw_ridge_of_albright.txt"
+      },
+      "changed": "Descent lines only; the text never divides the climb into pitches.",
+      "pitch_count_found": 0,
+      "unsure": "The text names the trail and slope as the way down and mentions no rappel, though it does not use the word walk.",
+      "approach_figures": [
+        "close to 3000 vertical feet from the first climbing moves to the summit",
+        "on route for 2:40 (4:48 round trip)"
+      ]
+    }
+  },
+  "skip_reasons": {
+    "bc_mount_rexford_east_ridge": "no per-pitch text",
+    "bc_stawamus_river_headwall_valleycliffe_express": "no per-pitch text; descent only points elsewhere",
+    "ca_peak_3986_south_face": "no per-pitch text",
+    "ca_wapama_wall_photomultiplier_vi_5_9_a3": "no per-pitch text",
+    "co_north_face": "no per-pitch text; no way down given",
+    "co_show_on_the_road_wall_cletus_schools_the_devil_on_the_road_to_mt_vigil_link_u": "link-up of separate climbs; optional rappel, so no rappels line",
+    "nu_ulu_peak_beached_whale": "no per-pitch text; rappel reach not stated and double ropes listed",
+    "wa_summit_chief_mountain_north_face": "stored table and descent already as full as the text allows",
+    "wy_no_climb_for_old_men": "no per-pitch text; rappel descent without rope reach",
+    "wy_no_picnic_for_old_men": "no per-pitch text",
+    "ab_2_necromancer_necromancer": "no per-pitch text",
+    "ab_east_end_of_rundle_eeor_reprobate": "no per-pitch text",
+    "ak_southeast_ridge_2": "no per-pitch text",
+    "bc_dione_dehydrated_on_dalwhinnie": "no per-pitch text",
+    "bc_ibex_peak_trivial_pursuits": "no per-pitch text",
+    "bc_stonerabbit_peak_southwest_face": "only a terse list of grades",
+    "ca_planaria": "no per-pitch text",
+    "ut_wet_stone_wall": "no per-pitch text",
+    "ab_mount_andromeda_near_earth_practice_gully": "no per-pitch text; descent already stored",
+    "bc_crown_mountain_crater_couloir_winter": "no per-pitch text; no descent in text",
+    "bc_gladsheim_peak_sw_face_to_se_ridge_route_3_variation": "link-up of separate routes; no per-pitch text",
+    "ab_second_buttress_of_rundle_north_ridge": "Review: the pitch description is relayed from a book, not climbed by the writer, so no table; no descent given"
+  }
+}
