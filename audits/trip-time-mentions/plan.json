@@ -1,0 +1,900 @@
+[
+ {
+  "id": "ab_castle_mountain_the_moat",
+  "area_id": "ab_castle_mountain",
+  "name": "The Moat",
+  "state": "Alberta",
+  "conflict": [
+   "descent: printed descent 2.3 hr modelled; written overview: walk back to the car is a little over an hour. Printed descent is about double the written walk back."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "walk from the top of the route back to the car just over 1 hr",
+  "evidence": "A magazine account of the first ascent says the traverse off leads to the trail and the hike to the car takes just over an hour, matching the page's sentence; the printed 2.3 hr is modelled. Only one source found.",
+  "sources": [
+   "https://gripped.com/?p=17849"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "descentTimeHrs": 1.25
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 0,
+   "climb": 3.3,
+   "descent": 2.3,
+   "total": 5.6
+  },
+  "printedAfter": {
+   "approach": 0,
+   "climb": 3.3,
+   "descent": 1.3,
+   "total": 4.6
+  }
+ },
+ {
+  "id": "bc_south_howser_tower_west_buttress",
+  "area_id": "bc_south_howser_tower",
+  "name": "West Buttress",
+  "state": "British Columbia",
+  "conflict": [
+   "approach: printed approach 1.2 hr modelled; written approach text: from Kain hut or Applebee camp, two to three hours. Same walk to the base; printed is well under the written range."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach 2-3 hr from Kain hut or Applebee to the base",
+  "evidence": "The Mountain Project tower page and the SummitPost route page both give 2-3 hours from Applebee (the former also from Kain hut); the printed 1.2 hr is modelled.",
+  "sources": [
+   "https://www.mountainproject.com/area/105871726/south-howser-tower",
+   "https://summitpost.org/west-buttress-south-howser-tower-a-k-a-beckey-chouinard/501939"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "approachTimeHrs": 2.5
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.2,
+   "climb": 0,
+   "descent": 1.2,
+   "total": 2.4
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 0,
+   "descent": 1.2,
+   "total": 3.7
+  }
+ },
+ {
+  "id": "bc_south_powell_divide_overlook_mt_south_ridge",
+  "area_id": "bc_south_powell_divide",
+  "name": "Overlook Mt south ridge",
+  "state": "British Columbia",
+  "conflict": [
+   "total: printed total 2 hr modelled; written overview: 17 km round trip, typically 12-14 hours. Whole-outing time is six times the printed total."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "round trip 12-14 hr",
+  "evidence": "The Mountain Project route page gives 17 km, 2000 m gain and 12-14 hours round trip on average; the printed 2 hr models only the two roped pitches. Only one source found.",
+  "sources": [
+   "https://www.mountainproject.com/route/202782264/overlook-mt-south-ridge"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 13
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 0,
+   "climb": 1.2,
+   "descent": 0.8,
+   "total": 2
+  },
+  "printedAfter": {
+   "approach": null,
+   "climb": 13,
+   "descent": null,
+   "total": 13
+  }
+ },
+ {
+  "id": "bc_weeskinisht_peak_regular_route",
+  "area_id": "bc_weeskinisht_peak",
+  "name": "Regular Route",
+  "state": "British Columbia",
+  "conflict": [
+   "total: printed total 0.9 hr modelled; written overview: round trip from the highway takes 24 hours. Printed total is wildly short of the written round trip."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to car about 20-24 hr",
+  "evidence": "The Mountain Project peak page says about 20 hours car to car; a second route listing says 24 hours highway to highway (and may not be independent). The printed 0.9 hr models one pitch only.",
+  "sources": [
+   "https://www.mountainproject.com/area/116550334/weeskinisht-peak",
+   "https://app.advcollective.com/climbing/regular-route-on-weeskinisht-peak"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 22
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 0,
+   "climb": 0.5,
+   "descent": 0.4,
+   "total": 0.9
+  },
+  "printedAfter": {
+   "approach": null,
+   "climb": 22,
+   "descent": null,
+   "total": 22
+  }
+ },
+ {
+  "id": "ca_east_face_10",
+  "area_id": "ca_mt_whitney",
+  "name": "East Face",
+  "state": "California",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 1.67 hr; Full trip time and TRIP PROFILE print 4.1 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "descent about 4 hr summit to car via the Mountaineers Route (about 1-2 hr of it to Iceberg Lake)",
+  "evidence": "Timed reports: summit to Iceberg Lake 55 min to about 2 hr, then on to the Portal; one day-trip party was back about 4 hr after topping out, and an overnight party took about 2 hr to camp plus 3.3 hr out. The stored 1.67 hr is at most the leg to the lake; the printed 4.1 hr is about right.",
+  "sources": [
+   "https://www.summitpost.org/east-face-in-a-day/168697",
+   "https://www.summitpost.org/east-face-east-buttress-east-ridge-of-russell-trip-report/169096",
+   "https://www.summitpost.org/mount-whitney-ca-via-the-east-buttress-5-7/170640"
+  ],
+  "seen": {
+   "timing": {
+    "descentTimeHrs": 1.67
+   }
+  },
+  "set": {
+   "timing": {
+    "descentTimeHrs": 4
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 4.1,
+   "climb": 5.8,
+   "descent": 3.4,
+   "total": 13.3
+  },
+  "printedAfter": {
+   "approach": 4.1,
+   "climb": 5.8,
+   "descent": 4,
+   "total": 13.9
+  }
+ },
+ {
+  "id": "co_james_peak_shooting_star",
+  "area_id": "co_james_peak",
+  "name": "Shooting Star",
+  "state": "Colorado",
+  "conflict": [
+   "climb: printed climb 0.6 hr, total 1 hr modelled; written overview: allow 2-3 hours from camp. Time from camp exceeds even the printed whole trip."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "2-3 hr from a camp at James Peak Lake to the summit",
+  "evidence": "The Mountain Project route page gives 2-3 hours from a lake camp to the summit; the printed 0.6 hr climb models a single pitch. A trip report of a whole outing from the lower lot (8.5 hr, with delays and another couloir) is consistent with hours, not one.",
+  "sources": [
+   "https://www.mountainproject.com/v/105750394",
+   "https://summitpost.org/shooting-star-and-star-light-couloirs-james-peak/901442"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "summitTimeHrs": 2.5
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 0,
+   "climb": 0.6,
+   "descent": 0.4,
+   "total": 1
+  },
+  "printedAfter": {
+   "approach": 0,
+   "climb": 2.5,
+   "descent": 0,
+   "total": 2.5
+  }
+ },
+ {
+  "id": "co_sunlight_peak_south_face",
+  "area_id": "co_sunlight_peak",
+  "name": "South Face",
+  "state": "Colorado",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 3.25 hr; Full trip time prints 7.7 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 3.25 hr Needleton to Chicago Basin (stored is right); camp to summit about 3-4 hr",
+  "evidence": "Trip reports put Needleton to the basin at about 3.25-3.5 hr, and camp to the Sunlight summit at roughly 3.75 and 4.25 hr for slower parties and 2.5-3 hr for others. The printed 7.7 hr models the whole 6,000 ft as approach.",
+  "sources": [
+   "https://www.climber.org/TripReports/2003/1074.html",
+   "https://www.summitpost.org/sunlight-peak-1st-14-er-of-the-chicago-basin-4/731601",
+   "https://www.summitpost.org/windom-peak-2nd-14er-of-the-chicago-basin-4/732744"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3.25
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": 3.25,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3.25
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 7.7,
+   "climb": 0,
+   "descent": 6.7,
+   "total": 14.4
+  },
+  "printedAfter": {
+   "approach": 3.3,
+   "climb": 3.3,
+   "descent": 6.7,
+   "total": 13.2
+  }
+ },
+ {
+  "id": "wa_abernathy_peak_south_ridge",
+  "area_id": "wa_abernathy_peak",
+  "name": "South Ridge (Scatter Lake)",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 2 hr; Full trip time prints 5.5 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to Scatter Lake about 3.5 hr, lake to summit about 1-1.25 hr (car to summit about 5 hr); 2 hr is too short",
+  "evidence": "A 2022 day party reached the summit in just under 5 hr from the trailhead; a 2004 report gives 7.5 hr round trip with 51 min lake to summit and about 2 hr return; a 2025 report took 8 hr 50 min car to car with stops. None supports a 2 hr walk to the lake (4.2-4.7 mi, about 3,850 ft) as part of these totals.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-07-18.8411849532",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2004080214",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-06-08.104954066996"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2,
+    "recommendedStart": "Early (pre-dawn/dawn) start recommended for the long trail approach and to beat summer heat."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 7.25,
+    "summitTimeHrs": 1.25,
+    "descentTimeHrs": 2.5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Early (pre-dawn/dawn) start recommended for the long trail approach and to beat summer heat."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.5,
+   "climb": 0,
+   "descent": 4.6,
+   "total": 10.1
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 1.3,
+   "descent": 2.5,
+   "total": 7.3
+  }
+ },
+ {
+  "id": "wa_big_four_mountain_spindrift_couloir",
+  "area_id": "wa_big_four_mountain",
+  "name": "Spindrift Couloir",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 3.3 hr modelled; written way in (Ice Caves nature trail to north face basin): 1-2 hr. Modelled approach is well above the only way in's time."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 1-2 hr car to north face base (winter)",
+  "evidence": "The first-ascent account walked about 1 mi of snowed road plus the Ice Caves trail to the face the evening before; a winter report reached close to the base in about 90 min from the road closure (about 7 mi round trip). The land is nearly flat (about 220 ft gain on the trail), so 3.3 hr modelled is inflated by the summit gain. No formal published approach figure found.",
+  "sources": [
+   "http://publications.americanalpineclub.org/articles/12199706000/The-Spindrift-Couloir-Scrappin-It-Up-After-Classes-in-the-Washington-Cascades",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2026-01-20.201626831617",
+   "https://www.wta.org/go-hiking/hikes/big-four-ice-caves"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": 9,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": null
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": 9,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 1.5,
+    "recommendedStart": null
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.3,
+   "climb": 9,
+   "descent": 2.6,
+   "total": 14.9
+  },
+  "printedAfter": {
+   "approach": 1.5,
+   "climb": 9,
+   "descent": 2.6,
+   "total": 13.1
+  }
+ },
+ {
+  "id": "wa_big_kangaroo_going_down_under",
+  "area_id": "wa_big_kangaroo",
+  "name": "Going Down Under",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 4.4 hr modelled; written itinerary: about two hours via the Beckey-Tate notch and gully. Printed descent is over double; stored descent is also 2 hr.",
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 4.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 2-3 hr summit to car (stored 2 hr holds; 4.4 hr modelled is too long)",
+  "evidence": "A report on the neighbouring Beckey-Tate took a couple of hours down the same gully to the Hairpin; a route page for the adjacent Kearney-Thomas gives 3-4 hr approach and 3-4 hr descent; the area page gives 2.5-5 hr approach and another report about 3 hr. No times specific to this route found.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/big-kangaroo-beckey-tate/",
+   "http://www.supertopo.com/rock-climbing/Washington-Pass-Big-Kangaroo-Kearney-Thomas",
+   "https://www.mountainproject.com/area/114423617/big-kangaroo",
+   "https://iannicholsonslife.blogspot.com/2010/09/big-kangaroo-becky-tate-iii-59.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early start recommended given the multi-hour approach."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Early start recommended given the multi-hour approach."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2,
+   "climb": 4.1,
+   "descent": 2,
+   "total": 8.2
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 4.1,
+   "descent": 2,
+   "total": 9.6
+  }
+ },
+ {
+  "id": "wa_big_kangaroo_kearney_thomas",
+  "area_id": "wa_big_kangaroo",
+  "name": "Kearney-Thomas",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 5.4 hr modelled; written itinerary: about a two-hour descent. Printed descent is over double; stored descent is also 2 hr.",
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 5.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 2-4 hr summit to car (5.4 hr modelled is too long); approach 3-4 hr, climb 4-7 hr",
+  "evidence": "The route page gives approach 3-4 hr, climb 4-7 hr, descent 3-4 hr; a report on the neighbouring route took a couple of hours down the same gully, so the stored 2 hr is left in place although the sources range up to 4 hr.",
+  "sources": [
+   "http://www.supertopo.com/rock-climbing/Washington-Pass-Big-Kangaroo-Kearney-Thomas",
+   "https://stephabegg.com/trip-reports/washington/big-kangaroo-beckey-tate/",
+   "https://www.mountainproject.com/area/114423617/big-kangaroo",
+   "https://iannicholsonslife.blogspot.com/2010/09/big-kangaroo-becky-tate-iii-59.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early (pre-dawn) start recommended."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": 5.5,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Early (pre-dawn) start recommended."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2,
+   "climb": 5.6,
+   "descent": 2,
+   "total": 9.6
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 5.5,
+   "descent": 2,
+   "total": 11
+  }
+ },
+ {
+  "id": "wa_chair_peak_east_face",
+  "area_id": "wa_chair_peak",
+  "name": "East Face",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 2 hr; Full trip time prints 3.3 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach 2-3 hr car (Alpental) to base",
+  "evidence": "A route page using the same East Face approach gives 2-3 hr from the Alpental lot to the base; a winter party took 3 hr to the neighbouring NE Buttress base. The 3.3 hr modelled is above the summer figure.",
+  "sources": [
+   "https://www.mountainproject.com/route/123412608/voie-de-chaise",
+   "https://rocknropenw.com/2016/03/16/chair-peak-ne-buttress-winter/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2,
+    "recommendedStart": "Early/alpine start recommended given the approach length and afternoon-thunderstorm risk in summer"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early/alpine start recommended given the approach length and afternoon-thunderstorm risk in summer"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2,
+   "climb": 0.8,
+   "descent": 3.3,
+   "total": 6.1
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 0.8,
+   "descent": 3.3,
+   "total": 6.6
+  }
+ },
+ {
+  "id": "wa_chair_peak_northwest_ridge",
+  "area_id": "wa_chair_peak",
+  "name": "Northwest Ridge",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 2 hr; Full trip time prints 3.3 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 2-3 hr car (Alpental) to base",
+  "evidence": "The shared East Face approach is given as 2-3 hr from the Alpental lot and a winter party took 3 hr to the NE Buttress base. No timed account of the Northwest Ridge itself, which continues over the divide, was found.",
+  "sources": [
+   "https://www.mountainproject.com/route/123412608/voie-de-chaise",
+   "https://rocknropenw.com/2016/03/16/chair-peak-ne-buttress-winter/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2,
+    "recommendedStart": "Early/alpine start recommended given the length and exposure of the ridge"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early/alpine start recommended given the length and exposure of the ridge"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2,
+   "climb": 3.5,
+   "descent": 5.2,
+   "total": 10.7
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 3.5,
+   "descent": 5.2,
+   "total": 11.2
+  }
+ },
+ {
+  "id": "wa_colchuck_peak_north_buttress_couloir",
+  "area_id": "wa_colchuck_peak",
+  "name": "North Buttress Couloir",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 6.4 hr modelled; written way in (Colchuck Lake and Colchuck Glacier moraine): 3-4 hr. Modelled approach is far above the only way in's time."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 3.5-4.5 hr car to base of couloir with a clear road (winter road closure adds more)",
+  "evidence": "One party took 2.5 hr from the trailhead to the far side of Colchuck Lake and 1 hr more to the couloir entrance; another took about 1.5 hr from a lake camp to the base; a route page puts the couloir a short way past the lake. The 6.4 hr modelled is well above these.",
+  "sources": [
+   "https://www.jeffreyjhebert.com/adventures/north-buttress-couloir-on-colchuck-peak",
+   "https://wenatcheeoutdoors.org/2018/11/12/winter-climb-north-buttress-couloir/",
+   "https://summitpost.org/north-buttress-couloir/162206"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early alpine start to climb the couloir on firm snow before it softens"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 4,
+    "recommendedStart": "Early alpine start to climb the couloir on firm snow before it softens"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6.4,
+   "climb": 5.7,
+   "descent": 9.3,
+   "total": 21.3
+  },
+  "printedAfter": {
+   "approach": 4,
+   "climb": 5.7,
+   "descent": 9.3,
+   "total": 19
+  }
+ },
+ {
+  "id": "wa_colfax_peak_kimchi_suicide_volcano",
+  "area_id": "wa_colfax_peak",
+  "name": "Kimchi Suicide Volcano",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3 hr; Full trip time and TRIP PROFILE print 4.9 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent 3 hr summit to car (stored holds; 4.9 hr modelled is too long); approach about 5.5 hr",
+  "evidence": "The first-ascent party left the car at 6:30 a.m., reached the base around noon, topped out at 6:30 p.m. and was back at the car by 9:30 p.m. This is the only timed ascent found.",
+  "sources": [
+   "https://alpinist.com/newswire/big-blobby-jugs-haley-and-hart-climb-new-route-on-colfax-peak/"
+  ],
+  "seen": {
+   "timing": {
+    "summitTimeHrs": 6,
+    "descentTimeHrs": 3
+   }
+  },
+  "set": {
+   "timing": {
+    "summitTimeHrs": 6,
+    "descentTimeHrs": 3,
+    "approachTimeHrs": 5.5
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.9,
+   "climb": 6,
+   "descent": 3,
+   "total": 14.9
+  },
+  "printedAfter": {
+   "approach": 5.5,
+   "climb": 6,
+   "descent": 3,
+   "total": 14.5
+  }
+ },
+ {
+  "id": "wa_cutthroat_peak_northeast_face",
+  "area_id": "wa_cutthroat_peak",
+  "name": "East Face",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 1.5 hr; Full trip time prints 2.1 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach about 2 hr, SR-20 pullout to the base (east basin)",
+  "evidence": "A guide service page gives about 2 hr from the same pullout to the South Buttress start; East Face descriptions say to use that approach and then cross the rib into the east basin, so it is no shorter. Only one readable full page states a time.",
+  "sources": [
+   "https://ncmountainguides.com/node/1332",
+   "https://www.mountainproject.com/route/109740367/cauthorn-wilson"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 1.5,
+    "recommendedStart": null
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2,
+    "recommendedStart": null
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.5,
+   "climb": 4.5,
+   "descent": 4.9,
+   "total": 10.8
+  },
+  "printedAfter": {
+   "approach": 2,
+   "climb": 4.5,
+   "descent": 4.9,
+   "total": 11.3
+  }
+ },
+ {
+  "id": "wa_del_campo_peak_standard",
+  "area_id": "wa_del_campo_peak",
+  "name": "Standard Scramble",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.5 hr stored; written way in (Barlow Pass, Gothic Basin Trail, Foggy Lake): 4-6 hr. Same and only way in; its time is well above the Approach tile."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 2.5-3.5 hr car to the base via Gothic Basin and Foggy Lake; the stored 2.5 hr stands",
+  "evidence": "Trip reports reach Gothic Basin in about 2.25-2.5 hr and Foggy Lake in about 3 hr; one party was on the summit about 4.5 hr after leaving the car. So 4-6 hr is not a time to the base.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-27-3101908658",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-07-21.225409413293",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-08-27.203555107721"
+  ],
+  "seen": {
+   "approach_variants": [
+    {
+     "name": "Barlow Pass, Gothic Basin Trail #724, Foggy Lake",
+     "hours": "4-6",
+     "notes": "Distance and gain are round trip. Start at the Barlow Pass trailhead, about 2,360 ft, where the Mountain Loop Highway pavement ends. Walk the gated road roughly a mile to the signed junction for the Weden Creek / Gothic Basin Trail #724, which branches right off the old railroad grade.\n\nThe trail climbs steeply and steadily through timber, fording Weden Creek about a mile past the junction — a wet rock-hop in early season or after rain. Roughly 1.2 miles above the creek, and about three miles from the trailhead, the trail crosses a steep avalanche gully that runs as a cascading waterfall in summer but can hold a firm, consequential snow tongue well into July. That crossing is the main hazard on the walk in.\n\nAbove treeline the trail breaks into the meadows and rock slabs of Gothic Basin around 5,000 ft. The meadows are fragile — travel on rock and gravel where possible. From the basin a boot path runs past a small tarn and up boulder and talus slopes to Foggy Lake at about 5,200 ft, roughly 4.7 miles in. The lake is the last reliable water and the last flat staging or camping ground.\n\nFrom Foggy Lake, cross the boulder field on the climbers' trail along the lake's north side, then work up Del Campo's south-facing slopes toward the permanent snowfield below the summit walls at roughly 6,200 ft.",
+     "distMi": 10.9,
+     "gainFt": 4235,
+     "season": "Jul-Sep; the trail's snow gully can need an axe into July",
+     "hazards": [
+      "Steep snow tongue where the trail crosses the avalanche gully, into July",
+      "Weden Creek ford",
+      "Loose rock on the upper wall — helmet from Foggy Lake onward",
+      "Blind entry into the dead-end gully in cloud"
+     ],
+     "baseFinding": "At the top of the snowfield you face a rock wall with one obvious gully splitting it. The obvious gully is the wrong line: it looks like the natural way, and it steepens and ends against a vertical wall about a hundred vertical feet below the top. The correct start is the blocky, staircase-like class 3-4 ledge system immediately to climber's left of that gully. It carries a boot path — if there is a bootpath under your feet you are on it, if you are on clean untracked rock in a narrowing groove you are not. The ledges lead to a notch on the southeast ridge at about 6,350 ft; from the notch turn left (west) for the last short scramble to the true summit at 6,610 ft. If the ground you are on constricts into a chimney and turns class 4 near its top, you are in the gully — reverse and move left onto the ledges. Parties who scramble directly to the notch on 4th class have simply missed the class 3 ledges a little further left."
+    }
+   ]
+  },
+  "set": {
+   "approach_variants": [
+    {
+     "name": "Barlow Pass, Gothic Basin Trail #724, Foggy Lake",
+     "hours": "2.5-3.5",
+     "notes": "Distance and gain are round trip. Start at the Barlow Pass trailhead, about 2,360 ft, where the Mountain Loop Highway pavement ends. Walk the gated road roughly a mile to the signed junction for the Weden Creek / Gothic Basin Trail #724, which branches right off the old railroad grade.\n\nThe trail climbs steeply and steadily through timber, fording Weden Creek about a mile past the junction — a wet rock-hop in early season or after rain. Roughly 1.2 miles above the creek, and about three miles from the trailhead, the trail crosses a steep avalanche gully that runs as a cascading waterfall in summer but can hold a firm, consequential snow tongue well into July. That crossing is the main hazard on the walk in.\n\nAbove treeline the trail breaks into the meadows and rock slabs of Gothic Basin around 5,000 ft. The meadows are fragile — travel on rock and gravel where possible. From the basin a boot path runs past a small tarn and up boulder and talus slopes to Foggy Lake at about 5,200 ft, roughly 4.7 miles in. The lake is the last reliable water and the last flat staging or camping ground.\n\nFrom Foggy Lake, cross the boulder field on the climbers' trail along the lake's north side, then work up Del Campo's south-facing slopes toward the permanent snowfield below the summit walls at roughly 6,200 ft.",
+     "distMi": 10.9,
+     "gainFt": 4235,
+     "season": "Jul-Sep; the trail's snow gully can need an axe into July",
+     "hazards": [
+      "Steep snow tongue where the trail crosses the avalanche gully, into July",
+      "Weden Creek ford",
+      "Loose rock on the upper wall — helmet from Foggy Lake onward",
+      "Blind entry into the dead-end gully in cloud"
+     ],
+     "baseFinding": "At the top of the snowfield you face a rock wall with one obvious gully splitting it. The obvious gully is the wrong line: it looks like the natural way, and it steepens and ends against a vertical wall about a hundred vertical feet below the top. The correct start is the blocky, staircase-like class 3-4 ledge system immediately to climber's left of that gully. It carries a boot path — if there is a bootpath under your feet you are on it, if you are on clean untracked rock in a narrowing groove you are not. The ledges lead to a notch on the southeast ridge at about 6,350 ft; from the notch turn left (west) for the last short scramble to the true summit at 6,610 ft. If the ground you are on constricts into a chimney and turns class 4 near its top, you are in the gully — reverse and move left onto the ledges. Parties who scramble directly to the notch on 4th class have simply missed the class 3 ledges a little further left."
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2.5,
+   "climb": 2.8,
+   "descent": 3.8,
+   "total": 9
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 2.8,
+   "descent": 3.8,
+   "total": 9
+  }
+ },
+ {
+  "id": "wa_dragontail_peak_backbone_ridge",
+  "area_id": "wa_dragontail_peak",
+  "name": "Backbone Ridge",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 3 hr stored; written way in (Colchuck Lake and Colchuck Glacier moraine): 4.5-5.5 hr. Same way to the base; printed approach is 1.5 hr or more shorter."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach about 4 hr car to base (3.5-4.5); descent about 4.5 hr summit to car",
+  "evidence": "Reports reach Colchuck Lake in 2.25-2.5 hr, then cross the moraine to the base; a party on the neighbouring arete was climbing 4 hr after leaving the car. Descent is about 1.5 hr to the lake plus about 2 hr out, and timed car returns run 4.75-5 hr.",
+  "sources": [
+   "https://wenatcheeoutdoors.org/?p=1502",
+   "https://www.summitpost.org/trip-report/210296/backbone-ridge-tr.html",
+   "https://www.summitpost.org/backbone-ridge-with-fin-direct/210011",
+   "https://stephabegg.com/trip-reports/washington/dragontail-serpentine-arete/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 18,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3,
+    "recommendedStart": "Pre-dawn alpine start to be climbing by first light, given the long day"
+   },
+   "approach_variants": [
+    {
+     "name": "Colchuck Lake and the Colchuck Glacier moraine",
+     "hours": "4.5-5.5",
+     "notes": "Identical to the Serpentine approach as far as the moraine: Stuart Lake Trailhead, left at the junction onto the Colchuck Lake Trail, about four miles and 2,280 ft to Colchuck Lake — roughly an hour and a half of uphill from the trail junction. Fill water and use the toilet near the lake's south end; there is nothing above.\n\nBeyond the campsites the forest ends at big talus blocks, where you follow cairns, then pick up the climbers' path along the moraine, passing a small creek on your left, until the face opens up in front of you.\n\nA perennial snow patch sits below the start; its size varies year to year and it is usually short enough that crampons and axe are a convenience rather than a necessity by midsummer. Above it, a loose gully and gravel ledges lead to the scrambling.\n\nParties report roughly four and a half to five and a half hours from car to the first roped pitch.",
+     "distMi": 4,
+     "gainFt": 2280,
+     "season": "Jul-Sep; light crampons and an axe are worth carrying earlier for the snow patch below the base and for the descent gully",
+     "hazards": [
+      "Perennial snow patch below the base, size varies year to year",
+      "Loose gully and gravel ledges on the approach scramble",
+      "Serious rockfall exposure on the lower face; a rockfall accident has occurred here",
+      "Cliffing-out on the bushy ramps is normal but disorienting for a party expecting a clean line",
+      "The standard descent gully ices up late season, which changes it from a walk-off into a rappel"
+     ],
+     "baseFinding": "Backbone takes the rib immediately left of Serpentine Arete as you face the northwest wall, and the two starts are close enough that people confuse them — about 200 ft apart, with Backbone's start roughly 200 ft lower on the face.\n\nTell them apart by what is under your feet. Serpentine starts on bare orange rock that is 5th class off the ground. Backbone starts on low-angle, left-trending ramp systems full of bushes. If you are pushing through vegetation on ramps, you are on Backbone; if you are pulling on clean orange rock immediately, you are on Serpentine.\n\nThe sequence from there is counter-intuitive and worth committing to memory before you are standing in cloud: scramble up and left on the bushy ledges until you cliff out — being stopped is part of the route, not a mistake — then turn up and right and work back toward the ridge crest. Zigzagging left and right along ledges and ramps on 4th-class ground is normal here.\n\nThe end of the approach scrambling is marked unambiguously: a short 5.4 step finishing at a tree with slings on it, which lands you on a large flat terrace. That terrace is the belay for pitch 1 and is where the real climbing starts. If you have not reached a spacious platform with a slung tree just below it, you have not finished the approach."
+    }
+   ]
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 18,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 4.5,
+    "approachTimeHrs": 4,
+    "recommendedStart": "Pre-dawn alpine start to be climbing by first light, given the long day"
+   },
+   "approach_variants": [
+    {
+     "name": "Colchuck Lake and the Colchuck Glacier moraine",
+     "hours": "3.5-4.5",
+     "notes": "Identical to the Serpentine approach as far as the moraine: Stuart Lake Trailhead, left at the junction onto the Colchuck Lake Trail, about four miles and 2,280 ft to Colchuck Lake — roughly an hour and a half of uphill from the trail junction. Fill water and use the toilet near the lake's south end; there is nothing above.\n\nBeyond the campsites the forest ends at big talus blocks, where you follow cairns, then pick up the climbers' path along the moraine, passing a small creek on your left, until the face opens up in front of you.\n\nA perennial snow patch sits below the start; its size varies year to year and it is usually short enough that crampons and axe are a convenience rather than a necessity by midsummer. Above it, a loose gully and gravel ledges lead to the scrambling.\n\nParties report roughly four and a half to five and a half hours from car to the first roped pitch.",
+     "distMi": 4,
+     "gainFt": 2280,
+     "season": "Jul-Sep; light crampons and an axe are worth carrying earlier for the snow patch below the base and for the descent gully",
+     "hazards": [
+      "Perennial snow patch below the base, size varies year to year",
+      "Loose gully and gravel ledges on the approach scramble",
+      "Serious rockfall exposure on the lower face; a rockfall accident has occurred here",
+      "Cliffing-out on the bushy ramps is normal but disorienting for a party expecting a clean line",
+      "The standard descent gully ices up late season, which changes it from a walk-off into a rappel"
+     ],
+     "baseFinding": "Backbone takes the rib immediately left of Serpentine Arete as you face the northwest wall, and the two starts are close enough that people confuse them — about 200 ft apart, with Backbone's start roughly 200 ft lower on the face.\n\nTell them apart by what is under your feet. Serpentine starts on bare orange rock that is 5th class off the ground. Backbone starts on low-angle, left-trending ramp systems full of bushes. If you are pushing through vegetation on ramps, you are on Backbone; if you are pulling on clean orange rock immediately, you are on Serpentine.\n\nThe sequence from there is counter-intuitive and worth committing to memory before you are standing in cloud: scramble up and left on the bushy ledges until you cliff out — being stopped is part of the route, not a mistake — then turn up and right and work back toward the ridge crest. Zigzagging left and right along ledges and ramps on 4th-class ground is normal here.\n\nThe end of the approach scrambling is marked unambiguously: a short 5.4 step finishing at a tree with slings on it, which lands you on a large flat terrace. That terrace is the belay for pitch 1 and is where the real climbing starts. If you have not reached a spacious platform with a slung tree just below it, you have not finished the approach."
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3,
+   "climb": 8.9,
+   "descent": 6.2,
+   "total": 18
+  },
+  "printedAfter": {
+   "approach": 4,
+   "climb": 9.5,
+   "descent": 4.5,
+   "total": 18
+  }
+ },
+ {
+  "id": "wa_dragontail_peak_serpentine_arete",
+  "area_id": "wa_dragontail_peak",
+  "name": "Serpentine Arête",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 5.5 hr stored; written approach text: roughly 3 hours car-to-base; way in: 3-4 hr. Printed approach exceeds both written times for the same walk; turnaround text also says about 3 hr.",
+   "descent: PUBLISHED TIMES says 3 hr; Full trip time and TRIP PROFILE print 5.1 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach about 4 hr car to base; descent about 4.75 hr summit to car",
+  "evidence": "A car-to-car party took 4 hr to the rock, 5.5 hr to the summit and 4.75 hr back to the car; others reach the lake in about 2 hr before the moraine, and took about 5 hr summit to car. A published description gives 3-4 hr for the descent to the lake area alone.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/dragontail-serpentine-arete/",
+   "https://summitpost.org/serpentine-arete/524999",
+   "https://alpinedave.com/enchantments/dragontail/serpentine.htm",
+   "https://www.summitpost.org/route/165984/serpentine-ridge.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 15,
+    "summitTimeHrs": 6.5,
+    "descentTimeHrs": 3,
+    "approachTimeHrs": 5.5,
+    "recommendedStart": "Alpine start, typically 2-4am from the trailhead (or midnight from a Colchuck Lake camp) for a single-push day"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 15.25,
+    "summitTimeHrs": 6.5,
+    "descentTimeHrs": 4.75,
+    "approachTimeHrs": 4,
+    "recommendedStart": "Alpine start, typically 2-4am from the trailhead (or midnight from a Colchuck Lake camp) for a single-push day"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.5,
+   "climb": 6.5,
+   "descent": 3,
+   "total": 15
+  },
+  "printedAfter": {
+   "approach": 4,
+   "climb": 6.5,
+   "descent": 4.8,
+   "total": 15.3
+  }
+ }
+]
