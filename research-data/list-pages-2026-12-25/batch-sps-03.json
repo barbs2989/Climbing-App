@@ -1,0 +1,224 @@
+{
+ "ca_cartago_peak_standard_route": {
+  "area": "ca_cartago_peak",
+  "set": {
+   "dist_km": 7.93
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.93,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://hikingwithtj.com/cartago-peak-06-11-2021/",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.85 mi full hike, about 4.93 mi one way from the aqueduct side"
+     },
+     {
+      "url": "https://www.climber.org/reports/2006/1479.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "nearly 10 mi round trip from Cartago aqueduct, about 5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hikingwithtj.com/cartago-peak-06-11-2021/",
+    "https://www.climber.org/reports/2006/1479.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: pages give single outing dates and heat or snow remarks, no month window."
+  }
+ },
+ "ca_north_ridge_5": {
+  "area": "ca_cirque_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://hikingguy.com/hiking-trails/hikes-around-mt-whitney/cottonwood-lakes-hike/"
+   ],
+   "confidence": "medium",
+   "notes": "Season rests on one page giving late June through October for the Cottonwood Lakes trailhead hike."
+  }
+ },
+ "ca_mount_guyot_guyot_pass_route": {
+  "area": "ca_mount_guyot",
+  "set": {
+   "overview": "Mount Guyot is a sandy, rounded summit of about 12,300 feet just west of the Pacific Crest Trail above Rock Creek. The climb leaves the trail at Guyot Pass and follows the northeast ridge over sand and boulders, with only brief easy scrambling. The top is a broken crest with several high points, and the highest is the far one to the west.",
+   "approach": "Start at the Cottonwood Pass trailhead in Horseshoe Meadow, at the end of Horseshoe Meadow Road above Lone Pine. Climb 3.5 miles to Cottonwood Pass and turn north on the Pacific Crest Trail, passing Chicken Spring Lake and the Siberian Pass junction. Drop to the Rock Creek crossing near mile 14, then climb to Guyot Pass at about mile 16.8. Leave the trail there and head west up the ridge, under a mile to the summit.",
+   "descent_text": "Go back down the northeast ridge to Guyot Pass, or drop off its face through the sand between the boulders to rejoin the trail. Follow the Pacific Crest Trail down to Rock Creek, climb back out of the canyon and return over Cottonwood Pass to Horseshoe Meadow.",
+   "hazards": [
+    "Several summit points look alike, and the true high point is the far western one",
+    "Loose, tiring sand on the ridge and the trail",
+    "A long return with a steep climb back out of the Rock Creek canyon",
+    "Little water on the upper mountain apart from lingering snow patches"
+   ],
+   "dist_km": 28.49
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 28.49,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://mountwhitney.sierra-hikes.com/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Guyot Pass at mile 16.8 from Horseshoe Meadow"
+     },
+     {
+      "url": "https://www.sierradescents.com/hiking/pacific-crest-trail/onion-to-cottonwood.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit a little under 1 mi west of Guyot Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://mountwhitney.sierra-hikes.com/",
+    "https://www.sierradescents.com/hiking/pacific-crest-trail/onion-to-cottonwood.html",
+    "http://drdirtbag.com/2018/11/06/guyot/",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/",
+    "https://sierrapeaks.org/archives/sps01424.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Distance is trail mileage to Guyot Pass (16.8) plus just under 1 mi to the top = about 17.7 mi. Another page calls the usual outing a 30 mi round trip (15 mi one way), so unconfirmed. Season skipped: no page fixes months for the Cottonwood Pass side. Existing gain not touched. One page reports a little class 3 at the top; row says Class 1."
+  }
+ },
+ "ca_joe_devel_peak_standard_route": {
+  "area": "ca_joe_devel_peak",
+  "set": {
+   "approach": "Start at the Cottonwood Pass trailhead at the end of Horseshoe Meadow Road above Lone Pine. Hike over Cottonwood Pass and follow the Pacific Crest Trail past Chicken Spring Lake down to Rock Creek, the usual place to camp. From the creek crossing, head northeast above the wet meadows, cross Perrin Creek and climb the southwest side of the peak, choosing rock over sand where you can.",
+   "descent_text": "Return down the sandy southwest side and take a direct line back to the Pacific Crest Trail at Rock Creek. From the summit plateau, follow the long southwest ridge for several hundred feet before dropping off, and avoid the chutes that leave the plateau directly. Then retrace the trail over Cottonwood Pass.",
+   "hazards": [
+    "Chutes off the summit plateau look inviting but end in cliffs",
+    "Loose sand and scree on the upper slopes",
+    "False summits on the ridge; the true top is the leftmost point",
+    "Afternoon thunderstorms, with exposure to lightning above the trees",
+    "Stream crossings run high after a big snow year"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps01438.htm",
+    "https://sierrapeaks.org/archives/sps01529.htm",
+    "https://sierrapeaks.org/archives/sps00687.htm",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/"
+   ],
+   "confidence": "medium",
+   "notes": "Distance skipped: no reliable trailhead-to-summit figure (one old outing sums to about 19 mi, which conflicts with other legs). Season skipped: no month window for this side."
+  }
+ },
+ "ca_mount_pickering_standard_route": {
+  "area": "ca_mount_pickering",
+  "set": {
+   "season": "Jun-Oct",
+   "dist_km": 24.14
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 24.14,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.hikespeak.com/trails/mount-pickering-sequoia-hike/",
+      "retrieved_at": "2026-12-25",
+      "fact": "30 mi round trip from Horseshoe Meadow, 15 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.hikespeak.com/trails/mount-pickering-sequoia-hike/",
+    "https://www.snwburd.com/bob/trip_reports/pickering_1.html",
+    "https://hikingguy.com/hiking-trails/hikes-around-mt-whitney/cottonwood-lakes-hike/"
+   ],
+   "confidence": "low",
+   "notes": "Distance is half of a published 30 mi round trip; a second outing gives over 30 mi but was a traverse with Joe Devel, so unconfirmed. Gain skipped: the only figure (3,500 ft) looks like net rise. Season rests on one page giving late June through October for the Cottonwood Lakes trailhead hike."
+  }
+ },
+ "ca_asleep_at_the_wheel_2": {
+  "area": "ca_mt_chamberlin",
+  "set": {
+   "descent_text": "From the summit, head down and to the right and descend a scree gully back into the Crabtree Lakes basin; early in the season this can hold enough snow to need snow gear. An easier-angled alternative is the sandy southwest side of the mountain. From the basin, reverse whichever approach you used back to the trailhead."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/trip-reports/california/chamberlin-and-miter/",
+    "https://backcountrysights.com/miter-basin-5-peak-challenge/"
+   ],
+   "confidence": "medium",
+   "notes": "Descent is the peak's standard way off, not specific to this route's top-out. Gain and distance skipped: published figures are approach mileage to the basin, not to the summit. Season skipped: no month window."
+  }
+ },
+ "ca_mount_newcomb_southwest_slope": {
+  "area": "ca_mount_newcomb",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://hikingguy.com/hiking-trails/hikes-around-mt-whitney/cottonwood-lakes-hike/"
+   ],
+   "confidence": "low",
+   "notes": "Season rests on one page giving late June through October for the Cottonwood Lakes trailhead hike. Gain and distance skipped: no trailhead-to-summit figure found."
+  }
+ },
+ "ca_the_starlight_dihedral": {
+  "area": "ca_mt_hitchcock",
+  "set": {
+   "descent_text": "Once the fifth-class climbing eases enough to unrope, scramble off to the right before the last tower instead of climbing it; the true summit is a long walk farther on. Work back to the base to collect anything left there, then reverse the approach, either over the Whitney-Russell col or out toward Whitney Portal."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112042255/the-starlight-dihedral",
+    "https://publications.americanalpineclub.org/articles/13201214190",
+    "https://americanalpineclub.org/publications/aaj/mt-hitchcock-and-arctic-lake-wall-new-routes/"
+   ],
+   "confidence": "low",
+   "notes": "Only the walk-off right before the last tower is documented; the return to the trailhead is by reversing the approach. Gain, distance, season skipped: no figures or month window."
+  }
+ },
+ "ca_mount_corcoran_standard_route": {
+  "area": "ca_mount_corcoran",
+  "set": {
+   "overview": "Mount Corcoran is a jagged granite summit on the Sierra crest next to Mount LeConte, usually gained from the notch beside it. The climb from Tuttle Creek is a long, rough approach followed by loose chutes to the notch and a short gully to the top. Expect mostly class 2 scree with some class 3 moves, loose rock and careful route-finding among the summit towers.",
+   "approach": "From Lone Pine, drive to the Tuttle Creek campground area, then take the dirt Granite View Drive west and keep right at the fork near the houses; low cars should stop short of the trailhead. A trail leads about a mile to a stone cabin, then a faint, steep use path climbs above the south side of Tuttle Creek, crossing it higher up, to benches near treeline for camp. Continue up the cirque between Corcoran and LeConte to a chute that reaches the notch.",
+   "descent_text": "Come down the short gully to the notch and descend the loose chute back into the cirque, staying together to limit rockfall. Lower on the scree, stay high until directly above the chute leading to the meadows to avoid large talus, then pick up the use path down Tuttle Creek to the trailhead.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Loosely bound rock in the upper chute below the notch",
+    "Steep, icy snow on shaded slopes and in the gullies",
+    "Faint use paths along Tuttle Creek that are easy to lose on the way out",
+    "Lightning on the exposed crest during afternoon storms",
+    "Chockstones in the gullies and a confusing cluster of summit towers"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps00583.htm",
+    "https://sierrapeaks.org/archives/sps01659.htm",
+    "https://climber.org/reports/2002/965.html",
+    "https://summitborn.com/mount-corcoran-mountain-guide/"
+   ],
+   "confidence": "medium",
+   "notes": "Row does not say which side; used the Tuttle Creek line the SPS reports describe (fits the stored gain). Meysan Lake is the other common start. Season from one generic guide page saying midsummer through early fall (low confidence). Distance skipped: no trailhead-to-summit figure."
+  }
+ }
+}

@@ -1,0 +1,401 @@
+[
+ {
+  "list": "sps",
+  "peak": "Owens Peak",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_owens_peak_indian_wells_canyon",
+   "area_id": "ca_owens_peak",
+   "name": "Indian Wells Canyon",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A canyon trail and use path lead through dark boulders to summit slabs.",
+   "description": "Follow the old road to a wilderness barricade, then a canyon trail to a clearing near 6,100 ft. Take the right fork on a use trail through dark boulders and finish up slabs; about 7 miles round trip with 3,200 ft of gain.",
+   "approach": "Turn off State Route 14 onto Indian Wells Canyon Road a short way beyond Indian Wells and drive the dirt road to the wilderness barricade, roughly 7.7 miles from the highway. Parts are rough and rutted, so high clearance helps. The trailhead sits near 5,440 feet. Walk the old road past the barricade, where it becomes a canyon trail, to a clearing near 6,100 feet, then take the right fork.",
+   "descent_text": "Return the way you came. Pick your way down the steep slabs and the dark boulder field following the ducks, and watch for the spot near 7,400 feet where climbers drift onto white talus instead of the main use trail. The trail is easier to follow downhill. Below the clearing it eases back to the old road and the barricade.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep granite slabs are slippery and should be avoided with snow or ice on them",
+    "Wrong turn near 7,400 feet onto white boulders leads to exposed class 3",
+    "Deadfall can block the canyon trail in places",
+    "Rough, rutted access road"
+   ],
+   "gain_ft": 3250,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 35.7382,
+    "lng": -117.997,
+    "name": "Owens Peak",
+    "elevation_ft": 8453
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Spanish Needle",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_spanish_needle_north_ridge",
+   "area_id": "ca_spanish_needle",
+   "name": "North Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "The exposed north ridge has loose rock, side-hilling, and tricky chute-finding on third-class terrain.",
+   "description": "Reach the Pacific Crest Trail saddle north of the summit, then climb the north ridge. Expect loose rock, side-hilling and tricky chute-finding on exposed third class.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 35.7714,
+    "lng": -118.0014,
+    "name": "Spanish Needle",
+    "elevation_ft": 7841
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Lamont Peak",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_lamont_peak_lamont_peak_trail",
+   "area_id": "ca_lamont_peak",
+   "name": "Lamont Peak Trail",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A short, steep trail climbs to the ridge, then cairns lead over scrambling and boulders to the summit rocks.",
+   "description": "A short, steep trail climbs the ridge from the Canebrake Road saddle, fades in places, then follows cairns up the final ridge to the summit rocks. Expect a bit of scrambling and boulder hopping near the top.",
+   "approach": "Drive Canebrake Road to the saddle where the Lamont Peak Trail begins, near 5,500 feet, where several cars can park. The trail leaves the saddle and climbs the ridge steeply. It is faint in spots and marked by cairns, but it is always good enough to follow, so avoid striking off into the brush. Higher up it leads to the summit rocks.",
+   "descent_text": "Return down the same trail. It is steep, so take care on loose sand, and keep to the cairned line rather than bushwhacking. The trail is also the preferred way down when combining Lamont with a longer day on the Pacific Crest Trail.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep, sandy trail that fades in places",
+    "Brush when you leave the trail",
+    "Optional class 3 scrambling on the summit blocks"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Lamont Peak Trail trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Lamont Peak",
+     "type": "Summit",
+     "distMi": 2.5
+    }
+   ],
+   "areas": {
+    "lat": 35.7921,
+    "lng": -118.0436,
+    "name": "Lamont Peak",
+    "elevation_ft": 7429
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Sawtooth Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_sawtooth_peak_sierra_standard_route",
+   "area_id": "ca_sawtooth_peak_sierra",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Sawtooth Peak is the 8,000-foot summit just south of Lamont Peak in the Owens Peak Wilderness, reached from the Pacific Crest Trail. The standard way leaves the trail at a saddle and climbs a forested ridge on a steep, sandy social trail with a brushy final push. It finishes with a short class 2 scramble onto the summit block. Oak brush can be avoided with careful line choice, and the top gives wide views.",
+   "description": null,
+   "approach": "Start at the Pacific Crest Trail crossing on Canebrake Road, part of the Chimney Peak back-country byway, and hike the trail south to the saddle immediately south of Sawtooth Peak. The crossing is unsigned and parking can be tricky. Leave the trail at the saddle and follow the social trail up the ridge to the summit block.",
+   "descent_text": "Go back down the sandy social trail to the saddle and return north on the Pacific Crest Trail to Canebrake Road. The sandy slope is slippery on the way down, so keep your feet under you and avoid the brushy gullies beside the trail.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep sandy slope that slides underfoot",
+    "Oak and brush on the final push",
+    "Class 2 summit block with some exposure",
+    "Few trail signs at the Canebrake Road crossing"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 35.8232,
+    "lng": -117.9985,
+    "name": "Sawtooth Peak",
+    "elevation_ft": 8000
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Rockhouse Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_rockhouse_peak_standard_route",
+   "area_id": "ca_rockhouse_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Rockhouse Peak is a granite summit in the Domeland Wilderness on the Kern Plateau. Most of the trip follows trail through conifers and meadows, with an off-trail finish of a mile or more at class 2 to 3. From the saddle a class 3 route climbs the east side, while a class 2 gully on the north side offers an easier alternative. The south face holds real rock climbs, not a hiking route.",
+   "description": null,
+   "approach": "From Kernville, drive Sherman Pass Road to Cherry Hill Road and then the Big Meadow road. Hike the Manter Creek Trail past Manter Meadow and Little Manter Meadow camp toward the creek confluence and the trail saddle, about 4.5 miles from Manter Meadow. Leave the trail there and follow the creek and a drainage cross-country to the base of the summit granite. Some stretches of trail are brushy and hard to follow.",
+   "descent_text": "Retrace the route back over the saddle to the Manter Creek Trail and down to the trailhead. The north gully is a class 2 alternative for the descent from the summit. Take care on the slabs and ledges of the east face, which are exposed, and keep the route in mind for the brushy section near the creek.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Class 3 crack or ledges below the summit block",
+    "Unmaintained, faint trails and brush near the creek",
+    "Hot conditions in summer",
+    "Bears are present in the area"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 35.901,
+    "lng": -118.2285,
+    "name": "Rockhouse Peak",
+    "elevation_ft": 8360
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Taylor Dome",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_taylor_dome_west_ridge",
+   "area_id": "ca_taylor_dome",
+   "name": "West Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Follow the Big Meadow Trail to the west ridge, then finish with a short chimney; Class 2 leads to a Class 3 summit block.",
+   "description": "Take the Big Meadow Trail to the saddle at the head of Taylor Creek, follow the ridge to the base of the dome, and finish up a short chimney from the saddle. Class 2 to the summit block, which is Class 3.",
+   "approach": "From Kernville take the road up Sherman Pass and Cherry Hill to the Big Meadow road, and park at the Big Meadow trailhead near 7,825 feet. Follow the Big Meadow Trail through forest, climbing gently to a saddle about 1.3 miles in, then leave it and follow the ridge northeast and east, keeping to the north side. The last section is a shallow chimney with large holds below the summit block.",
+   "descent_text": "Retrace the off-trail ridge to the saddle and return along the Big Meadow Trail. Reverse the chimney moves carefully, since the exposed class 3 steps feel harder going down. Another option heads north-west to a saddle and picks up a trail toward Big Meadow.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Exposed class 3 to 4 moves in the summit chimney",
+    "Old trail signs are unclear and cow trails near Taylor Meadow confuse junctions",
+    "Steep south side with technical rock routes",
+    "Class 3 off-trail section; carry a map"
+   ],
+   "gain_ft": null,
+   "dist_km": 3.7,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Big Meadow trailhead",
+     "type": "Trailhead",
+     "elev": 7825,
+     "distMi": 0
+    },
+    {
+     "name": "Saddle at the top of the Taylor Creek watershed",
+     "type": "Junction",
+     "distMi": 1.3
+    },
+    {
+     "name": "Taylor Dome",
+     "type": "Summit",
+     "elev": 8802,
+     "distMi": 2.3
+    }
+   ],
+   "areas": {
+    "lat": 35.8564,
+    "lng": -118.3034,
+    "name": "Taylor Dome",
+    "elevation_ft": 8802
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Sirretta Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_sirretta_peak_standard_route",
+   "area_id": "ca_sirretta_peak",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A straightforward trail hike to the 9,977-foot summit of Sirretta Peak on the Kern Plateau, starting from North Big Meadow. The route follows the Cannell Trail briefly, then the Sirretta Trail to Sirretta Pass, and finally a cairned use trail up the ridge to a summit made of a pile of boulders. Expect a little scrambling on the last stretch, with the easiest finish from the south or northeast side.",
+   "description": null,
+   "approach": "From Kernville drive the Sherman Pass road, turn onto Cherry Hill Road, then onto the Big Meadow road and follow the signed turn to North Big Meadow, a dirt-road end with dispersed camping near 7,830 feet. Hike the Cannell Trail for about half a mile, cross a creek and a meadow, then turn right on the Sirretta Trail to Sirretta Pass. Cairns mark the start of the summit use trail.",
+   "descent_text": "Return the way you came. Descending directly from the northeast side of the summit boulder pile is straightforward, then rejoin the Sirretta Trail at the pass and walk back down to the Cannell Trail and the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Dirt bikes share the Sirretta Trail, especially on summer weekends",
+    "Mountain bikers use the Cannell Trail section",
+    "Afternoon thunderstorms are possible on the open summit ridge",
+    "West-side scramble to the top is harder class 2 than the northeast side"
+   ],
+   "gain_ft": 2250,
+   "dist_km": 5.83,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 35.9243,
+    "lng": -118.3332,
+    "name": "Sirretta Peak",
+    "elevation_ft": 9977
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Crag Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_crag_peak_via_clover_meadow",
+   "area_id": "ca_crag_peak",
+   "name": "Via Clover Meadow",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "From Clover Meadow, climb steeply through dense manzanita to the ridge; continue to the northern rock group, the true high point.",
+   "description": "Follow the Pacific Crest Trail north about five miles to Clover Meadow, then leave it and climb roughly 3,000 ft west through dense manzanita to the ridge. The true highpoint is the northern rock group, a short distance beyond the lower southern summit, with some class 3 on the ridge.",
+   "approach": "Start at the north end of Kennedy Meadows Campground and follow the Pacific Crest Trail north. Roughly two miles in, a footbridge crosses the South Fork Kern; keep going about three more miles to Clover Meadow. Leave the trail there, head west into the trees and climb about 3,000 feet of steep, brushy slope to the crest, then work north along the ridge to the northern rock group that holds the true high point.",
+   "descent_text": "Retrace the ascent: back down the ridge and the brushy slope to the Pacific Crest Trail, then walk south about five miles to the campground. The manzanita is harder to push through going down than coming up, so leave generous daylight for the return.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Dense manzanita on the climb to the crest slows travel and is worse on the way down",
+    "Rattlesnakes in the brush near the river",
+    "No dependable water once off the river; carry plenty on a warm day",
+    "The true high point is a rock knife-edge with class 3 moves"
+   ],
+   "gain_ft": 4158,
+   "dist_km": 11.83,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.1118,
+    "lng": -118.1534,
+    "name": "Crag Peak",
+    "elevation_ft": 9480
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Smith Mountain",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_smith_mountain_albanita_trail_and_northeast_ridge",
+   "area_id": "ca_smith_mountain",
+   "name": "Albanita Trail and Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "An old road and trail reach the northeast ridge, followed cross-country to a rocky summit with a short exposed scramble.",
+   "description": "Follow an old road onto the Albanita Trail to a saddle on the northeast ridge, then go cross-country past a granite crag to the rocky summit. About 3.3 miles round trip with 1,100 ft of gain and a short exposed scramble at the end.",
+   "approach": "Drive Blackrock Road off Sherman Pass Road and turn onto Monache Jeep Road about 3.5 miles beyond the Blackrock ranger station, continuing to the signed end of the dirt road. Walk the old road signed as the Albanita Trail, fork left where the trail leaves it, and turn right at the next junction onto the motorized Albanita Trail to a saddle on the northeast ridge. The off-trail climbing starts at that saddle.",
+   "descent_text": "Go back down the way you came, passing the granite crag and following the old skid road to the saddle. For a partial loop, drop onto the western Albanita Trail and climb back to the parking area on the dirt road.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Route above the saddle is sparsely cairned and easy to lose",
+    "Final scramble to the summit is a short steep step on rock",
+    "The trail is shared with motorcycles and dirt bikes below the saddle"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.1273,
+    "lng": -118.2243,
+    "name": "Smith Mountain",
+    "elevation_ft": 9533
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Kern Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_kern_peak_kern_peak_trail_east_face",
+   "area_id": "ca_kern_peak",
+   "name": "Kern Peak Trail (East Face)",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Kern Peak is a broad, high summit in the Golden Trout Wilderness, climbed from the Kern Plateau by a long walk on gentle forest and meadow trail. After the trail reaches Redrock Meadows, a short cross-country finish goes up the grassy and boulder-strewn east face, which is class 1 to easy class 2. The summit holds the ruins of an old fire lookout. The effort is the distance, not the terrain.",
+   "description": "A long, mostly trail approach through the Kern Plateau meadows leads to a gentle cross-country finish up the east face. Sandy trail sections can be hard to follow.",
+   "approach": "Start at the Blackrock trailhead, reached by a long paved drive from US 395 on Nine Mile Canyon Road. The trail rolls through forest and meadows, passing Casa Vieja Meadows and Beer Keg Meadow, to Redrock Meadows about three hours out. At the junction there, go north to a shallow saddle near 10,200 feet, then leave the trail and head west across open slope to the east face.",
+   "descent_text": "The gentle south ridge makes a good way down, looping back to Redrock Meadows in about an hour and a half; from there the trail leads back out through the meadows to Blackrock. Retracing the east face also works.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Very long day on trail; start before dawn and plan for a headlamp return",
+    "Cattle grazing fouls springs and braids the trail; treat all water",
+    "Remains of the lookout platform on the summit are unsound",
+    "Frozen ground or leftover snow patches late in the season"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.3085,
+    "lng": -118.2876,
+    "name": "Kern Peak",
+    "elevation_ft": 11510
+   }
+  }
+ }
+]

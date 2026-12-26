@@ -1,0 +1,395 @@
+[
+ {
+  "list": "sps",
+  "peak": "Marion Peak",
+  "fill": [
+   "description",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_marion_peak_northeast_ridge",
+   "area_id": "ca_marion_peak",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Class 2 terrain follows the northeast ridge from Cartridge Pass or Marion Lake.",
+   "description": "Reach Cartridge Pass or Marion Lake, then follow the northeast ridge on class 2 terrain.",
+   "approach": "Leave the Middle Fork Trail a short way north of Cartridge Creek and follow the creek cross-country, past a steep broken cliff by Triple Falls, with several crossings, up to Lake Basin and Marion Lake; the ridge was first climbed from that lake.",
+   "descent_text": "One recorded descent drops the southeast side of the peak by a loose chute toward the South Fork of the Kings River; it is class 2, with heavy brush on the canyon floor.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose chute on the southeast descent.",
+    "Heavy brush in the canyon floor below the descent."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.9567,
+    "lng": -118.5223,
+    "name": "Marion Peak",
+    "elevation_ft": 12719
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "State Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_state_peak_standard_route",
+   "area_id": "ca_state_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.932,
+    "lng": -118.5453,
+    "name": "State Peak",
+    "elevation_ft": 12620
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Goat Mountain",
+  "fill": [
+   "descent",
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_goat_mountain_via_grouse_lake_and_northwest_ridge",
+   "area_id": "ca_goat_mountain",
+   "name": "Via Grouse Lake and Northwest Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long, high-gain approach via Grouse Lake and the saddle leads to the northwest ridge and summit.",
+   "description": "Follow the Copper Creek Trail to the Granite Basin area, then go cross-country to Grouse Lake. Climb to the saddle between Munger Peak and Goat, then follow the northwest ridge to the summit. Long day with a lot of gain.",
+   "approach": "Start at the Copper Creek trailhead at Road's End and follow the Copper Creek Trail up the canyon to a cairn near the saddle below Mount Hutchings, just before Granite Basin. A use trail then leads cross-country to Grouse Lake, where you stay on the east side of the lake because cliff bands block the west shore.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Cliff bands along the west shore of Grouse Lake force the route to the east side",
+    "Loose sand and talus on the upper slopes make for slow, unstable footing",
+    "Lingering snow can cover the easier ground early in the season, leaving class 3 moves",
+    "Mosquitoes around Grouse Lake in early summer"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12207,
+   "waypoints": [
+    {
+     "name": "Road's End Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Lower Tent Meadow",
+     "type": "Campsite",
+     "distMi": 4
+    }
+   ],
+   "areas": {
+    "lat": 36.8693,
+    "lng": -118.5742,
+    "name": "Goat Mountain",
+    "elevation_ft": 12207
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Kennedy Mountain",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_kennedy_mountain_standard_route",
+   "area_id": "ca_kennedy_mountain",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Kennedy Mountain is an 11,433-foot summit in Kings Canyon National Park, climbed by a long trail approach from Lewis Creek followed by a short, easy walk. The way goes through a burned forest to Frypan Meadow, then crosses country to Kennedy Pass, and finishes on sand and rubble slopes to the summit. The distance and the sustained climbing, rather than any hard moves, make it a full day.",
+   "description": null,
+   "approach": "Start at the Lewis Creek trailhead and follow the Lewis Creek Trail through terrain burned in the 2015 Rough Fire, with little shade, crossing Comb Creek and Lewis Creek along the way. After about six miles the trail reaches Frypan Meadow, where it fades in wet ground; continue northeast cross-country, traverse the southern slopes of the mountain, then follow a trail that switchbacks up to Kennedy Pass about half a mile below the summit.",
+   "descent_text": "Go back down the sandy slopes south of the summit to the creek, then retrace the route through the meadow and burned forest to the Lewis Creek trailhead. The route-finding through brush above Frypan Meadow is easier on the way back because the path is already pushed through.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Many downed trees and trail that disappears in meadows and overgrown drainages after the fire",
+    "Two creek crossings, Comb Creek and Lewis Creek, can be fast and deep during snowmelt",
+    "Dense manzanita, aspen and brush above Frypan Meadow slow cross-country travel",
+    "Loose sand and rotten rock on the summit ridge, with snow patches lingering early in the season",
+    "Hot, shadeless burned slopes on the lower trail"
+   ],
+   "gain_ft": 7400,
+   "dist_km": 16.66,
+   "high_point_ft": 11433,
+   "waypoints": [
+    {
+     "name": "Lewis Creek Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Frypan Meadow",
+     "type": "Campsite",
+     "distMi": 5.5
+    }
+   ],
+   "areas": {
+    "lat": 36.8791,
+    "lng": -118.6682,
+    "name": "Kennedy Mountain",
+    "elevation_ft": 11433
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Harrington",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_harrington_aerie_arete",
+   "area_id": "ca_mount_harrington",
+   "name": "Aerie Arete",
+   "grade": "5.9",
+   "discipline": "trad",
+   "overview": "Ramp-and-arete line on the left of Harrington's East Face, in three pitches of 50, 40 and 25 m graded 5.7, 5.9 and 5.9. Granite is featured, and pockets and flared cracks give protection. Two-thirds up, a 15 foot stretch of poor rock must be climbed delicately; a line further left might avoid it. Exposure on the arete is massive. For the last pitch, choose a chimney escape to the left or the arete moves on the right, extremely exposed yet well protected. Finishes 20-30 feet from the summit register.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.87005,
+    "lng": -118.73371,
+    "name": "Mount Harrington",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Tehipite Dome",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_tehipite_dome_there_and_back_again",
+   "area_id": "ca_tehipite_dome",
+   "name": "There and Back Again",
+   "grade": "5.11+ PG13",
+   "discipline": "trad",
+   "overview": "This 12 pitch line heads up the final big blank section of the upper Tehipite Dome and ends on the summit. Bolted slabs, cracks and corners make up the climbing, with 5.11+ on pitches 1, 2 and 4. Pitch 1 starts in a gaping maw, and rock of the worst quality on the route lies in its opening 6 feet. Pitch 3 is 5.9 PG-13 and a tad runout here and there. Pitches 10 and 11 are 5.6 PG13, following lines of bolts. The summit has chains, reached on bolts.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.9188,
+    "lng": -118.781,
+    "name": "Tehipite Dome",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Spanish Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_spanish_mountain_north_ridge",
+   "area_id": "ca_spanish_mountain",
+   "name": "North Ridge",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A faint trail reaches the saddle near Geraldine Lakes, followed by an easy ridge walk to the summit.",
+   "description": "Hike the trail past Statham Meadow to the saddle near the Geraldine Lakes, then walk the easy ridge to the summit. The trail is faint in places.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.909,
+    "lng": -118.8914,
+    "name": "Spanish Mountain",
+    "elevation_ft": 10051
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Three Sisters",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_three_sisters_standard_route",
+   "area_id": "ca_three_sisters",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1412,
+    "lng": -119.0608,
+    "name": "Three Sisters",
+    "elevation_ft": 10612
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Split Mountain",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_st_jeans_couloir",
+   "area_id": "ca_split_mountain",
+   "name": "St Jeans Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A snow and ice couloir on the east side of Split Mountain, reached from the Red Lake basin. It sits just right of the east-central couloir and climbs roughly 1,200 feet; it bends as it rises, so the top stays hidden from below. Expect firm snow near 50 degrees, steeper in places, with a bergschrund at the foot. At the top, bear left over two or so false summits to the summit.",
+   "description": null,
+   "approach": "Drive the rough dirt road to the Red Lake trailhead; high clearance is needed and washouts are common near the end. The trail leaves the road a short way north of Red Mountain Creek, switchbacks uphill, then turns west to Red Lake, where most parties camp. From the lake, cross talus and snow toward the base of Split Mountain and cross the debris fan to the foot of the couloir.",
+   "descent_text": "The couloir tops out on the broad northwest talus plain. Cross the talus and any snow patches to the standard north slope route (class 2) and follow it back down to Red Lake and the trailhead. The standard route can be hard to find without having seen it before.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the couloir, steady enough to need a helmet",
+    "Snow and ice vary widely by month, from soft snow to hard alpine ice to bare scree",
+    "Bergschrund at the base of the couloir",
+    "Finding the standard descent route in poor visibility"
+   ],
+   "gain_ft": 7500,
+   "dist_km": null,
+   "high_point_ft": 14058,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0209,
+    "lng": -118.4224,
+    "name": "Split Mountain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Tinemaha",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_tinemaha_south_slope_from_red_lake",
+   "area_id": "ca_mount_tinemaha",
+   "name": "South Slope from Red Lake",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The south slope is the easy way up this 12,520 ft peak above the Owens Valley east of Big Pine. It is a class 2 walk on talus and boulders, reached from a high camp at Red Lake. Expect a long first day of uphill with a pack, then a short summit day. Early in the season the upper bowl holds snow that changes the character of the climb.",
+   "description": "Hike the trail to Red Lake, then go up the bowl south of the peak on boulders and talus to the summit. Early season can bring a steep snow chute in the upper bowl.",
+   "approach": "From there the trail climbs about 3.5 miles and roughly 3,800 feet to Red Lake, staying on the north side of the creek well above the water, and most parties camp at the lake. The climb proper starts at the lake and heads up the bowl to the south of the peak.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep hard snow chute in the upper bowl in early season; crampons and an ice axe are needed to avoid a long slide",
+    "Steep loose scree and talus if dropping straight back to the lake",
+    "Unavoidable rock field to cross below the chute",
+    "Rough road to the trailhead can cut tires"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0363,
+    "lng": -118.3966,
+    "name": "Mount Tinemaha",
+    "elevation_ft": 12520
+   }
+  }
+ }
+]

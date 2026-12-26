@@ -1,0 +1,203 @@
+{
+ "ca_owens_peak_indian_wells_canyon": {
+  "area": "ca_owens_peak",
+  "set": {
+   "dist_km": 5.63
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://hundredpeaks.org/?p=6176",
+      "retrieved_at": "2026-12-25",
+      "fact": "7 miles round trip on road and use trail; halved to 3.5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hundredpeaks.org/?p=6176",
+    "https://ironhiker.blogspot.com/2022/10/owens-peak.html"
+   ],
+   "confidence": "medium",
+   "notes": "A second page gives 5.9 miles round trip (more than 10% lower), so left unconfirmed. Season skipped: no opened page fixes months."
+  }
+ },
+ "ca_spanish_needle_north_ridge": {
+  "area": "ca_spanish_needle",
+  "set": {
+   "overview": "A long walk on the Pacific Crest Trail leads to a saddle north of Spanish Needle, where the real work begins: a rough, brushy scramble along the north ridge and its east flank, over gullies, ribs and false summits, to a small exposed summit block. The hardest moves are class 3 and come right at the top.",
+   "approach": "From the Canebrake Road crossing of the Pacific Crest Trail, about 0.2 miles south of Chimney Peak Campground, park at the campground and follow the trail south for about 7 miles to the saddle on the crest north of Spanish Needle. Leave the trail there; the summit is a little over half a mile to the south. Canebrake Road is a graded dirt road that is not plowed in winter.",
+   "descent_text": "Reverse the climb to the saddle, following any cairns and faint use trail across the east side of the ridge, then walk the Pacific Crest Trail back north to Canebrake Road. Downclimbing the summit moves is harder than going up, so a short rope is worth having. Allow plenty of time: the short traverse back is slow and the right gullies are easy to miss.",
+   "hazards": [
+    "Loose, crumbly rock in the gullies and along the ridge",
+    "Snow or ice on the north-facing slopes and summit ledges early in the season",
+    "Thick brush and scrub oak on the traverse from the saddle",
+    "Exposed step-across and sloping slab moves just below the summit",
+    "Routefinding is slow, with false summits hiding the true top"
+   ],
+   "dist_km": 12.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.climber.org/reports/2006/1559.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "7 miles of PCT to the crest saddle, summit about 0.6 miles beyond"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2020-04-29-spanish-needle",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 miles on the PCT to the saddle north of the massif"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sites.google.com/view/wacziarg-climbing/2020-04-29-spanish-needle",
+    "https://www.climber.org/reports/2006/1559.html",
+    "https://climber.org/reports/2013/1828.html",
+    "https://climber.org/reports/2000/687.html",
+    "https://climber.org/reports/2001/828.html",
+    "https://themtsarecalling.com/spanishneedle",
+    "https://climber.org/driving/canebrake.html"
+   ],
+   "confidence": "medium",
+   "notes": "Distance is 7 mi trail plus 0.6 mi ridge = 7.6 mi one way, a sum, so unconfirmed. Gain skipped: only figure (3,250 ft) covers a day including North Spanish Needle. Season skipped: no months stated. Some pages rate the summit gully class 4."
+  }
+ },
+ "ca_rockhouse_peak_standard_route": {
+  "area": "ca_rockhouse_peak",
+  "set": {
+   "dist_km": 13.68
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.68,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Rockhouse_Peak.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.5 to 18 miles round trip from Big Meadow, South Manter trailhead shortest; 8.5 miles one way used"
+     },
+     {
+      "url": "https://www.climber.org/reports/2004/1357.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 17 miles round trip from South Manter trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://kernriversierra.com/hike/Rockhouse_Peak.html",
+    "https://www.climber.org/reports/2004/1357.html"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: only combined Rockhouse plus Taylor Dome or traverse figures. Season skipped: only spring/fall, no months."
+  }
+ },
+ "ca_smith_mountain_albanita_trail_and_northeast_ridge": {
+  "area": "ca_smith_mountain",
+  "set": {
+   "gain_ft": 1100,
+   "dist_km": 2.74
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "1100 feet of climbing"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,130 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 2.74,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.3 miles for the hike, taken as round trip; 1.7 miles one way"
+     },
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.52 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://kernriversierra.com/hike/Smith_Mountain_Hike.html",
+    "https://sites.google.com/view/wacziarg-climbing/2023-09-25-smith-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "The second page's ascent is labelled North Slope but also follows the Albanita Trail. Season skipped: only a note that the Monache road opens late July or August, no end month."
+  }
+ },
+ "ca_kern_peak_kern_peak_trail_east_face": {
+  "area": "ca_kern_peak",
+  "set": {
+   "season": "May-Oct",
+   "dist_km": 20.92
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 20.92,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://sierrapeaks.org/archives/sps01528.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9 miles to Redrock Meadows plus 8 miles round trip to the summit: 13 miles one way"
+     },
+     {
+      "url": "https://hikingwithtj.com/southern-sierra-nevada-05-22-2020-05-24-2020/",
+      "retrieved_at": "2026-12-25",
+      "fact": "27.71 miles round trip from Blackrock: 13.9 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sierrapeaks.org/archives/sps01528.htm",
+    "https://hikingwithtj.com/southern-sierra-nevada-05-22-2020-05-24-2020/",
+    "https://en.wikipedia.org/wiki/Kern_Peak"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: sources disagree (about 4,500 vs 5,902 ft cumulative)."
+  }
+ }
+}

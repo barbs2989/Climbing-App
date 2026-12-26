@@ -1,0 +1,222 @@
+{
+  "ca_seven_gables_7th_gable_or_spiral_ridge": {
+    "area": "ca_seven_gables",
+    "set": {
+      "season": "Jul-Oct",
+      "dist_km": 20.92,
+      "hazards": [
+        "Getting from the apparent top to the true high point means exposed scrambling on blocks",
+        "Snow can sit on the summit ridge into late summer and make its narrow parts much harder"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 20.92, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.mountainproject.com/area/117722016/seven-gables", "retrieved_at": "2026-12-25", "fact": "about 13 miles from Pine Creek Pass trailhead, east approach" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117722016/seven-gables",
+        "https://www.mountainproject.com/route/125413468/7th-gable-or-spiral-ridge",
+        "https://www.10adventures.com/hikes/inyo-national-forest/upper-pine-lake-via-italy-pass-trail",
+        "https://app.advcollective.com/climbing/seven-gables-essential-climbing-guide-to-a-high-sierra-classic",
+        "https://climber.org/reports/1998/332.html",
+        "https://climber.org/reports/1997/179.html"
+      ],
+      "confidence": "low",
+      "notes": "Season: a trail page for the Pine Creek trailhead's Italy Pass trail names July through October as best months. A thinner guide page for Seven Gables says June through September; not used. Descent skipped: no page gives the way down from this route. Gain skipped: the only figure ('over 4000 ft') is below the net climb from the trailhead. Hazards are for the summit area of the peak, not the gable's pitches."
+    }
+  },
+  "ca_mount_senger_via_sallie_keyes_lakes": {
+    "area": "ca_mount_senger",
+    "set": {
+      "approach": "Start at Florence Lake, reached over Kaiser Pass Road. A summer ferry crosses the lake; on foot, follow the trail along the south shore. Cross the South Fork San Joaquin, watch for a cairned turnoff onto the old cutoff toward Selden Pass, and climb its steep, faint path through manzanita and pine to Sallie Keyes Lakes. The climbing starts above the lakes on wooded talus slopes.",
+      "descent_text": "Come back down the sandy slopes and wooded talus to Sallie Keyes Lakes, steering for the lakes, since it is easy to drift toward Boot Lake in the trees. From there retrace the cutoff and the trail to Florence Lake, leaving margin if you plan to ride the ferry.",
+      "dist_km": 19.31,
+      "hazards": [
+        "The cutoff turnoff is marked by a cairn and is easy to walk past",
+        "Forest on the way down can pull you off toward Boot Lake instead of Sallie Keyes Lakes",
+        "The ferry can leave ahead of its posted time and missing it adds miles around the lake"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 19.31, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://themtsarecalling.com/senger/", "retrieved_at": "2026-12-25", "fact": "20.1 mi day using ferry one way; over 24 mi round trip without ferry, so about 12 mi one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://themtsarecalling.com/senger/",
+        "https://climber.org/reports/2002/973.html",
+        "https://www.hikingproject.com/trail/7016152/florence-lake-trail",
+        "https://climber.org/reports/2001/832.html"
+      ],
+      "confidence": "medium",
+      "notes": "Gain skipped: the 6,000 ft figure is total up for a day, not trailhead to summit. Season skipped: the page that would fix months (forest trailhead sheet) refused the read. Distance is derived from a 'over 24 miles' round trip."
+    }
+  },
+  "ca_mount_hooper_southwest_ridge_via_tombstone_pass": {
+    "area": "ca_mount_hooper",
+    "set": {
+      "hazards": [
+        "The summit block is exposed and a fall from it would be serious; bring a rope and a long sling",
+        "The last moves on the block combine a stem, a mantel and a step across",
+        "Wind can be strong on the summit and matters while belaying the block"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://climber.org/reports/1996/117.html",
+        "https://climber.org/reports/2002/973.html",
+        "https://climber.org/reports/2001/832.html",
+        "https://www.snwburd.com/bob/trip_reports/hooper_s_1.html"
+      ],
+      "confidence": "medium",
+      "notes": "Approach, descent, gain, distance skipped: no page opened covers the Tombstone Creek / Tombstone Pass line (pages describe Selden Pass, Sallie Keyes or Florence Lake dam lines). Season not fixed by any page. Hazards are for the summit block, common to all lines."
+    }
+  },
+  "ca_the_foundation_crack": {
+    "area": "ca_merriam_peak",
+    "set": {
+      "approach": "From the Pine Creek trailhead off US 395, follow the trail past Pine Lake, Upper Pine Lake and Honeymoon Lake into Granite Park. Leave the trail above the lake, head southwest over Royce Pass to the Royce Lakes, and climb Merriam. On the way down from the summit, stay close to the ridge toward the Royce-Merriam saddle until a large cairn marks the top of the crack on the east wall.",
+      "descent_text": "You rappel in first and climb back out. Anchor at the single bolt on the ramp just below the ridge, keeping clear of a large perched block. With one rope, rappel about 40 feet to a small ledge right of the crack, build a second anchor, and rappel again to the belay ledge. Check that your rope reaches.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "A large perched block sits by the top anchor and could be knocked onto the crack",
+        "The upper crack has plenty of loose granite flakes",
+        "The top anchor is a single bolt, so back it up with a finger-size cam or large nut"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/111961935/the-foundation-crack",
+        "https://www.mountainproject.com/area/106086810/merriam-peak",
+        "https://www.10adventures.com/hikes/inyo-national-forest/upper-pine-lake-via-italy-pass-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail page for the Pine Creek trailhead's Italy Pass trail names July through October as best months. Gain and distance skipped: none published. Descent covers getting down the crack only (as the line is climbed). The single-rope second rappel is about 100 ft."
+    }
+  },
+  "ca_royce_peak_east_pinnacle": {
+    "area": "ca_royce_peak",
+    "set": {
+      "descent_text": "From the summit of Royce, walk off to the south, then swing around the east side of the mountain to get back to the foot of the pinnacle. From there retrace the way in: over Royce Pass to Granite Park, past Honeymoon Lake and the Pine Lakes, to the Pine Creek trailhead.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "The climbing alternates with exposed ridge traverses, so plan protection between the steep pitches",
+        "Topping the spire is not the finish: fifth-class traversing and downclimbing lead on to the third-class summit ridge"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://americanalpineclub.org/publications/aaj/royce-lakes-basin-royce-peak-two-new-routes/",
+        "https://www.mountainproject.com/route/126756306/east-pinnacle",
+        "https://www.10adventures.com/hikes/inyo-national-forest/upper-pine-lake-via-italy-pass-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail page for the Pine Creek trailhead's Italy Pass trail names July through October as best months. Gain and distance skipped: only an approximate 11 miles to Royce Lakes, trailhead unnamed."
+    }
+  },
+  "ca_west_ridge_2": {
+    "area": "ca_mt_julius_caesar",
+    "set": {
+      "overview": "The West Ridge of Mount Julius Caesar is a remote high-country scramble that starts near Italy Pass, just off the summit's southwest side. It is talus, sand and granite blocks with no technical gear needed, usually rated third class, though the easiest line can feel like second class. The length of the walk in is the real effort.",
+      "approach": "From the Pine Creek trailhead at the end of Pine Creek Road off US 395, climb the switchbacks to Pine Lake, pass Upper Pine Lake, and keep toward Honeymoon Lake at about 7 miles. Continue through Granite Park, where the path turns faint and cairns help, to Italy Pass. The scramble starts at the pass and climbs toward the summit.",
+      "descent_text": "Return the way you came: down the ridge to Italy Pass, then through Granite Park, past Honeymoon Lake and the Pine Lakes to the Pine Creek trailhead. Follow cairns through the park, where the path is easy to lose.",
+      "season": "Jul-Oct",
+      "dist_km": 21.0,
+      "hazards": [
+        "Loose rock on the ridge, so wear a helmet",
+        "The trail through Granite Park is faint and easy to lose",
+        "A long, remote day with afternoon thunderstorms in summer and no quick way out"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 21.0, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.scaruffi.com/travel/julius.html", "retrieved_at": "2026-12-25", "fact": "summit at 21 km cumulative from Pine Creek trailhead via Italy Pass" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.scaruffi.com/travel/julius.html",
+        "https://mtnmouse.com/california/sn00t0338_pine_creek_julius_ceasar.html",
+        "https://www.mountainproject.com/area/110944461/mt-julius-caesar",
+        "https://app.advcollective.com/climbing/exploring-mt-julius-caesar-a-remote-high-sierra-scramble",
+        "https://climber.org/reports/2012/1814.html",
+        "https://www.snwburd.com/bob/trip_reports/julius_caesar_1.html",
+        "https://www.10adventures.com/hikes/inyo-national-forest/upper-pine-lake-via-italy-pass-trail"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail page for the Italy Pass trail (this route's approach) names July through October as best months. Start of the ridge at Italy Pass is inferred from pages giving the ordinary ascent from the pass; no opened page traces the West Ridge line in detail. Gain skipped: published figures are below the net climb or partial."
+    }
+  },
+  "ca_mount_hilgard_standard_route": {
+    "area": "ca_mount_hilgard",
+    "set": {
+      "overview": "The usual way up Mount Hilgard climbs its south side above Lake Italy, starting near the lake's outlet and following the southeast ridge and the sandy face beside it. It is mostly second-class talus, sand and blocks, with no rope work on a well-chosen line. Coming from Mosquito Flat, crossing Cox Col to reach the lake is a serious part of the day.",
+      "approach": "Drive Rock Creek Road past Rock Creek Lake to Mosquito Flat at its end. Take the Little Lakes Valley trail, leave it just before Gem Lakes, and climb forested benches toward Treasure Lakes and Dade Lake. Cross Cox Col, where snow or third-class rock is possible, drop down its sandy west side to Lake Italy, and follow the north shore toward the outlet. Start up the south side of Hilgard from there.",
+      "descent_text": "Go back down the south side, using the sandy chute and scree for speed. A cliff band lies below the small tarn partway down, so do not drop straight past it: work along to a ramp that leads through to the lake. Then retrace the north shore of Lake Italy, recross Cox Col and walk out to Mosquito Flat.",
+      "season": "Jul-Oct",
+      "hazards": [
+        "A cliff band below a small tarn on the south side blocks a straight descent",
+        "The face is loose sand and rock, so mind who is below you",
+        "Steep snow can linger around Cox Col and on the south shore of Lake Italy",
+        "Afternoon storms bring hail and lightning to the high basin"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/hilgard_1.html",
+        "https://climber.org/reports/1999/508.html",
+        "https://climber.org/reports/2007/1603.html",
+        "https://climber.org/reports/2012/1814.html",
+        "https://www.theoutbound.com/yosemite/hiking/hike-mosquito-flat-to-morgan-lakes"
+      ],
+      "confidence": "medium",
+      "notes": "Line chosen: south side from near the Lake Italy outlet, which the club-style write-ups share; approach from Mosquito Flat matches the row's waypoints. Season: a trail page for Mosquito Flat (Morgan Lakes hike) names July through October as best months."
+    }
+  },
+  "ca_recess_peak_standard_route": {
+    "area": "ca_recess_peak",
+    "set": {
+      "overview": "Recess Peak is usually climbed from the southwest: talus and sand to the west ridge, then the blocky southwest arete to the summit. Expect slow boulder scrambling with exposure on the north edge and short third-class sections high up, so it is harder than a plain second-class walk. The long cross-country walk in from Bear Ridge is much of the work.",
+      "approach": "Start at the Bear Ridge trailhead near the viewpoint above the Lake Edison dam. Climb the Bear Ridge trail about 5 miles to the John Muir Trail junction, then head cross-country southeast through forest and meadows to the small lakes below the peak at about 10,600 feet. Fill water at the outlet, then climb sand and talus to the west ridge.",
+      "descent_text": "Reverse the southwest arete and west ridge to the lakes. A second-class ramp on the north side, near the middle high point on the ridge, drops to boulders and meadows above the lakes and avoids some of the blocks. Then cross back through the forest to the John Muir Trail and descend Bear Ridge to the trailhead.",
+      "dist_km": 13.84,
+      "hazards": [
+        "Steep drops of several hundred feet along the north side of the southwest arete",
+        "Semi-loose talus and sand on the way onto the west ridge",
+        "Route-finding in thick forest between the trail and the lakes",
+        "No water above the outlet of the lakes"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 13.84, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://themtsarecalling.com/recess/", "retrieved_at": "2026-12-25", "fact": "17.2 mi round trip from Bear Ridge trailhead, so 8.6 mi one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://themtsarecalling.com/recess/",
+        "https://www.snwburd.com/bob/trip_reports/recess_1.html",
+        "https://climber.org/reports/2000/663.html",
+        "https://climber.org/reports/2003/1167.html",
+        "https://sites.google.com/view/wacziarg-climbing/2023-09-recess-peak-mount-gabb",
+        "https://en.wikipedia.org/wiki/Recess_Peak"
+      ],
+      "confidence": "medium",
+      "notes": "GRADE CHECK: row says Class 2, but every page opened calls the southwest arete and the easiest route class 3. Line chosen is the one the club write-ups use. Gain skipped: 7,900 ft is a round-trip total. Season not fixed by any page."
+    }
+  },
+  "ca_mount_gabb_north_face": {
+    "area": "ca_mount_gabb",
+    "set": {
+      "descent_text": "Heading back to Lake Italy, go down the south side of the mountain. The southwest ridge gives easy sandy slopes below a band of large blocks, while the south face has some loose third-class steps. Lingering snow may force a detour, and from the lake you still have to cross your approach pass out."
+    },
+    "review": {
+      "sources": [
+        "https://sites.google.com/view/wacziarg-climbing/2023-09-recess-peak-mount-gabb",
+        "https://climber.org/reports/2012/1814.html",
+        "https://climber.org/reports/2001/734.html"
+      ],
+      "confidence": "low",
+      "notes": "Approach, gain, distance, season skipped: no opened page covers the north face or its Second Recess approach (published figures are for south-side lines). Descent covers the Lake Italy side only; the northwest ridge option in the overview could not be checked."
+    }
+  }
+}

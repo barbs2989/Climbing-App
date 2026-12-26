@@ -1,0 +1,263 @@
+{
+  "ca_mendenhall_couloir": {
+    "area": "ca_temple_crag",
+    "set": {
+      "descent_text": "Head for Contact Pass. The top of the peak has very exposed third class, then ledges and a gully lead down; stay high at first and drop before the gully steepens and bends right. At the pass, use the short Contact Crack or rappel, checking any old slings, then cross talus back to the lakes and the North Fork trail.",
+      "season": "May-Jun",
+      "hazards": [
+        "Steep snow in the lower couloir",
+        "A tight slot jammed with chockstones is the crux",
+        "The descent gully is easy to misread: it steepens and bends away to the right",
+        "Loose blocks and sandy rubble on the way down from Contact Pass",
+        "Snow can linger on the north side of Contact Pass into summer"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/mendenhall-couloir/106786116",
+        "https://www.mountainproject.com/route/105944489/dark-star",
+        "https://www.mountainproject.com/route/201790398/contact-pass-crack",
+        "https://www.snwburd.com/bob/trip_reports/temple_crag_1.html"
+      ],
+      "confidence": "medium",
+      "notes": "Season rests on the route page's late May to early June. Gain skipped: no page gives a trailhead-to-summit figure. The existing overview's 'notch' finish is consistent with the route page."
+    }
+  },
+  "ca_north_buttress_2": {
+    "area": "ca_mt_goode",
+    "set": {
+      "approach": "From the South Lake trailhead, reached by Highway 168 out of Bishop, take the Bishop Pass trail about 2.5 miles to the inlet of Long Lake. Cross the creek and follow faint paths west and uphill to Margaret Lake. From its north side, contour west up the drainage to the right of the scree on climber trails, avoiding the steep, loose moraine, then cross about a quarter mile of talus to the buttress. It is roughly 4.5 miles and 2,500 feet of gain to the base, where a snow patch can turn to hard, dirty ice late in the season.",
+      "descent_text": "Walk off down the second class southeast slope over talus, sand and use trails. Aim for the ground between Saddlerock Lake and Bishop Lake, rejoin the Bishop Pass trail there, and follow it north to South Lake, about 5.5 miles in all."
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105805911/mount-goode?print=1",
+        "https://www.mountainproject.com/area/105805911/mt-goode",
+        "https://stephabegg.com/?p=6974",
+        "https://www.14ers.com/php14ers/tripreport.php?trip=12257"
+      ],
+      "confidence": "high",
+      "notes": "Gain skipped: published figures are to the base of this route (2,500 ft) or for the southeast slope hike (about 3,300 ft, one outing), not for this line to the summit. Season skipped: no opened page fixes months."
+    }
+  },
+  "ca_mount_lamarck_standard_route": {
+    "area": "ca_mount_lamarck",
+    "set": {
+      "overview": "The usual hiking line up Mount Lamarck leaves North Lake, climbs past Lower and Upper Lamarck Lakes, follows the path toward Lamarck Col and finishes up the southeast side of the peak. It needs no technical climbing, but the upper part is off the maintained trail, with talus, boulder fields, some hand-and-foot scrambling near the top and possible snow.",
+      "approach": "Drive up from Bishop to North Lake; the last couple of miles of road are steep and narrow. Take the Lamarck Lakes trail, which switchbacks steeply to Lower Lamarck Lake at about 2.2 miles and goes on to the upper lake at about 2.9. From there follow the Lamarck Col use path south up a ridge and into the next drainage, then leave it for the southeast slopes of the peak.",
+      "descent_text": "Go back down the southeast slopes, pick up the use path and cross-country line to Upper Lamarck Lake, and follow the maintained trail past the lower lake to North Lake.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Snowfields can last well into summer on the way toward Lamarck Col",
+        "At the head of the drainage, the gap on the left is not Lamarck Col",
+        "Boulder fields and scrambling below the summit",
+        "Summer afternoons often bring thunderstorms; be off high ground by midday"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106606130/mt-lamarck",
+        "https://mountainproject.com/route/106606135/north-couloir",
+        "https://en.wikipedia.org/wiki/Mount_Lamarck",
+        "https://www.onxmaps.com/hiking/edq070mrp6ov/lamarck-col",
+        "https://sayawe.com/trail-guide-lamarck-lakes-bishop-ca/",
+        "https://www.komoot.com/smarttour/e2813572419/mount-lamarck-summit"
+      ],
+      "confidence": "medium",
+      "notes": "Row grade is Class 1; Wikipedia says class 2 and another page class 2-3 at the top. Grade looks wrong and should be checked. Trail mileages to the lakes come from the row's own waypoints."
+    }
+  },
+  "ca_east_buttress_3": {
+    "area": "ca_seven_gables",
+    "set": {
+      "approach": "Start at the Pine Creek Pass trailhead and hike past Pine Lake and Upper Pine Lake toward Honeymoon Lake and into Granite Park. Cross Granite Bear Pass, about 12,400 feet, and travel west through the Bear Lakes, then southwest past small tarns to Vee Lake. Follow its outlet to the East Fork of Bear Creek, cross, and take slabs, talus and snow up to the foot of the east buttress. Count on about 13 miles and more than 4,000 feet of climbing.",
+      "descent_text": "Leave the summit by the easy side: find the second class way around the summit block, follow the long talus slope down to the plateau, and descend the chute of talus, sandy scree and snow toward the Vee Lake basin. Then reverse the approach over Granite Bear Pass to Pine Creek.",
+      "dist_km": 20.92,
+      "hazards": [
+        "Poorer rock and thinly protected options on parts of the buttress",
+        "A loose notch sits between a gendarme and the main ridge",
+        "Snow on the approach below the buttress",
+        "Steep sandy scree and ankle-turning talus in the descent chute"
+      ]
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 20.92,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.mountainproject.com/area/117722016/seven-gables", "retrieved_at": "2026-12-25", "fact": "about 13 miles from the Pine Creek Pass trailhead, one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117722016/seven-gables",
+        "https://americanalpineclub.org/publications/aaj/seven-gables-east-buttress/",
+        "https://www.calipidder.com/?p=2907"
+      ],
+      "confidence": "medium",
+      "notes": "Descent is the ordinary hikers' way off back to Vee Lake (one trip write-up); no page gives a descent for this buttress itself. Gain skipped: only 'over 4,000 ft'. Season skipped: no months."
+    }
+  },
+  "ca_the_flying_buttress": {
+    "area": "ca_merriam_peak",
+    "set": {
+      "approach": "From the Pine Creek trailhead off Highway 395, hike the old switchbacking road up to Pine Lake, then continue past Upper Pine Lake and Honeymoon Lake into Granite Park. Leave the trail and cross Royce Pass, about 11,680 feet, to the Royce Lakes, roughly an hour below the north side of Merriam. The trip is about 8 to 9 miles. The line starts just right of the first pitch of the North Buttress, on the toe of the peak.",
+      "descent_text": "From the true summit, scramble down the third class west ridge, then swing around the north side to the saddle between Merriam and Royce Peaks and drop back to the Royce Lakes. Return over Royce Pass to Granite Park and the Pine Creek trail.",
+      "hazards": [
+        "A balanced loose block sits by the first belay ledge",
+        "Brittle flakes on one of the middle crack pitches",
+        "Many loose blocks on a higher ledge",
+        "North-facing and cold, with parts that get no sun",
+        "Retreat is awkward and the summit ridge is exposed if a storm builds"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/107697059/the-flying-buttress",
+        "https://www.mountainproject.com/v/merriam-peak/106086810",
+        "https://stephabegg.com/?p=7050"
+      ],
+      "confidence": "medium",
+      "notes": "Gain skipped: the published 4,400 ft is for the approach and is less than summit minus trailhead. Distance skipped: only a range (8-9 miles) to the peak. Season skipped. Grade: route page now reads 5.11a, row says 5.11b."
+    }
+  },
+  "ca_royce_peak_ne_face": {
+    "area": "ca_royce_peak",
+    "set": {
+      "overview": "The northeast face of Royce Peak rises above the Royce Lakes, on the Pine Creek side of the High Sierra. The route takes the most continuous part of the wall, about 500 feet of mostly good rock along the largest crack system, at around 5.6. Snow or talus leads to the base, and the face tops out where the north ridge ends, with the summit still to be gained from there.",
+      "descent_text": "From the summit, walk off to the south on easy class 2 terrain toward the saddle shared with Merriam Peak, then curl around the east side of the mountain to the Royce Lakes. Cross back over Royce Pass to Granite Park and follow the trail down to the Pine Creek trailhead.",
+      "hazards": [
+        "Pine Creek can run fast and high early in the season, making the crossing a wade",
+        "Snow below the Royce-Merriam saddle, steep near its top, turns to mush in afternoon sun",
+        "Sandy, loose footing and boulders on the walk-off"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://americanalpineclub.org/publications/aaj/royce-lakes-basin-royce-peak-two-new-routes/",
+        "https://en.wikipedia.org/wiki/Royce_Peak",
+        "https://climber.org/reports/1999/512.html",
+        "https://www.mountainproject.com/area/124685942/royce-peak"
+      ],
+      "confidence": "medium",
+      "notes": "Gain and distance skipped: no opened page gives a figure to the summit (only a search summary of 21 mi round trip / 6,100 ft, which the page itself did not show). Season skipped."
+    }
+  },
+  "nh_mt_liberty_franconia_notch_liberty_spring_trail": {
+    "area": "nh_mt_liberty_franconia_notch",
+    "set": {
+      "overview": "Liberty Spring Trail is the direct hike up Mount Liberty, a 4,459-foot peak on Franconia Ridge with a bare rocky crown and views all round. Part of the Appalachian Trail, it climbs through forest on long flights of steep rock steps, passes the Liberty Spring tentsite, then meets the ridge for a short final push and an easy scramble to the top. No technical climbing is involved.",
+      "approach": "Park at the trailhead lot just north of the Flume Visitor Center, off Interstate 93 in Franconia Notch. A short link leads to the paved bike path; cross the bridge and find Liberty Spring Trail on the right, about 0.9 mile in all. At 0.6 mile up it, stay right where Flume Slide Trail splits off, cross Spring Brook and climb steeply past the tentsite to Franconia Ridge Trail. Turn right for 0.3 mile to the summit, about 4 miles from the car.",
+      "descent_text": "Return the same way. From the summit, follow Franconia Ridge Trail back 0.3 mile and turn left onto Liberty Spring Trail; going straight leads on toward Little Haystack. Descend the rock steps with care to the bike path and follow it back to the parking lot.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Long stretches of steep rock steps, slick when wet or muddy",
+        "Spring Brook can mean wet feet in early spring or after heavy rain",
+        "Strong wind and cold above treeline, even on mild days in the valley",
+        "Ice on the upper section outside summer",
+        "Do not use Flume Slide Trail as a way down: it is steep, rocky and usually wet"
+      ],
+      "gain_ft": 3250,
+      "dist_km": 6.44
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3250,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://bmhatfield.github.io/white-mountains/liberty.html", "retrieved_at": "2026-12-25", "fact": "Liberty only via Liberty Spring: 3,250 ft gain" },
+          { "url": "https://myoutdoorbasecamp.com/mount-liberty/", "retrieved_at": "2026-12-25", "fact": "3,150 ft gain" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 6.44,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://bmhatfield.github.io/white-mountains/liberty.html", "retrieved_at": "2026-12-25", "fact": "8.0 miles round trip, so 4.0 one way" },
+          { "url": "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/", "retrieved_at": "2026-12-25", "fact": "8 mile round trip from the Flume, 4 mile ascent" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://bmhatfield.github.io/white-mountains/liberty.html",
+        "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/",
+        "https://4000footers.com/liberty.shtml",
+        "https://www.northeasthikes.com/liberty-springs-trail-hike-franconia-notch-new-hampshire/",
+        "https://myoutdoorbasecamp.com/mount-liberty/",
+        "https://nh48.info/peak/mount-liberty",
+        "https://hikernerd.com/peaks/mount-liberty/best-time"
+      ],
+      "confidence": "high",
+      "notes": "The stored description says the hike starts at Lafayette Place; the pages read start it at the Flume / Liberty Spring lot (only one mentions Lafayette Place), so that sentence looks wrong and should be fixed. Season is from observed-condition ratings."
+    }
+  },
+  "nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail": {
+    "area": "nh_bondcliff",
+    "set": {
+      "overview": "This is the usual way to Bondcliff, a 4,265-foot summit deep in the Pemigewasset Wilderness. Miles of nearly level old logging railroad from Lincoln Woods lead to the Bondcliff Trail, which follows a brook before turning steep and rocky, with a scramble where it breaks out of the trees. The top is an open shelf of ledges above sheer drops. It is a very long walking day with no technical climbing.",
+      "approach": "Start at the Lincoln Woods trailhead on the Kancamagus Highway, about 5 miles east of Interstate 93; parking carries a fee. Cross the suspension bridge over the East Branch of the Pemigewasset and follow the flat Lincoln Woods Trail to the Franconia Brook footbridge, around 2.9 miles. Continue into the Wilderness to about 4.7 miles, where Bondcliff Trail bears sharply left. It climbs about 4.4 miles beside Black Brook to the summit, roughly 9.1 miles from the car.",
+      "descent_text": "Return by the same trails: down the ledges and Bondcliff Trail to the junction, then right along the old railroad grade and back over the suspension bridge. Allow daylight and energy for the roughly 9 miles out, and fill water at the brook crossings while they are running.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Exposed summit ledges above big drops, dangerous in high wind, lightning or poor visibility",
+        "Several Black Brook crossings, awkward when the water is up",
+        "Water can be dry or absent on the upper part of Bondcliff Trail",
+        "About 9 miles from the trailhead, so help and retreat are slow",
+        "A rock scramble near treeline that can ice over"
+      ],
+      "gain_ft": 3100,
+      "dist_km": 14.65
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3100,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://mountainproject.com/area/107894067/bondcliff", "retrieved_at": "2026-12-25", "fact": "about 3,100 ft gain from the Kancamagus Highway" },
+          { "url": "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff", "retrieved_at": "2026-12-25", "fact": "3,110 ft gain" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 14.65,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://unnecessaryclimb.wordpress.com/bondcliff-4265/", "retrieved_at": "2026-12-25", "fact": "summit at 9.1 miles; 18.2 miles round trip" },
+          { "url": "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff", "retrieved_at": "2026-12-25", "fact": "18 miles out and back, so about 9 one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107894067/bondcliff",
+        "https://www.theoutbound.com/new-hampshire/backpacking/hike-to-bondcliff",
+        "https://unnecessaryclimb.wordpress.com/bondcliff-4265/",
+        "http://kaibab.org/kaibab.org/nh12j/nh12j.htm",
+        "https://www.northeasthikes.com/winter-hike-bondcliff-trail/",
+        "https://nh48.info/peak/bondcliff",
+        "https://hikernerd.com/routes/bondcliff-via-lincoln-woods",
+        "https://hikernerd.com/peaks/bondcliff/best-time",
+        "https://www.komoot.com/guide/2449907/hiking-in-pemigewasset-wilderness",
+        "https://myoutdoorbasecamp.com/bondcliff/"
+      ],
+      "confidence": "medium",
+      "notes": "Season is the weakest item: one page names June-August and September-October as the good seasons for the Wilderness, while observed-condition ratings are best Aug-Sep and weak in October. Lincoln Woods bridge/closure notices were seen and left out as they go stale."
+    }
+  }
+}

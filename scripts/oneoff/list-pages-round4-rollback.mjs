@@ -8,7 +8,7 @@ const apply = JSON.parse(fs.readFileSync(inPath, "utf8"));
 const ids = Object.keys(apply), out = {};
 for (let i = 0; i < ids.length; i += 30) {
   const part = ids.slice(i, i + 30);
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/routes?select=id,area_id,overview,approach,descent_text,season,hazards,gain_ft,dist_km&id=in.(${part.map(encodeURIComponent).join(",")})`, { headers: headers(key) });
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/routes?select=id,area_id,overview,approach,descent_text,season,hazards,gain_ft,dist_km,rappels&id=in.(${part.map(encodeURIComponent).join(",")})`, { headers: headers(key) });
   if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 200));
   for (const row of await r.json()) {
     if (row.area_id !== apply[row.id].area) throw new Error(`${row.id}: area ${row.area_id} is not the ${apply[row.id].area} the batch names`);

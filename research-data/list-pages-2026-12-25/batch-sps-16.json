@@ -1,0 +1,288 @@
+{
+  "ca_mount_mcgee_standard_route": {
+    "area": "ca_mount_mcgee",
+    "set": {
+      "overview": "A remote scramble in the high country above Davis Lakes, usually climbed by the steep south chute. The chute reaches a notch below the top, and the ridge is then followed east to the highest point. Loose scree and class 3 rock along the chute walls set the character and the grade.",
+      "approach": "From the North Lake trailhead near Bishop, hike toward Lamarck Lakes and cross Lamarck Col to Darwin Canyon and Darwin Bench. Drop to the John Muir Trail and follow it up to Wanda Lake, then cross Davis Lake Pass to the west and pass the Davis Lakes to the talus fan under the south chute.",
+      "descent_text": "Return along the summit ridge to the notch and go down the south chute, keeping the party close together because rock moves easily. Retrace the line past Davis Lakes and over Davis Lake Pass to Wanda Lake, then reverse the approach to North Lake.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "The south chute is very loose, and parties can knock rock onto each other; small groups do best.",
+        "Snow can fill the chute in early summer and make the upper part much more serious.",
+        "Lamarck Col on the approach can hold firm or deeply suncupped snow."
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps00044.htm",
+        "http://sierrapeaks.org/archives/sps01589.htm",
+        "https://climber.org/reports/1997/235.html",
+        "https://backcountrysights.com/the-hermit-mount-mcgee/",
+        "https://www.snwburd.com/bob/trip_reports/mcgee_n1_1.html",
+        "https://en.wikipedia.org/wiki/Mount_McGee_(California)",
+        "https://www.komoot.com/smarttour/e1416506367/lamarck-col-trail"
+      ],
+      "confidence": "medium",
+      "notes": "'Standard route' taken as the south chute: both Sierra Peaks Section write-ups (1991, 2002) used it after or instead of the west ridge. Season: a trail-listing page for Lamarck Col (on this approach, not the summit itself) says the best time is usually July through September. Skipped distance: no one-way figure for this line. Existing gain_ft 7140 not touched."
+    }
+  },
+  "ca_emerald_peak_west_gully_to_north_ridge": {
+    "area": "ca_emerald_peak",
+    "set": {
+      "descent_text": "From the top, go back down the north ridge. Rather than dropping straight into the upper gully, follow the blunt nose toward Goddard Canyon and then cut back into the gully below the tower section, watching for cliffs. Continue down the loose west-face gully and retrace the approach.",
+      "season": "Jun-Oct"
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.climber.org/reports/2015/1863.html",
+        "https://www.monohotsprings.com/hiking-near-mono-hot-springs/"
+      ],
+      "confidence": "low",
+      "notes": "Season: a resort hiking page near the Florence Lake trailhead says most trails there are accessible from late May through October, with July to September most reliable; it is not specific to this peak. Skipped gain and distance: the only figures are a rough round trip for a different west-side line."
+    }
+  },
+  "ca_mount_henry_west_ridge": {
+    "area": "ca_mount_henry",
+    "set": {
+      "overview": "A long backcountry outing to a high summit, reached by trail to Lower Indian Lake and then open slopes to the west ridge. The ridge has slabs, boulders and a rock tower at a notch that can be passed on easier ground to the south. The scrambling is mostly class 2, turning airier and class 3 if you stay on the crest.",
+      "approach": "Start at the Maxson trailhead at Courtright Reservoir and take the trail past Post Corral Creek to Fleming Lake and Lower Indian Lake, checking each junction. Leave the trail there and go cross-country up grassy slopes to the west ridge, or to the basin southwest of the peak where a chute climbs to the ridge top.",
+      "descent_text": "The simplest way down is back along the west ridge to Lower Indian Lake and out by the trail to Maxson. A steep gully off the south side also leads down toward Turf Lakes and back to the Fleming Lake area, with class 3 moves.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Creek fords on the approach run high and fast during snowmelt.",
+        "Trail junctions beyond Post Corral Creek are easy to miss and can cost hours.",
+        "Patches of snow can linger on the ridge and under the summit early in summer.",
+        "Afternoon storms bring lightning and slick rock to the exposed ridge."
+      ],
+      "gain_ft": 5000,
+      "dist_km": 24.62
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 5000,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.snwburd.com/bob/trip_reports/henry_1.html", "retrieved_at": "2026-12-25", "fact": "3,000 ft to Lower Indian Lake plus 2,000 ft to summit" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 24.62,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://themtsarecalling.com/henry/", "retrieved_at": "2026-12-25", "fact": "30.6 miles round trip from Maxson; one way 15.3 mi" },
+          { "url": "https://www.snwburd.com/bob/trip_reports/henry_1.html", "retrieved_at": "2026-12-25", "fact": "planned 32 mi round trip from Maxson; one way 16 mi" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://themtsarecalling.com/henry/",
+        "https://www.snwburd.com/bob/trip_reports/henry_1.html",
+        "https://www.climber.org/reports/2018/1879.html",
+        "http://sierrapeaks.org/archives/sps00044.htm",
+        "https://www.10adventures.com/hikes/sierra-national-forest/maxson-trailhead-to-hobler-lake-hike"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail page for a hike from the same Maxson trailhead gives June-October; a search listing of the forest trailhead page agreed but the page refused the read. Distance includes one party's ridge variation between the two lake drainages."
+    }
+  },
+  "ca_ne_ridge": {
+    "area": "ca_mount_goethe",
+    "set": {
+      "approach": "From the North Lake trailhead near Bishop, follow the Piute Pass trail over the pass, then head south to Muriel Lake and cross-country to Goethe Lake. Boulder-hop around the west side of the lake to the gully that leads up to Alpine Col, where the ridge begins.",
+      "descent_text": "Reverse the ridge and drop back to Alpine Col from the last saddle before the tall spire, then return by Goethe and Muriel Lakes to Piute Pass. Easier slopes run off the southeast side toward Darwin Canyon, which suits a party not returning to the col.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "The crest narrows to an exposed knife edge in places.",
+        "Steep steps near the start of the ridge may force a drop to get around them.",
+        "Travel around Goethe Lake is slow, tiring boulder-hopping."
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2001/759.html",
+        "https://www.mountainproject.com/route/121470719/ne-ridge",
+        "https://www.snwburd.com/bob/trip_reports/muriel_1.html",
+        "https://backcountryemily.com/humphreys-basin-backpacking-guide/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a Humphreys Basin backpacking guide (route includes Muriel Lake and the same trailhead) says late June through mid-October is generally best; not specific to the peak. Skipped gain and distance: no figures. Grade: some pages call the ridge class 3-4; row says 5.4."
+    }
+  },
+  "ca_southeast_face_aka_the_waterfall_route": {
+    "area": "ca_mt_emerson",
+    "set": {
+      "overview": "A popular alpine climb on Emerson's southeast side above the Piute Pass trail. A short 5.4 crack at the bottom is the crux, followed by ledges, class 3 and 4 slabs and long loose gullies to a notch. An exposed ridge with several gendarmes leads to the summit, and ledges on the south side can bypass the harder crest.",
+      "approach": "Park at the North Lake hiker lot and follow the Piute Pass trail from the campground. Shortly before Loch Leven, where the trail climbs granite steps, leave it and head up talus to the northwest. Start at the left of the two prominent cracks splitting the lower face, well left of the reddish Piute Crags.",
+      "descent_text": "From the summit, go down the south slope, a class 3 descent of ledges and loose scree where the line takes some finding. It meets the Piute Pass trail near Loch Leven, which leads back to North Lake. Early in summer a snowfield can lie on the way down.",
+      "season": "Jun-Sep",
+      "hazards": [
+        "Loose blocks and debris in the upper gullies can hit climbers below.",
+        "Water may pour down the lower chimney early in the season or after heavy rain.",
+        "The ridge is exposed, and a slow party there can end up out after dark.",
+        "The upper chutes are easy to confuse, so check the line before committing."
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/106790885/southeast-face-aka-the-waterfall-route",
+        "https://www.mountainproject.com/forum/topic/109448995/mt-emerson-southeast-face",
+        "https://katiemayo.com/mt-emerson/",
+        "https://operation-adventure.com/mt-emerson-climb-beta/"
+      ],
+      "confidence": "high",
+      "notes": "Season: an outdoor blog's route beta page says June through September is the best window (waterfall in the gully earlier, snow later)."
+    }
+  },
+  "ca_hutchinson_route": {
+    "area": "ca_mt_humphreys",
+    "set": {
+      "approach": "Start at the North Lake trailhead near Bishop and follow the Piute Pass trail about 5 miles to the pass. Drop into Humphreys Basin, where parties usually camp, then leave the trail and head cross-country east past Humphreys Lakes to the west side of the peak and the couloir that rises toward the notch right of the summit.",
+      "descent_text": "The usual way off is by the northwest face and southwest slope, with rappels on the upper face and class 3 downclimbing between steps. Then take the ramp and chute back to the notch, go down to Humphreys Basin, and return over Piute Pass to North Lake. Bring a rope for the rappels.",
+      "season": "Jul-Sep"
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/106889560/hutchinson-route",
+        "https://thehikingviking.tumblr.com/Humphreys_CA",
+        "https://ckoutside.com/mount-humphreys-pilot-knob-mount-emerson/",
+        "https://mountainfieldguide.com/mount-humphreys/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak guide page says climbers often prefer July through September for drier rock. Rappel count left out (sources give one vs two). Skipped gain: no page states a trailhead-to-summit figure."
+    }
+  },
+  "ca_basin_mountain_the_full_ridge": {
+    "area": "ca_basin_mountain",
+    "set": {
+      "descent_text": "To get back to Horton from Basin's summit, reverse the east side route: downclimb the short class 4 step to the notch, descend the east chute over talus, sand and boulders, and follow the old mining road and hillside to the Horton Lakes trailhead.",
+      "season": "May-Oct",
+      "hazards": [
+        "Rock on the upper peak can be loose and gritty, with sand rubbing off holds.",
+        "A snow patch in the east chute can be hard enough to need an axe.",
+        "Route-finding among the lower ridge towers is complicated and can eat up the day."
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/basin_s_1.html",
+        "https://themtsarecalling.com/basinfourgables/",
+        "https://www.mountainproject.com/area/111794351/basin-mountain",
+        "https://www.10adventures.com/hikes/inyo-national-forest/horton-lake-trail/"
+      ],
+      "confidence": "low",
+      "notes": "Season: a trail page for the Horton Lake Trail (trailhead only, not the ridge) says May through October; drop it if a trail window is too generous for a 13,000 ft ridge. Descent is the standard East Chute reversed; no page describes a descent for The Full Ridge itself. Skipped gain and distance: only loop figures over other peaks."
+    }
+  },
+  "ca_direct_east_face": {
+    "area": "ca_four_gables_peak_12_801_peak_12_808",
+    "set": {
+      "approach": "Drive Buttermilk Road to the Horton Lakes trailhead; high clearance helps. Follow the old road and trail past the mining cabins to Horton Lake and on to Upper Horton Lake, a good camp. The climb takes the prominent pillar left of center on the main east wall of the south summit, Peak 12,801.",
+      "descent_text": "Walk south along the crest for about a mile, then drop into the next drainage south of Upper Horton Lake. Cross a long stretch of talus and boulders to a small lake and continue down to Upper Horton Lake, then follow the trail out. It is a long, tiring descent.",
+      "season": "May-Oct",
+      "hazards": [
+        "A band of stacked loose blocks on the seventh pitch sits directly above the belayer.",
+        "The rock is grainy with much loose material.",
+        "Summer storms can bring wind and hail high on the face."
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/115175764/direct-east-face",
+        "https://americanalpineclub.org/publications/aaj/four-gables-east-face-nettle-reed-direct/",
+        "https://www.mountainproject.com/area/115175701/four-gables-peak-12801-peak-12808",
+        "https://www.snwburd.com/bob/trip_reports/four_gables_2.html",
+        "https://www.10adventures.com/hikes/inyo-national-forest/horton-lake-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a trail page for the Horton Lake Trail (trailhead only) says May through October; drop it if too generous for the face. Skipped gain and distance: no figures for this line."
+    }
+  },
+  "ca_north_ridge_6": {
+    "area": "ca_mt_tom",
+    "set": {
+      "overview": "A very big scramble up the long north ridge that rises from the Pine Creek and Rovana side to the summit of Mount Tom. It runs about 5 miles with roughly 7,700 feet of climbing, mostly class 2 and 3 over sand, brush, talus and granite outcrops. False summits and sheer scale are the main challenge.",
+      "approach": "Start near Pine Creek Road or Rovana, north of Bishop, on rough side roads toward Elderberry Canyon; scout any creek crossing in daylight. The climb begins at once, up a couple thousand feet of brushy sand to sheep paths and granite outcrops that lead onto the ridge crest.",
+      "descent_text": "Go back down the north ridge the way you came, noting the point where you joined it so you can find your vehicle, possibly in the dark. Elderberry Canyon is another way down, better suited to skis than to walking when snow is soft.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Water is scarce or absent once seasonal snow has melted.",
+        "Strong wind and lightning can catch parties high on the crest.",
+        "Soft or icy snow patches on the ridge can lead to slips and slow travel.",
+        "Loose sand and talus make for tiring, unstable footing."
+      ],
+      "dist_km": 8.05
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 8.05,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.mountainproject.com/route/111775017/north-ridge", "retrieved_at": "2026-12-25", "fact": "about 5 miles of ridge from Pine Creek Road, about 7,700 ft gain" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/111775017/north-ridge",
+        "https://mountainfieldguide.com/mount-tom-california/",
+        "https://drdirtbag.com/2020/05/17/mount-tom-north-ridge/",
+        "https://www.mountainproject.com/forum/topic/120423508/mt-tom-bishop-north-ridge"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a peak guide page says late July through September is the most dependable snow-free window for Mount Tom (not the north ridge specifically; the ridge is also climbed with snow in spring). A second guide repeats the 5 mile figure but is probably not independent."
+    }
+  },
+  "ca_pilot_knob_east_ridge_from_piute_pass": {
+    "area": "ca_pilot_knob",
+    "set": {
+      "overview": "A long day or short backpack across the open tundra and lakes of Humphreys Basin to a lone granite summit. From the saddle on the east side, solid blocky rock gives class 2 scrambling when the line is chosen well. The last hundred feet need careful route-finding, and an exposed class 3 traverse can creep in near the true summit.",
+      "approach": "From the North Lake hiker parking near Bishop, take the Piute Pass trail past Loch Leven and Piute Lake to the pass. Leave the trail and cross Humphreys Basin northwest, going by Square Lake, to the saddle at the foot of the east ridge. The basin crossing has many small rises and wet ground.",
+      "descent_text": "Return down the east ridge to the saddle, staying a little south of the crest where the cliff-edged spurs are a problem. Recross Humphreys Basin to the trail and go back over Piute Pass to North Lake.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Exposed class 3 moves near the summit block if you lose the easiest line.",
+        "Cliff-edged spurs and loose rock off the side of the ridge.",
+        "Afternoon thunderstorms with lightning on the open basin and ridge.",
+        "Lingering snow and boggy lake outlets in the basin early in summer."
+      ],
+      "dist_km": 18.11
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 18.11,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://daiyi.co/blog/pilot-knob/", "retrieved_at": "2026-12-25", "fact": "22.5 miles round trip from North Lake via the east ridge; one way 11.25 mi" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://daiyi.co/blog/pilot-knob/",
+        "https://valhikes.blogspot.com/2017/08/north-to-south-desolation-lake-and.html",
+        "https://thehikingviking.tumblr.com/PilotKnobN",
+        "http://peaksforfreaks.blogspot.com/2013/11/startip-peak-alsace-peak-pilot-knob.html",
+        "https://ckoutside.com/mount-humphreys-pilot-knob-mount-emerson/",
+        "https://backcountryemily.com/humphreys-basin-backpacking-guide/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a Humphreys Basin backpacking guide says late June through mid-October is generally best. Skipped gain: the only figure (5,242 ft) is a round-trip total that cannot be halved."
+    }
+  }
+}

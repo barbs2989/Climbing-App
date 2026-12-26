@@ -1,0 +1,160 @@
+{
+  "ca_nevahbe_ridge": {
+    "area": "ca_mount_morgan_north",
+    "set": {
+      "approach": "Start on McGee Creek Road, off US 395, and get across McGee Creek near the campground, short of the pack station. Logs may be the only dry way over, and they are awkward at high water. Then work up the steep brushy slope on the far side toward the couloir and the crest of the ridge.",
+      "gain_ft": 5000
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 5000, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.snwburd.com/bob/trip_reports/morgan_n_2.html", "retrieved_at": "2026-12-25", "fact": "about 5,000 ft gain on the ridge ascent from McGee Creek Road" } ] }
+    ],
+    "review": {
+      "sources": ["https://www.snwburd.com/bob/trip_reports/morgan_n_2.html", "https://climber.org/reports/2003/1061.html", "https://climber.org/reports/2001/795.html", "https://snowbrains.com/trip-report-13005-mt-morgan-ca-nevahbe-ridge-gullies"],
+      "confidence": "medium",
+      "notes": "Gain is one outing's round figure. Distance skipped: no page gives a trailhead-to-summit mileage for the ridge (the 9.5 mi round trip on one page is a snow-gully ski variant from a lower snowbound start). Season skipped: only dated trip reports, no page fixes months."
+    }
+  },
+  "ca_mount_baldwin_via_convict_canyon_and_bright_dot_lake": {
+    "area": "ca_mount_baldwin",
+    "set": {
+      "overview": "A long Class 2 climb from Convict Lake that goes up Convict Canyon to Bright Dot Lake and finishes on a use trail past an old mine. The upper mountain is steep, loose sand and broken rock, with a short band near the mine that can feel like Class 3. The washed-out creek crossing in the canyon is often the most serious part early in the summer.",
+      "descent_text": "Come back down the sandy summit slopes and past the mine, staying on the use trail so as not to stray into loose Class 3 ground. Either drop to Bright Dot Lake, or follow the ridge toward Mildred Lake, which is the easier line to follow. Take care to pick the right chute off the top, then take the Convict Canyon trail back across the creek to Convict Lake.",
+      "dist_km": 12.31
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 12.31, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://themtsarecalling.com/baldwin", "retrieved_at": "2026-12-25", "fact": "15.3 miles round trip from Convict Lake, up via Bright Dot Lake; halved to 7.65 mi one way" },
+                      { "url": "https://www.theoutbound.com/yosemite/backpacking/summit-mount-baldwin-12-614", "retrieved_at": "2026-12-25", "fact": "15 miles out and back from Convict Lake; 7.5 mi one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://themtsarecalling.com/baldwin", "https://www.theoutbound.com/yosemite/backpacking/summit-mount-baldwin-12-614", "https://climber.org/reports/2003/1112.html", "https://climber.org/reports/2004/1289.html", "https://followtiffsjourney.com/mount-baldwin/", "https://daiyi.co/blog/mount-baldwin/", "http://www.firstchurchofthemasochist.com/2017/09/mount-baldwin-via-convict-canyon-to.html", "https://pantilat.wordpress.com/2018/12/19/mount-baldwin/"],
+      "confidence": "medium",
+      "notes": "Check distance: two Bright Dot outings log about 17.4 mi round trip (daiyi 17.5, a club trip 17.3 with a camp), while the agreeing pair used here is 15-15.3 (the 15 mi page goes by Mildred Lake). The row's description column says about 13 mi round trip, which no page supports. Season skipped: pages only say mid summer or later, no window."
+    }
+  },
+  "ca_north_buttress_4": {
+    "area": "ca_north_face_9",
+    "set": {
+      "approach": "Park on the east shore of Convict Lake and take the lake trail toward its south end. Leave the trail there and climb about 1,200 feet of brush and scree into the hanging valley under the north face, where a use path follows the north side. Scramble some 300 feet of Class 3 apron up and right to the start, about 200 feet left of the toe of the buttress.",
+      "descent_text": "At the notch where the technical climbing ends, rappel 40 feet down the back side and scramble about 400 feet of easy Class 3 to the summit, holding off on any traverse left until within 100 feet of the top. Descend the east slopes to the long valley and moraine that drop to the Convict Lake parking lot."
+    },
+    "review": {
+      "sources": ["https://www.mountainproject.com/route/110611066/north-buttress", "https://www.mountainproject.com/area/108421832/mt-morrison"],
+      "confidence": "medium",
+      "notes": "One publisher (both pages). Gain and distance skipped: the only figures found are for the East Slope walk-up, a different line. Season skipped: no page fixes months."
+    }
+  },
+  "ca_bloody_mountain_laurel_lakes_road_standard_route": {
+    "area": "ca_bloody_mountain_laurel_lakes_road",
+    "set": {
+      "overview": "The usual way up Bloody Mountain starts high on the rough Laurel Lakes Road, climbs a trail to the col it shares with Laurel Mountain, then follows the northeast ridge over several false summits. It is steep talus walking with a faint use path and a few Class 2 spots, short if a vehicle can make the drive and much longer if the road has to be walked.",
+      "approach": "From Sherwin Creek Road near Mammoth Lakes, turn up Laurel Lakes Road, a steep, narrow, rocky track that needs a high-clearance 4WD. About 4.25 miles up, look on the left for the unmarked Laurel Pass trail, with very little parking. The trail climbs to the pass, where the line turns for Bloody and takes the ridge. Without a suitable vehicle, park low and walk the road.",
+      "descent_text": "Go back down the northeast ridge to the pass, keeping to the use path where it can be found, then take the trail down to Laurel Lakes Road. Where the path fades it is easy to drift down the wrong side of the ridge and be stopped by a cliff band, so look back on the way up and note the line.",
+      "gain_ft": 2800,
+      "dist_km": 4.67,
+      "hazards": [
+        "Very loose talus on the ridge, especially on the first slope above the pass",
+        "Faint use path: straying off the ridge on the way down can end above a cliff band",
+        "Laurel Lakes Road is narrow and rocky with tight switchbacks and needs high-clearance 4WD"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 2800, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.calipidder.com/?p=7667", "retrieved_at": "2026-12-25", "fact": "about 2,800 ft gain from the Laurel Pass trailhead" } ] },
+      { "field": "dist_km", "value": 4.67, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://www.calipidder.com/?p=7667", "retrieved_at": "2026-12-25", "fact": "about 6 miles round trip from the trailhead; 3.0 mi one way" },
+                      { "url": "https://ironhiker.blogspot.com/2024/09/bloody-mountain.html", "retrieved_at": "2026-12-25", "fact": "5.6 miles round trip from the trailhead; 2.8 mi one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://www.calipidder.com/?p=7667", "https://ironhiker.blogspot.com/2024/09/bloody-mountain.html", "https://themtsarecalling.com/bloody/", "https://www.hikingproject.com/trail/7058459", "https://www.mammothtrails.org/destination/77/laurel-lakes/"],
+      "confidence": "medium",
+      "notes": "Line chosen: no Sierra Peaks Section write-up was found; taken from the row's own area name (Laurel Lakes Road) and the northeast ridge every page read uses. Figures are from the upper trailhead. One page gives about 2,500 ft gain, below the 2,650 ft net, so not used. Season skipped: no page fixes months for the peak or road (one marks the road year round)."
+    }
+  },
+  "ca_iron_mountain_via_fern_lake": {
+    "area": "ca_iron_mountain",
+    "set": {
+      "overview": "This way up Iron Mountain, in the Ansel Adams Wilderness, uses trail from Devils Postpile to Fern Lake before leaving the path for steep scree, ledges and the summit ridge. The scrambling is modest, but the upper ground is loose and the line has to be picked out with care above a band of cliffs.",
+      "approach": "Start at the Devils Postpile trailhead by the ranger station in the national monument, reached by the Reds Meadow road or its shuttle. Follow the shared John Muir and Pacific Crest trail, then branch off above Minaret Falls toward Beck Lakes. Below Fern Lake a junction splits the two; go to Fern Lake, about 4 to 5 miles in, and leave the trail there.",
+      "descent_text": "Reverse the climb: follow the summit ridge back to the saddle, recross the loose ledges above the cliff band with care, and drop to Fern Lake. From the lake take the trail back to the Devils Postpile trailhead. Leave the high ground early if afternoon storms build.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Steep, loose ledges above a cliff band on the way across to the ridge",
+        "Afternoon thunderstorms can force a retreat from the upper mountain",
+        "Heavy mosquitoes at Fern Lake in summer"
+      ]
+    },
+    "review": {
+      "sources": ["http://www.firstchurchofthemasochist.com/2013/07/iron-mountain-from-devils-postpile-for.html", "https://www.mammothtrails.org/trail/98/fern-lake-trail/", "https://www.mammothtrails.org/trail/99/beck-lake-trail/", "https://www.nps.gov/depo/planyourvisit/hours.htm"],
+      "confidence": "medium",
+      "notes": "Season: the National Park Service hours page for Devils Postpile (the trailhead and its road) gives an operating season of about June to October. Gain and distance skipped: no usable page gives a trailhead-to-summit figure for the Fern Lake line."
+    }
+  },
+  "ca_mt_ritter_southeast_glacier": {
+    "area": "ca_mt_ritter",
+    "set": {
+      "season": "Jun-Oct",
+      "dist_km": 15.05
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 15.05, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://fastestknowntime.com/route/mt-ritter-ca", "retrieved_at": "2026-12-25", "fact": "about 9 miles each way from Agnew Meadows" },
+                      { "url": "https://www.mountainproject.com/route/112020182/southeast-glacier", "retrieved_at": "2026-12-25", "fact": "19.4 miles round trip with approach; 9.7 mi one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://fastestknowntime.com/route/mt-ritter-ca", "https://www.mountainproject.com/route/112020182/southeast-glacier", "https://themtsarecalling.com/ritter/", "https://www.nps.gov/depo/planyourvisit/hours.htm"],
+      "confidence": "medium",
+      "notes": "Season is the trailhead road, not the glacier: the National Park Service Devils Postpile hours page gives about June to October for the Reds Meadow road, which serves Agnew Meadows. Gain skipped: pages disagree (about 5,000 ft, about 7,000 ft, and 7,053 ft round trip with approach)."
+    }
+  },
+  "ca_east_corner_3": {
+    "area": "ca_banner_peak",
+    "set": {
+      "approach": "From Agnew Meadows, off the Reds Meadow road, drop to the San Joaquin River, climb beside Shadow Creek to Shadow Lake and continue to Ediza Lake, about 7 miles. Head up from there to the col separating Banner from Peak 11440. A 4th class chute on its south side, slightly above the toe of the ridge, gets onto the crest.",
+      "descent_text": "From the summit, walk down the southwest slope (Class 2) to the Ritter-Banner saddle. Turn east and descend the narrow Class 3 chute, which can hold snow or ice and loose rock, to the snowfield and talus below, then bear left to pick up the path to Ediza Lake. Parties camped at Nydiver Lakes instead contour high under Banner's southeast face.",
+      "season": "Jun-Oct"
+    },
+    "review": {
+      "sources": ["https://www.mountainproject.com/route/107807441/east-corner", "https://themtsarecalling.com/ritter/", "https://www.nps.gov/depo/planyourvisit/hours.htm"],
+      "confidence": "medium",
+      "notes": "Season is the trailhead road: the National Park Service Devils Postpile hours page gives about June to October for the Reds Meadow road. Gain skipped: no figure found for this line. The source page grades the route 5.7; the row says 5.8+."
+    }
+  },
+  "ca_mount_davis_southeast_slopes_from_north_glacier_pass": {
+    "area": "ca_mount_davis",
+    "set": {
+      "overview": "A Class 2 climb of Mount Davis from the Thousand Island Lake side, crossing North Glacier Pass toward Lake Catherine and then going up the southeast slope to a broad summit area. Boulders and lingering snow make up much of the ground, a wide gully may hold snow near the top, and there are several false summits, so the true high point takes some finding.",
+      "descent_text": "Go back down the southeast slope toward Lake Catherine, recross North Glacier Pass and descend to Thousand Island Lake, then follow the trail used on the way in. On the boulders of the pass, staying toward the east side is easier, and hard snow there is worth an ice axe.",
+      "hazards": [
+        "False summits, with loose ground when traversing below them",
+        "Hard snow and ice around North Glacier Pass, firm in the mornings",
+        "Large boulder field on North Glacier Pass"
+      ]
+    },
+    "review": {
+      "sources": ["https://themtsarecalling.com/davis/", "https://www.snwburd.com/bob/trip_reports/davis_1.html", "https://climber.org/reports/2002/984.html", "http://sierrapeaks.org/archives/sps00707.htm"],
+      "confidence": "medium",
+      "notes": "Gain and distance skipped: the one trailhead figure (30.4 mi round trip, about 8,000 ft from Rush Creek) includes a closure detour. Season skipped: the row names no trailhead and no page fixes months."
+    }
+  },
+  "ca_rodgers_peak_standard_route": {
+    "area": "ca_rodgers_peak",
+    "set": {
+      "overview": "Rodgers Peak is a remote summit that asks for a long approach. The line described here is the Class 2 way up the southeast face, where a ramp threads through the cliffs. The long walk in over trail and cross-country ground is the bulk of the effort, and off the ramp the face turns much harder.",
+      "approach": "One way in starts at the Devils Postpile trailhead and takes the Fern Lake and King Creek trail, little used and blocked by deadfall in places, to a camp at Iron Creek. Continue by Hemlock Crossing to Twin Island Lakes, about two days in all, and camp in the hanging valley above the north lake. Climb from there to the southeast face and find the ramp.",
+      "descent_text": "Come down the southeast face by the same ramp and return to camp. Walk out the way you came in, or head east-northeast over two small saddles to Lake Catherine, cross North Glacier Pass to Thousand Island Lake and follow the High Trail to Agnew Meadows.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Cliffs on the southeast face: the Class 2 way depends on staying on the ramp",
+        "Cold, swift outlet crossing at North Twin Island Lake",
+        "Hard, icy snow can linger on the benches above Twin Island Lakes into September"
+      ]
+    },
+    "review": {
+      "sources": ["http://sierrapeaks.org/archives/sps00707.htm", "https://climber.org/reports/2006/1567.html", "https://www.nps.gov/depo/planyourvisit/hours.htm"],
+      "confidence": "low",
+      "notes": "Line chosen: the Sierra Peaks Section archive write-up climbs a Class 2 ramp on the southeast face from a Twin Island Lakes camp; other pages use the northeast ridge or north face from Rush Creek. The write-up does not describe the descent, so returning by the ramp is assumed. Season is the trailhead road: the National Park Service Devils Postpile hours page gives about June to October. Gain and distance skipped: only multi-peak trip totals."
+    }
+  }
+}

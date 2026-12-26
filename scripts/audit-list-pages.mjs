@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import { SUPABASE_URL, headers, requireServiceKey } from "./lib/supabase-env.mjs";
 import { PEAK_ROSTERS, FIFTY_CLASSICS } from "../lib/rosters.js";
+import { reachesSummit } from "../lib/listSummit.js";
 
 const args = process.argv.slice(2);
 const jsonOut = args.includes("--json") ? args[args.indexOf("--json") + 1] : null;
@@ -68,7 +69,11 @@ for (const [k, roster] of Object.entries(PEAK_ROSTERS)) {
   const ids = new Set(); for (const p of roster) { ids.add(p.id); for (const a of p.also || []) ids.add(a); }
   const rows = await read("area_id", ids);
   for (const p of roster) {
-    const mine = rows.filter(r => r.area_id === p.id || (p.also || []).includes(r.area_id));
+    // Only a route that reaches the summit ticks the list (lib/listSummit.js), so only such a route
+    // is the peak's page: until 2026-12-25 Mount Liberty and Bondcliff were measured on a cliff
+    // climb under the top and their hiking trails, one-line stubs, never reached a worklist.
+    const all = rows.filter(r => r.area_id === p.id || (p.also || []).includes(r.area_id));
+    const mine = all.some(reachesSummit) ? all.filter(reachesSummit) : all;
     // The page a peak-bagger opens is a way to the SUMMIT, so a walk-up, scramble or alpine line
     // outranks an ice route in a gulch below it (Quandary's McCullough Gulch ice), then fullness.
     const summitish = r => /^(scrambling|mountaineering|alpine|hiking|snow)$/.test(String(r.discipline || "")) ? 1 : 0;

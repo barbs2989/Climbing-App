@@ -1,0 +1,126 @@
+{
+  "co_niagara_peak_northeast_ridge": {
+    "area": "co_niagara_peak",
+    "set": {
+      "descent_text": "Head back along the ridge from the summit to the saddle below Jones Mountain, near 13,240 ft, keeping off the southeast ridge. Turn down into the basin on the faint path there. It gets hard to follow around 12,140 ft; bear west across the creek to meet the road, then walk it about half a mile to the vehicle."
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://debravanwinegarden.blogspot.com/2016/08/american-peak-13806-jones-mountain.html",
+        "https://www.climb13ers.com/colorado-13ers/niagara-peak"
+      ],
+      "confidence": "medium",
+      "notes": "Descent below the saddle comes from one outing write-up. Gain and distance skipped: the only trailhead figures cover the American, Jones and Niagara sequence together. Season skipped: no page fixes months (trip report dates only)."
+    }
+  },
+  "id_leatherman_peak_north_face_and_northeast_ridge": {
+    "area": "id_leatherman_peak",
+    "set": {
+      "dist_km": 6.2
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 6.2,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://hikingwithpar.com/2024/09/20/leatherman-peak/", "retrieved_at": "2026-12-25", "fact": "12.4 km out and back on the north side gully and northeast ridge; halved to 6.2 km one way" },
+          { "url": "https://www.idahosummits.com/leatherman/leatherman.htm", "retrieved_at": "2026-12-25", "fact": "8 miles for the outing by the north gully; halved to 4 miles (6.44 km) one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://hikingwithpar.com/2024/09/20/leatherman-peak/",
+        "https://www.idahosummits.com/leatherman/leatherman.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Both pages describe the gully between Peak 11909 and Leatherman, matching the row's line. The second page does not say its 8 miles is round trip; read as round trip, which also matches the row's approach."
+    }
+  },
+  "id_lost_river_peak_super_gully": {
+    "area": "id_lost_river_peak",
+    "set": {
+      "dist_km": 3.62
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 3.62,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://idahotwelvers.com/pages/lost-river-peak", "retrieved_at": "2026-12-25", "fact": "4.5 miles round trip by the Super Gully; halved to 2.25 miles one way" },
+          { "url": "https://www.jamesjusthiking.com/2003-trip-reports/lost-river-peak", "retrieved_at": "2026-12-25", "fact": "5.0 miles by the Super Gully; halved to 2.5 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://idahotwelvers.com/pages/lost-river-peak",
+        "https://www.jamesjusthiking.com/2003-trip-reports/lost-river-peak"
+      ],
+      "confidence": "medium",
+      "notes": "The two figures sit right at the 10% tolerance (2.25 vs 2.5 miles one way)."
+    }
+  },
+  "id_donaldson_peak_jones_creek_route": {
+    "area": "id_donaldson_peak",
+    "set": {
+      "descent_text": "Go back along the summit ridge toward the Church saddle, then work down the headwall by its chutes and ledges to the tarn near 10,800 ft. This stretch is loose, so spread out and avoid knocking rock onto anyone below. Descend the scree to the lower saddle and follow Jones Creek out, allowing plenty of time for the rough creek bed."
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "http://thegranolachronicles.blogspot.com/2015/10/donaldson-peak-and-mount-church-10-10.html",
+        "https://www.jamesjusthiking.com/2002-trip-reports/mount-church-1-donaldson-peak-1",
+        "https://rockymountainsummits.com/church/church.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Built from two outing write-ups that came down the same way; the third used a neighbouring canyon and only supports the slow creek-bed return."
+    }
+  },
+  "nh_the_deceiving_off_width": {
+    "area": "nh_mt_liberty_franconia_notch",
+    "set": {
+      "descent_text": "From the summit ledges, take the Franconia Ridge Trail back north about 0.3 miles to the Liberty Spring Trail junction. Follow that trail down about 2.9 miles to the next junction, then finish with roughly 0.9 miles to the parking lot, partly on the paved bike path.",
+      "gain_ft": 3250,
+      "dist_km": 6.6
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3250,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://nh48.info/peak/mount-liberty", "retrieved_at": "2026-12-25", "fact": "3,250 ft gain by the Liberty Spring Trail" },
+          { "url": "https://myoutdoorbasecamp.com/mount-liberty/", "retrieved_at": "2026-12-25", "fact": "3,150 ft gain by the Liberty Spring Trail" }
+        ]
+      },
+      {
+        "field": "dist_km",
+        "value": 6.6,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          { "url": "https://4000footers.com/liberty.shtml", "retrieved_at": "2026-12-25", "fact": "8.2 miles round trip to the summit; halved to 4.1 miles one way" },
+          { "url": "https://nh48.info/peak/mount-liberty", "retrieved_at": "2026-12-25", "fact": "8.0 miles out and back; halved to 4.0 miles one way" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://nh48.info/peak/mount-liberty",
+        "https://myoutdoorbasecamp.com/mount-liberty/",
+        "https://4000footers.com/liberty.shtml",
+        "https://bmhatfield.github.io/white-mountains/liberty.html",
+        "https://www.mountainproject.com/area/108333350/mt-liberty-franconia-notch"
+      ],
+      "confidence": "medium",
+      "notes": "Figures are trailhead to the summit, which the cliff sits just beneath. Season skipped: pages say summer and fall or all year, with no months."
+    }
+  }
+}

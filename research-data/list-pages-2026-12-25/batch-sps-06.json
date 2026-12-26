@@ -1,0 +1,127 @@
+{
+  "ca_mount_kaweah_standard_route": {
+    "area": "ca_mount_kaweah",
+    "set": { "dist_km": 24.22, "season": "Jun-Oct" },
+    "ledger": [
+      { "field": "dist_km", "value": 24.22, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://themtsarecalling.com/kaweah/", "retrieved_at": "2026-12-25", "fact": "30.1 mi round trip from Mineral King via Glacier Pass and Hands and Knees Pass; halved" },
+          { "url": "https://pantilat.wordpress.com/2019/02/25/mount-kaweah/", "retrieved_at": "2026-12-25", "fact": "about 30 mi round trip from Mineral King; halved" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://themtsarecalling.com/kaweah/", "https://pantilat.wordpress.com/2019/02/25/mount-kaweah/", "https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "medium",
+      "notes": "Season rests on the Mineral King Road window (late May to late October), not a statement about the peak. The second distance source says its map track is missing some miles."
+    }
+  },
+  "ca_red_kaweah_west_face": {
+    "area": "ca_red_kaweah",
+    "set": {
+      "descent_text": "Go back down the west face by the ramp and long chute used on the way up, moving carefully because the loose boulders and talus shift underfoot. Drop past the lakes to the Big Arroyo. From Mineral King trips, the way out still has about 3,500 feet of climbing back over the passes.",
+      "season": "Jun-Oct",
+      "dist_km": 25.75
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 25.75, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.silverset.net/september-9-12-red-kaweah/", "retrieved_at": "2026-12-25", "fact": "about 32 mi round trip from Mineral King; halved" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://www.snwburd.com/bob/trip_reports/red_kaweah_1.html", "https://www.silverset.net/september-9-12-red-kaweah/", "https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "low",
+      "notes": "Distance and season assume the Mineral King approach; the row's approach starts at the Big Arroyo. Season is the road window. Distance source does not name the line used on the peak. Gain skipped: only a round-trip total."
+    }
+  },
+  "ca_southwest_chute_5": {
+    "area": "ca_black_kaweah_the",
+    "set": { "season": "Jun-Oct", "dist_km": 20.92 },
+    "ledger": [
+      { "field": "dist_km", "value": 20.92, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://climber.org/reports/2006/1538.html", "retrieved_at": "2026-12-25", "fact": "about 26 mi round trip from Mineral King; halved" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://climber.org/reports/2006/1538.html", "https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "medium",
+      "notes": "Season is the Mineral King Road window. Gain skipped: the 11,000 ft figure reads as a round-trip total."
+    }
+  },
+  "ca_glacier_ridge_standard_route": {
+    "area": "ca_glacier_ridge",
+    "set": {
+      "overview": "Glacier Ridge is a 12,360-foot high point above upper Cloud Canyon in the Sequoia backcountry. Most of the climb is Class 2 over granite slabs, ledges and talus. The difficulty is saved for the end: a steep summit block about 15 feet high that goes at Class 4 by its easiest side, where many parties will want a rope.",
+      "descent_text": "Downclimb the summit block, using a rope if anyone is unsure, then retrace the slabs and talus into Cloud Canyon. Another way off follows the ridge south and drops west over talus, sand and steeper Class 3 slabs to the Elizabeth Pass trail.",
+      "hazards": [
+        "The summit block is nearly vertical and Class 4; bring a short rope to belay it",
+        "Loose talus and sand on the western way down toward the Elizabeth Pass trail"
+      ]
+    },
+    "review": {
+      "sources": ["https://climber.org/reports/2003/1154.html", "https://sites.google.com/view/wacziarg-climbing/2024-06-lion-lake-area-peaks", "http://drdirtbag.wordpress.com/2012/09/18/whaleback-n-ridge-glacier-ridge-15h50/"],
+      "confidence": "medium",
+      "notes": "Distance and season skipped: no one-way figure from Scaffold Meadows and no stated months."
+    }
+  },
+  "ca_north_ridge_11": {
+    "area": "ca_whaleback",
+    "set": {
+      "descent_text": "The usual way off is the west side: start south along the summit ridge, weave around the small aretes on their west side and downclimb several chockstones, pass through the rock tunnel known as the Blowhole, and follow a broad chute with Class 3-4 slab moves to the floor of Cloud Canyon. Walk back down the canyon to the maintained trail.",
+      "hazards": [
+        "Narrow knife-edge and catwalk sections high on the north ridge",
+        "Class 3-4 slabs and chockstones on the west-side descent",
+        "Descent route-finding is tricky; straying can lead into low fifth-class downclimbing",
+        "Very long, remote approach and exit"
+      ]
+    },
+    "review": {
+      "sources": ["http://www.snwburd.com/bob/trip_reports/whaleback_1.html", "http://drdirtbag.wordpress.com/2012/09/18/whaleback-n-ridge-glacier-ridge-15h50/"],
+      "confidence": "medium",
+      "notes": "Gain and distance skipped: published totals start at Marvin Pass, not the row's Sample Meadow trailhead. Season: no months stated."
+    }
+  },
+  "ca_milestone_mountain_standard_route": {
+    "area": "ca_milestone_mountain",
+    "set": {
+      "approach": "Start at Roads End in Cedar Grove, at the end of Highway 180. Take the Sphinx Creek trail over Avalanche Pass and drop to Roaring River, about 15 miles in, then follow the trail up Cloud Canyon to Colby Lake, about 24 miles from the car. Continue up the drainage to the unnamed lake under Milestone and Midway. Climbing starts on the northwest face, in the second chute right of the summit, an S-shaped gully with a dark water stain at its foot.",
+      "descent_text": "Follow the summit ridge back past the large gendarme and downclimb the S-shaped chute to the lake, taking care on the looser upper part. Then return through Colby Lake, Cloud Canyon and Avalanche Pass to Roads End, which takes days.",
+      "hazards": [
+        "Loose rock in the upper part of the chute",
+        "Snow can linger at the foot of the chute into late summer",
+        "Severe exposure around the summit pinnacle",
+        "Route-finding: the use path fades and a false summit hides the true top"
+      ],
+      "dist_km": 42.5
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 42.5, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.scaruffi.com/travel/mileston.html", "retrieved_at": "2026-12-25", "fact": "Roads End to Milestone summit, legs total 42.5 km one way" }
+        ] }
+    ],
+    "review": {
+      "sources": ["https://www.scaruffi.com/travel/mileston.html", "https://climber.org/reports/2010/1764.html", "https://climber.org/reports/1999/466.html"],
+      "confidence": "medium",
+      "notes": "Row had no approach; the western Colby Lake side was chosen to match the neighbouring Midway row (an eastern Shepherd Pass approach also exists). Gain and season skipped: no figure or months."
+    }
+  },
+  "ca_midway_mountain_west_slope": {
+    "area": "ca_midway_mountain",
+    "set": {
+      "overview": "Midway Mountain is a 13,665-foot summit on the Great Western Divide, beside Milestone Mountain at the head of Cloud Canyon. The west slope is the gentle side of the pair: after a multi-day walk in past Colby Lake, a Class 2 climb over ramps, sand and talus above the upper lake leads to the ridge and the top.",
+      "approach": "From Roads End in Cedar Grove, at the end of Highway 180, hike the Sphinx Creek trail over Avalanche Pass to Roaring River and go up Cloud Canyon to Colby Lake, about 24 miles. Leave the Colby Pass Trail there and climb to the lake at 11,523 feet southwest of the peak. Pass around its north side, take a ramp east, then head back west above the cliffs to flatter ground below the Class 2 ridge.",
+      "descent_text": "Come back down the same west slope. The sandy ground makes for quick walking down to the lake; keep to the ramp that avoids the cliffs, then return to Colby Lake and reverse the long trail to Roads End.",
+      "hazards": [
+        "Cliff bands above the lake; use the ramp to get around them",
+        "Snowfields and moraine on the upper approach"
+      ]
+    },
+    "review": {
+      "sources": ["https://www.scaruffi.com/travel/mileston.html", "https://climber.org/reports/2010/1764.html", "https://climber.org/reports/1999/466.html"],
+      "confidence": "medium",
+      "notes": "Gain, distance and season skipped: no Midway-specific figure or stated months."
+    }
+  }
+}

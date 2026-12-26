@@ -1,0 +1,433 @@
+[
+ {
+  "list": "sps",
+  "peak": "East Vidette",
+  "fill": [
+   "description",
+   "approach",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_east_vidette_standard_route",
+   "area_id": "ca_east_vidette",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Class 2 scrambling leads to a Class 3 summit block.",
+   "description": "Class 2 to the summit block, which is Class 3.",
+   "approach": "From the John Muir Trail, hike into the basin to the peak's southeast, then climb the east ridge.",
+   "descent_text": "A class 1-2 scree chute runs from just beneath the summit to the peak's southeast basin and makes a good way down.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12350,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.744,
+    "lng": -118.40035,
+    "name": "East Vidette",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "West Vidette",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_west_vidette_standard_route",
+   "area_id": "ca_west_vidette",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "West Vidette is a class 2 walk-up on the Bubbs Creek side of Kearsarge Pass, reached by a long trail approach from the east side of the Sierra rather than any hard climbing. The route follows a broad northeast chute from the Vidette Lakes to the north ridge, then a short stroll to the summit, so the day is mostly about distance, a creek crossing and loose sand.",
+   "description": null,
+   "approach": "Start at the Onion Valley trailhead at roughly 9,200 feet and climb the Kearsarge Pass trail about 4.7 miles to the pass at 11,810 feet. Descend about 3.9 miles to Bubbs Creek near 9,530 feet and follow the John Muir Trail a short way south to Vidette Meadow. Cross Bubbs Creek, then follow Vidette Creek upstream by use-trail to the lowest Vidette Lake, from which the northeast chute climbs to the north ridge.",
+   "descent_text": "Go down the way you came: the north ridge to the head of the northeast chute, down the chute to the lowest Vidette Lake, then the creek crossing, Vidette Meadow and the long climb back to Kearsarge Pass before the descent to Onion Valley. The chute goes quickly, but the climb out to the pass comes at the end of a long day.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Bubbs Creek crossing near Vidette Meadow, which can mean a wet ford at higher flow",
+    "Loose sand and scree in the northeast chute, slow going up and hard to see under a dusting of snow",
+    "Ice and patchy snow on the Kearsarge Pass trail early and late in the season",
+    "Long day: the pass has to be climbed again on tired legs, and autumn daylight is short"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Onion Valley Trailhead",
+     "type": "Trailhead",
+     "elev": 9200,
+     "distMi": 0
+    },
+    {
+     "name": "Gilbert Lake",
+     "type": "Water",
+     "elev": 10400,
+     "distMi": 2.2
+    },
+    {
+     "name": "Kearsarge Pass",
+     "type": "Junction",
+     "elev": 11800,
+     "distMi": 4.5
+    }
+   ],
+   "areas": {
+    "lat": 36.7339,
+    "lng": -118.4198,
+    "name": "West Vidette",
+    "elevation_ft": 12533
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Junction Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_south_ridge_2",
+   "area_id": "ca_junction_peak",
+   "name": "South Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The line gains Diamond Mesa, whose easiest entry is at its far southern end, and follows the mesa to the knife-edge ridge leading to the summit. Just before the top, drop about 100 feet down the ridge's west flank. The final stretch along the crest is exposed.",
+   "description": null,
+   "approach": "Follow the Shepherd Pass trail over the pass to the south end of Diamond Mesa, climb onto the mesa there, then walk across to reach the peak's south ridge.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Exposed knife-edge ridge on the final stretch."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13888,
+   "waypoints": [
+    {
+     "name": "Shepherd Pack Trailhead",
+     "type": "Trailhead",
+     "elev": 5700,
+     "distMi": 0
+    },
+    {
+     "name": "Anvil Camp",
+     "type": "Campsite",
+     "elev": 10300,
+     "distMi": 9.25
+    },
+    {
+     "name": "Shepherd Pass",
+     "type": "Junction",
+     "elev": 12000,
+     "distMi": 12.25
+    }
+   ],
+   "areas": {
+    "lat": 36.6899,
+    "lng": -118.3657,
+    "name": "Junction Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Keith",
+  "fill": [
+   "description",
+   "approach",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_keith_south_face",
+   "area_id": "ca_mount_keith",
+   "name": "South Face",
+   "grade": "Mod. Snow",
+   "discipline": "mountaineering",
+   "overview": "A chute spilling down the south side, beginning slightly to the west of the top. Choked with loose scree most of the year, it becomes a worthwhile snow climb early in the season.",
+   "description": null,
+   "approach": null,
+   "descent_text": "A chute descending the south face from just west of the summit holds a lot of loose scree and makes a good way down.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose scree fills the south-face chute."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13977,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.69895,
+    "lng": -118.3436,
+    "name": "Mount Keith",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Bradley",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_bradley_standard_route",
+   "area_id": "ca_mount_bradley",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Mount Bradley is a class 2 peak above Center Basin, climbed from the west by a wide chute that reaches the ridge between its two summits. The northern top is the higher; the final stretch involves picking a line through some sandy chimney and outcrop terrain, and some parties hit a third-class move or two to avoid the loose scree.",
+   "description": null,
+   "approach": "Hike from Onion Valley over Kearsarge Pass, past Kearsarge Lakes and Vidette Meadow, and up the old trail into Center Basin, camping near 11,000 feet. The other usual way in is Robinson Lake and University Pass, which is cross-country above the lake and shorter but needs good snow conditions. From the basin, aim for the wide west chute below the saddle.",
+   "descent_text": "Come back down the west chute you climbed. The scree is firm enough in late season to boot-ski quickly, but after a snowy winter old avalanche debris can slow the chute badly. Then return to camp and out over Kearsarge Pass.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose scree and sand in the west chute",
+    "Hard or avalanche-debris snow in the chute in early season, around 35 to 40 degrees in places",
+    "Route-finding on the summit ridge between the two tops",
+    "Icy snow on University Pass if used as the approach"
+   ],
+   "gain_ft": 7825,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Onion Valley Trailhead",
+     "type": "Trailhead",
+     "elev": 9200,
+     "distMi": 0
+    },
+    {
+     "name": "Gilbert Lake",
+     "type": "Water",
+     "elev": 10400,
+     "distMi": 2.2
+    },
+    {
+     "name": "Kearsarge Pass",
+     "type": "Junction",
+     "elev": 11800,
+     "distMi": 4.5
+    }
+   ],
+   "areas": {
+    "lat": 36.7284,
+    "lng": -118.3387,
+    "name": "Mount Bradley",
+    "elevation_ft": 13264
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Center Peak",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_center_peak_standard_route",
+   "area_id": "ca_center_peak",
+   "name": "Standard route",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "Class 2 scrambling leads to a Class 4 summit block.",
+   "description": "Class 2 to the summit block, which is Class 4.",
+   "approach": "Starting at Onion Valley, where the road ends, follow Robinson Creek south past Robinson Lake, then cross University Col by trail-less class 2-3 scrambling into Center Basin and on to Golden Bear Lake. The peak stands at the western edge of the basin.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.7219,
+    "lng": -118.3627,
+    "name": "Center Peak",
+    "elevation_ft": 12730
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Caltech Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_caltech_peak_standard_route",
+   "area_id": "ca_caltech_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The easiest way up the peak is by its southeast slopes, a class 2 walk. The east ridge and the west face are harder, at class 3.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13832,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6889,
+    "lng": -118.3907,
+    "name": "Caltech Peak",
+    "elevation_ft": 13832
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "University Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_university_peak_standard_route",
+   "area_id": "ca_university_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13632,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.74794,
+    "lng": -118.36149,
+    "name": "University Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Independence Peak",
+  "fill": [
+   "description",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_north_ridge_12",
+   "area_id": "ca_independence_peak",
+   "name": "North Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "Fourth-class north ridge route on Independence Peak, with a more difficult upper section and a Class 3 west-face descent.",
+   "description": null,
+   "approach": "Start just below the Onion Valley parking area, cross the creek beneath the marsh and aim for the buttress's right-hand flank, then climb just right of its vertical face to reach the ridge crest.",
+   "descent_text": "The class 3 west face makes an excellent way down: from the first gap in the ridge just south of the top, a sandy use trail drops straight to the Robinson Lake Trail near 10,000 feet, with a handful of class 3 steps right under the gap.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 11744,
+   "waypoints": [
+    {
+     "name": "Onion Valley Trailhead",
+     "type": "Trailhead",
+     "elev": 9200,
+     "distMi": 0
+    },
+    {
+     "name": "Robinson Lake",
+     "type": "Water",
+     "distMi": 1.4
+    }
+   ],
+   "areas": {
+    "lat": 36.76077,
+    "lng": -118.33232,
+    "name": "Independence Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Kearsarge Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_kearsarge_peak_standard_route",
+   "area_id": "ca_kearsarge_peak",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.7892,
+    "lng": -118.347,
+    "name": "Kearsarge Peak",
+    "elevation_ft": 12618
+   }
+  }
+ }
+]

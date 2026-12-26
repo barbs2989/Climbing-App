@@ -1,0 +1,390 @@
+[
+ {
+  "list": "co_cent",
+  "peak": "Arrow Peak",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "co_arrow_spire",
+   "area_id": "co_arrow_peak",
+   "name": "Arrow Spire",
+   "grade": "5.8",
+   "discipline": "alpine",
+   "overview": "Counted by one climber among the finest San Juan routes. The crux is pitch one, an amazing 200+ft 5.8 dihedral. Pitch two is easy climbing with a runout, then moves through overhangs. Above, difficulty eases to 5.6 at most. Moving around the towers beneath the summit is exposed and fun. One party rappelled into the notch, got caught in a thunderstorm and retreated via the gully below, which is horrendously loose, downclimbing all but the last 150ft, which they rappelled (the anchors ought to remain). Climbing out of the notch felt like roughly 5.5/6.",
+   "description": null,
+   "approach": "Start at the Molas Pass (Elk Park) trailhead on US 550, about five miles south of Silverton. Follow the Colorado Trail down to the Animas River crossing, then turn up the Elk Creek trail for roughly three and a half miles to the beaver ponds, just under 10,000 feet. The spire's west buttress is the obvious line seen from the ponds. Continue on the rougher, unmaintained trail into the Vestal Creek drainage (fallen logs and avalanche chutes) toward the 11,760-foot camps, about nine miles and 2,900 feet from the car, then work around to the west side toward the Arrow-Electric saddle and find the ramp that climbs south to the base.",
+   "descent_text": "From the summit towers the usual way off is back into the notch and down the loose gully below it. Downclimb most of the gully and make a rappel of about 150 feet at the bottom, where older anchors may still be in place. Test or back up any old hardware, and keep a rope and some slings in the pack.",
+   "season": "Jul-Sep",
+   "best_season": null,
+   "hazards": [
+    "Afternoon thunderstorms on the exposed towers; start early and be off the top by midday",
+    "Very loose gully on the descent below the notch",
+    "Runout climbing on the second pitch, with overhangs",
+    "Exposed moves around the towers just below the summit"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Molas Pass Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Elk Park",
+     "type": "Junction",
+     "distMi": 4
+    },
+    {
+     "name": "Large beaver pond on Elk Creek",
+     "type": "Water",
+     "distMi": 8
+    }
+   ],
+   "areas": {
+    "lat": 37.6979,
+    "lng": -107.6111,
+    "name": "Arrow Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Trinity Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "co_trinity_peak_west_ridge",
+   "area_id": "co_trinity_peak",
+   "name": "West Ridge",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "The west ridge is the Class 4 link between West Trinity and Trinity Peak, deep in the Grenadier Range. From the saddle east of West Trinity the line stays below the south-side cliffs on cairned ledges, passes a short, exposed chimney of about twenty feet, then a brief fourth-class step to the crest and an easy walk on solid rock to the summit. The terrain is loose boulders and rubble, and it is a serious objective for experienced scramblers.",
+   "description": "Remote Grenadier peak reached from Vestal Basin with exposed ridge climbing.",
+   "approach": "Start at the Molas Pass (Elk Park) trailhead on US 550, about five miles south of Silverton. Follow the Colorado Trail to the Animas River crossing, take the Elk Creek trail past the beaver ponds, then an unmaintained trail with fallen logs and avalanche chutes up Vestal Creek to the camps near 11,760 feet, about nine miles and 2,900 feet from the car. From there the climb goes over West Trinity, then descends its east ridge to the saddle where the west ridge starts.",
+   "descent_text": null,
+   "season": "Jun-Sep",
+   "best_season": null,
+   "hazards": [
+    "Loose boulder talus and rubble throughout; rockfall onto anyone below",
+    "Short exposed chimney and fourth-class section where a fall would be serious",
+    "Early-season snow on the approach to the Vestal-Trinity saddle; an ice axe is advised",
+    "Unmaintained Vestal Creek trail with deadfall and avalanche debris"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6848,
+    "lng": -107.5814,
+    "name": "Trinity Peak",
+    "elevation_ft": 13816
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Niagara Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_niagara_peak_northeast_ridge",
+   "area_id": "co_niagara_peak",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 ridge walk to Niagara Peak, normally the third summit after American Peak and Jones Mountain. From the Jones saddle the route drops about 640 feet, then regains roughly 600 feet on talus and scree to the top. Keep to the south side of the ridge to stay clear of Jones's steep north face, and stay on the main ridge rather than drifting onto the southeast ridge in poor visibility.",
+   "description": "Ridge walk usually combined with American and Jones peaks.",
+   "approach": "The usual start is the Burns Gulch trailhead at 10,790 feet, reached by driving east from Silverton on County Road 2 along the Animas River. The final road is a rough shelf road that is best with high clearance. A river ford on the way depends on water level. Driving the upper road saves about two miles of walking each way and over 900 feet of gain compared with parking low.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Unstable talus, loose scree and dirt slow progress along the ridge",
+    "Steep drop on the north side of Jones; stay on the south side of the crest",
+    "Easy to wander onto the southeast ridge in poor visibility",
+    "Animas River ford and narrow single-lane shelf road on the way to the trailhead"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13807,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8893,
+    "lng": -107.5335,
+    "name": "Niagara Peak",
+    "elevation_ft": 13816
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "King of Pain",
+  "fill": [
+   "descent",
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ut_egg_drop_soup",
+   "area_id": "ut_king_of_pain",
+   "name": "Egg Drop Soup",
+   "grade": "5.12",
+   "discipline": "trad",
+   "overview": "Pitch 1 is 5.12 and has very few rests; pitch 2 is 5.10 with loose rock near the notch. The corner, gorgeous, sits right of Hoop Dancer and left of Vision Quest, ends at the notch separating Hummingbird Spire from the King of Pain, and offers a worthwhile alternative way into the second pitch of Hoop Dancer or of Sacred Space.",
+   "description": null,
+   "approach": "Drive into Indian Creek and turn left onto the signed Beef Basin Road, then ford the river, pass the cattle guard, turn right immediately, and follow the road to the point beneath the serrated ridge of Bridger Jack. A large cairn between two campsites marks the trail to the base of the towers. King of Pain is the tall twin-summited tower; the line starts on its south side below the notch beside Hummingbird Spire.",
+   "descent_text": null,
+   "season": "Sep-Nov",
+   "best_season": null,
+   "hazards": [
+    "Loose rock around the notch on the second pitch",
+    "Stuck ropes are common on the east-face rappels",
+    "Sandstone is fragile when wet, so avoid climbing after rain",
+    "Spring raptor closures apply in the area; check current limits first"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.08824,
+    "lng": -109.60041,
+    "name": "King of Pain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "bulgers",
+  "peak": "Tupshin Peak",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "wa_tupshin_peak_east_face",
+   "area_id": "wa_tupshin_peak",
+   "name": "East Face",
+   "grade": "5.6",
+   "discipline": "alpine",
+   "overview": "A longer, harder technical line up Tupshin's east face, reached via a demanding cross-country approach from Company Creek over a pass above Bird Lakes; class 2-4 ledge scrambling leads to a short, poorly-protected 5.4-5.6 crux below the summit.",
+   "description": null,
+   "approach": "Ferry/floatplane to Stehekin (no road access), then the Company Creek Trail roughly 3 miles to a point below Tupshin's west side. Leave the trail and scramble up White Goat Mountain's west slopes through dense brush, traversing rightward through the 4,200-4,600 ft band, then cross a roughly 7,200 ft pass above Bird Lakes and descend into the Bird Lakes basin below Tupshin's east face (face starts ~7,600 ft). Most parties in July to September go in by the Devore Creek trail to the Bird Creek camp near 5,400-5,500 ft, then fight slide alder up to a basin camp around 5,800 ft; easy slopes lead to a ridge near 7,000 ft, then a descending traverse to the snow basin east of the summit block.",
+   "descent_text": "Downclimb the summit pitch and upper class 4 terrain back through the ledge system, taking care around the crux flake/crack; parties have used a 30 m rope for the technical sections. Continue down the zigzagging ledges and the lower class 2-3 ramp back to the basin below the face, then reverse the cross-country traverse over the pass above Bird Lakes to Company Creek Trail.",
+   "season": "Jul-Sep",
+   "best_season": "July through September; snow/moat conditions at the base of the face (~7,600 ft) can persist into early summer, and the approach traverse holds snow into July in big years.",
+   "hazards": [
+    "Long, complex, brush-and-talus approach with genuine route-finding difficulty",
+    "Sustained exposure through the ledge system with a sparsely-protected crux",
+    "Total remoteness — no cell coverage, no road access, rescue is slow"
+   ],
+   "gain_ft": 7148,
+   "dist_km": null,
+   "high_point_ft": 8348,
+   "waypoints": [
+    {
+     "name": "Tupshin Peak Summit",
+     "type": "Summit",
+     "elev": 8348,
+     "distMi": null
+    }
+   ],
+   "areas": {
+    "lat": 48.29701,
+    "lng": -120.750681,
+    "name": "Tupshin Peak",
+    "elevation_ft": 8348
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Leatherman Peak",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "id_leatherman_peak_north_face_and_northeast_ridge",
+   "area_id": "id_leatherman_peak",
+   "name": "North Face and Northeast Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "A gully line on the north side, running up the drainage that separates the summit from Peak 11909. The gully brings you into a bowl near 10,800 ft, where you can climb the northeast face directly or stay in the gully to reach the crest at 11,800 ft and follow it up. A single 20-30 ft step reaches Class 3 and can be sidestepped. Good solid rock flanks the scree.",
+   "description": null,
+   "approach": "Take the West Fork Pahsimeroi trail to Pass Lake, then continue westward toward Leatherman Pass with the summit on your left. Allow about eight miles in total, gaining 4,100 ft.",
+   "descent_text": "Return down the ascent gully. The northwest face toward Leatherman Pass is poor, unsound terrain and is the worse choice.",
+   "season": "Jun-Sep",
+   "best_season": null,
+   "hazards": [
+    "Scree shifts underfoot, most of all on the way down. Do not drop the west face toward the pass."
+   ],
+   "gain_ft": 4100,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.0821,
+    "lng": -113.7332,
+    "name": "Leatherman Peak",
+    "elevation_ft": 12228
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Lost River Peak",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "id_lost_river_peak_super_gully",
+   "area_id": "id_lost_river_peak",
+   "name": "Super Gully",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Lost River Peak is 12,078 ft, the sixth highest in Idaho. Most climbers use the Super Gully, a south-east facing gully entered through the terraced Stadium of the Gods. It climbs best with snow in it but goes without. The gully leads to the false summit just over 12,000 ft. From there a knife-edge ridge about a quarter mile long leads to the true summit, with one short exposed class 3 step crossed both up and down.",
+   "description": null,
+   "approach": "From the trailhead at the base of the mountain, head toward point 8881. At about 8,600 ft turn north and pass through the Stadium of the Gods, the terraced steps that mark the entrance to the Super Gully. The lower canyon can pose route-finding problems.",
+   "descent_text": "In snow season, descend the gully from the false summit by plunge-stepping, then glissading. In early May snow ended near 9,500 ft, and the party walked out from there. Without snow, reverse the gully and ridge.",
+   "season": "May-Sep",
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the Super Gully; wear a helmet",
+    "Ice axe and crampons needed when the gully holds snow",
+    "Exposed class 3 step on the narrow summit ridge",
+    "Fresh wind-blown snow hides rocks and cracks on the ridge"
+   ],
+   "gain_ft": 4500,
+   "dist_km": null,
+   "high_point_ft": 12078,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.0421,
+    "lng": -113.6546,
+    "name": "Lost River Peak",
+    "elevation_ft": 12078
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Mount Idaho",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "id_mt_idaho_east_face_mountaineer_s_route",
+   "area_id": "id_mt_idaho",
+   "name": "East Face – Mountaineer’s Route",
+   "grade": "5.8 R",
+   "discipline": "alpine",
+   "overview": "Grades run 5.5 to 5.7 for the most part, plus some 5.8, which depends on which line is chosen. Remote; Merriam Lake makes a beautiful camp. The true summit is reached along the ridge, staying low to avoid cliffouts. Descent: from the east-face top go north down scree, east to the creek, follow it to the lake.",
+   "description": null,
+   "approach": "Both the north and east faces are reached from Merriam Lake. Park at the end of the Forest Service road that serves the lake and follow the good trail to the lake, where there are fine camp spots. The east face is the steep wall rising directly above the lake. The route begins to the left of East Face Direct, next to the dihedral chimney that cuts the center of the wall.",
+   "descent_text": "From the east-face summit, head north and descend the scree fields, keeping the north ridge to your right and the main summit above you on the left. Walk down and east to a small creek and follow the water back to Merriam Lake.",
+   "season": "Jun-Sep",
+   "best_season": null,
+   "hazards": [
+    "Loose banded dolomite in the upper half of the first pitch",
+    "Gravel on the many small ledges higher on the face, around the fourth pitch",
+    "Cliff bands below the summit ridge if you stray too high on the way to the true summit"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.1054,
+    "lng": -113.7763,
+    "name": "Mt Idaho",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Donaldson Peak",
+  "fill": [
+   "descent"
+  ],
+  "row": {
+   "id": "id_donaldson_peak_jones_creek_route",
+   "area_id": "id_donaldson_peak",
+   "name": "Jones Creek route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "The traditional way up Donaldson Peak, a 12,023 ft summit in the Lost River Range beside Mount Church. It follows the rough Jones Creek drainage to the high country, then climbs talus and scree and takes ramps through the upper cliffs to the ridge just west of the top. Expect Class 3 ground, loose rock and plenty of route-finding.",
+   "description": "Up the Jones Creek drainage to the headwall below Mount Church, then Class 3 ground to the summit; usually climbed together with Mount Church. Starts at the Jones Creek trailhead.",
+   "approach": "From Mackay drive about 10 to 11 miles north on US 93 and turn onto an unsigned dirt road at a small turnout with a cattle guard. After 2.1 miles turn east for 0.4 miles, then head toward the mountains to park beside Jones Creek; four-wheel drive is needed. Follow the creek bottom about 2 miles, with no reliable trail, to near 8,440 ft. Leave it up a side drainage through trees to the saddle that separates Donaldson from Point 10,705, then contour to the pond at about 10,800 ft between Church and Donaldson.",
+   "descent_text": null,
+   "season": "Jun-Sep",
+   "best_season": null,
+   "hazards": [
+    "Steep, loose headwall where a helmet is essential",
+    "Unstable creek drainage whose stream bed and climber's path change with each spring runoff",
+    "Scarce water and few flat campsites high up once the snow has melted",
+    "Class 4 ground in the main gully above the pond; the talus ramp to the right avoids it"
+   ],
+   "gain_ft": 4400,
+   "dist_km": 5.63,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.06406,
+    "lng": -113.70039,
+    "name": "Donaldson Peak",
+    "elevation_ft": 12023
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Liberty",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "nh_the_deceiving_off_width",
+   "area_id": "nh_mt_liberty_franconia_notch",
+   "name": "The Deceiving Off Width",
+   "grade": "5.9+",
+   "discipline": "alpine",
+   "overview": "An inclining off width, midway up the ramp's right side, far harder than it appears. It seems vertical, but the initial fifteen feet, the crux, lean back and demand pretzel logic. Above, it steepens to vertical and the moves ease.",
+   "description": null,
+   "approach": "Hike about 4 miles up the Liberty Spring Trail, part of the Appalachian Trail; water is available at Liberty Spring about 1.5 miles short of the top. Turn south on the Franconia Ridge Trail to just below the summit of Mount Liberty, then go down beneath the summit ledge to the ramp. The off width is about halfway up its right side.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Hikers on the summit may drop or throw objects onto climbers below; wear a helmet",
+    "Leaning opening crux needs very large cams; a fall onto the low-angle ramp would be hard",
+    "Little to anchor a belay to at the base of the ledges"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.11619,
+    "lng": -71.64224,
+    "name": "Mt. Liberty, Franconia Notch",
+    "elevation_ft": null
+   }
+  }
+ }
+]

@@ -1,0 +1,152 @@
+{
+  "co_red_mountain_north_ridge_from_culebra_peak": {
+    "area": "co_red_mountain",
+    "set": { "season": "Jan-Jul" },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.cmc.org/education-adventure/trips/routes-places/culebra-peak",
+        "https://thenextsummit.org/colorado-14ers/hiking-culebra-peak/",
+        "https://www.14ers.com/route.php?route=201508160754443",
+        "https://bradsnider.com/mountains/20110624.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Season Jan-Jul: the Colorado Mountain Club Culebra route page gives January through July as the access season, and the Next Summit guide says the ranch opens from the first January weekend through the last July weekend and closes August to December for hunting. This is the ranch's access window, not snow-free hiking. Gain skipped: 14ers.com route page and a 2011 personal log both give 3,850 ft from the upper 4WD trailhead, but that is the whole there-and-back outing including the regain over Culebra, not trailhead to summit; no page gives the one-way figure."
+    }
+  },
+  "co_vermilion_peak_southeast_ridge": {
+    "area": "co_vermilion_peak",
+    "set": { "dist_km": 6.84 },
+    "ledger": [
+      { "field": "dist_km", "value": 6.84, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://wanderingtherockies.squarespace.com/blog/vermillionpeak-colorado2024", "retrieved_at": "2026-12-25", "fact": "8.5 miles total out and back from the Lake Hope trailhead; halved to 4.25 miles one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://wanderingtherockies.squarespace.com/blog/vermillionpeak-colorado2024"],
+      "confidence": "low",
+      "notes": "One outing, via the Beattie-Fuller saddle and the Fuller west side, which matches the row's approach in general. A search summary mentioned a 7.5 mile round trip that was not opened. The Ice Lake trailhead figures on another blog are for a different start and were not used."
+    }
+  },
+  "co_casco_peak_north_ridge": {
+    "area": "co_casco_peak",
+    "set": { "season": "Jun-Nov" },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.cmc.org/education-adventure/trips/routes-places/french-frasco-and-casco",
+        "https://www.climb13ers.com/colorado-13ers/casco-peak"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the Colorado Mountain Club page for the French, Frasco and Casco outing gives June through November. Gain skipped: the only figures (4,600 and 4,555 ft) are for the three-peak outing over French and Frasco."
+    }
+  },
+  "co_cronin_peak_north_ridge": {
+    "area": "co_cronin_peak",
+    "set": { "season": "Jul-Nov", "gain_ft": 4500, "dist_km": 9.46 },
+    "ledger": [
+      { "field": "gain_ft", "value": 4500, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365", "retrieved_at": "2026-12-25", "fact": "North Ridge: 4,500 ft total gain, 11.75 miles round trip" },
+          { "url": "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge", "retrieved_at": "2026-12-25", "fact": "3,000 ft from the upper start plus about 1,420 ft when walking from the lower trailhead, about 4,420 ft" }
+        ] },
+      { "field": "dist_km", "value": 9.46, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365", "retrieved_at": "2026-12-25", "fact": "11.75 miles round trip; 5.9 one way" },
+          { "url": "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge", "retrieved_at": "2026-12-25", "fact": "6.6 miles round trip plus 6 miles when walking from the lower trailhead; 6.3 one way" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.cmc.org/education-adventure/trips/routes-places/cronin-peak",
+        "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge",
+        "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365"
+      ],
+      "confidence": "medium",
+      "notes": "Figures are from the lower Baldwin Creek trailhead (road walked), matching the row's lower trailhead. The 14ers report does not state its start; its totals agree with the walk-from-below figure. Gain is the published total. Season: the Colorado Mountain Club peak page (main line ESE ridge, north ridge listed as a variation) gives July through November."
+    }
+  },
+  "co_jones_mountain_northeast_ridge": {
+    "area": "co_jones_mountain",
+    "set": { "gain_ft": 3714, "dist_km": 5.8 },
+    "ledger": [
+      { "field": "gain_ft", "value": 3714, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://hiiker.app/hikes/colorado/san-juan-county/jones-mountain-via-burns-gulch-road", "retrieved_at": "2026-12-25", "fact": "1,132 m elevation gain, out and back via Burns Gulch Road" } ] },
+      { "field": "dist_km", "value": 5.8, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://hiiker.app/hikes/colorado/san-juan-county/jones-mountain-via-burns-gulch-road", "retrieved_at": "2026-12-25", "fact": "11.6 km out and back; 5.8 km one way" } ] }
+    ],
+    "review": {
+      "sources": ["https://hiiker.app/hikes/colorado/san-juan-county/jones-mountain-via-burns-gulch-road"],
+      "confidence": "low",
+      "notes": "The page is a thin trail-app listing: it does not state its start point's elevation or whether it goes over American Peak. Drop both figures if that is not good enough. Season skipped: no opened page fixes months."
+    }
+  },
+  "co_dyer_mountain_southeast_slopes": {
+    "area": "co_dyer_mountain",
+    "set": { "season": "Jul-Sep", "gain_ft": 1775 },
+    "ledger": [
+      { "field": "gain_ft", "value": 1775, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=201208150940453&type=13ers", "retrieved_at": "2026-12-25", "fact": "Southeast Slopes from 12,100 ft in Iowa Gulch: 1,775 ft gain, 3 miles round trip" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.14ers.com/route.php?route=201208150940453&type=13ers",
+        "https://www.cmc.org/education-adventure/trips/routes-places/dyer-mountain-west-ridge-route"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the Colorado Mountain Club page for this peak's West Ridge (a harder line, not this one) gives July, August and September. Gain is from the 12,100 ft road block parking."
+    }
+  },
+  "co_california_peak_south_ridge": {
+    "area": "co_california_peak",
+    "set": {
+      "overview": "California Peak's south ridge is a Class 2+ talus climb in the Sangre de Cristo Range, started from the Lily Lake side. The line goes over Point 13,577 and a smaller bump before the final crest to the 13,849-foot summit. Loose rock on the slope above the lake is the hardest part, and the upper ridge has a drop on its right side.",
+      "approach": "From Colorado 69 at Gardner, take the Mosca Pass road and forest road 580 up the Huerfano valley to the Lily Lake trailhead; the last couple of miles are rough and suit a high-clearance 4WD. Follow the trail to Lily Lake at about 12,320 feet. Hop talus roughly 1,100 feet above the lake to the ridge southeast of Point 13,577, climb its loose south slope to the top, drop north to a saddle near 13,240 feet, cross the 13,479-foot bump and follow the south ridge to the summit. It is about 4 miles.",
+      "descent_text": "Reverse the ridge back over the bump and Point 13,577, then go down to Lily Lake and follow the trail to the trailhead. Above the lake, keep south of the ridge crest where cliffs sit lower on the crest itself, and move carefully on the loose talus and scree.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose rock on the south slope of Point 13,577 that can slide in a chain",
+        "Tiring talus and boulder fields above Lily Lake, worst in the first 300 feet",
+        "A drop on the right side of the upper south ridge",
+        "Cliffs low on the crest above Lily Lake on the way down"
+      ],
+      "gain_ft": 4300,
+      "dist_km": 6.44
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 4300, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/php14ers/tripreport.php?trip=18983", "retrieved_at": "2026-12-25", "fact": "South Ridge from Lily Lake trailhead: about 4,300 ft gain" } ] },
+      { "field": "dist_km", "value": 6.44, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/php14ers/tripreport.php?trip=18983", "retrieved_at": "2026-12-25", "fact": "about 8 miles round trip (loop); halved to 4 miles one way" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.14ers.com/php14ers/tripreport.php?trip=18983",
+        "https://www.14ers.com/php14ers/peakstatus_peak.php?peakparm=10612",
+        "https://stavislost.com/hikes/trail/california-peak-and-lilly-lake-13ers-loop/",
+        "https://www.climb13ers.com/colorado-13ers/california-peak",
+        "https://cmc.org/education-adventure/trips/routes-places/sangre-de-cristo-wilderness-area-lily-lake-trailhead"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the Colorado Mountain Club Lily Lake trailhead page lists June through October. The ascent line is from one trip report titled South Ridge from Lily Lake (it came down a different way; the descent text reverses the ascent, with the crest caution from a loop write-up that went down that slope). The old row text says grassy and talus; the pages for the south side describe talus, so grass was left out. The climb13ers driving notes mention a past landslide on the access road; worth a check."
+    }
+  },
+  "co_north_face_submitted_as_normal_route": {
+    "area": "co_jagged_mountain",
+    "set": { "gain_ft": 6052 },
+    "ledger": [
+      { "field": "gain_ft", "value": 6052, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.14ers.com/php14ers/tripreport.php?trip=5307", "retrieved_at": "2026-12-25", "fact": "North Face from Needleton: about 6,052 ft gain, 18.8 miles round trip" },
+          { "url": "https://www.14ers.com/php14ers/tripreport.php?trip=18017", "retrieved_at": "2026-12-25", "fact": "North Face via Noname Creek from Needleton: about 6,300 ft, 18.7 miles round trip" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.14ers.com/php14ers/tripreport.php?trip=5307",
+        "https://www.14ers.com/php14ers/tripreport.php?trip=18017"
+      ],
+      "confidence": "medium",
+      "notes": "Two separate outings within 4 percent; the 2017 author calls their own figure uncertain. Net rise from Needleton is about 5,610 ft, so both are possible. Row area elevation is empty."
+    }
+  }
+}

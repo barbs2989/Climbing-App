@@ -1,0 +1,280 @@
+{
+  "ca_southeast_buttress_2": {
+    "area": "ca_southeast_slopes",
+    "set": {
+      "approach": "From the Cathedral Lakes trailhead on Tioga Road in Tuolumne Meadows, hike the main lakes trail for about 10 minutes. Just past a flight of stone steps, fork left onto the well-worn climbers' path, not the fainter one along the creek that comes first. Follow it uphill to the lowest point of the southeast buttress, about an hour from the car.",
+      "descent_text": "Downclimb off the exposed summit block, then head west. Stay high and to the climber's right on third-class ground to the foot of Eichorn Pinnacle. A use path climbs from there back to the notch, where the second-class descent leads around the buttress to the base and the approach path back to the car.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Lightning: the summit and upper buttress are badly exposed, so retreat early when storms build",
+        "Heavy crowding, with queues at the chimney and on the small summit",
+        "Exposed downclimbing off the summit block and on the third-class descent",
+        "Loose blocks on the big ledge below the final pitch"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105835696/cathedral-peak",
+        "https://www.mountainproject.com/route/105835705/southeast-buttress",
+        "https://themtsarecalling.com/cathedral/",
+        "https://pages.uoregon.edu/dbelitz/db_virtual/db_climbing/peaks/cathedral_pk.html",
+        "https://app.advcollective.com/yosemite_adventures/Climbing/climbing-cathedral-peak-in-tuolumne-meadows"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a commercial activity-guide page (advcollective) gives late June to early October, tied to Tioga Road being open; written as Jun-Oct."
+    }
+  },
+  "ca_vogelsang_peak_standard_route": {
+    "area": "ca_vogelsang_peak",
+    "set": {
+      "approach": "Start in Tuolumne Meadows, follow the John Muir Trail into the mouth of Lyell Canyon, then turn up the Rafferty Creek Trail. It climbs to Tuolumne Pass and continues past Vogelsang High Sierra Camp and across Fletcher Creek to Vogelsang Lake, about 7.5 miles in. The climbing starts above the lake, on the side toward Vogelsang Pass.",
+      "gain_ft": 2900,
+      "hazards": [
+        "Snow can bury the trail above the High Sierra Camp and linger on the slopes over the lake into early summer",
+        "Steep snow on the east side can call for an ice axe and crampons",
+        "The direct east face is third class, harder than the class 2 grade",
+        "Loose rock and scree on the slopes toward Vogelsang Pass"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 2900, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://climber.org/reports/1996/166.html", "retrieved_at": "2026-12-25", "fact": "about 2,900 ft gain from Tuolumne Meadows via Vogelsang Lake" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/1995/82.html",
+        "https://climber.org/reports/1995/35.html",
+        "https://climber.org/reports/1996/166.html",
+        "https://www.snwburd.com/bob/trip_reports/vogelsang_1.html",
+        "https://www.snwburd.com/bob/trip_reports/vogelsang_2.html",
+        "https://www.snwburd.com/bob/trip_reports/florence_n_2.html"
+      ],
+      "confidence": "medium",
+      "notes": "Pages describe several lines (northeast slope, east-face ramps, third-class direct east face, southeast side) and no Sierra Peaks Section write-up was found to pick one, so description and descent are skipped. Approach is common to all of them. Season skipped: no page fixes months for the peak. The gain is from the Tuolumne campground, one outing."
+    }
+  },
+  "ca_mount_florence_standard_route": {
+    "area": "ca_mount_florence",
+    "set": {
+      "approach": "From Tuolumne Meadows take the Rafferty Creek Trail to Tuolumne Pass, pass Vogelsang High Sierra Camp and cross Vogelsang Pass. Drop about 1,000 feet to Lewis Creek, follow the trail about half a mile, then leave it and contour cross-country into upper Florence Creek. Go over the saddle north of Point 10,216 to Lake 10,541, the last water. From its south side, boulders and snow lead up to the west ridge; swing around the southwest and south slopes to the top.",
+      "descent_text": "Go back the way you came: wrap around the south and southwest slopes to the west ridge, descend to Lake 10,541, contour to the Lewis Creek trail and climb back over Vogelsang Pass to Tuolumne Meadows. Save energy for that climb, and stay off the looser, cliffy east side.",
+      "hazards": [
+        "Loose rock and rockfall, worst on the east side of the peak",
+        "A deep notch cuts the west ridge; bypass it on the southwest and south slopes",
+        "Lewis Creek crossings can run high during snowmelt",
+        "Afternoon thunderstorms with lightning and hail on a very long day"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/florence_n_2.html",
+        "https://www.snwburd.com/bob/trip_reports/florence_n_1.html"
+      ],
+      "confidence": "medium",
+      "notes": "Line chosen to match the row overview (south and west slopes); it is from one personal write-up, not a Sierra Peaks Section one. Distance skipped: no usable figure for this line. Season skipped: no page fixes months."
+    }
+  },
+  "ca_mount_maclure_standard_route": {
+    "area": "ca_mount_maclure",
+    "set": {
+      "descent_text": "Downclimb the summit ridge back to the Lyell-Maclure saddle. From there descend the glacier and snowfields toward the head of Lyell Canyon, or angle east below the saddle past the small lakes to rejoin the way up. Pick up the John Muir Trail and follow it down the canyon to Tuolumne Meadows, a long walk out.",
+      "dist_km": 20.92,
+      "hazards": [
+        "Loose, rotten rock on the summit ridge and the face beside it; the ridge crest is firmer",
+        "Steep snow below the saddle and summit ridge, icy in the morning and soft and deep later",
+        "Exposure along the ridge, with steep drops",
+        "Thunderstorms late in a very long day"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 20.92, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://climber.org/reports/2000/632.html", "retrieved_at": "2026-12-25", "fact": "26 miles for the day from Tuolumne Meadows; halved for one way (13 mi)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/2000/632.html",
+        "https://climber.org/reports/1998/360.html",
+        "https://www.snwburd.com/bob/trip_reports/lyell_1.html",
+        "https://www.snwburd.com/bob/trip_reports/lyell_3.html",
+        "https://themtsarecalling.com/lyell/"
+      ],
+      "confidence": "medium",
+      "notes": "All pages reach Maclure from the Lyell-Maclure saddle, matching the row. The 2000 outing came back partly by the Vogelsang cutoff, so its mileage is only approximate. Season skipped: the mountain-forecast page has no months for this peak."
+    }
+  },
+  "ca_lyell_glacier": {
+    "area": "ca_mt_lyell",
+    "set": {
+      "overview": "The easiest way up Mount Lyell, Yosemite's highest summit. A long walk up Lyell Canyon leads to slabs and benches, then the Lyell Glacier climbs toward the notch between Lyell and Maclure. Third-class ledges from there reach the summit ridge, and talus finishes to the top. Expect snow travel with axe and crampons; the line across the glacier shifts with each year's snow.",
+      "approach": "Start at the John Muir Trail trailhead by the Tuolumne Meadows wilderness permit station and follow the trail up Lyell Canyon, nearly flat for about 9 miles. Climb the headwall toward Donohue Pass, leaving the trail before the pass at around treeline. Head south over slabs and class 2 benches, then work southwest, keeping right of a rounded knob, to the foot of the glacier.",
+      "descent_text": "Downclimb the summit talus and ledges to the Lyell-Maclure notch and descend the glacier. When the upper snow is poor, the boulders of the northwest ridge avoid much of it before a snow finish. Then retrace the benches and slabs to the John Muir Trail and follow it down Lyell Canyon to Tuolumne Meadows.",
+      "gain_ft": 4500,
+      "dist_km": 20.12,
+      "season": "Jun-Sep"
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 4500, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://en.wikipedia.org/wiki/Mount_Lyell_(California)", "retrieved_at": "2026-12-25", "fact": "about 4,500 ft gain from the Tuolumne Wilderness Office" } ] },
+      { "field": "dist_km", "value": 20.12, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://en.wikipedia.org/wiki/Mount_Lyell_(California)", "retrieved_at": "2026-12-25", "fact": "about 25 miles round trip; halved (12.5 mi one way)" },
+                      { "url": "https://scaruffi.com/travel/lyell.html", "retrieved_at": "2026-12-25", "fact": "summit about 20.5 km one way from Tuolumne Meadows" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/117621035/lyell-glacier",
+        "https://www.snwburd.com/bob/trip_reports/lyell_1.html",
+        "https://www.snwburd.com/bob/trip_reports/lyell_3.html",
+        "https://climber.org/reports/1998/360.html",
+        "https://en.wikipedia.org/wiki/Mount_Lyell_(California)",
+        "https://scaruffi.com/travel/lyell.html",
+        "https://www.traveldojo.com/mount-lyell"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a travel-guide page (traveldojo) says June to September; mountain-forecast's peak page says June to August. Scaruffi also quotes about 23 km in its text, for another glacier variation."
+    }
+  },
+  "ca_koip_peak_via_parker_pass_and_koip_peak_pass": {
+    "area": "ca_koip_peak",
+    "set": {
+      "descent_text": "Return the same way: walk down the talus to Koip Peak Pass, take the switchbacks down the north flank of Parker Peak, climb back up to Parker Pass and follow the trail past the Mono Pass junction to the trailhead on Tioga Road. Leave time for the uphill to Parker Pass on the way out.",
+      "dist_km": 14.48,
+      "hazards": [
+        "Snow on the Parker Peak switchbacks can be hard and slick, with broken cliffs below",
+        "The Parker Pass trail junction is easy to miss",
+        "Strong wind on the pass and summit",
+        "Rapid altitude gain can bring on altitude sickness on a day trip"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 14.48, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://climber.org/reports/2002/940.html", "retrieved_at": "2026-12-25", "fact": "about 9 miles one way" },
+                      { "url": "https://www.climber.org/reports/1999/467.html", "retrieved_at": "2026-12-25", "fact": "about 18 miles round trip; halved (9 mi)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.climber.org/reports/1999/467.html",
+        "https://climber.org/reports/2002/940.html",
+        "https://www.snwburd.com/bob/trip_reports/koip_1.html",
+        "https://www.hikingproject.com/trail/7116865/koip-peak-pass"
+      ],
+      "confidence": "medium",
+      "notes": "Season skipped: no page fixes months for the peak or route. The existing approach text starts from Gem Lake, unlike the overview's Mono Pass side; worth a review."
+    }
+  },
+  "ca_mount_gibbs_standard_route": {
+    "area": "ca_mount_gibbs",
+    "set": {
+      "overview": "A class 1 cross-country climb of the big talus peak south of Mount Dana. The easiest line leaves the Mono Pass trail and follows the ridge that runs west from the summit, up through forest and then open broken rock. A steep stretch of loose stone comes before the gentler crest at the top, and there is no maintained trail on the mountain.",
+      "descent_text": "Come down the west ridge and slopes to the Mono Pass trail and follow it back to the trailhead. Take care on the steep loose section below the summit crest, and aim to meet the trail before dark, since the slopes have no marked path.",
+      "season": "Jun-Aug",
+      "hazards": [
+        "Steep, loose and unstable rock on the west ridge",
+        "Long stretches of talus with no use trail",
+        "Early season creek crossings on the way in can be deep and fast",
+        "Snow patches in the forest and on the north side early in summer"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Gibbs",
+        "https://peakvisor.com/peak/mount-gibbs.html",
+        "https://sites.google.com/site/mytrailmixx/sierra-day-hikes/mt-gibbs-2016",
+        "https://www.snwburd.com/bob/trip_reports/dana_1.html",
+        "https://www.climber.org/TripReports/1997/191.html",
+        "https://www.mountain-forecast.com/peaks/Mt-Gibbs"
+      ],
+      "confidence": "medium",
+      "notes": "West ridge picked because it is the only class 1 line described (the Dana traverse is class 2); no Sierra Peaks Section write-up was found. Season: a weather site's peak page (mountain-forecast) lists June, July, August as best months."
+    }
+  },
+  "ca_mount_dana_2_standard_route": {
+    "area": "ca_mount_dana_2",
+    "set": {
+      "overview": "A short, steep class 1 climb from Tioga Pass to one of Yosemite's highest summits. An unofficial but well-used path crosses the meadows and ponds, then goes almost straight up the west side. The upper part is broken slate and large loose blocks where the track splits and fades. It gains about 3,100 feet in about 3 miles, all at high altitude.",
+      "approach": "Park near the Tioga Pass entrance station on Highway 120. The unsigned path starts beside the toll booths on the south side of the road, crosses Dana Meadows past several shallow ponds, and then climbs directly up the hillside with no switchbacks. Higher up, follow the cairns and pick the firmest of the braided tracks to the summit talus.",
+      "descent_text": "Reverse the climb. Work down the summit talus following cairns, taking care not to drift onto the wrong strand of path, then drop down the steep lower hillside and cross the meadows back to Tioga Pass.",
+      "dist_km": 4.83,
+      "season": "May-Sep",
+      "hazards": [
+        "Sudden thunderstorms, with slippery rock and lightning on an open slope",
+        "Loose, shifting blocks and scree on the upper mountain",
+        "Snowfields can linger well into summer",
+        "Thin air and a steep climb with no shade or shelter"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 4.83, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://americansouthwest.net/california/yosemite/mount-dana-trail.html", "retrieved_at": "2026-12-25", "fact": "3 miles one way" },
+                      { "url": "https://en.wikipedia.org/wiki/Mount_Dana", "retrieved_at": "2026-12-25", "fact": "2.9 miles (4.7 km)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://americansouthwest.net/california/yosemite/mount-dana-trail.html",
+        "https://en.wikipedia.org/wiki/Mount_Dana",
+        "https://www.yosemite.com/things-to-do/iconic-locations/mt-dana",
+        "https://californiathroughmylens.com/mt-dana-hike-yosemite/",
+        "https://www.hikingproject.com/trail/7009815/mount-dana-trail",
+        "https://www.snwburd.com/bob/trip_reports/dana_1.html",
+        "https://www.mountain-forecast.com/peaks/Mount-Dana"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a weather site's peak page (mountain-forecast) lists May through September as best months; Tioga Road may not open until June, and another travel page says summer to early fall."
+    }
+  },
+  "ca_mount_warren_warren_canyon": {
+    "area": "ca_mount_warren",
+    "set": {
+      "overview": "A mostly off-trail class 1 climb of a broad summit above Lee Vining Canyon. A short path follows the Warren Fork creek to a meadow, then forest, a boulder-filled drainage and talus lead up to the high plateau. A use trail helps on part of the upper slope, and a gentle final ridge reaches the top. Route choice matters more than difficulty.",
+      "approach": "The Warren Fork trailhead is on Tioga Road (Highway 120) between Lee Vining and Tioga Pass, near the 9,000-foot hairpin east of the Saddlebag Lake turnoff. Park in the dirt lot on the south side and cross the road. Follow the creek path up the canyon to the meadow, then leave it, climbing through trees to the drainage between Mount Warren and Peak 11,952.",
+      "descent_text": "Retrace the route: down the ridge to the use trail and talus, through the drainage and forest to the meadow, then out along the creek path to Highway 120. Note where you left the creek, because it is easy to drift off line on the broad upper slopes.",
+      "gain_ft": 3400,
+      "hazards": [
+        "Loose talus with poor footing, slippery when wet",
+        "Lightning on the exposed plateau and summit ridge",
+        "Easy to lose the way on the broad upper slopes in poor visibility",
+        "Brush and boggy ground along the lower creek"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3400, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://climber.org/reports/1997/285.html", "retrieved_at": "2026-12-25", "fact": "3,400 ft of gain for the Warren Fork line" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/1997/285.html",
+        "https://www.snwburd.com/bob/trip_reports/warren_1.html",
+        "https://sierranewsonline.com/warren-canyon-hike/"
+      ],
+      "confidence": "medium",
+      "notes": "Warren Fork canyon is the row's Warren Canyon line. Distance skipped: no opened page gives a one-way figure. Season skipped: the mountain-forecast pages found are for other Mount Warrens. Another page rates the route class 2."
+    }
+  },
+  "ca_west_ridge_5": {
+    "area": "ca_mt_conness",
+    "set": {
+      "overview": "A fun backcountry ridge climb of about 1,500 feet on fine granite. The crux comes at the start, with two sustained 5.6 pitches beside the left arete; above, it eases to third and fourth class with a few low fifth-class cracks. The best rock and climbing lie on the crest, so hold to it where possible. Much of it can be soloed or simul-climbed, in an exposed position.",
+      "descent_text": "From the summit take the standard class 3 route down the southeast side to the plateau. Then reverse the approach: follow the ridge down to Alpine Lake and take the faint trail past the Carnegie station and the old jeep track to Sawmill campground.",
+      "season": "Jun-Sep",
+      "hazards": [
+        "Loose rock in the third-class gully dropping from the plateau to the base",
+        "Snow and ice patches can linger in the gully and on the way up to the plateau",
+        "Big exposure along the ridge and above the steep southwest face",
+        "Afternoon thunderstorms on a long, committing crest"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=6706",
+        "https://themtsarecalling.com/connesswestridge/",
+        "https://www.mountainproject.com/route/106167844/west-ridge",
+        "https://mountain-forecast.com/peaks/Mount-Conness"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a weather site's peak page (mountain-forecast) lists June, July, August, September as best months."
+    }
+  }
+}

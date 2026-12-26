@@ -1,0 +1,384 @@
+[
+ {
+  "list": "sps",
+  "peak": "Mount Thompson",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_thompson_harrington_couloir",
+   "area_id": "ca_mount_thompson",
+   "name": "Harrington Couloir",
+   "grade": "3rd AI2 Mod. Snow",
+   "discipline": "ice",
+   "overview": "Moderate snow and ice climb. Counting from the left while walking in, take the third obvious couloir; it tops out at around 50 degrees. From the top, walk north about 10 minutes over the plateau to a 3rd class scramble of 20' to the summit.",
+   "description": null,
+   "approach": "From the South Lake parking area take the Bishop Pass trail, fork right onto the Treasure Lakes trail, then leave the trail and climb west over a rock ridge. Beyond it lies the basin below the peak's north side; follow its moraine up to the foot of the face. The couloir is the third of four on the north face, counting Knudtson, Smrz, Harrington and Moynier from the left.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.14297,
+    "lng": -118.61343,
+    "name": "Mount Thompson",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Powell",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_powell_standard_route",
+   "area_id": "ca_mount_powell",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": "Leave the John Muir Trail east of Helen Lake at about 11,000 feet and climb a talus chute that avoids a small cliff to reach Lake 11,428. Head northeast up the steep gully on the west side of Keating Pass, then descend benches on its east side to Lake 11,725.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13364,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1387,
+    "lng": -118.634,
+    "name": "Mount Powell",
+    "elevation_ft": 13360
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Wallace",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_wallace_standard_route",
+   "area_id": "ca_mount_wallace",
+   "name": "Standard route",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "Class 2 scrambling leads to a Class 4 summit block.",
+   "description": "Class 2 to the summit block, which is Class 4.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13377,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1469,
+    "lng": -118.6569,
+    "name": "Mount Wallace",
+    "elevation_ft": 13377
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Haeckel",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_northwest_ridge_4",
+   "area_id": "ca_mt_haeckel",
+   "name": "Northwest Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A celebrated airy crest, begun at a notch lying northwest of the summit. The arete is a narrow line with knife-edges and gendarmes on sound rock, and the notch itself is reached by a steep gully above a small glacier.",
+   "description": null,
+   "approach": "From Hungry Packer Lake, pass the western headwall on its right side and enter the cirque under the north face. Traverse the small glacier, then ascend a steep gully to reach the notch on the crest.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Permanent steep snow lies on the northeast side of the notch and may call for an ice ax.",
+    "The crest is very exposed, with knife-edges and gendarmes."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.15028,
+    "lng": -118.66143,
+    "name": "Mt. Haeckel",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Fiske",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_fiske_standard_route",
+   "area_id": "ca_mount_fiske",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 5630,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1367,
+    "lng": -118.6678,
+    "name": "Mount Fiske",
+    "elevation_ft": 13503
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Huxley",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_huxley_standard_route",
+   "area_id": "ca_mount_huxley",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": "Leave the John Muir Trail at the north end of the bench lying between Sapphire Lake and Wanda Lake, and head up toward the west face's left portion.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "A left-slanting chute on the west face is class 3-4 and is often taken by mistake instead of this easier line."
+   ],
+   "gain_ft": 5875,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.136,
+    "lng": -118.6828,
+    "name": "Mount Huxley",
+    "elevation_ft": 13086
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Darwin",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ca_mt_darwin_west_ridge",
+   "area_id": "ca_mt_darwin",
+   "name": "West Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "The class 3 West Ridge by way of the Darwin Glacier is the easiest route on Mount Darwin, usually done as a multi-day trip camped in the upper Darwin Canyon. From the glacier base, the route needs a bit of class 4 to reach the class 3 ledges to the notch. Easy class 2 to 3 scrambling on the West Ridge then leads to the summit plateau and a block summit. The summit is a stack of huge granite blocks, and the rock on the peak is loose in many places.",
+   "description": null,
+   "approach": "Going over Lamarck Col from the North Lake trailhead is the shortest option. For about 2 miles to Upper Lamarck Lake, the Lamarck Lakes trail is clearly marked. Beyond that, travel cross-country along the lake's south side up to the plateau under the col. The hike to Lamarck Col covers 6 miles and 2,600 ft of gain. Make camp somewhere between the col and Darwin Canyon. The West Ridge route starts at the Darwin Glacier, roughly 2 hours from camp.",
+   "descent_text": "Descend the same way, back to the Darwin Glacier and camp. This takes about 2.5 hours from the summit. Then go over Lamarck Col to North Lake.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Much loose rock on the peak, especially on the east faces",
+    "Exposure on the summit block: climbing is not hard, but the fall is",
+    "Class 4 section to gain the ledges to the notch",
+    "Afternoon thunderstorms with rain and hail in July"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13831,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.1669,
+    "lng": -118.6715,
+    "name": "Mt. Darwin",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Mendel",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_mendel_standard_route",
+   "area_id": "ca_mount_mendel",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.175,
+    "lng": -118.68,
+    "name": "Mount Mendel",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Lamarck",
+  "fill": [
+   "description",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_lamarck_mindy",
+   "area_id": "ca_mount_lamarck",
+   "name": "Mindy",
+   "grade": "5.11",
+   "discipline": "alpine",
+   "overview": "A five-pitch alpine route reached from Upper Lamarck Lake; climb the splitter offwidth and descend over the ridge toward Lamarck Col.",
+   "description": null,
+   "approach": "From North Lake, take the trail toward Lamarck Col to Upper Lamarck Lake, then leave the col trail at the foot of the lake. Cross the stream and climb the hill to the shoulder above the lake, staying high because the lake is cliffed out below. Aim for the talus field beneath the wall, which holds a splitter offwidth in its center.",
+   "descent_text": "There are no bolted anchors or bail points on the route, so the way off is up and over. From the top, follow the ridge toward the summit of Lamarck, then descend easily toward Lamarck Col and join the col trail in the neighbouring basin. This loop avoids the approach side, where early-season snow can make the lower slope dangerous, so parties carry their gear with them rather than leaving it at the base.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "North Lake",
+     "type": "Trailhead",
+     "elev": 9356,
+     "distMi": 0
+    },
+    {
+     "name": "Lower Lamarck Lake",
+     "type": "Water",
+     "elev": 10662,
+     "distMi": 2.2
+    },
+    {
+     "name": "Upper Lamarck Lake",
+     "type": "Water",
+     "elev": 10918,
+     "distMi": 2.9
+    }
+   ],
+   "areas": {
+    "lat": 37.19483,
+    "lng": -118.6703,
+    "name": "Mount Lamarck",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "The Hermit",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_hermit_the_standard_route",
+   "area_id": "ca_hermit_the",
+   "name": "Standard route",
+   "grade": "Class 5",
+   "discipline": "alpine",
+   "overview": "Class 2 terrain leads to a Class 5 summit block.",
+   "description": "Class 2 to the summit block, which is Class 5.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.16293,
+    "lng": -118.71854,
+    "name": "Hermit, The",
+    "elevation_ft": null
+   }
+  }
+ }
+]

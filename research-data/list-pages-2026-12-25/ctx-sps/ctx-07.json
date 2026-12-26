@@ -1,0 +1,392 @@
+[
+ {
+  "list": "sps",
+  "peak": "Table Mountain",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_table_mountain_sierra_southeast_face_ramp",
+   "area_id": "ca_table_mountain_sierra",
+   "name": "Southeast Face Ramp",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "After Shepherd Pass, cross Milestone Basin to a prominent ramp on the southeast face, which leads to the summit plateau.",
+   "description": "Cross Shepherd Pass, drop to the Kern, and climb Milestone Basin to the base of the southeast face. A prominent ramp leads up the left side to a keyhole and the summit plateau, with the high point at its north end.",
+   "approach": "Follow the north branch of Milestone Creek west-northwest past a small lake and on to the lake at 11,840 ft, which sits in the cirque separating Table and Midway mountains. From that lake, reach the ramp that begins the route.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The broad southeast face makes the easiest line hard to find, and many parties have struggled with it; carrying a rope is advised."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13630,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6605,
+    "lng": -118.4737,
+    "name": "Table Mountain",
+    "elevation_ft": 13632
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Thunder Mountain",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_thunder_mountain_sierra_thunder_col_and_east_ridge",
+   "area_id": "ca_thunder_mountain_sierra",
+   "name": "Thunder Col and East Ridge",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "A long approach to Thunder Col leads to the east ridge; the summit crux is a short exposed move on the north block.",
+   "description": "Go up the Bubbs Creek and East Lake drainages past Lake Reflection to the lakes below Thunder Col, then climb the east ridge or southeast slopes. The summit crux is a short exposed move on the north summit block. Class 3 to the summit block, which is Class 4.",
+   "approach": "From Onion Valley, cross Kearsarge Pass to the John Muir Trail, drop to Vidette Meadow, then follow Bubbs Creek to Junction Meadow. Take the East Lake trail to Lake Reflection, then follow the drainage above it up to Thunder Col.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The slope up to the pass is steep talus and snow, and an ice axe may be needed.",
+    "Bubbs Creek can be hard to cross in years of high runoff.",
+    "The summit towers involve an exposed outside corner and an airy traverse, and the top block is Class 4."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.669,
+    "lng": -118.4758,
+    "name": "Thunder Mountain",
+    "elevation_ft": 13517
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "South Guard",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_south_guard_south_slope_via_longley_pass",
+   "area_id": "ca_south_guard",
+   "name": "South Slope via Longley Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "South Guard sits about a mile south of Mount Brewer on the Kings Canyon park side, its main summit at 13,232 feet. The route climbs sandy scree and sand slopes to Longley Pass, then follows the south slope to the top, with some class 3 rock just beside the sandy line near the summit. The east face drops about 3,200 feet to Lake Reflection, so the summit is a big viewpoint.",
+   "description": "Climb the sandy scree to Longley Pass from the Cedar Grove side, then take class 3 rock to the summit, which sits on the west side of the ridge.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Sand and scree on the pass slopes is loose and tiring, with dislodged rocks falling down the northeast face",
+    "Early-season snow near the pass and on the slopes, so an ice axe is useful",
+    "Steep, very loose ground on the far side of Longley Pass"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13224,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6935,
+    "lng": -118.484,
+    "name": "South Guard",
+    "elevation_ft": 13232
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Brewer",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_northeast_face_6",
+   "area_id": "ca_mt_brewer",
+   "name": "Northeast Face",
+   "grade": "5.8",
+   "discipline": "alpine",
+   "overview": "A conspicuous rib divides the face, and nobody has climbed that rib directly. The 1960s first ascent, by two Camp Four regulars, took a line off to one side of it.",
+   "description": null,
+   "approach": "Get to East Lake by trail, either over Kearsarge Pass to Junction Meadow in the Bubbs Creek canyon and across the creek, or up Bubbs Creek from Kings Canyon, then follow the East Creek trail to the lake. The base of the peak lies up the drainage above the lake.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "High runoff in some years can make crossing Bubbs Creek difficult."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Road's End",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "East Lake",
+     "type": "Water",
+     "distMi": 18
+    }
+   ],
+   "areas": {
+    "lat": 36.7085,
+    "lng": -118.4854,
+    "name": "Mt. Brewer",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "North Guard",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_west_ridge_of_north_guard_the_parapet_ridge",
+   "area_id": "ca_north_guard",
+   "name": "West Ridge of North Guard-The parapet ridge",
+   "grade": "Easy 5th",
+   "discipline": "alpine",
+   "overview": "North Guard is a craggy, ridge-covered peak just north of Mount Brewer, and its west ridge, called the Parapet Ridge, is an easy fifth-class ridge climb along the crest. Granite talus leads to the crest from the southwest side, and the ridge ends at a long slab-like summit block that tilts over the steep east face. It is a long, off-trail objective well beyond the end of any maintained path.",
+   "description": null,
+   "approach": "Start at Roads End in Cedar Grove and follow the Bubbs Creek trail east, crossing several small bridges and climbing switchbacks out of the canyon to the upper bridge. Turn onto the steep Sphinx Creek trail, then leave it at the creek crossing and work cross-country through wet meadows to Sphinx Lakes. Continue over Sphinx Col, drop toward the tarn near Echo Col, and enter the drainage between North Guard and Brewer. Climb talus on the southwest side to reach the west ridge crest.",
+   "descent_text": "Come down the way you went up. From the summit block drop into a chute, then reach a narrow class 3 crack and ramp system, and traverse back across to the drainage between North Guard and Brewer before retracing the approach out to Roads End.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rattlesnakes on the lower Bubbs Creek trail, from Junction Meadow to the Sphinx Creek crossing",
+    "Sphinx Creek trail has rough, loose blasted-granite tread that is hard on the feet",
+    "Cross-country route-finding at Sphinx Lakes and over Sphinx Col is slow and tricky in the dark",
+    "Steep, sloping summit block above the east face"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13327,
+   "waypoints": [
+    {
+     "name": "Road's End Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Sphinx Creek Junction",
+     "type": "Junction",
+     "distMi": 4
+    }
+   ],
+   "areas": {
+    "lat": 36.71663,
+    "lng": -118.48991,
+    "name": "North Guard",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Jordan",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_jordan_standard_route",
+   "area_id": "ca_mount_jordan",
+   "name": "Standard route",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "Mount Jordan is a Kings-Kern Divide summit whose north side rises about 3,300 feet above Lake Reflection. The standard line works up an east slope of scree and talus to a notch in the north ridge, then follows the ridge with some class 3 climbing. The finish is a class 4 step across to the summit block, a move most climbers want a rope for.",
+   "description": "Class 3 to the summit block, which is Class 4.",
+   "approach": "One workable way in is from the Shepherd Pass trailhead, crossing Shepherd Pass and dropping to the Kern River, then following the upper Kern to the lakes southeast of Jordan. This is a two-day approach with a camp near the big lake, and the climb itself starts from that camp up the east slope.",
+   "descent_text": "Rappel or carefully downclimb the summit block step, then retrace the route down the north ridge and east slope of scree and talus to the lake camp. Plan on roughly three hours from summit back to a camp at the lake.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Class 4 step-across to the summit block with real exposure; a sling and rope are worth carrying",
+    "Loose scree and talus on the east slope",
+    "Lingering snow on Shepherd Pass in early summer",
+    "Little shade, so heat on the exposed slopes"
+   ],
+   "gain_ft": 9885,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6822,
+    "lng": -118.4497,
+    "name": "Mount Jordan",
+    "elevation_ft": 13320
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Genevra",
+  "fill": [
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_genevra_standard_route",
+   "area_id": "ca_mount_genevra",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Mount Genevra is a 13,054-foot summit on the Kings-Kern Divide, on the boundary of Kings Canyon and Sequoia national parks, first climbed by Norman Clyde in 1925. Its easiest route is class 2, so it is mainly a long remote walk and talus scramble rather than technical climbing. The north face drops about 3,000 feet toward Lake Reflection.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 9620,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6833,
+    "lng": -118.4342,
+    "name": "Mount Genevra",
+    "elevation_ft": 13054
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Ericsson",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_ericsson_west_ridge_from_lucys_foot_pass",
+   "area_id": "ca_mount_ericsson",
+   "name": "West Ridge from Lucys Foot Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A multi-day approach to Lucys Foot Pass leads to the west ridge, with exposed, loose terrain near the summit.",
+   "description": "Approach via the Bubbs Creek and East Lake drainage to Lake Reflection and the chute leading to Lucys Foot Pass, then scramble the west ridge to the summit. A multi-day trip with exposed, loose terrain near the top.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.697,
+    "lng": -118.4145,
+    "name": "Mount Ericsson",
+    "elevation_ft": 13583
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Stanford",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_stanford_south_standard_route",
+   "area_id": "ca_mount_stanford_south",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.7039,
+    "lng": -118.3956,
+    "name": "Mount Stanford",
+    "elevation_ft": 13973
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Deerhorn Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_deerhorn_mountain_northeast_buttress",
+   "area_id": "ca_deerhorn_mountain",
+   "name": "Northeast Buttress",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "A remote approach via Kearsarge Pass and Vidette Creek leads to the northeast buttress, then across to the high summit.",
+   "description": "Cross Kearsarge Pass, descend to Bubbs Creek, and head up Vidette Creek cross-country. Climb the northeast buttress to the lower northwest summit and traverse to the high point.",
+   "approach": "Starting at the biggest of the Vidette Lakes, follow a talus ramp to the buttress's toe, where it rises from the Vidette Creek drainage.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.7132,
+    "lng": -118.4103,
+    "name": "Deerhorn Mountain",
+    "elevation_ft": 13281
+   }
+  }
+ }
+]

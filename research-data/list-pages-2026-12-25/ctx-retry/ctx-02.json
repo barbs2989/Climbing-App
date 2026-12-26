@@ -1,0 +1,453 @@
+[
+ {
+  "list": "cascade",
+  "peak": "Mount Jefferson",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "or_mt_jefferson_whitewater_glacier",
+   "area_id": "or_mt_jefferson",
+   "name": "Whitewater Glacier",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "Jefferson's most-climbed line. From a Jefferson Park camp it crosses the moderately crevassed Whitewater Glacier to the southeast ridge, climbs loose scree to the Red Saddle, and crosses a steep snow-and-ice traverse where pickets are usual. The summit pinnacle is a short, exposed fourth-class finish of about 30 ft. Rope and glacier gear are standard.",
+   "description": null,
+   "approach": "From the end of the gravel Whitewater road, hike the Whitewater and Jefferson Park trails to the Pacific Crest Trail and into Jefferson Park, about 4.5 miles. Leave the trail by the moraine and climb to a bench near 7,100 ft where the glacier starts. A wilderness permit is needed from mid-June to mid-October.",
+   "descent_text": "Reverse the route: downclimb or rappel the pinnacle, cross back over the Red Saddle traverse, then descend the scree and the glacier. Rockfall above the traverse increases once the afternoon sun warms the face.",
+   "season": "Jun-Sep",
+   "best_season": "June through September; early summer gives better snow on the Red Saddle traverse, while late summer opens more crevasses on the glacier.",
+   "hazards": [
+    "Crevasses on the Whitewater Glacier, more open as the season advances",
+    "Steep snow and ice traverse below Red Saddle with a severe runout, where parties usually place pickets",
+    "Steep loose boulders and scree on the ridge leading to Red Saddle",
+    "Exposed scrambling near the north ridge and an airy class 4 summit pitch with a small summit"
+   ],
+   "gain_ft": 6500,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Whitewater Trailhead",
+     "type": "Trailhead",
+     "elev": 4100,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Jefferson summit",
+     "type": "Summit"
+    }
+   ],
+   "areas": {
+    "lat": 44.676,
+    "lng": -121.7996,
+    "name": "Mt. Jefferson",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "North Sister",
+  "fill": [
+   "descent",
+   "distance"
+  ],
+  "row": {
+   "id": "or_south_ridge",
+   "area_id": "or_north_sister",
+   "name": "South Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "The straightforward standard line up the peak, which is why it sees the most traffic even though it is not especially safe. It follows the ridge rising from the saddle above the Collier Glacier to the summit pinnacle, where the climbing turns to loose rock.",
+   "description": null,
+   "approach": "From Pole Creek the trail runs through burned forest before an unmarked use-trail junction that is easy to blow past; camps at the moraine lakes near 7,500-8,000 ft shorten the summit day, and water is plentiful in the moraine in August.",
+   "descent_text": null,
+   "season": "Jul-Sep",
+   "best_season": null,
+   "hazards": [
+    "Rockfall on the peak; helmets are considered mandatory on every route",
+    "Loose rock climbing on the summit pinnacle"
+   ],
+   "gain_ft": 5000,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Pole Creek Trailhead",
+     "type": "Trailhead"
+    },
+    {
+     "name": "North Sister summit",
+     "type": "Summit",
+     "elev": 10085
+    }
+   ],
+   "areas": {
+    "lat": 44.16662,
+    "lng": -121.77214,
+    "name": "North Sister",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "Middle Sister",
+  "fill": [
+   "descent",
+   "season"
+  ],
+  "row": {
+   "id": "or_middle_sister_north_ridge_hayden_glacier",
+   "area_id": "or_middle_sister",
+   "name": "North Ridge (Hayden Glacier)",
+   "grade": "Grade II Snow",
+   "discipline": "mountaineering",
+   "overview": "A Grade II snow climb up Middle Sister from the Pole Creek side, about 7 miles one way with roughly 5,000 ft of gain. The line crosses burned forest and snowfields to the foot of the Hayden Glacier, climbs the ridge toward Prouty Point, then traverses west to a saddle beneath the north ridge. The final 900 ft or so follow that ridge, where the rock rib is better defined than the scree beside it. Ice axe and crampons are standard, and many parties camp near treeline.",
+   "description": null,
+   "approach": "From the Pole Creek trailhead, follow the Pole Creek trail through burned forest to a climbers' trail junction just below treeline, which needs a recreation pass for parking and a self-issued permit. Continue up snowfields and rock ridges toward Middle Sister to the foot of the Hayden Glacier. Climb the obvious ridge toward Prouty Point, then traverse west beneath it to a saddle below the north ridge.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep snow slopes of 35 degrees or more on the final ridge, where fixed lines or belays may be needed",
+    "Glacier travel on the Hayden Glacier, needing an ice axe and crampons"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Pole Creek Trailhead",
+     "type": "Trailhead",
+     "elev": 5313,
+     "distMi": 0
+    },
+    {
+     "name": "Middle Sister",
+     "type": "Summit",
+     "elev": 10033,
+     "distMi": 8.2
+    }
+   ],
+   "areas": {
+    "lat": 44.14849,
+    "lng": -121.78406,
+    "name": "Middle Sister",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "Mount Bachelor",
+  "fill": [
+   "hazards"
+  ],
+  "row": {
+   "id": "or_mt_bachelor_trail",
+   "area_id": "or_mt_bachelor",
+   "name": "Mt. Bachelor Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "The summer hiking trail to the top of Mount Bachelor, a volcanic cone in the Cascades near Bend, starting from the West Village base area. It is about 7 miles round trip with roughly 2,700 ft of gain. The path climbs a grassy slope, follows a signed dirt road, then turns up steep switchbacks. Trees thin out near the Sunrise Express lift building and the terrain turns rocky past the summit lift and several false summits. The top has 360-degree views.",
+   "description": null,
+   "approach": "Start at the West Village base and head east along the bottom of the slope to a service road with a signed turnoff for the summit trail; above that the path is clear and keeps mostly off the ski runs.",
+   "descent_text": "Retrace the same trail down. Near the upper Sunrise Express lift the path re-enters the trees and continues steeply to the West Village base area. The loose, rocky upper section is slow underfoot, so take care to stay on the signed path rather than cutting across the ski slopes.",
+   "season": "Jul-Oct",
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 2664,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "West Village Lodge",
+     "type": "Trailhead",
+     "elev": 6416,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Bachelor",
+     "type": "Summit",
+     "elev": 9047,
+     "distMi": 2.6
+    }
+   ],
+   "areas": {
+    "lat": 43.9794,
+    "lng": -121.6885,
+    "name": "Mt. Bachelor",
+    "elevation_ft": 9068
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Mount Skylight",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ny_mount_skylight_via_mount_marcy",
+   "area_id": "ny_mount_skylight",
+   "name": "Via Mount Marcy",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Usually combined with Marcy and Gray, this route follows the Van Hoevenberg Trail over Marcy to Lake Tear of the Clouds.",
+   "description": "Usually climbed with Marcy and Gray; the alternative approach from Upper Works is longer. Path: Van Hoevenberg Trail over Marcy to Lake Tear of the Clouds. Starts at Adirondak Loj / High Peaks Information Center.",
+   "approach": "Start at the Adirondack Loj lot at Heart Lake; a parking fee applies. Follow the Van Hoevenberg Trail to Marcy Dam and on over the top of Mount Marcy, 7.4 miles from the Loj. From Marcy's summit, descend the south side for roughly 0.8 miles to the Four Corners junction, go straight across it, and climb about half a mile to Skylight's summit.",
+   "descent_text": "Go back to Four Corners and either climb back over Marcy and down the Van Hoevenberg Trail, or add Gray Peak and return by Lake Arnold. The Lake Arnold route is currently blocked by a slide that needs a short bushwhack, so the loop is not advised until it is cleared.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Slide debris on the Lake Arnold and Feldspar trail forces a bushwhack and spoils the Gray loop",
+    "Phelps Brook and Marcy Brook crossings on the lower trail",
+    "Steep rock slab and exposed upper slopes on Marcy"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Adirondack Loj",
+     "type": "Trailhead",
+     "elev": 2180,
+     "distMi": 0
+    },
+    {
+     "name": "Marcy Dam",
+     "type": "Junction",
+     "elev": 2366,
+     "distMi": 2.3
+    },
+    {
+     "name": "Mount Marcy",
+     "type": "Junction",
+     "elev": 5344,
+     "distMi": 7.4
+    }
+   ],
+   "areas": {
+    "lat": 44.0994,
+    "lng": -73.9308,
+    "name": "Mount Skylight",
+    "elevation_ft": 4924
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Gray Peak",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ny_gray_peak_via_lake_tear_of_the_clouds",
+   "area_id": "ny_gray_peak",
+   "name": "Via Lake Tear of the Clouds",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Marked trails reach Lake Tear of the Clouds, followed by a faint herd path to the summit.",
+   "description": "Marked trail to Lake Tear of the Clouds, then a faint herd path to the summit. Path: Marcy Dam and Lake Arnold/Feldspar trails to Lake Tear, then herd path. Starts at Adirondak Loj / High Peaks Information Center.",
+   "approach": "Start at the Adirondack Loj lot at Heart Lake; a parking fee applies and the lot fills early in summer. Walk 2.3 miles on the rolling trail to Marcy Dam, then past the register and campsites toward Avalanche Pass. At the Avalanche Camps junction take the left fork toward Lake Arnold, stay left around the lake, and climb steeply to Lake Tear of the Clouds. The faint herd path to Gray leaves from the lake's outlet and goes a little under half a mile to the summit.",
+   "descent_text": "Follow the herd path back to Lake Tear of the Clouds, then return down the marked trail past Lake Arnold and Avalanche Camps to Marcy Dam and the Loj.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "No maintained trail to the summit; the herd path is faint and easy to lose",
+    "A slide on Mount Colden has blocked the Lake Arnold and Feldspar trail, needing a bushwhack around debris",
+    "Wet log bridges and beaver-affected ground in the valley"
+   ],
+   "gain_ft": null,
+   "dist_km": 12.23,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Adirondack Loj",
+     "type": "Trailhead",
+     "elev": 2180,
+     "distMi": 0
+    },
+    {
+     "name": "Marcy Dam",
+     "type": "Junction",
+     "elev": 2366,
+     "distMi": 2.3
+    },
+    {
+     "name": "Avalanche Camp",
+     "type": "Junction",
+     "distMi": 3.4
+    },
+    {
+     "name": "Gray Peak",
+     "type": "Summit",
+     "elev": 4840,
+     "distMi": 7.6
+    }
+   ],
+   "areas": {
+    "lat": 44.1114,
+    "lng": -73.9349,
+    "name": "Gray Peak",
+    "elevation_ft": 4840
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Nippletop",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ny_nipple_top_elk_pass_trail",
+   "area_id": "ny_nipple_top",
+   "name": "Elk Pass Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A steep, sustained loop reaches Nipple Top via Elk Pass and descends over Dial on the Leach Trail.",
+   "description": "Steep, sustained loop over Dial on the way down; reserve parking reservation needed in season. Path: Elk Pass trail from Lake Road, down the Leach Trail. Starts at St. Huberts parking (Adirondack Mountain Reserve).",
+   "approach": "Park at the St. Huberts lot on Route 73 in Keene Valley, opposite the Roaring Brook Falls trailhead, with an Adirondack Mountain Reserve parking reservation in hand; one is needed for every visitor from May 1 to October 31, walkers included. Follow the road about half a mile, turn left onto Lake Road Way to the entrance station and gate, then walk roughly 2.5 miles of dirt road to the foot trail for Elk Pass. The summit lies about 1.7 miles of steep climbing past the beaver ponds.",
+   "descent_text": "The usual way down makes this a loop over Dial. From the summit, return to the junction a tenth of a mile below, then continue about 2.1 miles along the ridge to the top of Dial. From there the Leach Trail drops about 3.8 miles to Lake Road, and the gate and parking lot are a further stretch of dirt road and pavement beyond.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Steep, sustained climbing for the last 1.7 miles, and the descent over Dial is also long and steep",
+    "Long day on a private-land approach: a parking reservation is required May 1 to October 31 and dogs are not allowed",
+    "Winter ascents need snowshoes and traction, and the summit can run 20 F colder than the trailhead"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "AMR parking lot, St. Huberts",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Nippletop",
+     "type": "Summit",
+     "elev": 4620,
+     "distMi": 6.3
+    }
+   ],
+   "areas": {
+    "lat": 44.08851,
+    "lng": -73.81668,
+    "name": "Nipple Top",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Panther Peak",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ny_panther_peak_panther_brook_herd_path",
+   "area_id": "ny_panther_peak",
+   "name": "Panther Brook herd path",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Panther Peak is climbed by the Panther Brook herd path, an unmarked track that leaves the Bradley Pond trail at a cairn. It runs mostly flat past Bradley Pond and steepens, then dips briefly to Panther Brook, which it follows up to the ridge. The summit is a short walk to the right. It is a Class 2 day, often paired with Santanoni, with muddy ground and a swampy stretch near the top.",
+   "description": "Unmarked path leaves the Bradley Pond trail about 4.3 miles in; often combined with Santanoni. Path: Bradley Pond Trail and Panther Brook herd path. Starts at Upper Works, Newcomb.",
+   "approach": "Start at the Santanoni Road trailhead near Upper Works, Newcomb. Walk the gravel road 1.8 miles, then bear sharply right onto the marked foot trail and cross Santanoni Brook on a footbridge. Pass the Santanoni turnoff and continue to a cairn about 4.3 miles from the start that marks the Panther Brook herd path. Follow it past Bradley Pond, up to the ridge junction, and turn right for the final 0.4 mile to the summit.",
+   "descent_text": "Go back down the herd path to the ridge-side brook, past Bradley Pond to the cairn, then follow the marked trail and the gravel road to the trailhead. Parties linking Santanoni can instead go left at the ridge junction toward Times Square and drop down the Santanoni side, though that needs a separate plan for the return.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "No maintained trail beyond the cairn; turnoffs are easy to miss",
+    "Muddy sections and a swamp near the top where logs serve as crossings",
+    "Remote with no reliable cell coverage, and weather changes quickly"
+   ],
+   "gain_ft": null,
+   "dist_km": 9.86,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.0984,
+    "lng": -74.1321,
+    "name": "Panther Peak",
+    "elevation_ft": 4442
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Rocky Peak Ridge",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ny_rocky_peak_ridge_via_giant_mountain",
+   "area_id": "ny_rocky_peak_ridge",
+   "name": "Via Giant Mountain",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Rocky Peak Ridge is most often climbed over its neighbour Giant Mountain. The Roaring Brook trail climbs to the Giant summit area, where a spur trail leaves for the ridge. It is a Class 1 hiking route but steep and strenuous, with ladders, steep rock slabs and exposed ground on the ridge crest, and it makes a long day best suited to experienced hikers.",
+   "description": "Most climbers go over Giant and along the ridge; a longer direct route starts at the East Trail on Route 9. Path: Roaring Brook Trail over Giant, then the ridge trail.",
+   "approach": "Park at the Roaring Brook Falls trailhead on Route 73, about 22 miles east of Lake Placid, across the road from the Adirondack Mountain Reserve lot; parking fills quickly in summer and roadside parking is not allowed. The trail is level for the first tenth of a mile to a spur to the falls, climbs steeply with a wooden ladder near 1.4 miles, reaches the Ridge Trail junction at about 2.5 miles, and continues to the Giant summit. The Rocky Peak Ridge trail splits off about 0.1 mile before the summit.",
+   "descent_text": "Return the way you came along the ridge trail to the Giant junction, then descend the Roaring Brook trail past the ladder and the top of the falls to the parking lot. Take care near the top of the falls, where the rock edge is dangerous when wet.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Steep rock slabs and exposed sections on the ridge with a ladder on the Roaring Brook trail",
+    "Top of Roaring Brook Falls is dangerous, especially when the rock is wet",
+    "Winter ascents need snowshoes and spikes or crampons on the exposed upper ridge"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.1544,
+    "lng": -73.7056,
+    "name": "Rocky Peak Ridge",
+    "elevation_ft": 4420
+   }
+  }
+ },
+ {
+  "list": "adk46",
+  "peak": "Donaldson Mountain",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ny_donaldson_mountain_seward_range_herd_path",
+   "area_id": "ny_donaldson_mountain",
+   "name": "Seward Range herd path",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Donaldson, at 4,140 feet, has no maintained trail. Walkers reach it by taking the unmarked Seward herd path to the ridge and following the crest toward Emmons, with the summit sitting a few steps to the left of the track. It is a rugged day on eroded, steep ground where map and compass skills matter more than the modest Class 2 rating suggests.",
+   "description": "Summit sits just off the ridge path beyond Seward; normally done as part of the range. Path: Blueberry Trail and Seward Range herd path. Starts at Corey's Road parking area.",
+   "approach": "Park in the lot at the end of the gravel stretch of Corey's Road, outside Tupper Lake. Follow the red-marked Blueberry Trail, not the wetter horse track beside it, for roughly 4.7 miles: it passes the Calkins Brook path junction near 1.2 miles, crosses a big brook around 3.5 miles, and goes by the Blueberry lean-to near 4.5 miles. Turn right onto the Ward Brook Truck Trail, cross the next brook, and look for the cairn that starts the Seward herd path.",
+   "descent_text": "From the summit area, step back along the ridge path for about a fifth of a mile, then turn left onto the unmarked Calkins Brook herd path. It runs about 2.5 miles with steep pitches and stream crossings before meeting the marked trail, which leads back to the parking lot. Walking out the way you came in is the alternative.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "No official trail on the peak: map and compass navigation is needed on the herd paths",
+    "The ridge is very muddy in places and has blowdown across the path",
+    "Steep, eroded ground on the Seward approach, with rocky sections that can ice over in winter"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.1539,
+    "lng": -74.211,
+    "name": "Donaldson Mountain",
+    "elevation_ft": 4140
+   }
+  }
+ }
+]

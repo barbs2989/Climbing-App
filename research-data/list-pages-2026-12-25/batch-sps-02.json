@@ -1,0 +1,107 @@
+{
+  "ca_coyote_peaks_via_coyote_pass_and_the_saddle": {
+    "area": "ca_coyote_peaks",
+    "set": {
+      "approach": "Begin at the Mineral King trailhead at the end of Mineral King Road and follow the Farewell Gap trail up to the gap. Keep south on the trail, past the creek crossings, to Coyote Pass; the distance makes this an overnight outing for most. Beyond the pass, head for the peaks, going left around the west summit to reach the notch between the two tops, where the boulder scramble starts.",
+      "descent_text": "Scramble back down the boulders to the notch between the summits, pass around the west top to pick up the way in, and return over Coyote Pass and Farewell Gap to Mineral King. Tread and signs are unreliable near the pass, so note the key turns on the way out.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Faint tread with fallen logs and confusing junctions on the way to Coyote Pass",
+        "Thick whitethorn and ceanothus brush where the trail is lost",
+        "Long dry stretches; fill water at the creeks before the pass",
+        "Deep snow can cover the trail and saddle below the summits"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": [
+        "https://climber.org/reports/1997/240.html",
+        "https://valhikes.blogspot.com/2015/07/coyote-pass.html",
+        "https://www.nps.gov/seki/planyourvisit/road-information.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Season is the Mineral King Road window (late May to last Wednesday of October); late May rounded to Jun. Gain and distance skipped: the only summit figures for this line were on SummitPost; the other figures start at Lewis Camp or stop before the pass."
+    }
+  },
+  "ca_vandever_mountain_south_slope_from_farewell_gap": {
+    "area": "ca_vandever_mountain",
+    "set": { "season": "Jun-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.nps.gov/seki/planyourvisit/road-information.htm", "https://www.nps.gov/thingstodo/mineral-king-trails.htm"],
+      "confidence": "medium",
+      "notes": "Trailhead road window: late May to end of October."
+    }
+  },
+  "ca_variation_to_the_great_chimney": {
+    "area": "ca_florence_peak",
+    "set": { "season": "Jun-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "medium",
+      "notes": "Season is the trailhead road window. Gain skipped: only about 4,000 ft to the base of the route is published; the other totals are for the Franklin Pass ridge."
+    }
+  },
+  "ca_northwest_ridge_7": {
+    "area": "ca_sawtooth_peak",
+    "set": { "season": "Jun-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "medium",
+      "notes": "Season is the trailhead road window. Gain skipped: no opened page states a figure for this peak alone (the 6,500 ft figure includes Needham)."
+    }
+  },
+  "ca_needham_mountain_standard_route": {
+    "area": "ca_needham_mountain",
+    "set": { "season": "Jun-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.nps.gov/seki/planyourvisit/road-information.htm"],
+      "confidence": "medium",
+      "notes": "Season is the Mineral King Road window."
+    }
+  },
+  "ca_north_maggie_mountain_saddle_route_from_long_meadow": {
+    "area": "ca_north_maggie_mountain",
+    "set": { "season": "May-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://rvshare.com/state-parks/california/mountain-home-demonstration-state-forest"],
+      "confidence": "low",
+      "notes": "Window is the state forest campground season at the Shake Camp trailhead, snow permitting. Gain and distance skipped: the one figure (11.1 mi loop, 5,700 ft) goes over Point 10,113, not the row's saddle line."
+    }
+  },
+  "ca_moses_mountain_standard_route": {
+    "area": "ca_moses_mountain",
+    "set": { "season": "May-Oct" },
+    "ledger": [],
+    "review": {
+      "sources": ["https://rvshare.com/state-parks/california/mountain-home-demonstration-state-forest", "https://climber.org/reports/2000/643.html"],
+      "confidence": "low",
+      "notes": "Window is the state forest campground season at Shake Camp; a late April visit found the gate locked and snow on the road. Distance skipped: no page gives a trailhead-to-summit figure from Shake Camp."
+    }
+  },
+  "ca_homers_nose_standard_route": {
+    "area": "ca_homers_nose",
+    "set": { "gain_ft": 6500 },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 6500,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://totallyunqualified.com/2019/03/homers-nose/", "retrieved_at": "2026-12-25", "fact": "GPS gain 6,500 ft for Homers Nose alone (map caption on the same page says 7,306 ft)" },
+          { "url": "https://thehikingviking.tumblr.com/HomersNose", "retrieved_at": "2026-12-25", "fact": "about 6,000 ft climbed; trailhead 3,640 ft, summit 9,023 ft" }
+        ]
+      }
+    ],
+    "review": {
+      "sources": ["https://totallyunqualified.com/2019/03/homers-nose/", "https://thehikingviking.tumblr.com/HomersNose"],
+      "confidence": "low",
+      "notes": "Single outing GPS total; net rise is 5,383 ft. Season skipped: only trip dates, and the summit slopes can hold snow in late May."
+    }
+  }
+}

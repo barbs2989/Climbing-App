@@ -1,0 +1,121 @@
+{
+ "ca_mount_barnard_standard_route": {
+  "area": "ca_mount_barnard",
+  "set": {
+   "overview": "Barnard is a 13,990-foot summit on the Sierra crest, a couple of miles southwest of Mount Williamson. The usual way up is from George Creek on the east: a brushy, trailless canyon leads to a high basin shared with Trojan Peak, and the east face finishes as a class 2 talus scramble. The effort lies in the approach and the altitude more than in any one move.",
+   "approach": "Leave US 395 near Manzanar and follow dirt roads about 8 miles west to the George Creek trailhead; the last stretch is rough and wants high clearance and four-wheel drive. There is no maintained trail. Follow faint use paths up the canyon, crossing the creek several times through heavy brush. Camp sites are found from about 9,000 to 11,000 feet. Higher up, take the north fork and climb a long couloir into the basin between Barnard and Trojan, then head west to Barnard's east face.",
+   "descent_text": "Come down the east face talus to the basin, then descend the couloir toward camp; where the snow is soft, the sandy gravel along its north side is an option. Below, retrace the creek route, taking care to find the same crossings, since the faint paths are easy to lose on the way out.",
+   "hazards": [
+    "Thick brush and no maintained trail in George Creek make route-finding hard, especially on the way down",
+    "Several creek crossings, some on narrow or broken logs, harder in high water",
+    "Steep snow in the upper couloir can call for crampons and an axe, and softens by late morning",
+    "Sandy, loose footing and talus that shifts underfoot",
+    "The ridge toward Trojan Peak has third-class and harder steps"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": ["https://climber.org/reports/2007/1577.html","https://www.climber.org/reports/2006/1475.html","https://www.snwburd.com/bob/trip_reports/barnard_1.html","https://backcountrysights.com/trojan-barnard-via-george-creek/","https://hikingwithtj.com/mount-barnard-and-trojan-peak-10-16-2021-10-17-2021/","https://mtnmouse.com/california/snc38_george_creek_mt_barnard.html","https://www.snwburd.com/bob/trip_reports/barnard_east_1.html","https://sierrapeaks.org/archives/sps00108.htm","https://www.scaruffi.com/travel/barnard.html"],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: published George Creek figures cover Barnard plus Trojan together. Season skipped: no page fixes months (old bighorn closure lifted 2010)."
+  }
+ },
+ "ca_trojan_peak_standard_route": {
+  "area": "ca_trojan_peak",
+  "set": {
+   "overview": "Trojan is a 13,950-foot peak just east of the Sierra crest, about five miles north of Mount Whitney and close beside Mount Barnard. The standard way is from George Creek: a trailless, brushy canyon climbs to a high basin, and the southern slopes of rubble, sand and boulders lead to the top at class 2. It is tiring rather than technical.",
+   "approach": "Leave US 395 near Manzanar and follow dirt roads about 8 miles west to the George Creek trailhead; the final stretch is rough and needs high clearance and four-wheel drive. No maintained trail goes up the canyon, only faint use paths, with several creek crossings and dense brush. Camp sites lie from about 9,000 to 11,000 feet. Above, follow the north fork and a long couloir into the basin between Trojan and Barnard, and climb the south side of Trojan from there.",
+   "descent_text": "Descend the southern slopes back into the basin, then go down the couloir and retrace George Creek to the trailhead. Sandy slopes and snow can make the upper part quick, but the canyon below takes time: stay alert for the creek crossings and the faint path, which is easy to lose.",
+   "hazards": [
+    "Dense brush, downfall and no maintained trail in lower George Creek",
+    "Several creek crossings, some on fallen logs, worse in high water",
+    "Steep snow in the couloir and on the upper slopes into spring, with cornices on the southeast ridge",
+    "Loose rubble and deep sand on the summit slopes",
+    "The direct ridge to Mount Barnard has steps far harder than class 2"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": ["https://climber.org/reports/2007/1577.html","https://www.climber.org/reports/2006/1475.html","https://www.snwburd.com/bob/trip_reports/barnard_1.html","https://backcountrysights.com/trojan-barnard-via-george-creek/","https://hikingwithtj.com/mount-barnard-and-trojan-peak-10-16-2021-10-17-2021/","https://mtnmouse.com/california/snb38_george_creek_trojan_peak.html","https://www.snwburd.com/bob/trip_reports/barnard_east_1.html","https://sierrapeaks.org/archives/sps00108.htm","https://www.scaruffi.com/travel/barnard.html"],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: no trailhead-to-Trojan-only figure. Season skipped."
+  }
+ },
+ "ca_atop_the_northwest_ridge": {
+  "area": "ca_mt_tyndall",
+  "set": { "season": "Jul-Oct" },
+  "ledger": [],
+  "review": {
+   "sources": ["https://www.hikingproject.com/trail/7116808/shepherd-pass-out-and-back"],
+   "confidence": "medium",
+   "notes": "Season is for the Shepherd Pass trail. Gain skipped: published totals are round trip or include the walk back to camp, or are for the North Rib."
+  }
+ },
+ "ca_alta_peak_alta_trail": {
+  "area": "ca_alta_peak",
+  "set": { "season": "Jul-Oct" },
+  "ledger": [],
+  "review": {
+   "sources": ["https://adventureplanningqueen.com/alta-peak-trail/"],
+   "confidence": "medium",
+   "notes": "Page: opens late June to early July; usually snow-free until mid-October."
+  }
+ },
+ "ca_mount_silliman_south_slope_from_silliman_lake": {
+  "area": "ca_mount_silliman",
+  "set": { "gain_ft": 4800 },
+  "ledger": [
+   { "field": "gain_ft", "value": 4800, "method": "single-source", "level": "unconfirmed",
+     "evidence": [
+      { "url": "https://ironhiker.blogspot.com/2022/09/mount-silliman.html", "retrieved_at": "2026-12-25", "fact": "4,866 ft gain, round trip total, via Silliman Lake" },
+      { "url": "https://totallyunqualified.com/2019/04/mt-silliman/", "retrieved_at": "2026-12-25", "fact": "about 4,800 ft, winter trip, same creek and lake" }
+     ] }
+  ],
+  "review": {
+   "sources": ["https://ironhiker.blogspot.com/2022/09/mount-silliman.html","https://totallyunqualified.com/2019/04/mt-silliman/","https://www.theoutbound.com/yosemite/backpacking/backpack-to-mount-silliman-sequoia-np"],
+   "confidence": "low",
+   "notes": "Both figures are whole-outing totals, so trailhead-to-summit may be a few hundred feet less (net is about 4,470; another page gives 4,449 by Silliman Pass, a different line). Marked unconfirmed for that reason; drop if the lead wants one-way only."
+  }
+ },
+ "ca_mount_eisen_southeast_ridge_from_black_rock_pass": {
+  "area": "ca_mount_eisen",
+  "set": { "season": "Jun-Oct" },
+  "ledger": [],
+  "review": {
+   "sources": ["https://www.nps.gov/seki/planyourvisit/mineral-king.htm"],
+   "confidence": "medium",
+   "notes": "Window is the Mineral King road season (late May through October); high passes can hold snow and ice early. Gain skipped: only a whole-day backpack total (6,650)."
+  }
+ },
+ "ca_lippincott_mountain_standard_route": {
+  "area": "ca_lippincott_mountain",
+  "set": { "season": "Jun-Oct" },
+  "ledger": [],
+  "review": {
+   "sources": ["https://www.nps.gov/seki/planyourvisit/mineral-king.htm"],
+   "confidence": "medium",
+   "notes": "Mineral King road season. Stored gain_ft 8405 looks high; worth a check (not in fill)."
+  }
+ },
+ "ca_dancing_deer_direct": {
+  "area": "ca_eagle_scout_peak",
+  "set": {
+   "overview": "Dancing Deer Direct climbs the shady north face of Eagle Scout Peak, above Precipice Lake on the Great Western Divide. It starts in the gully just right of the prominent north rib and works up and to the right for about six pitches of 5.6 and 5.7, meeting the crest roughly 100 feet left of the summit block. The setting is remote, and snow often lies at the foot of the wall.",
+   "approach": "From Crescent Meadow, follow the High Sierra Trail past Bearpaw Meadow, about 11 miles, to Hamilton Lake at roughly 14 miles. Continue up the trail to Precipice Lake below the north face, a usual camp. From the lake, climb to the foot of the face and the gully right of the north rib; a snowfield often has to be crossed to get there.",
+   "descent_text": "Come down the gentle class 2 east side toward the Big Arroyo, then swing back around to Kaweah Gap and pick up the High Sierra Trail. Follow it past Precipice Lake and Hamilton Lake to Crescent Meadow. Snow can linger on the upper slopes and soften by midday.",
+   "season": "Jul-Aug",
+   "hazards": [
+    "Lingering snowfield at the base of the north face",
+    "Hard snow on the High Sierra Trail above Hamilton Lake early in the season, with a serious runout",
+    "Swift, difficult crossing of Hamilton Creek during snowmelt",
+    "Airy summit block with steep drops on three sides"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": ["https://www.mountainproject.com/area/111766528/eagle-scout-peak","https://en.wikipedia.org/wiki/Eagle_Scout_Peak","https://pantilat.wordpress.com/2015/11/12/mount-stewart-eagle-scout-peak/","https://www.snwburd.com/bob/trip_reports/eagle_scout_1.html","https://www.occhat.org/copy-of-eagle-scout-peak-back-to-oz-1"],
+   "confidence": "medium",
+   "notes": "Season from a page planning mid-July through August for this peak. Gain skipped: published figures are for the Kaweah Gap walk-up. Pitch line kept from the stored overview."
+  }
+ }
+}

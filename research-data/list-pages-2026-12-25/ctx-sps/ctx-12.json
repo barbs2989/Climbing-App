@@ -1,0 +1,369 @@
+[
+ {
+  "list": "sps",
+  "peak": "Mount Prater",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_prater_standard_route",
+   "area_id": "ca_mount_prater",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0367,
+    "lng": -118.4347,
+    "name": "Mount Prater",
+    "elevation_ft": 13471
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Bolton Brown",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_bolton_brown_standard_route",
+   "area_id": "ca_mount_bolton_brown",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Class 2 scrambling leads to a Class 3 summit block.",
+   "description": "Class 2 to the summit block, which is Class 3.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0462,
+    "lng": -118.4407,
+    "name": "Mount Bolton Brown",
+    "elevation_ft": 13491
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Birch Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_birch_mountain_standard_route",
+   "area_id": "ca_birch_mountain",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The southwest slopes are reached from Birch Lake and go at class 2-3, with a short wall near 12,000 feet as the main difficulty. The western and southern sides of the mountain are class 2 in general.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0626,
+    "lng": -118.4189,
+    "name": "Birch Mountain",
+    "elevation_ft": 13602
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "The Thumb",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_the_thumb_southeast_slope_from_birch_lake",
+   "area_id": "ca_the_thumb",
+   "name": "Southeast Slope from Birch Lake",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "From Birch Lake, climb a steep ramp and continue over talus and snow; the ramp can hold snow into summer.",
+   "description": "Follow the Birch Creek trail to Birch Lake, climb the steep ramp west of the lake to the crest, then ascend talus and snow to the summit. The ramp holds snow into summer and may need crampons.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Some loose class 3 moves on the ramp that bypasses the small cliff."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0713,
+    "lng": -118.4459,
+    "name": "The Thumb",
+    "elevation_ft": 13356
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Disappointment Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_disappointment_peak_standard_route",
+   "area_id": "ca_disappointment_peak",
+   "name": "Standard route",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 6315,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0679,
+    "lng": -118.4675,
+    "name": "Disappointment Peak",
+    "elevation_ft": 13917
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Norman Clyde Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_northeast_ridge",
+   "area_id": "ca_norman_clyde_peak",
+   "name": "North-Northeast Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "From Finger Lake, walk up the canyon toward Norman Clyde Peak. Before the glacier, take slabs on the right to reach the crest of the NNE ridge that descends a long way from the summit. A separate undertaking graded IV 5.9, named Firebird Ridge, takes the ridge itself. Once the ridge turns steeper, step onto the north face and follow the easiest line, staying 50 to 200 feet off the main ridge on the right, until the summit ridge crest, then scramble to the top. Descend the same way.",
+   "description": null,
+   "approach": "Starting at Finger Lake, grind up loose scree and talus heading west onto the north-south ridge that runs off Peak 12,640+. Follow that ridge south to where it steepens, then step onto the north face and zigzag up ledges 50 to 200 ft right of the route's ridge toward black, water-streaked slabs.",
+   "descent_text": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The lower north face has a lot of loose rock.",
+    "Crossing the Norman Clyde Glacier on the alternate approach may need an ice axe and crampons."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13920,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0749,
+    "lng": -118.4729,
+    "name": "Norman Clyde Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Palisade Crest",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_palisade_crest_northwest_ridge",
+   "area_id": "ca_palisade_crest",
+   "name": "Northwest Ridge",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "From Elinore Lake, climb to the crest notch and follow the ridge to the high pinnacle; a steep Class 4 ramp is the key obstacle.",
+   "description": "Take the South Fork Big Pine Creek trail to Elinore Lake, climb to the crest at the notch, and follow the ridge to the high pinnacle. A steep class 4 ramp is the key obstacle.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0781,
+    "lng": -118.4866,
+    "name": "Palisade Crest",
+    "elevation_ft": 13553
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Observation Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_observation_peak_standard_route",
+   "area_id": "ca_observation_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "An easy walk-up on the peak's south slopes, reached from either the Dumbbell Lakes or Cataract Creek Pass. The summit looks across to the Palisades.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0231,
+    "lng": -118.5238,
+    "name": "Observation Peak",
+    "elevation_ft": 12362
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Giraud Peak",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_giraud_peak_standard_route",
+   "area_id": "ca_giraud_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "The usual line goes up the southeast slope, which is easy walking-grade scrambling. It is reached from Dusy Basin by climbing a gully to the east ridge, then dropping slightly toward a small lake before the final slope.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0774,
+    "lng": -118.5646,
+    "name": "Giraud Peak",
+    "elevation_ft": 12608
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Devil's Crag #1",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_devils_crag_1_standard_route",
+   "area_id": "ca_devils_crag_1",
+   "name": "Standard route",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 6410,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0381,
+    "lng": -118.6125,
+    "name": "Devil's Crag #1",
+    "elevation_ft": 12400
+   }
+  }
+ }
+]

@@ -1,0 +1,764 @@
+{
+ "co_sunshine_peak_via_redcloud_peak": {
+  "area": "co_sunshine_peak",
+  "set": {
+   "gain_ft": 4240
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4240,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://trails.colorado.gov/routes/164846",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sunshine via Redcloud: 5.8 mi, 4,240 ft"
+     },
+     {
+      "url": "https://followtiffsjourney.com/redcloud-peak-sunshine-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "summed from segment elevations, about 4,100 ft to Sunshine (support only, derived)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trails.colorado.gov/routes/164846",
+    "https://followtiffsjourney.com/redcloud-peak-sunshine-peak/",
+    "https://www.14ers.com/route.php?route=suns2"
+   ],
+   "confidence": "medium",
+   "notes": "14ers lists 4,800 ft round trip, which includes the regain over Redcloud. The state trails page names two different trailheads (Silver Creek in text, Burrows Park in its timeline); its 5.8 mi matches the row's distance."
+  }
+ },
+ "or_south_ridge": {
+  "area": "or_north_sister",
+  "set": {
+   "descent_text": "Go down largely the way you came up. From the summit pinnacle, rappel or downclimb the Bowling Alley gully, then recross the exposed traverse on the west side of the ridge, which some parties protect with a fixed rope. Work back past the gendarmes along the ridge, drop off it to your approach line, and hike out from camp to the Pole Creek trailhead."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "http://mikessummits.blogspot.com/2008/08/north-sister-august-16-17-2008.html"
+   ],
+   "confidence": "medium",
+   "notes": "Descent comes from one outing that reached the South Ridge by the southeast spur; the upper ridge, traverse and Bowling Alley are shared with the row's line. Rope lengths left out. Distance skipped: no opened page gives a Pole Creek to summit figure for this line."
+  }
+ },
+ "or_middle_sister_north_ridge_hayden_glacier": {
+  "area": "or_middle_sister",
+  "set": {
+   "descent_text": "Reverse the climb: come down the steep snow of the north ridge to the saddle, pass back under Prouty Point, and descend the Hayden Glacier with axe and crampons, watching for crevasses. From the foot of the glacier, return to camp and follow the climbers' route back to the Pole Creek trail and trailhead."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://timberlinemtguides.com/trip/north-ridge-of-middle-sister/",
+    "https://www.splitboardoregon.com/2012/07/30/hayden-glacier/",
+    "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a guide company's trip page for this route offers dates in June, July and August; a ski-mountaineering blog post says the best snow on the Hayden is May and June. Descent: the guide itinerary returns to camp from the summit and hikes out, and the blog descends the north ridge and Hayden."
+  }
+ },
+ "or_mt_bachelor_trail": {
+  "area": "or_mt_bachelor",
+  "set": {
+   "hazards": [
+    "Snowfields can linger for weeks after the ski season and hide the path partway up, so watch for cairns",
+    "Loose talus and scree on the upper mountain on both sides of the path",
+    "The summit can be bitterly cold and very windy even when the base is mild"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://socalhiker.net/hiking-mount-bachelor/"
+   ],
+   "confidence": "medium",
+   "notes": "The page describes the Sunrise side of the same peak's summit trail for the lower part; the upper talus, snow and summit wind apply to the West Village start too."
+  }
+ },
+ "ny_nipple_top_elk_pass_trail": {
+  "area": "ny_nipple_top",
+  "set": {
+   "gain_ft": 3550
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3550,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://adk.org/hiking-adirondack-46-high-peaks/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Nippletop out and back via Elk Pass: 6.45 mi one way, 3,550 ft elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://adk.org/hiking-adirondack-46-high-peaks/"
+   ],
+   "confidence": "medium",
+   "notes": "Table is for the out-and-back via Elk Pass and does not label the gain as ascent to the summit or for the whole outing. The row's text describes a loop descending over Dial; this figure is for the Elk Pass way up only."
+  }
+ },
+ "ny_cascade_mountain_slide": {
+  "area": "ny_cascade_mountain",
+  "set": {
+   "descent_text": "Leave the slide alone on the way down and take the marked Cascade Mountain hiking trail, about 2.4 miles from the summit to Route 73. The first stretch off the top is steep, open rock marked with yellow blazes and cairns, and can be icy and very windy. At the road, walk roughly three quarters of a mile back to the Cascade Lakes lot."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://saratogaskier.blogspot.com/2015/10/cascade-mountain-lucky-7-slide-10262015.html",
+    "https://www.lakeplacid.com/hiking/cascade-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Road walk distance comes from a party that climbed a neighboring slide from the same day-use area and came down the hiking trail. One other write-up of this slide shows a party downclimbing the slide instead. A rebuilt Cascade trail with a moved trailhead has been planned; check it has not opened."
+  }
+ },
+ "ny_couchsachraga_peak_via_santanoni_ridge": {
+  "area": "ny_couchsachraga_peak",
+  "set": {
+   "dist_km": 12.07
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.07,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.adirondackhub.com/hiking/the-santanoni-range",
+      "retrieved_at": "2026-12-25",
+      "fact": "Couchsachraga reached at about 7.5 miles from the trailhead"
+     },
+     {
+      "url": "https://adirondack.net/business/couchsachraga-peak-11124",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 15 miles round trip from Upper Works (7.5 one way)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.adirondackhub.com/hiking/the-santanoni-range",
+    "https://adirondack.net/business/couchsachraga-peak-11124",
+    "https://newcombny.gov/santanoni-range"
+   ],
+   "confidence": "medium",
+   "notes": "Season: fixed by the town of Newcomb's land page for the Santanoni Range, which says the trail is best used from April to October. It covers the range, not this summit alone; spring mud season runs into mid-June, so the lead may prefer to hold it. Gain skipped: only three-peak totals or an ambiguous 3,140 ft."
+  }
+ },
+ "ak_mount_saint_elias_abruzzi_ridge": {
+  "area": "ak_mount_saint_elias",
+  "set": {
+   "approach": "The 1897 party came overland from the coast, crossing the Malaspina Glacier and working through the glacier system to the Newton Glacier, which leads up to Russell Col at about 12,300 feet where the ridge begins. The trek to the Newton was about 50 air miles. Glacier flights can shorten it today, but bad weather may stall them for days, so carry spare food and fuel. The glaciers have changed greatly since the first ascent.",
+   "descent_text": "Come down the way you went up: follow the ridge back to Russell Col, about 5,700 feet below the summit, then descend the Newton Glacier. Allow for a night out, since a 1964 summit pair coming down in cold and exhaustion had to shelter in the snow near the col and did not reach it until the next day."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://americanalpineclub.org/publications/aaj/all-japan-mt-st-elias-expedition-1964/",
+    "https://mountainfieldguide.com/mount-saint-elias/",
+    "https://americanalpineclub.org/publications/aaj/reminiscences-of-mt-st-elias/"
+   ],
+   "confidence": "medium",
+   "notes": "Same line: the row is the 1897 route. The descent's 1964 example is a party that joined this ridge at Russell Col from Mount Newton. No page opened describes a modern landing for the Newton Glacier, and none gives gain or distance for this line, so both are skipped."
+  }
+ },
+ "co_grizzly_peak_grizzly_couloir": {
+  "area": "co_grizzly_peak",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.exploringtherockies.com/2011/06/26/closing-out-ski-season-on-grizzly/",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft climbed by the couloir from Grizzly Reservoir trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.exploringtherockies.com/2011/06/26/closing-out-ski-season-on-grizzly/"
+   ],
+   "confidence": "medium",
+   "notes": "Fits summit 13,988 less trailhead 10,560 (3,428 ft). Search results for two other outings quote about 4,000 ft (one with a Garfield traverse); those pages were not opened."
+  }
+ },
+ "co_pacific_peak_east_slopes": {
+  "area": "co_pacific_peak",
+  "set": {
+   "approach": "Drive about 2 miles south of Breckenridge on Highway 9 and turn onto Spruce Creek Road to the lower trailhead at 10,400 feet; high-clearance vehicles can continue to an upper trailhead near 11,100 feet. Take the trail past Lower Mohawk Lake and Mohawk Lake into the basin below Pacific, Father Dyer and Crystal Peaks. A faint path reaches a small lake at 12,391 feet. Pass it, turn left and head for the large gully to the southwest, where the climbing begins.",
+   "descent_text": "From the summit, go down the ridge to the east until you reach a low point in the ridgeline, then drop back into the Mohawk Lakes valley you came up and follow the trail out past the lakes to Spruce Creek. The steep, rocky section beside Continental Falls is slow going on the way down.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Loose rock and high rockfall danger in the upper gully when it is dry",
+    "Snow in the gully, about 40 degrees at its steepest, calls for an ice axe and crampons",
+    "Some loose rock along the final ridge crest",
+    "Afternoon thunderstorms often build over the peak in July and August"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=paci1&type=13ers",
+    "https://www.mountainproject.com/area/105745921/pacific-peak",
+    "https://www.coloradounited.com/trails/mohawk-lakes"
+   ],
+   "confidence": "medium",
+   "notes": "Season: fixed by a trail guide page for Mohawk Lakes (this route's approach), which gives July through September as the best hiking and a road closure from late November to about May 20. It is for the approach trail, not the summit. Descent: the east-ridge return is described on the peak's Mountain Project area page, written for the north face; the East Slopes page gives no descent. The route page puts the summit at 13,965 ft, the row at 13,950."
+  }
+ },
+ "co_casco_peak_north_ridge": {
+  "area": "co_casco_peak",
+  "set": {
+   "season": "Jun-Nov"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/french-frasco-and-casco",
+    "https://www.climb13ers.com/colorado-13ers/casco-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Season: the Colorado Mountain Club page for the French, Frasco and Casco outing gives June through November. Gain skipped: the only figures (4,600 and 4,555 ft) are for the three-peak outing over French and Frasco."
+  }
+ },
+ "co_cronin_peak_north_ridge": {
+  "area": "co_cronin_peak",
+  "set": {
+   "gain_ft": 4500,
+   "dist_km": 9.46
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Ridge: 4,500 ft total gain, 11.75 miles round trip"
+     },
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,000 ft from the upper start plus about 1,420 ft when walking from the lower trailhead, about 4,420 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.46,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.75 miles round trip; 5.9 one way"
+     },
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.6 miles round trip plus 6 miles when walking from the lower trailhead; 6.3 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/cronin-peak",
+    "https://www.climb13ers.com/colorado-13ers/cronin-peak_north-ridge",
+    "https://www.14ers.com/peaks/10700/tripreport.php?trip=23365"
+   ],
+   "confidence": "medium",
+   "notes": "Figures are from the lower Baldwin Creek trailhead (road walked), matching the row's lower trailhead. The 14ers report does not state its start; its totals agree with the walk-from-below figure. Gain is the published total. Season: the Colorado Mountain Club peak page (main line ESE ridge, north ridge listed as a variation) gives July through November."
+  }
+ },
+ "co_dyer_mountain_southeast_slopes": {
+  "area": "co_dyer_mountain",
+  "set": {
+   "gain_ft": 1775
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1775,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=201208150940453&type=13ers",
+      "retrieved_at": "2026-12-25",
+      "fact": "Southeast Slopes from 12,100 ft in Iowa Gulch: 1,775 ft gain, 3 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=201208150940453&type=13ers",
+    "https://www.cmc.org/education-adventure/trips/routes-places/dyer-mountain-west-ridge-route"
+   ],
+   "confidence": "medium",
+   "notes": "Season: the Colorado Mountain Club page for this peak's West Ridge (a harder line, not this one) gives July, August and September. Gain is from the 12,100 ft road block parking."
+  }
+ },
+ "co_california_peak_south_ridge": {
+  "area": "co_california_peak",
+  "set": {
+   "overview": "California Peak's south ridge is a Class 2+ talus climb in the Sangre de Cristo Range, started from the Lily Lake side. The line goes over Point 13,577 and a smaller bump before the final crest to the 13,849-foot summit. Loose rock on the slope above the lake is the hardest part, and the upper ridge has a drop on its right side.",
+   "approach": "From Colorado 69 at Gardner, take the Mosca Pass road and forest road 580 up the Huerfano valley to the Lily Lake trailhead; the last couple of miles are rough and suit a high-clearance 4WD. Follow the trail to Lily Lake at about 12,320 feet. Hop talus roughly 1,100 feet above the lake to the ridge southeast of Point 13,577, climb its loose south slope to the top, drop north to a saddle near 13,240 feet, cross the 13,479-foot bump and follow the south ridge to the summit. It is about 4 miles.",
+   "descent_text": "Reverse the ridge back over the bump and Point 13,577, then go down to Lily Lake and follow the trail to the trailhead. Above the lake, keep south of the ridge crest where cliffs sit lower on the crest itself, and move carefully on the loose talus and scree.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Loose rock on the south slope of Point 13,577 that can slide in a chain",
+    "Tiring talus and boulder fields above Lily Lake, worst in the first 300 feet",
+    "A drop on the right side of the upper south ridge",
+    "Cliffs low on the crest above Lily Lake on the way down"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/php14ers/tripreport.php?trip=18983",
+    "https://www.14ers.com/php14ers/peakstatus_peak.php?peakparm=10612",
+    "https://stavislost.com/hikes/trail/california-peak-and-lilly-lake-13ers-loop/",
+    "https://www.climb13ers.com/colorado-13ers/california-peak",
+    "https://cmc.org/education-adventure/trips/routes-places/sangre-de-cristo-wilderness-area-lily-lake-trailhead"
+   ],
+   "confidence": "medium",
+   "notes": "Season: the Colorado Mountain Club Lily Lake trailhead page lists June through October. The ascent line is from one trip report titled South Ridge from Lily Lake (it came down a different way; the descent text reverses the ascent, with the crest caution from a loop write-up that went down that slope). The old row text says grassy and talus; the pages for the south side describe talus, so grass was left out. The climb13ers driving notes mention a past landslide on the access road; worth a check."
+  }
+ },
+ "co_niagara_peak_northeast_ridge": {
+  "area": "co_niagara_peak",
+  "set": {
+   "descent_text": "Head back along the ridge from the summit to the saddle below Jones Mountain, near 13,240 ft, keeping off the southeast ridge. Turn down into the basin on the faint path there. It gets hard to follow around 12,140 ft; bear west across the creek to meet the road, then walk it about half a mile to the vehicle."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://debravanwinegarden.blogspot.com/2016/08/american-peak-13806-jones-mountain.html",
+    "https://www.climb13ers.com/colorado-13ers/niagara-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Descent below the saddle comes from one outing write-up. Gain and distance skipped: the only trailhead figures cover the American, Jones and Niagara sequence together. Season skipped: no page fixes months (trip report dates only)."
+  }
+ },
+ "id_leatherman_peak_north_face_and_northeast_ridge": {
+  "area": "id_leatherman_peak",
+  "set": {
+   "dist_km": 6.2
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://hikingwithpar.com/2024/09/20/leatherman-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "12.4 km out and back on the north side gully and northeast ridge; halved to 6.2 km one way"
+     },
+     {
+      "url": "https://www.idahosummits.com/leatherman/leatherman.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 miles for the outing by the north gully; halved to 4 miles (6.44 km) one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hikingwithpar.com/2024/09/20/leatherman-peak/",
+    "https://www.idahosummits.com/leatherman/leatherman.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Both pages describe the gully between Peak 11909 and Leatherman, matching the row's line. The second page does not say its 8 miles is round trip; read as round trip, which also matches the row's approach."
+  }
+ },
+ "id_lost_river_peak_super_gully": {
+  "area": "id_lost_river_peak",
+  "set": {
+   "dist_km": 3.62
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 3.62,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://idahotwelvers.com/pages/lost-river-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 miles round trip by the Super Gully; halved to 2.25 miles one way"
+     },
+     {
+      "url": "https://www.jamesjusthiking.com/2003-trip-reports/lost-river-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "5.0 miles by the Super Gully; halved to 2.5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://idahotwelvers.com/pages/lost-river-peak",
+    "https://www.jamesjusthiking.com/2003-trip-reports/lost-river-peak"
+   ],
+   "confidence": "medium",
+   "notes": "The two figures sit right at the 10% tolerance (2.25 vs 2.5 miles one way)."
+  }
+ },
+ "id_donaldson_peak_jones_creek_route": {
+  "area": "id_donaldson_peak",
+  "set": {
+   "descent_text": "Go back along the summit ridge toward the Church saddle, then work down the headwall by its chutes and ledges to the tarn near 10,800 ft. This stretch is loose, so spread out and avoid knocking rock onto anyone below. Descend the scree to the lower saddle and follow Jones Creek out, allowing plenty of time for the rough creek bed."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "http://thegranolachronicles.blogspot.com/2015/10/donaldson-peak-and-mount-church-10-10.html",
+    "https://www.jamesjusthiking.com/2002-trip-reports/mount-church-1-donaldson-peak-1",
+    "https://rockymountainsummits.com/church/church.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Built from two outing write-ups that came down the same way; the third used a neighbouring canyon and only supports the slow creek-bed return."
+  }
+ },
+ "nh_the_deceiving_off_width": {
+  "area": "nh_mt_liberty_franconia_notch",
+  "set": {
+   "descent_text": "From the summit ledges, take the Franconia Ridge Trail back north about 0.3 miles to the Liberty Spring Trail junction. Follow that trail down about 2.9 miles to the next junction, then finish with roughly 0.9 miles to the parking lot, partly on the paved bike path."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://nh48.info/peak/mount-liberty",
+    "https://myoutdoorbasecamp.com/mount-liberty/",
+    "https://4000footers.com/liberty.shtml",
+    "https://bmhatfield.github.io/white-mountains/liberty.html",
+    "https://www.mountainproject.com/area/108333350/mt-liberty-franconia-notch"
+   ],
+   "confidence": "medium",
+   "notes": "Figures are trailhead to the summit, which the cliff sits just beneath. Season skipped: pages say summer and fall or all year, with no months."
+  }
+ },
+ "nh_south_carter_mountain_imp_trail_and_carter_moriah_trail": {
+  "area": "nh_south_carter_mountain",
+  "set": {
+   "descent_text": "To finish at your car, turn back north over Middle Carter, drop down the North Carter Trail and follow the Imp Trail to NH 16, saving energy for the rocky ground on the way down. With a second car, you can carry on south to Zeta Pass and go out by the Carter Dome and Nineteen Mile Brook trails.",
+   "gain_ft": 3700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3700,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/south-carter-mountain/",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,700 ft; Imp Trail up, over Middle and South Carter, exit by Zeta Pass"
+     },
+     {
+      "url": "https://kathyeager.com/2023/08/18/middle-carter-south-carter-and-imp-face/",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,750 ft on the same line"
+     },
+     {
+      "url": "http://tomhikesthewhites.blogspot.com/2015/06/south-carter-4430-middle-carter-4610.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft, same trails walked the other way round"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myoutdoorbasecamp.com/south-carter-mountain/",
+    "https://kathyeager.com/2023/08/18/middle-carter-south-carter-and-imp-face/",
+    "http://tomhikesthewhites.blogspot.com/2015/06/south-carter-4430-middle-carter-4610.html",
+    "https://hiiker.app/hikes/new-hampshire/coos-county/south-carter-mountain-via-imp-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Gain figures come from traverses that go up this line and leave by Zeta Pass, so they are effectively the climb from the road to South Carter. Distance is one source that does not name which Imp trailhead it uses. Season skipped: the only opened guide pages say late spring through fall or warmer months, which fixes no months."
+  }
+ },
+ "nh_wildcat_mountain_wildcat_ridge_trail": {
+  "area": "nh_wildcat_mountain",
+  "set": {
+   "gain_ft": 3150,
+   "season": "May-Oct"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3150,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "http://tomhikesthewhites.blogspot.com/2014/06/wildcat-mountain-peak-4422-wildcat.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,150 ft; up Wildcat Ridge Trail from Glen Ellis to A, down Nineteen Mile Brook"
+     },
+     {
+      "url": "https://chasingadvntr.com/wildcat-ridge-trail-nh/",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,200 ft; Glen Ellis over the ridge to Nineteen Mile Brook"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://tomhikesthewhites.blogspot.com/2014/06/wildcat-mountain-peak-4422-wildcat.html",
+    "https://chasingadvntr.com/wildcat-ridge-trail-nh/"
+   ],
+   "confidence": "medium",
+   "notes": "Season May-Oct: a hiking-guide blog page on the Wildcat Ridge Trail said the best time is the warmer months, May to October. Gain figures are for traverses, but the climbing ends at Wildcat A and the way out is downhill."
+  }
+ },
+ "nh_mount_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+  "area": "nh_mount_hancock",
+  "set": {
+   "gain_ft": 2500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/north-and-south-hancock/",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Hancock alone: 8.6 miles round trip, 2,500 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myoutdoorbasecamp.com/north-and-south-hancock/"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: guide pages (komoot, nh48) give only summer and fall or no months; one conditions site rates months from machine-made report summaries, not used."
+  }
+ },
+ "nh_south_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+  "area": "nh_south_hancock",
+  "set": {
+   "gain_ft": 2200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/north-and-south-hancock/",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Hancock alone: 8.2 miles round trip, 2,200 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myoutdoorbasecamp.com/north-and-south-hancock/"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped for the same reason as North Hancock."
+  }
+ },
+ "nh_007": {
+  "area": "nh_bondcliff",
+  "set": {
+   "approach": "Start at the Lincoln Woods visitor center on the Kancamagus Highway (Route 112), east of I-93 exit 32. Walk Lincoln Woods Trail about 2.6 miles to the Franconia Brook footbridge, continue about 1.8 miles on the Wilderness Trail, then climb Bondcliff Trail to the summit area. The climb sits on the main Bondcliff buttress: from its northwest corner, rappel toward the Great Choss Glacier, working roughly 90 degrees to climber's left about halfway down.",
+   "gain_ft": 3100,
+   "dist_km": 14.16
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/107894067/bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,100 ft from the Kancamagus trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 14.16,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.northeasthikes.com/winter-hike-bondcliff-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "17.6 miles round trip, halved to 8.8"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/107894067/bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.1 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107894079/007",
+    "https://www.mountainproject.com/area/107894067/bondcliff",
+    "https://www.northeasthikes.com/winter-hike-bondcliff-trail/"
+   ],
+   "confidence": "medium",
+   "notes": "Same line as the row. No page gives a descent from the climb itself: the finish at the northwest corner is inferred from the location text (the final chimney seen at your feet there), and the hike out is the reverse of the approach. Rope length for the rappel not stated, so none given. Season skipped: the climbing page's season chart did not come through."
+  }
+ },
+ "nh_middle_tripyramid_mount_tripyramid_trail": {
+  "area": "nh_middle_tripyramid",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.thevirtualsherpa.com/tripyramid-peak-loop-hike-trail-guide/",
+    "https://hikene.com/peaks/nh/middle-tripyramid"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a hiking-guide page for the slide loop gives late June through early December with snow outside that; a peak-guide page rates June through November excellent (also says June through September is prime) and March to May poor. Jun-Oct is the overlap, stopping before ice on the North Slide. Gain skipped: only whole-loop totals (2,550 to 3,110 ft) and figures for other trails, none trailhead to Middle Peak."
+  }
+ },
+ "vt_mount_ellen_long_trail_from_appalachian_gap": {
+  "area": "vt_mount_ellen",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://blog.komoot.de/smarttour/e2813503132/long-trail-stark-mountain-and-mount-ellen",
+    "https://www.greenmountainclub.org/protect-the-trails-vermont-spring-mud-season/",
+    "https://hikene.com/peaks/vt/mount-ellen"
+   ],
+   "confidence": "low",
+   "notes": "Season: a route-planning page for this line gives May to October; the trail club page says mud season, when high trails should be avoided, lasts to about Memorial Day; a peak-guide page rates spring poor and June to November good. Hence Jun-Oct. Gain: round-trip figures elsewhere conflict (2,200 vs about 2,800 ft), so check the 1,896 before trusting it; it is above the 1,718 ft net climb."
+  }
+ },
+ "nh_wildcat_d_wildcat_ridge_trail": {
+  "area": "nh_wildcat_d",
+  "set": {
+   "dist_km": 3.04,
+   "season": "Jun-Oct"
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 3.04,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://blog.komoot.de/smarttour/e2813381371/wildcat-ridge-trail-to-nineteen-mile-brook-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "Wildcat D at 3.04 km from the Glen Ellis start"
+     },
+     {
+      "url": "https://hiiker.app/hikes/new-hampshire/coos-county/wildcat-d-via-wildcat-ridge-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "5.7 km out and back, so 2.85 km one way"
+     },
+     {
+      "url": "https://couchto4kblog.github.io/summits/Wildcats",
+      "retrieved_at": "2026-12-25",
+      "fact": "around 2 miles to Wildcat D"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://blog.komoot.de/smarttour/e2813381371/wildcat-ridge-trail-to-nineteen-mile-brook-trail",
+    "https://hiiker.app/hikes/new-hampshire/coos-county/wildcat-d-via-wildcat-ridge-trail",
+    "https://couchto4kblog.github.io/summits/Wildcats"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a route-planning page for the Wildcat Ridge Trail from Glen Ellis gives June to October. Distance left unconfirmed because the two app tracks may share map data. Other pages give longer figures that look like round trips or include the Lost Pond Trail."
+  }
+ },
+ "me_mount_redington_logging_road_route": {
+  "area": "me_mount_redington",
+  "set": {
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://hikene.com/peaks/me/redington-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 mi one way on the road and herd path line from the Caribou Valley Road barricade"
+     },
+     {
+      "url": "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "listed legs add to about 5 miles from the gate, final path length not stated"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://hikene.com/peaks/me/redington-peak",
+    "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1",
+    "https://blog.komoot.de/smarttour/e1380307610/mount-redington-via-appalachian-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Season: a peak-guide page rates June through November good and March to May poor; a route-planning page for this peak (via the Appalachian Trail, not this line) gives May through October. Jun-Oct is the overlap. Gain skipped: only a round-trip figure (3,210 ft) and figures for loops or the South Crocker line. A shorter 3.3 mi figure found is via South Crocker, a different line."
+  }
+ }
+}

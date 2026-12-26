@@ -1,0 +1,311 @@
+[
+ {
+  "list": "co_cent",
+  "peak": "Arrow Peak",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_north_ridge_3",
+   "area_id": "co_arrow_peak",
+   "name": "North Ridge",
+   "grade": "5.6",
+   "discipline": "alpine",
+   "overview": "A technical line that has grown popular lately. It opens with four slab pitches on what is really a face, then two crumbly Class 4 leads and a long scree scramble lead to a slim upper crest, across the northern subsummit, and into the Northeast Face line.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The wooded band used to reach the ridge is easy but a slip there would be disastrous.",
+    "The last two pitches of the ridge are loose fourth class.",
+    "Anchors are hard to find around the sixth pitch."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13803,
+   "waypoints": [
+    {
+     "name": "Molas Pass Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Elk Park",
+     "type": "Junction",
+     "distMi": 4
+    },
+    {
+     "name": "Large beaver pond on Elk Creek",
+     "type": "Water",
+     "distMi": 8
+    }
+   ],
+   "areas": {
+    "lat": 37.6979,
+    "lng": -107.6111,
+    "name": "Arrow Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "Sister Superior",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ut_jah_man",
+   "area_id": "ut_sister_superior_group",
+   "name": "Jah Man",
+   "grade": "5.10c",
+   "discipline": "trad",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.6726,
+    "lng": -109.3753,
+    "name": "Sister Superior Group",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "Ancient Art",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ut_stolen_chimney",
+   "area_id": "ut_ancient_art",
+   "name": "Stolen Chimney",
+   "grade": "5.10",
+   "discipline": "trad",
+   "overview": "Five-pitch sandstone route up a mud chimney and a ridge crest. Pebble-pinching on the first pitch, a thin ridge edge with questionable bolts, a narrow exposed walkway to a jutting fragile tongue, then a short swing to the corkscrew summit.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.72161,
+    "lng": -109.30434,
+    "name": "Ancient Art",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "King of Pain",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ut_vision_quest",
+   "area_id": "ut_king_of_pain",
+   "name": "Vision Quest",
+   "grade": "5.10d",
+   "discipline": "trad",
+   "overview": "Enormous dihedral up the eastern side of the two-summit tower, finishing on the northern top. Slots and fist-width cracks fill the middle pitches, and the finish has very exposed face moves in the gap between the summits.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.08824,
+    "lng": -109.60041,
+    "name": "King of Pain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Florence Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_florence_peak_standard_route",
+   "area_id": "ca_florence_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12432,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.40631,
+    "lng": -118.55095,
+    "name": "Florence Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Irvine",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_east_buttress_2",
+   "area_id": "ca_mt_irvine",
+   "name": "East Buttress",
+   "grade": "5.9",
+   "discipline": "alpine",
+   "overview": "Ledgy buttress with 13 lengthy pitches; finding the way is a challenge. Start up a chimney system recessed right of the toe, angling up and a bit left past towers on the right. Blocky with brief hard steps; loosened rock can hit belayer and rope. Beyond pitch 8, a pin plus stopper permit roughly 40' of rappel right onto a slanting ledge; continue via a thin corner, or the face and a thin crack on the ledge's far right. Clean splitter and layback fingercrack higher. A narrow flat summit ridge tops it; ridge walking is largely 3rd class, with one short easy 5th.",
+   "description": null,
+   "approach": null,
+   "descent_text": "Use them to back up the rappel anchor above pitch 8.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13770,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.55611,
+    "lng": -118.26354,
+    "name": "Mt. Irvine",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Gardiner",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_south_slope_to_southeast_ridge",
+   "area_id": "ca_mt_gardiner",
+   "name": "South Slope to Southeast Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A long grind up scree and talus out of the Charlotte Creek basin reaches the lower south summit; a class 4 knife-edge ridge of 300 feet then connects to the higher north summit, where the climb ends. The southeast ridge is a variation for reaching the south summit.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.80498,
+    "lng": -118.46043,
+    "name": "Mt. Gardiner",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Harrington",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mt_harrington_north_ridge",
+   "area_id": "ca_mount_harrington",
+   "name": "Mt. Harrington, North Ridge",
+   "grade": "4th",
+   "discipline": "trad",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.87005,
+    "lng": -118.73371,
+    "name": "Mount Harrington",
+    "elevation_ft": null
+   }
+  }
+ }
+]

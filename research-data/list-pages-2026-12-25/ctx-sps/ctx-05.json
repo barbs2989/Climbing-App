@@ -1,0 +1,413 @@
+[
+ {
+  "list": "sps",
+  "peak": "Mount Barnard",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_barnard_standard_route",
+   "area_id": "ca_mount_barnard",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13990,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6283,
+    "lng": -118.3218,
+    "name": "Mount Barnard",
+    "elevation_ft": 13990
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Trojan Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_trojan_peak_standard_route",
+   "area_id": "ca_trojan_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13950,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6422,
+    "lng": -118.3152,
+    "name": "Trojan Peak",
+    "elevation_ft": 13947
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Tyndall",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_atop_the_northwest_ridge",
+   "area_id": "ca_mt_tyndall",
+   "name": "Atop The Northwest Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The line takes the broad northwest slope beside the ridge up to the summit ridge, then follows the crest over large granite blocks to the top. Two short stretches along the crest are exposed. It is the gentlest way up the peak from the north.",
+   "description": null,
+   "approach": "Start at the Shepherd Pass hiker trailhead in the Symmes Creek drainage, reached from Independence by Onion Valley Road and the dirt Foothill Road. The trail climbs to a saddle, loses about 500 to 600 ft into the Shepherd Creek drainage, then passes Mahogany Flat and Anvil Camp to Shepherd Pass. From the pass follow the trail southwest about half a mile, then angle southeast across the slope to the base of the northwest ridge.",
+   "descent_text": "Go back down the northwest ridge to the slopes below and return to Shepherd Pass. Follow the Shepherd Pass Trail past Anvil Camp and back over the saddle to Symmes Creek and the trailhead, saving energy for the climb of several hundred feet on the way out.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Short exposed sections along the summit ridge."
+   ],
+   "gain_ft": null,
+   "dist_km": 19.31,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6556,
+    "lng": -118.3369,
+    "name": "Mt. Tyndall",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Alta Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_alta_peak_alta_trail",
+   "area_id": "ca_alta_peak",
+   "name": "Alta Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A trail walk to an 11,204-foot summit on the Sequoia National Park side of the Sierra, starting in red fir forest at Wolverton and finishing on the Great Western Divide viewpoint. Nothing here is technical, but it is a long, steady day, and the last stretch is a hands-on scramble over broken granite slabs rather than a plain walk.",
+   "description": "A maintained trail climbs from Wolverton through forest to Panther Gap, then across a meadow and past Tharps Rock to switchbacks on the summit. Long day with about 4,000 feet of gain.",
+   "approach": "Drive Wolverton Road for 1.4 miles off the Generals Highway to its end and park in the large lot. The Lakes Trail leaves from the north side of the lot. Stay on it past the Heather Lake and Pear Lake fork at about 1.8 miles, then reach Panther Gap (8,450 feet) near 2.8 miles and turn left onto the Alta Trail. Continue east past the High Sierra Trail junction near 3.8 miles and the Alta Meadows fork near 4.8 miles, then climb the switchbacks past Tharps Rock to the top at roughly 6.9 miles.",
+   "descent_text": "Walk back down the same trail to Wolverton. The way down is easy and fast on the maintained tread, so the main task is keeping to the schedule; leave the summit early enough to reach the lot before dark.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep climb across an avalanche chute on the climb above the junction",
+    "Steep, sandy tread on the upper switchbacks",
+    "Final scramble over broken slabs needs hands",
+    "Short autumn daylight makes a 7-hour-plus round trip easy to run out of light on"
+   ],
+   "gain_ft": 4000,
+   "dist_km": 11.1,
+   "high_point_ft": 11204,
+   "waypoints": [
+    {
+     "name": "Wolverton Picnic Area Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Panther Gap",
+     "type": "Junction",
+     "distMi": 3
+    }
+   ],
+   "areas": {
+    "lat": 36.5905,
+    "lng": -118.6634,
+    "name": "Alta Peak",
+    "elevation_ft": 11204
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Silliman",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ca_mount_silliman_south_slope_from_silliman_lake",
+   "area_id": "ca_mount_silliman",
+   "name": "South Slope from Silliman Lake",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "Silliman is a big granite summit above Lodgepole in Sequoia National Park, climbed by way of a primitive use trail beside Silliman Creek, then open slabs to two high lakes and a sandy, boulder-strewn slope to the top. Nothing is harder than class 2, but the route-finding through brush and over slabs is the real challenge, and the day is long and steep.",
+   "description": "Follow the Twin Lakes trail to Silliman Creek, go up the creek to Silliman Meadow and the friction slabs to Silliman Lake. Continue to the upper lake and climb the south slope to the summit.",
+   "approach": "Start at the Twin Lakes trailhead beside the Lodgepole campground, crossing the Marble Fork on a bridge and climbing the trail for roughly 1.6 miles. At the Silliman Creek crossing, turn off at the sign onto the use trail on the east side of the creek, which leads north to Silliman Meadow. Above the meadow, push through brush to a granite basin of wide slabs, keep right at the creek fork toward Silliman Lake, and carry on past the upper lake to the foot of the summit slope.",
+   "descent_text": "Go back down the way you came: sand and boulders to the upper lake, then the gully and ledges below Silliman Lake, the slabs, the brushy stretch to Silliman Meadow, and the use trail down to the main trail and the campground. The gully looks cliffy from above but has workable paths; follow a track or cairns carefully, since faint branching paths in the brush are easy to lose.",
+   "season": "May-Oct",
+   "best_season": null,
+   "hazards": [
+    "Faint, branching use trail and heavy brush above Silliman Meadow make route-finding hard, especially on the way down",
+    "Steep granite slabs and ledges between the meadow and Silliman Lake",
+    "Afternoon thunderstorms build over the lakes; start early",
+    "Avalanche path near Silliman Meadow, and steep snow below the lakes in spring"
+   ],
+   "gain_ft": null,
+   "dist_km": 8.13,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6432,
+    "lng": -118.6966,
+    "name": "Mount Silliman",
+    "elevation_ft": 11188
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Eisen",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_eisen_southeast_ridge_from_black_rock_pass",
+   "area_id": "ca_mount_eisen",
+   "name": "Southeast Ridge from Black Rock Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long traverse from Black Rock Pass leads to the southeast ridge; the route is tedious rather than technically difficult.",
+   "description": "Cross Glacier Pass and descend toward Cliff Creek, climb to Black Rock Pass, then traverse the ridge to the saddle at the base of the southeast ridge. Follow the ridge to the summit; long and tedious rather than hard.",
+   "approach": "Start from the Mineral King road end and take the Sawtooth Pass trail toward Glacier Pass, a cross-country notch with a short easy class 3 descent on its far side. From there reach Black Rock Pass and drop to the Little Five Lakes basin, where most parties camp. The climb proper begins at Black Rock Pass, where you leave the trail and gain the ridge running north toward the summit.",
+   "descent_text": "Return along the same ridge to Black Rock Pass, then follow the trail back toward Little Five Lakes camp or on to Mineral King. A quicker way down from Glacier Pass heads southwest straight down the drainage to the old Sawtooth Pass trail near 9,700 feet, which is shorter than the maintained trail.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Ridge traverse from Black Rock Pass has third-class sections, with buttresses that force detours onto loose sand and steeper rock",
+    "Loose rock along the crest and a very long, tiring day if the party returns to camp late",
+    "Early in the season an ice band below Glacier Pass can block the crossing without crampons"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Sawtooth Parking Lot",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Lower Monarch Lake",
+     "type": "Water",
+     "distMi": 4.2
+    }
+   ],
+   "areas": {
+    "lat": 36.5005,
+    "lng": -118.5687,
+    "name": "Mount Eisen",
+    "elevation_ft": 12160
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Lippincott Mountain",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_lippincott_mountain_standard_route",
+   "area_id": "ca_lippincott_mountain",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Lippincott Mountain is a 12,265-foot summit on the Great Western Divide in Sequoia National Park, usually climbed from a camp near Little Five Lakes. The standard line is the southeast slope above the Black Rock Pass trail, a bowl of second-class boulders and sand that leads to the ridge, with a few third-class moves near the top.",
+   "description": null,
+   "approach": "Start at Mineral King and climb the Sawtooth Pass trail to Glacier Pass, then continue over Black Rock Pass to the Little Five Lakes basin, about 10 to 11 miles with over 5,000 feet of climbing, so most parties camp. Leave the Big Arroyo trail after crossing a shoulder near 10,400 feet, contour to the north shore of the lake at 10,295 feet, and go on to the higher lake at 10,800 feet beneath the east face.",
+   "descent_text": "Come down the way you went up: the sand and boulder bowl to the higher lake, then the trail back to camp or over Black Rock Pass. On the way out, a drainage that heads southwest from Glacier Pass reaches the old Sawtooth Pass trail near 9,700 feet and shortens the walk to Mineral King.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Long approach with two high passes; a late return to camp is common",
+    "Ice on the north side of Glacier Pass early in the season may need crampons, and snow can turn parties back",
+    "Some third-class moves on the upper slope, with loose boulders and sand"
+   ],
+   "gain_ft": 8405,
+   "dist_km": null,
+   "high_point_ft": 12260,
+   "waypoints": [
+    {
+     "name": "Sawtooth Parking Lot",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Lower Monarch Lake",
+     "type": "Water",
+     "distMi": 4.2
+    }
+   ],
+   "areas": {
+    "lat": 36.5215,
+    "lng": -118.5631,
+    "name": "Lippincott Mountain",
+    "elevation_ft": 12265
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Eagle Scout Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_dancing_deer_direct",
+   "area_id": "ca_eagle_scout_peak",
+   "name": "Dancing Deer Direct",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Start up the gully immediately right of the peak's prominent north rib. Angle rightward over six pitches rated 5.6 and 5.7, to reach the crest roughly 100 feet to the left of the summit block.",
+   "description": null,
+   "approach": "Follow the High Sierra Trail to Precipice Lake, which lies below the north face. A plain ridge leads from there to the foot of the route.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Crescent Meadow Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Bearpaw Meadow",
+     "type": "Campsite",
+     "distMi": 11.4
+    },
+    {
+     "name": "Kaweah Gap",
+     "type": "Junction",
+     "elev": 10700,
+     "distMi": 20
+    }
+   ],
+   "areas": {
+    "lat": 36.54574,
+    "lng": -118.56178,
+    "name": "Eagle Scout Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Stewart",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_main_wall_21_antichrist_dihedral",
+   "area_id": "ca_main_wall_21",
+   "name": "Antichrist Dihedral",
+   "grade": "5.10c",
+   "discipline": "alpine",
+   "overview": "Antichrist Dihedral is a tall, sustained line of about nine long pitches on the north-facing Main Wall of Mount Stewart, above the Lilliput Glacier in Sequoia National Park. It follows crack and corner systems to a big dihedral, with a steep roof and delicate protection on the upper wall, in a remote setting with a long walk in.",
+   "description": null,
+   "approach": "Follow the High Sierra Trail to Tamarack Lake, where most parties camp; a day trip from Lone Pine Meadow is also possible. From the lake it is about an hour up to the Main Wall, a north-facing wall above the Lilliput Glacier. The route aims for the huge dihedral on the left flank of the tooth at mid-wall, reached by crack and ledge climbing into a left-facing corner.",
+   "descent_text": "From the top-out, scramble fourth class west into the gap that separates the main wall from Dawn Pillar and rappel into it (slung block and a single-bolt anchor), then scramble out the far side and hike third class down to a prominent gully. Another rappel drops into the gully, and from there you scramble down; take gear to build or back up anchors. The main wall can also be descended by going over the summit and east then north to Lion Rock Pass (class 2) and back to the lake.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep roof and thin protection on the upper dihedral; micro nuts are needed",
+    "Wall is taller than it looks, so a late top-out and a descent by headlamp are likely",
+    "Descent by rappel and scrambling needs gear to build or back up anchors",
+    "Long remote approach with no quick way out"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.57002,
+    "lng": -118.55644,
+    "name": "Main Wall",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Lion Rock",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_lion_rock_standard_route",
+   "area_id": "ca_lion_rock",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Lion Rock is a 12,360-foot peak on the Great Western Divide in Sequoia National Park, reached from the north by way of Triple Divide Pass and the Lion Lakes. The unroped way up is on the south side, a class 2 route through a maze of chutes and buttresses, long and complicated rather than hard.",
+   "description": null,
+   "approach": "Start from Rowell Meadow, reached by a one-lane road off the Lodgepole road. Hike via Sugarloaf Meadow and the Roaring River to Cloud Canyon and Glacier Lake, then cross Triple Divide Pass and drop to the Lion Lakes. From there climb a chute to the east ridge, descend into the southeast bowl, and gain the south ridge.",
+   "descent_text": "Go back down by the ascent route: through the buttresses and chutes of the south ridge, across the southeast bowl and east ridge chute to the Lion Lakes, then up over Triple Divide Pass and out past Glacier Lake and Cloud Canyon.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Chute below the east ridge can hold snow into August and needs care",
+    "Intricate maze of chutes and buttresses on the south ridge makes route-finding hard",
+    "Long up-and-down day with a pass crossing at each end"
+   ],
+   "gain_ft": 7650,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.5822,
+    "lng": -118.542,
+    "name": "Lion Rock",
+    "elevation_ft": 12360
+   }
+  }
+ }
+]
