@@ -134,3 +134,46 @@ A drop of 31 or 32 m needs a 70 m rope, but `SINGLE_60_REACH` in `lib/rappels.js
 stored prints "one 60 m rope" for it. South Buttress therefore keeps its 32 m in the notes and not in `lengthM`.
 
 The other gap routes have no pitch-by-pitch text on disk; each would need its own web research.
+
+### Round 3, second half: lists b471-b486, with the descent lines filled in the same pass (2026-12-26)
+
+Owner note: "Fill out the missing trip profile section on routes, rappels, and climbing route sections at once ... add
+all at once per route." Two sessions split round 3: the route-breakdown session took b455-b470 (pitch and rappel tables),
+this one b471-b486 and, for every round 3 route, the two descent fields the same saved text answers.
+
+- `BRIEF-all-sections.md` is `BRIEF.md` plus an addendum: besides the pitch table and (rarely) a rappel table, a batch
+  entry may carry `"set": { "rappels", "descent_text" }`, written only where the row's own value is blank. One rope only:
+  a descent the text says needs two ropes (or that has a stated drop over 35 m) gets the fixed sentence from
+  `audits/rappel-section-gap/`; a walk-off gets a line starting "None."; anything the text leaves unsure gets nothing.
+- Agents draft into `drafts/`; a file is moved into `batches/` only after review (`apply-all.sh` applies everything there).
+- `check-facts.mjs` (new): every pitch or rappel length, bolt count and grade must be findable in the saved text; no
+  station over 35 m, a 31-35 m one names a 70 m rope; no two-rope wording; the `set` lines only on blank fields, their
+  numbers in the text, a "None" line reading as no-rappel to `rappelsAreNone`.
+- `live-guard.mjs` (new): the context files are a snapshot, so before each apply the live rows are re-read (service key)
+  and anything the row has gained since is taken out of the batch. It held back one pitch table and one descent note.
+- `validate.mjs` accepts a route whose text grades every pitch at the route grade when the batch says so
+  (`review.every_pitch_graded_in_text`).
+
+**b471-b486: 296 of 312 routes written and re-read** (NM, NV, NY, UT, NH, WY and a few others): 291 pitch tables, 7 rappel
+tables, 139 `rappels` lines (42 "None", 54 the fixed two-rope sentence, 43 a one-rope descent) and 97 descent notes.
+Taken out in review: tables an agent renumbered because the text's labels repeat, pitches the writer did not climb,
+grade-only listings, a 23-climb crag link-up, a rappel table with an unstated length, descent notes that only point at
+another route, and rappel lines where the text is unsure one rope reaches. The reasons are in each batch's
+`skip_reasons` and `review.changed`.
+
+**Descent lines for b455-b470 (`descent/`): 145 of 320 routes written and re-read**: 137 `rappels` lines (61 "None", 25 the
+fixed sentence, 51 a one-rope descent) and 111 descent notes; `descent/BRIEF.md`, batches `descent/batches/d455.json` ..
+`d469.json` (two lists each), `descent/apply.sh`. The other 175 texts say nothing usable about getting down. One stored
+line was corrected, not just filled: Thin Ice (`d463x.json`) said a single rope does not reach, while its text gives
+35 m rappels on one 70 m rope.
+
+`npm run audit:rappel-one-rope` afterwards: none of the 441 routes written here is among its findings (it lists 214
+older rows, which are not from this job).
+
+Trip profile: only 12 of the 312 routes are alpine, and their texts give an approach time at most (no distance or
+height for a named point), so nothing could be written to a trip profile from this source.
+
+Left for a later pass: the route-breakdown session built a round 4 (lists b487-b500, 261 routes whose text says "pitch
+one / first pitch"); it writes tables only. Their descent lines can be filled the same way once those batches are
+applied: one agent per two lists under `descent/BRIEF.md`, drafts to `descent/drafts/d487.json` .., then review,
+`live-guard.mjs`, `descent/apply.sh`.
