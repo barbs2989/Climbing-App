@@ -70,6 +70,23 @@ room for side-panel ads later. The phone app keeps its own look.
     above it, from `dbAreaCtx` (DbAreaBrowser's `onAreaContext` now also reports `parentId`, `parentName` and `page`,
     true only while its area list is the screen showing). The area line ends in "…" if it
     runs out.
+  - **Every other screen's name is in that bar too, with the orange knot** (owner 2026-12-25: "settings page has the text on
+    the top left with the orange dot. Can we add that to every page possible? Put it right of the back button if there is
+    a back button. Don't have it on route pages or area pages though since there is already text there"). `_pgHead` in
+    `ClimbMatch.jsx`: the name the open screen states, 16px bold with `knotHead(C.brand)`, right of Back (12px clear) or at
+    the far left without one; it ends in "…" if a small phone runs out of room, and the icon squares close up to a 4px gap
+    beside it. The name comes from the screen, not from a table in App: `findPageTitle` in `lib/pageBack.js` (the same
+    observer that finds Back) reads the first `h1[data-cm-quiet-title]` in `#appscroll`, the visually hidden title a
+    `quiet` `ScreenHero` already prints, or a shorter `data-cm-bar-title` (`ScreenHero`'s `bar` prop: "Find" for "Find a
+    crew or a partner", "Ranks", "Route finder", the Groups views). A screen with no such heading puts
+    `data-cm-bar-title` on an element of its own (`MeTab`: "Profile"). The bar's copy is `aria-hidden`; the screen's
+    heading is what a screen reader hears. Not drawn on a route page or an area page (their bar names the place), on
+    Home (the wordmark), or over a chat (its header is the climber or the crew). On the website the same `<h1>` is the
+    screen's heading and wears an 11px knot (`wideCss`). **Popups and full-screen pages** put the knot on their own
+    title (`...knotHead(C.brand)`, or `knotMark` where the title has its own padding), right of their Back when they have
+    one. Left without it: a photo or topo viewer, a menu of actions, the Menu (its header is the wordmark), a climber's
+    profile, the fire map (its fire icon is the mark), a trip report (the climb's name over its photo) and the centred
+    titles (delete account, password reset, onboarding's step label). `check:page-title-dot` holds this.
   - **The phone's top bar: an icon-only ☰ and ONE Back beside it** (owner 2026-11-18: "remove the text, menu from
     the menu box ... persist the back button on the top left so it's always visible even as you scroll ... If there's
     already a back button on the screen, just have 1 ... app view only"). The Menu is a 44px ☰ square like the bar's

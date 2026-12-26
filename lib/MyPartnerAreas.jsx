@@ -36,6 +36,7 @@ import Chevron from "../src/components/Chevron.tsx";
 import { useWideScreen } from "./wideLayout.js";
 import { placeWhere } from "./placeWhere.ts";
 import { clickable } from "./clickable.js";
+import { knotHead } from "./accents.js";
 
 const TYPE_LABEL = { state: "State", region: "Region", range: "Range", canyon: "Canyon", crag: "Crag", wall: "Wall", peak: "Peak", boulder: "Boulder", sector: "Sector" };
 // How many SUGGESTED areas the dropdown offers (it is folded, so a long list costs nothing until opened).
@@ -182,7 +183,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         {draft ? <button title="Back" aria-label="Back" onClick={leaveDraft} style={POP_BACK}>{"←"}</button> : <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>}
-        <div style={{ fontSize: 18, fontWeight: 800, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: C.text, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title}</div>
       </div>
       <div style={{ padding: "16px 16px calc(env(safe-area-inset-bottom) + 40px)" }}>
         {discoverable === false ? <div style={{ fontSize: 13, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12, lineHeight: 1.5 }}>You’re hidden from partner search, so your areas aren’t shown to anyone. {onOpenPrivacy ? <button onClick={onOpenPrivacy} style={{ background: "none", border: "none", color: C.blue, fontWeight: 700, cursor: "pointer", padding: 0, fontSize: 13 }}>Turn it on in Privacy &amp; safety</button> : "Turn it on in Settings → Privacy & safety."}</div> : null}

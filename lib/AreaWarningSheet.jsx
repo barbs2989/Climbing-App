@@ -16,6 +16,7 @@ import { POP_CLOSE } from "./popupChrome.js";
 import { BTN, CHIP, INPUT, SOLID_FILL, SOLID_LEDGE } from "./buttonStyles.js";
 import { localYmd } from "../ClimbMatchCore.jsx";
 import { AREA_WARNING_KINDS, AREA_WARNING_MIN, AREA_WARNING_MAX, AREA_WARNING_DEFAULT_DAYS, AREA_WARNING_MAX_DAYS, addDaysYmd } from "./areaWarnings.js";
+import { knotHead } from "./accents.js";
 
 /** @param {{ area: { id: string, name?: string | null }, C: any, onClose: () => void, onSubmit: (w: { kind: string, text: string, starts: string, ends: string }) => Promise<boolean | null>, onSignIn?: (() => void) | null }} props */
 export default function AreaWarningSheet({ area, C, onClose, onSubmit, onSignIn }) {
@@ -52,7 +53,7 @@ export default function AreaWarningSheet({ area, C, onClose, onSubmit, onSignIn 
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Raise a warning about " + name}>
     <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Warning raised" : "Raise a warning"}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{sent ? "Warning raised" : "Raise a warning"}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>

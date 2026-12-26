@@ -7,6 +7,7 @@ import { C, HERO_BG, HERO_SHEEN, profileGradeRows, pubName } from "../ClimbMatch
 import Av from "../src/components/Av.tsx";
 import { POP_CLOSE } from "./popupChrome.js";
 import { safeHref } from "./safeUrl.js";
+import { knotHead } from "./accents.js";
 
 export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
   const [copied,setCopied]=useState("");
@@ -28,7 +29,7 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
   const tweet="https://twitter.com/intent/tweet?text="+encodeURIComponent(summary);
   return <PopupFrame C={C} kind="card" z={850} padding="16px 12px" onClick={onClose} role="dialog" aria-label="Share your climbing profile" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:16,width:"100%",maxWidth:420,border:`1px solid ${C.border}`,overflow:"hidden"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:`1px solid ${C.border}`}}><div style={{fontSize:16,fontWeight:700}}>Share your climbing profile</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:`1px solid ${C.border}`}}><div style={{fontSize:16,fontWeight:700,...knotHead(C.brand)}}>Share your climbing profile</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
       <div style={{padding:16}}>
         <div style={{background:HERO_BG,boxShadow:HERO_SHEEN,borderRadius:12,padding:16,marginBottom:16,border:`1px solid ${C.border}`}}>
           <div style={{display:"flex",gap:12,alignItems:"center",marginBottom:12}}><Av src={climber.avatar} size={56}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:18,fontWeight:700}}>{_nm}</div><div style={{fontSize:12,color:C.textSub}}>{idLine||"Add your level and home area to fill this in"}</div></div></div>

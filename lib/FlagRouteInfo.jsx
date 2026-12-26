@@ -12,6 +12,7 @@ import { SOLID_LEDGE } from "./buttonStyles.js";
 import { createPortal } from "react-dom";
 import { C } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
+import { knotHead } from "./accents.js";
 
 const humanize = (k) => String(k || "").replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase()).trim();
 
@@ -23,7 +24,7 @@ export default function FlagRouteSheet({ target, busy, onClose, onSubmit }) {
   return createPortal(<PopupFrame C={C} kind="card" z={100001} padding="72px 12px 32px" onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-modal="true" aria-label={"Flag " + what}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{"Flag " + what}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{"Flag " + what}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       <div style={{ padding: 16 }}>

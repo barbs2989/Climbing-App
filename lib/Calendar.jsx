@@ -9,7 +9,7 @@
 import PopupFrame from "../src/components/PopupFrame.tsx";
 import { MONTHS_SHORT } from "./months.js";
 import { useEffect, useState } from "react";
-import { glowCard } from "./accents.js";
+import { glowCard, knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { clickable } from "./clickable";
 import { dayText, C, SZ2, daysUntil } from "../ClimbMatchCore.jsx";
@@ -112,7 +112,7 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
   };
 
   const page = <>
-    <div style={{ position: "sticky", top: wide ? HEAD_H / ZOOM : 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Calendar</div></div>
+    <div style={{ position: "sticky", top: wide ? HEAD_H / ZOOM : 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>Calendar</div></div>
     <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
       {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */(unavailable || targetsUnavailable) ? <div role="status" style={{ marginBottom: 16, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>{unavailable && targetsUnavailable ? "Couldn’t load your crew days or target days just now. Some may be missing below." : unavailable ? "Couldn’t load your crew days just now. Crew climbs may be missing below." : "Couldn’t load your target days just now. Target days may be missing below."}</div> : null}
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}

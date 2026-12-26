@@ -6,6 +6,7 @@ import { POP_BACK, POP_REMOVE } from "../../lib/popupChrome.js";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
 import ActionIcon from "./ActionIcon.tsx";
 import EmptyState from "./EmptyState.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 /** One place My climbs & areas searches: an area you are LISTED at, or one you SAVED. */
 export interface YourPlace {
@@ -40,7 +41,7 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
   return createPortal(<PopupFrame C={C} kind="column" z={9500} role="dialog" aria-modal="true" aria-label="Your places" onKeyDown={e => { if (e.key === "Escape" && !((e.target as { value?: string }).value)) { e.stopPropagation(); onClose(); } }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
       <button title="Back" aria-label="Back" type="button" onClick={onClose} style={POP_BACK}>{"←"}</button>
-      <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0 }}>{"Your places · " + places.length}</div>
+      <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0, ...knotHead(C.brand) }}>{"Your places · " + places.length}</div>
     </div>
     <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", padding: "16px 16px 24px" }}>
       <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 12px" }}>{"The places you’re listed at or saved. Tick one or more to search just those. All places searches " + (allSkipped ? "all but your last " + allSkipped + " saved." : "every one.")}</div>

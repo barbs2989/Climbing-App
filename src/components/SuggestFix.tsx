@@ -1,7 +1,7 @@
 import { withStoredPlanParts } from "../../lib/itineraryShape.js";
 import PopupFrame from "./PopupFrame.tsx";
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
-import { glowCard, noteBox } from "../../lib/accents.js";
+import { glowCard, noteBox, knotHead } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
 import { MONTHS, CRAG_CATS, catOf, uLenN, uLenUnit, uImp, parseGpxText, MAX_BIVY, itinDraftVal, MAX_WAYPOINTS, ADDR_GRADES, ADDR_AIDS, ADDR_HAZ, uElev, uDist, C, ADDR_YDS, ADDR_CLS, SUB_LABEL, DISC_GEAR, intOnly, uDistMiUnit, uElevUnit, WP_TYPES, WP_SINGLE_TYPES, mtnOf, itinStoreVal, uLenIn, itinDraftToStructured, itinDaysToDraft } from "../../ClimbMatchCore.jsx";
 import { breakdownRows, pitchEntryKind, isPitched } from "../../lib/breakdownRows.js";
@@ -862,7 +862,7 @@ const _pv=(k[3]==="list")?(splitSkillList(v).length?splitSkillList(v):undefined)
      check:scroll-containment pins all three. */
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" onClick={totalUpdates>0?undefined:close} role="dialog" aria-modal="true" aria-label="Contribute info">
     <div onClick={function(e){e.stopPropagation();}} style={{background:C.surface,borderRadius:16,width:"100%",maxWidth:460,border:"1px solid "+C.border,overflowY:"auto",overscrollBehavior:"contain",overflowAnchor:"none",maxHeight:"calc(100dvh - 106px)",display:"flex",flexDirection:"column"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:"1px solid "+C.border,flexShrink:0}}><div style={{fontSize:16,fontWeight:700,color:C.text}}>{sent?"Thanks for contributing":"Add or fix info"}</div><button onClick={close} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:"1px solid "+C.border,flexShrink:0}}><div style={{fontSize:16,fontWeight:700,color:C.text,...knotHead(C.brand)}}>{sent?"Thanks for contributing":"Add or fix info"}</div><button onClick={close} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
       <ContributionStandingNotice standing={_standing} onAppeal={function(){openAppeal({kind:"contributing",label:"your route-editing standing"});}}/>
       {sent?<div style={{padding:16}}><div style={{fontSize:40,textAlign:"center",marginBottom:8}}>{"✓"}</div><div style={{textAlign:"center",fontWeight:700,fontSize:16,color:C.text,marginBottom:12}}>{"Thanks — "+sentN+" sent for review"}</div><div style={{background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:12,padding:"12px 12px",fontSize:13,color:C.text,lineHeight:1.55,marginBottom:12}}>{"ClimbMatch checks every edit before it goes on the page. You’ll be told when it’s checked, and credited as the contributor."}</div><button onClick={onClose} style={{...BTN,width:"100%",...SOLID_FILL(C),color:C.onSolid,border:"none"}}>Done</button></div>:<div style={{display:"flex",flexDirection:"column",flex:1,minHeight:0}}>
       <div ref={scrollRef} style={{minHeight:0,minWidth:0,padding:16,overflowY:"auto",overflowX:"hidden",overscrollBehavior:"auto",overflowAnchor:"none",flex:1}}>

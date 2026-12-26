@@ -71,13 +71,16 @@ export const HERO_SHEEN = "inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 26px -14
 // On the desktop website the same <h1> is DRAWN (owner 2026-11-04): lib/wideLayout.js's wideCss
 // un-hides `data-cm-quiet-title`, so a website page opens on its name while the phone is unchanged.
 const SR_ONLY = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 };
-/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean, bleed?: boolean }} props */
+/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean, bleed?: boolean, bar?: string }} props */
 // `bleed` (owner, 2026-12-02 restyle): the header runs to the screen's edges instead of floating as a
 // bordered card. For a host whose page has the usual 14px side padding; the caller passes it on a phone only.
-export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false, bleed = false }) {
+// `bar` (owner, 2026-12-25): the SHORT name the phone's top bar prints beside Back, with the orange knot, when the
+// full title is too long for it ("Find" for "Find a crew or a partner"). Without it the bar prints the title itself.
+// lib/pageBack.js reads it.
+export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false, bleed = false, bar }) {
   if (quiet) return (
     <div style={{ position: "relative", marginBottom: mb }}>
-      <h1 data-cm-quiet-title="" style={SR_ONLY}>{title}</h1>
+      <h1 data-cm-quiet-title="" data-cm-bar-title={bar || undefined} style={SR_ONLY}>{title}</h1>
       {sub || right ? (
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
           <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>{sub || null}</div>

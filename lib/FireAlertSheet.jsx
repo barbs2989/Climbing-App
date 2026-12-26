@@ -8,6 +8,7 @@ import { POP_CLOSE } from "./popupChrome.js";
 import { useFireAlert, nwsPointPage, fmtEnds, fmtStarts, zoneInEffect } from "./fire";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import { safeHref } from "./safeUrl.js";
+import { knotHead } from "./accents.js";
 
 // One fire-weather product, in its own words, over the fire map or a route's fire panel. Read from the
 // product's api.weather.gov record rather than linking to it (that record is JSON, and
@@ -29,7 +30,7 @@ export default function FireAlertSheet({ zone, onClose, C, locale, zIndex = 3100
       <div style={{ width: "100%", maxWidth: 520, maxHeight: "85%", background: C.surface, borderTop: "1px solid " + C.border, borderRadius: "16px 16px 0 0", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: zone.kind === "warning" ? C.red : C.amber }}>{zone.label}</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: zone.kind === "warning" ? C.red : C.amber, ...knotHead(C.brand) }}>{zone.label}</div>
             {when ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(live ? "In effect " : "Issued for later, ") + when}</div> : null}
           </div>
           <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

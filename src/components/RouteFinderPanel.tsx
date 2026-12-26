@@ -446,7 +446,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       {/* QUIET on a phone, as the five top tabs are (owner, 2026-10-25: "the box took a third of a phone screen"):
           the path bar above already ends on the area, and the box pushed the first climb ~60% down a 390px screen
           (2026-11-18). The title stays an <h1> for screen readers, and the website still draws it. */}
-      <ScreenHero C={C} title={"Route finder · " + loc.name} quiet mb={4} />
+      <ScreenHero C={C} title={"Route finder · " + loc.name} bar="Route finder" quiet mb={4} />
       {/* Routes | Areas sits ABOVE the pinned bar and scrolls away with the page (owner note, 2026-11-25: with filters
           applied "the list of climbs on the screen isn't large enough as the top parts take a lot of the screen up").
           It is a choice made before the list is read, not while scrolling it; the box, Filters | Sort and the chips stay put. */}

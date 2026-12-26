@@ -14,6 +14,7 @@ import { C } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
 import { BTN_MAIN, BTN_SECONDARY } from "./buttonStyles.js";
 import { useWideScreen } from "./wideLayout.js";
+import { knotHead } from "./accents.js";
 
 export default function CrewStepSheet({ title, stepNo, stepOf, sub, onClose, nextLabel, onNext, stepDone, children }) {
   const wide = useWideScreen();
@@ -26,7 +27,7 @@ export default function CrewStepSheet({ title, stepNo, stepOf, sub, onClose, nex
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 12px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           {stepNo ? <div style={{ fontSize: 12, fontWeight: 800, color: C.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{"Step " + stepNo + " of " + (stepOf || 7)}</div> : null}
-          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere" }}>{title}</div>
+          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title}</div>
           {sub ? <div style={{ fontSize: 13, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div> : null}
         </div>
         <button type="button" onClick={close} aria-label="Close" style={POP_CLOSE}>✕</button>

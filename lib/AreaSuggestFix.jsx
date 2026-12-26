@@ -27,7 +27,7 @@ import { uImp, uElev, uDistMi, SUB_LABEL } from "../ClimbMatchCore.jsx";
 import Chevron from "../src/components/Chevron.tsx";
 import CardHead from "../src/components/CardHead.tsx";
 import { clickable } from "./clickable";
-import { glowCard, noteBox } from "./accents.js";
+import { glowCard, noteBox, knotHead } from "./accents.js";
 import WaypointMapPicker from "../src/components/WaypointMapPicker.tsx";
 import { ROCK_OPTIONS } from "./rockType";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -168,7 +168,7 @@ export default function AreaSuggestFix({ area, field, C, onClose, onSubmit, onWi
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" onKeyDown={onKey} aria-label={"Add or fix info for " + (a.name || "this area")}>
     <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflowY: "auto", overscrollBehavior: "contain", maxHeight: "calc(100dvh - 106px)" /* the padding above and below: the card never runs past the window */, display: "flex", flexDirection: "column" }}>
       <div style={{ position: "sticky", top: 0, zIndex: 1000 /* over the Leaflet panes of the map picker (400-700) */, background: C.surface, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks for contributing" : "Add or fix info"}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{sent ? "Thanks for contributing" : "Add or fix info"}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>

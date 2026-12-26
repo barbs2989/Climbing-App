@@ -4,7 +4,7 @@ import PopupFrame from "../src/components/PopupFrame.tsx";
 import Switch from "../src/components/Switch.tsx";
 import { askConfirm } from "./ConfirmSheet.jsx";
 import { FT_PER_M } from "./unitFactors.js";
-import { glowCard } from "./accents.js";
+import { glowCard, knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
@@ -111,7 +111,7 @@ export default function EditProfileScreen({draft,setDraft,onSave,onCancel,onAvat
   const inp=INPUT(C);
   return (<PopupFrame C={C} kind="page" z={1100} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Edit profile">
     <div style={{position:"sticky",top:0,background:C.surface,borderBottom:"1px solid "+C.border,padding:"calc(12px + env(safe-area-inset-top)) 16px 12px",display:"flex",alignItems:"center",justifyContent:"space-between",zIndex:2}}>
-      <div style={{display:"flex",alignItems:"center",gap:12}}>{/* data-cm-dismiss: what the phone's Back button and Escape tap (lib/dialogA11y.js). "Cancel" is not a word they look for, so Back did nothing on this page. */}<button data-cm-dismiss="" onClick={leave} style={BTN_QUIET(C)}>Cancel</button><div style={{fontSize:16,fontWeight:700,color:C.text}}>Edit profile</div></div>
+      <div style={{display:"flex",alignItems:"center",gap:12}}>{/* data-cm-dismiss: what the phone's Back button and Escape tap (lib/dialogA11y.js). "Cancel" is not a word they look for, so Back did nothing on this page. */}<button data-cm-dismiss="" onClick={leave} style={BTN_QUIET(C)}>Cancel</button><div style={{fontSize:16,fontWeight:700,color:C.text,...knotHead(C.brand)}}>Edit profile</div></div>
       <button disabled={!ok} onClick={onSave} style={{background:ok?C.actionSolid:C.card,boxShadow:(ok)?SOLID_LEDGE(C):"none",color:ok?C.onSolid:C.textMuted,border:"1px solid "+(ok?C.actionSolid:C.border),borderRadius:8,padding:"8px 16px",fontSize:13,fontWeight:700,cursor:ok?"pointer":"not-allowed"}}>Save</button>
     </div>
     <div style={{maxWidth:560,margin:"0 auto",padding:"4px 16px 44px"}}>
