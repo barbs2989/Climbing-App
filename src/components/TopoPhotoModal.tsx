@@ -121,7 +121,7 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
               :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:8,minHeight:32,color:C.textSub,fontSize:13,fontWeight:600}}>{row}</div>;})}
         </div>:null}
         {!photo.lines.length?<div style={{fontSize:13,color:C.textMuted,marginBottom:12}}>No one has drawn this route's line on this photo yet.</div>:null}
-        {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
+        {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.brand:C.border),background:i===altIdx?"transparent":C.surface,color:i===altIdx?C.text:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
         {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:13,color:C.textSub,marginBottom:12}}>{active.label}</div>:null}
         {(active&&active.mine&&onEditLine)?<div style={{display:"flex",gap:8,marginBottom:8}}>
           <button onClick={function(){onEditLine(photo,active);}} style={{...BTN,flex:2,border:"1px solid "+C.border,background:"transparent",color:C.text}}>Edit your line</button>
