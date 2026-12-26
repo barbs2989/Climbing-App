@@ -55,7 +55,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   // the climbing is. The country is the heading itself, two words to switch between (only when there are two or more),
   // and A to Z / Most climbs comes across. Same data, same onPick, same loading and failure wording as the phone.
   if (wide) {
-    const H: CSSProperties = { fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase" };
+    const H: CSSProperties = { fontFamily: FONT_DISPLAY, fontSize: 24, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase" };
     const under = (on: boolean): CSSProperties => ({ minHeight: 44, padding: "0 2px", background: "none", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, color: on ? C.text : C.textMuted, cursor: "pointer" });
     const hereW = (countries || []).find(c => c.id === country);
     const max = inCountry.reduce((m: number, x: StatePickerState) => Math.max(m, x.route_count || 0), 0);
