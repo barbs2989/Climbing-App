@@ -12,7 +12,7 @@
 // pause the team. Every other row here is written by the manager with the service key.
 //
 // A failed read never draws a healthy chart: with no health data the parts are drawn untested, and the page says so.
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useSystemHealth, approveSystemIncident, takeBackSystemFix, setSystemTeamPaused } from "../lib/db";
 import { healthOf, errorsByPart, stepsOf, reach } from "../lib/system-health.mjs";
 import MAP from "virtual:system-map";
@@ -178,8 +178,13 @@ export default function SystemMapSection() {
   const [hov, setHov] = useState(null);
   const [pauseBusy, setPauseBusy] = useState(false);
   const [pauseErr, setPauseErr] = useState(null);
-  const d = q.data || null;
-  const health = useMemo(() => (d ? healthOf(MAP, d, d.at) : null), [d]);
+  // A refresh that FAILED leaves the last good answer in q.data. It is not shown: figures from before the failure
+  // beside "could not load" would read as today's health. And "how long since the manager ran" is judged against the
+  // clock now (`tick`), not against the moment of the last read.
+  const [tick, setTick] = useState(() => Date.now());
+  useEffect(() => { const t = setInterval(() => setTick(Date.now()), 30000); return () => clearInterval(t); }, []);
+  const d = q.error ? null : q.data || null;
+  const health = useMemo(() => (d ? healthOf(MAP, d, Math.max(d.at, tick)) : null), [d, tick]);
   const errs = useMemo(() => (d ? errorsByPart(MAP, d.errors) : {}), [d]);
   const tested = !!health && health.stale !== "never";
   const stateOf = (id) => (tested ? health.status[id].state : "untested");

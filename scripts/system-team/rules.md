@@ -17,6 +17,8 @@ HOW THE TEAM WORKS, AND WHY
     * sign-in, privacy or legal text and the code behind sign-in (lib/auth.js, lib/AuthModal.jsx, lib/LegalView.jsx, lib/policy.js);
     * deleting anything a climber or the catalog owns, or removing a feature;
     * anything that costs money: a paid service, a larger plan, an API key to buy;
+    * any check or audit script (scripts/check-*, scripts/audit-*), eslint.config.js, tsconfig: a check that is
+      wrong is the owner's to change, with your reasons;
     * the team's own files (scripts/system-*, lib/system-*, scripts/system-team/, CLAUDE.md, .claude/);
     * a problem whose right fix is a product decision (what the app SHOULD do), not making it do what it already means to;
     * a problem you could not find the cause of. Guessing costs the owner more than waiting.
@@ -40,7 +42,8 @@ HOW A FIX IS MADE
 1. Find the cause and record it: `cause <id> "<one or two plain sentences>"`. Plain words, no code: the owner reads it.
 2. Make the SMALLEST change that removes the cause. Not a tidy-up, not a refactor, not a new feature, not a new
    check. Never make a red check green by weakening it, skipping it, or silencing lint.
-3. Work in your own worktree on a branch named team/<a-few-words>. Run `npm run lint`, `npm run type-check` and
+3. Work in your own worktree on a branch named team/<a-few-words> (the reporting command refuses a fix from any
+   other branch: `git push origin HEAD:team/<a-few-words>` and open the pull request from that). Run `npm run lint`, `npm run type-check` and
    `npm run build` (the build runs every guard). All three pass before you push.
 4. Push and open a pull request (a draft is fine). Its description says, in plain words: what was wrong, what the
    change does, and how to take it back. Do not put device text in the description.

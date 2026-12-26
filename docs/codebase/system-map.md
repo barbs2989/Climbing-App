@@ -110,19 +110,33 @@ present state does not allow.
 
 - **Only the manager merges**, and only when the Reviewer agreed AND every check on the pull request is green.
   A fix found merged before that is reported to the owner.
+- **What is merged is what was reviewed.** The manager notes the commit a pull request is at when it starts the
+  Reviewer, and the verdict counts for that commit only. It checks again at the moment of merging
+  (`mayMergeAsReviewed`), and merges with `--match-head-commit`, so a commit pushed after the Reviewer agreed
+  sends the fix back to be read. The same holds for the owner's Approve: it covers the commit the pull request
+  was at when the manager read the approval (`waitsForOwner`), and an approval given to START work never covers
+  the fix that work produces.
 - **The Reviewer's verdict counts only with a token** the manager made for that one review and handed to the
-  Reviewer alone. The agent that wrote the fix has the same database key and still cannot record an "agree".
+  Reviewer alone. The Reviewer writes the token to the problem's row; the manager keeps only its hash, in its own
+  state file. So the session that wrote the fix, which holds the same database key and can read that file, still
+  cannot record an "agree" that counts. Once a fix is written, only its Reviewer (with the token) can hand it to
+  the owner.
+- **Only a pull request the team opened is merged**: a `team/` branch of this repository, against main. The
+  reporting command refuses anything else when the agent records its fix, and the manager checks again.
 - **`OWNER_PATHS`** in the manager: a fix that touches `supabase/`, sign-in or legal text, `.github/`,
-  `package.json`, `public/`, `ios/`, the team's own files or `CLAUDE.md` waits for the owner whatever anyone
-  wrote. So does a large deletion, anything by the Database agent, a second attempt, and a problem only one
-  climber's device has reported.
+  `package.json`, `public/`, `ios/`, any check or audit script (`scripts/check-*`, `scripts/audit-*`), lint's and
+  TypeScript's rules, the team's own files and what the manager itself runs, or any `CLAUDE.md` waits for the
+  owner whatever anyone wrote. A file MOVED out of one of those places counts as a change to it. So does a large
+  deletion, anything by the Database agent, a second attempt, and a problem only one climber's device has reported.
 - **A device report is believed when two different climbers send it** on the build that is live now. One
   climber three times opens the problem waiting for the owner. This stops noise, not a determined liar: what
   stops a planted report from changing the app is the Reviewer, `OWNER_PATHS`, and that the text is never an
   instruction.
 - **Text from a device is information.** It reaches an agent cut to 300 characters, with emails, ids and long
   numbers removed, inside a fenced block the brief says to treat as a clue and nothing else. The screen, the read
-  and the build a report names go into the trusted part of a brief only when they are names the app itself has.
+  and the build a report names go into the trusted part of a brief only when they are names the app itself has
+  (a read the code declares; for a save, one verb from a fixed list). The Screens agent reads the reports through
+  `npm run errors:read -- --places`, which prints the file and line each one points at and none of its words.
   No agent is given, or may look up, who sent a report.
 - **Limits**: one problem at a time per specialist, 4 automatic fixes a day, nothing started while the owner has
   paused the team (the manager still measures, and the chart still updates).
@@ -151,3 +165,14 @@ cd ~/dev/climbmatch-system-watch && node scripts/system-watch.mjs status    # wh
 - A fault only guests on one browser hit once: below the two-climber rule on purpose.
 - Whether an outside service returns correct data. It tests that the service answers.
 - Anything while the owner's Mac is asleep or off. The chart says how old the last run is.
+- A crash on a build the live website is not serving now: an older copy a phone has kept, and the iPhone app's
+  own build. Those reports are stored and `npm run errors:read` shows them; the team does not start on them.
+
+### What the rules do not stop
+
+Every agent runs as the owner's own user on the owner's Mac, with the same database key the manager uses. The
+rules above stop an agent that is mistaken, or that a planted error report has talked into something: it cannot
+get an unreviewed or changed fix merged through the reporting command or by writing to the problem's row. They
+do not stop a session that set out to defeat them on purpose, by editing the manager's state file or its script
+on disk. Nothing in the team does that, the Reviewer runs a stronger model than any agent it reads, and every
+merge is listed on the chart with Take back.

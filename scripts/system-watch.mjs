@@ -69,16 +69,40 @@ export const OWNER_PATHS = [
   /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
   /^\.github\//, /^package(-lock)?\.json$/, /^vite[.\w]*\.js$/, /^public\//, /^ios\//, /^capacitor/,  // workflows, dependencies, the build, the installed app
   /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/,                    // this team's own rules and chart
-  /^\.claude\//, /^CLAUDE\.md$/, /^scripts\/review-autopilot/,                                // how agents are instructed
+  /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // what the manager itself runs
+  /^scripts\/(check|audit)-[^/]+\.mjs$/, /^scripts\/run-build-guards\.mjs$/, /^eslint\.config\.js$/, /^tsconfig[.\w]*\.json$/, // a check, or what decides which checks run
+  /^\.claude\//, /(^|\/)CLAUDE\.md$/, /^scripts\/review-autopilot/, /^\.env/,                 // how agents are instructed, and secrets
 ];
-/** @param {{ path: string, additions?: number, deletions?: number }[]} files */
+/** @param {{ path: string, previous?: string | null, additions?: number, deletions?: number }[]} files  (`previous`: where a renamed file was) */
 export function ownerGate(files) {
-  const hit = files.filter((f) => OWNER_PATHS.some((re) => re.test(f.path))).map((f) => f.path);
+  const hit = files.filter((f) => OWNER_PATHS.some((re) => re.test(f.path) || (!!f.previous && re.test(f.previous)))).map((f) => f.previous && f.previous !== f.path ? f.previous + " (moved)" : f.path);
   if (hit.length) return "It changes " + hit.slice(0, 4).join(", ") + (hit.length > 4 ? " and " + (hit.length - 4) + " more" : "") + ", which only you approve.";
   const del = files.reduce((n, f) => n + (f.deletions || 0), 0), add = files.reduce((n, f) => n + (f.additions || 0), 0);
   if (del > 300 && del > add * 3) return "It removes " + del + " lines and adds " + add + ": a deletion that large is yours to approve.";
   if (files.length > 25) return "It changes " + files.length + " files, more than a fix should need.";
   return null;
+}
+// THE THREE RULES A MERGE RESTS ON. `st` is the manager's own state file: reviews[id] = { hash, head } is written when
+// it starts a Reviewer, approved[id] = the commit the pull request was at when it read the owner's Approve.
+export const sha256 = (t) => crypto.createHash("sha256").update(String(t)).digest("hex");
+/** Did the Reviewer the manager started record this verdict? The Reviewer writes its token to the row; only the
+ *  token's hash is in the state file, so a session that reads that file still cannot record a verdict that counts. */
+export function verdictFromReviewer(inc, st) { const rv = (st.reviews || {})[inc.id], t = (inc.evidence || {}).review_token; return !!rv && !!t && sha256(t) === rv.hash; }
+/** May this pull request, AS IT IS NOW (`pr.head`), be merged as reviewed? The commit must be the one that was read. */
+export function mayMergeAsReviewed(inc, pr, st, reviewerOn) {
+  if (!reviewerOn) return true;
+  if (!pr || !pr.head) return false;
+  const rv = (st.reviews || {})[inc.id];
+  const byReviewer = verdictFromReviewer(inc, st) && rv.head === pr.head;                      // the Reviewer the manager started wrote to this row, about this commit
+  const byOwner = !!inc.approved_at && (st.approved || {})[inc.id] === pr.head;                // the owner approved this commit
+  if (byReviewer && inc.review_verdict === "agree") return true;
+  if (byReviewer && !inc.review_verdict && byOwner) return true;                               // the Reviewer said "this is the owner's call", and the owner approved
+  return ["no_verdict", "bad_verdict"].includes((st.asks || {})[inc.id]) && byOwner;           // the MANAGER asked the owner to read it themselves, and they approved
+}
+/** Does it wait for the owner? Yes for an owner-only path or a database change, unless they approved this very commit. */
+export function waitsForOwner(inc, pr, st) {
+  const gate = ownerGate(pr.files) || (inc.agent === "database" ? "It changes the live database." : null);
+  return gate && !(inc.approved_at && !!pr.head && (st.approved || {})[inc.id] === pr.head) ? gate : null;
 }
 // WHICH MODEL DOES WHICH JOB (owner, 2026-12-26: "use the correct models and effort per agent"). Each role's model
 // and effort are in scripts/system-team/config.json with the reason beside them: the most capable model where a
@@ -99,7 +123,10 @@ export function fingerprintOf(kind, part, message) {
 // A report's screen, op (the read or save that failed) and build are sent by the device like its message is. They go into the part of an
 // agent's brief that says "these facts are ours" only when they are names the app itself has: a read the code
 // declares, one lowercase verb, a file name. Anything else is left out (the database drops most of it already, 0694).
-const cleanOp = (e) => (e.kind === "read" ? (MAP.queryKeys[e.op] ? e.op : null) : /^[a-z]{1,20}$/.test(e.op || "") ? e.op : null);
+// A save names its verb only, from this list: any other word would be a device choosing what an agent reads, and many
+// reports with one word each could spell a sentence.
+const SAVE_VERBS = new Set("save send remove delete add update join leave post log create change block unblock report accept decline invite upload vouch rate share start withdraw approve reject undo pin unpin follow mark set edit load verify confirm request cancel rename move clear mute hide flag submit".split(" "));
+const cleanOp = (e) => (e.kind === "read" ? (MAP.queryKeys[e.op] ? e.op : null) : e.kind === "save" && SAVE_VERBS.has(e.op) ? e.op : null);
 const cleanBuild = (b) => (/^[A-Za-z0-9_.-]{1,80}$/.test(b || "") ? b : null);
 /** The device's own words, as an agent may see them: 300 characters, and nothing that names a person. A database
  *  error can quote what a climber typed ('invalid input syntax for type date: "..."'), so emails, ids and long
@@ -109,7 +136,7 @@ export const redact = (m) => String(m || "").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0
 export function errorProblems(errors, liveBuilds) {
   /** @type {Record<string, any>} */ const by = {};
   for (const e of errors) {
-    if (!e.message || e.build === "dev" || (liveBuilds && e.build && !liveBuilds.has(e.build))) continue;
+    if (!e.message || e.build === "dev" || (liveBuilds && !liveBuilds.has(e.build))) continue;   // the app always names its build: a report without one did not come from it
     const part = partOfError(MAP, e) || "r_frame";
     const kind = e.kind === "read" || e.kind === "save" ? e.kind : "crash";
     const fp = fingerprintOf(kind, part, e.message);
@@ -150,6 +177,30 @@ export function rootParts(failingParts, alsoBroken) {
 if (args.includes("--selftest")) {
   let bad = 0; const must = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (!c) bad++; };
   must(ownerGate([{ path: "supabase/migrations/0700_x.sql" }]) !== null, "a migration waits for the owner");
+  must(ownerGate([{ path: "docs/old/0700_x.sql", previous: "supabase/migrations/0700_x.sql" }]) !== null, "a file moved OUT of an owner-only folder still waits for the owner");
+  must(ownerGate([{ path: "scripts/check-zero-state.mjs" }]) !== null && ownerGate([{ path: "eslint.config.js" }]) !== null, "a change to a check, or to lint's rules, waits for the owner");
+  must(ownerGate([{ path: "scripts/lib/supabase-env.mjs" }]) !== null && ownerGate([{ path: "scripts/build-system-map.mjs" }]) !== null && ownerGate([{ path: "src/CLAUDE.md" }]) !== null, "what the manager itself runs, and any CLAUDE.md, waits for the owner");
+  {
+    const token = "a".repeat(24), st = { reviews: { i1: { hash: sha256(token), head: "c1" } }, approved: {} };
+    const inc = (o) => ({ id: "i1", agent: "screens", review_verdict: "agree", evidence: { review_token: token }, approved_at: null, ...o });
+    const code = [{ path: "src/components/X.tsx" }], mig = [{ path: "supabase/migrations/0700_x.sql" }];
+    must(mayMergeAsReviewed(inc(), { head: "c1" }, st, true), "the Reviewer's agree, with its token, on the commit it read: may merge");
+    must(!mayMergeAsReviewed(inc(), { head: "c2" }, st, true), "a commit pushed AFTER the Reviewer agreed is not merged on that verdict");
+    must(!mayMergeAsReviewed(inc({ evidence: { review_token: "b".repeat(24) } }), { head: "c1" }, st, true), "an agree with the wrong token does not count");
+    must(!mayMergeAsReviewed(inc({ evidence: { review_token: st.reviews.i1.hash } }), { head: "c1" }, st, true), "copying the hash out of the manager's file into the row does not count either");
+    must(!mayMergeAsReviewed(inc({ evidence: {} }), { head: "c1" }, st, true) && !mayMergeAsReviewed(inc(), { head: "c1" }, { reviews: {} }, true), "no token, or no Reviewer started by the manager: no merge");
+    must(!mayMergeAsReviewed(inc({ review_verdict: "block" }), { head: "c1" }, st, true), "a block is never an agree");
+    const asked = inc({ review_verdict: null, evidence: {}, approved_at: "2026-12-26T00:00:00Z" });
+    must(mayMergeAsReviewed(asked, { head: "c1" }, { reviews: {}, approved: { i1: "c1" }, asks: { i1: "no_verdict" } }, true) && !mayMergeAsReviewed(asked, { head: "c2" }, { reviews: {}, approved: { i1: "c1" }, asks: { i1: "no_verdict" } }, true), "the owner's own read stands in for the Reviewer only when the manager asked for it, and only for the commit they approved");
+    must(!mayMergeAsReviewed(inc({ review_verdict: null, evidence: { ask: "no_verdict" }, approved_at: "2026-12-26T00:00:00Z" }), { head: "c1" }, { reviews: {}, approved: { i1: "c1" } }, true), "a row that merely SAYS the owner was asked (any session can write the row) is not enough");
+    const handed = inc({ review_verdict: null, approved_at: "2026-12-26T00:00:00Z" });
+    must(mayMergeAsReviewed(handed, { head: "c1" }, { ...st, approved: { i1: "c1" } }, true) && !mayMergeAsReviewed(inc({ review_verdict: null }), { head: "c1" }, st, true), "the Reviewer may hand a fix to the owner with its token; it merges only once the owner approved that commit");
+    must(waitsForOwner(inc(), { head: "c1", files: mig }, st) !== null, "a reviewed migration still waits for the owner");
+    must(waitsForOwner(inc({ approved_at: "2026-12-26T00:00:00Z" }), { head: "c1", files: mig }, { approved: { i1: "c1" } }) === null, "approved at this commit: it no longer waits");
+    must(waitsForOwner(inc({ approved_at: "2026-12-26T00:00:00Z" }), { head: "c2", files: mig }, { approved: { i1: "c1" } }) !== null, "a commit pushed after the owner approved waits for them again");
+    must(waitsForOwner(inc({ approved_at: "2026-12-26T00:00:00Z" }), { head: "c1", files: mig }, { approved: {} }) !== null, "an approval the manager never saw a commit for (one given to START the work) does not cover the fix");
+    must(waitsForOwner(inc(), { head: "c1", files: code }, st) === null && waitsForOwner(inc({ agent: "database" }), { head: "c1", files: code }, st) !== null, "an app-code fix does not wait; anything from the Database agent does");
+  }
   {
     const F = (c, d) => ({ conclusion: c, createdAt: "2026-12-" + d + "T10:00:00Z" });
     must(streakStart([F("failure", 26), F("failure", 25), F("success", 24), F("failure", 23)]) === "2026-12-25T10:00:00Z", "a red check's failing began at the first failure after its last pass");
@@ -280,9 +331,9 @@ async function testRelease() {
   let unanswered = 0;
   for (const p of partsWith("workflows")) for (const w of p.members.workflows) {
     const m = /^name:\s*(.+)$/m.exec(fs.readFileSync(path.join(ROOT, ".github", "workflows", w), "utf8")), name = (m ? m[1] : w).trim().replace(/^["']|["']$/g, "");
-    const runs = gh(["run", "list", "--repo", GH_REPO, "--workflow", w, "--branch", "main", "--limit", "20", "--json", "conclusion,status,createdAt,url"]);
+    const runs = gh(["run", "list", "--repo", GH_REPO, "--workflow", w, "--branch", "main", "--limit", "20", "--json", "conclusion,status,createdAt,url,event"]);
     if (!Array.isArray(runs)) { unanswered++; continue; }
-    const finished = runs.filter((x) => x.status === "completed" && !["cancelled", "skipped"].includes(x.conclusion)), r = finished[0];
+    const finished = runs.filter((x) => x.status === "completed" && !["cancelled", "skipped"].includes(x.conclusion) && !/^pull_request/.test(x.event || "")), r = finished[0];
     began["workflow:" + w] = streakStart(finished);
     if (r) test(p.id, "workflow:" + w, name + " passes on main", r.conclusion === "success" || r.conclusion === "neutral", "its last run on main " + (r.conclusion || "failed") + " (" + String(r.createdAt).slice(0, 16).replace("T", " ") + " UTC): " + r.url);
   }
@@ -347,7 +398,9 @@ function sessionState(id) {
   const list = sessions();
   if (!id || !list) return "unknown";
   const s = list.find((x) => x.id === id || String(x.sessionId || "").startsWith(id));
-  return !s ? "ended" : s.state === "busy" ? "busy" : "ended";
+  // `claude agents --json` says working | blocked | done. A blocked session waits on a prompt nobody will answer,
+  // so it counts as ended: the problem is tried once more and then goes to the owner.
+  return !s ? "ended" : s.state === "working" ? "busy" : "ended";
 }
 const today = () => new Date().toLocaleDateString("en-CA");
 const fixesToday = () => state.launches.filter((l) => l.day === today() && l.role !== "reviewer").length;
@@ -358,7 +411,7 @@ function promptFor(role, inc, extra) {
   return [brief("rules.md"), brief(role + ".md"), "THE PROBLEM (measured by the manager; these facts are ours):\n" + JSON.stringify(facts, null, 1) + untrusted, extra || "",
     `Report with: node ${path.join(ROOT, "scripts", "system-incident.mjs")} <command> ${inc.id} …   (run it exactly from that path: it holds the credentials; \`show ${inc.id}\` prints the problem again).`].filter(Boolean).join("\n\n");
 }
-function launch(role, inc, extra) {
+function launch(role, inc, extra, o = {}) {
   const name = "team: " + ROLE[role] + " · " + inc.title.slice(0, 44);
   if (NO_AGENTS) { log("  would start the", ROLE[role], "on", inc.title); return "dry"; }
   // THE REVIEWER'S VERDICT COUNTS ONLY WITH THIS TOKEN. It is made here, handed to the Reviewer alone, and kept
@@ -371,7 +424,12 @@ function launch(role, inc, extra) {
   const id = out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0];
   if (!id) { log("  could not start the", ROLE[role] + ":", (out || "claude did not answer").trim().slice(0, 200)); return null; }
   state.launches.push({ day: today(), at: iso(), role, incident: inc.id, session: id, model: m.model, effort: m.effort });
-  state.sessions[inc.id] = { role, session: id, at: now(), ...(token ? { review: crypto.createHash("sha256").update(token).digest("hex") } : {}) };
+  state.sessions[inc.id] = { role, session: id, at: now() };
+  state.reviews = state.reviews || {};
+  // Only the token's hash is kept here and the Reviewer writes the token itself to the row: reading this file does
+  // not let another session record an "agree". `head` is the commit the Reviewer was told to read.
+  if (token) state.reviews[inc.id] = { hash: sha256(token), head: o.head || null }; else if (!o.keepReview) delete state.reviews[inc.id];
+  saveState();   // now, not at the end of the pass: a pass that dies later must still know this session exists
   sessionList = undefined;
   log("  started the", ROLE[role], "(" + id + ", " + m.model + ", " + m.effort + " effort) on", inc.title);
   return id;
@@ -386,31 +444,48 @@ function boxOk() {
   return { ok, why: "memory free " + freePct + "% (needs " + CFG.minFreeMemPct + "%), 5-minute load " + perCore.toFixed(1) + " per core (limit " + CFG.loadPerCoreMax + ")" };
 }
 const minutesIn = (inc) => (now() - Date.parse(inc.updated_at)) / 60000;
-const toOwner = (inc, reason) => patchIncident(inc, { state: "waiting_owner", owner_reason: String(reason).slice(0, 600) });
+// Every ask is a NEW ask: an approval given earlier (to start, or for an older version of the fix) does not carry over.
+// `ask` says what Approve will mean, so the next pass does the right thing with it.
+const toOwner = (inc, reason, ask) => { (state.asks = state.asks || {})[inc.id] = ask || null; saveState(); return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: String(reason).slice(0, 600) }); };
+const verdictIsReviewers = (inc) => verdictFromReviewer(inc, state);
+const reviewedOk = (inc, pr) => mayMergeAsReviewed(inc, pr, state, CFG.reviewer);
+const needsOwner = (inc, pr) => waitsForOwner(inc, pr, state);
+/** How many passes in a row something has not worked for this problem. */
+const tried = (inc, key) => { state.tries = state.tries || {}; const k = inc.id + ":" + key; return (state.tries[k] = (state.tries[k] || 0) + 1); };
+const reviewing = (pr) => "YOU ARE REVIEWING COMMIT " + pr.head + " of this pull request (branch " + pr.branch + "). Read it as it is at that commit. Your verdict counts for that commit only: if the pull request has a newer one when you finish, the manager asks for another review.";
 function prFacts(url) {
-  const v = gh(["pr", "view", url, "--json", "state,mergedAt,isDraft,files,statusCheckRollup,mergeable,headRefName"]);
-  if (!v || typeof v !== "object") return null;
+  const m = new RegExp("^https://github\\.com/" + GH_REPO.replace(/\./g, "\\.") + "/pull/(\\d+)$").exec(url || "");
+  if (!m) return { ours: false, state: "UNKNOWN", files: [], pending: 0, red: [], count: 0, conflict: false, head: null, branch: null };
+  const v = gh(["pr", "view", url, "--json", "state,mergedAt,isDraft,statusCheckRollup,mergeable,headRefName,headRefOid,baseRefName,isCrossRepository"]);
+  // the files come from the API, which also says where a renamed file WAS (a move out of supabase/ is still a change to it)
+  const api = gh(["api", "repos/" + GH_REPO + "/pulls/" + m[1] + "/files?per_page=100"]);
+  if (!v || typeof v !== "object" || !Array.isArray(api)) return null;
+  v.files = api.map((x) => ({ path: x.filename, previous: x.previous_filename || null, additions: x.additions || 0, deletions: x.deletions || 0 }));
   const checks = (v.statusCheckRollup || []).map((c) => ({ name: c.name || c.context, done: (c.status || "COMPLETED") === "COMPLETED" && c.state !== "PENDING", ok: ["SUCCESS", "NEUTRAL", "SKIPPED"].includes(c.conclusion || c.state) }));
-  return { state: v.state, mergedAt: v.mergedAt, files: v.files || [], pending: checks.filter((c) => !c.done).length, red: checks.filter((c) => c.done && !c.ok).map((c) => c.name), count: checks.length, conflict: v.mergeable === "CONFLICTING" };
+  return { state: v.state, mergedAt: v.mergedAt, files: v.files || [], pending: checks.filter((c) => !c.done).length, red: checks.filter((c) => c.done && !c.ok).map((c) => c.name), count: checks.length, conflict: v.mergeable === "CONFLICTING", head: v.headRefOid || null, branch: v.headRefName || null,
+    ours: !v.isCrossRepository && v.baseRefName === "main" && /^team\//.test(v.headRefName || "") };
 }
 async function advance(inc, paused, open) {
-  const mine = state.sessions[inc.id], ss = mine ? sessionState(mine.session) : "unknown";
+  const mine = state.sessions[inc.id], ss = mine ? sessionState(mine.session) : "unknown", ev = inc.evidence || {};
   const watched = (o) => !!(o.evidence && o.evidence.watch);
   const busyArea = open.some((o) => o.id !== inc.id && o.agent === inc.agent && ["assigned", "cause_found"].includes(o.state) && !watched(o));
+  const NOT_OURS = "The pull request recorded as the fix is not one the team opened (a team/ branch of this repository, against main). Read it yourself before doing anything with it.";
+  // A pull request that cannot be read is asked for again next run, for an hour; then the owner is told.
+  const unread = () => (tried(inc, "read") > 12 ? toOwner(inc, "The fix’s pull request could not be read for an hour: " + inc.fix_url) : log("  could not read the pull request yet:", inc.fix_url));
   // A fix that reached main before the Reviewer agreed and the checks passed did not come through this script.
   if (inc.fix_url && ["assigned", "cause_found", "fix_written", "in_review"].includes(inc.state)) {
     const early = prFacts(inc.fix_url);
-    if (early && early.state === "MERGED") return toOwner(inc, "The fix was merged before the Reviewer agreed to it. Read it; Take back undoes it.");
+    if (early && early.state === "MERGED") return toOwner(inc, "The fix was merged before the Reviewer agreed to it. Read it. Approving keeps it and has the team confirm it worked; to undo it, revert that pull request.", "early_merge");
   }
   // CLAIM FIRST, THEN START. The row says "assigned" before any session exists, so a pass that dies half way, or two
   // passes close together, can never start two agents on one problem. If the session does not start, it is given back.
-  const claimAndLaunch = async (role, claim, step, note, extra) => {
+  const claimAndLaunch = async (role, claim, step, note, extra, o) => {
     if (NO_AGENTS) return log("  would start the", ROLE[role], "on", inc.title);
     const box = boxOk();
     if (!box.ok) return log("  this Mac is too busy to start the", ROLE[role], "now (" + box.why + "); it is tried again next run:", inc.title);
-    const before = { state: inc.state, attempts: inc.attempts || 0 };
+    const before = { state: inc.state, attempts: inc.attempts || 0, evidence: inc.evidence || {} };
     await patchIncident(inc, claim, step, note);
-    const id = launch(role, inc, extra);
+    const id = launch(role, inc, extra, o);
     if (!id) return patchIncident(inc, before);
     return patchIncident(inc, { session_name: id });
   };
@@ -420,8 +495,9 @@ async function advance(inc, paused, open) {
     if (busyArea) return log("  the", ROLE[inc.agent], "is on another problem; this one waits its turn:", inc.title);
     if (fixesToday() >= CFG.maxFixesPerDay) return log("  today's limit of", CFG.maxFixesPerDay, "automatic fixes is reached; waits until tomorrow:", inc.title);
     const m = modelFor(inc.agent, (inc.attempts || 0) + 1);
-    return claimAndLaunch(inc.agent, { state: "assigned", attempts: (inc.attempts || 0) + 1 }, inc.steps.some((s) => s.step === "assigned") ? null : "assigned", ROLE[inc.agent] + ", on " + m.model + " at " + m.effort + " effort", extra);
+    return claimAndLaunch(inc.agent, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null }, inc.steps.some((s) => s.step === "assigned") ? null : "assigned", ROLE[inc.agent] + ", on " + m.model + " at " + m.effort + " effort", extra);
   };
+  const review = (pr, n) => claimAndLaunch("reviewer", { state: "in_review", review_verdict: null, evidence: { ...ev, review_started: iso(), reviewers: n, review_token: undefined, review: undefined } }, null, null, reviewing(pr), { head: pr.head });
   switch (inc.state) {
     case "noticed": {
       if (inc.agent === "services" && (now() - Date.parse(inc.opened_at)) / 60000 < CFG.outsideFailMin) return; // most outages of somebody else's service end by themselves
@@ -429,27 +505,35 @@ async function advance(inc, paused, open) {
     }
     case "assigned": case "cause_found": {
       if (watched(inc)) return (now() - Date.parse(inc.opened_at)) > 864e5 ? toOwner(inc, "It has been failing for a day and there is nothing of ours to change. Decide whether the app should stop relying on it.") : null;
-      if (ss === "busy") return;
+      if (ss === "busy") return mine && (now() - mine.at) / 60000 > CFG.agentTimeoutMin ? toOwner(inc, "The " + ROLE[inc.agent] + " has worked on this for " + Math.round(CFG.agentTimeoutMin / 60) + " hours without a result. Its session is still open on your Mac; approving starts a fresh attempt.") : null;
       if (minutesIn(inc) < 15 && ss !== "ended") return;            // give a fresh session time to appear in the list
       if (ss === "ended" && minutesIn(inc) < 10) return;            // it may be writing its last report
       if ((inc.attempts || 0) >= 2) return toOwner(inc, "Two attempts by the " + ROLE[inc.agent] + " ended without a fix. Open the problem and decide what to do.");
       return start("A FIRST ATTEMPT ENDED WITHOUT A FIX. Start by finding out why (the earlier session may have left a branch or a note), then continue.");
     }
     case "fix_written": {
+      const pr = prFacts(inc.fix_url);
+      if (!pr) return unread();
+      if (!pr.ours) return toOwner(inc, NOT_OURS, "bad_verdict");
       if (!CFG.reviewer) return patchIncident(inc, { state: "in_review", review_verdict: "agree", review_note: "No Reviewer is configured." });
       if (paused) return;
-      return claimAndLaunch("reviewer", { state: "in_review" });
+      return review(pr, 1);
     }
     case "in_review": {
-      if (CFG.reviewer && inc.review_verdict && !(mine && mine.review && inc.evidence && inc.evidence.review === mine.review)) {
+      if (CFG.reviewer && inc.review_verdict && !verdictIsReviewers(inc)) {
         log("  a verdict was recorded without the Reviewer's token; it is not counted:", inc.title);
-        return toOwner(inc, "A review verdict was recorded that did not come from the Reviewer the manager started. The fix is written; read it yourself before approving.");
+        return toOwner(inc, "A review verdict was recorded that did not come from the Reviewer the manager started. The fix is written; read it yourself before approving.", "bad_verdict");
       }
       if (inc.review_verdict === "agree") {
         const pr = inc.fix_url ? prFacts(inc.fix_url) : null;
-        if (inc.fix_url && !pr) return log("  could not read the pull request yet:", inc.fix_url);
-        const gate = pr ? ownerGate(pr.files) : null;
-        if (gate || inc.agent === "database") return patchIncident(inc, { state: "waiting_owner", owner_reason: (gate || "It changes the live database.") + " The Reviewer agreed with the fix. Approving merges it" + (inc.agent === "database" ? ", which applies it to the live database." : ".") }, "reviewed", inc.review_note);
+        if (inc.fix_url && !pr) return unread();
+        if (pr && !reviewedOk(inc, pr)) {
+          if ((ev.rereviews || 0) >= 2) return toOwner(inc, "The fix changed after each of three reviews. Read it yourself before approving.", "bad_verdict");
+          log("  the pull request changed while it was being reviewed; it is reviewed again:", inc.title);
+          return patchIncident(inc, { state: "fix_written", review_verdict: null, evidence: { ...ev, rereviews: (ev.rereviews || 0) + 1 } });
+        }
+        const gate = pr ? needsOwner(inc, pr) : inc.agent === "database" ? "It changes the live database." : null;
+        if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " The Reviewer agreed with the fix. Approving merges it" + (inc.agent === "database" ? ", which applies it to the live database." : ".") }, "reviewed", inc.review_note);
         return patchIncident(inc, { state: "checks" }, "reviewed", inc.review_note);
       }
       if (inc.review_verdict === "block") {
@@ -457,18 +541,36 @@ async function advance(inc, paused, open) {
         await patchIncident(inc, { state: "noticed", review_verdict: null });
         return start(BLOCKED);
       }
-      if (ss === "busy" || minutesIn(inc) < 20) return;
-      if (minutesIn(inc) > 90) return toOwner(inc, "The Reviewer did not give a verdict. The fix is written; read it and approve it, or leave it.");
-      return claimAndLaunch("reviewer", {});   // the first Reviewer ended without a verdict: one more is started
+      // No verdict yet. The clock is the review's own start, not the row's last change, so it cannot be reset by a restart.
+      const since = (now() - Date.parse(ev.review_started || inc.updated_at)) / 60000;
+      if (ss === "busy" || since < 20) return;
+      if ((ev.reviewers || 1) >= 2 || since > 90) return toOwner(inc, "The Reviewer did not give a verdict. The fix is written; read it yourself, then approve it or leave it.", "no_verdict");
+      if (paused) return;
+      const pr = prFacts(inc.fix_url);
+      if (!pr) return unread();
+      return review(pr, 2);   // the first Reviewer ended without a verdict: one more is started, and only one
     }
     case "approved": {
       const pr = inc.fix_url ? prFacts(inc.fix_url) : null;
-      if (inc.fix_url && !pr) return;
-      if (pr && pr.state === "OPEN") return patchIncident(inc, { state: "checks" });   // a written fix that waited: merge it once its checks are green
+      if (inc.fix_url && !pr) return unread();
+      if (pr && pr.state === "OPEN") {
+        // The approval is for the pull request AS IT IS NOW. A commit pushed afterwards is not covered by it.
+        (state.approved = state.approved || {})[inc.id] = pr.head; saveState();
+        if (pr.red.length || pr.conflict) {
+          if (paused) return;
+          return claimAndLaunch(inc.agent, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, review_verdict: null }, "retry", "The fix did not pass its checks",
+            "YOUR FIX, " + inc.fix_url + ", " + (pr.conflict ? "NO LONGER MERGES CLEANLY WITH MAIN" : "DOES NOT PASS ITS CHECKS (" + pr.red.slice(0, 4).join(", ") + ")") + ". The owner approved another attempt. Correct the SAME pull request (its branch is " + pr.branch + "), then run `fix` again with the same address.");
+        }
+        // Reviewed already: merge it once its checks are green. Parked before a Reviewer agreed: the Reviewer reads it first.
+        return patchIncident(inc, { state: reviewedOk(inc, pr) ? "checks" : "fix_written" });
+      }
+      // "Merged before the Reviewer agreed" and "merged, not deployed": approving accepts it; the team confirms it went live and worked.
+      if (pr && pr.state === "MERGED" && ["early_merge", "no_deploy"].includes((state.asks || {})[inc.id])) return patchIncident(inc, { state: "checks" });
       if (paused) return;
       // No fix yet (the team had not started), or a first fix that is live and did not solve it: the owner's approval starts a specialist.
       const said = pr ? "A FIRST FIX, " + inc.fix_url + ", " + (pr.state === "MERGED" ? "IS LIVE AND DID NOT SOLVE THIS" : "WAS CLOSED UNMERGED") + ". The owner approved another attempt. Start from why the first one did not work." : "THE OWNER APPROVED THIS: you may now look into it and carry out what was proposed. Everything in the rules still applies.";
-      return claimAndLaunch(inc.agent, { state: "assigned", attempts: (inc.attempts || 0) + 1, ...(pr ? { fix_url: null, review_verdict: null, review_note: null } : {}) }, pr ? "retry" : "assigned", pr ? "After " + inc.fix_url : null, said);
+      // approved_at is cleared: this approval was to START. A fix that then touches an owner-only path asks again.
+      return claimAndLaunch(inc.agent, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, ...(pr ? { fix_url: null, review_verdict: null, review_note: null } : {}) }, pr ? "retry" : "assigned", pr ? "After " + inc.fix_url : null, said);
     }
     case "live": {
       // Step 3c settles a problem that is over. One still here 45 minutes after its fix went live was not solved by it
@@ -480,38 +582,49 @@ async function advance(inc, paused, open) {
     case "checks": {
       if (!inc.fix_url) return patchIncident(inc, { state: "live" }, "live");
       const pr = prFacts(inc.fix_url);
-      if (!pr) return;
+      if (!pr) return unread();
       if (pr.state === "MERGED") {
         const dep = gh(["run", "list", "--repo", GH_REPO, "--workflow", "deploy.yml", "--branch", "main", "--limit", "5", "--json", "conclusion,status,createdAt"]);
         const landed = Array.isArray(dep) && dep.some((r) => r.status === "completed" && r.conclusion === "success" && Date.parse(r.createdAt) >= Date.parse(pr.mergedAt) - 60000);
         if (!inc.steps.some((s) => s.step === "checks")) await patchIncident(inc, {}, "checks", "merged");
-        if (!landed) return now() - Date.parse(pr.mergedAt) > 90 * 60000 ? toOwner(inc, "The fix is merged, but no deploy has succeeded since. The live site does not have it yet.") : null;
+        if (!landed) return now() - Date.parse(pr.mergedAt) > 90 * 60000 && minutesIn(inc) > 30 ? toOwner(inc, "The fix is merged, but no deploy has succeeded since. The live site does not have it yet. Approving has the team look again.", "no_deploy") : null;
         // A check that runs nightly would stay red until tomorrow and read as "not solved": start it again now.
-        if (!NO_AGENTS) for (const k of (inc.evidence && inc.evidence.tests) || []) if (k.startsWith("workflow:") && !["workflow:deploy.yml", "workflow:build-check.yml"].includes(k)) sh("gh", ["workflow", "run", k.slice(9), "--repo", GH_REPO, "--ref", "main"]);
+        if (!NO_AGENTS) for (const k of ev.tests || []) if (k.startsWith("workflow:") && !["workflow:deploy.yml", "workflow:build-check.yml"].includes(k)) sh("gh", ["workflow", "run", k.slice(9), "--repo", GH_REPO, "--ref", "main"]);
         return patchIncident(inc, { state: "live" }, "live");
       }
       if (pr.state === "CLOSED") return toOwner(inc, "The fix’s pull request was closed without being merged.");
-      // The owner's approval covers what waits for them; without one, the gate is asked again here, on the files as they are NOW.
-      const gate = ownerGate(pr.files);
-      if ((gate || inc.agent === "database") && !inc.approved_at) return patchIncident(inc, { state: "waiting_owner", owner_reason: (gate || "It changes the live database.") + " Approving merges it." });
-      if (pr.conflict) return toOwner(inc, "The fix no longer merges cleanly with main.");
+      if (!pr.ours) return toOwner(inc, NOT_OURS, "bad_verdict");
+      // WHAT IS MERGED IS WHAT WAS REVIEWED. However this row came to say "checks", the verdict is checked again here,
+      // against the commit the pull request has NOW: a commit pushed after the Reviewer agreed sends it back to be read.
+      if (!reviewedOk(inc, pr)) {
+        if ((ev.rereviews || 0) >= 2) return toOwner(inc, "The fix kept changing after it was reviewed. Read it yourself before approving.", "bad_verdict");
+        log("  the pull request is not at the commit that was reviewed; it is reviewed again:", inc.title);
+        return patchIncident(inc, { state: "fix_written", review_verdict: null, evidence: { ...ev, rereviews: (ev.rereviews || 0) + 1 } });
+      }
+      // The owner's approval covers the commit they approved; without one, the gate is asked here, on the files as they are NOW.
+      const gate = needsOwner(inc, pr);
+      if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " Approving merges it." });
+      if (pr.conflict) return toOwner(inc, "The fix no longer merges cleanly with main. Approving has the " + ROLE[inc.agent] + " bring it up to date.");
       if (pr.red.length) {
         if (minutesIn(inc) <= 30) return null;
         // The red check may be main's own fault, put right since this fix was written. Its branch is brought up to date
-        // with main ONCE (GitHub merges main into it; nothing is written by hand) and the checks are waited for again.
-        if (!(inc.evidence && inc.evidence.refreshed)) {
+        // with main ONCE (GitHub merges main into it; nothing is written by hand). That makes a new commit, so the next
+        // pass sends it to the Reviewer again before anything is merged.
+        if (!ev.refreshed) {
           if (!NO_AGENTS) sh("gh", ["pr", "update-branch", inc.fix_url]);
           log("  the fix's checks are red (" + pr.red.slice(0, 3).join(", ") + "); its branch is brought up to date with main once:", inc.title);
-          return patchIncident(inc, { evidence: { ...(inc.evidence || {}), refreshed: iso() } });
+          return patchIncident(inc, { evidence: { ...ev, refreshed: iso() } });
         }
-        return toOwner(inc, "The fix does not pass its checks, also after it was brought up to date with main: " + pr.red.slice(0, 4).join(", ") + ".");
+        return toOwner(inc, "The fix does not pass its checks, also after it was brought up to date with main: " + pr.red.slice(0, 4).join(", ") + ". Approving has the " + ROLE[inc.agent] + " correct it.");
       }
       if (pr.pending || !pr.count) return minutesIn(inc) > CFG.checksTimeoutMin ? toOwner(inc, "The fix’s checks have not finished after " + Math.round(CFG.checksTimeoutMin / 60) + " hours.") : null;
       if (paused) return;
       if (NO_AGENTS) return log("  would merge", inc.fix_url);
       sh("gh", ["pr", "ready", inc.fix_url]);
-      const merged = sh("gh", ["pr", "merge", inc.fix_url, "--squash"]);
-      log(merged == null ? "  the merge was refused; it is tried again next run:" : "  merged", inc.fix_url);
+      // --match-head-commit: GitHub itself refuses if a commit arrived between this pass reading the pull request and merging it.
+      const merged = sh("gh", ["pr", "merge", inc.fix_url, "--squash", "--match-head-commit", pr.head]);
+      if (merged == null) return tried(inc, "merge") > 6 ? toOwner(inc, "GitHub refused to merge the fix six times. Open the pull request to see why.") : log("  the merge was refused; it is tried again next run:", inc.fix_url);
+      log("  merged", inc.fix_url, "at", pr.head.slice(0, 9));
       return;
     }
     default: return;
@@ -543,6 +656,10 @@ if (state.pass % CFG.functionsEveryPasses === 1 || CFG.functionsEveryPasses <= 1
 await testPushQueue();
 testLocalJobs();
 await testRelease();
+// The manager's own tools. Without gh it cannot see a red check or merge a fix; without claude it cannot start an agent.
+// Either would otherwise read as a quiet, healthy app with a fresh heartbeat.
+test("j_team", "manager:gh", "The manager can ask GitHub", Array.isArray(gh(["run", "list", "--repo", GH_REPO, "--limit", "1", "--json", "status"])), "gh did not answer on this Mac, so the checks on main keep their last answers and no fix can be merged");
+test("j_team", "manager:claude", "The manager can start an agent", Array.isArray(sessions()), "`claude agents` did not answer on this Mac, so no agent can be started");
 if (state.pass % CFG.outsideEveryPasses === 1 || CFG.outsideEveryPasses <= 1) await testOutside();
 const checks = await writeChecks(prev);
 // a test not run this pass (an outside service, a workflow gh could not list) keeps its last answer
@@ -557,7 +674,7 @@ const open = () => incidents.filter((i) => !i.resolved_at);
 const openFp = () => new Set(open().map((i) => i.fingerprint));
 
 // 3a. tests that have failed twice in a row -> one incident per ROOT part
-const twice = (c) => now() - Date.parse(c.since) >= (G.byId[c.part] && G.byId[c.part].agent === "services" ? CFG.outsideFailMin : 4) * 60000;
+const twice = (c) => now() - Date.parse(c.since) >= (G.byId[c.part] && G.byId[c.part].agent === "services" ? CFG.outsideFailMin : c.check_key.startsWith("function:") ? CFG.functionsEveryPasses * 5 + 4 : 4) * 60000;
 const failingParts = [...new Set(failing.filter((c) => G.byId[c.part] && twice(c)).map((c) => c.part))];
 const rootIds = rootParts(failingParts, open().map((i) => i.part).filter((p) => !failingParts.includes(p)));
 // A part's failing tests are ONE problem (eight tables of one group refusing has one cause), except the checks on
@@ -582,26 +699,28 @@ for (const pr of errorProblems(errors, liveBuilds)) {
   if (Object.keys(reach(pr.part, G.needs)).concat(pr.part).some((d) => open().some((i) => i.part === d))) continue; // a part it needs already has a problem open: that is the cause
   const p = G.byId[pr.part], what = pr.kind === "read" ? "A read is failing" : pr.kind === "save" ? "A save is failing" : "A crash";
   const inc = await openIncident({ fingerprint: pr.fingerprint, part: pr.part, title: (what + " on " + p.label).slice(0, 160),
-    detail: `${pr.count} report${pr.count === 1 ? "" : "s"} from ${pr.people.size} ${pr.people.size === 1 ? "climber" : "climbers"} between ${pr.first.slice(11, 16)} and ${pr.last.slice(11, 16)} UTC, on build ${cleanBuild(pr.sample.build) || "unknown"}.` + (pr.ops.size ? " It names: " + [...pr.ops].join(", ") + "." : "") + " The device’s own words are kept with the problem and are shown to the agent as information only.",
-    evidence: { kind: pr.kind, count: pr.count, people: pr.people.size, build: cleanBuild(pr.sample.build), screens: [...pr.screens], ops: [...pr.ops], first: pr.first, last: pr.last, untrusted: redact(pr.sample.message) },
+    detail: `${pr.count} report${pr.count === 1 ? "" : "s"} from ${pr.people.size} ${pr.people.size === 1 ? "climber" : "climbers"} between ${pr.first.slice(11, 16)} and ${pr.last.slice(11, 16)} UTC, on build ${cleanBuild(pr.sample.build) || "unknown"}.` + (cleanOp(pr.sample) ? " It names: " + cleanOp(pr.sample) + "." : "") + " The device’s own words are kept with the problem and are shown to the agent as information only.",
+    evidence: { kind: pr.kind, count: pr.count, people: pr.people.size, build: cleanBuild(pr.sample.build), screens: [...pr.screens], ops: cleanOp(pr.sample) ? [cleanOp(pr.sample)] : [], first: pr.first, last: pr.last, untrusted: redact(pr.sample.message) },
     owner: pr.owner ? "Only one climber’s device has reported this, so the team has not started on its own. Approve to have the " + ROLE[p.agent] + " look into it." : null });
   if (inc) incidents.push(inc);
 }
 // 3c. what is over
-for (const inc of open()) {
+for (const inc of open()) { try {
   const tests = (inc.evidence && inc.evidence.tests) || null;
   if (tests) {
     const still = allChecks.filter((c) => c.part === inc.part && tests.includes(c.check_key) && c.ok === false);
     const steady = allChecks.filter((c) => c.part === inc.part && tests.includes(c.check_key)).every((c) => c.ok && now() - Date.parse(c.since) >= 4 * 60000);
-    if (!still.length && steady) await patchIncident(inc, { state: inc.fix_url || ["live", "checks"].includes(inc.state) ? "fixed" : "closed", resolved_at: iso() }, "fixed", inc.fix_url ? "The tests pass again." : "It recovered without a fix from the team.");
+    // "Fixed by the team" only when the team's fix reached main (or its agent put it right without code: `done`).
+    const byTeam = inc.state === "live" || (inc.state === "checks" && inc.steps.some((x) => x.step === "checks" && x.note === "merged"));
+    if (!still.length && steady) await patchIncident(inc, { state: byTeam ? "fixed" : "closed", resolved_at: iso() }, "fixed", byTeam ? "The tests pass again." : inc.fix_url ? "The tests pass again without the team’s fix, which was not merged: " + inc.fix_url : "It recovered without a fix from the team.");
   } else {
-    const again = errors.filter((e) => !(liveBuilds && e.build && !liveBuilds.has(e.build)) && fingerprintOf(e.kind === "read" || e.kind === "save" ? e.kind : "crash", partOfError(MAP, e) || "r_frame", e.message) === inc.fingerprint);
+    const again = errors.filter((e) => !(liveBuilds && !liveBuilds.has(e.build)) && fingerprintOf(e.kind === "read" || e.kind === "save" ? e.kind : "crash", partOfError(MAP, e) || "r_frame", e.message) === inc.fingerprint);
     const lastSeen = again.length ? Date.parse(again[0].created_at) : Date.parse((inc.evidence && inc.evidence.last) || inc.opened_at);
     const liveAt = (inc.steps.filter((s) => s.step === "live").pop() || {}).at;
     if (inc.state === "live" && liveAt && now() - Date.parse(liveAt) > 30 * 60000 && lastSeen < Date.parse(liveAt)) await patchIncident(inc, { state: "fixed", resolved_at: iso() }, "fixed", "No device has reported it since the fix went live.");
     else if (["noticed", "waiting_owner"].includes(inc.state) && !inc.fix_url && now() - lastSeen > 6 * 3600000) await patchIncident(inc, { state: "closed", resolved_at: iso() }, "fixed", "It stopped being reported.");
   }
-}
+} catch (e) { log("  could not settle", inc.title + ":", e.message); } }
 // 4. move every open problem along, oldest first
 for (const inc of launchOrder(open())) { try { await advance(inc, !!teamRow.paused, open()); } catch (e) { log("  could not advance", inc.title + ":", e.message); } }
 // a fix the owner asked to take back
@@ -610,10 +729,15 @@ for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_a
   if (s && (sessionState(s.session) === "busy" || now() - s.at < 30 * 60000)) continue;
   if (teamRow.paused || NO_AGENTS) { log("  a fix waits to be taken back:", inc.title); continue; }
   if (inc.agent === "database") { log("  a database change is not taken back by a revert; left for the owner:", inc.title); continue; }
-  if (s && s.n >= 2) { log("  two attempts to take this fix back ended without a result; left for the owner:", inc.title); continue; }
+  if (s && s.n >= 2) {
+    log("  two attempts to take this fix back ended without a result; the owner is told:", inc.title);
+    const r = await db("/rest/v1/system_incidents?id=eq." + inc.id, { method: "PATCH", prefer: "return=minimal", body: { take_back_at: null, take_back_by: null, updated_at: iso(), steps: (inc.steps || []).concat([{ step: "take_back_failed", at: iso(), note: "Two attempts to take this fix back ended without a result. To undo it, revert " + inc.fix_url + " on GitHub." }]) } });
+    if (r.status < 300) { delete state.sessions["back:" + inc.id]; saveState(); }
+    continue;
+  }
   if (!boxOk().ok) { log("  this Mac is too busy to start a take-back now; tried again next run:", inc.title); continue; }
   const id = launch("release", inc, "THE OWNER ASKED FOR THIS FIX TO BE TAKEN BACK. Open a pull request that reverts " + inc.fix_url + " (git revert of its merge commit, nothing else), wait for its checks, merge it, confirm the deploy, then run the `taken-back` command. If it cannot be reverted cleanly, or the revert would undo a database change, do not force it: run `not-taken-back` and say why.");
-  if (id && id !== "dry") state.sessions["back:" + inc.id] = { role: "release", session: id, at: now(), n: ((s && s.n) || 0) + 1 };
+  if (id && id !== "dry") { state.sessions["back:" + inc.id] = { role: "release", session: id, at: now(), n: ((s && s.n) || 0) + 1 }; saveState(); }
 }
 
 // 5. heartbeat, and the daily summary
@@ -628,8 +752,9 @@ if (state.summaryDay !== today() && new Date().getHours() >= CFG.summaryHour) {
     `Automatic fixes started yesterday and today: ${state.launches.filter((l) => l.role !== "reviewer" && now() - Date.parse(l.at) < 2 * 864e5).length} (limit ${CFG.maxFixesPerDay} a day).`].join(" ").slice(0, 2000);
   body.summary_at = iso(); state.summaryDay = today();
 }
-if (!DRY) { const r = await db("/rest/v1/system_team?id=is.true", { method: "PATCH", body, prefer: "return=minimal" }); if (r.status >= 300) throw new Error("could not write the heartbeat: " + why(r)); }
 state.launches = state.launches.filter((l) => now() - Date.parse(l.at) < 7 * 864e5);
 for (const k of Object.keys(state.sessions)) if (now() - state.sessions[k].at > 7 * 864e5) delete state.sessions[k];
-saveState();
+{ const live = new Set(open().map((i) => i.id)); for (const m of [state.tries, state.reviews, state.approved, state.asks]) for (const k of Object.keys(m || {})) if (!live.has(k.split(":")[0])) delete m[k]; }
+saveState();   // before the heartbeat, which can fail: what this pass started must be on disk either way
+if (!DRY) { const r = await db("/rest/v1/system_team?id=is.true", { method: "PATCH", body, prefer: "return=minimal" }); if (r.status >= 300) throw new Error("could not write the heartbeat: " + why(r)); }
 log(`done: ${h.working} of ${h.total} parts working, ${open().length} open problem${open().length === 1 ? "" : "s"}${teamRow.paused ? ", team PAUSED" : ""}`);

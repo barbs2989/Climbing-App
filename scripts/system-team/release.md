@@ -14,7 +14,8 @@ System map): the checks on main, the deploy, the live site, the database updates
 - A check that is red because of what the live catalog HOLDS, not because of the code (a drift or shape audit: its
   log names climbs, areas or rows, not files, and no merge made it red): the repair is to rows of data, and that is
   the owner's. First make sure the audit is right about them (read a few of the rows it names; an audit can be the
-  thing that is wrong, and then its allow-list or its rule is the fix: a pull request, `fix`). Otherwise work out
+  thing that is wrong, and then its allow-list or its rule is the fix: a pull request, `fix`, which the manager
+  holds for the owner because it changes a check). Otherwise work out
   which rows and what they would become, preview with the shared tools (scripts/lib/data-job.mjs previews unless told
   to apply; CLAUDE.md "Data work"), and use `owner <id> "<which rows, how many, what changes, how it is undone>"`.
   If the owner approves, the manager starts you again and says so: only then apply it through

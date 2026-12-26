@@ -137,7 +137,7 @@ function touches(text) {
   for (const m of text.matchAll(/storage\/v1\/object\/(?:public\/)?([a-z0-9_-]+)/g)) out.buckets.add(m[1]);
   for (const m of text.matchAll(/\.rpc\(\s*["'`]([a-z0-9_]+)["'`]/g)) { out.rpc.add(m[1]); for (const t of fnTables[m[1]] || []) out.tables.add(t); }
   for (const m of text.matchAll(/functions\.invoke\(\s*["'`]([a-z0-9_-]+)["'`]|functions\/v1\/([a-z0-9_-]+)/g)) out.fns.add(m[1] || m[2]);
-  for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) {
+  for (const m of text.matchAll(/https?:\/\/(?:\{[a-z]\}\.)?([a-z0-9.-]+\.[a-z]{2,})/gi)) {   // {s}. is a map library's "any of its servers"
     const line = text.slice(text.lastIndexOf("\n", m.index) + 1, m.index);
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) continue; // a comment
     out.hosts.add(m[1].toLowerCase());
@@ -152,7 +152,9 @@ const touch = Object.fromEntries(Object.keys(src).map((f) => [f, touches(src[f])
 const edges = new Map(); // "a>b" -> kind
 const edge = (a, b, kind) => { if (a === b || !byId[a] || !byId[b]) return; const k = a + ">" + b; if (!edges.has(k) || kind !== "declared") edges.set(k, edges.get(k) && edges.get(k) !== "declared" ? edges.get(k) : kind); };
 const storeEdges = (id, t) => {
-  for (const x of t.tables) { if (partOfTable[x]) edge(id, partOfTable[x], "reads"); else if (!allTables.has(x) && !migTables.has(x)) { /* a view or a name that is no table */ } }
+  // A table the code reads must be on the map even before SUPABASE_SCHEMA.sql knows it (a migration in the same pull
+  // request creates it, and the schema file is only regenerated once that is live). Anything else is a view or no table.
+  for (const x of t.tables) { if (partOfTable[x]) edge(id, partOfTable[x], "reads"); else if (allTables.has(x) || migTables.has(x)) err(`${byId[id].label} (${id}) reads the table "${x}", which is in no table group of the map`); }
   for (const x of t.buckets) if (partOfBucket[x]) edge(id, partOfBucket[x], "reads");
   for (const x of t.hosts) if (partOfHost[x]) edge(id, partOfHost[x], "reads");
   for (const x of t.fns) if (partOfFn[x]) edge(id, partOfFn[x], "calls");

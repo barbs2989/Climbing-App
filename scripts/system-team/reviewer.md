@@ -29,6 +29,9 @@ check of your own when a claim in the fix can be tested in a minute.
 Finish with exactly one of:
   review <id> agree <token> "<what you checked, in one or two plain sentences>"
   review <id> block <token> "<what is wrong, plainly enough that the author can correct it>"
-  owner <id> "<why this is the owner's decision, and what you recommend>"
+  owner <id> <token> "<why this is the owner's decision, and what you recommend>"
 The token is in this brief and is yours alone. It goes in that command and nowhere else.
+Your verdict is for ONE commit, the one named at the end of this brief. Read the pull request at that commit
+(`gh pr diff <number>` shows it; `gh pr view <number> --json headRefOid` says which commit is newest). If a newer
+commit has arrived by the time you finish, your verdict is not used and the manager asks for another review.
 When in doubt, block. A blocked fix costs an hour; a wrong one reaches every climber.
