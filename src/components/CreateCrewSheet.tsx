@@ -57,9 +57,9 @@ export function SavedClimbList({ picks, formedIds = [], onRoute, disabled = fals
     {total > FILTER_AT ? <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter your saved climbs" aria-label="Filter your saved climbs" style={{ width: "100%", boxSizing: "border-box", padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.bg, color: C.text, marginBottom: 8, fontFamily: "inherit" }} /> : null}
     {shown.map(g => <div key={g.list.id} style={{ marginBottom: 12 }}>
       {g.list.name ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase", color: C.label, margin: "0 2px 4px", overflowWrap: "anywhere" }}>{g.list.name}</div> : null}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", flexDirection: "column" }}>
         {g.rs.map(r => { const has = formedIds.includes(r.id); const off = has || disabled; const where = [r.grade, routePlace(r)].filter(Boolean).join(" · ");
-          return <button key={r.id} type="button" disabled={off} onClick={() => onRoute(r.id)} style={{ ...ROW, cursor: off ? "default" : "pointer", color: off ? C.textMuted : C.text }}>
+          return <button key={r.id} type="button" disabled={off} onClick={() => onRoute(r.id)} style={{ ...ROW, padding: "8px 0", borderRadius: 0, border: "none", borderBottom: "1px solid " + C.borderLight, background: "none", cursor: off ? "default" : "pointer", color: off ? C.textMuted : C.text }}>
             <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{r.name}</span>{where ? <span style={SUB}>{where}</span> : null}</span>
             {has ? <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: C.textSub, border: "1px solid " + C.border, borderRadius: 20, padding: "2px 8px" }}>Crew formed</span> : null}
           </button>; })}

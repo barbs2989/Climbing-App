@@ -77,6 +77,10 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     report("95", "r3", MATE, 19, 4, "Summit", "Loose rock in the lower gully, so we climbed close together. The crest itself is excellent.", { cond_tags: ["Loose rock", "Windy"], photos: [{ url: PICS[3], alt: "The crest" }], trail_condition: "Clear", bug_pressure: "Light", water_level: "Flowing at camp" }),
   ];
 
+  // Recorded tracks, joined to reports 91 and 92 by id (third pass): [lat, lng, feet, seconds].
+  const line = k => Array.from({ length: 24 }, (_, i) => [47.82 + i * 0.0004 * k, -121.57 + Math.sin(i / 3) * 0.0006, 800 + i * 30, i * 300]);
+  const TRACKS = [["91", MATE, 4, 210, 1], ["92", OTHER, 12, 260, -1]].map(([n, user_id, days, c2c, k]) => ({ id: id(n), route_id: "r1", user_id, date_climbed: ymd(-days), car_to_car_minutes: c2c, gpx_track: { pts: line(k) } }));
+
   const person = (uid, name, username, location, grade, extra) => ({ id: uid, name, username, avatar: null, bio: "Looking for steady partners for weekends.", location, disciplines: ["trad", "alpine"], sport_grade: "5.10b", trad_grade: grade, boulder_grade: "V3", show_name: true, resume_public: true, availability: [], avail_week: [], hiking_speed_ft_hr: 1500, dist_mi: 24, free_from: null, free_to: null, ...extra });
   const PARTNERS = [person(MATE, "River Walker", "riverwalker", "Seattle, WA", "5.9"), person(OTHER, "Morgan Hill", "morganhill", "Index, WA", "5.10c", { dist_mi: 6, free_from: ymd(2), free_to: ymd(9) }), person(C1, "Ash Okafor", "ashok", "Bellingham, WA", "5.10a", { dist_mi: 61 })];
 
@@ -107,7 +111,7 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     climb_logs: u => {
       if (/user_id=eq\./.test(u)) return undefined;
       const r = which(u);
-      if (r && /route_id=eq/.test(u)) return /gpx_track=not/.test(u) ? [] : REPORTS.filter(x => x.route_id === r);
+      if (r && /route_id=eq/.test(u)) return /gpx_track=not/.test(u) ? TRACKS.filter(x => x.route_id === r) : REPORTS.filter(x => x.route_id === r);
       if (/[?&]id=in\./.test(u)) { const rows = REPORTS.filter(x => u.includes(x.id)); return rows.length ? rows : undefined; }
       return undefined;
     },
