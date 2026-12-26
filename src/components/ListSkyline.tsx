@@ -25,9 +25,10 @@ export default function ListSkyline({ peaks, finished, mine }: ListSkylineProps)
   const n = peaks.length;
   const fts = peaks.map(p => Number(p.ft) || 0).filter(f => f > 0);
   const lo = fts.length ? Math.min(...fts) : 0, hi = fts.length ? Math.max(...fts) : 0;
-  const slot = W / n, half = Math.max(slot * 0.85, 7);
+  /* Summits are spread from one half-peak in to one half-peak short of the far edge, so the first and last are drawn whole. */
+  const half = Math.min(Math.max((W / n) * 0.85, 7), W / 4), gap = n > 1 ? (W - 2 * half) / (n - 1) : 0;
   const tall = (p: SkylinePeak) => { const f = Number(p.ft) || 0; return 20 + (hi > lo && f > 0 ? (f - lo) / (hi - lo) : 0.5) * 44; };
-  const shape = (p: SkylinePeak, i: number) => { const x = slot * (i + 0.5); return "M" + (x - half).toFixed(1) + "," + BASE + " L" + x.toFixed(1) + "," + (BASE - tall(p)).toFixed(1) + " L" + (x + half).toFixed(1) + "," + BASE; };
+  const shape = (p: SkylinePeak, i: number) => { const x = n > 1 ? half + gap * i : W / 2; return "M" + (x - half).toFixed(1) + "," + BASE + " L" + x.toFixed(1) + "," + (BASE - tall(p)).toFixed(1) + " L" + (x + half).toFixed(1) + "," + BASE; };
   const done = peaks.filter(p => p.on).length;
   const ink = finished ? C.green : C.brand;
   const step = done ? Math.min(70, 900 / done) : 0;
