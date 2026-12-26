@@ -1,0 +1,36 @@
+{
+ "co_apache_peak_queen_s_way": {
+  "area": "co_apache_peak",
+  "set": {
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/queens-way-apache-peak/162380",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 miles one way (3,000 feet gain) = 7.40 km"
+     },
+     {
+      "url": "https://api.theoutbound.com/colorado/hiking/climb-apache-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 miles round trip, Queens Way, Long Lake TH = 5 mi one way = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/queens-way-apache-peak/162380",
+    "https://api.theoutbound.com/colorado/hiking/climb-apache-peak"
+   ],
+   "confidence": "high",
+   "notes": "Long Lake trailhead, matches our approach. Early-season road closure adds distance."
+  }
+ }
+}

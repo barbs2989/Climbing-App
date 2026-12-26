@@ -1,0 +1,102 @@
+{
+ "ab_mount_louis_the_kain_route": {
+  "area": "ab_mount_louis",
+  "set": {
+   "dist_km": 9,
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "18 km, starts and ends at Fireside Day Use Area, so 9 km one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada"
+   ],
+   "confidence": "medium",
+   "notes": "Fireside trailhead. FKT page: Kain Route with Perren Crack finish. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_the_gargoyle": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://www.summitpost.org/route/637177/gargoyle-iii-5-10a.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit from the same trailhead. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_homage_to_the_spider": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://stephabegg.com/?p=7872"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit; Edith Pass trailhead is the Fireside one. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ }
+}

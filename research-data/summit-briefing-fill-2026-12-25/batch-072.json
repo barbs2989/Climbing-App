@@ -1,0 +1,121 @@
+{
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_snowfield": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 1.61,
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate from Summit Lake TH: 2 miles round trip, so 1 mile one way = 1.609 km"
+     },
+     {
+      "url": "https://frontrangeskimo.squarespace.com/evans/",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 'From Summit Lake TH: 1 mile'"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan7",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Moderate: 1,500 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan7",
+    "https://frontrangeskimo.squarespace.com/evans/"
+   ],
+   "confidence": "medium",
+   "notes": "Summit Lake trailhead. 14ers' North Face Moderate follows the snow up the middle of the face to the summit ridge, taken to be this snowfield line."
+  }
+ },
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_snave": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "dist_km": 1.61,
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan8",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Steep from Summit Lake TH: 2 miles round trip, so 1 mile one way = 1.609 km"
+     },
+     {
+      "url": "https://summitpost.org/snave-ii/165766",
+      "retrieved_at": "2026-12-25",
+      "fact": "From Summit Lake TH less than 1 mile to summit (no exact figure)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan8",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Face Steep from Summit Lake TH (12,850 ft): 1,500 ft gain"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106469554/the-snave",
+      "retrieved_at": "2026-12-25",
+      "fact": "The Snave starts above Summit Lake and tops out at the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan8",
+    "https://summitpost.org/snave-ii/165766",
+    "https://www.mountainproject.com/route/106469554/the-snave"
+   ],
+   "confidence": "low",
+   "notes": "Summit Lake trailhead. Both figures come from 14ers' North Face Steep couloir, which may not be the same line as The Snave.",
+   "doubtful": [
+    "dist_km",
+    "gain_ft"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_northwest_couloir": "Mountain Project gives a half hour hike and 1/4 mile ridge walk to the summit, no total distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_road_less_warren": "Chicago Lakes side; no published distance or gain to the base",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_shinzo_abe_s_third_arrow": "Black Wall; no published distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_shooting_star": "Black Wall; no published distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_silhouette": "Black Wall; AAJ gives only a 2-3 hour walk from Guanella Pass, no distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_snorkmaiden_s_surprise": "no published distance or gain found for the cirque lines",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_telepherique": "approached from the summit lot; no published distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_bib_1st_apron": "no published distance or gain found to the First Apron",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_ghost": "Black Wall; no published distance or gain",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_road": "only 5 miles from Echo Lake to the first Chicago Lake seen in a search summary; nothing published to the base",
+  "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_tike_s_trike": "rappel-in line from the summit; no walk-in figure"
+ }
+}

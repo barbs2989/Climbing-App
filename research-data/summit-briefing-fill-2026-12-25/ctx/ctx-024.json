@@ -1,0 +1,498 @@
+[
+ {
+  "area_id": "wa_burgundy_spire",
+  "peak": "Burgundy Spire",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_silver_star_and_wine_spires.wa_burgundy_spire",
+  "lat": 48.553455,
+  "lng": -120.590745,
+  "summit_ft": 8483,
+  "siblings_with_figures": [
+   {
+    "name": "Action Potential",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "one_way_km": 5.31,
+    "gain_ft": 4170
+   },
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.83,
+    "gain_ft": 4170
+   },
+   {
+    "name": "Ultramega OK",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 5.31,
+    "gain_ft": 4170
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_burgundy_spire_corkscrew_route",
+    "name": "Corkscrew Route",
+    "discipline": "alpine",
+    "grade": "5.8 PG13",
+    "pitches": 15,
+    "length_m": 457,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Burgundy Spire; verify current trail and road conditions.",
+    "our_trailhead": "SR 20 pullout near milepost 166 (Burgundy Col trail)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_colfax_peak",
+  "peak": "Colfax Peak",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_colfax_peak",
+  "lat": 48.771634,
+  "lng": -121.843953,
+  "summit_ft": 9440,
+  "siblings_with_figures": [
+   {
+    "name": "Cosley-Houston Couloir",
+    "discipline": "alpine",
+    "grade": "WI4",
+    "one_way_km": 7.48,
+    "gain_ft": 5790
+   },
+   {
+    "name": "Ford's Theatre",
+    "discipline": "ice",
+    "grade": "AI4+",
+    "one_way_km": null,
+    "gain_ft": 5790
+   },
+   {
+    "name": "Kimchi Suicide Volcano",
+    "discipline": "alpine",
+    "grade": "AI4+",
+    "one_way_km": 8.05,
+    "gain_ft": 5790
+   },
+   {
+    "name": "Polish Route",
+    "discipline": "alpine",
+    "grade": "WI6",
+    "one_way_km": 7.24,
+    "gain_ft": 5790
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_colfax_peak_fords_theatre",
+    "name": "Ford's Theatre",
+    "discipline": "ice",
+    "grade": "AI4+",
+    "pitches": 4,
+    "length_m": 152,
+    "high_point_ft": 9440,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Same as the Cosley-Houston and Polish Route: from Glacier, WA via Glacier Creek Road (FS-39) to the Heliotrope Ridge trailhead, up the Heliotrope Ridge Trail onto the Coleman Glacier moraine, then glacier travel to the base of Colfax's north face.",
+    "our_trailhead": "Heliotrope Ridge Trailhead (Trail #677, FR-39)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_gilbert_peak",
+  "peak": "Gilbert Peak",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_gilbert_peak",
+  "lat": 46.488625,
+  "lng": -121.408385,
+  "summit_ft": 8184,
+  "siblings_with_figures": [
+   {
+    "name": "Conrad Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 4200
+   },
+   {
+    "name": "Klickton Divide (via Warm Lake)",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 17.3,
+    "gain_ft": 4600
+   },
+   {
+    "name": "Meade Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 16.9,
+    "gain_ft": 4600
+   },
+   {
+    "name": "West Route",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 17.7,
+    "gain_ft": 4000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_gilbert_peak_conrad_glacier",
+    "name": "Conrad Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8184,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the South Tieton Creek/Conrad Meadows Trailhead, approach the north side of the peak and ascend the east side of Conrad Glacier to a saddle around 7,200 ft.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_glacier_peak",
+  "peak": "Glacier Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak",
+  "lat": 48.111844,
+  "lng": -121.11412,
+  "summit_ft": 10541,
+  "siblings_with_figures": [
+   {
+    "name": "Disappointment Peak Cleaver (Gerdine Ridge / Cool Glacier)",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 29.77,
+    "gain_ft": 9400
+   },
+   {
+    "name": "Frostbite Ridge",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "one_way_km": 34.6,
+    "gain_ft": 9200
+   },
+   {
+    "name": "Kennedy Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 41.04,
+    "gain_ft": 8200
+   },
+   {
+    "name": "Sitkum Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 37.82,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_glacier_peak_sitkum_glacier",
+    "name": "Sitkum Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": 1448,
+    "high_point_ft": 10541,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the North Fork Sauk River Trailhead (off Sloan Creek Road, FR 49), follow North Fork Sauk Trail #649 up the valley through old-growth forest, past the Red Creek bridge to Mackinaw Shelter, then up a long series of switchbacks to meet the Pacific Crest Trail at about 5,950 ft, roughly 8-9 miles from the car. White Pass and its camp are a short way south along the PCT; this route does not go there. Turn north on the PCT and cross Red Pass (about 6,500 ft) a mile or two on, then descend into the upper White Chuck valley and follow the PCT down it for roughly 7-9 miles, past the old White Chuck River Trail junction (~3,850 ft), to a forested campsite near 4,100 ft beside Sitkum Creek. There",
+    "our_trailhead": "North Fork Sauk River Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_golden_horn",
+  "peak": "Golden Horn",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_golden_horn",
+  "lat": 48.60368,
+  "lng": -120.732189,
+  "summit_ft": 8366,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "one_way_km": 17.7,
+    "gain_ft": 2700
+   },
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": null,
+    "one_way_km": null,
+    "gain_ft": 3500
+   },
+   {
+    "name": "Southwest Route",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 18.51,
+    "gain_ft": 2700
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_golden_horn_north_face",
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8366,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The standard access to Golden Horn's north side starts from the Rainy Pass PCT North trailhead on Hwy 20, following the PCT north over Cutthroat and Granite Passes and up the small, unsigned spur to Snowy Lakes (~6,700 ft); a rougher, off-trail alternative bushwhacks up Swamp Creek from a highway pullout about 3 miles before Rainy Pass. From Snowy Lakes, travel northwest toward Golden Horn's basin to access the north aspect; this is the general basin-access line reported by parties, not pitch-by-pitch beta for the original 1958 North Face route.",
+    "our_trailhead": "Rainy Pass PCT North Trailhead"
+   },
+   {
+    "id": "wa_golden_horn_northeast_arete",
+    "name": "Northeast Arête",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 5,
+    "length_m": null,
+    "high_point_ft": 8366,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same general Snowy Lakes basecamp approach as the standard route (PCT from Rainy Pass), continuing to the base of the northeast side of the peak; expect to find your own way from there.",
+    "our_trailhead": "Rainy Pass North Trailhead (PCT)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_kangaroo_temple",
+  "peak": "Kangaroo Temple",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_kangaroo_ridge.wa_kangaroo_temple",
+  "lat": 48.502285,
+  "lng": -120.609885,
+  "summit_ft": 7572,
+  "siblings_with_figures": [
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 4.83,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Koala Krack",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 4.02,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "one_way_km": 4.83,
+    "gain_ft": 2425
+   },
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": null,
+    "gain_ft": 2400
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_south_face_4",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 7,
+    "length_m": 244,
+    "high_point_ft": 7572,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The Temple (Kangaroo Temple, on Kangaroo Ridge) is reached from the large pullout at the hairpin turns on SR-20 just east of Washington Pass — the same parking area used for the neighboring Hairpin Crags/Spire Gully climbs. From the pullout, a climber's trail heads south across a boulder field, through forest and more talus (faint, intermittently cairned) up to Kangaroo Pass, about 1 hour. From the pass, an intermittent trail traverses to a gully between Kangaroo Temple and Little Finger; ascending or descending that gully reaches the base of the North Face, Northwest Face, or Southwest Face routes, roughly another hour. Important — this route shares the approach to Kangaroo Pass with Temple",
+    "our_trailhead": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_lichtenberg_mountain",
+  "peak": "Lichtenberg Mountain",
+  "path": "usa.washington.wa_centraleast.wa_stevens_pass_lake_valhalla.wa_lichtenberg_mountain",
+  "lat": 47.7882093,
+  "lng": -121.0912723,
+  "summit_ft": 5844,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Slopes Scramble",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 7.4,
+    "gain_ft": 2100
+   },
+   {
+    "name": "Southeast Ridge (from Lichtenwasser Lake)",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 5.63,
+    "gain_ft": 2100
+   },
+   {
+    "name": "West Face (5.9+ rock route)",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 5.63,
+    "gain_ft": null
+   },
+   {
+    "name": "West Face - West Rib (Lichtenhorn / West Peak)",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 5.63,
+    "gain_ft": 2000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_lichtenberg_mountain_west_face",
+    "name": "West Face (5.9+ rock route)",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Drive US 2 to the Smith Brook Road / FR 6700 turnoff 3.5 miles east of Stevens Pass (31 miles west of Leavenworth) and follow the unpaved road roughly 2.5-3 miles to the Smithbrook Trailhead at about 4,000 ft. Hike Smithbrook Trail #1590 for 0.9 mile to the PCT at Union Gap, turn left (south) onto the PCT #2000 and follow it 1.7 miles over the ridge crest and down toward Lake Valhalla at 4,836 ft — about 3.5 miles and 1,500 ft of gain in total. The west face rises directly above the lake's east shore, roughly 1,000 ft of relief. The 2002 report gives the walk in as about an hour, which implies a fast pace on this trail. Scope the wall from the lake or from the PCT high point on the way in; t",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_main_peak_3",
+  "peak": "Main Peak",
+  "path": "usa.washington.wa_centralwest.wa_stevens_pass_region.wa_baring_mountain.wa_main_peak_3",
+  "lat": 47.77935,
+  "lng": -121.43591,
+  "summit_ft": 6127,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 4.83,
+    "gain_ft": 3847
+   },
+   {
+    "name": "Oatmeal Man",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "one_way_km": 3.54,
+    "gain_ft": 3850
+   },
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "one_way_km": 7.89,
+    "gain_ft": 3925
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_baring_mountain_east_face",
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 6127,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "No approach is known for this route. The only fixed reference point is the Barclay Lake trailhead at about 2,280 ft, reached by turning north off US Highway 2 at milepost 42 in Baring onto Barclay Creek Road (FS Road 6024), crossing the railroad tracks, bearing left at the fork 0.2 miles up, and driving roughly 4.3-4.5 miles of gravel. From there, Barclay Creek Trail 1055 runs 2.2 miles up the valley to Barclay Lake beneath the north side. Reaching the east face requires either continuing up the Barclay Creek drainage past the lake and gaining the east-side slopes off-trail, or approaching over the mountain via the standard northwest-ridge climbers' path and traversing around. Neither is des",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_terror",
+  "peak": "Mount Terror",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_southern_pickets.wa_mount_terror",
+  "lat": 48.7748,
+  "lng": -121.2993,
+  "summit_ft": 8151,
+  "siblings_with_figures": [
+   {
+    "name": "North Face / North Buttress",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 17.7,
+    "gain_ft": 6000
+   },
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 16.5,
+    "gain_ft": 6000
+   },
+   {
+    "name": "Stoddard Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": null,
+    "gain_ft": 6000
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": null,
+    "gain_ft": 6000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_terror_stoddard_buttress",
+    "name": "Stoddard Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": 762,
+    "high_point_ft": 8151,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Same as the North Buttress: from the Goodell Creek trailhead follow the old roadbed trail and a climbers' path to Terror Creek at about 2,000 ft, cross it, and climb the very steep path up the Barrier, the ridge beyond. Follow its crest north into Stump Hollow, make a rising traverse to the 6,400 ft saddle northeast of The Chopping Block, and downclimb about 200 ft into Crescent Creek Basin to the high camp (~6,000 ft gain, ~7-7.5 hrs), then on the climbing day cross the Ottohorn-Himmelhorn col and go down the Mustard Glacier to reach the foot of the north face (2-3 hrs from camp). Stoddard's original approach used a two-day approach via Stettattle Ridge and the upper McMillan Creek cirque.",
+    "our_trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)"
+   },
+   {
+    "id": "wa_mount_terror_west_ridge",
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": null,
+    "length_m": 107,
+    "high_point_ft": 8151,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Goodell Creek trailhead, follow the old roadbed ~4.5 miles, cross Terror Creek, and climb a steep climber's track (pink flagging, moss-covered cliffs) to reach Crescent Creek Basin; total approach elevation gain to basecamp is nearly 6,000 ft.",
+    "our_trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)"
+   }
+  ]
+ }
+]

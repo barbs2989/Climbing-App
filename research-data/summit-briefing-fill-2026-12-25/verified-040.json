@@ -1,0 +1,72 @@
+{
+ "wa_summer_fall_rock_2_east_face": {
+  "area": "wa_summer_fall_rock_2",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+    "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+    "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+   ],
+   "confidence": "medium",
+   "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+  }
+ },
+ "wa_the_tooth_north_ridge": {
+  "area": "wa_summer_fall_rock_2",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+    "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+    "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+   ],
+   "confidence": "medium",
+   "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+  }
+ }
+}

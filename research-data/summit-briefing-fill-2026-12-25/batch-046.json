@@ -1,0 +1,124 @@
+{
+ "ab_mount_louis_the_kain_route": {
+  "area": "ab_mount_louis",
+  "set": {
+   "dist_km": 9.0,
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.0,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "18 km, starts and ends at Fireside Day Use Area, so 9 km one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada"
+   ],
+   "confidence": "medium",
+   "notes": "Fireside trailhead. FKT page: Kain Route with Perren Crack finish. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_the_gargoyle": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     },
+     {
+      "url": "https://www.summitpost.org/route/637177/gargoyle-iii-5-10a.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "park at Fireside Picnic area"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://www.summitpost.org/route/637177/gargoyle-iii-5-10a.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit from the same trailhead. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "ab_mount_louis_homage_to_the_spider": {
+  "area": "ab_mount_louis",
+  "set": {
+   "gain_ft": 4921
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mount-louis-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,500 m vertical gain (Fireside start and finish, Kain Route), = 4,921 ft"
+     },
+     {
+      "url": "https://stephabegg.com/?p=7872",
+      "retrieved_at": "2026-12-25",
+      "fact": "via Edith Pass trailhead; scramble to top, summit 2,682 m"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mount-louis-ab-canada",
+    "https://stephabegg.com/?p=7872"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Kain FKT figure to the same summit; Edith Pass trailhead is the Fireside one. No approach distance published. A SummitPost Gmoser page calls the day about 4000'+/-, more than 10% below this."
+  }
+ },
+ "_skipped": {
+  "wa_shuksan_crag_beginner_s_route": "No walk-in distance or gain printed (Mountain Project area page and Mount Baker Experience drytooling article say roadside, two minutes' drive up Hannegan Pass Road); roadside crag.",
+  "wa_shuksan_crag_dot_pastime": "No walk-in distance or gain printed (Mountain Project area page and Mount Baker Experience drytooling article say roadside, two minutes' drive up Hannegan Pass Road); roadside crag.",
+  "wa_shuksan_crag_dry_when_wet_aka_the_roof": "No walk-in distance or gain printed (Mountain Project area page and Mount Baker Experience drytooling article say roadside, two minutes' drive up Hannegan Pass Road); roadside crag.",
+  "wa_shuksan_crag_katie_s_corner": "No walk-in distance or gain printed (Mountain Project area page and Mount Baker Experience drytooling article say roadside, two minutes' drive up Hannegan Pass Road); roadside crag.",
+  "wa_shuksan_crag_pumporama": "No walk-in distance or gain printed (Mountain Project area page and Mount Baker Experience drytooling article say roadside, two minutes' drive up Hannegan Pass Road); roadside crag.",
+  "ab_mount_louis_bucking_horse_rider": "No opened page gives this line's trailhead-to-base distance or states it starts from Fireside with a gain figure.",
+  "ab_mount_louis_diamonds_are_forever": "No opened page gives this line's trailhead-to-base distance or states it starts from Fireside with a gain figure.",
+  "ab_mount_louis_kor_fuller_to_greenwood_mackay": "No opened page gives this line's trailhead-to-base distance or states it starts from Fireside with a gain figure.",
+  "ab_mount_louis_the_holeczi_slawinski": "No opened page gives this line's trailhead-to-base distance or states it starts from Fireside with a gain figure.",
+  "ab_mount_louis_the_gmoser_route": "No published Fireside-to-base distance (SummitPost Gmoser and Mount Louis pages print none; the 18 km FKT is the Kain Route)."
+ }
+}

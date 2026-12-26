@@ -1,0 +1,226 @@
+[
+ {
+  "area_id": "wa_hozomeen_mountain",
+  "peak": "Hozomeen Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_hozomeen_mountain",
+  "lat": 48.982185,
+  "lng": -121.012035,
+  "summit_ft": 8071,
+  "siblings_with_figures": [
+   {
+    "name": "North Route (North Peak)",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 12.07,
+    "gain_ft": 6800
+   },
+   {
+    "name": "Northeast Buttress (North Peak)",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 8.45,
+    "gain_ft": 6266
+   },
+   {
+    "name": "Southwest Route (South Peak)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 12.07,
+    "gain_ft": null
+   },
+   {
+    "name": "West Face (North Peak)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 17.7,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_hozomeen_mountain_north_peak_south_ridge",
+    "name": "South Ridge (North Peak)",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8071,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Hozomeen Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_hozomeen_mountain_south_peak_north_ridge",
+    "name": "North Ridge (South Peak)",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8003,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Hozomeen Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_hozomeen_mountain_south_peak_southeast_buttress",
+    "name": "Southeast Buttress (South Peak)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8003,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lightning Creek trailhead on Ross Lake, the first-ascent party hiked east past Willow Lake, then left the trail to bushwhack through timber and avalanche debris, crossed a ravine, and climbed steep dirt and brush to open timber on the broad shoulder south of the peak. They reached meadows near 5,000 ft and bypassed cliff bands to a saddle at about 6,200 ft below the buttress — roughly six hours from the trailhead — where they bivouacked.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_hozomeen_mountain_south_peak_southwest_route",
+    "name": "Southwest Route (South Peak)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8003,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Hozomeen Lake/Willow Lake trailhead at Hozomeen Campground (roughly 1,650-1,720 ft), a maintained trail runs 1.5 to several miles before climbers leave it near Hozomeen Lake's outlet, cross Hozomeen Creek, and push east through heavy deadfall and devil's club into the peak's west basin. This gains a rib/gully system leading to a high camp or bivy around 4,900-5,000 ft, and on to a saddle reported at roughly 6,800 ft below the final pitches.",
+    "our_trailhead": "Hozomeen Lake / Willow Lake trailhead at Hozomeen Campground"
+   },
+   {
+    "id": "wa_hozomeen_mountain_southwest_buttress",
+    "name": "Southwest Buttress (North Peak)",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8071,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Hozomeen Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_hozomeen_mountain_west_face",
+    "name": "West Face (North Peak)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 12,
+    "length_m": null,
+    "high_point_ft": 8071,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "A two-stage approach and the second stage is the part that stops people. Day one is a long haul of 11-plus miles under heavy loads from the road to a camp just north of the peak - the same Hozomeen Ridge / border-swath ground used by the north-side scrambling routes, reached from Silver-Skagit Road out of Hope, B.C. From that camp the approach to the base took the first ascent party a tedious and painstaking 4.5 hours: downclimb a loose third-class gully, which the party described as dangerous but the lesser of the two evils, then cross several precipitous rocky ribs and steep, unstable ground to traverse into the launch point below the wall. Budget the base approach as a half-day objective ",
+    "our_trailhead": "Skyline II Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_main_peak",
+  "peak": "Main Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_eldorado_peak.wa_main_peak",
+  "lat": 48.53755,
+  "lng": -121.13436,
+  "summit_ft": 8868,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge (Inspiration Glacier)",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8.05,
+    "gain_ft": 6716
+   },
+   {
+    "name": "Northwest Ice Couloir",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 8.05,
+    "gain_ft": 6716
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 3.62,
+    "gain_ft": 6800
+   },
+   {
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "one_way_km": 9.74,
+    "gain_ft": 6800
+   },
+   {
+    "name": "West Arete",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 7.24,
+    "gain_ft": 6800
+   },
+   {
+    "name": "Inspiration Traverse",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 16.65,
+    "gain_ft": 14062
+   },
+   {
+    "name": "Tepeh Towers",
+    "discipline": "alpine",
+    "grade": "5.0 Easy Snow",
+    "one_way_km": null,
+    "gain_ft": 6100
+   },
+   {
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": null,
+    "gain_ft": 6800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_main_peak_tepeh_towers",
+    "name": "Tepeh Towers",
+    "discipline": "alpine",
+    "grade": "5.0 Easy Snow",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": 8113,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Seattle, drive I-5 north and then WA-20 (North Cascades Highway) east through Sedro-Woolley, Concrete, and Rockport to Marblemount, then follow Cascade River Road south for about 20 miles — paved for the first 10 miles, gravel and washboard the rest of the way — to the Eldorado parking area near mile 20. From the trailhead, hikers backtrack a short distance along the road to find a safe crossing of the Cascade River (historically a large log or braided ford, which shifts year to year), then pick up a steep, unmaintained climbers' boot path that gains roughly 3,000-3,500 feet through old-growth forest to a boulder field, crosses Eldorado Creek, and opens into the alpine meadows of the El",
+    "our_trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)"
+   },
+   {
+    "id": "wa_south_ridge_4",
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 4,
+    "length_m": 305,
+    "high_point_ft": 8873,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Seattle, drive I-5 north and then WA-20 (North Cascades Highway) east through Sedro-Woolley, Concrete, and Rockport to Marblemount, then follow Cascade River Road south for about 20 miles — paved for the first 10 miles, gravel and washboard the rest of the way — to the Eldorado parking area near mile 20. From the trailhead, hikers backtrack a short distance along the road to find a safe crossing of the Cascade River (historically a large log or braided ford, which shifts year to year), then pick up a steep, unmaintained climbers' boot path that gains roughly 3,000-3,500 feet through old-growth forest to a boulder field, crosses Eldorado Creek, and opens into the alpine meadows of the El",
+    "our_trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)"
+   }
+  ]
+ }
+]

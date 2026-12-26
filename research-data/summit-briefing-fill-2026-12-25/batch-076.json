@@ -1,0 +1,149 @@
+{
+  "wy_direct_petzoldt_ridge": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 7000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+          },
+          {
+            "url": "https://www.summitpost.org/direct-petzoldt-ridge/816713",
+            "retrieved_at": "2026-12-25",
+            "fact": "Lupine Meadows, Garnet Canyon, Lower Saddle, black dike to base"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://www.summitpost.org/direct-petzoldt-ridge/816713"
+      ],
+      "confidence": "medium",
+      "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows but does not say it reaches the summit. No distance to the base published.",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "wy_east_ridge_4": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 7000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+          },
+          {
+            "url": "https://www.summitpost.org/east-ridge/158026",
+            "retrieved_at": "2026-12-25",
+            "fact": "starts from Lupine Meadows trailhead"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://www.summitpost.org/east-ridge/158026"
+      ],
+      "confidence": "medium",
+      "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows. No distance to the base published (only '4 or so miles' to the turnoff).",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "wy_beyer_east_face_i": {
+    "area": "wy_grand_teton",
+    "set": {
+      "gain_ft": 7000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 7000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/105843454/beyer-east-face-i",
+            "retrieved_at": "2026-12-25",
+            "fact": "starts from the Lower Saddle; scramble to the summit"
+          },
+          {
+            "url": "https://mountainproject.com/area/105803123/grand-teton",
+            "retrieved_at": "2026-12-25",
+            "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "https://www.mountainproject.com/route/105843454/beyer-east-face-i",
+        "https://mountainproject.com/area/105803123/grand-teton"
+      ],
+      "confidence": "low",
+      "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page ('most approaches'). No distance to the base published.",
+      "doubtful": [
+        "gain_ft"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_bean_s_shining_wall_of_storms": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_black_ice_west_face_combination": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_burgette_ar_te": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_collins_coombs": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_collins_hume": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_crystal_right": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_crystal_tower": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_east_face_direct": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_emerson_chimney": "No opened page gives a trailhead-to-base distance or gain for this line, or ties it to the trailhead and the summit (area-level figures not borrowed).",
+    "wy_fight_or_flight_traverse": "Traverse with no published summit finish, distance or gain found."
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "wa_liberty_bell_freedom_rider": {
+  "area": "wa_liberty_bell",
+  "set": {
+   "dist_km": 1.61
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/liberty-bell-mountain/150250",
+      "retrieved_at": "2026-12-25",
+      "fact": "about a mile of hiking to the East Face (approach to base); 1 mi = 1.61 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/liberty-bell-mountain/150250",
+    "https://www.mountainproject.com/route/109496572/freedom-rider"
+   ],
+   "confidence": "medium",
+   "notes": "Hairpin pond pullout, same as ours. Distance is approach to base; https://www.mountainproject.com/route/109496572/freedom-rider ('regular approach for Liberty Bell east face routes') ties the line to that approach. Sibling routes show 4.02 km, which does not match this east-face approach. No gain figure found."
+  }
+ },
+ "wa_liberty_bell_freedom_or_death": {
+  "area": "wa_liberty_bell",
+  "set": {
+   "dist_km": 1.61
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.61,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/liberty-bell-mountain/150250",
+      "retrieved_at": "2026-12-25",
+      "fact": "about a mile of hiking to the East Face (approach to base); 1 mi = 1.61 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/liberty-bell-mountain/150250",
+    "https://www.mountainproject.com/route/109460263/freedom-or-death"
+   ],
+   "confidence": "medium",
+   "notes": "Hairpin pond pullout, same as ours. Distance is approach to base; https://www.mountainproject.com/route/109460263/freedom-or-death ('East face of Liberty Bell, right of Lib Crack') ties the line to that approach. Sibling routes show 4.02 km, which does not match this east-face approach. No gain figure found."
+  }
+ },
+ "_skipped": {
+  "wa_dragontail_peak_2_direct_north_buttress": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_dragontail_peak_a_kidney_for_a_friend": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake). Also not established that the line tops out on the summit.",
+  "wa_dragontail_peak_boving_route": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_dragontail_peak_colchuck_col_buttress": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_dragontail_peak_complete_northeast_buttress": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_dragontail_peak_dragon_s_jaw": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake). Also not established that the line tops out on the summit.",
+  "wa_dragontail_peak_dragonfruit": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake). Also not established that the line tops out on the summit.",
+  "wa_dragontail_peak_dragons_of_eden": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_dragontail_peak_new_dark_ages": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake). Also not established that the line tops out on the summit.",
+  "wa_dragontail_peak_northwest_face": "Dragontail: published Stuart Lake TH-to-summit gains disagree by more than 10% (FKT '5800+' vs The Outbound 'nearly 7000'), and no opened page gives a distance to this route's base (only about 4.5-5 mi to Colchuck Lake).",
+  "wa_liberty_bell_the_barber_pole": "No route page found; nothing opened says which face or approach it uses, and no distance or gain."
+ }
+}

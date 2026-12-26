@@ -1,0 +1,66 @@
+{
+ "wy_middle_teton_glacier_route": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/108487407/middle-teton-glacier-route"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_north_ridge_3": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/106006216/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ }
+}

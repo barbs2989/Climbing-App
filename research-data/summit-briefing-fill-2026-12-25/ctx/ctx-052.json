@@ -1,0 +1,141 @@
+[
+ {
+  "area_id": "ab_mount_kidd",
+  "peak": "Mount Kidd",
+  "path": "canada.ab.ab_kananaskis.ab_mount_kidd",
+  "lat": 50.89361,
+  "lng": -115.18972,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.2,
+    "gain_ft": 5043
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_kidd_a_bridge_too_far",
+    "name": "A Bridge Too Far",
+    "discipline": "ice",
+    "grade": "WI4+",
+    "pitches": 6,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_kidd_falls",
+    "name": "Kidd Falls",
+    "discipline": "ice",
+    "grade": "WI4",
+    "pitches": 2,
+    "length_m": 55,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_sinatra_falls",
+    "name": "Sinatra Falls",
+    "discipline": "ice",
+    "grade": "WI2",
+    "pitches": 4,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_tah_osa_ridge",
+    "name": "Tah-Osa Ridge",
+    "discipline": "trad",
+    "grade": "5.8 PG13",
+    "pitches": 20,
+    "length_m": 1067,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_tasting_fear",
+    "name": "Tasting Fear",
+    "discipline": "ice",
+    "grade": "WI5-",
+    "pitches": 1,
+    "length_m": 18,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_tasting_little_fear",
+    "name": "Tasting Little Fear",
+    "discipline": "ice",
+    "grade": "WI3",
+    "pitches": 1,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_the_fold",
+    "name": "The Fold",
+    "discipline": "trad",
+    "grade": "5.8 PG13",
+    "pitches": 11,
+    "length_m": 549,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_kidd_wedge_smear",
+    "name": "Wedge Smear",
+    "discipline": "ice",
+    "grade": "WI3",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

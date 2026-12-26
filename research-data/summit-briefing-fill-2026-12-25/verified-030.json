@@ -1,0 +1,86 @@
+{
+ "wa_ellen_pea": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ },
+ "wa_golden_age": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific. gain_ft left blank: only figure found (1,285 ft) is road to base."
+  }
+ },
+ "wa_the_tiger": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ }
+}

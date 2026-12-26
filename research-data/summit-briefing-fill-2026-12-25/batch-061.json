@@ -1,0 +1,50 @@
+{
+ "co_apache_peak_queen_s_way": {
+  "area": "co_apache_peak",
+  "set": {
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/queens-way-apache-peak/162380",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 miles one way (3,000 feet gain) = 7.40 km"
+     },
+     {
+      "url": "https://api.theoutbound.com/colorado/hiking/climb-apache-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 miles round trip, Queens Way, Long Lake TH = 5 mi one way = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/queens-way-apache-peak/162380",
+    "https://api.theoutbound.com/colorado/hiking/climb-apache-peak"
+   ],
+   "confidence": "high",
+   "notes": "Long Lake trailhead, matches our approach. Early-season road closure adds distance."
+  }
+ },
+ "_skipped": {
+  "co_apache_peak_the_king": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_bishop_s_scepter": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_black_knight": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_kasparov_traverse": "Traverse from Shoshoni to Apache; MP route page gives no trailhead, distance or gain.",
+  "co_northwest_face_5": "No page found giving an approach distance or gain for this line.",
+  "co_rook_s_pawn": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_bishop": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_courier": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_jester": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_queen": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_rook": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain.",
+  "co_the_sage": "Chessmen / Apache ridge climb: MP says approached from Pawnee Pass or Brainard basin; no page gives a walk-in distance or car-to-route gain."
+ }
+}

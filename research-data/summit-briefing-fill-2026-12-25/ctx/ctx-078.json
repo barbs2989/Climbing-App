@@ -1,0 +1,207 @@
+[
+ {
+  "area_id": "wy_grand_teton",
+  "peak": "Grand Teton",
+  "path": "usa.wyoming.wy_grand_teton_national_park.wy_grand_teton",
+  "lat": 43.74092,
+  "lng": -110.80253,
+  "summit_ft": 13775,
+  "siblings_with_figures": [
+   {
+    "name": "Exum Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 11.91,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Owen Spalding",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": null,
+    "gain_ft": 7000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wy_north_ridge_4",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 10,
+    "length_m": 366,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Four approaches reach the top of the Grandstand and the foot of the North Ridge. The Valhalla Traverse from the Lower Saddle is the standard and usually quickest. The Teton Glacier option (axe and crampons) adds glacier travel and route-finding; Mt. Owen via the Gunsight Notch involves tricky route-finding, unusual rappels and a 5.7 chimney; and the longest route goes up Cascade Canyon, crosses Cascade Creek into Valhalla Canyon and scrambles the west face of the Grandstand. Bivy spots include the Lower Saddle, the moraine below the Teton Glacier and near the top of the Grandstand.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_north_side_lowlight_tour_path_of_least_resistance",
+    "name": "North Side Lowlight Tour (path of least resistance)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 11,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The climb starts at the top of the Grandstand, reached as for the North Face Highlight Tour: the Valhalla Traverse from the Lower Saddle, up the Grandstand from the Teton Glacier, or from Mt. Owen. The Valhalla Traverse is the standard and starts at the Lower Saddle, while the Teton Glacier approach tends to see rockfall.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_owen_spalding",
+    "name": "Owen Spalding",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 3,
+    "length_m": 475,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle, pass left of the smooth pinnacle called the Needle and climb the gully close beside it (the tunnel known as the Eye of the Needle is optional); the scramble of roughly 1,400 ft to the Upper Saddle at about 13,160 ft is a serious undertaking in its own right. From the sadd",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_perception_traverse",
+    "name": "Perception Traverse",
+    "discipline": "alpine",
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 20,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_pownall_gilkey",
+    "name": "Pownall-Gilkey",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. Follow the Owen-Spalding approach up to the Upper Saddle. The Owen-Spalding rope-up point is to the left; for this route traverse right (south) along a ledge that steadily narrows after about 100 ft, to where a thin crack in a steep corner begins.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_psudo_emerson_chimney",
+    "name": "Psudo Emerson Chimney",
+    "discipline": "mixed",
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. Climb from the Lower Saddle to the Upper Saddle as for the Owen-Spalding. The chimney starts at the landing of the normal rappel, just right of its line: a deep, dark chimney with wide stemming below a roof.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_simpleton_pillar",
+    "name": "Simpleton Pillar",
+    "discipline": "mixed",
+    "grade": "5.8",
+    "pitches": 10,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_stettner_couloir",
+    "name": "Stettner Couloir",
+    "discipline": "ice",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Two ways reach the foot of the couloir. From the Lower Saddle follow the Black Dike traverse east to the last couloir before Glencoe Col, the high point of the traverse; or come from the east via the Teepe Glacier, Teepe Col and Glencoe Col, which is the more common approach. The couloir lies between the Petzoldt and Underhill ridges. Its narrow lower section is exposed to avalanches that fall from the Ford Couloir, and rockfall also runs down it.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_the_grand_traverse",
+    "name": "The Grand Traverse",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_underhill_ridge_original_direct",
+    "name": "Underhill Ridge Original/Direct",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The usual plan is to camp at the Lower Saddle and take the Black Dike traverse east to Glencoe Col; that crosses Stettner Col, which can be badly hit by rockfall, particularly late in the year. The alternative is to camp at the foot of the Teepe Glacier and climb up from there, which usually needs an ice axe and sometimes crampons for an early start. Glencoe Col can also be bivied, with snow for water. Climbing starts on the ridge's east flank, up a wide ramp of fourth to easy fifth class that runs 400 ft or more.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_west_face_of_the_exum_ridge",
+    "name": "West Face of the Exum Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle follow the Exum Ridge approach, cutting over the Needle's ridge into the gully that lies directly west of the Exum Ridge. Rather than continuing out to Wall Street, scramble north up that gully about 300 ft until directly below the big dihedral in the face. Next, scramble ",
+    "our_trailhead": null
+   },
+   {
+    "id": "wy_wittich_crack",
+    "name": "Wittich Crack",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. Climb from the Lower Saddle to the Upper Saddle as for the Owen-Spalding. The route starts at the usual Owen-Spalding rope-up spot, about 20 ft south of the Belly Roll, where the obvious double cracks break the wall above the saddle.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

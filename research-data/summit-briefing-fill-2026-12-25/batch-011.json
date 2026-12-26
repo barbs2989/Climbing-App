@@ -1,0 +1,109 @@
+{
+ "bc_the_lions_north_couloir": {
+  "area": "bc_the_lions",
+  "set": {
+   "gain_ft": 5400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,400 ft gain, out-and-back to West Lion summit from Lions Bay (Binkert Trail)"
+     },
+     {
+      "url": "https://mountainproject.com/route/118956675/north-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach up the regular Lions Binkert trail; P6 finishes on the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+    "https://mountainproject.com/route/118956675/north-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Binkert Trail scramble to the same summit from the same Lions Bay trailhead (brief's technical-climb rule). No published approach-to-base distance found, so dist_km left out."
+  }
+ },
+ "bc_the_lions_northeast_buttress": {
+  "area": "bc_the_lions",
+  "set": {
+   "gain_ft": 5400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,400 ft gain, out-and-back to West Lion summit from Lions Bay (Binkert Trail)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/119444837/northeast-buttress",
+      "retrieved_at": "2026-12-25",
+      "fact": "parks at Sunset Drive, Lions Bay; P10 scramble to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+    "https://www.mountainproject.com/route/119444837/northeast-buttress"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Binkert Trail scramble to the same summit from the same Lions Bay trailhead (brief's technical-climb rule). No published approach-to-base distance found, so dist_km left out."
+  }
+ },
+ "ab_mount_edith_cavell_east_ridge": {
+  "area": "ab_mount_edith_cavell",
+  "set": {
+   "gain_ft": 5456
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5456,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://giantsgate.com/destinations/mount_edith_cavell/",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,663 m (5,456 ft) elevation gain for the mountain, up the East Ridge (2,097 m / 6,880 ft accumulated for the whole traverse)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://giantsgate.com/destinations/mount_edith_cavell/"
+   ],
+   "confidence": "medium",
+   "notes": "East ridge up, west ridge down, from the Cavell Road parking. The 21.6 km is a traverse total, so no dist_km."
+  }
+ },
+ "_skipped": {
+  "wa_thunder_mountain_north_face": "SummitPost gives only approach distances to Trap Pass; no distance or gain to the summit via the north face (Mountaineers/WTA scramble figures are a different line).",
+  "wa_trapper_mountain_north_couloir": "Two turns-all-year reports opened give no gain total from Cascade Pass trailhead ('more than 8k' covers a longer day).",
+  "wa_west_twin_needle_west_slope": "No page found with distance or gain for this line.",
+  "wa_whistler_mountain_north_ridge": "SummitPost route and peak pages give no distance or gain for the north ridge.",
+  "wy_wind_river_peak_south_slopes": "SummitPost and Lemke pages give no Little Sandy total; Hiking Project/Sunlit Summit figures are from Worthen Meadows.",
+  "ab_mount_edith_cavell_north_face": "No published parking-to-base distance found.",
+  "ab_mount_edith_cavell_west_ridge": "Only figures are a different outing (on-top.ca 25 km / 1900 m via Sorrow Peak) and an east-up west-down traverse.",
+  "az_brown_s_peak_the_far_side": "No page found for the route with a distance or gain.",
+  "az_the_ladybug": "Does not top out on the summit; no published trailhead-to-base figure (Mountain Project gives only ~2.5 mi to a point short of the base)."
+ }
+}

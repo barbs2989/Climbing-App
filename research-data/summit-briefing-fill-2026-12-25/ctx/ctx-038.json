@@ -1,0 +1,254 @@
+[
+ {
+  "area_id": "wa_huckleberry_mountain",
+  "peak": "Huckleberry Mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_huckleberry_mountain",
+  "lat": 47.47431,
+  "lng": -121.33417,
+  "summit_ft": 6327,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": 17.7,
+    "gain_ft": 5850
+   },
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 15.3,
+    "gain_ft": null
+   },
+   {
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 17.7,
+    "gain_ft": 6320
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_huckleberry_mountain_north_route",
+    "name": "North Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Huckleberry Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_huckleberry_mountain_north_spur",
+    "name": "North Spur",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Huckleberry Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_huckleberry_mountain_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 2,
+    "length_m": 76,
+    "high_point_ft": 6320,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Via the Pacific Crest Trail above Joe Lake, then through heather and scree slopes to the base of the south face — the same general approach corridor used for the West Face and East Ridge routes.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_huckleberry_mountain_southwest_slope",
+    "name": "Southwest Slope",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Huckleberry Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_lundin_peak",
+  "peak": "Lundin Peak",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_lundin_peak",
+  "lat": 47.4628774,
+  "lng": -121.400379,
+  "summit_ft": 6057,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 7.24,
+    "gain_ft": null
+   },
+   {
+    "name": "South Face Left",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": 6.12,
+    "gain_ft": 2900
+   },
+   {
+    "name": "Southeast Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "one_way_km": null,
+    "gain_ft": 3250
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 6.76,
+    "gain_ft": 3000
+   },
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 6.76,
+    "gain_ft": 2900
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_lundin_peak_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": 6057,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the PCT parking lot at I-90 Exit 52, hike the Pacific Crest Trail 2 miles to the Commonwealth Creek trail junction, then continue about 2.5 more miles, passing Red Mountain and Red Pond, to Red Pass. From Red Pass follow the climbers' path west to the saddle between Lundin Peak and East Lundin.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_lundin_peak_northwest_face",
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Short approach from the Snoqualmie Pass area.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_lundin_peak_southeast_ridge",
+    "name": "Southeast Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 6057,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Walk the Crest Trail and then the Commonwealth Creek Trail up to the saddle beside Red Mountain. A climbers' path heads west from there and reaches the nearest false summit.",
+    "our_trailhead": "Snoqualmie Pass / PCT North Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_middle_peak",
+  "peak": "Middle Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak_wilderness.wa_gunsight_range_the.wa_middle_peak",
+  "lat": 48.30639,
+  "lng": -120.99403,
+  "summit_ft": 8185,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": 14.81,
+    "gain_ft": 5000
+   },
+   {
+    "name": "Gunrunner",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": 14.81,
+    "gain_ft": 5000
+   },
+   {
+    "name": "Standard Route",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 40.23,
+    "gain_ft": 14000
+   },
+   {
+    "name": "Southwest Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 16.1,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_middle_peak_north_face",
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Rugged two-day approach into the Gunsight Range.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_middle_peak_traverse_route",
+    "name": "Traverse Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Rugged two-day approach into the Gunsight Range.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

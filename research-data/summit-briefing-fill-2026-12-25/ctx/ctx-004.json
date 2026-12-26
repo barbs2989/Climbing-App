@@ -1,0 +1,350 @@
+[
+ {
+  "area_id": "co_mount_massive",
+  "peak": "Mount Massive",
+  "path": "usa.colorado.co_sawatch_range.co_mount_massive",
+  "lat": 39.1875,
+  "lng": -106.4756,
+  "summit_ft": 14427,
+  "siblings_with_figures": [
+   {
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 11.07,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mount_massive_southwest_slopes",
+    "name": "Southwest Slopes",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the 4x4 trailhead on North Half Moon Creek, around 10,500 ft, and head straight up into the trees toward the boulders near 11,400 ft.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mount_shavano",
+  "peak": "Mount Shavano",
+  "path": "usa.colorado.co_sawatch_range.co_mount_shavano",
+  "lat": 38.6192,
+  "lng": -106.2393,
+  "summit_ft": 14231,
+  "siblings_with_figures": [
+   {
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mount_shavano_angel_of_shavano",
+    "name": "Angel of Shavano",
+    "discipline": "mountaineering",
+    "grade": "Class 2, Easy Snow",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Pick up the Colorado Trail heading north from Blank Gulch, then branch west on the Angel trail, which rises between two ridges. Near treeline it bends south across rock piles, arriving beneath the snowfield around 11,600 ft. With deep snow cover the way to about 11,100 ft is confusing.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_mount_shavano_east_slopes",
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14229,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Park at the Shavano and Tabeguache trailhead, near 9,750 feet, at the end of a rough forest road that climbs from US 285 near Poncha Springs through CR 140, CR 250 and FR 252. A high-clearance vehicle helps on the last rocky miles. From the lot turn right onto the Colorado Trail, then left onto the Mt. Shavano trail, which heads north and west through trees with log steps. Near 11,800 feet it swings southwest along the treeline, and near 12,650 feet a rock-stair section of newer trail zigzags up the slope.",
+    "our_trailhead": "Shavano/Tabeguache Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_audubon",
+  "peak": "Mt. Audubon",
+  "path": "usa.colorado.co_indian_peaks.co_mt_audubon",
+  "lat": 40.0989,
+  "lng": -105.616,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Audubon Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 6.2,
+    "gain_ft": 2663
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_audubon_crooked_couloir",
+    "name": "Crooked Couloir",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin at the Mitchell Lake trailhead, off the Brainard Lake road, and take the Blue Lake trail; the trail may be snow covered, and the road is seasonal. Pass the lake on its north shore and climb the couloir, which is out of sight until you are close. Several snow strips may show; pick the westernmost one that stays unbroken longest. It is not deeply inset, and it bends west in the middle. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_belford",
+  "peak": "Mt. Belford",
+  "path": "usa.colorado.co_leadville.co_mt_belford",
+  "lat": 39.25143,
+  "lng": -106.2953,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 6.44,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_belford_mt_belford_falls",
+    "name": "Mt. Belford Falls",
+    "discipline": "ice",
+    "grade": "WI2-3",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Drive Clear Creek Canyon Road (FR 390) west for about 5.7 miles from US 24 to a clearing. Drop into the river basin, taking care on pools with thin ice, then hike up and angle right to a rock outcrop 300 to 500 feet above. Move about 100 yards right to a drainage holding water or ice and follow its left side. About 800 feet up the ground opens to a wide band of blue ice. Allow roughly an hour; the trees are dense, so take bearings.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_evans_summit",
+  "peak": "Mount Blue Sky Summit",
+  "path": "usa.colorado.co_mt_evans.co_mt_evans_summit",
+  "lat": 39.5883,
+  "lng": -105.6438,
+  "summit_ft": 14266,
+  "siblings_with_figures": [
+   {
+    "name": "West Ridge from Summit Lake",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 2.2,
+    "gain_ft": 1783
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt",
+    "name": "Sawtooth Traverse from Mount Bierstadt",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Bierstadt's top, step off over blocky slabs and head north along the Sawtooth to its low saddle. A ramp of dirt and scree then passes beneath the Sawtooth and carries on toward Blue Sky's west ridge.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_north_maroon_peak",
+  "peak": "North Maroon Peak",
+  "path": "usa.colorado.co_elk_mountains.co_north_maroon_peak",
+  "lat": 39.0708,
+  "lng": -106.989,
+  "summit_ft": 14019,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 7.4,
+    "gain_ft": 4600
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_north_maroon_peak_maroon_bells_traverse",
+    "name": "Maroon Bells Traverse",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Climb North Maroon first by its northeast ridge from the Maroon Lake trailhead; the traverse begins at that summit.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_pacific_peak",
+  "peak": "Pacific Peak",
+  "path": "usa.colorado.co_tenmile_range.co_pacific_peak",
+  "lat": 39.4231,
+  "lng": -106.123,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 8.45,
+    "gain_ft": 3650
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_pacific_peak_north_face_couloirs",
+    "name": "North Face Couloirs",
+    "discipline": "ice",
+    "grade": "AI1-2 Steep Snow",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": 13950,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Breckenridge, take Spruce Creek Road to the Mohawk Lakes trailhead, parking as high as the road allows, then follow the trail past the abandoned mining works to Lower and Upper Mohawk Lakes. The route is the pair of couloirs on the right side of the north face; it is easiest to pass the lakes on their south ends to avoid marsh on the north. The meadow ends at the foot of the face, and the final climb to its base is a long, steady uphill.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_pawnee_peak",
+  "peak": "Pawnee Peak",
+  "path": "usa.colorado.co_indian_peaks.co_pawnee_peak",
+  "lat": 40.08141,
+  "lng": -105.6326,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Little Pawnee to Pawnee Traverse",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 2700
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_little_pawnee_to_pawnee_traverse",
+    "name": "Little Pawnee to Pawnee Traverse",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 12943,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_pawnee_peak_my_little_pawnee",
+    "name": "My Little Pawnee",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike the Pawnee Pass trail beyond Lake Isabelle, watching for the point where the south side of the prominent pinnacle sitting on the ridge between Little Pawnee and Pawnee Peak appears. Leave the trail and bushwhack across a boulderfield toward the face, then start at the left (west) end of the feature beside a big gully, at a clean corner with a seam.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_snowmass_mountain",
+  "peak": "Snowmass Mountain",
+  "path": "usa.colorado.co_elk_mountains.co_snowmass_mountain",
+  "lat": 39.1188,
+  "lng": -107.0665,
+  "summit_ft": 14099,
+  "siblings_with_figures": [
+   {
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 5800
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_snowmass_mountain_east_slopes",
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14092,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive Snowmass Creek Road from Highway 82 in Snowmass, about 11 miles with dirt after mile 7, to the trailhead at 8,400 feet. Hike south on the Snowmass Creek trail through the gates, staying left at the West Snowmass junction about 2.5 miles in. Past 6 miles, cross the log jam at the north end of the ponds, switchback up the slope, and continue to the outlet of Snowmass Lake near 11,000 feet. From there the trail circles the lake's south side to a boulder field.",
+    "our_trailhead": "Snowmass Creek Trailhead"
+   },
+   {
+    "id": "co_snowmass_mountain_west_slope",
+    "name": "West Slope",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the trail beyond Geneva Lake to Little Gem Lake near 11,700 ft. Walk a bit further, descend slightly east to the stream coming down toward Geneva Lake, and cross it near the cliffs where a grassy patch lies, then climb the central gully. Cairns are scarce.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

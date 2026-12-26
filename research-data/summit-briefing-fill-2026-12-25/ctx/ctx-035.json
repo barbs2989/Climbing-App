@@ -1,0 +1,204 @@
+[
+ {
+  "area_id": "mt_granite_peak",
+  "peak": "Granite Peak",
+  "path": "usa.montana.mt_south_central_region.mt_beartooth_mountains.mt_granite_peak",
+  "lat": 45.164,
+  "lng": -109.8081,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Couloir",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 22.5,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "mt_granite_peak_granite_glacier",
+    "name": "Granite Glacier",
+    "discipline": "ice",
+    "grade": "AI2-3 Steep Snow",
+    "pitches": 1,
+    "length_m": 457,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The glacier lies above the south end of Avalanche Lake, below the north face of Granite Peak. Two approaches exist. One goes via Mystic Lake and Huckleberry Creek, with bushwhacking, talus, a possible creek ford or marsh, and camping on the lake's west shore, then talus and grassy ledges up to the glacier. The other climbs the Phantom Creek trail, reached from either the East or West Rosebud trailheads, to the Froze-to-Death plateau near Tempest Mountain, or drops from the col between Tempest and Granite to a camp above Avalanche Lake.",
+    "our_trailhead": null
+   },
+   {
+    "id": "mt_huckleberry_creek_avalanche_lake_approach",
+    "name": "Huckleberry Creek / Avalanche Lake Approach",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "mt_lookers_left_labia",
+    "name": "Lookers Left Labia",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": 16,
+    "length_m": 427,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "mt_phantom_creek_trail",
+    "name": "Phantom Creek Trail",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 12799,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "mt_the_granite_peaks_traverse",
+    "name": "The Granite Peaks Traverse",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 3,
+    "length_m": 762,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ny_wright_peak",
+  "peak": "Wright Peak",
+  "path": "usa.new_york.ny_adirondacks.ny_e_high_peaks_region.ny_wright_peak",
+  "lat": 44.15174,
+  "lng": -73.97953,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Wright Peak Spur Trail from Algonquin Trail",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 2400
+   }
+  ],
+  "routes": [
+   {
+    "id": "ny_perilous_journey",
+    "name": "Perilous Journey",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 14,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_ranger_danger",
+    "name": "Ranger Danger",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 12,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_the_hole_lizard_head_variation",
+    "name": "The Hole, Lizard Head Variation",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_the_wright_crack",
+    "name": "The Wright Crack",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 20,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_the_wright_wrong_chimney",
+    "name": "The Wright Wrong Chimney",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "pitches": 0,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_wright_peak_wright_peak_spur_trail_from_algonquin_trail",
+    "name": "Wright Peak Spur Trail from Algonquin Trail",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

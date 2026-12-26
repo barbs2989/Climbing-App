@@ -1,0 +1,35 @@
+{
+  "wa_mount_ellinor_southeast_chute": {
+    "area": "wa_mount_ellinor",
+    "set": { "gain_ft": 3300 },
+    "ledger": [
+      { "field": "gain_ft", "value": 3300, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.komoot.com/highlight/6304697", "retrieved_at": "2026-12-25", "fact": "Lower Trailhead: approximately 3,300 feet of elevation gain (6.6-mile round trip)" },
+          { "url": "https://www.summitpost.org/mountain/rock/151552/mt-ellinor.html", "retrieved_at": "2026-12-25", "fact": "roughly 3200ft gain, from the lower trailhead" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.komoot.com/highlight/6304697",
+        "https://www.summitpost.org/mountain/rock/151552/mt-ellinor.html"
+      ],
+      "confidence": "medium",
+      "notes": "Lower Trailhead figure (the winter/spring start, when the snow chute is climbed; it matches the route's stored 4.99 km distance). Our approach text also names the Upper Trailhead as the usual June-October start, about 2,444 ft. SummitPost's 3,200 is slightly under the 2,600-to-5,944 ft difference; 3,300 stored."
+    }
+  },
+  "_skipped": {
+    "wa_mount_blum_north_ridge": "No page gave a trailhead-to-summit gain or a one-way trail distance for this approach. SummitPost's 4.5 mi / 7,000 ft reads as separation from the road end, and '3 miles & 4,300 ft' is only to Blum Lakes.",
+    "wa_mount_chaval_north_ridge": "No page opened describes the North Ridge or gives car-to-summit or car-to-base figures; SummitPost gives only approach waypoint elevations.",
+    "wa_mount_despair_northeast_buttress": "The Goodell Creek trip reports did not open (404/403); no distance or total gain found.",
+    "wa_northeast_face_direct": "SummitPost and Mountain Project give pass and camp elevations and the 3.7 mi trail to Cascade Pass only; no total distance to the face.",
+    "wa_mount_lincoln_harniss_chute": "No page found for the Harniss Chute or a Staircase-to-summit distance or gain.",
+    "wa_mount_persis_the_hexorcist": "Mountain Project area page only names the route; no distance or gain anywhere found.",
+    "wa_mount_spickard_silver_glacier": "No total car-to-summit figure for the Silver Glacier. SummitPost gives car-to-Ouzel Lake (8-9 mi, a range) and camp-to-summit legs separately, which were not added together.",
+    "wa_mount_triumph_west_route": "SummitPost and Wikipedia give no distance or gain for the West Route via Triumph Pass.",
+    "wa_nooksack_tower_south_face": "No page gave a distance from the trailhead to the south face; SummitPost gives road and elevation points only.",
+    "wa_mount_index_bluebell": "Mountain Project gives no approach figures; no published gain to the top of the buttress route was found.",
+    "wa_north_norwegian_buttress_bluebell_direct": "No page found for Bluebell Direct approach distance or gain.",
+    "wa_north_star_mountain_cloudy_peak_traverse": "No page opened gave a total gain for the traverse (the WTA report returned 403)."
+  }
+}

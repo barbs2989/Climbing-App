@@ -1,0 +1,52 @@
+{
+ "wa_cutthroat_the_swarm": {
+  "area": "wa_cutthroat_peak",
+  "set": {
+   "gain_ft": 3143
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3143,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.francisbaileyh.com/2024/07/06/cutthroat-peak-south-buttress-5-8/",
+      "retrieved_at": "2026-12-25",
+      "fact": "958 m elevation gain (= 3,143 ft), South Buttress to the summit"
+     },
+     {
+      "url": "https://mountainproject.com/route/124537013/the-swarm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach as for the North Ridge, turning up to the face past the base of the South Buttress"
+     },
+     {
+      "url": "https://www.alpineinstitute.com/route-profile-cutthroat-peak-s-buttress-5-8-iii/",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Buttress parking: pull-off about 1.5 miles west of Washington Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.francisbaileyh.com/2024/07/06/cutthroat-peak-south-buttress-5-8/",
+    "https://mountainproject.com/route/124537013/the-swarm",
+    "https://www.alpineinstitute.com/route-profile-cutthroat-peak-s-buttress-5-8-iii/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is one party's recorded figure for the South Buttress (same summit, same approach start), not The Swarm itself. That report places its parking only as near the Washington Pass switchback; it follows the climbers' trail and creek crossing of our trailhead."
+  }
+ },
+ "_skipped": {
+  "wa_cutthroat_peak_a_virtuous_circle": "No page found for this route name; no line, trailhead or figures to tie to it.",
+  "wa_garfield_mountain_east_rib": "No page found with a distance or gain for this line.",
+  "wa_garfield_mountain_infinite_bliss": "Pages give approach time (about 45 min) and about 1,000 ft to the start, but no trailhead-to-base mileage.",
+  "wa_garfield_mountain_leaning_spire_west_route": "No distance published for the spire; the 1.5 mi on cascadeclimber.com is for the South Route to the main summit.",
+  "wa_garfield_mountain_north_route": "Route named on SummitPost but not described; no figures found.",
+  "wa_garfield_mountain_preiss_route": "Mountain Project gives about 1,500 ft of approach but no hiking distance (only a 1/3 mi drive on NF110).",
+  "wa_garfield_mountain_southeast_face": "No page found with a distance or gain for this line.",
+  "wa_garfield_mountain_southwest_ledges": "No page found with an approach distance."
+ }
+}

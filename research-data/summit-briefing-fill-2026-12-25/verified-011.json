@@ -1,0 +1,59 @@
+{
+ "bc_the_lions_north_couloir": {
+  "area": "bc_the_lions",
+  "set": {
+   "gain_ft": 5400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,400 ft gain, out-and-back to West Lion summit from Lions Bay (Binkert Trail)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+    "https://mountainproject.com/route/118956675/north-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Binkert Trail scramble to the same summit from the same Lions Bay trailhead (brief's technical-climb rule). No published approach-to-base distance found, so dist_km left out."
+  }
+ },
+ "ab_mount_edith_cavell_east_ridge": {
+  "area": "ab_mount_edith_cavell",
+  "set": {
+   "gain_ft": 5456
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5456,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://giantsgate.com/destinations/mount_edith_cavell/",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,663 m (5,456 ft) elevation gain for the mountain, up the East Ridge (2,097 m / 6,880 ft accumulated for the whole traverse)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://giantsgate.com/destinations/mount_edith_cavell/"
+   ],
+   "confidence": "medium",
+   "notes": "East ridge up, west ridge down, from the Cavell Road parking. The 21.6 km is a traverse total, so no dist_km."
+  }
+ }
+}

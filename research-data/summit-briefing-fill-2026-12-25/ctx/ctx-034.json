@@ -1,0 +1,204 @@
+[
+ {
+  "area_id": "co_blanca_peak",
+  "peak": "Blanca Peak",
+  "path": "usa.colorado.co_sangre_de_cristo_range.co_blanca_peak",
+  "lat": 37.57771,
+  "lng": -105.48544,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Face",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 11.5,
+    "gain_ft": 5700
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_gash_ridge",
+    "name": "Gash Ridge",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14345,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Drive the Huerfano Road from CO 69 to the upper Huerfano trailhead near 10,600 feet; a high-clearance two-wheel-drive vehicle manages it in summer. Walk the Lily Lake trail up the valley until the trees thin out, then leave it and turn left to climb steeply through the basin toward the ridge. The side trail is easy to miss, so a map or GPS track helps. The way ends at a notch around 12,580 feet above Winchell Lakes, and the climbing begins at once from that notch.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_little_bear_blanca_traverse",
+    "name": "Little Bear-Blanca Traverse",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14345,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_mount_blanca_gash_couloir",
+    "name": "Gash Couloir",
+    "discipline": "ice",
+    "grade": "WI4 M5 Steep Snow",
+    "pitches": 3,
+    "length_m": 366,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike the Lily Lake trail along Huerfano Creek as far as its final switchback. Cross snowfields and go up a narrow, steep snow runnel to reach the basin below the north face. The Gash Couloir is the obvious couloir on the left side of the face, leading up to the Gash on Gash Ridge. Rockfall and ice fall are heavy when the right wall catches early sun.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_mount_blanca_rocky_mountain_hypergoulotte",
+    "name": "Rocky Mountain Hypergoulotte",
+    "discipline": "ice",
+    "grade": "WI3 M5",
+    "pitches": 1,
+    "length_m": 457,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the Lily Lake trail to the first switchback, then cross snow to the base. The route is a narrow couloir on the north wall between Blanca and Ellingwood, which runs up to the col between the two peaks. The climb uses the lower section, then veers left into a somewhat broader gully that stays in shade.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_ormes_buttress",
+    "name": "Ormes Buttress",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_meeker",
+  "peak": "Mt. Meeker",
+  "path": "usa.colorado.co_rmnp_rock.co_mt_meeker",
+  "lat": 40.2486,
+  "lng": -105.604,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "The Loft Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_bands_and_brothers",
+    "name": "Bands and Brothers",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": 5,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk the East Longs Peak Trail as far as the patrol cabin under Chasm Lake. Half a mile south, up talus or snow, brings you to the base of the north face.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_heat_seeker",
+    "name": "Heat Seeker",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": 5,
+    "length_m": 171,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk the East Longs Peak Trail as far as the patrol cabin under Chasm Lake. Half a mile south, up talus or snow, brings you to the base of the north face.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_main_vein",
+    "name": "Main Vein",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk the East Longs Peak Trail as far as the patrol cabin under Chasm Lake. Half a mile south, up talus or snow, brings you to the base of the north face.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_mt_meeker_the_loft_route",
+    "name": "The Loft Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Take the Chasm Lake trail to the shelter cabin, then climb the snowfield, or skirt it, heading southwest along the left side of the Ships Prow ridge. Higher up, follow cairns along ledges toward the south to reach the Loft, the saddle between Meeker and Longs. From there a gentle tundra walk southeast leads to the west summit.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_flying_buttress",
+    "name": "The Flying Buttress",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 6,
+    "length_m": null,
+    "high_point_ft": 13911,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_the_iron_finger",
+    "name": "The Iron Finger",
+    "discipline": "alpine",
+    "grade": "5.12c",
+    "pitches": 2,
+    "length_m": 61,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk the East Longs Peak Trail as far as the patrol cabin under Chasm Lake. Half a mile south, up talus or snow, brings you to the base of the north face.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

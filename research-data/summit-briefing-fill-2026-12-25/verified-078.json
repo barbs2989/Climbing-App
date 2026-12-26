@@ -1,0 +1,73 @@
+{
+ "wy_pownall_gilkey": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/pownall-gilkey/162574"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Distance is approach to the Upper Saddle, taken from the Owen-Spalding page.",
+   "doubtful": [
+    "gain_ft",
+    "dist_km"
+   ]
+  }
+ },
+ "wy_the_grand_traverse": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 12000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 12000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-traverse-wy",
+      "retrieved_at": "2026-12-25",
+      "fact": "cumulative elevation gain is about 12,000'; starts and finishes at Lupine Meadows"
+     },
+     {
+      "url": "https://mountainproject.com/route/106565238/the-grand-traverse?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "12,000 ft; park at Lupine Meadows"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/grand-traverse-wy",
+    "https://mountainproject.com/route/106565238/the-grand-traverse?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Cumulative gain of the whole traverse over several summits; no one-way distance (about 14 mi is the whole outing).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ }
+}

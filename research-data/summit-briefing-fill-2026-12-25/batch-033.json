@@ -1,0 +1,130 @@
+{
+ "ab_mount_temple_aemmer_couloir": {
+  "area": "ab_mount_temple",
+  "set": {
+   "dist_km": 13.0,
+   "gain_ft": 4593
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.0,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://gripped.com/?p=47431",
+      "retrieved_at": "2026-12-25",
+      "fact": "Round trip is about 26 kilometres, so 13 km one way"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4593,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://gripped.com/?p=47431",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,400 metres of total vertical elevation gain = 4,593 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://gripped.com/?p=47431"
+   ],
+   "confidence": "low",
+   "notes": "Gripped ski-descent article; it does not name the start point, and the line does not top out on the true summit, so figures are for the couloir outing. Its sister article repeats the same numbers (same publisher)."
+  }
+ },
+ "ak_denali_west_buttress": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/"
+   ],
+   "confidence": "high",
+   "notes": "From Kahiltna base camp. Mountain Project's 12,500 ft rejected: less than summit minus landing elevation. dist_km left out: see _skipped."
+  }
+ },
+ "ak_denali_the_west_rib": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/105982748/the-west-rib",
+      "retrieved_at": "2026-12-25",
+      "fact": "West Rib starts from the Base Camp airstrip on the Southeast Fork (same start as West Buttress)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/",
+    "https://www.mountainproject.com/route/105982748/the-west-rib"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the West Buttress figure to the same summit from the same airstrip, as the brief allows; not a West Rib-specific figure."
+  }
+ },
+ "_skipped": {
+  "ab_mount_temple_east_ridge": "No printed gain or distance for this ridge (Mountain Project's 5,000 ft is an unlabelled length; SummitPost none). SW Ridge figures are from a different trailhead.",
+  "ab_mount_temple_greenwood_jones": "Pages opened give only approach time and relief from Lake Annette; no trailhead distance or gain.",
+  "ab_mount_temple_greenwood_locke": "SummitPost gives approach time only; no distance or gain.",
+  "ab_mount_temple_squashed_bones": "Mountain Project gives no distance or gain (3,600 ft is unlabelled length).",
+  "ak_cassin_ridge": "dist_km: an 11.5 mi approach to base appeared only in a search summary (rockclimbing.com timed out twice, NAC page 404), so not used.",
+  "ak_denali_messner_couloir": "No page found giving trailhead distance or gain for this line, or stating its start for borrowing a gain.",
+  "ak_denali_muldrow_glacier": "No printed distance or total gain from Wonder Lake to the summit (Mountain Trip and Mountain Project pages have none).",
+  "ak_denali_south_buttress_wyoming_rib_variation": "No figures found for this line; not searched individually beyond the Denali route pages.",
+  "ak_denali_west_buttress": "dist_km only: sources disagree more than 10% (13 mi, 14 mi, ~16.3 mi; segment tables about 16.6 mi).",
+  "ak_denali_the_west_rib": "dist_km only: no published distance to the base or summit for this line."
+ }
+}

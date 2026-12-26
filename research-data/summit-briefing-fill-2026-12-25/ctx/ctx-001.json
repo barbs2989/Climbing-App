@@ -1,0 +1,390 @@
+[
+ {
+  "area_id": "ab_cascade_mountain_summit",
+  "peak": "Cascade Mountain Summit",
+  "path": "canada.ab.ab_banff_national_park.ab_cascade_mountain.ab_cascade_mountain_summit",
+  "lat": 51.2681,
+  "lng": -115.5822,
+  "summit_ft": 9836,
+  "siblings_with_figures": [
+   {
+    "name": "Stewart Canyon Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9,
+    "gain_ft": 4800
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_cascade_mountain_summit_cascade_amphitheatre_route",
+    "name": "Cascade Amphitheatre Route",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the signed trail to Cascade Amphitheatre, then take a footpath right along the base of the slope and up the cliff edge to the last trees, where the ridge starts.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ab_lady_macdonald",
+  "peak": "Lady Macdonald",
+  "path": "canada.ab.ab_bow_valley.ab_cougar_canyon_creek.ab_lady_macdonald",
+  "lat": 51.10492,
+  "lng": -115.3012,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Lady Macdonald Trail",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.3,
+    "gain_ft": 3885
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_lady_macdonald_east_south_east_ridge",
+    "name": "East South East Ridge",
+    "discipline": "alpine",
+    "grade": "5.5 R",
+    "pitches": 1,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk up Cougar Creek past the Cosmology crag until an island of trees sits in the creek bed. Look left for an obvious cairn and follow the trail as it winds up the hillside. The trail soon meets a first step of rock, climbed at easy fifth class, then meanders over rock, scree and dirt below a significant cliff. Descend along the cliff base for a short distance to a right-facing crack, which is the start of the first technical section. A few pieces of gear in the crack gain the ridge, with a small tree to belay from.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mount_cline",
+  "peak": "Mount Cline",
+  "path": "canada.ab.ab_rockies.ab_mount_cline",
+  "lat": 52.0699,
+  "lng": -116.68295,
+  "summit_ft": 11027,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": null,
+    "gain_ft": 6535
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_cline_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_cline_southwest_ridge",
+    "name": "Southwest Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 11027,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Park on the grassy area across the David Thompson Highway from Thompson Creek Campground. Follow the creek trail about 4 km, crossing twice on logs, then climb the west moraine gully, a flagged route over a cliff band on a treed ridge, and a long scree slope past twin waterfalls to the tarns.",
+    "our_trailhead": "Thompson Creek (across from the campground), David Thompson Highway"
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mount_columbia",
+  "peak": "Mount Columbia",
+  "path": "canada.ab.ab_icefields_parkway.ab_mount_columbia",
+  "lat": 52.1472,
+  "lng": -117.4417,
+  "summit_ft": 12293,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 20.7,
+    "gain_ft": 7387
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_columbia_north_face_north_ridge",
+    "name": "North Face/North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7 WI3 Steep Snow",
+    "pitches": 25,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The usual long way in crosses Wooley Shoulder and follows the upper Athabasca valley, with hours of braided river fords, to a bivouac low on the route.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mt_rundle_summit",
+  "peak": "Mount Rundle Summit",
+  "path": "canada.ab.ab_banff_national_park.ab_mt_rundle.ab_mt_rundle_summit",
+  "lat": 51.1478,
+  "lng": -115.4944,
+  "summit_ft": 9675,
+  "siblings_with_figures": [
+   {
+    "name": "West Flank",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 5.5,
+    "gain_ft": 5175
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mt_rundle_summit_mount_rundle_traverse",
+    "name": "Mount Rundle Traverse",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin on the East End of Rundle scramble trail, gain the first top, then work west along the crest.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ak_mount_foraker",
+  "peak": "Mount Foraker",
+  "path": "usa.alaska.ak_interior_alaska_alaska_range.ak_denali_national_park.ak_mount_foraker",
+  "lat": 63.0649,
+  "lng": -151.17191,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Sultana Ridge",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 10500
+   }
+  ],
+  "routes": [
+   {
+    "id": "ak_mount_foraker_infinite_spur",
+    "name": "Infinite Spur",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Access is by ski plane to the Kahiltna Glacier base camp area, the same base camp region used for Denali. The climb begins from the glacier below the south face of Foraker.",
+    "our_trailhead": "Kahiltna Glacier base camp"
+   },
+   {
+    "id": "ak_mount_foraker_sultana_ridge",
+    "name": "Sultana Ridge",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Parties fly by ski plane from Talkeetna to the southeast fork of the Kahiltna Glacier, then cross the glacier to an advanced base camp at the foot of Mount Crosson. The route begins with the climb up Crosson's ridge. Everyone must register with the park service and attend the Talkeetna orientation before flying in. Crevasses are present on the glacier approach.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "az_mt_humphreys",
+  "peak": "Mt. Humphreys",
+  "path": "usa.arizona.az_northern_arizona.az_flagstaff_area.az_san_francisco_peaks.az_mt_humphreys",
+  "lat": 35.3276,
+  "lng": -111.71223,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Humphrey's Peak Trail",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "one_way_km": null,
+    "gain_ft": 3420
+   },
+   {
+    "name": "Weatherford Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 17.7,
+    "gain_ft": 4609
+   }
+  ],
+  "routes": [
+   {
+    "id": "az_mt_humphreys_humphrey_s_peak_trail",
+    "name": "Humphrey's Peak Trail",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The trail starts at the far end of the large gravel lot at the Arizona Snowbowl, off the Snowbowl Road, and passes beneath a chairlift before crossing a meadow. In the aspen and pine forest, keep left at the trail register; the right-hand fork heads for the ski lodge. A long series of switchbacks climbs through forest, with bristlecone pines appearing higher up, and then the trail leaves the trees at treeline. Stay on the path above treeline to protect the alpine plants, and the saddle between Humphreys and Agassiz lies near 11,800 feet. From the saddle the trail turns north to the summit, about a mile away.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "az_picacho_peak",
+  "peak": "Picacho Peak",
+  "path": "usa.arizona.az_southern_arizona.az_yuma.az_picacho_peak",
+  "lat": 32.97136,
+  "lng": -114.6661,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Hunter Trail",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 2.6,
+    "gain_ft": 2000
+   }
+  ],
+  "routes": [
+   {
+    "id": "az_picacho_peak_regular_route",
+    "name": "Regular Route",
+    "discipline": "trad",
+    "grade": "5.4 X",
+    "pitches": 1,
+    "length_m": 335,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "bc_cheam_peak",
+  "peak": "Cheam Peak",
+  "path": "canada.bc.bc_fraser_valley.bc_cheam_range.bc_cheam_peak",
+  "lat": 49.1855,
+  "lng": -121.6829,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.9,
+    "gain_ft": 2070
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_cheam_peak_northwest_face",
+    "name": "Northwest Face",
+    "discipline": "ice",
+    "grade": "WI2 Steep Snow",
+    "pitches": 2,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start from Julseth Road, crossing the highway and a pipeline before heading uphill. Some parties use a faint trail on the west side of the bowl's drainage gully to get through the steep forest below the face. Reach the bowl at the foot of the headwall, cross frozen avalanche debris, and work up onto the high knoll beneath the face, then straight up to the rockband. The upper snow can be corniced in late season; check the avalanche forecast.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "bc_mount_begbie",
+  "peak": "Mount Begbie",
+  "path": "canada.bc.bc_columbia_shushwap.bc_revelstoke.bc_mount_begbie",
+  "lat": 50.88494,
+  "lng": -118.25565,
+  "summit_ft": 8957,
+  "siblings_with_figures": [
+   {
+    "name": "North Ridge via North Glacier",
+    "discipline": "mountaineering",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5757
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_mount_begbie_east_ridge_from_the_north_glacier",
+    "name": "East Ridge from the North Glacier",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the signed trail to the campsite at about 1830 m (6000 ft), roughly four hours of carrying a pack. From there, cross the north glacier up to the col, passing the bergschrund where the snow bridge allows.",
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mount_begbie_north_ridge",
+    "name": "North Ridge via North Glacier",
+    "discipline": "mountaineering",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 8957,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive south from Revelstoke on Highway 23 about 10 km to the gravel parking lot just south of the Begbie Creek bridge. A steep trail climbs through old forest to a treeline camp with tent platforms and a toilet; the glacier starts about a kilometre beyond it.",
+    "our_trailhead": "Mount Begbie trailhead, Highway 23 south of Revelstoke"
+   }
+  ]
+ }
+]
