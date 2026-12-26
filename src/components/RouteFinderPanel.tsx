@@ -398,7 +398,10 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // frame later and RECORDED that "hidden" as the page's own value, so on close this effect cleared
   // it and the shared lock then put "hidden" back. Never add a second lock here.
 
-  useEffect(() => { setAll([]); }, [listKey]);
+  // A new list starts at its first page for good. The stored page was only ignored while the key differed, so coming
+  // BACK to a list after "Load more" (a search typed and cleared) read page 2 into the emptied list: climbs 41-80
+  // showed and the first 40 could not be reached.
+  useEffect(() => { setAll([]); setPageAt(p => (p.key === listKey ? p : { key: "", n: 0 })); }, [listKey]);
   useEffect(() => {
     if (!batch) return;
     // Written at the page's own place, so a page read a second time replaces itself instead of repeating.
