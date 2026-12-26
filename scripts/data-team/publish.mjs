@@ -72,7 +72,10 @@ export function buildPublish(b, { now = new Date() } = {}) {
       // only the part before that is the first ascent, and only that is compared.
       const held = key === "fa" && typeof stored === "string" ? stored.split(/[\s.,;(]*\bF[FW]A\b/i)[0] : stored;
       if (needsWriter(f) || f.shape === "object") continue; // prose is not compared by a script
-      if (!agree(f, x.value, held)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
+      // A name the page holds with more after it (a date, "lot on Gorge Road") is the same name, not a difference.
+      const flat = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const within = (key === "fa" || key === "parking_name") && typeof held === "string" && typeof x.value === "string" && flat(x.value).length >= 8 && flat(held).startsWith(flat(x.value));
+      if (!within && !agree(f, x.value, held)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
       out.counts.confirmed_live++;
       const le = t.kind === "route" && ledgerEntry(f, stored, [x], now);
       if (le && le.level !== "unconfirmed") { const e = enrichOf(out.ledgerOnly, t); (e.ledger = e.ledger || []).push(le); out.counts.locked++; out.fields.push(t.id + "/" + key); }

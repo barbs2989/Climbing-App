@@ -199,6 +199,7 @@ itself is a target beside them.
   A re-check compares VALUES only (a grade, a count, a length, an aspect, a name): written text and row lists are
   left out of the batch, because a script cannot say whether a stored paragraph and a fresh fact agree, and no
   writer or copy checker runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
+  A first-ascent line or parking name that STARTS with what the publisher says (then a date, or more words) agrees.
 - **Rules** (`npm run data-team -- audit`, role `data-auditor-rules`): the next of the repo's read-only `audit:`
   scripts in rotation, with the size of its output compared with the last run.
 
