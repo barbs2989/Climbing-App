@@ -1,0 +1,299 @@
+[
+ {
+  "list": "co_cent",
+  "peak": "Mount Silverheels",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_mount_silverheels_north_spur_from_hoosier_pass",
+   "area_id": "co_mount_silverheels",
+   "name": "North Spur from Hoosier Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A broad spur above Hoosier Pass makes for a short hike with talus near the summit.",
+   "description": "Broad spur above Hoosier Pass; a short hike with talus near the top.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13822,
+   "waypoints": [
+    {
+     "name": "Hoosier Pass Trailhead",
+     "type": "Trailhead"
+    },
+    {
+     "name": "Mount Silverheels summit",
+     "type": "Summit",
+     "elev": 13828
+    }
+   ],
+   "areas": {
+    "lat": 39.3395,
+    "lng": -106.0054,
+    "name": "Mount Silverheels",
+    "elevation_ft": 13828
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Lackawanna",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_lackawanna_north_northwest_ridge",
+   "area_id": "co_lackawanna",
+   "name": "North-Northwest Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A steep grass and talus ridge above Lake Creek near Twin Lakes.",
+   "description": "Steep grass and talus ridge above Lake Creek near Twin Lakes.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13823,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.0936,
+    "lng": -106.5121,
+    "name": "Lackawanna",
+    "elevation_ft": 13826
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Rio Grande Pyramid",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_rio_grande_pyramid_east_slope_ridge",
+   "area_id": "co_rio_grande_pyramid",
+   "name": "East Slope/Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Rio Grande Pyramid is a remote Weminuche Wilderness summit reached by a long trail approach and a final stretch of tundra and loose volcanic boulders. The standard plan is an overnight from Thirtymile, camping near Weminuche Pass. Terrain is Class 2 and the routefinding is easy, but the trail fades on the upper slopes.",
+   "description": "Very long Weminuche Wilderness hike, usually made an overnight, over gentle grassy terrain.",
+   "approach": "Drive the graded dirt road from the highway west of Creede to Thirtymile Campground near 9,330 feet; a passenger car can make it. Start on Trail 818 and hike about 4.75 miles up to Weminuche Pass at 10,650 feet, crossing a footbridge about two miles in. From the pass take the faint trail west that contours around the east flank of the peak, or follow the Continental Divide Trail south and go west from there. Near 12,200 feet a spur leads to a saddle at about 12,645 feet, where the climbing starts.",
+   "descent_text": "Retrace the route from the summit boulders back to the 12,645-foot saddle, where you can add the nearby thirteeners or descend directly. Follow the contouring trail to Weminuche Pass and the camp, then walk Trail 818 down to Thirtymile Campground.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose volcanic boulders on the final summit pile",
+    "Trail disappears on the tundra and rock above the saddle",
+    "Bridgeless La Vaca Creek crossing requires wading",
+    "Beetle-killed trees fall across trails in the forest",
+    "Bears around the Weminuche Pass camps, so store food carefully"
+   ],
+   "gain_ft": 4725,
+   "dist_km": 15.85,
+   "high_point_ft": 13821,
+   "waypoints": [
+    {
+     "name": "Thirty Mile Trailhead",
+     "type": "Trailhead"
+    },
+    {
+     "name": "Rio Grande Pyramid summit",
+     "type": "Summit",
+     "elev": 13825
+    }
+   ],
+   "areas": {
+    "lat": 37.6796,
+    "lng": -107.3924,
+    "name": "Rio Grande Pyramid",
+    "elevation_ft": 13825
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "UN 13,820",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_un_13_820_southwest_ridge",
+   "area_id": "co_un_13_820",
+   "name": "Southwest Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A remote ridge hike from the Silver Creek road near Redcloud.",
+   "description": "Remote ridge hike from the Silver Creek road near Redcloud.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.9546,
+    "lng": -107.3782,
+    "name": "UN 13,820",
+    "elevation_ft": 13820
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Arrow Peak",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_arrow_spire",
+   "area_id": "co_arrow_peak",
+   "name": "Arrow Spire",
+   "grade": "5.8",
+   "discipline": "alpine",
+   "overview": "Counted by one climber among the finest San Juan routes. The crux is pitch one, an amazing 200+ft 5.8 dihedral. Pitch two is easy climbing with a runout, then moves through overhangs. Above, difficulty eases to 5.6 at most. Moving around the towers beneath the summit is exposed and fun. One party rappelled into the notch, got caught in a thunderstorm and retreated via the gully below, which is horrendously loose, downclimbing all but the last 150ft, which they rappelled (the anchors ought to remain). Climbing out of the notch felt like roughly 5.5/6.",
+   "description": null,
+   "approach": "Start at the Molas Pass (Elk Park) trailhead on US 550, about five miles south of Silverton. Follow the Colorado Trail down to the Animas River crossing, then turn up the Elk Creek trail for roughly three and a half miles to the beaver ponds, just under 10,000 feet. The spire's west buttress is the obvious line seen from the ponds. Continue on the rougher, unmaintained trail into the Vestal Creek drainage (fallen logs and avalanche chutes) toward the 11,760-foot camps, about nine miles and 2,900 feet from the car, then work around to the west side toward the Arrow-Electric saddle and find the ramp that climbs south to the base.",
+   "descent_text": "From the summit towers the usual way off is back into the notch and down the loose gully below it. Downclimb most of the gully and make a rappel of about 150 feet at the bottom, where older anchors may still be in place. Test or back up any old hardware, and keep a rope and some slings in the pack.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Afternoon thunderstorms on the exposed towers; start early and be off the top by midday",
+    "Very loose gully on the descent below the notch",
+    "Runout climbing on the second pitch, with overhangs",
+    "Exposed moves around the towers just below the summit"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Molas Pass Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Elk Park",
+     "type": "Junction",
+     "distMi": 4
+    },
+    {
+     "name": "Large beaver pond on Elk Creek",
+     "type": "Water",
+     "distMi": 8
+    }
+   ],
+   "areas": {
+    "lat": 37.6979,
+    "lng": -107.6111,
+    "name": "Arrow Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Trinity Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_trinity_peak_west_ridge",
+   "area_id": "co_trinity_peak",
+   "name": "West Ridge",
+   "grade": "Class 4",
+   "discipline": "mountaineering",
+   "overview": "The west ridge is the Class 4 link between West Trinity and Trinity Peak, deep in the Grenadier Range. From the saddle east of West Trinity the line stays below the south-side cliffs on cairned ledges, passes a short, exposed chimney of about twenty feet, then a brief fourth-class step to the crest and an easy walk on solid rock to the summit. The terrain is loose boulders and rubble, and it is a serious objective for experienced scramblers.",
+   "description": "Remote Grenadier peak reached from Vestal Basin with exposed ridge climbing.",
+   "approach": "Start at the Molas Pass (Elk Park) trailhead on US 550, about five miles south of Silverton. Follow the Colorado Trail to the Animas River crossing, take the Elk Creek trail past the beaver ponds, then an unmaintained trail with fallen logs and avalanche chutes up Vestal Creek to the camps near 11,760 feet, about nine miles and 2,900 feet from the car. From there the climb goes over West Trinity, then descends its east ridge to the saddle where the west ridge starts.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose boulder talus and rubble throughout; rockfall onto anyone below",
+    "Short exposed chimney and fourth-class section where a fall would be serious",
+    "Early-season snow on the approach to the Vestal-Trinity saddle; an ice axe is advised",
+    "Unmaintained Vestal Creek trail with deadfall and avalanche debris"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6848,
+    "lng": -107.5814,
+    "name": "Trinity Peak",
+    "elevation_ft": 13816
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Niagara Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_niagara_peak_northeast_ridge",
+   "area_id": "co_niagara_peak",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 ridge walk to Niagara Peak, normally the third summit after American Peak and Jones Mountain. From the Jones saddle the route drops about 640 feet, then regains roughly 600 feet on talus and scree to the top. Keep to the south side of the ridge to stay clear of Jones's steep north face, and stay on the main ridge rather than drifting onto the southeast ridge in poor visibility.",
+   "description": "Ridge walk usually combined with American and Jones peaks.",
+   "approach": "The usual start is the Burns Gulch trailhead at 10,790 feet, reached by driving east from Silverton on County Road 2 along the Animas River. The final road is a rough shelf road that is best with high clearance. A river ford on the way depends on water level. Driving the upper road saves about two miles of walking each way and over 900 feet of gain compared with parking low.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Unstable talus, loose scree and dirt slow progress along the ridge",
+    "Steep drop on the north side of Jones; stay on the south side of the crest",
+    "Easy to wander onto the southeast ridge in poor visibility",
+    "Animas River ford and narrow single-lane shelf road on the way to the trailhead"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13807,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8893,
+    "lng": -107.5335,
+    "name": "Niagara Peak",
+    "elevation_ft": 13816
+   }
+  }
+ }
+]

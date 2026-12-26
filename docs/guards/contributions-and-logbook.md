@@ -296,11 +296,22 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     measurement, and it fails closed on a card that never expanded.
   - **2026-12-25: the closed peak is SHOWN, and the card prints the list's whole length** (owner: "50 classic
     climbs only has 49"). Mount Bross is drawn as number 22, marked *Summit closed to the public · not counted*, and
-    the card reads `d / 53`; `total` is still 52, so *Complete* is reachable and no route was added. The guard now
+    the row opens the peak's page, which says the summit is closed; the card reads `d / 53`; `total` is still 52, so *Complete* is reachable and no route was added. The guard now
     fails when Bross is missing, when its row is not marked *not counted*, or when the page does not say
     *complete at 52*; it no longer refuses `/ 53`. The same day it stopped opening the panel through a list chip:
     a chip is drawn only for a STARTED list and opens that list directly, so it taps *Browse all N curated lists*
     and fails if a list with nothing ticked has a chip. Shiprock on the Fifty Classics follows the same rule.
+- **A tap on a list row must arrive (`check:challenge-rows`, 2026-12-25).** Owner note: "I'm not able to click on the
+  peaks for lists of cascade volcanoes ... make sure they can click the route to go to its page". Until then the guard
+  only READ rows, so #4761's dead peak rows on the two profile screens were found by the owner, not by a check. It now
+  (1) fails on any row in any list that is not a button, unless the row says why (*Loading…*, *Couldn't load*, *Not in
+  the catalog yet*: a Fifty Classics climb not read yet); (2) taps **Mount Hood** on Cascade Volcanoes with a real
+  pointer click, waits for the list to leave and the page to land, requires *Climbs to the summit* on it and taps the
+  first climb through to a route page (`[data-cm-route-tabs]`); (3) reopens the panel and taps the first Fifty Classics
+  row through to its route page. Mount Hood on purpose: all its climbs are filed on its four sides, the hard case.
+  Cannot see: the other 700 rows' destinations. Those are data, measured by `audit:list-coverage` (an area and a
+  route exist for every entry). Trap met: the classics card further down the page draws `[data-route-id]` rows before
+  the summit list's own read returns, so wait for the heading, not for the first climb row.
 - **No list row's text may run into another's, on a phone (`check:challenge-rows`, 2026-10-22).**
   The owner saw Liberty Crack and Liberty Ridge print over their own facts in the Fifty Classics
   list. #2575 had already let the name and the facts column both wrap (facts capped at 45%); this

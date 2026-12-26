@@ -232,6 +232,12 @@ try {
         for (let j = i + 1; j < runs.length; j++) if (hit(runs[i].b, runs[j].b)) bad.push(`"${runs[i].t}" overlaps "${runs[j].t}" — row: ${label}`);
       }
     }
+    // A ROW THAT DOES NOTHING WHEN TAPPED (owner, 2026-12-25: "I'm not able to click on the peaks"). Every row is a button
+    // unless it says why it is not one: a Fifty Classics climb still loading, unread, or not in the catalog.
+    for (const row of rows) {
+      const t = (row.innerText || "").replace(/\s+/g, " ");
+      if (row.getAttribute("role") !== "button" && !/Loading…|Couldn’t load|Not in the catalog yet/.test(t)) bad.push(`a row that cannot be tapped: ${t.slice(0, 60)}`);
+    }
     return { rows: rows.length, bad, text: dialogs.map(d => d.innerText || "").join("\n") };
   });
   const tapCard = (name) => page.evaluate((nm) => {
@@ -297,6 +303,69 @@ try {
   }
   if (!fiftySeen) fail.push("no Fifty Classic Climbs card in the panel — the list the owner saw overlap was not measured");
   else log(`  overlap scan: ${cardNames.length} lists at 390 and 320px, no text overlapping`);
+
+  /* A TAP MUST ARRIVE (owner note, 2026-12-25: "I'm not able to click on the peaks for lists of cascade volcanoes ...
+     make sure they can click the route to go to its page"). Everything above reads the rows; nothing tapped one, so
+     the two profile screens shipped with every peak row dead and no guard noticed (#4761). A peak row opens the
+     peak's page on Climbs, a climb there opens its route page, and a Fifty Classics row opens its route page
+     directly. Real pointer taps on the row itself, so a layer drawn over the list is caught as well. */
+  await page.setViewportSize({ width: 390, height: 900 });
+  const until = async (fn, ms) => { const t0 = Date.now(); for (;;) { const v = await page.evaluate(fn); if (v) return v; if (Date.now() - t0 > ms) return null; await page.waitForTimeout(500); } };
+  const openListPage = async (name) => {
+    if (!(await tapCard(name))) return false;
+    return !!(await until(() => document.querySelectorAll('[role="dialog"] [data-list-row]').length, 20000));
+  };
+  if (!(await openListPage("Cascade Volcanoes"))) fail.push("the Cascade Volcanoes list did not open, so no peak was tapped");
+  else {
+    // MOUNT HOOD, not the first row: every climb on it is filed on one of its four sides, so its own page held no climb
+    // to tap until the page listed them (Climbs to the summit, lib/lists.js listPeakFaces). Seventeen list peaks are
+    // filed that way; a peak with its climbs on its own page is the easier case and passes whenever this one does.
+    const row = page.locator('[role="dialog"] [data-list-row]', { hasText: "Mount Hood" }).first();
+    if (!(await row.count())) throw new Error("no Mount Hood row on the Cascade Volcanoes list");
+    const peak = ((await row.innerText()) || "").split("\n")[0].trim();
+    await row.scrollIntoViewIfNeeded();
+    await row.click({ timeout: 10000 });
+    const landed = await until(() => {
+      const j = document.querySelector("[data-area-jump]");
+      if (j) return j.getAttribute("data-area-jump") === "failed" ? "failed" : null;
+      return document.querySelector("[data-list-row]") ? null : "ok";
+    }, 60000);
+    if (landed !== "ok") fail.push(`tapping ${peak} on the Cascade Volcanoes list ${landed === "failed" ? "could not load its page" : "left the list on screen: the tap went nowhere"}`);
+    else {
+      // The summit list is its own read; the classics further down can draw first, so wait for the heading itself.
+      await until(() => /Climbs to the summit/i.test(document.body.innerText || ""), 40000);
+      const climbs = await until(() => document.querySelectorAll("[data-route-id]").length, 40000);
+      const body = await page.evaluate(() => document.body.innerText || "");
+      // The catalog writes it "Mt. Hood", the list "Mount Hood": the last word is what both share.
+      if (!body.includes(peak.split(" ").pop())) fail.push(`tapping ${peak} opened a page that does not name it`);
+      if (!/Climbs to the summit/i.test(body)) fail.push(`${peak}'s page does not list its climbs to the summit: they sit on its sides, so the page has no climb to tap`);
+      if (!climbs) fail.push(`the page ${peak} opened lists no climb to tap`);
+      else {
+        await page.locator("[data-route-id]").first().click({ timeout: 10000 });
+        if (!(await until(() => !!document.querySelector("[data-cm-route-tabs]"), 60000))) fail.push(`a climb on ${peak}'s page did not open its route page`);
+        else log(`  tapped ${peak}: its page opened, and a climb on it opened its route page`);
+      }
+    }
+  }
+  // Back to the panel for a ROUTE list: its rows open the route page themselves.
+  await page.goto(base + "?zt=logbook", { waitUntil: "domcontentloaded" });
+  let back = false;
+  for (let i = 0; !back && i < 60; i++) { await page.waitForTimeout(1000); back = await tapText("Challenges"); }
+  const browse = back && await until(() => { const b = [...document.querySelectorAll("button")].find(x => /^Browse all \d+ curated lists/.test((x.textContent || "").trim())); if (b) { b.click(); return true; } return false; }, 30000);
+  const panel = browse && await until(() => [...document.querySelectorAll('[role="dialog"]')].some(d => /Challenges & Lists/.test(d.textContent || "")), 20000);
+  if (!panel || !(await openListPage("Fifty Classic"))) fail.push("could not reopen the Fifty Classics list, so no climb on it was tapped");
+  else {
+    // A row is a button only once its climb has been read; give the read a minute.
+    const ready = await until(() => document.querySelectorAll('[role="dialog"] [data-list-row][role="button"]').length, 60000);
+    if (!ready) fail.push("no Fifty Classics row can be tapped");
+    else {
+      const row = page.locator('[role="dialog"] [data-list-row][role="button"]').first();
+      const climb = ((await row.innerText()) || "").split("\n")[0].trim();
+      await row.click({ timeout: 10000 });
+      if (!(await until(() => !!document.querySelector("[data-cm-route-tabs]") && !document.querySelector("[data-list-row]"), 60000))) fail.push(`tapping ${climb} on the Fifty Classics list did not open its route page`);
+      else log(`  tapped ${climb}: its route page opened`);
+    }
+  }
 } catch (e) {
   fail.push("threw: " + String(e.message).split("\n")[0]);
 }
