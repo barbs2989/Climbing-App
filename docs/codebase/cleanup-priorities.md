@@ -43,6 +43,8 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
     53 files draw on it, and the rest join as they are touched).
 16. Done 2026-12-24 (the tick-list rosters, the rescue county table and the offline store left the first download: 1,853 kB
     to 1,735 kB, 567 to 534 kB compressed). What is left in it is mostly `App` itself, item 18.
+    2026-12-26: 33 pop-ups that open only on a tap left it too (1,822 to 1,468 kB, 560 to 467 compressed), and the
+    build now fails when the main chunk passes its budget (`scripts/lib/vite-entry-budget.mjs`).
 
 What is left is the smaller tidy-ups, and the largest job, breaking up `App`, which needs your decision.
 
