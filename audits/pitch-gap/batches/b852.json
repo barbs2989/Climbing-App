@@ -1,0 +1,223 @@
+{
+  "ca_voice_of_the_crags": {
+    "area": "ca_dark_side_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10b",
+        "bolts": 4,
+        "notes": "Take a ramp to the first bolt, with a second close above it. The 5.10b climbing is on the blunt arete up to a third bolt; easier, runout ground then passes one more bolt to a ledge anchor. A single 60 m rope is enough to rappel from here."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7",
+        "bolts": 1,
+        "notes": "Carry on from the ledge to the top on 5.7 terrain that is runout, with a single bolt for protection."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107787705"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107787705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_voice_of_the_crags.txt"
+      },
+      "changed": "Two-pitch table; no descent from the top is given. Review: kept the table: both leads are described and the count matches; four bolts is counted from the text.",
+      "pitch_count_found": 2,
+      "unsure": "The second pitch gets only a brief mention and is presented as optional."
+    }
+  },
+  "ca_west_face_9": {
+    "area": "ca_rock_of_ages_the",
+    "set": {
+      "descent_text": "Descend by walking off the back of the formation. A chute on the back side is the way out."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105872209"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105872209": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_face_9.txt"
+      },
+      "changed": "descent_text only. No pitch table: the text corrects itself about which cave holds the middle belay. No rappels line because a rappel is also offered."
+    }
+  },
+  "co_88mph": {
+    "area": "co_back_to_the_future_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A brief, easy slab leads to a bulge. Get over it and continue up gentle slab to the first anchors."
+      },
+      {
+        "pitch": "2",
+        "notes": "A short slab reaches a ledge; step onto the block and make about 10 ft of thin, technical balance moves. Trend a little right beneath the hand crack, take a jam or two, grab the ledge and mantel, and finish up the fin on its right-hand edge, where the anchors are."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/113544047"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113544047": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_88mph.txt"
+      },
+      "changed": "Two-pitch table split at the first set of anchors; no descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "co_after_the_gold_rush": {
+    "area": "co_redgarden_tower_two",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 3,
+        "anchor": "natural arch",
+        "notes": "Starts at the belay atop pitch 3 of The Wisdom. Go 10 ft up the arete, then left onto the face to an important RP and a 5.10b section with sparse protection. Carry on until meeting the ledge of the exit lead of Le Toit, move right along it for a few moves, step left into a shallow left-facing corner past three bolts, climb the 5.11c face and traverse left on the strata to the upper ramp."
+      },
+      {
+        "pitch": "2",
+        "bolts": 6,
+        "anchor": "large horn",
+        "notes": "The opening move is shared with Love Minus Zero; then take a rising finger traverse left, then work left past bolts with a 5.10a stretch that is sparsely protected, using a 3 in cam from a foot ledge. Two bolts on the arete lead back onto the face, where a 00 Alien fits a key slot, then to a bolt in the roof. Pull out left over the roof, go up and right past an undercling into a steep splitter crack, and finish over easy bulges to the horn."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107832426"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107832426": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_after_the_gold_rush.txt"
+      },
+      "changed": "Both new pitches written; per-pitch grades left out, move grades kept in notes. No descent line: the text only points to other routes. Review: kept: the two leads are this route's own, numbered from its own start.",
+      "pitch_count_found": 2,
+      "unsure": "The route starts from the top of pitch 3 of another climb, so these two leads are numbered from there."
+    }
+  },
+  "co_beau_knows": {
+    "area": "co_north_noddle_head_first_noddle_head",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6",
+        "anchor": "2 bolts",
+        "notes": "On the south side of the formation, climb the large blocks by the broken dihedral on their east side. After roughly 30 m you reach a two-bolt belay and rappel station."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go up the last block and left to an exposed 5.7 step into a left-rising crack, which leads to a ledge 1-2 ft wide. A big step onto the face and a 5.8 runout arete gain a second ledge, where the fixed hex and cord are probably rotten, so back them up in the crack above. Great hands follow to 4th class ground; a belay can be built in the deep trench, and a last 5.7 step on the east side reaches the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106209898"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106209898": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_beau_knows.txt"
+      },
+      "changed": "Two-pitch table, rappels line and descent_text. Review: removed rappels and descent_text: the summit anchor is only implied and two 30 m rappels use the full 60 m rope; ledge width corrected.",
+      "pitch_count_found": 2
+    }
+  },
+  "co_d_a_s_route": {
+    "area": "co_amphitheater_the",
+    "set": {
+      "descent_text": "From the top, scramble down the ridge to the west at easy 4th class."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105842636"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105842636": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_d_a_s_route.txt"
+      },
+      "changed": "descent_text only. No pitch table: the text does not say clearly where the second pitch begins and ends. Review: dropped the eye-bolt option from descent_text (a likely rappel with no rope reach); kept the stated scramble.",
+      "unsure": "No rappels line, since the eye-bolt option states no rope length."
+    }
+  },
+  "co_dead_letter_department": {
+    "area": "co_west_ridge_part_c_pony_express_to_long_john",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the large left-facing corner, usually starting up a short, steep finger crack just left of the offwidth. Easy ground leads to a steep corner with good gear and helpful footholds on the right wall; swing right onto a slab near its top and take the chimney above from inside on face holds. In the red band the rock worsens and the line is vague: passing just right of a big pine and then angling left around the corner reaches a good belay ledge."
+      },
+      {
+        "pitch": "2",
+        "notes": "A short lead angling left from the ledge arrives at the walk-off."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "Walk left (north), taking care not to knock rocks onto the popular Mescaline area below, pass a narrow spot and go down a ramp on exposed 3rd class where a fall would be fatal; beginners may want a rope. The last 20 ft or so take moves of about 5.5 past a chockstone to the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105759300"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105759300": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dead_letter_department.txt"
+      },
+      "changed": "Two-pitch table, rappels line and descent_text. Review: kept: one belay ledge divides the climb into the two stored leads.",
+      "pitch_count_found": 2,
+      "unsure": "Only one belay ledge is named, so the first pitch is taken to run from the ground to that ledge."
+    }
+  },
+  "co_dreaming_in_color": {
+    "area": "co_south_formation",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 4,
+        "anchor": "2 bolts",
+        "notes": "Follow the ramp up and right past a bolt to its apex, then go up and around the right side of the obstruction past two bolts. Continue up and right to a stance and clip one more bolt, then go either left or, harder, right to a ledge with the anchor."
+      },
+      {
+        "pitch": "2",
+        "anchor": "2 bolts",
+        "notes": "Climb the left-leaning crack to the anchor near the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108875825"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108875825": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dreaming_in_color.txt"
+      },
+      "changed": "Two-pitch table; no descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "ca_unnamed_5_7_2": "no per-pitch text",
+    "ca_urethra": "no per-pitch text; top rappel is described with two ropes but an intermediate rappel anchor exists, so no descent line",
+    "ca_yesterday_s_hangover": "text describes three leads against a stored count of 2",
+    "ca_yours": "no per-pitch text",
+    "co_abert_s": "only bolt counts per pitch; rappel has no rope length",
+    "co_airport_tower": "no per-pitch text; descent unknown",
+    "co_alien_head": "no per-pitch text",
+    "co_auburn_court": "variation with no belays placed",
+    "co_billy_the_kid_2": "first pitch not described",
+    "co_c_est_variation": "first pitch is only the start of another route; descent already filled",
+    "co_calling_all_trad_climbers": "no per-pitch text",
+    "co_clementine": "described as one pitch; descent only points to another route's cable",
+    "co_cooch": "first pitch is a shared start with only grade and bolt count",
+    "co_cooler_world_extension_of_cool_world": "only the extension is described",
+    "co_creature_comforts_aka_wild_thing": "no per-pitch text",
+    "co_dedicated_to_blitzo_2": "little beyond bolt counts",
+    "co_east_crack_2": "belays not clearly placed; rappel has no rope length"
+  }
+}
