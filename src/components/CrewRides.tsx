@@ -19,7 +19,7 @@ export interface CrewRidesProps {
 }
 
 const MAX_SEATS = 8;
-const btn = (on: boolean) => ({ flex: "1 1 0", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" });
+const btn = (on: boolean) => ({ flex: "1 1 0", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" });
 const step = { minWidth: 44, minHeight: 44, padding: 0, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 18, fontWeight: 700, cursor: "pointer", flexShrink: 0 };
 
 export function rideLine(r: { mode: string; seats: number | null; from_area: string }): string {

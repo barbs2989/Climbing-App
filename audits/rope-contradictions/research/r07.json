@@ -1,0 +1,135 @@
+[
+ {
+  "id": "wa_classic_route_2",
+  "answer": "A 30 m rope is enough for the usual summit rappel; the other station, which drops to the notch, has left a 30 m rope short.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/unicorn-peak/151196",
+    "says": "a 30 meter rope is enough to both climb ... and make the 50 foot rappel",
+    "kind": "page"
+   },
+   {
+    "url": "http://ericsbasecamp.net/trips/Unicorn/Unicorn.htm",
+    "says": "My 30 meter rope appeared to fall short.",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "Short face means a single 30m rope usually suffices, though it can come up just short on the rappel.",
+    "replace": "A single 30 m rope covers the short face and the usual rappel; the other station, dropping to the notch, can leave it short."
+   },
+   {
+    "field": "rappels",
+    "find": "A 30 m rope is reported sufficient;",
+    "replace": "A 30 m rope is enough for the usual rappel;"
+   },
+   {
+    "field": "descent_text",
+    "find": "a 30m rope is generally described as enough to both lead the route and make the rappel, though at least one party found a 30m rope fell just short and recommended a 37-40m rope to be safe, and notes there are effectively two rappel options from the top",
+    "replace": "a 30 m rope is enough to both lead the route and make the usual rappel, though a longer rope gives more margin. There are effectively two rappel options from the top"
+   }
+  ],
+  "note": "Second source agrees only that 30 m works from one station (its ascent-side station reached easy ground) and reports the notch drop as short. The 37-40 m advice was not found."
+ },
+ {
+  "id": "wa_complete_south_buttress",
+  "answer": "A single 60 m rope is enough for the West Ridge rappels, though some use nearly all of it (the one from the summit especially).",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/109326651/south-buttress",
+    "says": "Single 60m rope is sufficient for the descent.",
+    "kind": "page"
+   },
+   {
+    "url": "http://www.supertopo.com/rock-climbing/Washington-Pass-Cutthroat-Peak-West-Ridge",
+    "says": "Only one 60m rope is required for the descent",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://spokalpine.com/2018/07/31/cutthroat-peak-north-ridge-iii-5-7/",
+    "says": "60m rope minimum",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.peakbagger.com/climber/ascent.aspx?aid=1509097",
+    "says": "a 60m rope wont get you on the ridge that easily from the summit",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "a 60m rope is reportedly just long enough, 70m gives margin",
+    "replace": "a single 60 m rope is enough, though some rappels use nearly all of it"
+   },
+   {
+    "field": "rope_note",
+    "find": "A trip report records a 70 m 9.2 mm rope.",
+    "replace": "A single 60 m rope is enough for the West Ridge rappels, with little to spare on some."
+   }
+  ],
+  "note": "Header rope_length_m 70 left as is (not in conflict: the half-rope rappels on the lower ridge were not researched). The old rope_note referred to a trip report, which the app should not print."
+ },
+ {
+  "id": "wa_concerto_in_c_for_drill_and_hammer",
+  "answer": "Two ropes are required to rappel the route; a single 70 m does not reach (one rappel is a full 60 m and many exceed 35 m).",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/118299770/concerto-in-c-for-drill-and-hammer?print=1",
+    "says": "YOU MUST BRING TWO ROPES! Many of the pitches are over 35m",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/106006698/darrington",
+    "says": "Bring two ropes, ideally 70m",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "a party on a single rope should expect to need a 70 m rope or to stop at any anchor that is within half a rope.",
+    "replace": "a single 70 m rope does not solve this."
+   },
+   {
+    "field": "descent",
+    "find": "several rappels need a full 60 m rope.",
+    "replace": "several rappels need two ropes."
+   },
+   {
+    "field": "itinerary",
+    "find": "some rappels need a full 60 m rope.",
+    "replace": "some rappels need two ropes."
+   }
+  ],
+  "note": "Both pages are Mountain Project (one publisher). The rappels field was not in 'said', so check its current text before overwriting it with the house sentence. A party using two 70s reported the bottom reach was a rope stretcher."
+ },
+ {
+  "id": "wa_crooked_thumb_peak_south_route",
+  "answer": "Not settled. No page says whether one 60 m rope reaches the north-ridge horn rappels. One party did a long and a short rappel there on joined 40 m and 30 m thin ropes; a later soloist got down the peak with several short rappels on a single 30 m rope, sides not stated.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://trailcatjim.com/northern-pickets-crooked-thumb-peak-phantom-peak-west-challenger-peak/",
+    "says": "one long rappel and another short rappel on our doubled ropes",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?t=8036132",
+    "says": "made a few rappels with a 30m rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "rope_note's claim that a single 60 m doubled substitutes for the two ropes is not supported: doubled joined 40+30 m ropes allow up to about 35 m, a doubled 60 m only 30 m, and the long rappel's length is unrecorded. The owner may want to drop that clause."
+ }
+]

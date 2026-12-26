@@ -1,0 +1,955 @@
+[
+ {
+  "area_id": "ca_san_gorgonio_mountain",
+  "peak": "San Gorgonio Mountain",
+  "path": "usa.california.ca_san_bernardino_mountains.ca_san_gorgonio_mountain",
+  "lat": 34.0992,
+  "lng": -116.8249,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Fork Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 15.8,
+    "gain_ft": 4622
+   },
+   {
+    "name": "Vivian Creek Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 13.7,
+    "gain_ft": 5420
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_san_gorgonio_mountain_sky_high_trail",
+    "name": "Sky High Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 11503,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Sky High has no trailhead of its own. Hike the South Fork Trail past Dry Lake and Trail Flats Camp, at 9,700 ft with no water, to Mineshaft Saddle at 9,960 ft. The saddle is 1.3 mi, then 0.3 mi, beyond Dry Lake. It is also 0.9 mi from Fish Creek Saddle, where the Fish Creek trail meets the Sky High.",
+    "our_trailhead": "South Fork Trailhead (Jenks Lake Road East)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5350,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "South Fork trailhead. 5,350 ft is Hundred Peaks' whole-outing gain, printed identically for its Dollar Lake route and well above the sibling South Fork Trail's 4,622 ft.",
+      "evidence": [
+       {
+        "url": "https://hundredpeaks.org/?p=7223",
+        "retrieved_at": "2026-12-25",
+        "fact": "Route 3: 5,350 ft gain"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_split_mountain",
+  "peak": "Split Mountain",
+  "path": "usa.california.ca_high_sierra.ca_09_palisades_surrounding_peaks.ca_split_mountain",
+  "lat": 37.0209,
+  "lng": -118.4224,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "St Jeans Couloir",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 7500
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_east_maze",
+    "name": "East Maze",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14058,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Take the Red Lake trail from the Red Mountain Creek trailhead: about 6 miles of steep, narrow, poorly marked path on the north side of the creek, which ends at Red Lake beneath the east face. The trail starts on a dirt road, climbs to a rock outcrop high on the canyon wall, then switchbacks to the lake.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7500,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"~7,500 feet total elevation gain (Red Lake Trailhead)\",\"why\":\"page never mentions this route or its approach\"}]",
+      "researcher_notes": "Gain is the North Slope figure to the same summit from the same trailhead. No summit or base distance published for this line.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+        "retrieved_at": "2026-12-25",
+        "fact": "~7,500 feet total elevation gain"
+       },
+       {
+        "url": "https://mountainproject.com/area/106847044/split-mountain",
+        "retrieved_at": "2026-12-25",
+        "fact": "Area page lists East Maze and gives the Red Lake / Red Mountain Creek trailhead in Getting There"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_split_mountain_northeast_couloir",
+    "name": "Northeast Couloir",
+    "discipline": "ice",
+    "grade": "WI3 Easy Snow",
+    "pitches": 2,
+    "length_m": 488,
+    "high_point_ft": 14058,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Red Lakes trailhead, the trail starts a little north of Red Mountain Creek and switchbacks uphill, then turns west and runs above the creek to Red Lake and the foot of Split Mountain. The couloir starts a long way up the slope above Red Lake. The couloir is a funnel for rockfall.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7500,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"~7,500 feet total elevation gain (Red Lake Trailhead)\",\"why\":\"page never mentions this route or its approach\"}]",
+      "researcher_notes": "Gain is the North Slope figure to the same summit from the same trailhead. No summit or base distance published for this line.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+        "retrieved_at": "2026-12-25",
+        "fact": "~7,500 feet total elevation gain"
+       },
+       {
+        "url": "https://mountainproject.com/area/106847044/split-mountain",
+        "retrieved_at": "2026-12-25",
+        "fact": "Area page lists Northeast Couloir and gives the Red Lake / Red Mountain Creek trailhead in Getting There"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_blanca_peak",
+  "peak": "Blanca Peak",
+  "path": "usa.colorado.co_sangre_de_cristo_range.co_blanca_peak",
+  "lat": 37.57771,
+  "lng": -105.48544,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Face",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 11.5,
+    "gain_ft": 5700
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_little_bear_blanca_traverse",
+    "name": "Little Bear-Blanca Traverse",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14345,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7200,
+      "why_held": "depends on which trailhead; our page names none",
+      "researcher_notes": "Lake Como road, 8,800 ft start (the start that the Northwest Face sibling's figures match). The page also gives 8,000 ft from the 2WD TH and 4,200 ft from Lake Como. Our page names no trailhead. Distance not set: half of a two-summit traverse outing is not a one-way distance.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=litt3",
+        "retrieved_at": "2026-12-25",
+        "fact": "4WD TH (8,800 ft): 14.25 mi, 7,200 ft"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_capitol_peak",
+  "peak": "Capitol Peak",
+  "path": "usa.colorado.co_elk_mountains.co_capitol_peak",
+  "lat": 39.1503,
+  "lng": -107.082,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge (Knife-Edge)",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5300
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_northwest_buttress",
+    "name": "Northwest Buttress",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 13,
+    "length_m": 610,
+    "high_point_ft": 14130,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5200,
+      "why_held": "one trip report, and the neighbouring ridge's sources disagree",
+      "researcher_notes": "Capitol Creek Trailhead. 5,200 is this route's outing as climbed (descent by the standard route). SummitPost gives about 5,800 ft for the Northeast Ridge, which is more than 10% higher. No trailhead-to-base or one-way distance found.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/php14ers/tripreport.php?trip=20487",
+        "retrieved_at": "2026-12-25",
+        "fact": "Total Vertical Gain: ~5,200' (Capitol Creek TH, up NW Buttress, down standard route)"
+       },
+       {
+        "url": "https://www.14ers.com/route.php?route=capi1",
+        "retrieved_at": "2026-12-25",
+        "fact": "5,300 ft gain for the Northeast Ridge from the same trailhead"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/105760500/northwest-buttress",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach via Capitol Lake and Capitol Pass 12,080"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_castle_peak",
+  "peak": "Castle Peak",
+  "path": "usa.colorado.co_elk_mountains.co_castle_peak",
+  "lat": 39.0097,
+  "lng": -106.8614,
+  "summit_ft": 14274,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 4600
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_castle_peak_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14265,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the roundabout west of Aspen, drive about 12.5 paved miles up Castle Creek Road, then onto Forest Road 102, where passenger cars can go about a mile to dispersed camping. Walk or drive the road to a footbridge crossing near 10,200 feet, stay right at the Pearl Pass junction near 11,150 feet, and continue up Montezuma Basin to the road end at about 12,800 feet past the Montezuma Mine.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 10.86,
+      "why_held": "measured from a different trailhead than our page uses",
+      "researcher_notes": "Uses the 9,800 ft 2WD trailhead, matching the sibling 4,600 ft gain. 4WD start at 11,200 ft is 7 mi round trip; our approach text describes driving partway up.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=cast1",
+        "retrieved_at": "2026-12-25",
+        "fact": "13.5 mi round trip from Castle Creek 2WD TH (9,800 ft), so 6.75 mi one way = 10.86 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_hallett_peak",
+  "peak": "Hallett Peak",
+  "path": "usa.colorado.co_rmnp_rock.co_hallett_peak",
+  "lat": 40.3033,
+  "lng": -105.686,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "via Flattop Mountain",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8,
+    "gain_ft": 3250
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_anderson_magill",
+    "name": "Anderson-Magill",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Anderson-Magill lies toward the right-hand end of the Third Buttress, the rightmost of the three. Its base is reached over the talus or snow below the North Face. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_better_than_love",
+    "name": "Better Than Love",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Better Than Love is on the Second Buttress, the middle of the three; from the foot of the buttress, step up and left from the Love Route and Culp-Bossier starts to a grassy shelf beside the giant corner. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_bold_is_love",
+    "name": "Bold Is Love",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "pitches": 6,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. From the foot of the Second Buttress, work up and left (east) through ledges to a broad ledge with a large tree at its west end and a right-facing dihedral at its east end, where the route starts. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_center_route",
+    "name": "Center Route",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 3,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The First Buttress is the left-hand buttress, left of Hallett Chimney, which separates it from the Second Buttress. Easy ramps and ledges left of the chimney lead up toward the white bands in the middle of the face, where the technical climbing begins. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_collins_donn",
+    "name": "Collins Donn",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": 265,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Climb past the Second Buttress queue and keep going up scree and talus toward the saddle beside the Third Buttress. Below the tower, you will see a big left-facing dihedral that is usually wet. The route begins at an obvious hand crack roughly 40 feet to the right of it. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_culp_bossier",
+    "name": "Culp-Bossier",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The route begins about midway up the Second Buttress in a pale band of rock, right of the big corner and gully of the Love Route, and just left of a huge right-facing dihedral. Allow roughly an hour and a quarter from the trailhead. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_day_trippin",
+    "name": "Day Trippin'",
+    "discipline": "alpine",
+    "grade": "5.12d",
+    "pitches": 7,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Day Trippin' is in the middle of the big white mushroom-shaped formation on the Second Buttress. Reach a comfortable ledge at the foot by scrambling third class ledges from the west. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_direct_second_buttress",
+    "name": "Direct Second Buttress",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The route starts at the third dihedral right of the Jackson-Johnson direct start, beneath the left side of the big white mushroom-shaped patch on the Second Buttress; walk past the Culp-Bossier start toward a long right-facing corner. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_englishman_s_route",
+    "name": "Englishman's Route",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Most parties reach the start of the upper face by climbing the lower pitches of Better Than Love, though the Love Route, Culp-Bossier and Hesse-Ferguson also lead there. Englishman's Route takes over above the white band that cuts the face in two. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_finch_route",
+    "name": "Finch Route",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 122,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Bear Lake follow the Dream Lake trail to Emerald Lake. Scramble up the little talus step at the near left of the lake onto a broad shelf; traces of path lead west along it to the scree beneath the wall. Snow patches can persist at the base well into summer.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_great_dihedral",
+    "name": "Great Dihedral",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 122,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Find Hallett Chimney, which separates the first and second buttresses, then walk roughly 40 to 50 feet left along the buttress's right flank to a huge right-facing dihedral. Rack up below it and scramble up and right to a ledge. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_hallett_peak_ad_nauseum",
+    "name": "Ad Nauseum",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 7,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Ad Nauseum climbs the Third Buttress. It starts beyond the low overhangs that follow the big rockfall scar, and a large left-facing corner is visible overhead. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_hallett_peak_magistrate",
+    "name": "Magistrate",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Bear Lake follow the Dream Lake trail to Emerald Lake. Scramble up the little talus step at the near left of the lake onto a broad shelf; traces of path lead west along it to the scree beneath the wall. Snow patches can persist at the base well into summer.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_hallett_peak_orange_beyond",
+    "name": "Orange Beyond",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Bear Lake follow the Dream Lake trail to Emerald Lake. Scramble up the little talus step at the near left of the lake onto a broad shelf; traces of path lead west along it to the scree beneath the wall. Snow patches can persist at the base well into summer.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_hesse_ferguson",
+    "name": "Hesse-Ferguson",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 8,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Hesse-Ferguson shares its start with the Love Route and Englishman's Route: find a pink band of rock left of a giant right-facing dihedral, and climb through it into a grassy dihedral. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_in_between_aka_right_dihedral",
+    "name": "In Between (aka Right Dihedral)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The route uses the first long pitch of Hesse-Ferguson: look for a pink band left of a giant right-facing dihedral, then the grassy ledge above it. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_jackin_the_johnson",
+    "name": "Jackin' the Johnson",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "pitches": 8,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. It starts just right of Culp-Bossier, in the second small dihedral right of that start, the same ledge system used by the Love Route, Englishman's and Jackson-Johnson. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_jackson_johnson",
+    "name": "Jackson-Johnson",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The route is on the Second Buttress. It starts beneath a vague prow that splits the upper buttress, about fifty feet right of a large broken corner system. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_kor_van_tongeren",
+    "name": "Kor-Van Tongeren",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Kor-Van Tongeren is right of the big Northcutt-Carter rockfall scar on the Third Buttress; look for a right-leaning slot a long way up and right of the scar. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_love_at_first_sight",
+    "name": "Love at First Sight",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Love at First Sight offers a different way to begin the Love Route, up the triangular buttress left of that route's first dihedrals. Start from the big grassy ledge left of the Love Route's own beginning. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_love_route",
+    "name": "Love Route",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. Love Route climbs the lower left side of the Second Buttress. It starts at a grassy right-facing dihedral, the next main feature left of the Culp-Bossier start. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_northcutt_carter",
+    "name": "Northcutt-Carter",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start at the Bear Lake trailhead and take the trail to Emerald Lake (roughly 1.7 to 1.8 miles one way). Go around the left side of the lake, scramble through talus, and pick up a climbers' trail beneath the wall. The route is on the Third Buttress, the rightmost. Hike snow or talus beneath the face to it; the start is on the face just right of an obvious white rockfall scar. Snow often lingers at the foot of the face early in the season.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 2.9,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Bear Lake trailhead. General north face approach figure, not this route's own. It is shorter than the straight line from Bear Lake to the summit (about 3.5 km) and close to the trail distance to Emerald Lake alone, so it may understate the walk to the base. Gain left blank: the published 1,600 ft is to the base only.",
+      "evidence": [
+       {
+        "url": "https://www.alpineinstitute.com/accessible-alpine-rock-classics-in-rocky-mountain-national-park/",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: 'North Face' of Hallett, '1.8 mile approach' from Bear Lake Trailhead = 2.90 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

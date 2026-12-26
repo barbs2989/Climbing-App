@@ -1,0 +1,143 @@
+[
+ {
+  "id": "wa_mount_rainier_nisqually_icefall",
+  "answer": "No source states a glacier rope length for this route today; the only route-specific figure is the 120 ft rope of the 1948 first ascent, and a general Rainier equipment list gives 40 m.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://americanalpineclub.org/publications/aaj/first-ascent-of-the-nisqually-icefall/",
+    "says": "on our 120-foot nylon rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/mount-rainier/150291",
+    "says": "Rope, 40 m, 9 or 11mm diameter",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Neither the 45 m header nor the rope_note's 50-60 m found backing. The 40 m figure is a mountain-wide team list, not this route."
+ },
+ {
+  "id": "wa_mount_stickney_scramble",
+  "answer": "Parties describe several informal rappel stations at the top of the summit gully and some rope it or downclimb; no source found gives a rappel length or says a doubled 30 m rope reaches.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://summitpost.org/mount-stickney/climbers-log/656102",
+    "says": "at least 3 rappel stations at the top of the gully",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.summitpost.org/mountain/rock/656102/mount-stickney.html",
+    "says": "In winter, most groups rope up for the gulley",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?t=8012124",
+    "says": "tied a rope off for my neighbor to use as a safety",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: descent_text, \"there are at least a few natural anchor options (slings around trees/rock horns, including one built around a mountain hemlock) near the top of the gully, consistent with a single short rappel of roughly 50-60 feet to get past the steepest, most exposed section — a single 30m/60m rope is more than sufficient either doubled or as a single strand.\" A doubled 30 m rope reaches about 49 ft, short of the 50-60 ft in the same sentence, and nothing found backs either figure. That sentence also says one rappel while pro_tips says roughly three stations."
+ },
+ {
+  "id": "wa_mount_terror_southeast_face",
+  "answer": "One 60 m rope is enough for the West Ridge descent; a second rope only speeds up the longer rappels.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-1/",
+    "says": "made 2 single-rope rappels where the ridge dropped off into the gully",
+    "kind": "page"
+   },
+   {
+    "url": "http://ericsbasecamp.net/trips/Terror/Terror.htm",
+    "says": "A 50m rope is sufficient for the rappels.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?p=634790",
+    "says": "Equipment: 60m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/mount-terror-east-ridge/871460",
+    "says": "Two 60m makes for faster rappels.",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rack",
+    "find": "Two 60m ropes for double-rope rappels",
+    "replace": "One 60 m rope for the rappels"
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ],
+  "note": "The stored rope_type 'double ropes' is not an allowed value. The row is named East Ridge but its id says southeast_face."
+ },
+ {
+  "id": "wa_mount_torment_south_ridge",
+  "answer": "A 50 m rope is called sufficient for roped climbing on this ridge, while a party that rappelled it on 60 m advises nothing shorter; no source gives the South Ridge rappel lengths.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/torment-forbidden-traverse/224484",
+    "says": "If climbing roped, a 50m rope is more than sufficient.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/torment-forbidden-traverse/224484",
+    "says": "I think anything less than 60m rope is ill-advised.",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Both views are from one page (author against a commenter), so this is not two publishers. 'gear: 50m rope sufficient' and the 60 m fields can each be true in context (climbing versus rappelling). The safe choice is 60 m. descent_text also includes a Southeast Face option; other sources describe that as double-rope rappels."
+ },
+ {
+  "id": "wa_mount_torment_torment_forbidden_traverse",
+  "answer": "One rope is enough for the descent; take a 60 m, since a 50 m covers the climbing but the rappels are rope-stretchers.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://spokalpine.com/2019/08/06/torment-forbidden-traverse-iv-5-6/",
+    "says": "You need a 60m rope for the rappels on this route",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/torment-forbidden-traverse/224484",
+    "says": "we made many rope-stretching rappels with a 60m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.ryderstroud.com/blog-torment-forbidden-traverse",
+    "says": "The rappel stations are geared well for 30-meter rappels (except the final rappel)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "50m rope is generally sufficient",
+    "replace": "A 60 m rope is needed for the rappels; 50 m covers the roped climbing"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "and two ropes for the rappels.",
+    "replace": "and one 60 m rope for the rappels."
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two ropes",
+    "replace": "60 m rope"
+   }
+  ],
+  "note": "One party found a 30 m rappel on the gully-side rib leaves a few metres of scrambling to the next station. The rappel_detail text holds stray JSON fragments (lengthM, station) that need a separate fix."
+ }
+]

@@ -48,7 +48,7 @@ for (const n of process.argv.slice(2)) {
     // the researcher's own doubt holds a figure: a blank is better than a guess. `drops.json` is the lead's list.
     // releases.json: the lead's recorded reason for letting a researcher-flagged figure go on to the page check
     const rel = new Set((RELEASES[id] && RELEASES[id].fields) || []);
-    const doubt = new Set([...(spec.review && Array.isArray(spec.review.doubtful) ? spec.review.doubtful : []).filter(f => !rel.has(f)), ...((DROPS[id] && DROPS[id].fields) || [])]);
+    const doubt = new Set([...(spec.review && Array.isArray(spec.review.doubtful) ? spec.review.doubtful : []).filter(f => !rel.has(f)), ...((Number(n) <= 78 && DROPS[id] && DROPS[id].fields) || [])]); // batches 079+ are the SECOND look that settles the held figures (BRIEF-HELD.md): the first pass's drop list does not hold them again
     const low = spec.review && /^low/i.test(String(spec.review.confidence || ""));
     for (const [k, v] of Object.entries(spec.set || {})) {
       const at = `${id}.${k}`;
@@ -74,6 +74,8 @@ for (const n of process.argv.slice(2)) {
           unopened.push({ key: `${at}|${ev.url}`, route: w.name || id, field: k, value: v, url: ev.url, fact: ev.fact });
           notOk.push(`${ev.url} could not be opened`); continue;
         }
+        // a page that opens but prints the figure in words ("seven miles") or in markup the matcher misses: the lead read it and recorded what it prints
+        { const c = CONFIRMED[`${at}|${ev.url}`]; if (c && c.ok === true) { ok.push(ev); continue; } }
         const figs = figures(ev.fact);
         const hit = figs.filter(f => onPage(text, f));
         if (!hit.length) { notOk.push(`${ev.url} does not show ${figs.join(" / ") || "any figure"}`); continue; }

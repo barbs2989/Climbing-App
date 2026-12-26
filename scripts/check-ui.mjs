@@ -768,29 +768,33 @@ try {
     if (shown === 0 && total > 0) throw new Error(`${total} climbers found but none are shown`);
   });
 
-  // ONE SEARCH (owner 2026-12-02, PR 2 of the Crews redesign): Find has no Find partners / Join a crew switch any
-  // more. The place picked lists OPEN CREWS first, then climbers -- so the crews section must be on the page, and
-  // ABOVE the climbers' results heading, and Everyone (once "Any Crew") must keep it there.
+  // ONE SEARCH, TWO LISTS, ONE ON SCREEN (owner 2026-12-02, then 2026-12-25): Find has no Find partners / Join a crew
+  // switch with two searches behind it. The place picked finds open crews AND climbers, and the Open crews · Climbers
+  // switch (FindViewSwitch) shows one list at a time with that list's own filters. So: the switch is there, crews first;
+  // each button shows its list and hides the other; and Everyone (once "Any Crew") keeps it that way.
   await flow("find-one-search", async () => {
     await tap("Find");
-    const order = async () => page.evaluate(() => {
-      const crews = document.querySelector("[data-cm-open-crews]");
-      const heads = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].map((h) => (h.textContent || "").trim());
-      const climbers = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].find((h) => /climbers/i.test(h.textContent || ""));
-      return {
-        crews: !!crews,
-        above: !!(crews && climbers && (crews.compareDocumentPosition(climbers) & Node.DOCUMENT_POSITION_FOLLOWING)),
-        oldSwitch: [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Join a crew"),
-        heads,
-      };
-    });
-    let o = await order();
-    if (o.oldSwitch) throw new Error("the old 'Join a crew' switch is still on Find");
-    if (!o.crews) throw new Error("no Open crews section on Find (headings: " + o.heads.join(" | ") + ")");
-    if (!o.above) throw new Error("Open crews is not above the climbers' results (headings: " + o.heads.join(" | ") + ")");
+    const pick = async (i) => {
+      await page.evaluate((n) => { const b = document.querySelectorAll("[data-cm-find-view] button")[n]; if (b) b.click(); }, i);
+      await new Promise((r) => setTimeout(r, 250));
+      return page.evaluate(() => ({
+        labels: [...document.querySelectorAll("[data-cm-find-view] button")].map((x) => (x.textContent || "").replace(/\d+$/, "").trim()),
+        crews: !!document.querySelector("[data-cm-open-crews]"),
+        climbers: !!document.querySelector("[data-cm-climbers]"),
+        oldSwitch: [...document.querySelectorAll("button")].some((x) => (x.textContent || "").trim() === "Join a crew"),
+      }));
+    };
+    const both = async (where) => {
+      let o = await pick(0);
+      if (o.oldSwitch) throw new Error("the old 'Join a crew' switch is still on Find");
+      if (o.labels.join("|") !== "Open crews|Climbers") throw new Error(where + ": no Open crews · Climbers switch (found: " + o.labels.join(" | ") + ")");
+      if (!o.crews || o.climbers) throw new Error(where + ": Open crews picked, but " + (o.crews ? "the climbers are still on the page" : "the crews are not on the page"));
+      o = await pick(1);
+      if (!o.climbers || o.crews) throw new Error(where + ": Climbers picked, but " + (o.climbers ? "the open crews are still on the page" : "the climbers are not on the page"));
+    };
+    await both("Find");
     if (!(await tap("Everyone"))) throw new Error("no 'Everyone' choice under Search by");
-    o = await order();
-    if (!o.crews || !o.above) throw new Error("under Everyone, Open crews is missing or not above the climbers (headings: " + o.heads.join(" | ") + ")");
+    await both("under Everyone");
   });
 
   await flow("logbook-subtabs-switch", async () => {

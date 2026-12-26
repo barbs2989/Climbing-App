@@ -1,0 +1,89 @@
+[
+ {
+  "id": "wa_south_ridge",
+  "answer": "No published statement of the rope length needed was found. This is South Gunsight Peak (Gunsight Range); the published descent is one 35 m rappel north from the summit, then a rappel east to the glacier, with no rope length given.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106324294/south-ridge",
+    "says": "one 35 m rappel north from the summit, then a rappel east to the glacier",
+    "kind": "page"
+   },
+   {
+    "url": "http://alpenglow.org/nwmj/07/071_Shorts2.html",
+    "says": "we rappelled the last pitch and then made an overhanging rappel off the ridge",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/44331-tr-gunsight-range-various-872006/",
+    "says": "Cannonhole ridge: single set to #3, nuts, single rope",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: field gear, sentence \"Rope (50m+)\". It cannot cover the 35 m first rappel that the route's other fields and the published route page give, and no source backs 50 m. The twin/double 60 m claim (rope_note, rack) could not be checked; one forum snippet says a single rope (length not given), and the forum page itself returned 403. The header rope_type value 'double 60m x 9mm' is not one of the allowed values."
+ },
+ {
+  "id": "wa_southwest_buttress",
+  "answer": "The ring anchor rappel off the boulder north of the summit is a double-rope rappel, so it needs two ropes to do in one. The single rope rappel is the one from the head of the approach gully.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/111927639/southwest-buttress",
+    "says": "one double rope rappel from a large rock about 10 m north of the summit",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111927639/dorado-needle-sw-buttress?print=1",
+    "says": "comment: a single 60 m rappel from the rings, then slung a horn above the moat",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60m rope for a double-rope rappel off the summit",
+    "replace": "60 m rope for the gully rappel (the boulder rappel off the summit needs two ropes)"
+   }
+  ],
+  "note": "A 2020 comment on the same route page reports getting down from the top rap rings with one 60 m, but only by adding their own sling on a horn above the moat. That is an improvised station, so it is not written in. SummitPost's page for this route lists a 50 m or longer rope and descends the Northwest Ridge instead."
+ },
+ {
+  "id": "wa_spontaneous_distraction",
+  "answer": "Disputed. The route page says one 70 m rope is enough, but two later commenters say a 70 m does not reach from the trees above pitch 3 (one came up a few feet short of the pitch 2 bolts). An intermediate tree with a sling on skier's left is mentioned.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/107745728/spontaneous-distraction?print=1",
+    "says": "description: a single 70 m rope is needed to rappel",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/107745728/spontaneous-distraction?print=1",
+    "says": "comments (2021, 2022): 70 m falls short from the tree above pitch 3",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Only one publisher covers this rappel. The comments are newer and from parties who did it, so the cautious copies (rappels, descent_text) are the safer ones; the unqualified 'whole route on a single 70 m' sentences in rope_note, pro_tips, descent and the end of descent_text omit that warning. The intermediate tree (skier's left, sling, partway down pitch 3) is from a single comment."
+ },
+ {
+  "id": "wa_the_horn_scramble",
+  "answer": "No published descent or rope information was found for The Horn, so whether one 60 m rope is enough is not settled.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/124505266/the-horn",
+    "says": "5.5, 130 ft, standard alpine rack; no descent or rope listed",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/sawtooth-ridge-the-fin-and-the-horn",
+    "says": "Southeast and Southwest routes, 5.5, from the notch south of The Horn",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "Nothing published backs either claim. The two-rope wording in gear and rappels and the header single 60 m rope were not confirmed or refuted; descent_text words two ropes as something that 'allows' a full double-rope rappel, not as a stated requirement. The header rope_type 'single dynamic' is not one of the allowed values."
+ }
+]

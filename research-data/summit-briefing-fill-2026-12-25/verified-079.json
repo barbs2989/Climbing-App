@@ -1,0 +1,436 @@
+{
+ "ab_mount_temple_aemmer_couloir": {
+  "area": "ab_mount_temple",
+  "set": {
+   "dist_km": 13,
+   "gain_ft": 4593
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://lifeoutdoors.com/skiing-the-aemmer-couloir-on-mt-temple/",
+      "retrieved_at": "2026-12-25",
+      "fact": "from Moraine Lake road gate, 12+ km to the base (approach to base)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4593,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://gripped.com/?p=47431",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,400 m total vertical gain for the outing = 4,593 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://skithefifty.com/aemmer-couloir",
+    "https://lifeoutdoors.com/skiing-the-aemmer-couloir-on-mt-temple/",
+    "https://gripped.com/?p=47431",
+    "https://www.mountainproject.com/route/126226596/aemmer-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Start point answered: skithefifty, lifeoutdoors and Mountain Project put the line's approach at the Moraine Lake road gate side (as our text); dist_km is approach to base, gain_ft is the published whole-outing gain to the top of the couloir, not the true summit."
+  }
+ },
+ "bc_mount_begbie_east_ridge_from_the_north_glacier": {
+  "area": "bc_mount_begbie",
+  "set": {
+   "gain_ft": 6837
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6837,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,084 m gain to the summit from the signed lot"
+     },
+     {
+      "url": "http://goldenscrambles.ca/summits/begbie/begbie.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,090 m total height gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+    "http://goldenscrambles.ca/summits/begbie/begbie.html",
+    "https://www.ronperrier.net/2017/11/26/mount-begbie"
+   ],
+   "confidence": "medium",
+   "notes": "Ron Perrier says the East Ridge shares the North Ridge's trailhead and glacier approach and is an ascent or descent line for the summit, so the same-summit, same-trailhead gain applies."
+  }
+ },
+ "bc_mt_stephen_north_ridge": {
+  "area": "bc_mt_stephen",
+  "set": {
+   "gain_ft": 6398
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6398,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://canadianrockieslifestyle.blogspot.com/2011/08/mt-stephen-north-ridge-iii-57.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Asc 1950m, parking to summit = 6,398 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://canadianrockieslifestyle.blogspot.com/2011/08/mt-stephen-north-ridge-iii-57.html"
+   ],
+   "confidence": "medium",
+   "notes": "Page re-opened and confirmed: total ascent 1,950 m from the highway pullout near Field to the summit."
+  }
+ },
+ "bc_the_lions_northeast_buttress": {
+  "area": "bc_the_lions",
+  "set": {
+   "gain_ft": 5400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,400 ft gain to West Lion from Lions Bay via Binkert Trail"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+    "https://fastestknowntime.com/fkt/nick-elson-west-lion-bc-canada-2013-10-29",
+    "https://fastestknowntime.com/route/west-lion-bc-canada",
+    "https://www.mountainproject.com/route/119444837/northeast-buttress"
+   ],
+   "confidence": "medium",
+   "notes": "Summit answered: an FKT report describes the Northeast Buttress as an ascent of the West Lion from the Lions Bay trailhead; gain is the Binkert Trail scramble to that summit from the same trailhead."
+  }
+ },
+ "ca_dragon_peak_north_arete": {
+  "area": "ca_dragon_peak",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2019-09-mount-bago-dragon-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Dragon Peak South Ridge day, Onion Valley: 3,800 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sites.google.com/view/wacziarg-climbing/2019-09-mount-bago-dragon-peak",
+    "https://www.mountainproject.com/route/126777833/north-arete",
+    "https://mountainproject.com/area/110949299/dragon-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Mountain Project says the North Arete starts on the Golden Trout Lakes trail (Onion Valley) and follows the ridge to the summit; gain is the South Ridge day to the same summit from Onion Valley."
+  }
+ },
+ "ca_northwest_ridge_2": {
+  "area": "ca_four_gables_peak_12_801_peak_12_808",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/115176112/northwest-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 16 mi round trip and 7,000 ft gain for the whole push"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/115176112/northwest-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Traverse rule applied: published gain of the whole outing as normally done, from the Gable Lakes Trail, finishing on Peak 12,808."
+  }
+ },
+ "ca_mt_langley_grayscale": {
+  "area": "ca_mt_langley",
+  "set": {
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123606490/grayscale",
+      "retrieved_at": "2026-12-25",
+      "fact": "roughly 7 mi from Horseshoe Meadows trailhead (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123606490/grayscale"
+   ],
+   "confidence": "medium",
+   "notes": "Page re-opened and confirmed: roughly seven miles from the Horseshoe Meadows trailhead to the wall (approach to base)."
+  }
+ },
+ "ca_mt_langley_standard_route_south_slopes": {
+  "area": "ca_mt_langley",
+  "set": {
+   "gain_ft": 4122
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4122,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.timberlinetrails.com/LangleyTrail.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,002 ft from Horseshoe Meadow to the summit, Old Army Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/118039690/standard-route-south-slopes",
+    "https://www.timberlinetrails.com/LangleyTrail.html"
+   ],
+   "confidence": "medium",
+   "notes": "The higher 5,263 ft figure is an out-and-back total; two car-to-summit figures from Horseshoe Meadow agree (the second crosses Old Army Pass, ours New Army Pass)."
+  }
+ },
+ "ca_from_trail_by_w_n_ridge": {
+  "area": "ca_mt_muir",
+  "set": {
+   "dist_km": 14.73
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.73,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-25",
+      "fact": "18.3 mi round trip Whitney Portal to Muir summit = 9.15 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+    "https://www.mountainproject.com/route/112047773/from-trail-by-w-n-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Mountain Project says the line starts on the John Muir Trail at the foot of Muir's west side, so the trail distance to Muir is its approach plus finish (Whitney Portal)."
+  }
+ },
+ "ca_mt_shasta_bolam_glacier": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7200,
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Gate to summit via the adjoining Hotlum-Bolam: 7,200 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 mi out-and-back from North Gate, so 5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/whitney-bolam-ridge/834869",
+    "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+    "https://turns-all-year.com/trip-reports/may-3-2004-mt-shasta-hotlum-bolam-ridge-glacier"
+   ],
+   "confidence": "medium",
+   "notes": "The SummitPost North Gate approach covers access to the Bolam Glacier, a second publisher gives the same 5 mi / 7,200 ft from North Gate to the summit, and a ski report shows the upper Bolam Glacier running from the summit."
+  }
+ },
+ "ca_happy_cowboy_whitney_edge_traverse": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 ft one way from Whitney Portal"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 ft; infobox 6,145 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+    "https://www.mountainproject.com/route/112047330/happy-cowboy-whitney-edge-traverse"
+   ],
+   "confidence": "medium",
+   "notes": "Mountain Project's route page starts it at Trail Crest from Whitney Portal and descends from the summit, so the trail's Portal-to-summit gain applies."
+  }
+ },
+ "ca_mount_whitney_if_at_first": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144 ft gain, Mountaineer's Route from Whitney Portal"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 6,500 ft from Whitney Portal via Mountaineer's Route"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://www.summitpost.org/if-at-first/189562",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Summit finish confirmed: the route's SummitPost page climbs easy ground to the summit. Gain is the Mountaineer's Route gain from the same Whitney Portal trailhead."
+  }
+ },
+ "ca_mount_whitney_inyo_face": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144 ft gain, Mountaineer's Route from Whitney Portal"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 6,500 ft from Whitney Portal via Mountaineer's Route"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://gripped.com/news/mount-whitney-gets-new-big-5-11-called-inyo-face/",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Summit finish confirmed: Gripped says the line goes to the very top of Mount Whitney. Gain is the Mountaineer's Route gain from the same Whitney Portal trailhead."
+  }
+ }
+}

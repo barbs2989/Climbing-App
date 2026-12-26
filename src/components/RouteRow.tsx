@@ -5,6 +5,7 @@ import { clickable } from "../../lib/clickable";
 import { rowGrade } from "../../lib/areaBrowserShared.js";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import DiscIcon from "./DiscIcon.tsx";
+import { FONT_MONO } from "../../lib/fonts.js";
 import type { CSSProperties, ReactNode } from "react";
 import { hlMatch, uElev } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
@@ -26,6 +27,8 @@ export interface RouteRowRoute {
   /** The route's own Protection fact (PG13, R, X): the grade resolver prints it beside a grade that does not already carry it. */
   prot_rating?: string | null;
 }
+/** The table's column widths, shared with FinderTableHead so a heading sits over its column. */
+export const TABLE_COLS = { phone: { gap: 8, grade: 56, stars: 44, type: 0, pitch: 36, len: 52 }, wide: { gap: 16, grade: 88, stars: 72, type: 104, pitch: 64, len: 72 } } as const;
 /** Marks a thin row for lib/routePrefetch.js, which starts that full-row read on touch or hover. */
 export const prefetchAttr = (r: RouteRowRoute): { "data-route-id"?: string } =>
   r._thin && r.id != null ? { "data-route-id": String(r.id) } : {};
@@ -35,11 +38,13 @@ export interface RouteRowProps {
   C: typeof Palette;
   /** Names the wall/area the row sits in; null or absent shows none. */
   areaName?: string | null;
-  /** ONE line — name, stars, the sub-line and the grade across one row, less padding — as Mountain Project draws a classics table (website classics). */
-  dense?: boolean;
+  /** A TABLE row (the Route finder; owner, 2026-12-25, from a mockup: "I like the table on the desktop. i kind of like the
+      table for phone too"): grade first in figures, then the climb, stars, (the type on the website,) pitches and length,
+      each in the column FinderTableHead labels. No box: the page's black, a thin line under it. */
+  table?: "phone" | "wide";
   /** Off where the list already says it: the finder's rows carry their own ★ save button, the objectives panel IS the saved list. */
   savedMark?: boolean;
-  /** A hairline-separated row with no card around it (Mountain Project's list; the Route finder). */
+  /** A hairline-separated row with no card around it (Mountain Project's list). */
   flat?: boolean;
   /** A control drawn INSIDE the row's card, at its right end (the area page's save star). It sits beside the part that
       opens the climb, never within it, so a tap on one is not a tap on the other. The card layout only: not dense, not flat. */
@@ -54,7 +59,7 @@ export interface RouteRowProps {
    glyph, a classic marker, and whether YOU have done or saved the climb. Done and saved come from
    ClimberCtx, which DbAreaBrowser already provides around every list that draws these rows (area page,
    finder, suggestions, objectives); outside it the defaults are empty and no marker shows. */
-export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = true, classicMark = true, highlight, flat, action }: RouteRowProps) {
+export default function RouteRow({ r, onOpen, C, areaName, table, savedMark = true, classicMark = true, highlight, flat, action }: RouteRowProps) {
   const { completedIds, wishlist } = useContext(ClimberCtx);
   const name = highlight ? hlMatch(r.name || "", highlight) : r.name;
   const stars = r.stars ? Math.round(r.stars) : 0;
@@ -78,21 +83,27 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
     {classicMark && r.classic ? <span style={chip(C.amber, C.amberBg)}>Classic</span> : null}
     {done ? <span style={chip(C.green, C.greenBg)}>✓ Done</span> : saved ? <span style={chip(C.amber, C.amberBg)}>★ Saved</span> : null}
   </>;
-  const icon = r.discipline ? <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><DiscIcon d={r.discipline} size={dense ? 13 : 15} /></span> : null;
-  if (dense) return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", marginBottom: 4, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", minWidth: 0 }}>
-      {icon}
-      {/* One line when it fits; when it does not, the name and its subline flow on as a paragraph and wrap, so nothing is
-          cut off with "…" and the grade keeps its place at the right (owner, 2026-11-13: never cut text off). */}
-      <div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>
-        <span style={{ fontSize: 13, fontWeight: 700, color: C.text, marginRight: 8 }}>{name}</span>
-        {stars ? <span style={{ color: C.amber, fontWeight: 700, fontSize: 11, marginRight: 8 }}>{"★".repeat(stars)}</span> : null}
-        {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginRight: 8, verticalAlign: "1px" }}>{marks}</span> : null}
-        <span style={{ fontSize: 11, color: C.textMuted }}>{sub}</span>
+  const icon = r.discipline ? <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><DiscIcon d={r.discipline} size={table ? 13 : 15} /></span> : null;
+  if (table) {
+    const W = TABLE_COLS[table], wideT = table === "wide";
+    const fig: CSSProperties = { fontFamily: FONT_MONO, fontSize: 12, color: C.textSub, flexShrink: 0, textAlign: "right", overflowWrap: "anywhere" };
+    return (
+      <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: W.gap, minHeight: 44, boxSizing: "border-box", padding: "4px 2px", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", minWidth: 0 }}>
+        <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: C.text, width: W.grade, flexShrink: 0, overflowWrap: "anywhere", lineHeight: 1.3 }}>{grade}</span>
+        {/* The name wraps when it is long; nothing is cut off with "…" (owner, 2026-11-13). The phone has no Type column, so the type's glyph leads the name there. */}
+        <div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>
+          {!wideT && icon ? <span style={{ display: "inline-flex", marginRight: 4, verticalAlign: "-2px" }}>{icon}</span> : null}
+          <span style={{ fontSize: wideT ? 14 : 13, fontWeight: 700, color: C.text, marginRight: 8 }}>{name}</span>
+          {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, verticalAlign: "1px" }}>{marks}</span> : null}
+          {areaName ? <div style={{ fontSize: 11, color: C.textMuted }}>{areaName}</div> : null}
+        </div>
+        <span style={{ width: W.stars, flexShrink: 0, color: C.amber, fontWeight: 700, fontSize: wideT ? 12 : 11, whiteSpace: "nowrap" }}>{stars ? "★".repeat(stars) : ""}</span>
+        {wideT ? <span style={{ width: W.type, flexShrink: 0, fontSize: 12, color: C.textSub, overflowWrap: "anywhere" }}>{r.discipline ? (DL[r.discipline] || r.discipline) : ""}</span> : null}
+        <span style={{ ...fig, width: W.pitch }}>{pitches ? r.pitches : ""}</span>
+        <span style={{ ...fig, width: W.len }}>{length || ""}</span>
       </div>
-      <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0, fontWeight: 700 }}>{grade}</span>
-    </div>
-  );
+    );
+  }
   const card: CSSProperties = { marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
   const row = (
     <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "12px 2px", borderBottom: "1px solid " + C.border } : action ? { padding: "12px 0 12px 12px" } : { padding: "12px 12px", ...card }) }}>

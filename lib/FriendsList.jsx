@@ -45,7 +45,7 @@ export default function FriendsList({routeById,unavailable,friends,onClose,onOpe
     return pubName(a).replace(/^@/,"").localeCompare(pubName(b).replace(/^@/,""));
   });
   const SORTS=[["shared","Shared goals"],["active","Active"],["name","A–Z"]];
-  const chipStyle=(on)=>({flexShrink:0,padding:"8px 12px",borderRadius:20,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.surface,color:on?C.onSolid:C.textSub,fontSize:12,fontWeight:600,cursor:"pointer",whiteSpace:"nowrap"});
+  const chipStyle=(on)=>({flexShrink:0,padding:"8px 12px",borderRadius:20,border:"1px solid "+(on?C.brand:C.border),background:on?"transparent":C.surface,color:on?C.text:C.textSub,fontSize:12,fontWeight:600,cursor:"pointer",whiteSpace:"nowrap"});
   return <PopupFrame C={C} kind="card" z={1150} padding="12px 8px" onClick={onClose} role="dialog" aria-label="Friends" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:16,width:"100%",maxWidth:460,border:"1px solid "+C.border,overflow:"hidden"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:"1px solid "+C.border}}><div style={{color:C.text,fontSize:18,fontWeight:700,...knotHead(C.brand)}}>{"Friends ("+friends.length+")"}</div><button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button></div>

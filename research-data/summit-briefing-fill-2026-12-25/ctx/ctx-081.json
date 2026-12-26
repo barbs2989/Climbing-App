@@ -1,0 +1,1020 @@
+[
+ {
+  "area_id": "co_indian_peaks_traverses",
+  "peak": "Indian Peaks Traverses",
+  "path": "usa.colorado.co_indian_peaks.co_indian_peaks_traverses",
+  "lat": 40.08365,
+  "lng": -105.58099,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Arapaho Peaks Traverse",
+    "discipline": "scrambling",
+    "grade": "4th",
+    "one_way_km": 7.8,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_continental_divide_tour",
+    "name": "Continental Divide Tour",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 28000,
+      "why_held": "lead's page re-check could not confirm it",
+      "researcher_notes": "Approximate figure for the whole multi-day traverse, Trail Ridge Road to Rollins Pass Road. dist_km not set: point to point.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/119495799/continental-divide-tour",
+        "retrieved_at": "2026-12-25",
+        "fact": "~28,000 feet of elevation gain (~60 miles, ~40 summits)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_la_freeway_long_s_to_arapaho_traverse",
+    "name": "LA Freeway (Long's to Arapaho Traverse)",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 21000,
+      "why_held": "lead's page re-check could not confirm it",
+      "researcher_notes": "Whole traverse, Longs Peak TH to 4th of July TH. dist_km not set: point to point.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/117783697",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 38 miles with 21,000' of gain"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/la-freeway-co",
+        "retrieved_at": "2026-12-25",
+        "fact": "20,000 ft vertical gain, 35 mi"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_jagged_mountain",
+  "peak": "Jagged Mountain",
+  "path": "usa.colorado.co_san_juans.co_needles_the.co_jagged_mountain",
+  "lat": 37.64627,
+  "lng": -107.58777,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "North Face (submitted as Normal Route)",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "one_way_km": 15.29,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_north_face_submitted_as_normal_route",
+    "name": "North Face (submitted as Normal Route)",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "pitches": 2,
+    "length_m": 244,
+    "high_point_ft": 13824,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Cross the Animas to its east side from Needleton and head north to Noname Creek. Then follow the trail on the creek's north side east into the upper basin, where camps are near 10,800 ft and 11,020 ft. Past camp the trail runs northeast beyond a bog and a small lake at 12,180 ft; a steep rocky rise, taken on the right, climbs to the 13,020-ft pass just north of the peak.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6044,
+      "why_held": "our own sum of two published segments",
+      "researcher_notes": "Needleton trailhead. Gain is the sum of the page's two published segments (approach + climb), not a single printed total.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/jagged-mountain/154515",
+        "retrieved_at": "2026-12-25",
+        "fact": "9 miles and 5200 feet one way to base of climb, then 0.5 mile and 844 feet to summit; 5200 + 844 = 6044 ft"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_little_bear_peak",
+  "peak": "Little Bear Peak",
+  "path": "usa.colorado.co_sangre_de_cristo_range.co_little_bear_peak",
+  "lat": 37.56665,
+  "lng": -105.49725,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "West Ridge and Hourglass Couloir",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": 11.27,
+    "gain_ft": 6200
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_the_mcr_route",
+    "name": "The MCR Route",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14037,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6200,
+      "why_held": "the line stops short of the summit",
+      "researcher_notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out. The MP page ends the line at the ridge near the third bump from the summit.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=litt6",
+        "retrieved_at": "2026-12-25",
+        "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/115330901/the-mcr-route-aka-the-mrc-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "start from Lake Como and follow the jeep road to the rib"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/106016598/little-bear-peak",
+        "retrieved_at": "2026-12-25",
+        "fact": "Lake Como Road; 2WD parking area at 8,000 feet"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_lower_east_face",
+  "peak": "Lower East Face",
+  "path": "usa.colorado.co_rmnp_rock.co_long_s_peak.co_lower_east_face",
+  "lat": 40.25555,
+  "lng": -105.61152,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Stettner's Ledges",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": null,
+    "gain_ft": 4850
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_stettner_s_ledges",
+    "name": "Stettner's Ledges",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Follow Kieners Route from the Longs Peak Trailhead to the base of Lambs Slide. The start is 300 feet north of Alexander's Chimney's base, lower than and south of where the Notch Couloir begins.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 8.05,
+      "why_held": "approximate single-source figure to the base",
+      "researcher_notes": "Longs Peak Trailhead, approach to base; the page's figure is approximate. Route tops out on Broadway.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/105762720/stettners-ledges",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 5 miles in & 3000 feet up (approach to base) = 8.05 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_alice",
+  "peak": "Mt. Alice",
+  "path": "usa.colorado.co_rmnp_rock.co_mt_alice",
+  "lat": 40.2392,
+  "lng": -105.663,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Boulder-Grand Pass",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 13.6,
+    "gain_ft": 4810
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_alice_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.7+ A1- PG13",
+    "pitches": 8,
+    "length_m": 366,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 14.48,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "9 mi is the published approach to the east face; this route starts up a gully above it. Gain left out: published Wild Basin figures for the peak (4,810 ft) and a Central Ramp report (5.5k ft) differ by about 14%.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=11746",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach is roughly 9 miles from trailhead (Wild Basin), to the east face; 9 mi = 14.48 km, approach to base"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/114520129/northeast-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "starts at the top of the large gully on the right side of the east face"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/105746042/mt-alice",
+        "retrieved_at": "2026-12-25",
+        "fact": "Mt. Alice Getting There: Thunder Lake trailhead in Wild Basin"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_audubon",
+  "peak": "Mt. Audubon",
+  "path": "usa.colorado.co_indian_peaks.co_mt_audubon",
+  "lat": 40.0989,
+  "lng": -105.616,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Audubon Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 6.2,
+    "gain_ft": 2663
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_audubon_crooked_couloir",
+    "name": "Crooked Couloir",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin at the Mitchell Lake trailhead, off the Brainard Lake road, and take the Blue Lake trail; the trail may be snow covered, and the road is seasonal. Pass the lake on its north shore and climb the couloir, which is out of sight until you are close. Several snow strips may show; pick the westernmost one that stays unbroken longest. It is not deeply inset, and it bends west in the middle. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2900,
+      "why_held": "another route's gain, and it disagrees with the sibling's",
+      "researcher_notes": "Gain is the standard Audubon Trail's from Mitchell Lake (same summit). The Mountain Project route page says to take the Blue Lake trail, and the Blue Lake hike page says that starts at Mitchell Lake trailhead. Sibling Audubon Trail holds 2,663 ft, so the two will differ. No trailhead-to-base distance found.",
+      "evidence": [
+       {
+        "url": "https://5280.com/2016/08/hike-we-like-mount-audubon-trail/",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 2,900 ft gain to the summit from the Mitchell Lake lot"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/105815987/crooked-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach by the Blue Lake trail"
+       },
+       {
+        "url": "https://explorewithalec.com/mitchell-lake-blue-lake-hike-colorado/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Blue Lake hike starts at Mitchell Lake trailhead"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "peak": "Mt. Blue Sky (formerly Mount Evans)",
+  "path": "usa.colorado.co_mt_evans.co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "lat": 39.5886,
+  "lng": -105.643,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Crystal Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 1420
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_diamond_couloir",
+    "name": "Diamond Couloir",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The summit road (Highway 5) is seasonal and closed in winter, so in the cold months the approach adds a long walk up the road or in from Echo Lake via the Chicago Lakes basin. From the Summit Lake parking area, walk to the east end of the lake and head southwest into the Summit Lake bowl below the north face. The Diamond is a true couloir with rock walls on both sides, hidden behind the large buttress on the west side of the north face. Its neighbours are the broad snowfield to the left and the First Apron to the right. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 1.61,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Summit Lake trailhead. The 1 mile is shared by four north face lines on the ski page; Mountain Project's area page gives 0.6 mile to the bowl below the face. Gain is borrowed from 14ers' north face route; the couloir may not finish on the summit itself.",
+      "evidence": [
+       {
+        "url": "https://frontrangeskimo.squarespace.com/evans/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Diamond Couloir listed; 'From Summit Lake TH: 1 mile' = 1.609 km"
+       }
+      ]
+     },
+     {
+      "field": "gain_ft",
+      "value": 1500,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Summit Lake trailhead. The 1 mile is shared by four north face lines on the ski page; Mountain Project's area page gives 0.6 mile to the bowl below the face. Gain is borrowed from 14ers' north face route; the couloir may not finish on the summit itself.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=evan8",
+        "retrieved_at": "2026-12-25",
+        "fact": "North Face Steep from Summit Lake TH (12,850 ft): 1,500 ft gain"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/109063752",
+        "retrieved_at": "2026-12-25",
+        "fact": "Diamond Couloir is reached from the parking lot of Summit Lake, climbing southwest from its east end"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_crystal_couloir",
+    "name": "Crystal Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The summit road (Highway 5) is seasonal and closed in winter, so in the cold months the approach adds a long walk up the road or in from Echo Lake via the Chicago Lakes basin. From the Summit Lake parking area, the Crystal is a narrowing couloir below the northwest face, just right of The Snave. It sits in morning shade, so the snow stays firm longer than on the sunnier couloirs of the bowl. Crampons and an axe are the standard kit. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 0.97,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Summit Lake trailhead. Distance is to the bowl below the north face, not to the summit, and is an area figure, not this couloir's own. Other sources give 1 mile to the summit for other north face lines.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/107098513/mt-blue-sky-formerly-mount-evans-north-face",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base: Summit Lake Trailhead southwest 0.6 mile into the Summit Lake Bowl = 0.97 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_snave",
+    "name": "The Snave",
+    "discipline": "ice",
+    "grade": "4th WI2- M2 Mod. Snow",
+    "pitches": 1,
+    "length_m": 433,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The summit road (Highway 5) is seasonal and closed in winter, so in the cold months the approach adds a long walk up the road or in from Echo Lake via the Chicago Lakes basin. From the Summit Lake parking area, hike into the cirque below the north face and bear left. The couloir leads up to a distinct notch beside the summit, on its left. Ascend snowfields to a large ledge or bench system, then approach the couloir from the left (the easy option). These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 1.61,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Summit Lake trailhead. Both figures come from 14ers' North Face Steep couloir, which may not be the same line as The Snave.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=evan8",
+        "retrieved_at": "2026-12-25",
+        "fact": "North Face Steep from Summit Lake TH: 2 miles round trip, so 1 mile one way = 1.609 km"
+       },
+       {
+        "url": "https://summitpost.org/snave-ii/165766",
+        "retrieved_at": "2026-12-25",
+        "fact": "From Summit Lake TH less than 1 mile to summit (no exact figure)"
+       }
+      ]
+     },
+     {
+      "field": "gain_ft",
+      "value": 1500,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Summit Lake trailhead. Both figures come from 14ers' North Face Steep couloir, which may not be the same line as The Snave.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=evan8",
+        "retrieved_at": "2026-12-25",
+        "fact": "North Face Steep from Summit Lake TH (12,850 ft): 1,500 ft gain"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/106469554/the-snave",
+        "retrieved_at": "2026-12-25",
+        "fact": "The Snave starts above Summit Lake and tops out at the summit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_mt_evans_summit",
+  "peak": "Mount Blue Sky Summit",
+  "path": "usa.colorado.co_mt_evans.co_mt_evans_summit",
+  "lat": 39.5883,
+  "lng": -105.6438,
+  "summit_ft": 14266,
+  "siblings_with_figures": [
+   {
+    "name": "West Ridge from Summit Lake",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 2.2,
+    "gain_ft": 1783
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt",
+    "name": "Sawtooth Traverse from Mount Bierstadt",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft",
+     "dist_km"
+    ],
+    "our_approach_text": "From Bierstadt's top, step off over blocky slabs and head north along the Sawtooth to its low saddle. A ramp of dirt and scree then passes beneath the Sawtooth and carries on toward Blue Sky's west ridge.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3900,
+      "why_held": "figures are for the whole loop with a different return",
+      "researcher_notes": "Guanella Pass. REVIEW: both figures are for the whole Bierstadt-Sawtooth-Blue Sky loop with a different return. Gain includes any re-climbing on the way back, and half the loop only approximates the car-to-summit distance.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=bier4",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,900 ft gain"
+       },
+       {
+        "url": "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 3,800 ft gain"
+       }
+      ]
+     },
+     {
+      "field": "dist_km",
+      "value": 8.45,
+      "why_held": "figures are for the whole loop with a different return",
+      "researcher_notes": "Guanella Pass. REVIEW: both figures are for the whole Bierstadt-Sawtooth-Blue Sky loop with a different return. Gain includes any re-climbing on the way back, and half the loop only approximates the car-to-summit distance.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=bier4",
+        "retrieved_at": "2026-12-25",
+        "fact": "10.5 mi round trip, halved"
+       },
+       {
+        "url": "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 10 mi for the whole outing"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_north_maroon_peak",
+  "peak": "North Maroon Peak",
+  "path": "usa.colorado.co_elk_mountains.co_north_maroon_peak",
+  "lat": 39.0708,
+  "lng": -106.989,
+  "summit_ft": 14019,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 7.4,
+    "gain_ft": 4600
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_north_maroon_peak_maroon_bells_traverse",
+    "name": "Maroon Bells Traverse",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Climb North Maroon first by its northeast ridge from the Maroon Lake trailhead; the traverse begins at that summit.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 7.64,
+      "why_held": "half the whole traverse outing",
+      "researcher_notes": "Maroon Lake trailhead. Both sources do the traverse South to North; ours goes North first (same trailhead and summits). Distance is half the whole outing.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=nmar4",
+        "retrieved_at": "2026-12-25",
+        "fact": "9.5 mi round trip, halved"
+       },
+       {
+        "url": "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 9.4 mi round trip"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_pacific_peak",
+  "peak": "Pacific Peak",
+  "path": "usa.colorado.co_tenmile_range.co_pacific_peak",
+  "lat": 39.4231,
+  "lng": -106.123,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 8.45,
+    "gain_ft": 3650
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_pacific_peak_north_face_couloirs",
+    "name": "North Face Couloirs",
+    "discipline": "ice",
+    "grade": "AI1-2 Steep Snow",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": 13950,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From Breckenridge, take Spruce Creek Road to the Mohawk Lakes trailhead, parking as high as the road allows, then follow the trail past the abandoned mining works to Lower and Upper Mohawk Lakes. The route is the pair of couloirs on the right side of the north face; it is easiest to pass the lakes on their south ends to avoid marsh on the north. The meadow ends at the foot of the face, and the final climb to its base is a long, steady uphill.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2870,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "Gain is the northeast slopes route's to the same summit from the Spruce Creek 4WD trailhead (3,570 ft from 2WD parking). Our text says park as high as the road allows; Mountain Project names the Mohawk Lakes/Spruce Creek approach. Distance left blank: only a vague 3.5-4 mi range on another couloir's page.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+        "retrieved_at": "2026-12-25",
+        "fact": "2,870 ft gain from the 4WD trailhead"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/105745921/pacific-peak",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach via Spruce Creek Road to Mohawk Lakes trailhead"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_pawnee_peak",
+  "peak": "Pawnee Peak",
+  "path": "usa.colorado.co_indian_peaks.co_pawnee_peak",
+  "lat": 40.08141,
+  "lng": -105.6326,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Little Pawnee to Pawnee Traverse",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 2700
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_little_pawnee_to_pawnee_traverse",
+    "name": "Little Pawnee to Pawnee Traverse",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 12943,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 6.44,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"8 miles roundtrip (w/ descent of Pawnee Pass Trail)\",\"why\":\"loop halved; descends a different trail\"}]",
+      "researcher_notes": "Long Lake trailhead. SummitPost East Ridge page is the same Little Pawnee to Pawnee ridge; loop figure halved.",
+      "evidence": [
+       {
+        "url": "https://www.summitpost.org/view_object.php?object_id=200258",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 8 mi round trip with Pawnee Pass Trail descent"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_petit_grepon",
+  "peak": "Petit Grepon",
+  "path": "usa.colorado.co_rmnp_rock.co_petit_grepon",
+  "lat": 40.28029,
+  "lng": -105.6725,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 7.24,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_neathawk_collett",
+    "name": "Neathawk-Collett",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 7.24,
+      "why_held": "published approach distances run from 4.5 to 5.3 mi",
+      "researcher_notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=12206",
+        "retrieved_at": "2026-12-25",
+        "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+       },
+       {
+        "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+        "retrieved_at": "2026-12-25",
+        "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_petit_grepon_davis_fowler",
+    "name": "Davis-Fowler",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 7.24,
+      "why_held": "published approach distances run from 4.5 to 5.3 mi",
+      "researcher_notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=12206",
+        "retrieved_at": "2026-12-25",
+        "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+       },
+       {
+        "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+        "retrieved_at": "2026-12-25",
+        "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_south_face_variation_la_porte_de_l_enfer",
+    "name": "South Face Variation: La Porte de l'Enfer",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 7.24,
+      "why_held": "published approach distances run from 4.5 to 5.3 mi",
+      "researcher_notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=12206",
+        "retrieved_at": "2026-12-25",
+        "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+       },
+       {
+        "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+        "retrieved_at": "2026-12-25",
+        "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "co_southwest_corner_2",
+    "name": "Southwest Corner",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 9,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "A short walk up the scree slope from Sky Pond reaches the spire's foot.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 7.24,
+      "why_held": "published approach distances run from 4.5 to 5.3 mi",
+      "researcher_notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=12206",
+        "retrieved_at": "2026-12-25",
+        "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+       },
+       {
+        "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+        "retrieved_at": "2026-12-25",
+        "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_torrey_s_peak",
+  "peak": "Torrey's Peak",
+  "path": "usa.colorado.co_front_range.co_torrey_s_peak",
+  "lat": 39.6428,
+  "lng": -105.821,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Kelso Ridge",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": null,
+    "gain_ft": 3100
+   },
+   {
+    "name": "Dead Dog Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 3000
+   },
+   {
+    "name": "North Face (aka Tuning Fork)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow R",
+    "one_way_km": null,
+    "gain_ft": 4500
+   },
+   {
+    "name": "South Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_torrey_s_peak_north_face_aka_tuning_fork",
+    "name": "North Face (aka Tuning Fork)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow R",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Use the Grays Peak trailhead and follow the trail toward the Grays and Torreys route; in winter the road is gated at the I-70 exit, making for a long day. Roughly a mile up, at the Grays Peak sign, turn west down Grizzly Gulch to reach the Tuning Fork, a long strip of snow on Torreys' northwest face, visible from the interstate. The standard route to the saddle and summit crosses avalanche paths, and the face can be climbed directly as a difficult Class 2 snow climb. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 8.45,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "14ers starts at I-70 parking (matches the 4,500 ft gain already on the route) or Grizzly Gulch (3 mi round trip); our approach text names the Grays Peak trailhead. Held for review.",
+      "evidence": [
+       {
+        "url": "https://www.14ers.com/route.php?route=torr9",
+        "retrieved_at": "2026-12-25",
+        "fact": "10.5 miles round trip from I-70 parking, so 5.25 mi one way = 8.45 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "co_uncompahgre_peak",
+  "peak": "Uncompahgre Peak",
+  "path": "usa.colorado.co_san_juans.co_uncompahgre_peak",
+  "lat": 38.0717,
+  "lng": -107.4621,
+  "summit_ft": 14318,
+  "siblings_with_figures": [
+   {
+    "name": "South Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_uncompahgre_peak_matterhorn_creek",
+    "name": "Matterhorn Creek",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin from Matterhorn Creek and follow the drainage up to the rock bands beneath the upper gully.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 10.66,
+      "why_held": "one app's figure that contradicts its own text",
+      "researcher_notes": "Matterhorn Creek trailhead (~10,700 ft). onX description also says about 14.5 mi round trip, unlike its listed 13.25. Forum post on 14ers.com quotes Roach 15.5 mi / 4905 ft from the lower 2WD lot (not used).",
+      "evidence": [
+       {
+        "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+        "retrieved_at": "2026-12-25",
+        "fact": "13.25 miles there and back, so 6.625 mi one way"
+       },
+       {
+        "url": "https://14ers.com/forum/viewtopic.php?p=536953",
+        "retrieved_at": "2026-12-25",
+        "fact": "6.7 miles to the summit from Matterhorn Creek"
+       }
+      ]
+     },
+     {
+      "field": "gain_ft",
+      "value": 4460,
+      "why_held": "one app's figure that contradicts its own text",
+      "researcher_notes": "Matterhorn Creek trailhead (~10,700 ft). onX description also says about 14.5 mi round trip, unlike its listed 13.25. Forum post on 14ers.com quotes Roach 15.5 mi / 4905 ft from the lower 2WD lot (not used).",
+      "evidence": [
+       {
+        "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+        "retrieved_at": "2026-12-25",
+        "fact": "4,460 feet of gain"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

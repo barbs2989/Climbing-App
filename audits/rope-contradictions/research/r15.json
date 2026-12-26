@@ -1,0 +1,155 @@
+[
+ {
+  "id": "wa_idiot_s_delight",
+  "answer": "Length is about 39-40 m (130 ft) as a single pitch. No source states what rope or ropes are needed to get down from it.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/108401040/idiots-delight",
+    "says": "130 ft (39 m); 'Well worth seeking out for the climbing up to Loggers ledge'",
+    "kind": "page"
+   },
+   {
+    "url": "https://wenatcheeoutdoors.org/2016/04/27/castle-rock-lower-wall/",
+    "says": "50-meter or 60-meter ropes (whole Lower Wall); trail from Logger's Ledge back to parking",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The route starts high on the wall (on a slab at the top of a second pitch) and climbs up to Logger's Ledge, which has a walk-off trail, so a 40 m lower to the ground is probably never needed. That is an inference from two pages, not a published descent for this route, so no edit."
+ },
+ {
+  "id": "wa_incoming",
+  "answer": "Incoming is an 80 ft (24 m) single pitch with 14 bolts to a 3-bolt chain anchor. No source states a rope length for it, so neither the 60 m nor the 70 m figure is published.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114792176/incoming",
+    "says": "80 ft (24 m); 14 bolts to 3 bolt anchor with chains; no rope length",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/107487344/the-dikes",
+    "says": "routes range in length for 30 to 150 ft; no rope advice",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: rope_length_m = 70 (header) has no published backing and is the only place a 70 m rope appears; the descent sentence 'Lower from the 3-bolt chain anchor on a single strand (well within a 60m rope for this 80 ft route).' agrees with the published 80 ft length, though no source states a rope length either."
+ },
+ {
+  "id": "wa_johannesburg_mountain_northeast_buttress",
+  "answer": "One 60 m rope is enough for the East Ridge rappels to the Cascade-Johannesburg col (about seven, with downclimbing); the first can be a full rope-stretcher or be split in two. Two ropes are not required.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://summitpost.org/ne-buttress/166094",
+    "says": "A series of single rope rappels (7) and downclimbing takes you to C-J Col",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.alpineinstitute.com/route-profile-ne-buttress-johannesburg-mountain-v-5-8-ai-2/",
+    "says": "one rope stretcher rap or two shorter rappels; gear list: 60-meter rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?p=1197232",
+    "says": "a real rope stretcher, barely getting us down with our 60m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/johannesburg-ne-rib/",
+    "says": "rappel a series of rap slings (about 7 raps on the crest); carried one 60m rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "two ropes",
+    "replace": "one 60 m rope"
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two ropes",
+    "replace": "one 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "find": "Bring two ropes for the rappels.",
+    "replace": "One 60 m rope is enough for the rappels."
+   }
+  ],
+  "note": "Check the gear and what_to_bring lists for a second rope item after the swap (avoid listing the rope twice). descent_text also contains wording like 'another describes roughly 7 shorter raps', which talks about sources and should be reworded separately."
+ },
+ {
+  "id": "wa_junior_s_farm",
+  "answer": "One 60 m rope reaches every rappel, including the bottom ones, if every anchor station is used; some anchors are only just within reach of a 60 m, and a 70 m links the top two rappels.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://simmonsmountain.works/workshop/multi-pitch-sport-climbing-on-the-olympic-peninsula-tyler-peak-juniors-farm-iii-58-10p",
+    "says": "All of the rappels can be accomplished with a 60m rope.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111765317/juniors-farm",
+    "says": "This can be accomplished with a 60m rappel using every anchor station.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111765317/juniors-farm?print=1",
+    "says": "With a 60 meter rope you just barely reach some of the anchors",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": ", and parties confirm the last two are only just within reach of a 60.",
+    "replace": "; some anchors are only just within reach of a 60 m rope."
+   },
+   {
+    "field": "gear",
+    "find": "Single rope 60-70m (consider double rope for rappels)",
+    "replace": "Single rope 60-70m"
+   },
+   {
+    "field": "rope_note",
+    "find": "a 70m rope suits typical Olympic Peninsula sport-alpine pitch lengths, though exact pitch lengths weren't published.",
+    "replace": "a 60 m rope is enough if every anchor station is used, and a 70 m gives some spare length."
+   }
+  ],
+  "note": "No source singles out the bottom two rappels as the tight ones: the only 'just barely' remark is one climber comment about some anchors, so that clause was generalised. One climber recommends a 70 m for comfort. Header 70 m left as it is (it works)."
+ },
+ {
+  "id": "wa_labor_pains",
+  "answer": "The normal descent is single-rope rappels (one 60 m works). Retreating from high on the route means leaving gear and rappelling with two 60 m ropes.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/111959715/chockstone-route",
+    "says": "4 bolted rap stations with 60m rope and one tree rap",
+    "kind": "page"
+   },
+   {
+    "url": "https://spokalpine.com/2016/09/12/north-early-winters-spire-chockstone-route-ii-5-7/",
+    "says": "new bolts every 100 feet down to the ground (they had a single 60m rope)",
+    "kind": "page"
+   },
+   {
+    "url": "http://www.supertopo.com/rock-climbing/Washington-Pass-North-Early-Winters-Spire-Labor-Pains",
+    "says": "retreat: from high on the route, you leave gear and have two 60m ropes",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "what_to_bring",
+    "find": "Single rope (double-rope rappels on descent)",
+    "replace": "Single rope for the descent (two ropes to retreat from high on the route)"
+   }
+  ],
+  "note": "The single-rope descent is backed by two publishers; the two-rope retreat only by a SuperTopo search snippet (the page itself would not load), which is why the whole answer is marked one-source. The bail sentence already agrees with it, so it is left alone."
+ }
+]
