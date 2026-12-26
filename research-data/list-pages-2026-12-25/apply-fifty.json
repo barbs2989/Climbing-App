@@ -1,0 +1,695 @@
+{
+ "ak_mount_saint_elias_abruzzi_ridge": {
+  "area": "ak_mount_saint_elias",
+  "set": {
+   "season": "Apr-Jun"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/wrst/planyourvisit/first-ascent-of-mount-saint-elias.htm",
+    "https://www.parks.canada.ca/pn-np/yt/kluane/activ/alpinisme-mountaineering",
+    "https://en.wikipedia.org/wiki/Abruzzi_Ridge_(Mount_Saint_Elias)"
+   ],
+   "confidence": "low",
+   "notes": "Approach and descent describe the 1897 line; no modern repeat description found. Season is the Kluane National Park icefields climbing season (mid-April to late June), not route-specific. Gain and distance skipped: no figure for this line."
+  }
+ },
+ "ak_mount_fairweather_carpe_ridge": {
+  "area": "ak_mount_fairweather",
+  "set": {
+   "descent_text": "The usual plan is to reverse the Carpé Ridge: return from the summit to high camp, then work down to base camp with a mix of simul-climbing and rappels, keeping a spare day in hand for it. The steep ice of the Nose may need a rappel. Pickup is by ski plane from the glacier.",
+   "gain_ft": 10300,
+   "season": "May-Jun"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 10300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://alaskamountainguides.com/wp-content/uploads/2012/12/Alaska_Fairweather_Itinerary-Carpe-Ridge.pdf",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 10,000 ft gain, landing about 5,000 ft"
+     },
+     {
+      "url": "https://lemkeclimbs.com/mount-fairweather",
+      "retrieved_at": "2026-12-25",
+      "fact": "11,000 ft ascent from landing at about 4,700 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://alaskamountainguides.com/wp-content/uploads/2012/12/Alaska_Fairweather_Itinerary-Carpe-Ridge.pdf",
+    "https://alaskamountainguides.com/tour-page/mt-fairweather/",
+    "https://lemkeclimbs.com/mount-fairweather",
+    "https://americanalpineclub.org/publications/aaj/mount-fairweather-the-first-ten-ascents/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is 15,299 minus the 5,000 ft base camp on the row; both sources are within 10% of it. Season May-Jun is the guide service's season for the peak (its current trip uses the Grand Plateau side). Rappel at the Nose is a hedge from a 1990s AAJ account of rappelling it."
+  }
+ },
+ "ak_west_ridge_7": {
+  "area": "ak_mt_hunter",
+  "set": {
+   "season": "May-Jun"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://climbalaska.org/wp-content/uploads/2018/05/hunter_cd.pdf",
+    "https://climbalaska.org/classic-agency/why-ams/faq/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is for the Northwest Basin way onto the West Ridge, from Kahiltna base camp. Trip sheet says May and early June; FAQ says April to mid-May. Distance skipped: only per-camp legs, no stated one-way total."
+  }
+ },
+ "ak_mt_huntington_the_harvard_route": {
+  "area": "ak_mt_huntington",
+  "set": {
+   "season": "Apr-May"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/forum/message/202579952",
+    "https://www.alpineinstitute.com/mt-huntington-harvard-route/"
+   ],
+   "confidence": "low",
+   "notes": "Season rests on a forum thread (early to mid May ascents) and an April early-season attempt. Gain and distance skipped: no page gives them from the landing."
+  }
+ },
+ "yt_mount_logan_hummingbird_ridge": {
+  "area": "yt_mount_logan",
+  "set": {
+   "approach": "Reach the mountain by ski plane or helicopter into the Kluane icefields; going overland takes one to two weeks, and each aircraft landing needs a permit. The ridge drops about 6 miles from the summit plateau to the Seward Glacier, and base camp sits in the glacier valley under the south face.",
+   "descent_text": "Parties do not climb back down the ridge. The way off is over the summit plateau and down the King Trench side of the mountain, so plan that exit, and the food and fuel it needs, before committing: retreat from high on the ridge is very hard.",
+   "season": "Apr-Jun",
+   "hazards": [
+    "Large cornices along the ridge that can break off under or beside a party",
+    "Avalanches in the couloirs beside the ridge, able to sweep away fixed ropes and caches",
+    "Long, corniced Shovel Traverse with hidden holes",
+    "Long storms that pin parties in camp high on the route",
+    "A point beyond which turning back is barely possible"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://parks.canada.ca/pn-np/yt/kluane/activ/alpinisme-mountaineering/logis",
+    "https://americanalpineclub.org/publications/aaj/mount-logans-hummingbird-ridge/",
+    "https://gripped.com/profiles/climbers-spent-34-days-on-this-12000-foot-route-in-1965/",
+    "https://explorersweb.com/?p=57345"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the park's Mount Logan expedition window; the 1965 ascent itself ran July-August. Gain is from the first party's base to the summit, not from a road. Distance skipped: only ridge length is published, not distance from a landing."
+  }
+ },
+ "ak_middle_triple_peak_east_buttress": {
+  "area": "ak_middle_triple_peak",
+  "set": {
+   "overview": "A big granite buttress of roughly 3,300 to 3,600 feet on the east side of Middle Triple Peak in the Kichatna Spires. It rises from an icefall on the Sunshine Glacier and gives about 28 pitches of free and aid climbing, ending on a rime-covered final rib. Rockfall has destroyed the original first pitch.",
+   "approach": "Fly from Talkeetna to a landing on the Tatina Glacier. Cross the pass from the Tatina to the Sunshine Glacier, carrying loads up and over a steep couloir of about 1,500 feet that can be icy near the top. A camp on the Sunshine Glacier at about 5,400 feet is around 40 minutes from the route through serac-threatened ground. The climb starts at the toe of a pillar in the icefall, near 5,500 feet.",
+   "descent_text": "Rappel the line of ascent, collecting any bivouac gear left on the way up. From the base, return across the glacier and back over the pass to the Tatina Glacier landing for the pickup. Expect iced ropes and anchors after storms.",
+   "hazards": [
+    "Serac and ice fall from the hanging glacier above the base and approach",
+    "Rockfall and loose rock; the original first pitch has collapsed",
+    "Long storms that coat the rock in rime and ice the ropes",
+    "Crevasses that make the approach and exit much harder later in the season"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://americanalpineclub.org/publications/aaj/a-return-to-the-kichatnas/",
+    "https://sterlingrope.com/sterling-solid/mark-smiley-east-buttress-middle-triple-peak",
+    "https://en.wikipedia.org/wiki/Middle_Triple_Peak",
+    "https://conradanker.com/explore"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: only individual ascent and attempt dates (April to June), no stated window. Gain and distance skipped: nothing published from the landing to the summit."
+  }
+ },
+ "bc_bugaboo_spire_east_ridge": {
+  "area": "bc_bugaboo_spire",
+  "set": {
+   "approach": "Drive about 30 miles of gravel road from Brisco on Highway 95 to the Bugaboo Provincial Park lot. A steep trail climbs about 3 miles to the Conrad Kain Hut, and Applebee Dome campground is about 0.6 mile higher. From there, take the moraine beside the Crescent Glacier and walk up the glacier to its head. Scramble class 3 to 4 to the Bugaboo-Crescent col, turn left and follow easy rock to a wide rubbly ledge below the first pitch.",
+   "descent_text": "From the north summit, work across exposed ledges toward a notch beside the south summit, rappel, and scramble down to join the Kain Route. Follow the Kain down with several rappels and downclimbing, rappelling the east side at the gendarme, to the Bugaboo-Snowpatch col. Descend from the col with care to Applebee and hike out past the hut.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Crevasses on the Crescent Glacier, especially on the side toward Snowpatch",
+    "Summer lightning storms that bring hail and snow high on the exposed ridge",
+    "Rockfall at the Bugaboo-Snowpatch col, worse in dry years from early August",
+    "Steep, rubbly ground on the Kain Route descent"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://bcparks.ca/bugaboo-park/",
+    "https://www.summitpost.org/northeast-ridge/162896",
+    "https://www.mountainproject.com/route/105889511/north-east-ridge",
+    "https://yamnuska.com/mountaineering/custom-mountain-guiding/climb-bugaboo-spire/",
+    "https://summitpost.org/kain-route/803295"
+   ],
+   "confidence": "medium",
+   "notes": "The book's East Ridge (III 5.7) appears to be the line most sites call the Northeast Ridge (1958, 5.7-5.8); facts are for that line. Worth confirming the row is that line; the overview's gendarme pitch is on the Kain descent. Gain skipped: only a Kain Route figure (1,650 m) was found, not one for this line."
+  }
+ },
+ "bc_mount_robson_wishbone_arete": {
+  "area": "bc_mount_robson",
+  "set": {
+   "approach": "Start at the Berg Lake trailhead off Highway 16. After about 3 miles leave the main trail near Kinney Lake for a faint, easy-to-miss track up the steep forest. It is muddy low down, then turns to scree and short cliff bands with chains on the way to the Ralph Forster Hut at about 8,200 feet, a long day of roughly 5 to 8 hours. The route then crosses toward the west face and climbs shale and limestone slopes to the foot of the right-hand branch of the wishbone.",
+   "descent_text": "Come down the south side of the mountain to the Ralph Forster Hut, not back down the arete. The way crosses the Schwarz Ledges below an active wall of ice cliffs, so pass them early in the day and never in the dark. From the hut, reverse the steep approach track to the Berg Lake trail and walk out.",
+   "season": "Aug-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.meredith-leroux.org/CanadianRockies2007/index.html",
+    "https://americanalpineclub.org/publications/aaj/mt-robson-ascent-of-the-wishbone-arete/",
+    "http://smileysproject.blogspot.com/2012/10/high-on-adventure-low-on-quality-mt.html",
+    "https://www.mountainproject.com/area/106985753/mount-robson"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the page's statement for Mount Robson as a whole. Gain skipped: the only figure (about 10,000 ft) is rounded and below the net climb from the trailhead waypoint; the 3,200 m figure is for the South Face."
+  }
+ },
+ "ab_mount_edith_cavell_north_face": {
+  "area": "ab_mount_edith_cavell",
+  "set": {
+   "overview": "The tall north wall of Mount Edith Cavell above the Angel Glacier, south of Jasper, climbs from the glacier to the 11,033-foot summit on quartzite, shale, snow and ice. The 5.7 difficulty centers on a steep buttress where good rock gives way to a shale overhang and loose, hard-to-protect climbing, with mixed ground and a snow and ice field near the top.",
+   "approach": "From the parking lot at the end of Edith Cavell Road, cross the stream to the west and follow the climbers' path up the moraine crest to the cliff bands. Contour ledges to a small waterfall, then work up fourth and easy fifth class steps and cairned scree, keeping right to stay clear of the seracs. This reaches bivy sites on the moraine beside the upper glacier in about 5 hours. Cross the glacier and the bergschrund to the face.",
+   "descent_text": "Two ridges lead down. The East Ridge is shorter: follow its crest to a broad saddle, with several rappels and exposed downclimbing, drop down a snow slope on the north and take trails to the lot. The longer West Ridge involves scree and ledges down to the Astoria River valley, then a walk out to Edith Cavell Road and back to the lot; allow 5 hours or more.",
+   "hazards": [
+    "Seracs and calving ice above the approach and the Angel Glacier",
+    "Rockfall on the face, especially when dry and once the sun hits it",
+    "Loose, poorly protected rock and an exfoliating flake on the crux buttress",
+    "Cornices and steep snow or ice below the summit",
+    "Retreat is difficult once above the crux pillar"
+   ],
+   "gain_ft": 5249
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5249,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/north-face-main-summit/649044",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,600 m from the parking lot"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/north-face-main-summit/649044",
+    "https://acmgmcrarc.blogspot.com/2010/08/mcr-rockies-mt-edith-cavell-north-face.html",
+    "http://smileysproject.blogspot.com/2015/10/the-north-face-of-mt-edith-cavell.html",
+    "https://sterlingrope.com/sterling-solid/mark-smiley-oh-the-north-face-aye",
+    "https://en.wikipedia.org/wiki/Mount_Edith_Cavell"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: no page fixes months. Distance skipped: none published."
+  }
+ },
+ "ab_mount_alberta_japanese_route": {
+  "area": "ab_mount_alberta",
+  "set": {
+   "approach": "Park at a pullout on the east side of the Icefields Parkway (Highway 93), about 7.8 miles north of the Columbia Icefield centre in Jasper National Park. Ford the Sunwapta River, which can be a serious obstacle, and pick up the faint trail on the south side of Woolley Creek. Follow the valley upstream, turn up the scree to Woolley Shoulder, and cross a short piece of glacier to the Lloyd MacKay (Mount Alberta) hut, the usual base for the climb. The walk to the hut is about 6.8 miles with roughly 4,300 feet of gain and fills most people's first day.",
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://alpineclubofcanada.ca/hut/lloyd-mackay-mt-alberta-hut/",
+    "https://www.mountainproject.com/area/122955984/mount-alberta",
+    "https://www.mountainproject.com/v/122955984",
+    "https://ridgelineguiding.com/private-guide/mt-alberta/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: published figures (11 km, 1320 m) are trailhead to hut only, not to the summit. Approach stops at the hut; no opened page described hut to the base of the Japanese gully."
+  }
+ },
+ "ab_mount_temple_east_ridge": {
+  "area": "ab_mount_temple",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.oocities.org/truedino/mttemple.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season window (mid-July to mid-September) is stated for Mount Temple on a page about its scramble route, not the East Ridge itself. Gain and distance skipped: no page gave unambiguous trailhead to summit figures for the East Ridge (the 16 km / 1650 m listing mixes it with the southwest ridge; the 5000 ft figure is unlabelled route length)."
+  }
+ },
+ "bc_mount_waddington_south_face": {
+  "area": "bc_mount_waddington",
+  "set": {
+   "descent_text": "Plan on a long day or night of rappelling back to the camp on the Dais Glacier. One way is to go back down the face and its couloir. Another leaves the summit tower by the gully and chimney on the northeast side, rappels toward the Tooth to a notch, then continues down skier's left and over a large bergschrund to the Stroll. From there, traverse north to Angel Shoulder, regaining some height, descend the upper Angel Glacier among large crevasses, and drop down a snow couloir to the Dais. Anchors are hard to find in the dark and the rock is loose.",
+   "season": "Jul-Aug"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://lemkeclimbs.com/mount-waddington",
+    "https://americanalpineclub.org/publications/aaj/north-america-canada-british-columbia-coast-range-mount-waddington-south-face-third-ascent/",
+    "https://en.wikipedia.org/wiki/Mount_Waddington",
+    "https://summitmountainguides.com/trips/mount-waddington/",
+    "https://www.summitpost.org/mount-waddington/153091"
+   ],
+   "confidence": "medium",
+   "notes": "The northeast-side descent comes from one 2024 ascent of the Wiessner route (same south face); the down-the-face option from the 1936 and 1977 ascents. Gain and distance skipped: flown-in base, no page gave a figure for this line. A recent journal article says late July and August may no longer be the best window."
+  }
+ },
+ "ak_east_ridge_via_southeast_face": {
+  "area": "ak_devil_s_thumb",
+  "set": {
+   "season": "May-Aug"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://alaskapublic.org/news/2023-08-22/first-climber-born-and-raised-in-petersburg-summits-devils-thumb"
+   ],
+   "confidence": "medium",
+   "notes": "Window is stated for the peak in general, not this ridge. Gain and distance skipped: only an unlabelled 3000 ft route height found; no distance from a landing site."
+  }
+ },
+ "nt_lotus_flower_tower_southeast_face": {
+  "area": "nt_lotus_flower_tower",
+  "set": {
+   "approach": "Fly by chartered float plane to Glacier Lake in Nahanni National Park Reserve, after registering with the park. From the lake it is a strenuous hike of about 3.7 miles to Fairy Meadows, the usual base camp, on a route the park does not maintain. A newer trail climbs steeply through trees on the climber's right of the creek, with bushy going near the top. From camp, allow about an hour to the foot of the southeast face. Snow or ice must be crossed near the end, and the ice can be hidden under rubble.",
+   "season": "Jul-Aug"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.parks.canada.ca/pn-np/nt/nahanni/activ/escalade-climbing",
+    "https://www.mountainproject.com/area/105905649/the-cirque-of-the-unclimbables",
+    "https://www.mountainproject.com/area/105905652/lotus-flower-tower",
+    "https://www.summitpost.org/route/499790/lotus-flower-tower.html"
+   ],
+   "confidence": "high",
+   "notes": "Gain and distance skipped: published figures run only to Fairy Meadows, not to the summit."
+  }
+ },
+ "wy_durrance": {
+  "area": "wy_durrance_approach",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://57hours.com/review/climbing-devils-tower/",
+    "https://wyomingmountainguides.com/devils-tower-rock-climbing/",
+    "https://www.nps.gov/deto/planyourvisit/climbing.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Spring and fall favoured, summer climbed but hot; June has a voluntary closure inside the window. gain/distance skipped: no opened page gave a trailhead-to-summit figure for this line."
+  }
+ },
+ "wy_north_ridge_4": {
+  "area": "wy_grand_teton",
+  "set": {
+   "season": "Jul-Aug"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitpost.org/north-ridge-iv-5-9/1070880",
+    "https://www.summitpost.org/grand-teton/150312",
+    "https://www.nps.gov/grte/planyourvisit/climb.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Snow to mid-July; July called the driest month. gain/distance skipped: no opened page gave a trailhead-to-summit figure for this line."
+  }
+ },
+ "wy_exum_ridge": {
+  "area": "wy_grand_teton",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/grand-teton/150312",
+    "https://www.nps.gov/grte/planyourvisit/climb.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Page gives summer as June to early September; snow often lasts to mid-July. Figures for the whole mountain."
+  }
+ },
+ "wy_north_face_standard": {
+  "area": "wy_grand_teton",
+  "set": {
+   "season": "Jul-Aug"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105854193/north-face-highlight-tour",
+    "https://www.summitpost.org/grand-teton/150312",
+    "https://www.nps.gov/grte/planyourvisit/climb.htm"
+   ],
+   "confidence": "medium",
+   "notes": "August stated for the neighbouring North Face variation sharing the face; July from the peak page. gain/distance skipped: no opened page gave a trailhead-to-summit figure for this line."
+  }
+ },
+ "wy_direct_south_buttress": {
+  "area": "wy_mount_moran",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-moran/151412",
+    "https://stephabegg.com/trip-reports/wyoming/moran-dsb/"
+   ],
+   "confidence": "medium",
+   "notes": "Peak page: July best, summer June to early September. gain/distance skipped: no opened page gave a trailhead-to-summit figure for this line."
+  }
+ },
+ "wy_northeast_face": {
+  "area": "wy_pingora",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://mountain-forecast.com/peaks/Pingora",
+    "https://stephabegg.com/trip-reports/wyoming/cirque-of-towers-2007/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain/distance skipped: only approach-to-basin mileage (about 9 miles) was found, not to the summit."
+  }
+ },
+ "wy_east_ridge_9": {
+  "area": "wy_wolfs_head",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/php14ers/tripreport.php?trip=16503",
+    "https://summitpost.org/cirque-of-the-towers/151440"
+   ],
+   "confidence": "low",
+   "notes": "Gain is the sum of the report's two uphill legs. Distance is total/2; another page gives about 11 miles to the cirque alone, so it may run short. Season is the Cirque of the Towers season; snow can linger on the route in early July."
+  }
+ },
+ "co_ellingwood_ledges": {
+  "area": "co_crestone_needle",
+  "set": {
+   "gain_ft": 4400,
+   "dist_km": 9.05
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+      "retrieved_at": "2026-12-25",
+      "fact": "Ellingwood Arete/Ledges 4,400 ft gain"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=12875",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,400 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.25 miles round trip; halved"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=12875",
+      "retrieved_at": "2026-12-25",
+      "fact": "11 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=12875"
+   ],
+   "confidence": "medium",
+   "notes": "Both pages are one publisher, so single-source. Neither names the trailhead; the figures fit the upper South Colony road end."
+  }
+ },
+ "co_northcutt_carter": {
+  "area": "co_hallett_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://americanmountainschool.com/hallett-peak/"
+   ],
+   "confidence": "medium",
+   "notes": "Season is stated for Hallett Peak, not this route. Gain skipped: no page gives a figure for this line (route tops out below the summit)."
+  }
+ },
+ "co_d1": {
+  "area": "co_diamond_the",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105744826/the-diamond"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Diamond's free-climbing season (mid-July to mid-September). Gain skipped: only Keyhole route figures found."
+  }
+ },
+ "ut_kor_ingalls_route": {
+  "area": "ut_castleton_tower",
+  "set": {
+   "season": "Mar-May, Sep-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/highlight/5843389",
+    "https://en.wikipedia.org/wiki/Kor-Ingalls_Route",
+    "https://www.mountain-forecast.com/peaks/Castleton-Tower"
+   ],
+   "confidence": "low",
+   "notes": "Gain is approach plus route height, one source each. Season has two windows; check the header shows it well."
+  }
+ },
+ "ca_lost_arrow_tip": {
+  "area": "ca_lost_arrow_spire",
+  "set": {
+   "gain_ft": 2970,
+   "dist_km": 7.08,
+   "season": "May-Oct"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2970,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "route to Yosemite Point gains around 3,000 ft"
+     },
+     {
+      "url": "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,969 ft to Yosemite Point"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.08,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.8 miles round trip to Yosemite Point; halved"
+     },
+     {
+      "url": "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.4 miles round trip to Yosemite Point; halved"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+    "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+    "https://www.summitpost.org/lost-arrow-spire/151257"
+   ],
+   "confidence": "medium",
+   "notes": "Figures are the hike from the Valley to Yosemite Point, where the rappel into the notch starts; the spire top sits just below the rim."
+  }
+ },
+ "ca_steck_salathe_2": {
+  "area": "ca_m_sentinel_rock",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/sentinel-rock-yosemite/154689"
+   ],
+   "confidence": "medium",
+   "notes": "North-face routes are seldom in shape before June; best mid-August through September. Gain and distance skipped: no trailhead-to-summit figure found."
+  }
+ },
+ "ca_the_nose_7": {
+  "area": "ca_2_southwest_face",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitborn.com/el-capitan-mountain-guide/",
+    "https://climbingforecast.co.uk/articles/best-time-to-climb-yosemite"
+   ],
+   "confidence": "medium",
+   "notes": "Prime windows are Apr-Jun and mid Sep-Oct; midsummer is hot. Written as one window."
+  }
+ },
+ "ca_salathe_wall": {
+  "area": "ca_2_southwest_face",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitborn.com/el-capitan-mountain-guide/",
+    "https://www.summitpost.org/the-salathe/823868"
+   ],
+   "confidence": "medium",
+   "notes": "Spring and fall preferred. gain/distance skipped: no page gives a ground-to-summit or approach figure for this line."
+  }
+ },
+ "ca_east_face_10": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://swsmtns.com/wp-content/uploads/2023/03/Whitney-East-Face-V23.pdf",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,300 ft from Whitney Portal to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://swsmtns.com/wp-content/uploads/2023/03/Whitney-East-Face-V23.pdf"
+   ],
+   "confidence": "medium",
+   "notes": "Page puts the Portal at 8,200 ft; row says 8,360, which gives a net of about 6,145 ft (within 10%)."
+  }
+ },
+ "ca_regular_route_29": {
+  "area": "ca_north_face_14",
+  "set": {
+   "season": "Jun-Sep",
+   "hazards": [
+    "Seepage can leave the left-hand crack wet in early season or after storms, including on the 5.9 crux",
+    "Late-summer afternoon thunderstorms can soak the wall with little time to retreat",
+    "The northwest aspect stays shaded and cold in the morning, with slick polished rock on the first pitch",
+    "Queues form at the base because this is the dome's most popular line"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=7669",
+    "https://www.summitpost.org/fairview-dome-regular-route-5-9/170642",
+    "https://en.wikipedia.org/wiki/Hiking,_rock_climbing,_and_mountain_climbing_around_Tuolumne_Meadows"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Tuolumne high-country window. gain/distance skipped: pages give only walking time."
+  }
+ },
+ "ca_south_face_14": {
+  "area": "ca_charlotte_dome",
+  "set": {
+   "overview": "A twelve-pitch alpine rock line on a remote granite dome in the Kings Canyon backcountry, rising roughly 1,200 to 1,500 feet. Knobs, flakes and water-carved grooves make steep faces go at a moderate grade, with a slot on the sixth pitch and a sustained 5.8 corner on the eighth that is the likely crux. Higher up, a face pitch has some mandatory runouts. The long walk in makes it a multi-day outing for most."
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/South_Face_(Charlotte_Dome)",
+    "https://stephabegg.com/?p=6619",
+    "https://www.summitpost.org/charlotte-dome/152271"
+   ],
+   "confidence": "medium",
+   "notes": "gain_ft skipped: the only figure (4,500 ft) is to the base from Roads End, not to the summit, and the row's approach text uses Onion Valley."
+  }
+ },
+ "ca_traveler_buttress": {
+  "area": "ca_main_wall_11",
+  "set": {
+   "descent_text": "No rappels are needed. From the top, head up and to the left on a faint path until it meets the trail network along the main ridge, then take the well-worn hiking trail down the east side to rejoin the Old Pony Express Trail and follow that back to the campground parking.",
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105812520/traveler-buttress",
+    "https://www.summitpost.org/route/166686/traveler-buttress.html",
+    "https://alpenglowexpeditions.com/adventure/lovers-leap-rock-climbing",
+    "https://www.summitpost.org/lovers-leap/152435"
+   ],
+   "confidence": "medium",
+   "notes": "Season from a guide operator's May 1-Nov 15 course dates and a spring-to-fall statement. Falcon nesting closures can apply at the Leap. gain/distance skipped: none stated."
+  }
+ }
+}

@@ -1,0 +1,53 @@
+// Round 4 of the tick-list page fill (2026-12-25): merges the researched batch files under
+// research-data/list-pages-2026-12-25/ into one apply file, with the lead's review edits.
+//   node scripts/oneoff/list-pages-round4-merge.mjs <prefix> <out.json>     e.g. batch-fifty apply-fifty.json
+// The review edits are below, each with its reason; a dropped field stays empty on the page.
+import fs from "node:fs";
+const DIR = "research-data/list-pages-2026-12-25";
+const [, , prefix, out] = process.argv;
+// field drops: [route id, field, why]
+const DROP = [
+  ["ak_mount_saint_elias_abruzzi_ridge", "approach", "describes the 1897 overland journey, not a way a party goes in now"],
+  ["ak_mount_saint_elias_abruzzi_ridge", "descent_text", "the 1897 party's account, not a described descent"],
+  ["ak_west_ridge_7", "gain_ft", "figure is for the Northwest Basin variation, single source"],
+  ["yt_mount_logan_hummingbird_ridge", "gain_ft", "from the 1965 party's base camp, single source"],
+  ["ca_southeast_face_4", "gain_ft", "from the direct-start variation and a different trailhead"],
+  ["ca_south_face_14", "season", "no page fixed the months for this dome"],
+  ["wy_east_ridge_9", "gain_ft", "a sum of two legs from one trip, and the distance beside it runs short of another page"],
+  ["wy_east_ridge_9", "dist_km", "half a round trip that another page contradicts"],
+  ["co_south_face", "gain_ft", "three reports give three figures"],
+  ["ut_kor_ingalls_route", "gain_ft", "approach and route height added together from two pages"],
+  ["ca_east_buttress_6", "gain_ft", "one outing's figure, low confidence"],
+  ["ca_east_buttress_6", "dist_km", "half a loop that includes the walk-off"],
+  ["ca_regular_northwest_face_of_half_dome", "gain_ft", "gain and loss given as one total"],
+  ["ca_regular_northwest_face_of_half_dome", "dist_km", "derived by subtraction from one report"],
+];
+// rewrites: a sentence told as the first-ascent party's story becomes plain direction, facts unchanged
+const SET = {
+  yt_mount_logan_hummingbird_ridge: {
+    approach: "Reach the mountain by ski plane or helicopter into the Kluane icefields; going overland takes one to two weeks, and each aircraft landing needs a permit. The ridge drops about 6 miles from the summit plateau to the Seward Glacier, and base camp sits in the glacier valley under the south face.",
+    descent_text: "Parties do not climb back down the ridge. The way off is over the summit plateau and down the King Trench side of the mountain, so plan that exit, and the food and fuel it needs, before committing: retreat from high on the ridge is very hard.",
+  },
+  ak_middle_triple_peak_east_buttress: {
+    overview: "A big granite buttress of roughly 3,300 to 3,600 feet on the east side of Middle Triple Peak in the Kichatna Spires. It rises from an icefall on the Sunshine Glacier and gives about 28 pitches of free and aid climbing, ending on a rime-covered final rib. Rockfall has destroyed the original first pitch.",
+    descent_text: "Rappel the line of ascent, collecting any bivouac gear left on the way up. From the base, return across the glacier and back over the pass to the Tatina Glacier landing for the pickup. Expect iced ropes and anchors after storms.",
+  },
+};
+const SUB = { bc_mount_robson_wishbone_arete: { approach: [["The first ascent line then crosses", "The route then crosses"]] } };
+const merged = {}, log = [];
+for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix + "-") && f.endsWith(".json")).sort()) {
+  for (const [id, e] of Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8")))) {
+    const set = { ...(e.set || {}) };
+    let ledger = (e.ledger || []).slice();
+    for (const [rid, field, why] of DROP) if (rid === id && field in set) { delete set[field]; ledger = ledger.filter(l => l.field !== field); log.push(`drop ${id}.${field}: ${why}`); }
+    for (const [k, v] of Object.entries(SET[id] || {})) if (k in set) { set[k] = v; log.push(`rewrite ${id}.${k}`); }
+    for (const [k, pairs] of Object.entries(SUB[id] || {})) if (typeof set[k] === "string") for (const [a, b] of pairs) set[k] = set[k].replace(a, b);
+    // a figure nobody could tie to the route's own ledger is not written
+    for (const k of ["gain_ft", "dist_km"]) if (k in set && !ledger.some(l => l.field === k)) { delete set[k]; log.push(`drop ${id}.${k}: no ledger entry`); }
+    if (!Object.keys(set).length) continue;
+    merged[id] = { area: e.area, set, ledger, review: e.review };
+  }
+}
+fs.writeFileSync(`${DIR}/${out}`, JSON.stringify(merged, null, 1));
+console.log(log.join("\n"));
+console.log(`${Object.keys(merged).length} routes, ${Object.values(merged).reduce((a, e) => a + Object.keys(e.set).length, 0)} fields -> ${DIR}/${out}`);

@@ -1,0 +1,344 @@
+{
+ "wy_east_ridge_9": {
+  "area": "wy_wolfs_head",
+  "set": {
+   "gain_ft": 3800,
+   "dist_km": 15.29,
+   "season": "Jun-Sep"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=16503",
+      "retrieved_at": "2026-12-25",
+      "fact": "Big Sandy trailhead to camp 2,100 ft climbed, camp to Wolfs Head 1,700 ft climbed"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 15.29,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=16503",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 19 miles round trip from Big Sandy trailhead; halved to 9.5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/php14ers/tripreport.php?trip=16503",
+    "https://summitpost.org/cirque-of-the-towers/151440"
+   ],
+   "confidence": "low",
+   "notes": "Gain is the sum of the report's two uphill legs. Distance is total/2; another page gives about 11 miles to the cirque alone, so it may run short. Season is the Cirque of the Towers season; snow can linger on the route in early July."
+  }
+ },
+ "co_ellingwood_ledges": {
+  "area": "co_crestone_needle",
+  "set": {
+   "gain_ft": 4400,
+   "dist_km": 9.05
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+      "retrieved_at": "2026-12-25",
+      "fact": "Ellingwood Arete/Ledges 4,400 ft gain"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=12875",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,400 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.25 miles round trip; halved"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=12875",
+      "retrieved_at": "2026-12-25",
+      "fact": "11 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/php14ers/14er.php?peakid=10007",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=12875"
+   ],
+   "confidence": "medium",
+   "notes": "Both pages are one publisher, so single-source. Neither names the trailhead; the figures fit the upper South Colony road end."
+  }
+ },
+ "co_northcutt_carter": {
+  "area": "co_hallett_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://americanmountainschool.com/hallett-peak/"
+   ],
+   "confidence": "medium",
+   "notes": "Season is stated for Hallett Peak, not this route. Gain skipped: no page gives a figure for this line (route tops out below the summit)."
+  }
+ },
+ "co_south_face": {
+  "area": "co_petit_grepon",
+  "set": {
+   "gain_ft": 3000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://jaredworkman.com/petitgrepon.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Face, roughly 3,000 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://jaredworkman.com/petitgrepon.htm"
+   ],
+   "confidence": "low",
+   "notes": "Other reports give 2,700 ft (below the net rise from the trailhead) and 3,600 ft."
+  }
+ },
+ "co_d1": {
+  "area": "co_diamond_the",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105744826/the-diamond"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Diamond's free-climbing season (mid-July to mid-September). Gain skipped: only Keyhole route figures found."
+  }
+ },
+ "ut_kor_ingalls_route": {
+  "area": "ut_castleton_tower",
+  "set": {
+   "gain_ft": 1700,
+   "season": "Mar-May, Sep-Oct"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1700,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.komoot.com/highlight/5843389",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to tower base about 400 m (1,300 ft) of gain"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Kor-Ingalls_Route",
+      "retrieved_at": "2026-12-25",
+      "fact": "route has 375 ft of vertical gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.komoot.com/highlight/5843389",
+    "https://en.wikipedia.org/wiki/Kor-Ingalls_Route",
+    "https://www.mountain-forecast.com/peaks/Castleton-Tower"
+   ],
+   "confidence": "low",
+   "notes": "Gain is approach plus route height, one source each. Season has two windows; check the header shows it well."
+  }
+ },
+ "ca_lost_arrow_tip": {
+  "area": "ca_lost_arrow_spire",
+  "set": {
+   "gain_ft": 2970,
+   "dist_km": 7.08,
+   "season": "May-Oct"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2970,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "route to Yosemite Point gains around 3,000 ft"
+     },
+     {
+      "url": "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,969 ft to Yosemite Point"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.08,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.8 miles round trip to Yosemite Point; halved"
+     },
+     {
+      "url": "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.4 miles round trip to Yosemite Point; halved"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+    "https://www.yosemitehikes.com/yosemite-valley/upper-yosemite-falls/upper-yosemite-falls.htm",
+    "https://www.summitpost.org/lost-arrow-spire/151257"
+   ],
+   "confidence": "medium",
+   "notes": "Figures are the hike from the Valley to Yosemite Point, where the rappel into the notch starts; the spire top sits just below the rim."
+  }
+ },
+ "ca_steck_salathe_2": {
+  "area": "ca_m_sentinel_rock",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/sentinel-rock-yosemite/154689"
+   ],
+   "confidence": "medium",
+   "notes": "North-face routes are seldom in shape before June; best mid-August through September. Gain and distance skipped: no trailhead-to-summit figure found."
+  }
+ },
+ "ca_east_buttress_6": {
+  "area": "ca_6_middle_cathedral_rock",
+  "set": {
+   "gain_ft": 1600,
+   "dist_km": 1.21
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://themtsarecalling.com/ebmcr/",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,600 ft elevation gain for the outing"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 1.21,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://themtsarecalling.com/ebmcr/",
+      "retrieved_at": "2026-12-25",
+      "fact": "1.5 miles for the whole outing; halved"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://themtsarecalling.com/ebmcr/"
+   ],
+   "confidence": "low",
+   "notes": "Distance is half a loop with walk-off. Season skipped: only season names found, no months."
+  }
+ },
+ "ca_regular_northwest_face_of_half_dome": {
+  "area": "ca_1_northwest_face",
+  "set": {
+   "gain_ft": 5320,
+   "dist_km": 5.95
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5320,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://peaksforfreaks.blogspot.com/2026/09/half-dome-regular-northwest-face.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Happy Isles start, total 5,320 ft gain/loss"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.95,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://peaksforfreaks.blogspot.com/2026/09/half-dome-regular-northwest-face.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.3 miles total less the 7.6 mile descent, about 3.7 miles up via Death Slabs"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://peaksforfreaks.blogspot.com/2026/09/half-dome-regular-northwest-face.html"
+   ],
+   "confidence": "low",
+   "notes": "Death Slabs approach. Distance is derived by subtraction from one report."
+  }
+ }
+}

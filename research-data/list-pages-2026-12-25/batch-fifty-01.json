@@ -1,0 +1,79 @@
+{
+  "ak_mount_saint_elias_abruzzi_ridge": {
+    "area": "ak_mount_saint_elias",
+    "set": {
+      "approach": "The 1897 line began on the Gulf of Alaska coast near Point Manby and crossed the Malaspina, Seward and Newton glaciers on foot, over many weeks, to a high camp at Russell Col, where the ridge to the summit starts. It was a sledging and load-ferrying journey with heavily crevassed ground, and the glaciers have changed greatly since, so treat that itinerary as history and scout current glacier access before committing.",
+      "descent_text": "Go back down the ridge to Russell Col and reverse the glacier approach from there. The first ascent party went out the way they came in, and softening snow made the going slow, so allow spare food and time for another night at the col.",
+      "season": "Apr-Jun"
+    },
+    "review": {
+      "sources": [
+        "https://www.nps.gov/wrst/planyourvisit/first-ascent-of-mount-saint-elias.htm",
+        "https://www.parks.canada.ca/pn-np/yt/kluane/activ/alpinisme-mountaineering",
+        "https://en.wikipedia.org/wiki/Abruzzi_Ridge_(Mount_Saint_Elias)"
+      ],
+      "confidence": "low",
+      "notes": "Approach and descent describe the 1897 line; no modern repeat description found. Season is the Kluane National Park icefields climbing season (mid-April to late June), not route-specific. Gain and distance skipped: no figure for this line."
+    }
+  },
+  "ak_mount_fairweather_carpe_ridge": {
+    "area": "ak_mount_fairweather",
+    "set": {
+      "descent_text": "The usual plan is to reverse the Carpé Ridge: return from the summit to high camp, then work down to base camp with a mix of simul-climbing and rappels, keeping a spare day in hand for it. The steep ice of the Nose may need a rappel. Pickup is by ski plane from the glacier.",
+      "gain_ft": 10300,
+      "season": "May-Jun"
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 10300, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://alaskamountainguides.com/wp-content/uploads/2012/12/Alaska_Fairweather_Itinerary-Carpe-Ridge.pdf", "retrieved_at": "2026-12-25", "fact": "over 10,000 ft gain, landing about 5,000 ft" },
+          { "url": "https://lemkeclimbs.com/mount-fairweather", "retrieved_at": "2026-12-25", "fact": "11,000 ft ascent from landing at about 4,700 ft" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://alaskamountainguides.com/wp-content/uploads/2012/12/Alaska_Fairweather_Itinerary-Carpe-Ridge.pdf",
+        "https://alaskamountainguides.com/tour-page/mt-fairweather/",
+        "https://lemkeclimbs.com/mount-fairweather",
+        "https://americanalpineclub.org/publications/aaj/mount-fairweather-the-first-ten-ascents/"
+      ],
+      "confidence": "medium",
+      "notes": "Gain is 15,299 minus the 5,000 ft base camp on the row; both sources are within 10% of it. Season May-Jun is the guide service's season for the peak (its current trip uses the Grand Plateau side). Rappel at the Nose is a hedge from a 1990s AAJ account of rappelling it."
+    }
+  },
+  "ak_west_ridge_7": {
+    "area": "ak_mt_hunter",
+    "set": {
+      "gain_ft": 7373,
+      "season": "May-Jun"
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 7373, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://climbalaska.org/wp-content/uploads/2018/05/hunter_cd.pdf", "retrieved_at": "2026-12-25", "fact": "7,373 ft elevation gain, base camp 7,200 ft, West Ridge via Northwest Basin" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://climbalaska.org/wp-content/uploads/2018/05/hunter_cd.pdf",
+        "https://climbalaska.org/classic-agency/why-ams/faq/"
+      ],
+      "confidence": "medium",
+      "notes": "Gain is for the Northwest Basin way onto the West Ridge, from Kahiltna base camp. Trip sheet says May and early June; FAQ says April to mid-May. Distance skipped: only per-camp legs, no stated one-way total."
+    }
+  },
+  "ak_mt_huntington_the_harvard_route": {
+    "area": "ak_mt_huntington",
+    "set": {
+      "season": "Apr-May"
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/forum/message/202579952",
+        "https://www.alpineinstitute.com/mt-huntington-harvard-route/"
+      ],
+      "confidence": "low",
+      "notes": "Season rests on a forum thread (early to mid May ascents) and an April early-season attempt. Gain and distance skipped: no page gives them from the landing."
+    }
+  }
+}
