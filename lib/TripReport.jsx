@@ -74,7 +74,7 @@ export default function TripReport({blockedIds,onBlock,ascent,onClose,onViewClim
   const cond=ascent.cond||{};
   /* Labels are the form's own (condMetricsFor), so "Water sources: Flowing" reads as the question it answered;
      the fallback covers a key this route's form no longer asks but an older report still carries. */
-  const METRIC_FALLBACK={approachMin:"Approach time",climbMin:"Climb time",descentMin:"Descent time",carToCar:"Car-to-car",tempF:"Temperature",freezing:"Freezing level",freezingFt:"Freezing level",snow:"Snow on route",snowDepth:"Postholing",water:"Water sources",trail:"Approach trail",mud:"Mud",bugs:"Bugs",seepage:"Seepage / wet streaks",protection:"Protection quality",anchors:"Anchors",crowds:"Crowds",partySize:"Party size"};
+  const METRIC_FALLBACK={approachMin:"Approach time",climbMin:"Climb time",descentMin:"Descent time",carToCar:"Car-to-car",tempF:"Temperature",freezing:"Freezing level",freezingFt:"Freezing level",snow:"Snow on the climb",snowDepth:"Postholing",water:"Water sources",trail:"Approach trail",mud:"Mud",bugs:"Bugs",seepage:"Seepage / wet streaks",protection:"Protection quality",anchors:"Anchors",crowds:"Crowds",partySize:"Party size"};
   const metricLabel=(function(){var m={};condMetricsFor(r).forEach(function(d){m[d[0]]=d[1];});return function(k){return m[k]||METRIC_FALLBACK[k]||k;};})();
   const factOf=function(k){var v=cond[k];if(v==null||v===""||v===0)return null;var shown=k==="tempF"?uTempU(v):k==="freezingFt"?uElev(v):(k==="approachMin"||k==="climbMin"||k==="descentMin")?fmtDurMin(v):String(v);return [k,metricLabel(k),shown];};
   const facts=function(keys){return keys.map(factOf).filter(Boolean);};

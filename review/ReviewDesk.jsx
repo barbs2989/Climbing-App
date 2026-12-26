@@ -26,6 +26,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../src/AuthContext.tsx";
 import { supabase } from "../lib/supabase";
 import SafetySection from "./SafetySection";
+import ReportLeadsSection from "./ReportLeadsSection";
 import { HealthStrip, HistorySection, ClimbersSection, AppealsSection, LocksSection, WorklistSection, BasePinsSection, FieldHistory, WordDiff } from "./DeskSections";
 import {
   useCanReview, useFieldContributions, useOpenRouteFlags, useContributionFields, useRouteRowsByIds,
@@ -177,9 +178,10 @@ export default function ReviewDesk() {
 // BASE CHECK-INS (0547, 0672, review.html#basepins): spots held for the owner (the tab's count), pins check-ins moved on their own, and every climb checked in at.
 // AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
 // DATA REQUESTS (0685, review.html#datarequests): what climbers asked for from Settings, Your data; admin only.
+// FROM TRIP REPORTS (review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
 const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
-  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"]];
+  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : "edits"; };
 function Desk({ admin }) {
   const [sec, setSec] = useState(() => fromHash(admin));
@@ -217,7 +219,7 @@ function Desk({ admin }) {
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
     </div> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
-      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : <EditsTable admin={admin} />}
+      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : <EditsTable admin={admin} />}
   </div>;
 }
 
