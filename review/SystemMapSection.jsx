@@ -81,6 +81,9 @@ function Incident({ inc, health, onPick }) {
   const open = !inc.resolved_at, waiting = inc.state === "waiting_owner";
   const tone = !open ? (inc.state === "fixed" ? [C.green, C.greenBg, "Fixed by the team"] : [C.textSub, C.surface, "Closed"])
     : waiting ? [C.amber, C.amberBg, "Waiting for you"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
+  // The Reviewer blocked the fix and the manager sent it back: the verdict is cleared for the next reading, but what
+  // the Reviewer said stays on the row until a corrected fix is recorded, and the owner should be able to read it.
+  const sentBack = open && !inc.review_verdict && !!inc.review_note && !!inc.fix_url && ["noticed", "assigned", "cause_found"].includes(inc.state);
   const hitIds = open && health ? Object.keys(reach(inc.part, health.graph.users)).filter((id) => health.status[id] && health.status[id].state === "hit") : [];
   const screens = names(hitIds.filter((id) => health.graph.byId[id].col === "screen")), between = names(hitIds.filter((id) => health.graph.byId[id].col !== "screen"));
   const notBack = ((inc.steps || []).filter((x) => x && x.step === "take_back_failed").pop() || {}).note || "";
@@ -102,7 +105,7 @@ function Incident({ inc, health, onPick }) {
         <div style={{ fontSize: 12.5, fontWeight: 700, color: k[0] }}>{s.label}</div>
         <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{s.state === "done" ? clock(s.at) : s.state === "now" ? "Now" : s.state === "wait" ? "Waiting" : "Next"}</div>
       </div>); })}</div>
-    {inc.review_verdict ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
+    {inc.review_verdict || sentBack ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : sentBack ? "sent the fix back to be corrected" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
     <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
       <span style={{ flex: "1 1 320px", fontSize: 12.5, lineHeight: 1.5, color: C.textSub, overflowWrap: "anywhere" }}>
         {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? (inc.state === "noticed" ? "Nothing for you to do. An agent starts on this when its turn comes: one problem at a time per area, and at most 4 fixes a day." : "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.") : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
