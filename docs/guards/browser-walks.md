@@ -1256,6 +1256,20 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     **Cannot see:** a pane that stays mounted while a sub-tab or step swaps its content (`lib/usePaneTop.js`
     covers those; nothing walks them), the page itself on a tab change, or any opening not listed in
     `TOP_PROBES` that carries a focus (a pencil's field, a Help topic).
+  - **It also PRESSES the way out** (owner, 2026-12-26: *"X out button didn't work on edit trip report. Do
+    any other buttons don't work?"*). On screen and tappable is not closing: after the scan, the same ✕ /
+    ← Back is clicked with a real pointer at its centre (`pressDismiss`), and the popup has to answer one
+    of three ways: its layer is gone, another layer opened over it (a *Discard?* sheet), or what it shows
+    changed (a Back inside a stepped flow). Read at 0.7 s and again 2.5 s later, so a close that waits on a
+    save is slow, not dead. A press that changes nothing fails, with any uncaught error the press raised.
+    Both `TOP_PROBES` openings of the log form are pressed too, which is the owner's case: the form's close
+    ran the save, the vouches and two track hand-offs BEFORE `onClose`, with nothing guarding them, so a
+    throw in any one left ✕, the backdrop and Done dead (`commit` in `lib/LogAscent.jsx` now closes in a
+    `finally`). **Cannot see:** a close that fails only with a real account's data (the walk's demo has no
+    tagged partners, photos or tracks; `scripts/oneoff/probe-edit-report-closes.mjs` opens stored reports
+    with a faked network for that), a popup whose only way out is Cancel/Done, any button that is not a way
+    out, and a popup covered by a HIGHER layer that stayed open (the walk opens one overlay at a time).
+    A desktop-only popup (`viewport` on its opener) is not pressed.
   - **What it found before the fix:** 5 popups lost the ✕ with the demo's own content (Menu, Privacy,
     Log a climb at 3,124px of travel, Suggest a fix at 3,634px, the trip report), the sign-in sheet's ✕
     sat UNDER the app header, Settings › Your data's Back sat under a range-slider thumb (z 4 over a

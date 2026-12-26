@@ -1,0 +1,149 @@
+{
+ "ut_idiodyssey": {
+  "area": "ut_temple_of_sinawava",
+  "set": {
+   "rappels": "None. Walk down the Angels Landing trail.",
+   "descent_text": "From the top, walk down by way of the Angels Landing trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107359399"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107359399": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_idiodyssey.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table.",
+   "pitch_count_found": 0,
+   "unsure": "The text only says to descend the trail, spelled Angles Landing; read here as a walk-down on the Angels Landing trail."
+  }
+ },
+ "ca_magic_mountain_marble_majesty": {
+  "area": "ca_boyden_cave_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112934802"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112934802": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_magic_mountain_marble_majesty.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table. Review: two-rope sentence kept; the text says two 60 m ropes to rappel and that a single 70 m does not cover every pitch.",
+   "pitch_count_found": 0,
+   "unsure": "The gear list calls for two 60 m ropes to rappel and says a single 70 m handles many but not all of the pitches."
+  }
+ },
+ "ca_random_blessings": {
+  "area": "ca_4_slab_happy_pinnacle",
+  "set": {
+   "descent_text": "Come down by way of the ledges on the east side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110245159"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110245159": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_random_blessings.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table.",
+   "pitch_count_found": 0,
+   "unsure": "The text gives only a short instruction to descend the east ledges, so no rappels line was written."
+  }
+ },
+ "nv_the_golden_gecko": {
+  "area": "nv_gecko_wall_2",
+  "set": {
+   "rappels": "None. Walk south from the top, then hike and scramble down to the drainage.",
+   "descent_text": "From the top, head south for a few hundred feet. Easy hiking and scrambling then lead down and rightward into the drainage."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113383199"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113383199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_golden_gecko.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table. Review: distance restored to the stated 'a few hundred feet'.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_el_centro": {
+  "area": "ca_rock_ii_north_face",
+  "set": {
+   "rappels": "None. Scramble down the ridge to the left back to Middle Saddle.",
+   "descent_text": "From the ridge, scramble down it to the left, which returns you to Middle Saddle."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107330201"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107330201": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_el_centro.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table.",
+   "pitch_count_found": 0
+  }
+ },
+ "ca_prow_of_cobra": {
+  "area": "ca_cobra_turret",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107029694"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107029694": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_prow_of_cobra.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table. No descent_text since the rappels need two ropes.",
+   "pitch_count_found": 0,
+   "unsure": "The text says two 60 m ropes are needed but also passes on a rumor that a 70 m works with exposed downclimbing."
+  }
+ },
+ "nv_stout_hearted_men": {
+  "area": "nv_slippery_peak_slippery_peak_apron",
+  "set": {
+   "rappels": "None. Hike off over the ridge to a 3rd class descent, or follow the Crow's Nest Ledge west back to the approach canyon.",
+   "descent_text": "From the top, hike left along the grey limestone contact, gain the ridge heading east and cross the summits of Indecision Peak to a 3rd class way down to the desert. A tamer option is to leave from Crow's Nest Ledge, going right (west) back into the approach canyon."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106395616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106395616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_stout_hearted_men.txt"
+   },
+   "changed": "Descent line only; the text does not divide the climbing into pitches clearly enough for a table. Review: the alternative is called tamer rather than easier.",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "nm_secret_passage": "no per-pitch text",
+  "ut_the_futura": "no per-pitch text",
+  "nm_moby_dike": "no per-pitch text",
+  "ca_greasy_but_groovy": "no per-pitch text",
+  "ca_under_the_knife": "no per-pitch text",
+  "ut_direct_south_face_airavata": "no per-pitch text",
+  "ca_the_odyssey": "no per-pitch text",
+  "ut_the_wrath_of_rhan": "no per-pitch text",
+  "ca_runaway_train": "no per-pitch text",
+  "ca_two_hoofers": "no per-pitch text",
+  "ut_farmer_brown": "no per-pitch text",
+  "ca_50_lbs_of_crack": "no per-pitch text; the two-rope rappel given is the approach to the route, not the descent",
+  "ut_moon_patrol": "no per-pitch table; descent is only a pointer to another route",
+  "ut_the_force_boyle": "pitches 5 and 6 not yet freed; only pitch 1 described",
+  "ca_some_restrictions_apply": "no clear pitch division; descent relies on another route's rappels and rope reach is unsure",
+  "co_mixed_vegetables": "only grades, gear and bolt counts per pitch; no descent given",
+  "ca_arc_de_triomphe": "no per-pitch text; descent has two 100 ft rappels with no rope length named, so no descent lines",
+  "ca_north_face_pohono_pinnacle": "no per-pitch text; rappel drops unstated and a 70 m rope only recommended, so no descent lines"
+ }
+}

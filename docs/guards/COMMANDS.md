@@ -85,7 +85,7 @@ npm run check:message-delivery # a message from a SECOND real account arrives, a
 npm run check:block-guarantees # blocked: cannot read, message or crew-invite you (2 real accounts; hand-run)
 npm run check:new-climber-journey # a new climber onboards, opens a crew, removes a friend — did any of it reach the DB? (hand-run)
 npm run check:overlay-scroll # no overlay pane may chain its scroll to the page behind
-npm run check:pinned-dismiss # a popup's ✕ / ← Back stays on screen, and tappable, scrolled to the end; and a popup OPENS at its top unless it edits one field
+npm run check:pinned-dismiss # a popup's ✕ / ← Back stays on screen, and tappable, scrolled to the end, and DOES something when pressed; and a popup OPENS at its top unless it edits one field
 npm run check:overlay-fullscreen # on a phone every popup COVERS the screen as a page; the app behind never shows through
 npm run check:a11y-badges # no control announces two fragments welded into one token
 npm run check:selected-state # a control that LOOKS selected must SAY it is selected
@@ -150,6 +150,7 @@ npm run check:notifications-steady # the notification list does not come and go 
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
+npm run check:skill-guides # every profile skill opens a card, and each card is whole: what, when, 3-5 points, keeping it current, with a new partner, 2-3 links, a course kind (in build; `-- --live` also fetches every link)
 
 # ── The route page — notes: docs/guards/route-page.md ──
 npm run check:bare # renders a route with NO enrichment — the shape 99.5% of them have

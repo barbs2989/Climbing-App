@@ -1,0 +1,396 @@
+{
+  "vt_the_browl": {
+    "area": "vt_a_left_end",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start at the foot of the ramp that rises leftward and follow its low-angle hand crack up to the big ledge on the left, where you can belay. Long runners are useful on this route."
+      },
+      {
+        "pitch": "2",
+        "notes": "From the ledge, head up and right in the corner, then work back left up an easy ramp, with protection set somewhat to the right. Finish in the trees, or at a newer bolted belay out to the left."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111730367"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111730367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_the_browl.txt"
+      },
+      "changed": "Two-lead table; no descent line since a 60 m rope only barely reaches.",
+      "pitch_count_found": 2,
+      "unsure": "The text allows carrying on past the ledge without belaying."
+    }
+  },
+  "vt_the_old_route": {
+    "area": "vt_practice_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 38,
+        "anchor": "gear anchor",
+        "notes": "Begin at a short flake that faces left, at the far right side of the practice slab, and follow the line of least resistance to a belay on gear. There is no protection until the slab lays back."
+      },
+      {
+        "pitch": "2",
+        "notes": "A second, short lead continues to the trees or to easy ground."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/120673714"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120673714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_the_old_route.txt"
+      },
+      "changed": "Two-lead table from the gear anchor; no grades stated per pitch.",
+      "pitch_count_found": 2
+    }
+  },
+  "wv_expletive_deleted": {
+    "area": "wv_lower_broadway",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 26,
+        "notes": "From the mound of debris at the foot of the Upper Broadway chimney, follow the crack to a ledge. Head up and left to meet Old Ladies close to the left side of the Cockscomb, then traverse right to a belay under the Discontent crack."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 27,
+        "notes": "Go a short way up the Discontent crack until you can step right into a small orange crack. Follow that flake and crack up and rightward, then finish over easy rock to the top. Mostly medium and medium-large chocks protect the route."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110727424"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110727424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_expletive_deleted.txt"
+      },
+      "changed": "Both pitches written; no descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_beefeater": {
+    "area": "wy_holdout",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "notes": "On the right side of the northwest face, use face holds to reach a right-facing dihedral closed by a big roof. Hand jam under the roof, rightward and around the corner, where the low feet may make it harder for tall climbers, then come back left above the roof to a roomy ledge."
+      },
+      {
+        "pitch": "2",
+        "anchor": "bolted rappel anchor",
+        "notes": "Follow the hand crack through a few kinks until it straightens, steepens and narrows from hands to loose fingers. Bring doubles in the small to mid hand sizes; there is a bolted rappel anchor at the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105752245"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752245": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_beefeater.txt"
+      },
+      "changed": "Approach pitch and crack pitch written; anchor at top gives no rope reach so no descent line.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_celine_s_cat": {
+    "area": "wy_aspen_grade_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8",
+        "anchor": "ring anchors",
+        "notes": "A handful of 5.8 moves off the ground give way to easier climbing on pockets up to the first ring anchor."
+      },
+      {
+        "pitch": "2",
+        "anchor": "ring anchors",
+        "crux": true,
+        "notes": "The crux pitch: pocket climbing that grows steadily harder up to a steep wave near the top, where the pockets are shallow. It finishes at a ring anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/116520629"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/116520629": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_celine_s_cat.txt"
+      },
+      "changed": "Both pitches written; descent_text from the stated 60 m rope. No rappels line since the text does not say rappel or lower. Review: removed descent line: stored length 30 m on a 60 m rope with no rappel count or stations.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_ego_tripper": {
+    "area": "wy_grade_ii_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "In the big corner system left of the blank wall, climb a short bolted face into an easy crack that gains a ledge. Pass through the limestone band just to the right of two large bushes and go up a right-facing corner to a belay on a ledge covered in blocks."
+      },
+      {
+        "pitch": "2",
+        "notes": "Easier cracks and ledges lead on to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107761881"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107761881": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_ego_tripper.txt"
+      },
+      "changed": "Two leads split at the block-covered ledge, the only named belay.",
+      "pitch_count_found": 2,
+      "unsure": "The first ledge could also be used as a belay; only the block-covered ledge is called one."
+    }
+  },
+  "wy_estro_analysis": {
+    "area": "wy_jack_squirrel_peak_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Scramble up thin, hollow-sounding but apparently solid flakes to the splitter, which is mostly finger size. At the overhang move left and muscle up a sharply angled flake that faces left, reaching gentler ground and further flakes. A small ledge at roughly 120 ft makes a belay, though you can stop elsewhere."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.5",
+        "notes": "Continue up left-facing flakes to the large ledge, a lead of perhaps 80 ft."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121303564"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121303564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_estro_analysis.txt"
+      },
+      "changed": "Both leads written; approximate lengths kept in notes. Descent left out as the text is unsure of it.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_hooker": {
+    "area": "wy_valley_massif",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "crux": true,
+        "notes": "Scramble to the foot of the large left-facing dihedral and climb the thin seam, the crux, which opens up after about 25 to 30 ft. Exit left beneath the roof on an easy but exposed-feeling traverse and belay on a small ledge around the corner. RPs and small cams give adequate protection on the hard section."
+      },
+      {
+        "pitch": "2",
+        "notes": "Easy ground continues from the ledge to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105752302"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752302": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_hooker.txt"
+      },
+      "changed": "Two leads written; optional sling rappel has no rope reach. Review: removed the sling rappel option from the pitch 2 note.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_horn_s_mother": {
+    "area": "wy_coke_bottle",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "fixed belay",
+        "crux": true,
+        "notes": "The line is the overhanging, slanted crack of off-fist width just right of Edward's Crack. The crux comes 10 to 15 ft up, pulling over a small roof a few moves above a 3 to 4 inch cam, and a fixed belay sits 25 to 30 ft off the ground."
+      },
+      {
+        "pitch": "2",
+        "anchor": "fixed anchors",
+        "notes": "Strenuous wide climbing: two #4 Camalots can be walked up for about 40 ft, with the odd rest. The crack then gradually narrows to about 2 inches at the top, where there are fixed anchors."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105751084"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105751084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_horn_s_mother.txt"
+      },
+      "changed": "Two leads split at the fixed belay; rappels and descent_text from the stated rope lengths. Review: removed the 50 m two-rappel option, its second station is not stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_la_nave_de_los_locos": {
+    "area": "wy_boat_rock",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "notes": "Begin on the southwest face, some 15 yards in from its left edge. Climb a hand crack that opens into an offwidth slot and belay on a big shelf roughly 50 ft up."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go through the chimney and then tackle the offwidth that rises above on the right. A Vedauwoo rack up to a #5 Camalot is advised."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106110225"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106110225": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_la_nave_de_los_locos.txt"
+      },
+      "changed": "Both leads written; approximate belay height kept in notes. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_ladder": {
+    "area": "wy_valley_massif",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.4",
+        "lengthM": 61,
+        "notes": "Follow the leftmost crack on the slab at the southwest corner of the massif, easy climbing to a belay ledge under a headwall."
+      },
+      {
+        "pitch": "2",
+        "notes": "A short lead: stem and jam up the steep little corner, then turn sharply right along a ramp to a ledge strewn with boulders. Bring cams up to #3.5 Camalot."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105762615"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105762615": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_ladder.txt"
+      },
+      "changed": "Two leads written. No descent line: the lower rappel has no stated length or rope.",
+      "pitch_count_found": 2,
+      "unsure": "The stated 200 ft first lead is longer than many single ropes and may be approximate."
+    }
+  },
+  "wy_new_pony": {
+    "area": "wy_aspen_grade_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "ring anchors",
+        "crux": true,
+        "notes": "Strenuous climbing on good pockets leads to the crux at the second bolt, a dynamic move leaning off an undercling to a good pocket up and left. Keep going up and slightly back right to the first ring anchor; expect a pump."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10b",
+        "anchor": "ring anchors",
+        "notes": "An optional continuation shared with Ice Cream for Crow: an easy slab with a 5.10b finish, ending at the top ring anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/116520648"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/116520648": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_new_pony.txt"
+      },
+      "changed": "Both leads written; descent_text from the stated 60 m rope. Review: removed descent line: stored length 30 m on a 60 m rope with no rappel count or stations.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_pooh_corner": {
+    "area": "wy_reynolds_hill",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "anchor": "2 bolts",
+        "notes": "A short, sustained hand crack in a clean right-facing dihedral goes to a two-bolt anchor. You can rappel about 60 ft from here and stop, or continue."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10b",
+        "notes": "Carry on up the flaring offwidth slot above the anchor, bringing gear larger than hand size."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105755986"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105755986": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_pooh_corner.txt"
+      },
+      "changed": "Both pitches written; the rappel from the first anchor is a bail option, so no descent line.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_screw": {
+    "area": "wy_valley_massif",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "On the northwest face, in the second large crack system right of the big roof, start up a blocky crack to a chimney about 30 ft up. Once above it, keep to the right and take a crack of hand size up to a big belay ledge."
+      },
+      {
+        "pitch": "2",
+        "notes": "The first 15 ft off the ledge is offwidth, where a #4 Camalot is useful. Cross the almost level section and finish up an excellent hand crack."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "Walk off to the left from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105751207"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105751207": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_screw.txt"
+      },
+      "changed": "Both leads written; descent_text is the walk-off. No rappels line: rings near the top of pitch 1 are an alternative. Review: removed the second-hand rappel ring remark from pitch 1.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "vt_in_the_pines": "belay points are not clear enough to assign pitches",
+    "wy_afghan_hound": "no per-pitch text",
+    "wy_ancient_graffiti": "no per-pitch text",
+    "wy_approach_4_0": "no belays stated, cannot tell where each lead ends",
+    "wy_late_sleeper_late_show": "only one unnumbered pitch described; unclear which it is",
+    "wy_new_wave": "described as one pitch with no split point",
+    "wy_pretty_girls_with_long_knives": "no per-pitch text",
+    "wv_ritz_cracker": "belay on the ledge is optional; the climb reads as a single lead",
+    "wv_southern_exposure": "second pitch is only a pointer to another route",
+    "wv_worrell_s_thicket": "the two pitches are not described separately and no split point is given",
+    "wy_ice_box": "belay after the groove is optional; reads as a single lead"
+  }
+}

@@ -30,3 +30,11 @@ More, added after b796:
   longer and the text does not give the number of rappels and their stations.
 - A rappel line that covers only part of the way down from the top of the route comes out.
 - "Should reach" is a hedge: the line comes out.
+
+## More, added after b836 (thin texts)
+
+- A table stays only if the text describes each pitch and its pitch count matches the stored count. When the count differs, or the page reads as a single lead or as a joke, or relays its description from another site or a book, the table and that route's rappels and descent lines all come out.
+- "Rappel the route" on one rope with no number of rappels and no stations comes out.
+- A two-rope sentence needs the text to say two ropes or give a rappel drop over 35 m. A long pitch is not a rappel drop.
+- "None." is for a plain walk-off or an easy scramble. A descent with 5th class downclimbing keeps its descent note and gets no "None." line.
+- No guessed times or distances in any line.

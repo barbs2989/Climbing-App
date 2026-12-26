@@ -1,0 +1,233 @@
+{
+ "ky_caterpillar_crack": {
+  "area": "ky_lower_small_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up the plain crack with pods in the right-facing dihedral, placing mid-size gear. It leads to a sandy, loose and insecure ledge; belay from an anchor built at the small roof."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move right across the ledge, then follow Double Caves Crack up through a chimney to the top. Gear up to a #4 or #5 is wanted for this lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107574176"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107574176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_caterpillar_crack.txt"
+   },
+   "changed": "Two-pitch table. No descent line: the rappel has no rope length or height.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is described only as a ledge traverse into Double Caves Crack and its chimney."
+  }
+ },
+ "wv_agony": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Face climbing leads to the crack line, which goes through an overhang and into a chimney, where a belay can be taken. Take a standard rack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the easier chimney to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105910403"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105910403": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_agony.txt"
+   },
+   "changed": "Two-pitch table from the usual split. No descent given.",
+   "pitch_count_found": 2,
+   "unsure": "The text says the climb is best run as one long rope-stretching lead, with the belay in the chimney optional."
+  }
+ },
+ "ca_unh_huh": {
+  "area": "ca_west_face_15",
+  "set": {
+   "descent_text": "One last easy scrambling pitch reaches the descent slopes. Head down and to the right across them to leave the dome."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110779036"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110779036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_unh_huh.txt"
+   },
+   "changed": "Descent only. No table: the first two pitches are barely described. Review: removed the None line; the text says to head down off the dome but never says outright that this is a walk or downclimb. Descent text kept.",
+   "pitch_count_found": 6,
+   "unsure": "The walk-off is given as heading down slopes, with no rappel mentioned."
+  }
+ },
+ "co_better_than_love_2": {
+  "area": "co_ridge_1_aka_stairway_to_heaven",
+  "set": {
+   "rappels": "None. From the ridge, climb down the east side.",
+   "descent_text": "On gaining the ridge, either downclimb its east side or keep going to the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105756523"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756523": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_better_than_love_2.txt"
+   },
+   "changed": "Descent only. No table: no place to split the pitches is given.",
+   "pitch_count_found": 0,
+   "unsure": "No way down from the top itself is given if the party carries on past the ridge."
+  }
+ },
+ "co_northwest_corner_3": {
+  "area": "co_cob_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "From the top of a huge boulder, start in a crack right of the big right-facing dihedral and follow a right-facing system, not the large one 15 ft to the left. Where it fades, climb the face through the crux to a small ledge, then traverse right of the arete and belay on a small pillar."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go straight up to an overhang and pull the awkward roof using a hidden but excellent jug that is a long reach. Easier ground leads to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748145"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748145": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_northwest_corner_3.txt"
+   },
+   "changed": "Two-pitch table. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_tree_crack_3": {
+  "area": "co_christmas_crag_2",
+  "set": {
+   "rappels": "None. Traverse right below the roof to large boulders and downclimb on the far side of the gully.",
+   "descent_text": "From the roof, traverse right to a group of large boulders and climb down them on the far side of the gully."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105758050"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105758050": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_tree_crack_3.txt"
+   },
+   "changed": "Two-pitch table split at the tree, and the downclimb descent. Review: removed the table; the belay at the tree is only an option and no other belay is stated. Descent lines kept.",
+   "pitch_count_found": 2,
+   "unsure": "The belay at the tree is offered as an option that may make things easier, not a required stance."
+  }
+ },
+ "co_weenie_roast": {
+  "area": "co_lost_angel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "notes": "Follow the right-facing dihedral right of Disneyland through a couple of steeper sections to a belay at 90 ft. Bring wires, Aliens and Camalots from #1 to #4 for the route."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Carry on up until the line offers a choice: right is easier, while left is steeper and is the crux, with good jams. Facing right works best, and the climbing is somewhat scratchy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105867957"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105867957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_weenie_roast.txt"
+   },
+   "changed": "Two-pitch table split at the 90 ft belay. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "id_no_parking": {
+  "area": "id_parking_lot_rock_west",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short, easy lead of about 5.2 to 5.4 scrambles up to a roomy ledge under the left-facing corner."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Lieback and stem up the overhanging corner, the crux. A #4 micro nut protects the liebacking, so set a good directional to keep the gear from unzipping. A blue Alien goes in where the overhang ends, before moving up onto gentler climbing."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105980265"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105980265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_no_parking.txt"
+   },
+   "changed": "Two-pitch table: the short approach lead and the corner. Stored rappels left alone. Review: dropped the ballnut remark (the text places it at the start of the climb, not clearly this lead) and the all-caps brand.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_la_bella_vista": {
+  "area": "wv_south_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 23,
+    "notes": "Begin at the outside corner where the Skyline Buttress meets the East Face. Climb the corner directly, getting through an overhang, and belay on the ledge of the Skyline Traverse. A standard rack serves here."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 26,
+    "notes": "Head straight up the overhanging arete and get past the last overhang on the left. Thin nuts are useful, and a #1 cam should be saved for the finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110598616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110598616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_la_bella_vista.txt"
+   },
+   "changed": "Two-pitch table. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ky_harvey": "little beyond bolt counts; the second length is an optional extension",
+  "co_sex_dwarf": "no per-pitch text",
+  "co_dark_obsession": "no belays given; ridge finish only points at another route",
+  "ca_brits_in_drag": "no per-pitch text",
+  "ca_quien_sabe": "no per-pitch text; rappel has no rope length or height",
+  "ca_secret_storm": "unclear whether the roped approach scramble is a pitch; no descent given",
+  "ca_the_scenic_route": "no per-pitch text; text describes a single length to one anchor",
+  "co_leonine": "no per-pitch text; rappel has no rope reach",
+  "co_north_face_left": "no fixed belay between the pitches",
+  "co_sweet_and_innocent": "no clear split between pitches; rappel mentioned is a two-rope retreat",
+  "nc_hone_ranger": "no per-pitch text; descent needs two ropes and rappels already stored",
+  "wy_max_factor": "one length described; lower-off has no stated height",
+  "nc_a_second_way_variation_finish_to_seconds": "only pitches 5 to 7 described, first four belong to Seconds",
+  "co_violator": "bolted first pitch, bolt counts and anchors are relayed from another climber; no descent given",
+  "ca_fifty_meter_must": "second pitch not described; rappel only points at another route and names no starting anchor"
+ }
+}
