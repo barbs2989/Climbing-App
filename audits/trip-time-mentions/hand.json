@@ -1,0 +1,33 @@
+{
+ "wa_mount_rainier_willis_wall": {
+  "drop": "No time for this route was found; the proposed descent was borrowed from the park's brief for a neighbouring route, and the stored 4 hr is the exit day of the plan, not summit to car. Left as stored."
+ },
+ "wa_mount_rainier_curtis_ridge": {
+  "drop": "No time for this route was found; the proposed descent was borrowed from a neighbouring route's brief. Left as stored."
+ },
+ "wa_south_ridge": {
+  "drop": "Only the two-day walk to the high camp (about 13 hr) was found, no summit or descent time; a lone approach beside a modelled climb and descent would not add up. Left as is."
+ },
+ "wa_earl_peak_standup_creek_route": {
+  "set_timing": {
+   "approachTimeHrs": 4.5,
+   "descentTimeHrs": 3.5,
+   "totalHrs": 8
+  }
+ },
+ "wa_the_monk_west_cracks_left_crack": {
+  "drop": "The two timed walk-ins differ by more than a third and the climb time was partly estimated. The stored 0.5 hr (camp to the base) is left, and the page now prints it as published."
+ },
+ "wa_the_monk_west_cracks_right_crack": {
+  "drop": "The two timed walk-ins differ by more than a third and the climb time was partly estimated. The stored 0.5 hr (camp to the base) is left, and the page now prints it as published."
+ },
+ "wa_north_face_left_buttress": {
+  "text_edits": [
+   {
+    "col": "itinerary",
+    "find": "Day trip",
+    "replace": "Multi-day trip"
+   }
+  ]
+ }
+}
