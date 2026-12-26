@@ -142,11 +142,11 @@ const renest = () => page.evaluate(look => {
     const r = el.getBoundingClientRect(); if (r.width < 200 || r.height < 40) return false; const cs = getComputedStyle(el);
     if (cs.position === "fixed" || cs.position === "sticky") return false; if (parseFloat(cs.borderTopLeftRadius) < 6) return false;
     const edged = ["Top", "Left", "Right", "Bottom"].every(k => parseFloat(cs["border" + k + "Width"]) >= 1 && !clear(cs["border" + k + "Color"]));
-    return edged || !clear(cs.backgroundColor); };
+    return edged || !clear(cs.backgroundColor) || cs.backgroundImage !== "none"; };
   const boxes = [...document.querySelectorAll("div,section,article,li")].filter(isBox);
   const inner = boxes.filter(b => boxes.some(o => o !== b && o.contains(b)));
   const outer = boxes.filter(b => !inner.includes(b) && boxes.some(i => i !== b && b.contains(i)));
-  if (look === "na") inner.forEach(b => set(b, { background: "none", border: "none", "border-radius": "0", "padding-left": "0", "padding-right": "0", "box-shadow": "none" }));
+  if (look === "na") inner.forEach(b => set(b, { background: "none", "background-image": "none", border: "none", "border-radius": "0", "padding-left": "0", "padding-right": "0", "box-shadow": "none" }));
   else outer.forEach(b => set(b, { background: "none", border: "none", "border-bottom": "1px solid #433e37", "border-radius": "0", "padding-left": "0", "padding-right": "0", "box-shadow": "none" }));
 }, LOOK);
 const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } if (LOOK === "da" || LOOK === "db") { await reon(); await page.waitForTimeout(300); } if (LOOK === "ha" || LOOK === "hb") { await rehead(); await page.waitForTimeout(300); } if (LOOK === "ra" || LOOK === "rb") { await rerail(); await page.waitForTimeout(300); } if (LOOK === "na" || LOOK === "nb") { await renest(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
