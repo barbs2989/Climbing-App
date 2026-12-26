@@ -438,12 +438,15 @@ function launch(role, inc, extra, o = {}) {
 }
 // THIS MAC IS SMALL (8 GB) and other sessions share it. An agent is not started while memory is short: the problem
 // waits one pass, which costs five minutes; a session started into a swapping box costs every session an hour.
-function boxOk() {
+function boxOk(role) {
   let freePct = 100;
   try { freePct = +execFileSync("memory_pressure", ["-Q"], { encoding: "utf8", timeout: 15000 }).match(/free percentage: (\d+)/)[1]; } catch { /* not a Mac, or the tool is missing: proceed */ }
   const perCore = os.loadavg()[1] / Math.max(1, os.cpus().length);
-  const ok = freePct >= CFG.minFreeMemPct && perCore < CFG.loadPerCoreMax;
-  return { ok, why: "memory free " + freePct + "% (needs " + CFG.minFreeMemPct + "%), 5-minute load " + perCore.toFixed(1) + " per core (limit " + CFG.loadPerCoreMax + ")" };
+  // Memory is the limit for everyone. The load limit is for an agent that will BUILD (a specialist runs the whole
+  // build before it pushes); the Reviewer reads a pull request and adds almost nothing to a busy processor, and a
+  // written fix waiting an hour for a quiet moment to be READ helps nobody.
+  const ok = freePct >= CFG.minFreeMemPct && (role === "reviewer" || perCore < CFG.loadPerCoreMax);
+  return { ok, why: "memory free " + freePct + "% (needs " + CFG.minFreeMemPct + "%)" + (role === "reviewer" ? "" : ", 5-minute load " + perCore.toFixed(1) + " per core (limit " + CFG.loadPerCoreMax + ")") };
 }
 const minutesIn = (inc) => (now() - Date.parse(inc.updated_at)) / 60000;
 // Every ask is a NEW ask: an approval given earlier (to start, or for an older version of the fix) does not carry over.
@@ -485,7 +488,7 @@ async function advance(inc, paused, open) {
   // passes close together, can never start two agents on one problem. If the session does not start, it is given back.
   const claimAndLaunch = async (role, claim, step, note, extra, o) => {
     if (NO_AGENTS) return log("  would start the", ROLE[role], "on", inc.title);
-    const box = boxOk();
+    const box = boxOk(role);
     if (!box.ok) return log("  this Mac is too busy to start the", ROLE[role], "now (" + box.why + "); it is tried again next run:", inc.title);
     const before = { state: inc.state, attempts: inc.attempts || 0, evidence: inc.evidence || {} };
     await patchIncident(inc, claim, step, note);
