@@ -26,6 +26,8 @@ const DROP = [
   ["nh_007", "approach", "the rappel-in is one reading of one page"],
   ["nh_007", "descent_text", "rests on the same reading"],
   ["nh_mount_flume_flume_slide_trail", "season", "a thin page covering under a year"],
+  ["me_mount_redington_logging_road_route", "dist_km", "approximate segments from one old log"],
+  ["ut_egg_drop_soup", "descent_text", "inferred from a neighbouring route's note"],
   ["wy_east_ridge_9", "gain_ft", "a sum of two legs from one trip, and the distance beside it runs short of another page"],
   ["wy_east_ridge_9", "dist_km", "half a round trip that another page contradicts"],
   ["co_south_face", "gain_ft", "three reports give three figures"],
