@@ -46,6 +46,7 @@ const MUST = ["createCrew", "dbAddCrewMember", "removeCrewMember", "updateCrewMe
 const EDIT_SAYS = { "Saving your profile…": "nothing says the profile is saving", "Profile saved": "a profile that saved says nothing", "Profile updated on this device — sign in to keep it": "a signed-out edit does not say it stays on this device" };
 let saveEditSeen = 0;
 const BY_HAND_MAX = 17;
+const APP_HOOKS = ["lib/useOfflineStates.js"];
 const src = fs.readFileSync("ClimbMatch.jsx", "utf8");
 const seen = new Map(MUST.map((n) => [n, 0]));
 const byHand = [];
@@ -73,6 +74,18 @@ traverse(parse(src, { sourceType: "module", plugins: ["jsx"] }), {
     }
   },
 });
+// State and handlers that left App for a hook of their own are still App's writes: count their hand-written failure
+// messages too (the two state-download toasts moved to lib/useOfflineStates.js on 2026-12-26 and the count fell to 15
+// with nothing fixed).
+for (const f of APP_HOOKS) {
+  const t = fs.readFileSync(f, "utf8");
+  traverse(parse(t, { sourceType: "module", plugins: ["jsx"] }), { CallExpression(p) {
+    const c = p.node.callee;
+    if (c.type !== "MemberExpression" || (c.property.name !== "catch" && c.property.name !== "then")) return;
+    const h = p.node.arguments[c.property.name === "catch" ? 0 : 1];
+    if (h && /showToast\(/.test(t.slice(h.start, h.end))) byHand.push(f + ":" + p.node.loc.start.line);
+  } });
+}
 for (const [n, k] of seen) if (!k) fail(n + "() is not called in ClimbMatch.jsx any more: take it off MUST, or follow it to where it went");
 if (byHand.length > BY_HAND_MAX) fail(byHand.length + " failure messages are written by hand in ClimbMatch.jsx (at most " + BY_HAND_MAX + "). Use save({ send, undo, couldnt }) from lib/save.js. Lines: " + byHand.join(", "));
 if (saveEditSeen !== 1) fail("found " + saveEditSeen + " saveEdit in ClimbMatch.jsx, expected 1: if it moved, follow it");
