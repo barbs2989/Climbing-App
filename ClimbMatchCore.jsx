@@ -2827,6 +2827,9 @@ function useBadges(logs,routeById){
   const listOn=L=>{const ds=L.quiver?allDiscs.map(dc=>discs[dc]):L.routes.map(o=>{const m=firstBy((l,r)=>!!r&&(L.doneBy?topped(l,r)&&peakClimbed(o,[r]):done(l)&&l.routeId===o.id),()=>"x");return "x" in m?m.x:null;});return ds.length&&ds.every(Boolean)?ds.slice().sort()[ds.length-1]:null;};
   lists.forEach(L=>{const p=listProgress(L);if(!p.t)return;
     badges.push({key:"done_"+L.key,fam:"list_"+L.key,list:true,icon:L.icon||"target",col:L.col,label:L.label+" finisher",desc:"Climb every one of "+L.label+" — all "+p.t,cur:p.d,tgt:p.t,got:p.cpl,on:p.cpl?listOn(L):null,started:p.d>0});});
+  /* THE CLIMB THAT EARNED IT, for the back of a badge in the trophy case (TrophyLedge). Every badge is dated by a log's day, so when that day's logs name exactly ONE climb, that climb's log earned it. Two climbs that day and we cannot say which, so nothing is claimed. */
+  const byDay={};logs.forEach(l=>{if(!l)return;const d=_logDay(l);if(!d)return;(byDay[d]||(byDay[d]={}))[String(l.routeId)]=1;});
+  badges.forEach(b=>{if(!b.got||!b.on)return;const ids=Object.keys(byDay[b.on]||{});if(ids.length!==1)return;const r=rOf(ids[0])||rOf(Number(ids[0]));if(r&&r.name)b.climb=r.name;});
   return badges;
 }
 /* A profile's trophy case: earned badges only, the highest tier of each count, newest first (an undated one last). */

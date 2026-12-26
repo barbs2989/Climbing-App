@@ -10,6 +10,7 @@ import { isCompletedTick } from "../../lib/ticks.js";
 import { clickable } from "../../lib/clickable";
 import ActionIcon from "./ActionIcon.tsx";
 import BadgeGrid, { type Badge } from "./BadgeGrid.tsx";
+import TrophyLedge from "./TrophyLedge.tsx";
 import Chevron from "./Chevron.tsx";
 import DiscIcon from "./DiscIcon.tsx";
 import YearChallenges from "./YearChallenges.tsx";
@@ -154,5 +155,5 @@ export default function Challenges({hideBadges,titled,logs,condReports,onOpen,wh
              exclusion in LDESC instead. */}
           {extra>0?<div style={{fontSize:12,color:C.textMuted,padding:"8px 8px 4px",lineHeight:1.4}}>{"+ "+extra+" more on the full list — fills in as the catalog grows."}</div>:null}</div>}</ListPage>:null}
       </div>;})}</div></div>:null)}</div></PopupFrame>,document.body):null}
-    {hideBadges||!badges.length?null:<><div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,fontWeight:600,color:C.text,textTransform:"uppercase",letterSpacing:0.7,margin:"20px 2px 16px"}}>{"Badges"+(mine?" · "+badges.filter(b=>b.got).length+" earned":"")}</div>{earned.length?<BadgeGrid badges={earned}/>:null}{badges.some(b=>!b.got)?<><button onClick={()=>setShowLocked(!showLocked)} aria-expanded={showLocked} style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:44,boxSizing:"border-box",marginTop:12,marginBottom:showLocked?16:0,padding:"8px 0",background:"none",border:"none",borderRadius:0,color:C.textSub,fontSize:13,fontWeight:600,cursor:"pointer",borderBottom:"1px solid "+C.borderLight}}><span>{"Not earned yet · "+badges.filter(b=>!b.got).length}</span><Chevron size={14} color={C.textMuted} open={showLocked}/></button>{showLocked?<BadgeGrid badges={locked}/>:null}</>:null}</>}</div>;
+    {hideBadges||!badges.length?null:<><div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,fontWeight:600,color:C.text,textTransform:"uppercase",letterSpacing:0.7,margin:"20px 2px 16px"}}>{"Badges"+(mine?" · "+badges.filter(b=>b.got).length+" earned":"")}</div>{earned.length?<TrophyLedge badges={earned}/>:null}{badges.some(b=>!b.got)?<><button onClick={()=>setShowLocked(!showLocked)} aria-expanded={showLocked} style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:44,boxSizing:"border-box",marginTop:12,marginBottom:showLocked?16:0,padding:"8px 0",background:"none",border:"none",borderRadius:0,color:C.textSub,fontSize:13,fontWeight:600,cursor:"pointer",borderBottom:"1px solid "+C.borderLight}}><span>{"Not earned yet · "+badges.filter(b=>!b.got).length}</span><Chevron size={14} color={C.textMuted} open={showLocked}/></button>{showLocked?<BadgeGrid badges={locked}/>:null}</>:null}</>}</div>;
 }

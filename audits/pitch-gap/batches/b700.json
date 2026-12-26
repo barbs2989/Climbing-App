@@ -1,0 +1,838 @@
+{
+  "nh_ironing_board": {
+    "area": "nh_south_cliffs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 46,
+        "bolts": 5,
+        "anchor": "large pine tree",
+        "notes": "Reach the starting ledge by scrambling roughly 100 ft along the slab's main toe, on its right flank. Begin at a small tree, clip a bolt from a big stance, and climb the rounded rib, clipping another four, until a horizontal. Step left to belay at a large pine."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.6",
+        "lengthM": 46,
+        "bolts": 5,
+        "anchor": "large pine tree",
+        "notes": "A bolt leads to a ledge for the feet; move rightward across the tree ledge, then pull the overlap. Four bolts lead up the featured slab, angling a little right, to another big pine."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.7",
+        "lengthM": 46,
+        "bolts": 4,
+        "anchor": "small pine tree",
+        "notes": "Step across the gap from the tree onto the smooth slab and pass three bolts, after which a rightward move reaches gear at a stance in a rounded corner that faces right. Climb the small rounded arete to a bolt mid-slab and finish by way of a gear-protecting flake, then easy terrain, to a small summit pine."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111647892"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111647892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_ironing_board.txt"
+      },
+      "changed": "Wrote all three pitches. Text gives no descent.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_kids_with_guns_2": {
+    "area": "nh_captain_the",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 52,
+        "bolts": 2,
+        "anchor": "2 bolts",
+        "notes": "Captain Jameson starts with this same lead. On the slab's left side, pass a large bowl-shaped hole and a bolt; a runout then reaches gear at the overlap. Exit the overlap on its left, continue up past a second bolt and belay at two bolts. Protection is sparse."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 27,
+        "bolts": 2,
+        "anchor": "2 bolts",
+        "notes": "Shift some 30 ft leftward on the ledge with trees to a big rail at head height below visible bolts. Face climbing reaches a jug; pull onto a ledge with a bolt, then make slab moves to a second bolt. Flakes and edges lead to an anchor just above a bush."
+      },
+      {
+        "pitch": "3",
+        "lengthM": 29,
+        "anchor": "2 bolts",
+        "notes": "Step left onto flakes and climb the face to a short headwall with gear cracks. Trend slightly left up the steep, exposed headwall on large holds, and another 15 ft or so of slab ends at the corner belay that Captain Jameson also uses."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107247957"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107247957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_kids_with_guns_2.txt"
+      },
+      "changed": "Wrote all three pitches. No descent line: the text only says two ropes will reach the tree ledge and the pitch 1 anchor. Review: removed per-pitch grades (all repeated the route grade).",
+      "pitch_count_found": 3,
+      "unsure": "Descent uses two ropes per the text, but it does not say outright they are required, so no rappels line was written."
+    }
+  },
+  "nh_kindred_spirits": {
+    "area": "nh_meadow_brook_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10a",
+        "lengthM": 27,
+        "anchor": "small tree, hanging belay",
+        "notes": "Get onto a ledge and a bolted line on smooth rock leads to a good stance. Carry on left past a strip of lichen, and climb directly up on easier ground; the hanging belay is from a little tree off to the left."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10c",
+        "lengthM": 53,
+        "anchor": "large pine tree",
+        "notes": "Traverse right on a ramp, set a small cam, and tackle a steep bolted wall. Fine climbing on solid granite follows the bolts to an overlap with a horizontal crack, then two more bolts over a second steep section of about 5.9. A single 5.7 move leaves the big ledge, followed by a scramble to a large pine."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.6",
+        "lengthM": 34,
+        "anchor": "tree",
+        "notes": "Easy-angled face climbing leads directly to a bolt about 40 ft out. Above, a pocketed, shallow groove finishes the climb at a belay tree."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106815158"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106815158": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_kindred_spirits.txt"
+      },
+      "changed": "Wrote all three pitches, the two-rope sentence, and the hike-off alternative. No rappel table (long drops). Review: removed descent_text; with a two-rope descent only the fixed sentence is kept.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_kinesis": {
+    "area": "nh_diedre_area_the",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10+",
+        "notes": "Start high on Diedre's stepped ledges with a dirty, right-leaning crack, extending the early placements. Follow angling cracks toward the slabby arete, with delicate moves to a welcome bolt and then a mantel. Either stop on the ledge there or push on past a short, steeper 5.8 to 5.9 section to Blueberry Terrace, about 60 m from the ground; watch for rope drag."
+      },
+      {
+        "pitch": "2",
+        "anchor": "rappel anchor",
+        "notes": "Go to the far side of Blueberry Terrace and, to the right of a steep, angled corner, take the angled cracks up a face where a bolt shows clearly at about mid-height. A hard move waits at the bolt, then a crack and a face covered in jugs end at rappel hardware set just beyond the lip."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119785596"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119785596": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_kinesis.txt"
+      },
+      "changed": "Wrote two pitches, taking Blueberry Terrace as the end of pitch 1. Text describes no third pitch. Review: removed pitch 1 length: the 60 m is measured from the ground while the pitch starts atop ledges; kept in notes.",
+      "pitch_count_found": 2,
+      "unsure": "Pitch 1 has an optional intermediate belay, which may be how the stored count of 3 arises.",
+      "other_findings": "Stored pitches 3; text describes two."
+    }
+  },
+  "nh_king_arthur_s_arete": {
+    "area": "nh_table_mountain",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 3,
+        "anchor": "double bolts",
+        "notes": "Grade is about 5.7 to 5.8 minus, over 80 to 90 ft. Climb a series of partial holes to a big one at about 20 ft, where the first bolt is, pass a flake that takes a 0.75 cam and a large hole that takes a number 3, and move up leftward to clip bolt two. The crux is getting past the third bolt, after which you reach a ledge anchor."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 24,
+        "bolts": 5,
+        "anchor": "double bolts",
+        "notes": "Grade is about 5.8 plus to 5.9 minus. Leaving the ledge is intriguing and reaches a thin slab; from the first bolt, traverse delicately left until a big step gains a rounded crack, then pull toward the arete to a stance. Gain the slab on the right and pass the remaining bolts, the hardest part being the last one."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.6",
+        "bolts": 4,
+        "anchor": "double bolts",
+        "notes": "Step left off the belay and go up easy slab past a bolt to an overlap. Climb past a second bolt and head rightward to a little ledge, then step back left at the third bolt for the hardest moves of the pitch. Follow the crest of the arete past one more bolt, roughly 90 ft in all."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113413732"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113413732": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_king_arthur_s_arete.txt"
+      },
+      "changed": "Wrote three pitches, rappel line and descent. Variation start left out; ranged grades and lengths kept in notes. No rappel table.",
+      "pitch_count_found": 3,
+      "unsure": "The text reports that a back-up anchor for the belay and rappel tree was removed (2021 note)."
+    }
+  },
+  "nh_man_o_war": {
+    "area": "nh_7_the_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 21,
+        "anchor": "gear (large cams)",
+        "notes": "Start about 30 ft right of the arching corner of Waiting For Comeau. Head directly up the slabby face, aiming at a cracked block, where large cams make the belay."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9+",
+        "lengthM": 21,
+        "anchor": "bolts",
+        "notes": "The crack trends leftward and dies out on the slab; continue on that line past pockets that suit tricams to Waiting For Comeau's first anchor, which is bolted. This can be linked with pitch 1."
+      },
+      {
+        "pitch": "3",
+        "notes": "Leave the pair of anchor bolts rightward and upward, clipping an aged bolt, then use a scoop to reach a vegetated ledge with trees. Protection is very thin."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106607669"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106607669": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_man_o_war.txt"
+      },
+      "changed": "Wrote three pitches. No descent line: it points at another route and names two ropes. Review: removed pitch 3 anchor; no belay is stated there.",
+      "pitch_count_found": 3,
+      "unsure": "Descent is given as a two-rope rappel of Waiting For Comeau; no rappels line written since the text does not say outright two ropes are required."
+    }
+  },
+  "nh_old_broad_s_birthday_bash": {
+    "area": "nh_11_pine_mountain",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.4",
+        "lengthM": 30,
+        "anchor": "pine tree",
+        "notes": "Climb the pegmatite, bearing left up a left-facing corner that slants the same way, then tackle the headwall, which is the hardest part, to a pine. A short detour leftward avoids the crux; going directly is harder by a grade or two."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.3",
+        "lengthM": 52,
+        "anchor": "small pine tree",
+        "notes": "Head up and slightly right through two enjoyable overlaps of fair size to a small pine."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.2",
+        "lengthM": 55,
+        "anchor": "tree",
+        "notes": "Move left and up across easy slab, and finish along a clean, gently angled arete that ends at a tree."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. Scramble up to the clifftop, then walk out by the Ledge Trail.",
+      "descent_text": "Above the last belay, easy scrambling gains the clifftop, where the Ledge Trail leads back."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112038959"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112038959": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_old_broad_s_birthday_bash.txt"
+      },
+      "changed": "Wrote three pitches and the walk-off.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_one_hit_to_the_body": {
+    "area": "nh_lower_left_wall_ventilator_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9+",
+        "notes": "Climb the small rib to the right of three birches. The climbing is good but takes no protection."
+      },
+      {
+        "pitch": "2",
+        "anchor": "ledge",
+        "notes": "Climb to a bolt, then pocketed rock rightward leads to a hard bulge with bolts, and continue to a good ledge."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.10",
+        "notes": "Intriguing climbing passes a bolt and then a thin crack. The line finishes to the left."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106203357"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106203357": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_one_hit_to_the_body.txt"
+      },
+      "changed": "Wrote three pitches from a short text; pitch 2 has no grade. No descent given. Review: pitch 2 bolt wording matched to the text; 5.9+ on pitch 1 is the text's shorthand.",
+      "pitch_count_found": 3,
+      "unsure": "The account of pitch 3 ends by joining Orc to the left, so the true finish may differ.",
+      "other_findings": "Pitch 1 is described as unprotected (X); it can reportedly be skipped or top-roped."
+    }
+  },
+  "nh_orc": {
+    "area": "nh_lower_left_wall_ventilator_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 15,
+        "anchor": "gear",
+        "notes": "Begin on Pooh's right, below an obvious roof, where a large, grubby corner facing right goes up to a series of ledges. Stop at the second ledge under the roof and belay on gear; linking onward invites rope drag and poor communication."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "lengthM": 18,
+        "anchor": "gear",
+        "notes": "Climb from the ledge into a break in the roofs and pull through it, an awkward crux, to a crack. Lower-angle cracks lead to a roomy ledge, the same gear belay as the second pitch of Pooh."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.8",
+        "lengthM": 21,
+        "anchor": "tree",
+        "notes": "Shared with Pooh. A steep crack leaves the ledge; make an awkward move onto easier-angled ground, and follow a crack through lichen and pine needles to the Upper Refuse trail."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121716982"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121716982": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_orc.txt"
+      },
+      "changed": "Wrote three pitches. Alternate first pitch left out. No descent given.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_owl_s_highway": {
+    "area": "nh_rgc_open_spaces_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "anchor": "bolted",
+        "notes": "From the flat block on the trail, the line is a corner crack that finishes wide, as an offwidth. The offwidth can be avoided by reaching left to a juggy flake and going straight up to a bolted belay. The odd-shaped crack at the start is hard to protect apart from a possible fixed hex, and a wide cam helps near the top."
+      },
+      {
+        "pitch": "2",
+        "anchor": "bolted",
+        "notes": "Go up and a little right from the anchor, then directly up, ignoring the point where another route splits off rightward. A little to the right, some piled blocks sit on a ledge; clamber onto them (spooky) and gain a crack and corner system up to Crack of the World's third anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "Three rappels back down the route with a single 60 m rope.",
+      "descent_text": "Rappel the route from the top in three drops; a single 60 m rope is enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107351329"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107351329": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_owl_s_highway.txt"
+      },
+      "changed": "Wrote pitches 1 and 2; pitch 3 is only a pointer to the last pitch of The Crack of the World, so it was left out. Rappel line and descent written.",
+      "pitch_count_found": 2,
+      "other_findings": "Pitch 3 is the fourth pitch of The Crack of the World."
+    }
+  },
+  "nh_pooh": {
+    "area": "nh_lower_left_wall_ventilator_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7+",
+        "anchor": "gear",
+        "notes": "Begin immediately right of Fun House with a crack that takes hands and fists, gain a ledge and walk right to a large chockstone jammed in the chimney. Hidden holds there unlock the crux of the pitch. Once inside the chimney, a crack leads on to a ledge for the belay."
+      },
+      {
+        "pitch": "2",
+        "anchor": "gear",
+        "notes": "Make bouldery moves off the ledge into a crack that is worse than it looks, then a tenuous mantel onto the Ballroom Ledge. It feels very stiff for the grade, so protect carefully: a fall could hit the ledge below."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.8",
+        "anchor": "trees",
+        "notes": "Step about 10 ft right and climb a somewhat awkward face and crack section that eases with height, then scrambling gains the large ledge with trees."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105963176"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105963176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pooh.txt"
+      },
+      "changed": "Wrote three pitches. Pitch 2 grade omitted (given as a doubled-plus grade). No descent given.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_real_holy_smoke_table_scraps": {
+    "area": "nh_table_mountain",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "2 bolts",
+        "notes": "Grade is about 5.3 to 5.4, over 100 to 110 ft. Climb the steps and holes, which take more gear than it appears from below (small cams help), onto well-featured rock and an anchor 6 to 7 ft above a big flake."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9",
+        "lengthM": 24,
+        "bolts": 2,
+        "anchor": "double bolts",
+        "notes": "Aim directly at the principal overlaps. A bolt protects the first, pass the second with a number 2 cam, and take the third at another bolt to an anchor above a narrow ledge."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.7",
+        "lengthM": 27,
+        "bolts": 1,
+        "anchor": "trees",
+        "notes": "Go up, angling right past a bolt, to the trees."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108342529"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108342529": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_real_holy_smoke_table_scraps.txt"
+      },
+      "changed": "Wrote the Real Holy Smoke / Table Scraps line (matches the 5.9 grade); the easier Real Holy Smoke line and variation left out.",
+      "pitch_count_found": 3,
+      "unsure": "The page describes two lines under this name; the 5.9 one was taken as this route."
+    }
+  },
+  "nh_revelations_2": {
+    "area": "nh_big_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10",
+        "anchor": "shared with Energizer",
+        "notes": "From a bolt about 15 ft up, slab climbing up the centre, past several bolts, reaches a little ledge. Shift rightward, clip, and keep trending that way on flakes until under an overlap, placing gear there with care as some flakes have been loose. Pull over and head back left to the anchor shared with Energizer."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7",
+        "bolts": 2,
+        "notes": "Follow a dike diagonally up and right with two bolts, ending at a belay that a neighbouring line also uses. A newer bolted variation goes straight up instead."
+      },
+      {
+        "pitch": "3",
+        "anchor": "tree",
+        "notes": "Climb above the anchor to a weakness rising rightward and follow it to two old, rusty bolts. Pull an overlap above them and keep going until a tree suitable for rappelling appears."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106499265"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106499265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_revelations_2.txt"
+      },
+      "changed": "Wrote three pitches. No descent line: rappel rope length not stated.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_rock_de_jours": {
+    "area": "nh_main_cliff_2",
+    "set": {
+      "rappels": "None. Walk off; the slab used for descent now carries the ladder trail to Predator.",
+      "descent_text": "Walk off from the top, down the slab that now carries the ladder trail to Predator."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106236801"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106236801": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rock_de_jours.txt"
+      },
+      "changed": "No pitch table: pitch 1 is only the start of Iron Man, and rockfall has changed the route. Walk-off written. Review: reworded descent so it claims nothing beyond the walk-off.",
+      "unsure": "The walk-off account is old and the trail use of that slab has changed since.",
+      "other_findings": "Text warns that large blocks have fallen from the middle of the route and loose rock remains."
+    }
+  },
+  "nh_rumble_in_the_jungle": {
+    "area": "nh_1_the_geriatric_walls",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8",
+        "lengthM": 18,
+        "anchor": "ledge",
+        "notes": "Climb a left-facing corner that has a birch, then stay on the arete until a juniper marks the ledge."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.5",
+        "lengthM": 12,
+        "notes": "Easy cracks give way to dirty low-angle slab, ending below the headwall."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.10a",
+        "lengthM": 18,
+        "bolts": 4,
+        "anchor": "2 bolts",
+        "notes": "Begin on a rock pillar at the left end of the ledge and climb past four bolts to the anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117972436"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117972436": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rumble_in_the_jungle.txt"
+      },
+      "changed": "Wrote three pitches. No descent given.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_soul_survivor": {
+    "area": "nh_3_dedication_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 21,
+        "anchor": "tree ledge",
+        "notes": "Start in the big right-facing corner with converging walls, right of the angular buttress. Climb it, then leave it leftward for a ledge with trees."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.11a",
+        "lengthM": 30,
+        "anchor": "bolts",
+        "crux": true,
+        "notes": "The dike runs into a large overhang, with aging bolts for the difficult pull past it; then take the easier dike above to the Robinson Crusoe anchor next to a white birch."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.8",
+        "lengthM": 30,
+        "anchor": "trees",
+        "notes": "The dike becomes a deep chimney above the anchor; stem through it and stay with the feature until the trees."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109106311"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109106311": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_soul_survivor.txt"
+      },
+      "changed": "Wrote three pitches. No descent given.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_south_west_face": {
+    "area": "nh_north_percy_peak",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "From the lowest point of the rock, climb straight up over a few overlaps and belay just below and right of the largest overlap in the middle of the face. About 200 ft, possibly a little less."
+      },
+      {
+        "pitch": "2",
+        "notes": "Angle up and left beneath the central overlap and cross it at a break. Using flakes, cracks and pockets, skirt the big patch of bushes on a leftward rising line to a good overlap some 30 ft above and left of it. About 200 ft, possibly a little less."
+      },
+      {
+        "pitch": "3",
+        "anchor": "small spruce",
+        "notes": "Step right and climb clean rock straight up past flakes and cracks to the right side of a second bush island. About 200 ft, possibly a little less."
+      },
+      {
+        "pitch": "4",
+        "notes": "An easy scramble of roughly 100 ft reaches the top; head right to the trail."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. The trail lies just up and right of the top; walk down it.",
+      "descent_text": "From the top, hike a little up and right until you cross the trail. It returns via the saddle to the road, about 2.2 miles; the summit is a short detour of about 5 minutes."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108248359"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108248359": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_south_west_face.txt"
+      },
+      "changed": "Wrote four pitches as numbered, the last a scramble; per-pitch grades not stated. Walk-off written.",
+      "pitch_count_found": 4,
+      "unsure": "A later party found the pitches generally shorter than listed, so lengths are hedged in the notes.",
+      "other_findings": "Stored pitches 3; text numbers 4 (three full pitches plus a scramble)."
+    }
+  },
+  "nh_steve_garvey_memorial_route": {
+    "area": "nh_3_the_big_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 15,
+        "anchor": "gear",
+        "notes": "Loose flakes dot the face that leads to the roof's right end, where you take the dihedral facing right until it ends. The belay is a comfortable ledge 10 ft to the left. Protection is runout."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10a",
+        "lengthM": 24,
+        "anchor": "gear",
+        "notes": "Short slabs end at a headwall; move left there and carry on until a bolt appears on a blank sheet of rock. Pull the hard move there, pass two more small headwalls, and at a third follow a thin seam before building a belay. Pitches 2 and 3 can be linked."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.11c",
+        "lengthM": 12,
+        "bolts": 1,
+        "notes": "Get gear in below the roof, stretch to clip a bolt, and commit. A few insecure moves on overhanging rock reach a bucket and the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "It is possible to walk off from the top of the route."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108179124"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108179124": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_steve_garvey_memorial_route.txt"
+      },
+      "changed": "Wrote three pitches and the walk-off. The rappel option names other routes with no rope length, so no rappels line.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_subtle_like_bob_ross": {
+    "area": "nh_2_south_end",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 10,
+        "anchor": "ring anchor",
+        "notes": "A bolted sport pitch of roughly 110 ft, rated 5.6, but the common view is 5.7; its first moves may feel no easier than the crux by two closely spaced bolts. If carrying on, climb past the ring anchor to a large belay tree on the brushy ledge."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.6",
+        "bolts": 4,
+        "anchor": "ring anchor",
+        "notes": "Cross the ledge with trees, clip a pair of bolts, and head directly leftward along a foot ledge with blueberries until below a dark slab. A hollow overlap and another pair of bolts lead to an anchor below a finger crack, roughly 110 ft."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.5",
+        "anchor": "ring anchor",
+        "notes": "A short crack starts it; move right and follow bolts over easy ground to an anchor. An easier 5.3 option goes up right of the crack, steps back left and finishes on very featured rock. About 70 ft; it can be combined with pitch 2."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "A 70 m rope is required to rappel the route; one reaches from the pitch 2 anchor past the tree ledge to the pitch 1 anchor.",
+      "descent_text": "Descend by rappelling the line of the climb on a 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112040265"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112040265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_subtle_like_bob_ross.txt"
+      },
+      "changed": "Wrote three pitches, rappel line and descent. Approximate lengths kept in notes; pitch 1 grade left to notes. Review: rappel line says the 70 m rope is required.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_surreal": {
+    "area": "nh_inferno_atlantis_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "ledge with tree",
+        "notes": "From the base of Hotter Than Hell, head for the lowest bolt, then skirt the large block on its left and use a corner facing left to gain a treed ledge. The lower two pitches together are about 160 ft and go at 5.10c."
+      },
+      {
+        "pitch": "2",
+        "anchor": "big ledge",
+        "notes": "Break back right off the ledge and follow a somewhat dirty, black-streaked face toward a flake, a heady stretch. Clip a rusty quarter-inch bolt, make an insecure mantel on slopers and crimps, and continue to the big ledge."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111935116"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111935116": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_surreal.txt"
+      },
+      "changed": "Wrote two numbered pitches plus the upper section as pitch 3. No descent given. Review: removed pitch 3: the text calls it the upper section and never numbers it or says it is one lead.",
+      "pitch_count_found": 2
+    }
+  },
+  "nh_the_apron": {
+    "area": "nh_2_apron_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.5",
+        "lengthM": 37,
+        "bolts": 1,
+        "anchor": "pine tree",
+        "notes": "Climb a short, steeper step on gear to the foot of the arete, where one hold is loose. The arete, with one bolt and then easier ground, ends at a treed ledge; belay on the sound pine to the right, not the dying one nearer the middle."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.4",
+        "lengthM": 49,
+        "anchor": "gear",
+        "notes": "Cross the wooded band to the upper cliff and take easier featured rock to a crack."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.2",
+        "lengthM": 21,
+        "anchor": "rappel anchor with webbing",
+        "notes": "Pass the bulge and climb easy slab to a tree ledge with a rappel anchor. It has had old, torn webbing, since backed up, so inspect it."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112092195"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112092195": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_apron.txt"
+      },
+      "changed": "Wrote three pitches. No descent line: rappels use two 60 m ropes and the first only barely reaches. Review: pitch 3 anchor no longer says it is a tree, which the text does not.",
+      "pitch_count_found": 3
+    }
+  },
+  "nh_the_d_arcy_traverse": {
+    "area": "nh_thin_air_face",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6",
+        "anchor": "bolts",
+        "notes": "The start is under a ledge, a short way up the slope from Thin Air. Easy, slightly dirty rock goes up and right; stay left of the large vegetated ledge with fixed cords under it and take the easiest line, with some good mantels, to where Rapid Transit has its first belay. Pins and horizontals give protection."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.4",
+        "anchor": "gear",
+        "notes": "Make a few exposed steps from the belay, undercling on good footholds with early protection, pass the bolted anchor under Onion Head, and go around a corner onto a big sloping ledge. Protect the traverse for the second, and belay at a small stance partway up the third pitch of Thin Air."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121136935"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121136935": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_d_arcy_traverse.txt"
+      },
+      "changed": "Wrote pitches 1 and 2; the finish is only a pointer to pitches 3 and 4 of Thin Air. No descent given.",
+      "pitch_count_found": 2,
+      "other_findings": "Finish follows Thin Air pitches 3 and 4, which can be linked."
+    }
+  },
+  "nh_the_edge_2": {
+    "area": "nh_1_main_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "bolts": 4,
+        "anchor": "2 ring bolts",
+        "notes": "Start far left behind a pair of maples, in cracks forming a triangle, using gear to reach the bigger crack on the left and following it to its end. Leave the slab there and rejoin it at the second bolt to stay at this grade; staying on to clip the first bolt is about 5.10. Roughly 85 ft."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.5",
+        "bolts": 6,
+        "anchor": "2 ring bolts",
+        "notes": "Climb up and left along the bolt line to the next anchor, roughly 120 ft."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.6",
+        "bolts": 5,
+        "anchor": "tree",
+        "notes": "Go straight up from the anchor to a tree belay, roughly 60 ft."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "You can walk off down the trail from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112886282"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112886282": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_edge_2.txt"
+      },
+      "changed": "Wrote three pitches and the walk-off. No rappels line: a 70 m rope is advised for three rappels, but pitch 2 is about 120 ft, so single-rope reach looks marginal.",
+      "pitch_count_found": 3,
+      "unsure": "Text says three rappels work with a 70 m rope (a 60 m does not reach); left out because pitch 2's stated length exceeds half a 70 m rope."
+    }
+  },
+  "skip_reasons": {
+    "nh_r_b": "pitch 1 is only the first pitch of E12 with nothing of its own; no rope reach for the rappel",
+    "nh_straights_of_magellan": "writer bailed above pitch 1; only one pitch described; top anchor called junk"
+  }
+}

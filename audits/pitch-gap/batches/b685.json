@@ -1,0 +1,324 @@
+{
+ "nc_children_of_the_sun": {
+  "area": "nc_southeast_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11",
+    "notes": "A mid-range 5.11 lead protected by a mix of bolts and trad gear."
+   },
+   {
+    "pitch": "2-3",
+    "grade": "5.12-",
+    "notes": "Two fully bolted leads of roughly 5.12- each on thin, insecure, technical slab. They demand full attention to free, and aiding through is probably possible."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10+",
+    "notes": "An exposed, airy traverse at about 5.10+. Once it is done, decide whether to commit to the upper wall or retreat."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11a",
+    "notes": "A sharp, somewhat loose arching corner ending in an undercling traverse to the right. It looks intimidating but the moves go at 5.11a at most; watch for breaking rock and footholds. Carry a double rack to a #2 Camalot, plus #3 and #4 and many slings."
+   },
+   {
+    "pitch": "6",
+    "crux": true,
+    "notes": "The crux lead, easily aided where it gets hard. It is uncertain whether it has been freed; if so, expect 5.12+ or harder."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10",
+    "notes": "Easy 5.10 climbing with a moderate runout before the anchors."
+   },
+   {
+    "pitch": "8",
+    "notes": "Fight up through briars, then solo easy slab to the rim."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108435025"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108435025": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_children_of_the_sun.txt"
+   },
+   "changed": "Pitch table; pitches 2 and 3 kept grouped. No descent stated. Review: kept pitch 6; the text only says it is unsure the pitch has been freed, and the note says the same. Removed praise wording.",
+   "pitch_count_found": 8
+  }
+ },
+ "nv_midsummer_night_scheme": {
+  "area": "nv_north_face",
+  "set": {
+   "rappels": "None. Walk off west from the summit ridge of Windy Peak, following cairns down the normal hiking descent past the south face.",
+   "descent_text": "From the top of Windy Peak, head west on the cairned hiking route that drops past the south face. Going down the east ridge instead is possible and skips the summit, but it is hard to follow, especially after dark."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114973361"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114973361": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_midsummer_night_scheme.txt"
+   },
+   "changed": "No pitch table (no per-pitch text). Walk-off written."
+  }
+ },
+ "nv_north_face_cactus_flower_tower": {
+  "area": "nv_cactus_flower_tower_summit",
+  "set": {
+   "descent_text": "The climb tops out on the summit of Cactus Flower Tower. Descend by the usual way along the west ridge."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106262860"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106262860": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_north_face_cactus_flower_tower.txt"
+   },
+   "changed": "No pitch table (no per-pitch text). Descent line only.",
+   "unsure": "The text gives no detail of the west ridge descent beyond naming it."
+  }
+ },
+ "nv_western_swing": {
+  "area": "nv_south_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Begin in a right-facing dihedral about 50 feet down and right of Jubilant Song, and follow it for two pitches to a belay near a bush under a flared chimney."
+   },
+   {
+    "pitch": "3",
+    "notes": "Go up the chimney until it narrows and bends right, then swing across with a hard move into the corner above. Take a hanging belay a little higher."
+   },
+   {
+    "pitch": "4",
+    "notes": "Traverse right to a break in the overhangs, then climb up and left to belay where Jubilant Song's large roof begins."
+   },
+   {
+    "pitch": "5-6",
+    "notes": "Share two pitches with Jubilant Song to get over the roof and into the gully. Above, leave the gully for the steep cracks on the left wall up to Bandstand Ledge, a broad shelf shared with the line called A Song and a Prayer. The summit is a short way higher, by one or two easy leads."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105733085"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105733085": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_western_swing.txt"
+   },
+   "changed": "Pitch table through the Bandstand Ledge; the final one or two easy pitches are only mentioned in pitch 7's notes. No descent stated. Review: removed pitch 7; the text does not say the cracks to Bandstand Ledge are one lead. Moved that line into pitches 5-6 notes and dropped the rack remark.",
+   "pitch_count_found": 6
+  }
+ },
+ "ut_southwest_face_left": {
+  "area": "ut_southwest_face",
+  "set": {
+   "rappels": "None. Walk off from the summit; carry shoes for it, as the walk is unpleasant in climbing shoes.",
+   "descent_text": "Walk off from the summit. Carry shoes for the way down, since walking it in climbing shoes is unpleasant."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114393078"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114393078": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_southwest_face_left.txt"
+   },
+   "changed": "No pitch table (no per-pitch text). Walk-off written. Review: took all rappel wording out of both lines."
+  }
+ },
+ "co_original_route_tombstone_wall": {
+  "area": "co_tombstone_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "notes": "From the east side of the bridge, follow a long ledge full of cactus to the foot of the middle wall. Climb about 90 feet of face just under vertical along an old piton crack to a poor stance beneath a rounded roof."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "About 180 feet of steep wall to a slick ramp, which leads 10 feet right to the foot of a vertical groove."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 24,
+    "notes": "Climb the groove for about 80 feet to a wide ledge, then move right to a large red dihedral."
+   },
+   {
+    "pitch": "5-6",
+    "notes": "Two leads up the dihedral on big flakes and blocks, going past an overhang on its left."
+   },
+   {
+    "pitch": "7",
+    "grade": "4th class",
+    "lengthM": 30,
+    "notes": "About 100 feet of fourth-class ground, finishing on a cement platform between the bridge supports."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105761835"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761835": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_original_route_tombstone_wall.txt"
+   },
+   "changed": "Pitch table with grouped leads as given. No descent stated.",
+   "pitch_count_found": 7
+  }
+ },
+ "me_baron_s_direct": {
+  "area": "me_01_chimney_pond_south_basin_summer_rock_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Take the easiest line up the slabs, about 5.3 to 5.5, passing two pitons and then bearing right to the krummholz. Above, thrash through the scrub for a few hundred feet to reach the main climbing."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 27,
+    "notes": "Start at the middle of the buttress and follow a right-facing corner for about 90 feet to a ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 37,
+    "notes": "Continue up the most obvious crack system, passing an aging piton under a block that looks poised to move. A brief wide crack leads to a good ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Head for the middle crack and climb a short layback to another good ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 46,
+    "notes": "Move up and right along a short horizontal crack, then go straight up to the splitter and jam it to a comfortable ledge just above. About 500 feet of ridge remains, mostly fourth class with short bits of 5.4."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113377980"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113377980": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_baron_s_direct.txt"
+   },
+   "changed": "Pitch table; first three leads grouped. No descent stated.",
+   "pitch_count_found": 7
+  }
+ },
+ "nv_marion_s_melody": {
+  "area": "nv_south_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Start just left of Jubilant Song and climb the varnished face, which has a few bolts, for two pitches to a good ledge under a left-facing dihedral."
+   },
+   {
+    "pitch": "3",
+    "notes": "Follow the dihedral to a comfortable stance at its top."
+   },
+   {
+    "pitch": "4",
+    "notes": "Step left and climb a corner with some protection bolts."
+   },
+   {
+    "pitch": "5",
+    "notes": "Climb up and then right, eventually tracking a thin crack to a hanging gear belay below an overhanging headwall. Above, a short 5.9 headwall and then easy climbing for a pitch or two lead to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732800"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732800": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_marion_s_melody.txt"
+   },
+   "changed": "Pitch table; first two leads grouped. The last easy pitch or two are only mentioned in pitch 6's notes. No descent stated. Review: removed pitch 6; the text does not say where the lead over the headwall ends. Moved that information into pitch 5 notes.",
+   "pitch_count_found": 5
+  }
+ },
+ "az_cape_canaveral": {
+  "area": "az_suction_gully",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "About 150 feet of third and fourth class that goes quickly, on rock that ranges from good to doubtful depending on the line taken."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 35,
+    "notes": "Push up through shrubs, some with sharp thorns, on easy but scratchy ground to a comfortable alcove under a rotten chimney with signs of much rockfall. A bolt once at the top of this pitch has been found sheared off."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 27,
+    "notes": "The mental crux: loose, sketchy rock with poor protection. Climb from the alcove toward an obvious ledge, find a piton, and traverse about 40 feet north to the ridge and a boulder-like belay surrounded by big loose blocks. Wear a helmet."
+   },
+   {
+    "pitch": "5-6",
+    "grade": "5.8",
+    "lengthM": 67,
+    "notes": "Best linked. From the shaky belay, move left along a fair ledge to long broken cracks and follow them to a last tree in a small cave. Chimney past the tree and chockstone to the summit."
+   }
+  ],
+  "set": {
+   "rappels": "Three rappels down the gully system at the back of the draw, with a 70 m rope; the third is anchored by a piton and a bolt on a big shelf off to the left as you descend.",
+   "descent_text": "Downclimb into the gully system at the back of the draw and make three rappels with a 70 m rope back to the packs, with some slung chockstones for anchors. The alternative walk-off toward Siphon Draw is much longer, well over two hours."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116189679"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116189679": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_cape_canaveral.txt"
+   },
+   "changed": "Pitch table with grouped leads; rappel line and descent written. No rappel table (only the third station is described). Review: kept the rappel line and descent: the text gives the 70 m rope with these rappels and calls the walk-off the long way.",
+   "pitch_count_found": 6
+  }
+ },
+ "nh_e12": {
+  "area": "nh_big_wall",
+  "set": {
+   "descent_text": "Walk down the right (east) side of the cliff."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106499275"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106499275": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_e12.txt"
+   },
+   "changed": "No pitch table (belays not clear). Walk-off descent only; the rappel option needs two ropes, so no rappel line."
+  }
+ },
+ "skip_reasons": {
+  "co_casually_off_route": "first two pitches are only another route's start; no descent of its own",
+  "ut_new_ewe_direct": "pitches 1-4 are only another route; no descent stated",
+  "ut_red_awakening": "no per-pitch text; suggested rappel descent not done by the writer",
+  "ca_best_of_the_west": "only pitches 4-6 described; no descent",
+  "ca_lip_up_fatty": "no per-pitch text",
+  "co_the_chain_gang": "link-up of separate climbs",
+  "ca_left_side_of_the_folly": "first two pitches are another route's; descent is a pointer to another route",
+  "ca_the_swallow": "no per-pitch text",
+  "ca_west_face_grand_traverse": "link-up of separate climbs",
+  "co_prise_de_fer": "first pitches are only another route's; no descent",
+  "nm_once_in_a_blue_moon": "no per-pitch text; descent only a pointer",
+  "nm_smorgasbord": "leads not divided clearly; no descent stated",
+  "ca_beckey_s_leaning_tower_plus_free_dike_variation": "lead ends above pitch 3 are not clear (headwall one or two leads); no descent from the dome stated",
+  "ca_arlington_cathedral_la_cumbre_peak_traverse": "link-up of separate climbs"
+ }
+}
