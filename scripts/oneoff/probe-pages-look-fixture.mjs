@@ -150,8 +150,16 @@ export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
     kudos: u => eq(u, "giver", UID) ? [] : [{ id: id("b1"), giver: MATE, climb_log_id: "00000000-0000-4000-8000-100000000000", route_name: "Standard Route", created_at: ago(1) }, { id: id("b2"), giver: OTHER, climb_log_id: "00000000-0000-4000-8000-100000000000", route_name: "Standard Route", created_at: ago(2) }],
     messages: u => { const other = [MATE, OTHER, REQ].find(x => u.includes("recipient_id.eq." + x)); const rows = other ? DMS.filter(m => m.sender_id === other || m.recipient_id === other) : DMS; return rows.slice().reverse(); },
   };
+  // Third pass: two listed places (Your places needs two), and one past trip to report on and to answer.
+  const CREW4 = id("d4"), listing = (n, area_id, name, area_type) => ({ id: id(n), area_id, disciplines: ["trad"], free_from: null, free_to: null, note: null, created_at: ago(30), areas: { name, area_type, path: "usa.washington." + area_id } });
+  const trips = {
+    partner_areas: (u, q) => q.method() === "GET" && eq(u, "user_id", UID) ? [listing("c5", "wa", area.name, "crag"), listing("c6", "pk", "Sample Peak", "peak")] : undefined,
+    "rpc/my_trip_recaps": [{ crew_id: CREW4, trip_date: ymd(-6), place: null }],
+    "rpc/crew_recap": (u, q) => args(q).p_crew === CREW4 ? [MATE, OTHER].map((about_id, i) => ({ about_id, trip_date: ymd(-6), is_open: true, departed: i === 1, my_outcome: null, their_reply: null, their_note: null })) : [],
+    "rpc/my_trip_reports_about_me": [{ id: id("c7"), crew_id: CREW4, reporter_id: MATE, trip_date: ymd(-6), outcome: "late", updated_at: ago(1), reply: null, note: null }],
+  };
   return {
-    ...routePage,
+    ...routePage, ...trips,
     groups: u => { const rows = [...GROUPS, ...MORE].filter(x => u.includes(x.id)); return rows.length ? rows : GROUPS; },
     group_members: u => /status=eq\.invited/.test(u) ? [] : /user_id=eq\./.test(u) && !/group_id=in/.test(u) ? [{ group_id: G1 }, { group_id: G2 }] : roster.filter(m => u.includes(m.group_id)),
     "rpc/group_member_counts": [{ group_id: G1, member_count: 48 }, { group_id: G2, member_count: 212 }, { group_id: G3, member_count: 96 }, { group_id: G4, member_count: 31 }],

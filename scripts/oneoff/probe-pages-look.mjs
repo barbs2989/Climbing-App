@@ -208,6 +208,13 @@ try {
   const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
   await pop("past-crews", mineCrews, /^Past crews/);
   await pop("all-crews", mineCrews, /All crews/);
+  const findTab = async () => { await go(""); await until(/Find partners/); await page.getByRole("button", { name: /Find partners/ }).first().click(); await page.waitForTimeout(4000); await tap(/My climbs & areas/); await page.waitForTimeout(2500); };
+  await pop("shared-list", async () => { await go("?list=" + id("a9")); await until(/Climbing list/, 15000); });
+  await pop("your-places", findTab, /^Change$|^Pick places$/);
+  await pop("create-crew", findTab, /^Start a crew/);
+  await pop("wall-order", areaPg, /^Routes/, /Add the wall order|Suggest a different order/);
+  await pop("trip-recap", mineCrews, /^Past crews/, /How did it go/);
+  await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); }, /Tell your side/);
   await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.includes("wide")) {
