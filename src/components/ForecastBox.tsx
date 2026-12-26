@@ -1,13 +1,14 @@
 import { FT_PER_M } from "../../lib/unitFactors.js";
-import { noteBox } from "../../lib/accents.js";
+import { noteBox, knotMark } from "../../lib/accents.js";
+import { FONT_DISPLAY, FONT_MONO } from "../../lib/fonts.js";
 import { useState, useEffect, useMemo } from "react";
 import { fetchAlpineForecast, fetchAlpineSpread, fetchCragAir, fetchPointAlerts } from "../../lib/forecast.js";
 import { planTimes } from "../../lib/planTimes.js";
 import { isMultiDayOuting } from "../../lib/outing.js";
 import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, ensembleDay, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
 import { limitFacts } from "../../lib/condLimitReads.js";
-import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText } from "../../lib/alpineConditionsShared.js";
-import { dayText, catOf, C, ROUTE_GAP, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
+import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText, VERDICT } from "../../lib/alpineConditionsShared.js";
+import { dayText, catOf, C, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { shadeGrid, gridPx, highestNear, SUMMIT_SNAP_M, faceSunBands } from "../../lib/terrainShade.js";
 import { loadTerrain } from "../../lib/ShadeMap.jsx";
 import CardHead from "./CardHead.tsx";
@@ -233,7 +234,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   }, [face, legs.floor, selDay && selDay.date]); // eslint-disable-line react-hooks/exhaustive-deps -- faceSun is written by this effect (would loop); runs per selected day, selDay is a fresh object
 
   if (!kind) return null;
-  const box = { background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: ROUTE_GAP };
+  const box = VERDICT;
   const head = <CardHead style={{ marginBottom: 8 }}>{"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()}</CardHead>;
   if (!pt) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>No conditions for this climb: neither it nor the area it is on has a location on file, so there is no forecast to read.</div></div>;
   if (wx && wx.error) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.amber, lineHeight: 1.55, marginBottom: 8 }}>Couldn’t load the forecast, so no flags are shown. This is not a reading of the conditions.</div><button onClick={function () { setTries(tries + 1); }} style={{ background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>;
@@ -244,6 +245,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   const dayName = function (d: ForecastBoxDay, i: number) { return i === 0 ? "Today" : dayText(d.date,"dow"); };
   const nWarn = function (d: ForecastBoxDay) { return d.flags.filter(function (f: ForecastBoxFlag) { return f.level === "warn"; }).length; };
   const nCaution = function (d: ForecastBoxDay) { return d.flags.filter(function (f: ForecastBoxFlag) { return f.level === "caution"; }).length; };
+  const flagCount = function (d: ForecastBoxDay) { const w = nWarn(d), c = nCaution(d); return w + c === 0 ? "No flags" : [w ? w + " warning" + (w === 1 ? "" : "s") : null, c ? c + " caution" + (c === 1 ? "" : "s") : null].filter(Boolean).join(", "); };
   const dot = function (col: string) { return <span style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: col, margin: "0 1.5px" }} />; };
 
   let startEl = null, sunEl = null;
@@ -336,9 +338,11 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
     })}</div></div>
     <div style={box}>
     <DayHead title={"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()} dayLabel={dayName(day, di)} nav={nav} />
+    {/* THE DAY'S FLAGS, COUNTED, AS THE CARD'S HEADLINE (2026-12-25): the display face a route's name is set in, so the one card on the tab leads with what it found. It counts what is listed under it and judges nothing. */}
+    <div data-flag-headline="" style={{ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 600, lineHeight: 1.1, letterSpacing: 0.3, color: nWarn(day) ? C.red : nCaution(day) ? C.amber : C.text, margin: "4px 0 12px" }}>{flagCount(day)}</div>
     {startEl || sunEl ? <div style={{ ...noteBox(null, C.surface), marginBottom: 12 }}>{startEl}{pubStart ? <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, marginTop: 8 }}><b>{"This route’s usual start: "}</b>{pubStart}</div> : null}{sunEl}</div> : null}
     <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 12 }}>
-      {day.flags.length ? day.flags.map(function (f: ForecastBoxFlag, i: number) { const col = f.level === "warn" ? C.red : C.amber; return <div key={f.key + i} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: C.text, lineHeight: 1.45 }}><span aria-hidden="true" style={{ flexShrink: 0, marginTop: 4, width: 8, height: 8, borderRadius: "50%", background: col }} /><span><b style={{ color: col }}>{f.level === "warn" ? "Warning: " : "Caution: "}</b>{flagText(f, fc)}</span></div>; })
+      {day.flags.length ? day.flags.map(function (f: ForecastBoxFlag, i: number) { const col = f.level === "warn" ? C.red : C.amber; return <div key={f.key + i} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: C.text, lineHeight: 1.45 }}><span aria-hidden="true" style={{ ...knotMark(col), marginTop: 4 }} /><span><b style={{ color: col }}>{f.level === "warn" ? "Warning: " : "Caution: "}</b>{flagText(f, fc)}</span></div>; })
         : <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5 }}>Nothing in the forecast flags this day.</div>}
     </div>
     <RangeLine route={route} sum={day.sum} days={days} dayI={di} dayName={dayName} />
@@ -346,7 +350,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
     {atMid && !midSum ? (wxMid && wxMid.error ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the forecast at mid-mountain. "}<button onClick={function () { setWxMidTries(wxMidTries + 1); }} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, padding: 0, cursor: "pointer" }}>Try again</button></div>
       : wxMid && wxMid.data ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>The forecast at mid-mountain doesn’t reach this day.</div>
       : <LoadingRows C={C} label="Loading the forecast at mid-mountain…" />) : null}
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>{readout.map(function (r) { return <div key={r[0]} style={{ borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", minWidth: 0 }}><div style={{ fontSize: 11, color: C.textMuted, fontWeight: 700 }}>{r[0]}</div><div style={{ fontSize: 13, color: C.text, fontWeight: 700 }}>{r[1]}</div>{r[2] ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 1 }}>{r[2]}</div> : null}</div>; })}</div>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>{readout.map(function (r) { return <div key={r[0]} style={{ borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", minWidth: 0 }}><div style={{ fontSize: 11, color: C.textMuted, fontWeight: 700 }}>{r[0]}</div><div style={{ fontFamily: FONT_MONO, fontSize: 13, color: C.text, fontWeight: 600 }}>{r[1]}</div>{r[2] ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 1 }}>{r[2]}</div> : null}</div>; })}</div>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5 }}>
       {"Read at " + (atMid ? midWhere + ". The flags, the start and the hour by hour are still read at " + topWhere : topWhere) + "." + (floor && floor.basis === "trailhead" ? " Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway between the trailhead and the top." : floor && floor.basis === "halfway" ?" Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway up the climb." : floor && floor.basis === "camp" ? " Snow is read down to high camp, " + uElev(floor.ft) + "." : "") + " Flags are rules of thumb, not a go/no-go. " + (kind === "glacier" && bridges !== "yes" ? BLIND_GLACIER_OPEN : BLIND[kind]) + snowFreeNote(terrain) + ((fc as { partial?: boolean }).partial ? " Part of this forecast did not load (the read at the summit's own height, or the wind in the free air there), so its wind, rain and snow may be read lower down; open the tab again to retry." : "")}
     </div>

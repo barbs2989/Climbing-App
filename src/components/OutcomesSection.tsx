@@ -15,7 +15,7 @@ export default function OutcomesSection({ activity }: OutcomesSectionProps) {
   const rows = recentOutcomes(activity);
   if (!rows.length) return null;
   const up = rows.filter(function (a: OutcomesSectionReport) { return summitedLog(a); }).length;
-  return <div style={{ marginTop: 16 }}><CardHead style={HEAD}>Recent outcomes</CardHead>
+  return <div style={{ marginBottom: 16 }}><CardHead style={HEAD}>Recent outcomes</CardHead>
     <div style={{ fontSize: 13, color: C.text, marginBottom: 4 }}>{up + " of " + rows.length + " report" + (rows.length === 1 ? "" : "s") + " in the last 60 days summited."}</div>
     {rows.slice(0, 4).map(function (a: OutcomesSectionReport, i: number) {
       const back = !summitedLog(a), why = back && Array.isArray(a.outcomeReasons) && a.outcomeReasons.length ? " — " + a.outcomeReasons.join(", ") : "";
