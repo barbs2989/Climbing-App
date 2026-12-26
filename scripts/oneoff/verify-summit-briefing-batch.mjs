@@ -10,6 +10,9 @@ import { validateEntry } from "../lib/research-ledger.mjs";
 const D = "research-data/summit-briefing-fill-2026-12-25";
 const KM_PER_MI = 1.609344;
 const DROPS = fs.existsSync(`${D}/drops.json`) ? JSON.parse(fs.readFileSync(`${D}/drops.json`, "utf8")) : {};
+// pages the lead's plain fetch is refused: a SECOND, independent reader opened them and recorded what each prints.
+// confirmed.json: { "<route id>.<field>|<url>": { shows: "<figure as printed>", ok: true } }
+const CONFIRMED = fs.existsSync(`${D}/confirmed.json`) ? JSON.parse(fs.readFileSync(`${D}/confirmed.json`, "utf8")) : {};
 const cache = new Map();
 async function page(url) {
   if (cache.has(url)) return cache.get(url);
@@ -34,7 +37,7 @@ for (const n of process.argv.slice(2)) {
   const ctx = JSON.parse(fs.readFileSync(`${D}/ctx/ctx-${n}.json`, "utf8"));
   const want = new Map(ctx.flatMap(u => u.routes.map(r => [r.id, { ...r, area_id: u.area_id, summit_ft: u.summit_ft, peak: u.peak }])));
   let batch; try { batch = JSON.parse(fs.readFileSync(`${D}/batch-${n}.json`, "utf8")); } catch (e) { console.error(`batch-${n}: unreadable (${e.message})`); bad++; continue; }
-  const out = {}, held = [];
+  const out = {}, held = [], unopened = [];
   for (const [id, spec] of Object.entries(batch)) {
     if (id.startsWith("_")) continue;
     const w = want.get(id);
@@ -62,7 +65,12 @@ for (const n of process.argv.slice(2)) {
       for (const ev of e.evidence) {
         if (ev.measurement && !ev.url) { notOk.push("measurement, no page"); continue; }
         const text = await page(ev.url);
-        if (!text) { notOk.push(`${ev.url} could not be opened`); continue; }
+        if (!text) {
+          const c = CONFIRMED[`${at}|${ev.url}`];
+          if (c && c.ok === true) { ok.push(ev); continue; }
+          unopened.push({ key: `${at}|${ev.url}`, route: w.name || id, field: k, value: v, url: ev.url, fact: ev.fact });
+          notOk.push(`${ev.url} could not be opened`); continue;
+        }
         const figs = figures(ev.fact);
         const hit = figs.filter(f => onPage(text, f));
         if (!hit.length) { notOk.push(`${ev.url} does not show ${figs.join(" / ") || "any figure"}`); continue; }
@@ -80,6 +88,7 @@ for (const n of process.argv.slice(2)) {
     if (Object.keys(set).length) out[id] = { area: spec.area, set, ledger, review: spec.review || {} };
   }
   fs.writeFileSync(`${D}/verified-${n}.json`, JSON.stringify(out, null, 1));
+  fs.writeFileSync(`${D}/unopened-${n}.json`, JSON.stringify(unopened, null, 1));
   const fields = Object.values(out).reduce((s, x) => s + Object.keys(x.set).length, 0);
   console.log(`batch-${n}: ${Object.keys(out).length} routes / ${fields} fields verified of ${want.size} routes asked; ${held.length} held; ${Object.keys(batch._skipped || {}).length} skipped by the researcher`);
   held.forEach(h => console.log("  HELD " + h));
