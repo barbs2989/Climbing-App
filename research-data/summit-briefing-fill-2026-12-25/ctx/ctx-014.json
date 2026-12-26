@@ -1,0 +1,335 @@
+[
+ {
+  "area_id": "co_mount_wilson",
+  "peak": "Mount Wilson",
+  "path": "usa.colorado.co_san_juans.co_northern_san_juans.co_mount_wilson",
+  "lat": 37.8391,
+  "lng": -107.9916,
+  "summit_ft": 14256,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 10.06,
+    "gain_ft": 4400
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_mount_wilson_east_face",
+    "name": "East Face",
+    "discipline": "mountaineering",
+    "grade": "Class 3, Moderate Snow",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_mount_wilson_north_slopes",
+    "name": "North Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_pyramid_peak",
+  "peak": "Pyramid Peak",
+  "path": "usa.colorado.co_elk_mountains.co_pyramid_peak",
+  "lat": 39.0714,
+  "lng": -106.95,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "4th",
+    "one_way_km": 5.8,
+    "gain_ft": 4500
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_megamydal_traverse",
+    "name": "Megamydal Traverse",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": 2225,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_pyramidal_traverse",
+    "name": "Pyramidal Traverse",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": 1676,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_wilson_peak",
+  "peak": "Wilson Peak",
+  "path": "usa.colorado.co_san_juans.co_northern_san_juans.co_wilson_peak",
+  "lat": 37.86061,
+  "lng": -107.98503,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Ridge",
+    "discipline": "scrambling",
+    "grade": "3rd",
+    "one_way_km": 7.7,
+    "gain_ft": 3900
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_nne_ridge",
+    "name": "NNE Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14017,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_nw_ridge",
+    "name": "NW Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 14017,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ny_whiteface",
+  "peak": "Whiteface",
+  "path": "usa.new_york.ny_adirondacks.ny_b_climbs_near_lake_placid.ny_whiteface",
+  "lat": 44.40439,
+  "lng": -73.87899,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Wilmington Trail",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": 8.37,
+    "gain_ft": 3620
+   }
+  ],
+  "routes": [
+   {
+    "id": "ny_whiteface_chiller_pillar",
+    "name": "Chiller Pillar",
+    "discipline": "ice",
+    "grade": "WI4",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_whiteface_polar_soldier",
+    "name": "Polar Soldier",
+    "discipline": "ice",
+    "grade": "WI4",
+    "pitches": 1,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_black_peak",
+  "peak": "Black Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_black_peak",
+  "lat": 48.523611,
+  "lng": -120.816193,
+  "summit_ft": 8970,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": 9.17,
+    "gain_ft": 4130
+   },
+   {
+    "name": "South Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 9.66,
+    "gain_ft": 4700
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_black_peak_east_buttress",
+    "name": "East Buttress",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8970,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "As for the other routes: Rainy Pass/Lake Ann trailhead on SR-20, via Heather Pass and Lewis Lake to Wing Lake camp; the East Buttress is accessed from the east side of the Wing Lake basin rather than the south col or NE ridge notch.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_booker_mountain",
+  "peak": "Booker Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_booker_mountain",
+  "lat": 48.4754,
+  "lng": -120.9793,
+  "summit_ft": 8284,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 28.49,
+    "gain_ft": null
+   },
+   {
+    "name": "South Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 17.7,
+    "gain_ft": 4806
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_booker_mountain_northeast_face",
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": 914,
+    "high_point_ft": 8284,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach via a multi-day backpack toward Park Creek Pass/the head of Park Creek (from the Thunder Creek Trail out of Colonial Creek Campground, or as part of a Buckner-area traverse), then camp near the base of the face for an alpine start.",
+    "our_trailhead": "Colonial Creek Campground (Thunder Creek Trail)"
+   },
+   {
+    "id": "wa_booker_mountain_northwest_route",
+    "name": "Northwest Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8284,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Reached via a multi-day backpack up the Thunder Creek Trail from Colonial Creek Campground to Park Creek Pass (roughly 40 miles round trip with on the order of 7,000 ft of cumulative gain including the bonus climb to Junction Camp), or as part of a Ptarmigan-style traverse linking Cascade Pass/Buckner/Park Creek Pass. From a Park Creek Pass-area camp, it is a short day-trip scramble up to the Booker-Buckner col and on to the summit.",
+    "our_trailhead": "Thunder Creek Trailhead (Colonial Creek Campground)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_boston_peak",
+  "peak": "Boston Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_boston_basin.wa_boston_peak",
+  "lat": 48.4954,
+  "lng": -121.0362,
+  "summit_ft": 8894,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Face",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 9.58,
+    "gain_ft": 5600
+   },
+   {
+    "name": "Northwest Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 23.98,
+    "gain_ft": 6300
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_boston_peak_west_face",
+    "name": "West Face of Boston",
+    "discipline": "ice",
+    "grade": null,
+    "pitches": 5,
+    "length_m": 198,
+    "high_point_ft": 8894,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Winter approach: Cascade River Road to the Eldorado Trailhead gate, then bike/ski up Cascade Pass trail to the highest switchback, angle up to about 6,400 ft and drop into the Soldier Boy drainage, then rising-traverse to the Quien Sabe Glacier's NW corner and rope up for the glacier crossing. Summer access would follow the standard Boston Basin approach to the base of the west face.",
+    "our_trailhead": "Cascade Pass Trailhead (Cascade River Road)"
+   }
+  ]
+ }
+]

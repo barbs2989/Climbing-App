@@ -1,0 +1,388 @@
+{
+ "co_northwest_face": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106251157/northwest-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "starts from the road above Lake Como"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/106016598/little-bear-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Lake Como Road; 2WD parking area at 8,000 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://www.mountainproject.com/route/106251157/northwest-face",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_the_mcr_route": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/115330901/the-mcr-route-aka-the-mrc-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "start from Lake Como and follow the jeep road to the rib"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/106016598/little-bear-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Lake Como Road; 2WD parking area at 8,000 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://www.mountainproject.com/route/115330901/the-mcr-route-aka-the-mrc-route",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out. The MP page ends the line at the ridge near the third bump from the summit."
+  }
+ },
+ "co_west_ridge_direct": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     },
+     {
+      "url": "https://mountainproject.com/route/108376829/west-ridge-direct",
+      "retrieved_at": "2026-12-25",
+      "fact": "gains the West Ridge as for the West Ridge (Hourglass) route"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/106016598/little-bear-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Lake Como Road; 2WD parking area at 8,000 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://mountainproject.com/route/108376829/west-ridge-direct",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_north_buttress_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "gain_ft": 4810,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/snake-couloir/794418",
+      "retrieved_at": "2026-12-25",
+      "fact": "From East Dallas Trailhead - 9.9 miles round trip, 4,810 feet elevation gain (Snake Couloir, same summit)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/107508316/north-buttress",
+      "retrieved_at": "2026-12-25",
+      "fact": "Park at the Blue Lakes/Blaine Basin trailhead"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/213886/north-face-direct.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4 miles to the base of the North Face (approach to base) = 6.44 km"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/107508316/north-buttress",
+      "retrieved_at": "2026-12-25",
+      "fact": "Park at the Blue Lakes/Blaine Basin trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/snake-couloir/794418",
+    "https://www.mountainproject.com/route/107508316/north-buttress",
+    "https://www.summitpost.org/route/213886/north-face-direct.html"
+   ],
+   "confidence": "medium",
+   "notes": "East Dallas Creek trailhead, as our page names. Distance is approach to base of the north face, from the North Face Direct page (which notes it is also known as North Buttress). Gain is the Snake Couloir figure to the same summit from the same trailhead."
+  }
+ },
+ "co_direct_north_rib": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "gain_ft": 4810,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4810,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/snake-couloir/794418",
+      "retrieved_at": "2026-12-25",
+      "fact": "From East Dallas Trailhead - 9.9 miles round trip, 4,810 feet elevation gain (Snake Couloir, same summit)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/113548656",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach through Blaine Basin from the Blue Lakes/East Dallas Creek trailhead; rib just east of the North Buttress"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/213886/north-face-direct.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4 miles to the base of the North Face (approach to base) = 6.44 km"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/113548656",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach through Blaine Basin from the Blue Lakes/East Dallas Creek trailhead; rib just east of the North Buttress"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/snake-couloir/794418",
+    "https://www.mountainproject.com/route/113548656",
+    "https://www.summitpost.org/route/213886/north-face-direct.html"
+   ],
+   "confidence": "medium",
+   "notes": "East Dallas Creek trailhead, as our page names. Distance is approach to base of the north face, from the North Face Direct page (which notes it is also known as North Buttress). Gain is the Snake Couloir figure to the same summit from the same trailhead."
+  }
+ },
+ "co_southwest_ridge_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "dist_km": 5.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snef2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4WD Outhouse Parking 11,350 ft: 2,950 ft gain, 6.5 mi round trip, so 3.25 mi one way = 5.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snef2"
+   ],
+   "confidence": "medium",
+   "notes": "Yankee Boy Basin, 4WD outhouse lot (matches the 2,950 ft gain already on the route). 2WD start is 8.25 mi RT; upper 4WD trailhead 3 mi RT."
+  }
+ },
+ "id_mt_borah_north_face_of_mount_borah": {
+  "area": "id_mt_borah",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/167558/north-face.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "parking to North Face base approximately 5 miles (approach to base) = 8.05 km"
+     },
+     {
+      "url": "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Total approach to Borah glacier is roughly five miles"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/167558/north-face.html",
+    "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/"
+   ],
+   "confidence": "medium",
+   "notes": "Rock Creek parking by the diversion dam, matching our approach text. Approach to base; no gain figure from this trailhead found."
+  }
+ },
+ "id_psycho_therapy": {
+  "area": "id_mt_borah",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/psycho-therapy/899803",
+      "retrieved_at": "2026-12-25",
+      "fact": "total mileage to bottom of NF = +-5 miles (approach to base) = 8.05 km"
+     },
+     {
+      "url": "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Total approach to Borah glacier is roughly five miles"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/psycho-therapy/899803",
+    "https://tenthousandtoofar.com/2023/11/01/mount-borah-north-face-ice-and-mixed-recon-lost-river-range-id-10-28-23/",
+    "https://mountainproject.com/route/109645307/psycho-therapy"
+   ],
+   "confidence": "medium",
+   "notes": "Upper Rock Creek parking above the diversion dam. Approach to base of the north face; no gain figure found."
+  }
+ },
+ "nh_mount_moosilauke_dream_time": {
+  "area": "nh_mount_moosilauke",
+  "set": {
+   "dist_km": 4.02
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.02,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/106637855/mount-moosilauke",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 2.5 miles to ravine (approach to base) = 4.02 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106637855/mount-moosilauke"
+   ],
+   "confidence": "low",
+   "notes": "Approach by 'Cascading Brook Trail' and spur, matching our approach text. The page names no trailhead or parking. No gain published."
+  }
+ },
+ "nh_mount_moosilauke_the_longer_gully": {
+  "area": "nh_mount_moosilauke",
+  "set": {
+   "dist_km": 4.02
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.02,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/106637855/mount-moosilauke",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 2.5 miles to ravine (approach to base) = 4.02 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106637855/mount-moosilauke"
+   ],
+   "confidence": "low",
+   "notes": "Approach by 'Cascading Brook Trail' and spur, matching our approach text. The page names no trailhead or parking. No gain published."
+  }
+ },
+ "_skipped": {
+  "co_east_chimney_2": "No opened page states East Chimney starts from East Dallas Creek; MP says it begins halfway down the Chossmaster Couloir, with no approach given.",
+  "id_mt_borah_don_t_stop_at_the_saddle": "Searched; no page describing this route or giving a car-to-route distance or gain from the Leatherman Peak side was found.",
+  "id_southwest_ridge": "One-way distance sources disagree by more than 10%: SummitPost 3.4 mi, Hiking Project 3.9 mi, SummitPost peak page 4.1 mi (search only); USFS page returned 403."
+ }
+}

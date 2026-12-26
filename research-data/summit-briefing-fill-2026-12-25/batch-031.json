@@ -1,0 +1,80 @@
+{
+ "wa_silver_peak_standard_scramble_route": {
+  "area": "wa_silver_peak",
+  "set": {
+   "gain_ft": 1945
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1945,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+      "retrieved_at": "2026-12-25",
+      "fact": "593m (1,945 Ft.)"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,000 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+    "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Both start at Windy Pass (PCT / FR 9070, about 3,800 ft), the trailhead our approach text describes, and use the Silver-Tinkham saddle."
+  }
+ },
+ "wa_vesper_peak_north_face": {
+  "area": "wa_vesper_peak",
+  "set": {
+   "gain_ft": 4100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,100 ft"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/111130491/vesper-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain from trailhead to summit is 4115'."
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+    "https://www.mountainproject.com/area/111130491/vesper-peak"
+   ],
+   "confidence": "high",
+   "notes": "Sunrise Mine trailhead. First page is for the North Face itself; the Mountain Project figure is the area page's trailhead-to-summit gain."
+  }
+ },
+ "_skipped": {
+  "wa_silver_peak_north_face_ice_cold_zach_daniel_s": "Mountain Project route page gives no distance or gain; the only listing with figures is mountaineers.org (refuses), seen only in a search summary.",
+  "wa_silver_peak_northeast_route": "No page found describing this route with a distance or gain.",
+  "wa_silver_peak_northwest_ridge": "SummitPost lists the ridge with no trailhead, distance or gain; no other page found.",
+  "wa_silver_peak_south_spur": "No page gives a car-to-summit distance or gain for this line (PCT south of Olallie Meadow); the Windy Pass scramble figures are a different start.",
+  "wa_east_ridge_3": "dist_km: no one-way distance from Cedar Creek trailhead found; the ridge length and partial approach figures are not a total, and alpenglow.org page failed to load (expired certificate).",
+  "wa_silver_star_ne_ridge": "No distance printed for this line. Gain: stephabegg.com/trip-reports/washington/chianti-rebel-yell/ prints 4,626 ft from the car for the Glacier route, but no opened page says the Northeast Ridge starts from that trailhead.",
+  "wa_silver_star_northwest_face": "No page found for this ice route with a distance or gain or confirming its trailhead.",
+  "wa_silver_star_west_face_couloir": "Mountain Project route page gives only approach time (2-3 hours) and route length, no distance, gain or trailhead; route ends near the West Peak."
+ }
+}

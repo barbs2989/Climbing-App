@@ -1,0 +1,221 @@
+[
+ {
+  "area_id": "co_lower_east_face",
+  "peak": "Lower East Face",
+  "path": "usa.colorado.co_rmnp_rock.co_long_s_peak.co_lower_east_face",
+  "lat": 40.25555,
+  "lng": -105.61152,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Stettner's Ledges",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": null,
+    "gain_ft": 4850
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_rap_descent_from_top_of_lower_east_face",
+    "name": "Rap Descent from Top of Lower East Face",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_stettner_s_ledges",
+    "name": "Stettner's Ledges",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Follow Kieners Route from the Longs Peak Trailhead to the base of Lambs Slide. The start is 300 feet north of Alexander's Chimney's base, lower than and south of where the Notch Couloir begins.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_south_early_winters_spire",
+  "peak": "South Early Winters Spire",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_liberty_bell_group.wa_south_early_winters_spire",
+  "lat": 48.512275,
+  "lng": -120.655395,
+  "summit_ft": 7807,
+  "siblings_with_figures": [
+   {
+    "name": "Boving Roofs",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": 4.83,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Dolphin Chimney",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Free Mojo",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Mojo Rising",
+    "discipline": "alpine",
+    "grade": "5.11b",
+    "one_way_km": 4.18,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Northwest Face (Boving-Pollock)",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 4.02,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Southwest Rib",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.83,
+    "gain_ft": 2407
+   },
+   {
+    "name": "South Arete",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 4.02,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Direct East Buttress",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 4.18,
+    "gain_ft": 2632
+   },
+   {
+    "name": "Passenger",
+    "discipline": "alpine",
+    "grade": "5.11d",
+    "one_way_km": 4.26,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Southwest Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 2.41,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Southern Man",
+    "discipline": "alpine",
+    "grade": "5.11d",
+    "one_way_km": 4.18,
+    "gain_ft": 2400
+   },
+   {
+    "name": "The Hitchhiker",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "one_way_km": 4.26,
+    "gain_ft": 2600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_north_early_winter_spire_constantino_whitelaw",
+    "name": "Constantino-Whitelaw",
+    "discipline": "trad",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach from Washington Pass and follow the established alpine route toward the spire.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_south_early_winters_spire_backseat_driver",
+    "name": "Backseat Driver",
+    "discipline": "alpine",
+    "grade": "5.13",
+    "pitches": 7,
+    "length_m": 177,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to South Early Winters Spire; verify current trail and road conditions.",
+    "our_trailhead": "Blue Lake Trailhead"
+   },
+   {
+    "id": "wa_south_early_winters_spire_nothing",
+    "name": "Nothing",
+    "discipline": "sport",
+    "grade": "5.11d A0",
+    "pitches": 12,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Blue Lake Trailhead on SR-20, take the Blue Lake Trail and the climbers' path to the base of the South Arete, about an hour. Traverse down and right along the foot of the southeast face, past the fir tree and double cracks of the Passenger and the four-bolt dihedral of The Hitchhiker. This route starts about 150 ft right of The Hitchhiker.",
+    "our_trailhead": "Blue Lake Trailhead (SR-20)"
+   },
+   {
+    "id": "wa_south_early_winters_spire_south_east_mank",
+    "name": "South East Mank",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 1,
+    "length_m": 24,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to South Early Winters Spire; verify current trail and road conditions.",
+    "our_trailhead": "Blue Lake Trailhead"
+   },
+   {
+    "id": "wa_south_early_winters_spire_the_rubbernecker",
+    "name": "The Rubbernecker",
+    "discipline": "alpine",
+    "grade": "5.14-",
+    "pitches": 7,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to South Early Winters Spire; verify current trail and road conditions.",
+    "our_trailhead": "Blue Lake Trailhead"
+   }
+  ]
+ }
+]

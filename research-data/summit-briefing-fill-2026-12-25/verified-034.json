@@ -1,0 +1,65 @@
+{
+ "co_gash_ridge": {
+  "area": "co_blanca_peak",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/gash-ridge/210098",
+      "retrieved_at": "2026-12-25",
+      "fact": "Roundtrip Distance: 9 miles (Lily Lake Trailhead), so 4.5 mi one way = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/gash-ridge/210098"
+   ],
+   "confidence": "medium",
+   "notes": "Lily Lake trailhead, matching our approach text. The page's 3,665' gain was not set: it is less than the rise from our stated ~10,600 ft trailhead to the 14,345 ft summit."
+  }
+ },
+ "co_mt_meeker_the_loft_route": {
+  "area": "co_mt_meeker",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/mount-meeker",
+      "retrieved_at": "2026-12-25",
+      "fact": "RT From Longs Peak: 11mi / 4,510', so 5.5 mi one way = 8.85 km"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/find-trips/scramble-2013-mount-meeker",
+      "retrieved_at": "2026-12-25",
+      "fact": "11.0 mi, return by the same route (leader notes say 12 miles), Longs Peak Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/mount-meeker",
+    "https://www.cmc.org/education-adventure/trips/find-trips/scramble-2013-mount-meeker",
+    "https://summitpost.org/loft-route/157252"
+   ],
+   "confidence": "high",
+   "notes": "Longs Peak trailhead, Loft route to Meeker's summit."
+  }
+ }
+}

@@ -1,0 +1,129 @@
+[
+ {
+  "area_id": "wa_north_early_winters_spire",
+  "peak": "North Early Winters Spire",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_liberty_bell_group.wa_north_early_winters_spire",
+  "lat": 48.512935,
+  "lng": -120.655465,
+  "summit_ft": 7760,
+  "siblings_with_figures": [
+   {
+    "name": "Chockstone Route",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 4.02,
+    "gain_ft": 2372
+   },
+   {
+    "name": "Early Winter Couloir",
+    "discipline": "ice",
+    "grade": "AI3",
+    "one_way_km": 1.61,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Flycatcher Buttress",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": null,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Labor Pains",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": null,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Northwest Corner (Boving-Pollack Route)",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4.18,
+    "gain_ft": 2372
+   },
+   {
+    "name": "The West Face",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 3.22,
+    "gain_ft": 2372
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_flycatcher_buttress",
+    "name": "Flycatcher Buttress",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "pitches": 10,
+    "length_m": 335,
+    "high_point_ft": 7760,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Start from the hairpin turn used for other Liberty Bell Group routes; keep right of the gully separating the pair of spires, then scramble up to the ledge where the route starts.",
+    "our_trailhead": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)"
+   },
+   {
+    "id": "wa_labor_pains",
+    "name": "Labor Pains",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "pitches": 5,
+    "length_m": 183,
+    "high_point_ft": 7760,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Shares its start with the Chockstone Route; from there head up and left toward a ledge below a clean slab to begin Labor Pains, which climbs the clean face between the Chockstone Route and The West Face.",
+    "our_trailhead": "Blue Lake Trailhead (SR-20)"
+   },
+   {
+    "id": "wa_north_early_winter_spire_christianson_roskelley",
+    "name": "Christianson-Roskelley",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_north_early_winter_spire_twitch_of_the_death_nerve",
+    "name": "Twitch of the Death Nerve",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_north_early_winter_spire_vulcan_death_grip",
+    "name": "Vulcan Death Grip",
+    "discipline": "alpine",
+    "grade": "5.11d",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,67 @@
+{
+  "co_mount_wilson_east_face": {
+    "area": "co_mount_wilson",
+    "set": { "gain_ft": 4900, "dist_km": 9.66 },
+    "ledger": [
+      { "field": "gain_ft", "value": 4900, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=mwil7", "retrieved_at": "2026-12-25", "fact": "4,900 ft total gain, Cross Mountain TH" } ] },
+      { "field": "dist_km", "value": 9.66, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=mwil7", "retrieved_at": "2026-12-25", "fact": "12 miles round trip, so 6 mi one way = 9.66 km" } ] }
+    ],
+    "review": { "sources": ["https://www.14ers.com/route.php?route=mwil7"], "confidence": "medium",
+      "notes": "14ers.com East Face snow-only route from Cross Mountain trailhead (10,040 ft). Our row names no trailhead." }
+  },
+  "co_mount_wilson_north_slopes": {
+    "area": "co_mount_wilson",
+    "set": { "gain_ft": 5100, "dist_km": 12.87 },
+    "ledger": [
+      { "field": "gain_ft", "value": 5100, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=mwil2", "retrieved_at": "2026-12-25", "fact": "5,100 ft gain from Navajo Lake TH" } ] },
+      { "field": "dist_km", "value": 12.87, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=mwil2", "retrieved_at": "2026-12-25", "fact": "16 mi round trip from Navajo Lake TH, so 8 mi one way = 12.87 km" } ] }
+    ],
+    "review": { "sources": ["https://www.14ers.com/route.php?route=mwil2"], "confidence": "medium",
+      "notes": "Navajo Lake trailhead, the first listed. The same page also gives Rock of Ages TH: 11.5 mi round trip, 5,300 ft. Our row names no trailhead." }
+  },
+  "co_megamydal_traverse": {
+    "area": "co_pyramid_peak",
+    "set": { "gain_ft": 7300 },
+    "ledger": [
+      { "field": "gain_ft", "value": 7300, "method": "agree-2", "level": "locked",
+        "evidence": [ { "url": "https://www.mountainproject.com/route/109375627", "retrieved_at": "2026-12-25", "fact": "about 7,300 ft gain for the whole route from Maroon Lake TH" },
+                      { "url": "https://www.14ers.com/php14ers/tripreport.php?trip=14361", "retrieved_at": "2026-12-25", "fact": "7,260 feet elevation gain" } ] }
+    ],
+    "review": { "sources": ["https://www.mountainproject.com/route/109375627", "https://www.14ers.com/php14ers/tripreport.php?trip=14361"], "confidence": "medium",
+      "notes": "Gain of the whole traverse outing. Distance left blank: published totals (about 16 mi, 15.4 mi) are for a traverse ending back at the trailhead, not one way to the summit." }
+  },
+  "co_nw_ridge": {
+    "area": "co_wilson_peak",
+    "set": { "gain_ft": 3900 },
+    "ledger": [
+      { "field": "gain_ft", "value": 3900, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://www.14ers.com/route.php?route=wils1", "retrieved_at": "2026-12-25", "fact": "3,900 ft gain from Rock of Ages TH (Southwest Ridge, same summit)" },
+                      { "url": "https://summitpost.org/northwest-ridge/158836", "retrieved_at": "2026-12-25", "fact": "NW Ridge approach starts as for Rock of Ages col, up Silverpick Basin" } ] }
+    ],
+    "review": { "sources": ["https://www.14ers.com/route.php?route=wils1", "https://summitpost.org/northwest-ridge/158836"], "confidence": "medium",
+      "notes": "Gain is the Southwest Ridge figure from the same trailhead (technical-climb rule). No distance published for the NW Ridge." }
+  },
+  "ny_whiteface_chiller_pillar": {
+    "area": "ny_whiteface",
+    "set": { "dist_km": 0.24 },
+    "ledger": [
+      { "field": "dist_km", "value": 0.24, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://myhikes.org/trails/chiller-pillar-ice-climb", "retrieved_at": "2026-12-25", "fact": "0.3 mi out-and-back, so 0.15 mi one way = 0.24 km (approach to base)" } ] }
+    ],
+    "review": { "sources": ["https://myhikes.org/trails/chiller-pillar-ice-climb"], "confidence": "medium",
+      "notes": "Roadside walk-in from the pull-out near the Auto Road toll booth, approach to base. Gain left blank: the page's 77 ft is the walk-in only, not to the top of the climb." }
+  },
+  "_skipped": {
+    "co_pyramidal_traverse": "Mountain Project's 5500 ft is the route type-line length, not a labelled gain; no page gave car-based distance or gain for this line.",
+    "co_nne_ridge": "Pages give only segment figures (approach legs, ridge gain from the creek at 9,250 ft); no car-to-summit distance or gain.",
+    "ny_whiteface_polar_soldier": "Mountain Project gives only a time (at least 30 minutes); no distance or gain.",
+    "wa_black_peak_east_buttress": "No distance or gain for this line; other routes' gains from Rainy Pass disagree by more than 10% and distances are round trips to the summit by other lines.",
+    "wa_booker_mountain_northeast_face": "No page with a car-to-base or car-to-summit figure found.",
+    "wa_booker_mountain_northwest_route": "Published gains are to Park Creek Pass or bundle Booker with a move to another camp; none is trailhead to summit.",
+    "wa_boston_peak_west_face": "Only a winter account: bike about 3 mi then skin about 6 mi from the Eldorado gate, a different start from ours; no gain stated."
+  }
+}

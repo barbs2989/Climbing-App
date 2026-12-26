@@ -1,0 +1,160 @@
+{
+ "wa_ellen_pea": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ },
+ "wa_golden_age": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific. gain_ft left blank: only figure found (1,285 ft) is road to base."
+  }
+ },
+ "wa_the_tiger": {
+  "area": "wa_m_m_wall_aka_supercave_wall",
+  "set": {
+   "dist_km": 0.8
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.8,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.5 mi (0.8 km) approach to base (M&M Wall approach trail); 0.5 mi = 0.80 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base of the wall from SR-20 (approach trail starts at 48.54962,-120.63112), matching our milepost 166 pullout. Wall-wide approach trail, not route-specific."
+  }
+ },
+ "wa_mount_hinman_west_route": {
+  "area": "wa_mount_hinman",
+  "set": {
+   "dist_km": 19.31
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 19.31,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://havetent.com/2015/07/19/mt-hinman-via-east-fork-fossnecklace-valley/",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 24 miles round trip, so 12 mi = 19.31 km one way"
+     },
+     {
+      "url": "https://climberkyle.com/2015/08/15/mt-hinman/",
+      "retrieved_at": "2026-12-25",
+      "fact": "something like 25 miles round trip, so 12.5 mi = 20.12 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://havetent.com/2015/07/19/mt-hinman-via-east-fork-fossnecklace-valley/",
+    "https://climberkyle.com/2015/08/15/mt-hinman/"
+   ],
+   "confidence": "medium",
+   "notes": "Necklace Valley (East Fork Foss) trailhead. Both reports go via La Bohn Gap and north up the ridge; neither calls it 'West Route'. The climberkyle party turned back about half a mile short of the true summit by their account. gain_ft left blank: 5,900 ft (stated as net) vs 7,000 ft disagree by more than 10%."
+  }
+ },
+ "wa_sherpa_balanced_rock_ne_couloir": {
+  "area": "wa_sherpa_peak",
+  "set": {
+   "dist_km": 11.47
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.47,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://www.nwhikers.net/forums/viewtopic.php?t=8005257",
+      "retrieved_at": "2026-12-25",
+      "fact": "14.25 miles round trip, so 7.125 mi = 11.47 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.nwhikers.net/forums/viewtopic.php?t=8005257"
+   ],
+   "confidence": "medium",
+   "notes": "Trailhead near Stuart Lake. The report climbed the NE Couloir with an East Ridge finish, so the round trip may include a slightly different finish."
+  }
+ },
+ "_skipped": {
+  "wa_golden_age (gain_ft)": "No car-to-top gain published; approach trail gives only road-to-base 1,285 ft.",
+  "wa_morning_star_peak_not_what_you_came_here_for": "MP area page lists the route with no distance or gain; only general Sunrise Mine directions.",
+  "wa_mount_hinman_east_route": "No page found describing an East Route or its figures.",
+  "wa_mount_hinman_southeast_route": "Gain figures disagree by more than 10% (5,900 ft net; 7,000 ft; 5,700 ft, which is below summit minus trailhead).",
+  "wa_mount_hinman_west_ridge": "Only West Ridge report gives 5,700 ft, which is below summit minus trailhead (about 5,850 ft); other figures disagree.",
+  "wa_mount_hinman_west_route (gain_ft)": "5,900 ft net vs 7,000 ft, more than 10% apart.",
+  "wa_mount_washington_olympic_left_ventricle": "Boulder problem filed under a peak; no walk-in figure sought or found.",
+  "wa_mount_washington_olympic_winter_direct": "Only 'a couple miles' (SummitPost), too vague.",
+  "wa_se_ridge_aka_shield_wall": "Approach pages give time and elevation only, no mileage.",
+  "wa_sherpa_peak_northeast_face": "No car-to-summit or car-to-base figure printed for this line; SummitPost gives only separate legs."
+ }
+}

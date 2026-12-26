@@ -1,0 +1,204 @@
+[
+ {
+  "area_id": "ab_mount_temple",
+  "peak": "Mount Temple",
+  "path": "canada.ab.ab_rockies.ab_mount_temple",
+  "lat": 51.3511,
+  "lng": -116.2063,
+  "summit_ft": 11614,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 8,
+    "gain_ft": 5543
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_temple_aemmer_couloir",
+    "name": "Aemmer Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the gate on the Moraine Lake access road, which is closed to vehicles in winter and spring, and travel the road to the junction with the Paradise Valley trail. Continue toward Annette Lake, then bear left up the open bowl beneath the north face of Mount Temple. Travel to the col at the foot of Little Temple; the couloir rises directly above it. The couloir steepens and narrows as you climb and a cornice often sits at the top. The approach crosses avalanche terrain and passes under glacier and serac hazard from the north face, so check the avalanche forecast, and ask Parks Canada about any current trail restrictions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_temple_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Leave the car at a pullout on Moraine Lake Road a mile or two short of the Moraine Lake parking area, and follow the trail that climbs the grassy slope north of the road toward the foot of the ridge. The grass gives way to talus, then a third-class ridge, then several hundred feet of moderate scrambling to a broad shoulder. That shoulder sits at the base of the Big Step, where the roped climbing begins with two or three pitches of steep 5.6.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_temple_greenwood_jones",
+    "name": "Greenwood-Jones",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 1,
+    "length_m": 1372,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike through Paradise Valley to Lake Annette, pass around the lake's right-hand shore and angle up to the toe of the buttress that separates the north face from the Sphinx face. A short cliff band guards the face; find a gap in it and climb one brief pitch at low fifth class to reach easier ground.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_temple_greenwood_locke",
+    "name": "Greenwood-Locke",
+    "discipline": "alpine",
+    "grade": "5.10+ A2 Steep Snow R",
+    "pitches": 20,
+    "length_m": 1372,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Moraine Lake road, hike through Paradise Valley to Lake Annette below the north face. Leaving the lake, go south to the right-hand fin of the prominent Dolphin snowfield and follow the steepening snow couloir to its upper end, then traverse up and right to a second snow or ice field below steeper rock. That traverse is hazardous in lean snow because it crosses rotten rock without protection, so rope up before it. The route starts at a large chimney or gully above this upper snowfield.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ab_mount_temple_squashed_bones",
+    "name": "Squashed Bones",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": 1097,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Paradise Valley trailhead, hike up the valley and around Lake Annette, past the starts of Greenwood-Jones and the Sphinx face. Continue up steep scree nearly to the notch beneath the Aemmer Couloir, then trend uphill on dirty ledges into an obvious gully that rises to the right. Scramble the gully to a big scree ledge, turn left and walk to where the roped climbing begins.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ak_denali",
+  "peak": "Denali",
+  "path": "usa.alaska.ak_interior_alaska_alaska_range.ak_denali_national_park.ak_denali",
+  "lat": 63.0692,
+  "lng": -151.007,
+  "summit_ft": 20310,
+  "siblings_with_figures": [
+   {
+    "name": "Cassin Ridge",
+    "discipline": "ice",
+    "grade": "5.8",
+    "one_way_km": null,
+    "gain_ft": 13110
+   }
+  ],
+  "routes": [
+   {
+    "id": "ak_cassin_ridge",
+    "name": "Cassin Ridge",
+    "discipline": "ice",
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 2438,
+    "high_point_ft": 20310,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "After flying to the Kahiltna Glacier, most parties leave the southeast fork near 7,750 feet and head up the northeast fork to the foot of the route, a bergschrund at about 12,200 feet beneath the Japanese Couloir. The climb from the fork to the base is roughly 4,450 feet, and the first stretch is shared with West Rib parties, so a boot track may exist. Travel in the cool hours, when seracs and snow bridges are steadier. A second option is to climb the West Rib cutoff from Genet Basin, join the rib, and descend it to the base.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_denali_messner_couloir",
+    "name": "Messner Couloir",
+    "discipline": "ice",
+    "grade": "AI2 Steep Snow",
+    "pitches": 1,
+    "length_m": 1524,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_denali_muldrow_glacier",
+    "name": "Muldrow Glacier",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The north side is reached overland with no flying: a hike of almost 20 miles from Wonder Lake, with many McKinley River crossings, ends at McGonagall Pass. The Muldrow Glacier begins just below the pass.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_denali_south_buttress_wyoming_rib_variation",
+    "name": "South Buttress_Wyoming Rib Variation",
+    "discipline": "ice",
+    "grade": "AI3-4 M3 Steep Snow PG13",
+    "pitches": 1,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_denali_the_west_rib",
+    "name": "The West Rib",
+    "discipline": "ice",
+    "grade": "AI3 Steep Snow",
+    "pitches": 1,
+    "length_m": 2804,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Parties start from the Kahiltna base camp airstrip and follow the West Buttress track to the lower camp, then leave it to ascend the Northeast Fork of that glacier. The start is a conspicuous couloir cutting the eastern flank of the rib. The Northeast Fork is exposed to hanging glaciers and avalanche terrain, so a common alternative is to climb the West Buttress to its higher camp and traverse across to the upper part of the rib, skipping the lower mountain.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_denali_west_buttress",
+    "name": "West Buttress",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Climbers fly by ski plane from Talkeetna to the Kahiltna Glacier landing, a little over 7,000 feet on the southeast fork, and the route starts there. Every independent climber must register with the park before the climb, and the whole team attends an orientation at the Talkeetna ranger station and signs the permit; air taxis will not fly a team in until that is done. From the landing a boot track leads up the Kahiltna Glacier to the first camp near the confluence with the northeast fork, with crevasses to rope up for from the start.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

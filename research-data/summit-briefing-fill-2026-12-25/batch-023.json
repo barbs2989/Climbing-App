@@ -1,0 +1,56 @@
+{
+ "or_east_side_2_wy_east": {
+  "area": "or_east_side_2",
+  "set": {
+   "gain_ft": 5454
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5454,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain, Timberline Lodge start (South Side, same summit)"
+     },
+     {
+      "url": "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,239 ft gain from Timberline Lodge (South Side, same summit)"
+     },
+     {
+      "url": "https://mountainproject.com/route/106202622/wyeast",
+      "retrieved_at": "2026-12-25",
+      "fact": "Wy'East starts at Timberline Lodge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+    "https://mountainproject.com/route/106202622/wyeast"
+   ],
+   "confidence": "medium",
+   "notes": "Timberline Lodge trailhead, as our approach text says. Gain is the South Side's to the same summit, not a Wy'East track. No Wy'East distance found. MP also prints 5000 ft as the route length, not used."
+  }
+ },
+ "_skipped": {
+  "nh_mt_lafayette_shining_rock": "MP page gives no distance or gain; the climb is on Little Haystack, not Lafayette's summit; a Gaia listing seen only in search looked inconsistent",
+  "nh_mt_lafayette_summer_slide": "no page gives an approach distance or gain for this line",
+  "nv_hit_by_a_wheeler_aka_the_marvell_wharton": "AAJ gives a Lehman Creek ski approach and wall height only, no trailhead distance or gain",
+  "nv_stella_by_starlight": "no page gives an approach distance, gain, or states the trailhead for this line",
+  "nv_the_ne_couloir_aka_the_wheel_deal": "MP gives only a 1.75-2 mile ski to a gear change, not the distance to the base; no gain",
+  "or_east_side_2_black_spider_fric_amos": "no published approach distance or gain; no opened page states a Timberline start for this line",
+  "or_east_side_2_black_spider_three_little_monkeys_burkhardt_getlin": "SummitPost route page gives no trailhead, distance or gain",
+  "or_east_side_2_newton_clark_headwall": "no published one-way distance for this line",
+  "tn_mount_le_conte_boulevard_trail": "published gain figures disagree (1,544 / 3,000 / 3,182 / 3,500 ft) and the larger ones appear to be round-trip",
+  "ut_mt_nebo_champagne_chute": "no page gives a distance for Champagne; the 9 mi round trip and 8.19 mi figures are for the Northwest Couloir",
+  "wa_big_four_mountain_northwest_ridge": "no published distance from Ice Caves trailhead to summit or base (only the 1-mile trail to the caves)",
+  "wa_big_four_mountain_tower_route": "no published distance to the base and no opened page printing a gain to the summit from this trailhead"
+ }
+}

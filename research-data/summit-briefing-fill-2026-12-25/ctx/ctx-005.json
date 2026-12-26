@@ -1,0 +1,402 @@
+[
+ {
+  "area_id": "co_uncompahgre_peak",
+  "peak": "Uncompahgre Peak",
+  "path": "usa.colorado.co_san_juans.co_uncompahgre_peak",
+  "lat": 38.0717,
+  "lng": -107.4621,
+  "summit_ft": 14318,
+  "siblings_with_figures": [
+   {
+    "name": "South Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_uncompahgre_peak_matterhorn_creek",
+    "name": "Matterhorn Creek",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin from Matterhorn Creek and follow the drainage up to the rock bands beneath the upper gully.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_uncompahgre_peak_south_ridge",
+    "name": "South Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14309,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Lake City follow the Henson Creek road of the Alpine Loop about five miles to the Nellie Creek trail sign, then take the rough narrow 4WD road for about four miles with two creek crossings to the trailhead at roughly 11,400 feet. Without a high-clearance 4WD, park on Henson Creek road and walk, adding about 4,000 feet of gain round trip. From the upper lot, climb half a mile to treeline and follow Nellie Creek into the basin south of the peak.",
+    "our_trailhead": "Nellie Creek Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "co_wetterhorn_peak",
+  "peak": "Wetterhorn Peak",
+  "path": "usa.colorado.co_san_juans.co_wetterhorn_peak",
+  "lat": 38.0607,
+  "lng": -107.5109,
+  "summit_ft": 14021,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 3300
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_wetterhorn_peak_east_face",
+    "name": "East Face",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The base is reached by entering the basin beneath the peak on the usual Matterhorn Creek approach and bearing north-northwest; the face rises overhead near 12,900 ft.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_wetterhorn_peak_southeast_ridge",
+    "name": "Southeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14015,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive Henson Creek Road (part of the Alpine Loop) about 11 miles from Lake City to the Matterhorn Creek junction. Vehicles without four-wheel drive park there and walk 0.7 mile to the Matterhorn Creek trailhead at roughly 10,800 feet; a high-clearance vehicle can drive the rest. From the upper trailhead the trail heads north, then branches onto the Wetterhorn trail near 12,000 feet and crosses rocky ground to the 13,100-foot saddle on the southeast ridge, where the scrambling begins.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "id_leatherman_peak",
+  "peak": "Leatherman Peak",
+  "path": "usa.idaho.id_central_idaho.id_lost_river_range.id_leatherman_peak",
+  "lat": 44.0821,
+  "lng": -113.7332,
+  "summit_ft": 12228,
+  "siblings_with_figures": [
+   {
+    "name": "North Face and Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 4100
+   }
+  ],
+  "routes": [
+   {
+    "id": "id_leatherman_peak_north_face_and_northeast_ridge",
+    "name": "North Face and Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Take the West Fork Pahsimeroi trail to Pass Lake, then continue westward toward Leatherman Pass with the summit on your left. Allow about eight miles in total, gaining 4,100 ft.",
+    "our_trailhead": null
+   },
+   {
+    "id": "id_leatherman_peak_west_ridge",
+    "name": "West Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 12228,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach from the west up Sawmill Gulch. The trail leaves the old road at the first bend, marked by a small cairn, and is faint in places. It climbs to Sawmill Pass through meadows, whitebark pine and streams. A trail with occasional cairns reaches a flat area at about 9,600 ft. From there it is off-trail. Sidehill left to Leatherman Pass, where the west ridge rises. Route-finding is ambiguous and the ground is loose.",
+    "our_trailhead": "Sawmill Gulch (west side, Lost River Range)"
+   }
+  ]
+ },
+ {
+  "area_id": "ma_mount_greylock",
+  "peak": "Mount Greylock",
+  "path": "usa.massachusetts.ma_western_ma.ma_mount_greylock",
+  "lat": 42.6373,
+  "lng": -73.166,
+  "summit_ft": 3489,
+  "siblings_with_figures": [
+   {
+    "name": "Appalachian Trail from Wilbur's Clearing",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 5.1,
+    "gain_ft": null
+   },
+   {
+    "name": "Hopper Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 3.8,
+    "gain_ft": 1092
+   }
+  ],
+  "routes": [
+   {
+    "id": "ma_mount_greylock_appalachian_trail_from_wilburs_clearing",
+    "name": "Appalachian Trail from Wilbur's Clearing",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 3489,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Leaving the lot, follow the blue-blazed access trail, go left at the first junction, and then right onto the Appalachian Trail, white-blazed, heading south. After Mt Williams's summit, the Bernard Farm Trail crosses at 1.1 miles. Further up, the Thunderbolt Trail merges with the AT. Roughly 2 miles beyond that Bernard Farm crossing lies the summit.",
+    "our_trailhead": "Wilbur's Clearing trailhead (Notch Road, Mount Greylock State Reservation)"
+   }
+  ]
+ },
+ {
+  "area_id": "mt_reynolds_mountain",
+  "peak": "Reynolds Mountain",
+  "path": "usa.montana.mt_northwest_region.mt_glacier_national_park.mt_reynolds_mountain",
+  "lat": 48.67162,
+  "lng": -113.72347,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "North Face and East Couloir",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 6.4,
+    "gain_ft": 2500
+   }
+  ],
+  "routes": [
+   {
+    "id": "mt_reynolds_mountain_southwestern_talus_slope",
+    "name": "Southwestern Talus Slope",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 1,
+    "length_m": 762,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "nh_9_mt_tom",
+  "peak": "Mt. Tom",
+  "path": "usa.new_hampshire.nh_wm_crawford_notch.nh_9_mt_tom",
+  "lat": 44.2022,
+  "lng": -71.4222,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "A-Z Trail and Mount Tom Spur",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 4.02,
+    "gain_ft": 2170
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_9_mt_tom_tom_s_donut",
+    "name": "Tom's Donut",
+    "discipline": "ice",
+    "grade": "WI4+",
+    "pitches": 1,
+    "length_m": 46,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Crawford House lot, walk the railroad tracks past Mt. Willard, then climb the Mt. Tom snowfield slopes, keeping to the left side of the higher slopes. Go a long way up, then head left into the woods to find the ice curtain. Expect deep, post-holing snow. The slopes above can slide, so check the avalanche forecast.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "nh_mount_monadnock",
+  "peak": "Mount Monadnock",
+  "path": "usa.new_hampshire.nh_monadnock_region.nh_mount_monadnock",
+  "lat": 42.8614,
+  "lng": -72.1081,
+  "summit_ft": 3165,
+  "siblings_with_figures": [
+   {
+    "name": "White Cross Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.5,
+    "gain_ft": null
+   },
+   {
+    "name": "White Dot Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.5,
+    "gain_ft": 1754
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_mount_monadnock_white_cross_trail",
+    "name": "White Cross Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 3165,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From park headquarters follow White Dot for 0.6 mi to the first junction, then take White Cross. The trail runs through forest and rock, with large boulders used as natural stairs. It rejoins White Dot about 0.3 mi below the summit.",
+    "our_trailhead": "Monadnock State Park headquarters (Poole Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "nh_mount_osceola_summit",
+  "peak": "Mount Osceola Summit",
+  "path": "usa.new_hampshire.nh_wm_waterville_valley.nh_mount_osceola.nh_mount_osceola_summit",
+  "lat": 43.918,
+  "lng": -71.5852,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Mount Osceola Trail",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 5.15,
+    "gain_ft": 2050
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_north_slide",
+    "name": "North Slide",
+    "discipline": "trad",
+    "grade": "5.7+",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "nh_whiteface_mountain",
+  "peak": "Whiteface Mountain",
+  "path": "usa.new_hampshire.nh_lakes_region.nh_whiteface_mountain",
+  "lat": 43.93291,
+  "lng": -71.40569,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Blueberry Ledge Trail",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 6.28,
+    "gain_ft": 2850
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_m_l_k_jr_memorial_route",
+    "name": "M.L.K. Jr. Memorial Route",
+    "discipline": "trad",
+    "grade": "5.7+",
+    "pitches": 2,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "nm_wheeler_peak",
+  "peak": "Wheeler Peak",
+  "path": "usa.new_mexico.nm_taos_area.nm_wheeler_peak",
+  "lat": 36.5569,
+  "lng": -105.4169,
+  "summit_ft": 13161,
+  "siblings_with_figures": [
+   {
+    "name": "Bull of the Woods Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 12.9,
+    "gain_ft": 4180
+   },
+   {
+    "name": "Williams Lake Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 5.6,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "nm_wheeler_peak_williams_lake_trail",
+    "name": "Williams Lake Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 13161,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk south from the hikers' lot on the broad road, passing a small pond, the restaurants and ski facilities, and the chairlift base. Turn left twice onto the well-signed Williams Lake Trail #62. It starts rocky and broad, then narrows within the Wheeler Peak Wilderness. A gentle grade of nearly 2 miles brings you to the Wheeler Peak Trail #67 junction, on the left just short of Williams Lake. Private property covers the first two miles.",
+    "our_trailhead": "Williams Lake Trailhead (hikers' lot below the Bavarian, Twining Road, Taos Ski Valley)"
+   }
+  ]
+ }
+]

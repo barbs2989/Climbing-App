@@ -1,0 +1,71 @@
+{
+ "ak_denali_west_buttress": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/"
+   ],
+   "confidence": "high",
+   "notes": "From Kahiltna base camp. Mountain Project's 12,500 ft rejected: less than summit minus landing elevation. dist_km left out: see _skipped."
+  }
+ },
+ "ak_denali_the_west_rib": {
+  "area": "ak_denali",
+  "set": {
+   "gain_ft": 13500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 13500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "13,500 feet of vertical gain (West Buttress, Climbing article)"
+     },
+     {
+      "url": "https://alpenglowexpeditions.com/expeditions/denali/",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 13,000'/3,962m from base camp to summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.yahoo.com/lifestyle/denali-alaskan-behemoth-remains-among-070040194.html",
+    "https://alpenglowexpeditions.com/expeditions/denali/",
+    "https://www.mountainproject.com/route/105982748/the-west-rib"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the West Buttress figure to the same summit from the same airstrip, as the brief allows; not a West Rib-specific figure."
+  }
+ }
+}

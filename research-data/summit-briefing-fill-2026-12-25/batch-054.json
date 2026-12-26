@@ -1,0 +1,37 @@
+{
+ "wa_labor_pains": {
+  "area": "wa_north_early_winters_spire",
+  "set": {
+   "dist_km": 4.02
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.02,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/119406478/approach-to-north-early-winter-spire",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach to North Early Winter Spire length 2.5 mi (4.1 km), from the Blue Lake Trail; 2.5 mi = 4.02 km, approach to base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/119406478/approach-to-north-early-winter-spire",
+    "https://www.mountainproject.com/route/110902345/labor-pains"
+   ],
+   "confidence": "medium",
+   "notes": "Blue Lake Trailhead, as our page. Figure is the general west-side approach to the spire; the route page places Labor Pains between the Chockstone Route and The West Face."
+  }
+ },
+ "_skipped": {
+  "wa_flycatcher_buttress": "No page opened gives a distance from the SR-20 hairpin to this route or the east face (MP route page and SummitPost Direct East Buttress give none). The Blue Lake figure is a different trailhead.",
+  "wa_north_early_winter_spire_christianson_roskelley": "No page found for this line; not in the MP area route list, so its trailhead and approach are unknown.",
+  "wa_north_early_winter_spire_twitch_of_the_death_nerve": "No page found for this line; not in the MP area route list, so its trailhead and approach are unknown.",
+  "wa_north_early_winter_spire_vulcan_death_grip": "No page found for this line; not in the MP area route list, so its trailhead and approach are unknown."
+ }
+}

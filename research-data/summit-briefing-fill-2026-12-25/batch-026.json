@@ -1,0 +1,273 @@
+{
+  "co_arapaho_peaks_traverse": {
+    "area": "co_indian_peaks_traverses",
+    "set": {
+      "gain_ft": 3650
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3650,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://stephabegg.com/?p=11788",
+            "retrieved_at": "2026-12-25",
+            "fact": "3650 ft gain/loss, ~9.5 miles round trip"
+          },
+          {
+            "url": "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse",
+            "retrieved_at": "2026-12-25",
+            "fact": "3,500 feet, 10.4 miles out-and-back"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=11788",
+        "https://www.cmc.org/education-adventure/trips/routes-places/arapahoe-traverse"
+      ],
+      "confidence": "high",
+      "notes": "Fourth of July Trailhead, both Arapaho summits, out and back."
+    }
+  },
+  "co_audubon_arapaho_traverse": {
+    "area": "co_indian_peaks_traverses",
+    "set": {
+      "gain_ft": 8500
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 8500,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 17 miles with 8,500' elevation gain"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/114960566/audubon-arapaho-traverse"
+      ],
+      "confidence": "medium",
+      "notes": "Whole traverse, Mitchell Lake TH to 4th of July TH. dist_km not set: 17 mi is trailhead to trailhead."
+    }
+  },
+  "co_la_freeway_long_s_to_arapaho_traverse": {
+    "area": "co_indian_peaks_traverses",
+    "set": {
+      "gain_ft": 21000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 21000,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/117783697",
+            "retrieved_at": "2026-12-25",
+            "fact": "about 38 miles with 21,000' of gain"
+          },
+          {
+            "url": "https://fastestknowntime.com/route/la-freeway-co",
+            "retrieved_at": "2026-12-25",
+            "fact": "20,000 ft vertical gain, 35 mi"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/117783697",
+        "https://fastestknowntime.com/route/la-freeway-co"
+      ],
+      "confidence": "high",
+      "notes": "Whole traverse, Longs Peak TH to 4th of July TH. dist_km not set: point to point."
+    }
+  },
+  "co_continental_divide_tour": {
+    "area": "co_indian_peaks_traverses",
+    "set": {
+      "gain_ft": 28000
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 28000,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://www.mountainproject.com/route/119495799/continental-divide-tour",
+            "retrieved_at": "2026-12-25",
+            "fact": "~28,000 feet of elevation gain (~60 miles, ~40 summits)"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/119495799/continental-divide-tour"
+      ],
+      "confidence": "medium",
+      "notes": "Approximate figure for the whole multi-day traverse, Trail Ridge Road to Rollins Pass Road. dist_km not set: point to point."
+    }
+  },
+  "co_neathawk_collett": {
+    "area": "co_petit_grepon",
+    "set": {
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.24,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://stephabegg.com/?p=12206",
+            "retrieved_at": "2026-12-25",
+            "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+          },
+          {
+            "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+            "retrieved_at": "2026-12-25",
+            "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=12206",
+        "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052"
+      ],
+      "confidence": "medium",
+      "notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree."
+    }
+  },
+  "co_petit_grepon_davis_fowler": {
+    "area": "co_petit_grepon",
+    "set": {
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.24,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://stephabegg.com/?p=12206",
+            "retrieved_at": "2026-12-25",
+            "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+          },
+          {
+            "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+            "retrieved_at": "2026-12-25",
+            "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=12206",
+        "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052"
+      ],
+      "confidence": "medium",
+      "notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree."
+    }
+  },
+  "co_south_face_variation_la_porte_de_l_enfer": {
+    "area": "co_petit_grepon",
+    "set": {
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.24,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://stephabegg.com/?p=12206",
+            "retrieved_at": "2026-12-25",
+            "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+          },
+          {
+            "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+            "retrieved_at": "2026-12-25",
+            "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=12206",
+        "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052"
+      ],
+      "confidence": "medium",
+      "notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree."
+    }
+  },
+  "co_southwest_corner_2": {
+    "area": "co_petit_grepon",
+    "set": {
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 7.24,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://stephabegg.com/?p=12206",
+            "retrieved_at": "2026-12-25",
+            "fact": "4.5 miles up from the Glacier Gorge trailhead (7.24 km); approach to base"
+          },
+          {
+            "url": "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+            "retrieved_at": "2026-12-25",
+            "fact": "Roundtrip Mileage 9.5 miles (approx), so 4.75 mi (7.64 km) one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://stephabegg.com/?p=12206",
+        "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052"
+      ],
+      "confidence": "medium",
+      "notes": "Glacier Gorge Trailhead, approach to the Petit Grepon (figures are from South Face pages; shared spire approach). A 14ers.com report gives ~10.6 mi RT. gain_ft not set: 2700 ft vs ~3600 ft disagree."
+    }
+  },
+  "_skipped": {
+    "co_south_face": "gain_ft: SummitPost ~2700' and a 14ers.com report ~3600' disagree by over 10%; other figures are approach-to-base ascent only.",
+    "co_neathawk_collett (gain_ft)": "gain_ft: SummitPost ~2700' and a 14ers.com report ~3600' disagree by over 10%; other figures are approach-to-base ascent only.",
+    "co_petit_grepon_davis_fowler (gain_ft)": "gain_ft: SummitPost ~2700' and a 14ers.com report ~3600' disagree by over 10%; other figures are approach-to-base ascent only.",
+    "co_south_face_variation_la_porte_de_l_enfer (gain_ft)": "gain_ft: SummitPost ~2700' and a 14ers.com report ~3600' disagree by over 10%; other figures are approach-to-base ascent only.",
+    "co_southwest_corner_2 (gain_ft)": "gain_ft: SummitPost ~2700' and a 14ers.com report ~3600' disagree by over 10%; other figures are approach-to-base ascent only.",
+    "co_blue_lake_traverse_aka_the_jv_traverse": "Mountain Project route page prints no distance, gain or trailhead; nothing else found for this traverse.",
+    "co_audubon_arapaho_traverse (dist_km)": "Point-to-point traverse; the published mileage is trailhead to trailhead, not a one-way distance to a summit.",
+    "co_la_freeway_long_s_to_arapaho_traverse (dist_km)": "Point-to-point traverse; the published mileage is trailhead to trailhead, not a one-way distance to a summit.",
+    "co_continental_divide_tour (dist_km)": "Point-to-point traverse; the published mileage is trailhead to trailhead, not a one-way distance to a summit."
+  }
+}

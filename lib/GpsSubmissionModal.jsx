@@ -325,7 +325,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
   const tabs = canDraw ? ['draw', 'paste', 'upload', 'devices'] : ['paste', 'upload', 'devices']
   const tabLabel = { draw: 'Draw on map', paste: 'Paste', upload: 'Upload file', devices: 'How to export' }
   const check = (on, label, set) => (
-    <button role="checkbox" aria-checked={on} onClick={() => set(!on)} style={{ ...S.checkRow, border: '1px solid ' + (on ? C.blue : C.border), background: on ? C.blueBg : C.card }}>
+    <button role="checkbox" aria-checked={on} onClick={() => set(!on)} style={{ ...S.checkRow, border: '1px solid ' + (on ? C.brand : C.border), background: on ? "transparent" : C.card }}>
       <span aria-hidden="true" style={{ ...S.checkBox, border: '1px solid ' + (on ? C.blue : C.borderHi), background: on ? C.actionSolid : 'transparent' }}>{on ? '✓' : ''}</span>
       <span style={{ minWidth: 0, fontSize: 14, fontWeight: 600, color: C.text, lineHeight: 1.4 }}>{label}</span>
     </button>
@@ -346,7 +346,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
         <div style={S.section}>{crag ? 'THE TRAIL' : 'THE TRACK'}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           {tabs.map((t) => (
-            <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'true' : undefined} style={{ ...S.pill, border: '1px solid ' + (tab === t ? C.blue : C.border), background: tab === t ? C.blueBg : C.card, color: tab === t ? C.blue : C.textSub }}>
+            <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'true' : undefined} style={{ ...S.pill, border: '1px solid ' + (tab === t ? C.brand : C.border), background: tab === t ? "transparent" : C.card, color: tab === t ? C.text : C.textSub }}>
               {tabLabel[t]}
             </button>
           ))}

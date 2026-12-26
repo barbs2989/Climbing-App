@@ -1,0 +1,396 @@
+[
+ {
+  "area_id": "wa_dragontail_peak",
+  "peak": "Dragontail Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_dragontail_peak",
+  "lat": 47.4788694,
+  "lng": -120.833106,
+  "summit_ft": 8840,
+  "siblings_with_figures": [
+   {
+    "name": "Der Dihedral",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 9.58,
+    "gain_ft": 5440
+   },
+   {
+    "name": "Backbone Ridge",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 8.05,
+    "gain_ft": 5440
+   },
+   {
+    "name": "East Ridge via Aasgard Pass Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.06,
+    "gain_ft": 5600
+   },
+   {
+    "name": "Gerber-Sink",
+    "discipline": "alpine",
+    "grade": "WI3+",
+    "one_way_km": 9.82,
+    "gain_ft": 5440
+   },
+   {
+    "name": "Pandora's Box (W Couloir)",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "one_way_km": 9.82,
+    "gain_ft": 5500
+   },
+   {
+    "name": "Triple Couloirs",
+    "discipline": "alpine",
+    "grade": "WI3",
+    "one_way_km": 9.66,
+    "gain_ft": 5440
+   },
+   {
+    "name": "Serpentine Arête",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 9.33,
+    "gain_ft": 5440
+   },
+   {
+    "name": "This, My Friend",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "one_way_km": 8.21,
+    "gain_ft": 5040
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_dragontail_peak_2_direct_north_buttress",
+    "name": "Direct North Buttress",
+    "discipline": "ice",
+    "grade": "WI5",
+    "pitches": 5,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_dragontail_peak_a_kidney_for_a_friend",
+    "name": "A Kidney for a Friend",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 7,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_boving_route",
+    "name": "Boving Route",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 5,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead (Trail #1599)"
+   },
+   {
+    "id": "wa_dragontail_peak_colchuck_col_buttress",
+    "name": "Colchuck Col Buttress",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 5,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_complete_northeast_buttress",
+    "name": "Complete Northeast Buttress",
+    "discipline": "alpine",
+    "grade": "5.8 R",
+    "pitches": 1,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_dragon_s_jaw",
+    "name": "Dragon’s Jaw",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "pitches": 6,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_dragonfruit",
+    "name": "Dragonfruit",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "pitches": 5,
+    "length_m": 198,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_dragons_of_eden",
+    "name": "Dragons of Eden",
+    "discipline": "alpine",
+    "grade": "5.12a",
+    "pitches": 7,
+    "length_m": 686,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_new_dark_ages",
+    "name": "New Dark Ages",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "pitches": 5,
+    "length_m": 198,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_dragontail_peak_northwest_face",
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 3,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Dragontail Peak; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead (Colchuck Lake / Mountaineer Creek trailhead, Eightmile Rd)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_liberty_bell",
+  "peak": "Liberty Bell Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_liberty_bell_group.wa_liberty_bell",
+  "lat": 48.515435,
+  "lng": -120.658365,
+  "summit_ft": 7720,
+  "siblings_with_figures": [
+   {
+    "name": "A Servant To Liberty",
+    "discipline": "alpine",
+    "grade": "5.13-",
+    "one_way_km": 4.02,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Dark Side of Liberty",
+    "discipline": "alpine",
+    "grade": "5.13+",
+    "one_way_km": 1.77,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Liberty and Injustice for All",
+    "discipline": "alpine",
+    "grade": "5.12b",
+    "one_way_km": 4.02,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Beckey Route (Southwest Face)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 4.02,
+    "gain_ft": 2520
+   },
+   {
+    "name": "The Girl Next Door",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 4.02,
+    "gain_ft": 2520
+   },
+   {
+    "name": "The Independence Route",
+    "discipline": "alpine",
+    "grade": "5.12a",
+    "one_way_km": 4.02,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 4.35,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Overexposure",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.35,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Serpentine Crack",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": 4.18,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Sidewinder (Southwest Corner)",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Thin Red Line",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": 4.02,
+    "gain_ft": 1312
+   },
+   {
+    "name": "Liberty Crack",
+    "discipline": "alpine",
+    "grade": "5.11a C2",
+    "one_way_km": 4.02,
+    "gain_ft": 2546
+   },
+   {
+    "name": "Liberty Crack (Free)",
+    "discipline": "alpine",
+    "grade": "5.13b",
+    "one_way_km": 4.18,
+    "gain_ft": 2546
+   },
+   {
+    "name": "Liberty Traverse",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 5.63,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Live Free or Die!™",
+    "discipline": "alpine",
+    "grade": "5.12-",
+    "one_way_km": 4.02,
+    "gain_ft": 2700
+   },
+   {
+    "name": "NW Face Var. (Remsberg Variation)",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": 4.18,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Rapple Grapple",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_liberty_bell_freedom_or_death",
+    "name": "Freedom or Death",
+    "discipline": "alpine",
+    "grade": "5.12a",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Standard East Face approach; look for the leftward-trending ramp right of Liberty Crack.",
+    "our_trailhead": "Hairpin pond pullout, SR 20"
+   },
+   {
+    "id": "wa_liberty_bell_freedom_rider",
+    "name": "Freedom Rider",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 14,
+    "length_m": 366,
+    "high_point_ft": 7720,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Standard East Face approach; park at the pond pullout near the hairpin turn east of Washington Pass.",
+    "our_trailhead": "Hairpin pond pullout, SR 20"
+   },
+   {
+    "id": "wa_liberty_bell_the_barber_pole",
+    "name": "The Barber Pole",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Liberty Bell Mountain; verify current trail and road conditions.",
+    "our_trailhead": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)"
+   }
+  ]
+ }
+]

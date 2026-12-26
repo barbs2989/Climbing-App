@@ -1,0 +1,42 @@
+{
+ "or_south_sister_south_side_route": {
+  "area": "or_south_sister",
+  "set": {
+   "dist_km": 9.98
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.98,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/150455/South-Sister.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Round trip 12.4 miles from Devils Lake, so 6.2 mi one way = 9.98 km"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36",
+      "retrieved_at": "2026-12-25",
+      "fact": "12.2 miles out and back from Devil's Lake Trailhead, so 6.1 mi one way = 9.82 km"
+     },
+     {
+      "url": "https://stephabegg.com/trip-reports/oregon/south-sister/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 12.5 miles round trip, so 6.25 mi one way = 10.06 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150455/South-Sister.html",
+    "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36",
+    "https://stephabegg.com/trip-reports/oregon/south-sister/"
+   ],
+   "confidence": "high",
+   "notes": "Devils Lake trailhead, the one our approach text names."
+  }
+ }
+}

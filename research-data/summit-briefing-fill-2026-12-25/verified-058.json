@@ -1,0 +1,221 @@
+{
+ "ca_casaval_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Casaval Ridge, Bunny Flat: 7300 Feet"
+     },
+     {
+      "url": "https://snowbrains.com/trip-report-shasta-casaval-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "approx 7,300′"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188",
+    "https://snowbrains.com/trip-report-shasta-casaval-ridge"
+   ],
+   "confidence": "high",
+   "notes": "Bunny Flat. No route-specific distance found."
+  }
+ },
+ "ca_mt_shasta_green_butte_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Green Butte Ridge, Bunny Flat (Old Ski Bowl): 7300 Feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188"
+   ],
+   "confidence": "medium",
+   "notes": "Bunny Flat. No trailhead-to-summit distance found."
+  }
+ },
+ "ca_mt_shasta_hotlum_bolam_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 7200,
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7200,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-bolam-ridge/155586",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Gate: 7200 feet elevation gain one way"
+     },
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "7200 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-bolam-ridge/155586",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Gate: 5 miles one way = 8.05 km"
+     },
+     {
+      "url": "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 miles out-and-back, so 5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/hotlum-bolam-ridge/155586",
+    "https://www.theoutbound.com/lake-tahoe/hiking/climb-mt-shasta-via-the-hotlum-bolam-ridge"
+   ],
+   "confidence": "high",
+   "notes": "North Gate. The SummitPost page also carries an auto-seeded OSM GPX figure (5.92 mi), not used."
+  }
+ },
+ "ca_mt_shasta_hotlum_glacier_route": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6900,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-glacier/161508",
+      "retrieved_at": "2026-12-25",
+      "fact": "Brewer Creek: 6900 feet elevation gain one way"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/hotlum-glacier/161508",
+      "retrieved_at": "2026-12-25",
+      "fact": "Brewer Creek: 4 miles one way = 6.44 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/hotlum-glacier/161508"
+   ],
+   "confidence": "medium",
+   "notes": "Brewer Creek, as our page. SummitPost route table also gives 6900 ft (same publisher)."
+  }
+ },
+ "ca_mt_shasta_hotlum_wintun_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6900,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Hotlum-Wintun Ridge, Brewer Creek: 6900 Feet"
+     },
+     {
+      "url": "https://hikefordays.com/mt-shasta/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,070 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188",
+    "https://hikefordays.com/mt-shasta/"
+   ],
+   "confidence": "high",
+   "notes": "Brewer Creek. Distance left out: pages give 8.9 mi and 12 mi totals."
+  }
+ },
+ "ca_sargents_ridge": {
+  "area": "ca_mt_shasta",
+  "set": {
+   "gain_ft": 6400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/150188",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sargents Ridge, Old Ski Bowl (Bunny Flat): 6400 Feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/150188"
+   ],
+   "confidence": "medium",
+   "notes": "Old Ski Bowl start, matching our approach text. From Bunny Flat (winter) the gain is larger."
+  }
+ }
+}

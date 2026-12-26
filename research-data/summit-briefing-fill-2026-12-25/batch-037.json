@@ -1,0 +1,55 @@
+{
+ "wa_forbidden_peak_east_ledges": {
+  "area": "wa_forbidden_peak",
+  "set": {
+   "gain_ft": 5615
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5615,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.jamesjusthiking.com/2013-trip-reports/forbidden-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain - 5,615' (West Ridge ascent, same summit, Cascade River Road trailhead)"
+     },
+     {
+      "url": "https://www.climbhigherground.com/forbidden-peak-west-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,500 feet (West Ridge, Boston Basin trail)"
+     },
+     {
+      "url": "https://www.summitpost.org/route/166482/east-ledges.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Ledges: about 4 hours from the trailhead to the 8,300-ft saddle; about 2 hours from Boston Basin camps"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.jamesjusthiking.com/2013-trip-reports/forbidden-peak",
+    "https://www.climbhigherground.com/forbidden-peak-west-ridge",
+    "https://www.summitpost.org/route/166482/east-ledges.html"
+   ],
+   "confidence": "medium",
+   "notes": "Boston Basin trailhead. Gain is borrowed from West Ridge pages (same summit, same Boston Basin approach); no page gives a gain for East Ledges itself. dist_km left blank: no trailhead-to-base or summit distance stated for East Ledges."
+  }
+ },
+ "_skipped": {
+  "wa_big_kangaroo_going_down_under": "No page opened gives a south-face trailhead distance or total gain; MP area page gives only a gully length, West Route figures are a different line.",
+  "wa_big_kangaroo_kearney_thomas": "Same: no south-face distance or total gain found.",
+  "wa_big_kangaroo_skinny_start": "Same: no south-face distance or total gain found.",
+  "wa_big_kangaroo_walkabout": "Same: AAJ Walkabout article gives only wall heights.",
+  "wa_bonanza_peak_oregonian_route": "AAJ gives only the first ascent's atypical 32-mile bike/hike approach and route length; no Holden-based distance or total gain, only legs.",
+  "wa_needle_peak_north_ridge": "AAJ Northwest Ridge article gives no distance or gain; no other page found.",
+  "wa_castle_peak_pasayten_east_ridge": "No distance or gain found for this line.",
+  "wa_castle_peak_pasayten_north_ridge": "No distance or gain found for this line.",
+  "wa_castle_peak_pasayten_south_route": "No published distance for the Monument 78 or PCT south route; Freezeout Creek and Frosty figures are different lines.",
+  "wa_castle_peak_pasayten_the_drawbridge": "No distance or gain found for the Ross Lake approach.",
+  "wa_north_face_left_buttress": "No published one-way distance for the Ross Lake approach."
+ }
+}

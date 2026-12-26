@@ -1,0 +1,80 @@
+{
+ "co_stettner_s_ledges": {
+  "area": "co_lower_east_face",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/105762720/stettners-ledges",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5 miles in & 3000 feet up (approach to base) = 8.05 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105762720/stettners-ledges"
+   ],
+   "confidence": "medium",
+   "notes": "Longs Peak Trailhead, approach to base; the page's figure is approximate. Route tops out on Broadway."
+  }
+ },
+ "wa_south_early_winters_spire_nothing": {
+  "area": "wa_south_early_winters_spire",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/washington/rock-climbing/climb-south-early-winters-spire-south-arete",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,600 ft (South Arete from Blue Lake Trailhead)"
+     },
+     {
+      "url": "https://www.mountainproject.com/v/106257377",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Early Winters Spire approached from the Blue Lake Trail"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/124424403/nothing?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "descend South Arete"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/washington/rock-climbing/climb-south-early-winters-spire-south-arete",
+    "https://www.mountainproject.com/v/106257377",
+    "https://www.mountainproject.com/route/124424403/nothing?print=1"
+   ],
+   "confidence": "low",
+   "notes": "Blue Lake Trailhead. Gain borrowed from the South Arete (same summit and trailhead); Nothing's own page names no trailhead and only implies a top-out via the South Arete descent.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_rap_descent_from_top_of_lower_east_face": "A rappel descent, not an ascent line; no figures.",
+  "wa_north_early_winter_spire_constantino_whitelaw": "AAJ account gives no approach and ends just below the ridge; no figures.",
+  "wa_south_early_winters_spire_backseat_driver": "Page does not show it tops out on the summit (summit optional via South Arete) and gives no figures.",
+  "wa_south_early_winters_spire_south_east_mank": "No page found for this route.",
+  "wa_south_early_winters_spire_the_rubbernecker": "No page found for this route."
+ }
+}
