@@ -209,7 +209,7 @@ export default function CrewCard({openSheet,onSheetTaken,onSheetBack,onRecap,can
   const leave=fn=>{commitDrafts();setSheet(null);fromChatRef.current=false;if(fn)fn();};
   const ST={fontSize:13,fontWeight:800,color:C.text,textTransform:"uppercase",letterSpacing:0.5,marginBottom:8};
   const HINT={fontSize:12,color:C.textMuted,lineHeight:1.45};
-  const BOX={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12};
+  const BOX={background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:12};
   /* ONE status chip for every roster row (owner 2026-11-14: "the In box isn't the same size; Invited is a
      different size too"). Your own "In" is a label and everyone else's is a button with a chevron; both now
      share this box -- 44px on the phone, centred in the same minimum width -- and data-chip lets

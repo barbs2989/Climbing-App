@@ -22,11 +22,11 @@ import Chevron from "../src/components/Chevron.tsx";
 import { useWideScreen } from "./wideLayout.js";
 import { FONT_DISPLAY } from "./fonts.js";
 
-const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 12 });
+const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px", marginBottom: 12 }); /* a quiet card: no outline (owner 2026-12-25, the page-by-page mock-ups) */
 // THE AREA SHEET (owner, 2026-11-11: "create borders between each section so it reads nicely"): the area page's
 // top sections sit in ONE bordered sheet, split by 1px rules, instead of a stack of floating cards with 12px gaps
 // between them -- the gaps and card padding were most of the height you scrolled past to reach the areas below.
-export const areaSheet = C => ({ background: C.card, borderRadius: 12, border: "1px solid " + C.border, marginBottom: 16, overflow: "hidden" });
+export const areaSheet = C => ({ background: C.card, borderRadius: 12, marginBottom: 16, overflow: "hidden" });
 export const areaSection = (C, first) => ({ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border });
 const headRow = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 };
 const Head = ({ children, C }) => <div role="heading" aria-level={3} style={{fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{children}</div>;

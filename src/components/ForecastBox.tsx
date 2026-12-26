@@ -233,7 +233,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   }, [face, legs.floor, selDay && selDay.date]); // eslint-disable-line react-hooks/exhaustive-deps -- faceSun is written by this effect (would loop); runs per selected day, selDay is a fresh object
 
   if (!kind) return null;
-  const box = { background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: ROUTE_GAP };
+  const box = { background: C.card, borderRadius: 12, padding: "12px 16px", marginBottom: ROUTE_GAP };
   const head = <CardHead style={{ marginBottom: 8 }}>{"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()}</CardHead>;
   if (!pt) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>No conditions for this climb: neither it nor the area it is on has a location on file, so there is no forecast to read.</div></div>;
   if (wx && wx.error) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.amber, lineHeight: 1.55, marginBottom: 8 }}>Couldn’t load the forecast, so no flags are shown. This is not a reading of the conditions.</div><button onClick={function () { setTries(tries + 1); }} style={{ background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>;

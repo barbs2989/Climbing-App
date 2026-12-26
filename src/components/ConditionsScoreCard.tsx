@@ -101,7 +101,7 @@ interface ScoreFactor {
 const _cragWx: Record<string,unknown>={},_cragWxAt: Record<string,number>={},_cragAir: Record<string,unknown>={},_cragClim: Record<string,ScoreClimate>={},_cragSp: Record<string,unknown>={};
 const DIR8=["N","NE","E","SE","S","SW","W","NW"];
 const agoH=function(h: number){return h<48?h+" h ago":Math.round(h/24)+" days ago";};
-const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px"};
+const condBox={background:C.card,borderRadius:12,padding:"12px 16px"};
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
 export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seasonEl,forecastEl,rockFacts,rockEdit}: ConditionsScoreCardProps){
@@ -165,7 +165,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
      as in the full card: folding them into ROCK & DRYING must not make them vanish whenever the forecast does. */
   const rockAlone=rockFacts?<div><SL action={rockEdit}>Rock</SL><div style={condBox}>{condRow("Rock",rk?rk.label:"Rock unknown",rk?C.text:C.textMuted)}{rockFacts}</div></div>:null;
   const tail=<>{forecastEl?<div style={{marginBottom:ROUTE_GAP}}>{forecastEl}</div>:null}{rockAlone}{aspectEl}{seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}</>;
-  const box={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:ROUTE_GAP};
+  const box={background:C.card,borderRadius:12,padding:"12px 16px",marginBottom:ROUTE_GAP};
   const head=<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}><CardHead style={{marginBottom:0}}>CONDITIONS SCORE</CardHead>{hasPt?<button onClick={function(){setShowPrefs(!showPrefs);}} aria-expanded={showPrefs} aria-label="Your ideal conditions" style={{minHeight:44,background:"none",border:"1px solid "+(showPrefs?C.blue:C.border),color:showPrefs?C.blue:C.textSub,borderRadius:8,padding:"4px 8px",fontSize:12,fontWeight:700,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><ActionIcon name="settings" size={12} color="currentColor"/>Your conditions</button>:null}</div>;
   if(!hasPt)return <><div style={box}>{head}<div style={{fontSize:13,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>{tail}</>;
   if(wx&&wx.error)return <><div style={box}>{head}<div style={{fontSize:13,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}}>Try again</button></div>{tail}</>;
