@@ -240,6 +240,10 @@ const lonePitched = legs(T({ approachTimeHrs: 1.5, descentTimeHrs: 2 }, { pitche
 const walkPitched = legs(T(null, { pitches: 8, grade: "5.8" }));
 eq("ANCHOR: the pitched lone-leg fixtures rendered, and the walk model alone is longer than the lone legs", !!lonePitched && !!walkPitched && walkPitched.down > 2 * 60, true);
 eq("before a climb of its own, a lone stored descent is the Descent and a lone stored approach the Approach", lonePitched && walkPitched ? JSON.stringify([lonePitched.down, walkPitched.summit - lonePitched.summit > 0]) : null, JSON.stringify([2 * 60, true]));
+/* A walk-up that stores the way up, the way down AND a total that is their sum stores the whole day (Mount Si:
+   2 up, 1.5 down, 3.5 car to car), so the pair is printed as published. */
+const lonePair = legs(T({ approachTimeHrs: 2, descentTimeHrs: 1.5, totalHrs: 3.5 }));
+eq("a walk-up storing the way up, the way down and their sum as the total prints the pair as published", lonePair ? JSON.stringify([lonePair.summit, lonePair.down]) : null, JSON.stringify([(6 + 2) * 60, 1.5 * 60]));
 eq("...and lone stored legs SHORTER than the walk model leave the walk unchanged on a walk-up (a floor never shortens)", loneShort && walkOnly ? JSON.stringify([loneShort.summit, loneShort.down]) === JSON.stringify([walkOnly.summit, walkOnly.down]) : null, true);
 /* A stored approach is not a hole: with no distance or gain on file the Approach tile states the
    stored leg as a value, not a floor, and the lower-bound note stays away when both legs are stored. */

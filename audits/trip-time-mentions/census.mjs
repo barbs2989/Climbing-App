@@ -12,6 +12,8 @@ const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-triptime-")), "b
 await build({ stdin: { contents: `export { tripProfile } from ${j("lib/tripProfile.js")};export { planTimes } from ${j("lib/planTimes.js")};export { tripLegGeometry } from ${j("lib/tripLegs.js")};export { dbRouteToCamel } from ${j("lib/db-route-row.js")};`, resolveDir: ROOT, loader: "js" }, bundle: true, format: "cjs", platform: "node", jsx: "automatic", loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" }, outfile: out, logLevel: "silent" });
 const A = createRequire(import.meta.url)(out);
 const SNAP = process.env.SNAP || "snap";
+const PLAN = process.env.PLAN ? new Map(JSON.parse(fs.readFileSync(process.env.PLAN, "utf8")).map(p => [p.id, p])) : null;
+const patched = r => { const p = PLAN && PLAN.get(r.id); if (!p) return r; const n = { ...r, ...p.set }; for (const e of p.text_edits || []) if (typeof n[e.col] === "string") n[e.col] = n[e.col].replace(e.find, e.replace); return n; };
 const ix = JSON.parse(fs.readFileSync(SNAP + "/index.json", "utf8"));
 const W = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, half: 0.5, couple: 2, few: 3 };
 const N = "(\\d{1,2}(?:\\.\\d+)?|half an?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a couple(?: of)?|a few)";
@@ -34,7 +36,7 @@ const hoursNum = h => { if (h == null || h === "") return null; const m = String
 const off = (lo, hi, shown, f = 1.5) => shown > 0 && (shown > hi * f || shown < lo / f) && Math.abs(shown - (shown > hi ? hi : lo)) >= 0.75;
 for (const v of Object.values(ix.states)) for (const p of v.parts) {
   const part = JSON.parse(zlib.gunzipSync(fs.readFileSync(SNAP + "/" + p.file)));
-  for (const r of part.routes) {
+  for (const r0 of part.routes) { const r = patched(r0);
     den.routes++;
     let R, P; try { R = A.dbRouteToCamel(r); P = A.planTimes(R); } catch { continue; }
     if (!P.anyTimed) continue; den.timed++;

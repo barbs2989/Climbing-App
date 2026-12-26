@@ -7,10 +7,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-pvp-")), "b.cjs");
 await build({ stdin: { contents: `export { planTimes } from ${j("lib/planTimes.js")};export { tripProfile } from ${j("lib/tripProfile.js")};export { tripLegGeometry } from ${j("lib/tripLegs.js")};export { dbRouteToCamel } from ${j("lib/db-route-row.js")};`, resolveDir: ROOT, loader: "js" }, bundle: true, format: "cjs", platform: "node", jsx: "automatic", loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" }, outfile: out, logLevel: "silent" });
 const A = createRequire(import.meta.url)(out); const SNAP = process.env.SNAP || "snap";
+const PLAN = process.env.PLAN ? new Map(JSON.parse(fs.readFileSync(process.env.PLAN, "utf8")).map(p => [p.id, p])) : null;
+const patched = r => { const p = PLAN && PLAN.get(r.id); if (!p) return r; const n = { ...r, ...p.set }; for (const e of p.text_edits || []) if (typeof n[e.col] === "string") n[e.col] = n[e.col].replace(e.find, e.replace); return n; };
 const ix = JSON.parse(fs.readFileSync(SNAP + "/index.json", "utf8")); const rd = x => Math.round(x * 10) / 10;
 const den = { withTiming: 0, anyLeg: 0 }, diff = { approach: [], summit: [], descent: [], total: [] }, shape = {};
 for (const v of Object.values(ix.states)) for (const p of v.parts) { const part = JSON.parse(zlib.gunzipSync(fs.readFileSync(SNAP + "/" + p.file)));
-  for (const r of part.routes) { const tm = r.timing; if (!tm || typeof tm !== "object") continue; if (![tm.approachTimeHrs, tm.summitTimeHrs, tm.descentTimeHrs, tm.totalHrs].some(x => x != null)) continue; den.withTiming++;
+  for (const r0 of part.routes) { const r = patched(r0); const tm = r.timing; if (!tm || typeof tm !== "object") continue; if (![tm.approachTimeHrs, tm.summitTimeHrs, tm.descentTimeHrs, tm.totalHrs].some(x => x != null)) continue; den.withTiming++;
     const P = A.planTimes(A.dbRouteToCamel(r)); const whole = !!P.publishedIsWholeDay;
     const pairs = { approach: [tm.approachTimeHrs, whole ? null : P.hikeH], summit: [tm.summitTimeHrs, P.techH], descent: [tm.descentTimeHrs, whole ? null : P.downH], total: [tm.totalHrs, P.tripH] };
     const sh = P.publishedIsWholeDay ? "wholeDay" : P.pushInclDescent ? "push" : P.summitDayFromCamp ? "camp" : P.derivedHoldsDescent ? "derived" : P.legsStored ? "legs" : "lone";

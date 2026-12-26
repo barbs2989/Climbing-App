@@ -896,5 +896,3400 @@
    "descent": 4.8,
    "total": 15.3
   }
+ },
+ {
+  "id": "wa_earl_peak_standup_creek_route",
+  "area_id": "wa_earl_peak",
+  "name": "Standup Creek Route",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 3.27 hr; Full trip time prints 4.9 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach (car to summit) about 4.5 hr; descent about 3.5 hr summit to car",
+  "evidence": "One timed report reached the saddle in 3 hr 16 min (the stored 3.27), the summit 4 hr 35 min after starting and the car 4 hr after leaving the top; another took 5 hr 19 min up from a lower start and about 3 hr down.",
+  "sources": [
+   "https://kuresman.com/2024/Earl_Peak_Standup/Report_Earl_Peak_Standup.html",
+   "https://www.yellowleaf.org/scramble/g/r/2005-11-19-earl.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3.27,
+    "recommendedStart": "Early start recommended; allow a full day given repeated creek crossings and cross-country ridge work."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 8,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 4.5,
+    "recommendedStart": "Early start recommended; allow a full day given repeated creek crossings and cross-country ridge work."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 4.9,
+   "climb": 0,
+   "descent": 4.2,
+   "total": 9
+  },
+  "printedAfter": {
+   "approach": 4.5,
+   "climb": 0,
+   "descent": 3.5,
+   "total": 8
+  }
+ },
+ {
+  "id": "wa_ellen_pea",
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "name": "Ellen Pea",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 1 hr; Full trip time and TRIP PROFILE print 5 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?",
+   "approach: PUBLISHED TIMES says 0.75 hr; Full trip time prints 1.5 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach about 1 hr car to base; descent about 1.5 hr summit to car (about 1 hr of rappels, then the gully)",
+  "evidence": "One party's account takes about 45 min up the gully to the base, was back at the base an hour after starting to rappel and at the cars not long after; the page's own approach text gives about 1 hr to 1 hr 10 min. No climbing time was found.",
+  "sources": [
+   "https://stephabegg.com/?p=8736",
+   "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 1,
+    "approachTimeHrs": 0.75,
+    "recommendedStart": "Pre-dawn / alpine start in summer to beat heat on the south-facing wall"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 1.5,
+    "approachTimeHrs": 1,
+    "recommendedStart": "Pre-dawn / alpine start in summer to beat heat on the south-facing wall"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.5,
+   "climb": 5.8,
+   "descent": 1.3,
+   "total": 8.6
+  },
+  "printedAfter": {
+   "approach": 1.5,
+   "climb": 5.8,
+   "descent": 1.5,
+   "total": 8.8
+  }
+ },
+ {
+  "id": "wa_flight_of_the_falcon",
+  "area_id": "wa_waterfall_basin",
+  "name": "Flight of the Falcon",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 6 hr stored; written waysIn: ~2 hr to the basin. Way in puts the Waterfall Basin walk-in at a third of the Approach tile.",
+   "total: PUBLISHED TIMES total is 17.83 hr (legs {\"a\":6,\"s\":4.33,\"d\":5.8,\"t\":17.83}); Full trip time prints 16.1 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "way in about 6 hr car to the base; stored legs and the 17.83 hr car-to-car total are right",
+  "evidence": "A timed account gives 6 hr car to base, 4 hr 20 min climbing, 40 min summit to base and 5 hr 10 min base to car, 17 hr 50 min car to car including stops; about 2 hr is only the creek crossing partway in.",
+  "sources": [
+   "https://stephabegg.com/?p=8738"
+  ],
+  "seen": {
+   "approach_variants": [
+    {
+     "name": "Squire Creek road walk, white-boulder streambed and ford into Waterfall Basin",
+     "hours": "~2 hr to the basin",
+     "notes": "Darrington to the end of Squire Creek Road (Madison Ave south, T, right on Darrington Street). The road is gated by a washout.\n\nOn foot: old roadbed, flagged landslide crossing at about five minutes, original road end at 30-40 minutes, then 20-30 minutes more to the wide dry streambed full of white boulders. That is the turn-off, and it is the last one before the trail heads south out of the valley.\n\nDescend the bed roughly 200 feet, trend left into the alders to find the informal path, follow it about 30 minutes to the ford of Squire Creek, then keep on as the trail fades along the underground creek bed until the basin opens, about two hours from the car. That is only the basin: Salish Peak's base is higher still, reached by scrambling up the left side of Roan Wall, and the full approach to this route runs about six hours.",
+     "season": "Summer, once the ford drops and the basin snow has gone",
+     "hazards": [
+      "Ford of Squire Creek in high flow",
+      "Landslide crossing on the old roadbed",
+      "Path fades entirely in the basin",
+      "Residual avalanche snow at the base early in the season"
+     ],
+     "baseFinding": "All the Waterfall Basin lines are found from the same reference: follow the creek bed until the thin boulder-filled watercourse comes down directly from the wall, scramble it, and you are at the base with Martha's Place — the huge overhung boulder — beside you. From there pick the line off the wall. Note the route name is a bird reference, not a closure: there is no known raptor closure for this basin, so do not read the name as a seasonal restriction."
+    }
+   ]
+  },
+  "set": {
+   "approach_variants": [
+    {
+     "name": "Squire Creek road walk, white-boulder streambed and ford into Waterfall Basin",
+     "hours": "6",
+     "notes": "Darrington to the end of Squire Creek Road (Madison Ave south, T, right on Darrington Street). The road is gated by a washout.\n\nOn foot: old roadbed, flagged landslide crossing at about five minutes, original road end at 30-40 minutes, then 20-30 minutes more to the wide dry streambed full of white boulders. That is the turn-off, and it is the last one before the trail heads south out of the valley.\n\nDescend the bed roughly 200 feet, trend left into the alders to find the informal path, follow it about 30 minutes to the ford of Squire Creek, then keep on as the trail fades along the underground creek bed until the basin opens, about two hours from the car. That is only the basin: Salish Peak's base is higher still, reached by scrambling up the left side of Roan Wall, and the full approach to this route runs about six hours.",
+     "season": "Summer, once the ford drops and the basin snow has gone",
+     "hazards": [
+      "Ford of Squire Creek in high flow",
+      "Landslide crossing on the old roadbed",
+      "Path fades entirely in the basin",
+      "Residual avalanche snow at the base early in the season"
+     ],
+     "baseFinding": "All the Waterfall Basin lines are found from the same reference: follow the creek bed until the thin boulder-filled watercourse comes down directly from the wall, scramble it, and you are at the base with Martha's Place — the huge overhung boulder — beside you. From there pick the line off the wall. Note the route name is a bird reference, not a closure: there is no known raptor closure for this basin, so do not read the name as a seasonal restriction."
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6,
+   "climb": 4.3,
+   "descent": 5.8,
+   "total": 16.1
+  },
+  "printedAfter": {
+   "approach": 6,
+   "climb": 4.3,
+   "descent": 5.8,
+   "total": 16.1
+  }
+ },
+ {
+  "id": "wa_forbidden_peak_northeast_face",
+  "area_id": "wa_forbidden_peak",
+  "name": "Northeast Face",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 16 hr (legs {\"a\":3.5,\"s\":12,\"d\":null,\"t\":16}); Full trip time prints 19.8 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "descent leg (high camp to car) about 2 hr; total about 17.5 hr (3.5 approach, 12 summit day back to camp, 2 hike out)",
+  "evidence": "A timed account from the same Boston Basin camps gives 2 hr from camp down to the car, and says the camps are about 2 hr from the trailhead. The stored total of 16 has no hike-out leg, while the 12 hr summit day already ends at camp.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/forbidden-wr/",
+   "https://stephabegg.com/trip-reports/washington/torment-forbidden/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 16,
+    "summitTimeHrs": 12,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Alpine start from high camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 4,
+      "note": "Hike from the trailhead into Boston Basin and camp near 6,400 ft on the peak's east side.",
+      "fromTo": "Approach to Boston Basin camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 12,
+      "note": "A less-traveled, more remote line on Forbidden's east side; climb mixed snow and rock to gain the upper mountain and the summit, then descend the standard West Ridge notch and coul…",
+      "fromTo": "Northeast Face to summit, descend West Ridge couloir",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 17.5,
+    "summitTimeHrs": 12,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Alpine start from high camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 4,
+      "note": "Hike from the trailhead into Boston Basin and camp near 6,400 ft on the peak's east side.",
+      "fromTo": "Approach to Boston Basin camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 12,
+      "note": "A less-traveled, more remote line on Forbidden's east side; climb mixed snow and rock to gain the upper mountain and the summit, then descend the standard West Ridge notch and coul…",
+      "fromTo": "Northeast Face to summit, descend West Ridge couloir",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.5,
+   "climb": 12,
+   "descent": 4.3,
+   "total": 19.8
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 12,
+   "descent": 2,
+   "total": 17.5
+  }
+ },
+ {
+  "id": "wa_gilbert_peak_klickton_divide",
+  "area_id": "wa_gilbert_peak",
+  "name": "Klickton Divide (via Warm Lake)",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 15.9 hr modelled; written plan: 4.5 + 7.5 = 12 hr over two days. Printed total is about a third above the plan, nearly four hours."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to Warm Lake about 4.25 hr, camp to summit about 2 hr, summit to car about 5.5 hr; about 11.75 hr in all",
+  "evidence": "A timed two-day log of this route: trailhead to Warm Lake 4 hr 11 min, camp to summit 2 hr 1 min, summit to camp 1 hr 24 min, camp to trailhead 4 hr. It agrees with the written plan (4.5 + 7.5 = 12 hr); only one leg-by-leg source was found.",
+  "sources": [
+   "https://yellowleaf.org/scramble/g/r/2004-10-04--2004-10-05-Mount-Curtis-Gilbert-via-Klickton-Div.html"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "approachTimeHrs": 4.25,
+    "summitTimeHrs": 2,
+    "descentTimeHrs": 5.5,
+    "totalHrs": 11.75
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 8.4,
+   "climb": 0,
+   "descent": 7.5,
+   "total": 15.9
+  },
+  "printedAfter": {
+   "approach": 4.3,
+   "climb": 2,
+   "descent": 5.5,
+   "total": 11.8
+  }
+ },
+ {
+  "id": "wa_glacier_peak_cool_glacier_gerdine",
+  "area_id": "wa_glacier_peak",
+  "name": "Disappointment Peak Cleaver (Gerdine Ridge / Cool Glacier)",
+  "state": "Washington",
+  "conflict": [
+   "summit day: printed plan summit day 8 hr stored; written bivy: thirteen hours camp to camp is normal. Summit day from Glacier Gap differs by five hours."
+  ],
+  "verdict": "text_wrong",
+  "correct": "summit day about 8 hr camp to camp from Glacier Gap",
+  "evidence": "A June 2026 report recorded Glacier Gap to summit and back in 7 hr 47 min. An August 2020 party camped a mile short of the Gap left at 4:25, summited at 9:15 and was back at the Gap around noon.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2026-06-24.173253481717",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-16-1370485436"
+  ],
+  "seen": {
+   "bivy": [
+    {
+     "why": "The high camp for this side of the mountain: large area with many tent sites, meltwater nearby, and the summit within one long day.",
+     "elev": 7300,
+     "name": "Glacier Gap",
+     "role": "main",
+     "type": "camp",
+     "notes": "This is the high camp for Glacier Peak by the Cool Glacier and Gerdine Ridge, and the single most-used climbing camp on the mountain. It sits at about 7,300 feet at the head of the basin, reached by crossing what is left of the White Chuck Glacier northeast from the White Pass area — and what is left is the point, because that glacier has retreated faster than almost anything else in the range and the crossing is now largely bare rock, pumice and meltwater ponds rather than ice. From camp the route works up the ridge to about 8,400 feet, traverses onto the upper Suiattle Glacier, gains the upper Cool Glacier around 9,200 feet and climbs it westward to regain the ridge for the summit. Summit day from here runs long by any measure and thirteen hours camp to camp is normal rather than slow. Being a gap it funnels wind, so build or use the rock walls. Most parties take three days from the North Fork Sauk road and a fourth is worth having for weather.",
+     "water": "Meltwater streams off the surrounding snowfields, running through most of the climbing season but silty; late in a hot summer it can be reduced to a drip from the base of a snow patch, so scout it on arrival rather than at dinner time",
+     "nights": [
+      1,
+      2
+     ],
+     "permit": "Free self-issue Glacier Peak Wilderness permit. No fires — this is bare rock, pumice and alpine ground above treeline with no wood and nothing that recovers. Twelve-person party limit. Human waste needs carrying out or burying properly well away from the meltwater, which everybody camped here is drinking.",
+     "capacity": "A large basin with many bivouac sites and rock-walled platforms — it takes a lot of parties without feeling crowded, and there is always room to build another windbreak"
+    },
+    {
+     "why": "Only a couple of hours from the trailhead, so it suits a late start or a four-day trip. It leaves a very long carry up to Glacier Gap the next morning.",
+     "elev": 2950,
+     "name": "Mackinaw Shelter camp, North Fork Sauk",
+     "role": "route",
+     "type": "camp",
+     "notes": "This is the first night for a Glacier Peak climb by the Cool Glacier and Gerdine Ridge, which is the route most parties use now that the western approaches have gone. It sits about five flat miles up the North Fork Sauk trail through genuinely large old-growth, and the walk in is easy enough that a party arriving late in the day can still reach it. The shelter the camp is named for collapsed years ago and there is no roof here — treat the name as a map label rather than a promise. Camping here rather than pushing on matters because the next three miles gain three thousand feet in relentless switchbacks with no reliable water on them, so this is the place to drink, fill everything you carry, and start that climb cool. Coming out, most parties pass straight through. Access is the problem rather than the camp: the December 2025 storms damaged roads and trails across this side of the wilderness and reaching the North Fork Sauk trailhead at all should be confirmed before the drive, not assumed.",
+     "water": "Excellent and year-round — the North Fork Sauk runs right past the camp, and this is the last dependable water before White Pass",
+     "nights": [],
+     "permit": "Free self-issue Glacier Peak Wilderness permit, filled in and deposited at the trailhead box. Party size is capped at twelve, counting people and stock together. A Northwest Forest Pass or America the Beautiful pass covers parking at the road end. Fires are not banned outright at this elevation but summer forest-wide restrictions routinely prohibit all open flame from midsummer, so plan on a stove.",
+     "capacity": "A handful of established sites in the trees on a river bench, comfortably two or three parties, and the only organised camping in the valley bottom"
+    },
+    {
+     "why": "Halfway-point camp on the PCT for a four-day split, with water and meadow sites. It shortens day one but lengthens the day to Glacier Gap.",
+     "elev": 5900,
+     "name": "White Pass and the Foam Creek benches under White Mountain",
+     "role": "route",
+     "type": "camp",
+     "notes": "White Pass at about 5,900 feet is the second night for a Glacier Peak climb, or the first if a strong party pushes the whole eight and a half miles and three thousand feet from the road in one go. It is the point where the North Fork Sauk trail meets the long-distance crest trail and where the climbing approach turns east. From here a boot path runs east-northeast under the southeast side of White Mountain for a bit over a mile toward a high shoulder, then the Foam Creek path traverses on toward an eastern col at around 6,600 feet for the first view of the mountain. Parties who want to break the approach differently camp somewhere along that traverse rather than at the pass itself, which trades a sheltered established site for wind and a shorter summit day. It is exposed ground once you leave the pass, with nothing to hide behind in a thunderstorm, and the traverse is genuinely confusing in fog.",
+     "water": "A small spring and snowmelt at the pass, dependable early but often down to a trickle by late season; the benches toward Foam Creek hold snowmelt into midsummer and then dry out",
+     "nights": [],
+     "permit": "Free self-issue Glacier Peak Wilderness permit, twelve-person party limit. Northwest Forest Pass at the trailhead. Camp on the existing bare sites — this is fragile subalpine meadow that recovers slowly and is heavily used. Carry a stove; open flame is inappropriate here and is usually prohibited outright under summer restrictions.",
+     "capacity": "Several established sites just south of the pass, plus scattered ground on the benches east of it; a popular crossroads with a long-distance trail running through it, so expect other parties in July and August"
+    },
+    {
+     "name": "Mackinaw Shelter (former shelter site)",
+     "role": "hidden"
+    }
+   ]
+  },
+  "set": {
+   "bivy": [
+    {
+     "why": "The high camp for this side of the mountain: large area with many tent sites, meltwater nearby, and the summit within one long day.",
+     "elev": 7300,
+     "name": "Glacier Gap",
+     "role": "main",
+     "type": "camp",
+     "notes": "This is the high camp for Glacier Peak by the Cool Glacier and Gerdine Ridge, and the single most-used climbing camp on the mountain. It sits at about 7,300 feet at the head of the basin, reached by crossing what is left of the White Chuck Glacier northeast from the White Pass area — and what is left is the point, because that glacier has retreated faster than almost anything else in the range and the crossing is now largely bare rock, pumice and meltwater ponds rather than ice. From camp the route works up the ridge to about 8,400 feet, traverses onto the upper Suiattle Glacier, gains the upper Cool Glacier around 9,200 feet and climbs it westward to regain the ridge for the summit. Summit day from here runs long by any measure and about eight hours camp to camp is normal. Being a gap it funnels wind, so build or use the rock walls. Most parties take three days from the North Fork Sauk road and a fourth is worth having for weather.",
+     "water": "Meltwater streams off the surrounding snowfields, running through most of the climbing season but silty; late in a hot summer it can be reduced to a drip from the base of a snow patch, so scout it on arrival rather than at dinner time",
+     "nights": [
+      1,
+      2
+     ],
+     "permit": "Free self-issue Glacier Peak Wilderness permit. No fires — this is bare rock, pumice and alpine ground above treeline with no wood and nothing that recovers. Twelve-person party limit. Human waste needs carrying out or burying properly well away from the meltwater, which everybody camped here is drinking.",
+     "capacity": "A large basin with many bivouac sites and rock-walled platforms — it takes a lot of parties without feeling crowded, and there is always room to build another windbreak"
+    },
+    {
+     "why": "Only a couple of hours from the trailhead, so it suits a late start or a four-day trip. It leaves a very long carry up to Glacier Gap the next morning.",
+     "elev": 2950,
+     "name": "Mackinaw Shelter camp, North Fork Sauk",
+     "role": "route",
+     "type": "camp",
+     "notes": "This is the first night for a Glacier Peak climb by the Cool Glacier and Gerdine Ridge, which is the route most parties use now that the western approaches have gone. It sits about five flat miles up the North Fork Sauk trail through genuinely large old-growth, and the walk in is easy enough that a party arriving late in the day can still reach it. The shelter the camp is named for collapsed years ago and there is no roof here — treat the name as a map label rather than a promise. Camping here rather than pushing on matters because the next three miles gain three thousand feet in relentless switchbacks with no reliable water on them, so this is the place to drink, fill everything you carry, and start that climb cool. Coming out, most parties pass straight through. Access is the problem rather than the camp: the December 2025 storms damaged roads and trails across this side of the wilderness and reaching the North Fork Sauk trailhead at all should be confirmed before the drive, not assumed.",
+     "water": "Excellent and year-round — the North Fork Sauk runs right past the camp, and this is the last dependable water before White Pass",
+     "nights": [],
+     "permit": "Free self-issue Glacier Peak Wilderness permit, filled in and deposited at the trailhead box. Party size is capped at twelve, counting people and stock together. A Northwest Forest Pass or America the Beautiful pass covers parking at the road end. Fires are not banned outright at this elevation but summer forest-wide restrictions routinely prohibit all open flame from midsummer, so plan on a stove.",
+     "capacity": "A handful of established sites in the trees on a river bench, comfortably two or three parties, and the only organised camping in the valley bottom"
+    },
+    {
+     "why": "Halfway-point camp on the PCT for a four-day split, with water and meadow sites. It shortens day one but lengthens the day to Glacier Gap.",
+     "elev": 5900,
+     "name": "White Pass and the Foam Creek benches under White Mountain",
+     "role": "route",
+     "type": "camp",
+     "notes": "White Pass at about 5,900 feet is the second night for a Glacier Peak climb, or the first if a strong party pushes the whole eight and a half miles and three thousand feet from the road in one go. It is the point where the North Fork Sauk trail meets the long-distance crest trail and where the climbing approach turns east. From here a boot path runs east-northeast under the southeast side of White Mountain for a bit over a mile toward a high shoulder, then the Foam Creek path traverses on toward an eastern col at around 6,600 feet for the first view of the mountain. Parties who want to break the approach differently camp somewhere along that traverse rather than at the pass itself, which trades a sheltered established site for wind and a shorter summit day. It is exposed ground once you leave the pass, with nothing to hide behind in a thunderstorm, and the traverse is genuinely confusing in fog.",
+     "water": "A small spring and snowmelt at the pass, dependable early but often down to a trickle by late season; the benches toward Foam Creek hold snowmelt into midsummer and then dry out",
+     "nights": [],
+     "permit": "Free self-issue Glacier Peak Wilderness permit, twelve-person party limit. Northwest Forest Pass at the trailhead. Camp on the existing bare sites — this is fragile subalpine meadow that recovers slowly and is heavily used. Carry a stove; open flame is inappropriate here and is usually prohibited outright under summer restrictions.",
+     "capacity": "Several established sites just south of the pass, plus scattered ground on the benches east of it; a popular crossroads with a long-distance trail running through it, so expect other parties in July and August"
+    },
+    {
+     "name": "Mackinaw Shelter (former shelter site)",
+     "role": "hidden"
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 7.5,
+   "climb": 4.7,
+   "descent": 9.8,
+   "total": 22
+  },
+  "printedAfter": {
+   "approach": 7.5,
+   "climb": 4.7,
+   "descent": 9.8,
+   "total": 22
+  }
+ },
+ {
+  "id": "wa_hadley_peak_cougar_divide",
+  "area_id": "wa_hadley_peak",
+  "name": "Cougar Divide Route",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 8.6 hr modelled; written plan: 5.5 hr single day. Same car-to-car day, three hours apart."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to summit about 4 hr, back about 3.5 hr, about 7.5 hr car to car",
+  "evidence": "A 2008 solo report took 4 hr from trailhead to summit. A 2024 day hiker took 8.5 hr for 10.3 mi with many breaks and a very slow descent. Another report that turned back short expected at least 8-9 hr. The plan's 5.5 hr is well under all of them.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2008090706",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-07-27.085144661337",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-07-23.6857986300"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early-morning start recommended"
+   },
+   "itinerary": {
+    "cal": "Season is August to October. This route is commonly done car-to-car in a single day thanks to the shorter, higher-starting approach.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Make an early start and allow roughly 5-6 hours to the summit and back. The round trip is about 10.6 miles with about 3,600 ft of cumulative gain.",
+      "hours": 5.5,
+      "miles": 10.6,
+      "title": "Climb Hadley Peak via Cougar Divide",
+      "gainFt": 3600,
+      "lossFt": 3600,
+      "packLb": 20,
+      "schedule": [],
+      "objective": "Summit and return to the trailhead"
+     }
+    ],
+    "totalNote": "A single-day round trip along Cougar Divide and Chowder Ridge to Hadley Peak, about 10.6 miles and 3,600 ft."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 7.5,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 4,
+    "recommendedStart": "Early-morning start recommended"
+   },
+   "itinerary": {
+    "cal": "Season is August to October. This route is commonly done car-to-car in a single day thanks to the shorter, higher-starting approach.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Make an early start and allow roughly 5-6 hours to the summit and back. The round trip is about 10.6 miles with about 3,600 ft of cumulative gain.",
+      "hours": 7.5,
+      "miles": 10.6,
+      "title": "Climb Hadley Peak via Cougar Divide",
+      "gainFt": 3600,
+      "lossFt": 3600,
+      "packLb": 20,
+      "schedule": [],
+      "objective": "Summit and return to the trailhead"
+     }
+    ],
+    "totalNote": "A single-day round trip along Cougar Divide and Chowder Ridge to Hadley Peak, about 10.6 miles and 3,600 ft."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 4.6,
+   "climb": 0,
+   "descent": 4,
+   "total": 8.6
+  },
+  "printedAfter": {
+   "approach": 4,
+   "climb": 0,
+   "descent": 3.5,
+   "total": 7.5
+  }
+ },
+ {
+  "id": "wa_hurry_up_peak_south_ridge",
+  "area_id": "wa_hurry_up_peak",
+  "name": "South Ridge",
+  "state": "Washington",
+  "conflict": [
+   "summit day: printed climb 5.3 hr stored, descent 7.1 hr modelled; written descent_text: 3-3.5 hr round trip from camp for the side-trip. Summit round trip from camp is shorter than the climb tile alone; plan day two is 9 hr."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "camp to summit about 2 hr (about 3.25 hr round trip from camp); summit to car about 7 hr",
+  "evidence": "A timed report gives 3.2 hr round trip from Kool-Aid Lake to the summit, matching the page's 3-3.5 hr, and 6.8 hr from the trailhead to the lake with packs. The stored 9 hr summit time is the plan's whole second day (climb and hike out), not camp to summit.",
+  "sources": [
+   "https://trailcatjim.com/ptarmigan-traverse-hurry-up-peak-leconte-mtn-old-guard-peak-dome-peak/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 14.5,
+    "summitTimeHrs": 9,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 5.5,
+    "recommendedStart": "4:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 5.5,
+      "note": "Hike the maintained Cascade Pass Trail to Cascade Pass, then leave the trail and climb cross-country over the Cache Glacier remnant to Cache Col before dropping about a mile to cam…",
+      "fromTo": "Approach to Kool-Aid Lake",
+      "section": "Approach"
+     },
+     {
+      "hrs": 9,
+      "note": "An early start lets you climb the peak on firm snow before it softens: cross the snow band near 7,100 ft and take a gully up to the summit ridge, then follow it past a false summit to the true top.",
+      "fromTo": "Climb Hurry-Up Peak, then hike out",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 14.5,
+    "summitTimeHrs": 2,
+    "descentTimeHrs": 7,
+    "approachTimeHrs": 5.5,
+    "recommendedStart": "4:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 5.5,
+      "note": "Hike the maintained Cascade Pass Trail to Cascade Pass, then leave the trail and climb cross-country over the Cache Glacier remnant to Cache Col before dropping about a mile to cam…",
+      "fromTo": "Approach to Kool-Aid Lake",
+      "section": "Approach"
+     },
+     {
+      "hrs": 9,
+      "note": "An early start lets you climb the peak on firm snow before it softens: cross the snow band near 7,100 ft and take a gully up to the summit ridge, then follow it past a false summit to the true top.",
+      "fromTo": "Climb Hurry-Up Peak, then hike out",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.5,
+   "climb": 5.3,
+   "descent": 3.7,
+   "total": 14.5
+  },
+  "printedAfter": {
+   "approach": 5.5,
+   "climb": 2,
+   "descent": 7,
+   "total": 14.5
+  }
+ },
+ {
+  "id": "wa_klawatti_peak_sw_buttress",
+  "area_id": "wa_klawatti_peak",
+  "name": "Klawatti Peak SW Buttress",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 5.7 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach to Klawatti Col about 8 hr, climb 1-2 hr, descent about 6.5 hr summit to car",
+  "evidence": "A club route guide (read as a search excerpt only) gives 7-9 hr trailhead to Klawatti Col and 5-6 hr back; SummitPost gives 1-2 hr col to summit on this buttress; a WTA report has 6 hr up and 3.75 hr down for the Eldorado ice camp short of the col. The stored 2 hr descent can only be summit to camp. The club page could not be opened, and which of its URLs the excerpt came from is not confirmed.",
+  "sources": [
+   "https://www.mountaineers.org/activities/routes-places/inspiration-mcallister-klawatti-ice-cap",
+   "https://summitpost.org/mountain/152520",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-05-27.0284414101"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 10,
+    "summitTimeHrs": 2,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 6,
+    "recommendedStart": "Climbed as a summit-day outing directly from the Klawatti/icecap camp, typically alongside a broader Eldorado-Klawatti icecap traverse"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 16.5,
+    "summitTimeHrs": 2,
+    "descentTimeHrs": 6.5,
+    "approachTimeHrs": 8,
+    "recommendedStart": "Climbed as a summit-day outing directly from the Klawatti/icecap camp, typically alongside a broader Eldorado-Klawatti icecap traverse"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6.6,
+   "climb": 2,
+   "descent": 5.7,
+   "total": 14.3
+  },
+  "printedAfter": {
+   "approach": 8,
+   "climb": 2,
+   "descent": 6.5,
+   "total": 16.5
+  }
+ },
+ {
+  "id": "wa_koala_krack",
+  "area_id": "wa_kangaroo_temple",
+  "name": "Koala Krack",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 5.3 hr modelled; written plan: 8 hr Hairpin and back. Same car-to-car outing, 2.7 hours apart."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "about 2 hr car to base; about 5 hr car to car for this 30 ft pitch, not 8 hr",
+  "evidence": "Mountain Project gives about 1 hr to Kangaroo Pass and 1 hr more to the routes, SummitPost 1.5-2 hr to the base, and a trip report about 1 hr to the pass plus a short traverse; Mountain Project lists Koala Krack as a single 30 ft pitch. The 5 hr day is those legs added, not a published car-to-car time.",
+  "sources": [
+   "https://www.mountainproject.com/area/107811443/kangaroo-temple",
+   "https://summitpost.org/kangaroo-temple/815101",
+   "https://stevensong.com/usa/washington/kangaroo-temple/",
+   "https://www.mountainproject.com/route/119300522/koala-krack"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": null
+   },
+   "itinerary": {
+    "cal": "June through September, once snow clears from the gully between Kangaroo Pass and the North Face. It is a day climb from the Washington Pass hairpin, and most parties sleep at the pullout or a nearby campground the night before.",
+    "days": [
+     {
+      "n": 1,
+      "note": "A faint, cairned climbers' trail crosses talus and forest to Kangaroo Pass in about an hour. Traverse below Wallaby Peak's slabs, then go up a loose gully to the notch below the North Face. After the usual three pitches, Koala Krack is a short wide 5.4 crack (gear to 5\") from the sandy unroping area to the cairned bolted rappel station. Two to three rappels and some 4th-class downclimbing return you to the notch.",
+      "hours": 8,
+      "miles": 5,
+      "title": "Hairpin to Kangaroo Temple and back",
+      "gainFt": 2400,
+      "lossFt": 2400,
+      "packLb": 18,
+      "schedule": [],
+      "objective": "Climb the North Face with the Koala Krack finish and rappel"
+     }
+    ],
+    "totalNote": "One day from the hairpin: about an hour to Kangaroo Pass, a traverse and loose gully to the North Face, three short North Face pitches, then the Koala Krack variation to the summit rappel station."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2,
+    "recommendedStart": null
+   },
+   "itinerary": {
+    "cal": "June through September, once snow clears from the gully between Kangaroo Pass and the North Face. It is a day climb from the Washington Pass hairpin, and most parties sleep at the pullout or a nearby campground the night before.",
+    "days": [
+     {
+      "n": 1,
+      "note": "A faint, cairned climbers' trail crosses talus and forest to Kangaroo Pass in about an hour. Traverse below Wallaby Peak's slabs, then go up a loose gully to the notch below the North Face. After the usual three pitches, Koala Krack is a short wide 5.4 crack (gear to 5\") from the sandy unroping area to the cairned bolted rappel station. Two to three rappels and some 4th-class downclimbing return you to the notch.",
+      "hours": 5,
+      "miles": 5,
+      "title": "Hairpin to Kangaroo Temple and back",
+      "gainFt": 2400,
+      "lossFt": 2400,
+      "packLb": 18,
+      "schedule": [],
+      "objective": "Climb the North Face with the Koala Krack finish and rappel"
+     }
+    ],
+    "totalNote": "One day from the hairpin: about an hour to Kangaroo Pass, a traverse and loose gully to the North Face, three short North Face pitches, then the Koala Krack variation to the summit rappel station."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2.6,
+   "climb": 0.3,
+   "descent": 2.4,
+   "total": 5.3
+  },
+  "printedAfter": {
+   "approach": 2,
+   "climb": 0.3,
+   "descent": 2.4,
+   "total": 4.7
+  }
+ },
+ {
+  "id": "wa_little_annapurna_south_slopes",
+  "area_id": "wa_little_annapurna",
+  "name": "North Slopes",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 19.2 hr (approach modelled; stored total 12.5); written plan: 3 + 9.5 = 12.5 hr. Modelled approach 6.7 hr pushes total far above plan.",
+   "total: PUBLISHED TIMES total is 12.5 hr (legs {\"a\":null,\"s\":3,\"d\":9.5,\"t\":12.5}); Full trip time prints 19.2 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to Colchuck Lake camp 3 hr, camp to summit 3 hr, summit to car about 6.5 hr, total 12.5 hr",
+  "evidence": "A club party (read as a search excerpt only) took about 6 hr to the summit, 5.5 hr down and 12 hr car to car, and a speed round trip was 6.5 hr. The stored 9.5 hr 'descent' is the whole second plan day from camp, so no car-to-camp leg was stored and the model added a second 6.7 hr walk in. The club page could not be opened, and which of its URLs the excerpt came from is not confirmed.",
+  "sources": [
+   "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-little-annapurna",
+   "https://www.fastestknowntime.com/fkt/james-platts-little-annapurna-wa-2021-08-20",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2015-07-13.1327737425"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 12.5,
+    "summitTimeHrs": 3,
+    "descentTimeHrs": 9.5,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 3,
+      "note": "Hike from the Stuart Lake/Colchuck Lake Trailhead via the Colchuck Lake Trail (moderate, well-graded climb through forest and boulder fields) to camp at Colchuck Lake, 5,570 ft. Mo…",
+      "fromTo": "Approach to Colchuck Lake camp",
+      "section": "Climb"
+     },
+     {
+      "hrs": 9.5,
+      "note": "An early alpine start up the steep, loose Aasgard Pass gully (2,200+ ft in under 2 miles) gains the Enchantment plateau, from which an easy walk-up leads to the summit. Most partie…",
+      "fromTo": "Aasgard Pass to Little Annapurna, then out to trailhead",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 12.5,
+    "summitTimeHrs": 3,
+    "descentTimeHrs": 6.5,
+    "approachTimeHrs": 3,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 3,
+      "note": "Hike from the Stuart Lake/Colchuck Lake Trailhead via the Colchuck Lake Trail (moderate, well-graded climb through forest and boulder fields) to camp at Colchuck Lake, 5,570 ft. Mo…",
+      "fromTo": "Approach to Colchuck Lake camp",
+      "section": "Climb"
+     },
+     {
+      "hrs": 9.5,
+      "note": "An early alpine start up the steep, loose Aasgard Pass gully (2,200+ ft in under 2 miles) gains the Enchantment plateau, from which an easy walk-up leads to the summit. Most partie…",
+      "fromTo": "Aasgard Pass to Little Annapurna, then out to trailhead",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6.7,
+   "climb": 3,
+   "descent": 9.5,
+   "total": 19.2
+  },
+  "printedAfter": {
+   "approach": 3,
+   "climb": 3,
+   "descent": 6.5,
+   "total": 12.5
+  }
+ },
+ {
+  "id": "wa_little_sister_south_couloir",
+  "area_id": "wa_little_sister",
+  "name": "South Couloir",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 16.8 hr (approach modelled; stored total 12); written itinerary and plan: about 12 hr car to car. Printed total is 40% above the written car-to-car time.",
+   "total: PUBLISHED TIMES total is 12 hr (legs {\"a\":null,\"s\":6,\"d\":5.5,\"t\":12}); Full trip time prints 16.8 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "about 6 hr car to summit, 5.5 hr down, 12 hr car to car",
+  "evidence": "A winter party left 7:10-7:45 a.m., summited 1:00-1:30 p.m. and was back at 7:05 p.m., and a second log of that trip gives 11 hr 51 min, so the stored 6 hr is car to summit and the model added a walk in on top. The 5 + 1 split of those 6 hr is an estimate (the 6,240 ft col is under 400 ft below the summit), not a published time.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/little-sister/",
+   "https://www.yellowleaf.org/scramble/g/r/2015-01-31-little-sister.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 12,
+    "summitTimeHrs": 6,
+    "descentTimeHrs": 5.5,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early morning from the trailhead. The documented winter ascent left the cars at 7:10 a.m. and still finished after dark; in spring, start pre-dawn to reach the south-facing couloir while the snow is still firm and to bank daylight for the six-hour exit. Add 1-2 hours if FR 38 is gated and you are walking or biking road miles."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 12,
+    "summitTimeHrs": 1,
+    "descentTimeHrs": 5.5,
+    "approachTimeHrs": 5,
+    "recommendedStart": "Early morning from the trailhead. The documented winter ascent left the cars at 7:10 a.m. and still finished after dark; in spring, start pre-dawn to reach the south-facing couloir while the snow is still firm and to bank daylight for the six-hour exit. Add 1-2 hours if FR 38 is gated and you are walking or biking road miles."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.3,
+   "climb": 6,
+   "descent": 5.5,
+   "total": 16.8
+  },
+  "printedAfter": {
+   "approach": 5,
+   "climb": 1,
+   "descent": 5.5,
+   "total": 11.5
+  }
+ },
+ {
+  "id": "wa_mount_adams_lyman_glacier",
+  "area_id": "wa_mount_adams",
+  "name": "Lyman Glacier",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 5 hr stored; written bivy: a three-hour carry to High Camp. Same walk to High Camp, two hours apart; plan also says 5."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to High Camp about 3 hr; High Camp to car about 2-2.5 hr",
+  "evidence": "A timed report gives 3 hr up to High Camp and 2 hr back down (4.6 mi, 2,300 ft), and a 2024 party left at 6:30 p.m. and reached camp by about sunset. The hike-out figure rests on the one timed report; the summit day was not checked and is unchanged.",
+  "sources": [
+   "https://www.yellowleaf.org/scramble/g/r/2004-09-03-Mount-Adams-via-north-ridge.html",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-08-05.110637041599"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 19,
+    "summitTimeHrs": 10,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 5,
+    "recommendedStart": "~1 hr from camp from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 5,
+      "note": "Approach (typically via Killen Creek) to a high camp ~6,900 ft, positioned to traverse toward the Lyman Glacier the next day.",
+      "fromTo": "Approach to High Camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10,
+      "note": "An early start is essential. Traverse about an hour across lava fields and around the toe of Lava Ridge to the base of the Lyman Glacier at 8,000 ft, then climb moderate glacier te…",
+      "fromTo": "Traverse to the Lyman Glacier and climb to the summit",
+      "section": "Climb"
+     },
+     {
+      "hrs": 4,
+      "note": "Break camp and hike back out to the trailhead.",
+      "fromTo": "Hike out",
+      "section": "Descent"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "",
+    "days": [
+     {
+      "n": 1,
+      "note": "Approach (typically via Killen Creek) to a high camp ~6,900 ft, positioned to traverse toward the Lyman Glacier the next day.",
+      "hours": 5,
+      "miles": 4.1,
+      "title": "Approach to High Camp",
+      "gainFt": 2300,
+      "lossFt": 0,
+      "packLb": 40,
+      "schedule": [],
+      "objective": "Reach a high camp positioned for the Lyman Glacier"
+     },
+     {
+      "n": 2,
+      "note": "An early start is essential. Traverse about an hour across lava fields and around the toe of Lava Ridge to the base of the Lyman Glacier at 8,000 ft, then climb moderate glacier terrain and a crux chute (45-65°, ~50 ft) around 10,000 ft, negotiating crevasses and a bergschrund to reach the summit plateau.",
+      "hours": 10,
+      "miles": 6,
+      "title": "Traverse to the Lyman Glacier and climb to the summit",
+      "gainFt": 5400,
+      "lossFt": 5400,
+      "packLb": 20,
+      "schedule": [
+       {
+        "time": "~1 hr from camp",
+        "label": "Reach base of the Lyman Glacier (8,000 ft)",
+        "detail": "Traverse lava fields and around Lava Ridge."
+       },
+       {
+        "time": "",
+        "label": "Climb the crux chute",
+        "detail": "45-65° for about 50 ft near 10,000 ft, varies by year."
+       },
+       {
+        "time": "",
+        "label": "Summit",
+        "detail": "Via open upper slopes past crevasses and a bergschrund."
+       }
+      ],
+      "objective": "Climb the Lyman Glacier to the summit and return to camp"
+     },
+     {
+      "n": 3,
+      "note": "Break camp and hike back out to the trailhead.",
+      "hours": 4,
+      "miles": 4.1,
+      "title": "Hike out",
+      "gainFt": 0,
+      "lossFt": 2300,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Return to the trailhead"
+     }
+    ],
+    "totalNote": "A 3-day trip: approach to high camp, a long summit day on the Lyman Glacier with a technical crux chute near 10,000 ft, then a hike out."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 15.25,
+    "summitTimeHrs": 10,
+    "descentTimeHrs": 2.25,
+    "approachTimeHrs": 3,
+    "recommendedStart": "~1 hr from camp from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 5,
+      "note": "Approach (typically via Killen Creek) to a high camp ~6,900 ft, positioned to traverse toward the Lyman Glacier the next day.",
+      "fromTo": "Approach to High Camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10,
+      "note": "An early start is essential. Traverse about an hour across lava fields and around the toe of Lava Ridge to the base of the Lyman Glacier at 8,000 ft, then climb moderate glacier te…",
+      "fromTo": "Traverse to the Lyman Glacier and climb to the summit",
+      "section": "Climb"
+     },
+     {
+      "hrs": 4,
+      "note": "Break camp and hike back out to the trailhead.",
+      "fromTo": "Hike out",
+      "section": "Descent"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "",
+    "days": [
+     {
+      "n": 1,
+      "note": "Approach (typically via Killen Creek) to a high camp ~6,900 ft, positioned to traverse toward the Lyman Glacier the next day.",
+      "hours": 3,
+      "miles": 4.1,
+      "title": "Approach to High Camp",
+      "gainFt": 2300,
+      "lossFt": 0,
+      "packLb": 40,
+      "schedule": [],
+      "objective": "Reach a high camp positioned for the Lyman Glacier"
+     },
+     {
+      "n": 2,
+      "note": "An early start is essential. Traverse about an hour across lava fields and around the toe of Lava Ridge to the base of the Lyman Glacier at 8,000 ft, then climb moderate glacier terrain and a crux chute (45-65°, ~50 ft) around 10,000 ft, negotiating crevasses and a bergschrund to reach the summit plateau.",
+      "hours": 10,
+      "miles": 6,
+      "title": "Traverse to the Lyman Glacier and climb to the summit",
+      "gainFt": 5400,
+      "lossFt": 5400,
+      "packLb": 20,
+      "schedule": [
+       {
+        "time": "~1 hr from camp",
+        "label": "Reach base of the Lyman Glacier (8,000 ft)",
+        "detail": "Traverse lava fields and around Lava Ridge."
+       },
+       {
+        "time": "",
+        "label": "Climb the crux chute",
+        "detail": "45-65° for about 50 ft near 10,000 ft, varies by year."
+       },
+       {
+        "time": "",
+        "label": "Summit",
+        "detail": "Via open upper slopes past crevasses and a bergschrund."
+       }
+      ],
+      "objective": "Climb the Lyman Glacier to the summit and return to camp"
+     },
+     {
+      "n": 3,
+      "note": "Break camp and hike back out to the trailhead.",
+      "hours": 2.25,
+      "miles": 4.1,
+      "title": "Hike out",
+      "gainFt": 0,
+      "lossFt": 2300,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Return to the trailhead"
+     }
+    ],
+    "totalNote": "A 3-day trip: approach to high camp, a long summit day on the Lyman Glacier with a technical crux chute near 10,000 ft, then a hike out."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5,
+   "climb": 5.9,
+   "descent": 8.1,
+   "total": 19
+  },
+  "printedAfter": {
+   "approach": 3,
+   "climb": 5.9,
+   "descent": 6.4,
+   "total": 15.3
+  }
+ },
+ {
+  "id": "wa_mount_adams_mazama_glacier_headwall",
+  "area_id": "wa_mount_adams",
+  "name": "Mazama Glacier Headwall",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 6.7 hr modelled; written waysIn and approach_variants: 3-4 hr trailhead to Sunrise Camp. Tile far above way in and plan 3.5 hr, unless it times beyond the camp."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to Sunrise Camp 3.5 hr, camp to summit about 5 hr, summit to car about 5 hr",
+  "evidence": "SummitPost puts Sunrise Camp 3.3 miles and 2,600 ft above the Bird Creek Meadows lot; a timed party on the neighbouring Mazama Glacier took 4.25 hr camp to summit and 3 hr back to camp. With no stored times the printed 6.7 hr is the model's whole way up, not the walk to camp; the summit-to-car figure adds about 2 hr camp to car, which no source times on this side.",
+  "sources": [
+   "https://summitpost.org/mazama-glacier-headwall/158532",
+   "https://summitpost.org/mazama-glacier-via-cold-springs-trailhead/1003995"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": null
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 13.5,
+    "summitTimeHrs": 5,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": null
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6.7,
+   "climb": 0,
+   "descent": 5.6,
+   "total": 12.3
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 5,
+   "descent": 5,
+   "total": 13.5
+  }
+ },
+ {
+  "id": "wa_mount_adams_northwest_ridge",
+  "area_id": "wa_mount_adams",
+  "name": "North Ridge (West Face)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 5 hr; Full trip time and TRIP PROFILE print 9.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to High Camp 3 hr, camp to summit about 7 hr, summit to car about 5 hr",
+  "evidence": "A timed attempt gives 3 hr to High Camp, 3.5 hr on to 9,700 ft, 2.25 hr back to camp and 2 hr to the car, which supports the stored 5 hr descent (within a third once the upper 2,500 ft is added) over the modelled 9.2 hr. The 7 hr to the summit is extrapolated from that climbing rate; no full summit timing was found.",
+  "sources": [
+   "https://www.yellowleaf.org/scramble/g/r/2004-09-03-Mount-Adams-via-north-ridge.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": null,
+    "recommendedStart": null
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 15,
+    "summitTimeHrs": 7,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": 3,
+    "recommendedStart": null
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 8.4,
+   "climb": 3,
+   "descent": 5,
+   "total": 16.4
+  },
+  "printedAfter": {
+   "approach": 3,
+   "climb": 7,
+   "descent": 5,
+   "total": 15
+  }
+ },
+ {
+  "id": "wa_mount_baker_easton_glacier",
+  "area_id": "wa_mount_baker",
+  "name": "Easton Glacier",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 6.6 hr modelled; written descent: total descent time is 3-4 hours. Printed descent is about double the text."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 3.5 hr, camp to summit about 6 hr, descent about 5 hr summit to car (breaking camp included)",
+  "evidence": "One party gives 2.5 hr summit to camp and over 2 hr camp to trailhead; a single-push party left the summit at 8:30 and reached the car at 2 pm (5.5 hr); a slushy-snow party took 8.5 hr. Camp to summit was 5 hr and about 5.7 hr in two reports, so the stored 10.5 hr 'summit' leg is the whole summit day including the walk out.",
+  "sources": [
+   "https://www.14ers.com/php14ers/tripreport.php?trip=10498",
+   "https://summitpost.org/an-18-hour-day-on-mount-baker/820016",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-06-22.6330784259",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-07-11.8961118279",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-06-18.4677887213"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 14,
+    "summitTimeHrs": 10.5,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "2:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "Hike the Railroad Grade moraine from Schriebers Meadow up to one of the established high camps near 5,900-6,500 ft, leaving a long summit day for tomorrow. Flat sandy tent sites along the ridge; plan to melt snow…",
+      "fromTo": "Approach to high camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10.5,
+      "note": "Alpine start well before dawn to be off the upper glacier before the sun softens the snow. Rope up on the Easton Glacier, trend past Sherman Peak and along the base of the Roman Wa…",
+      "fromTo": "Summit push and hike out",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 14.5,
+    "summitTimeHrs": 6,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "2:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "Hike the Railroad Grade moraine from Schriebers Meadow up to one of the established high camps near 5,900-6,500 ft, leaving a long summit day for tomorrow. Flat sandy tent sites along the ridge; plan to melt snow…",
+      "fromTo": "Approach to high camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10.5,
+      "note": "Alpine start well before dawn to be off the upper glacier before the sun softens the snow. Rope up on the Easton Glacier, trend past Sherman Peak and along the base of the Roman Wa…",
+      "fromTo": "Summit push and hike out",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "text_edits": [
+   {
+    "col": "descent",
+    "find": "Total descent time is 3-4 hours.",
+    "replace": "Total descent time is about 5 hours."
+   }
+  ],
+  "printedBefore": {
+   "approach": 3.5,
+   "climb": 6.2,
+   "descent": 4.3,
+   "total": 14
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 6,
+   "descent": 5,
+   "total": 14.5
+  }
+ },
+ {
+  "id": "wa_mount_carru_scramble",
+  "area_id": "wa_mount_carru",
+  "name": "South Slopes Scramble",
+  "state": "Washington",
+  "conflict": [
+   "days: printed plan 4 days; written approach_variants: most combine Carru with Osceola and Lago over two or three days. Unclear whether 2-3 days means the whole trip or only summit days."
+  ],
+  "verdict": "text_wrong",
+  "correct": "whole trip from Slate Pass is three to four days when Carru is combined with its neighbours",
+  "evidence": "A 2012 party took 4 days car to car for Osceola, Carru and Rolo; a fast party climbing four peaks went Friday evening to Sunday; a 2021 party planned Osceola, Carru and Lago as a 3-day, 2-night trip.",
+  "sources": [
+   "https://yellowleaf.org/scramble/g/r/2012-09-22-25-osceola-carru-rollo.html",
+   "https://lemkeclimbs.com/pasayten-mini-slam",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2021-07-05-0271992606"
+  ],
+  "seen": {
+   "approach_variants": [
+    {
+     "name": "The south gully below the Carru-Lago col",
+     "camps": [
+      "Shellrock Basin",
+      "The high bench southwest of Shellrock Pass",
+      "The Berk Creek junction and the Middle Fork Pasayten river camps"
+     ],
+     "notes": "Carru sits between Osceola and the higher Mount Lago and is almost always climbed as one summit of several on a multi-day trip out of the Harts Pass road end. Two lines reach the country below it: the shorter drops from Slate Pass and Buckskin Ridge into the Middle Fork Pasayten, then goes by Fred's Lake and over the ridge crest into upper Eureka Creek and Shellrock Basin; the Monument Creek trail is longer with more up and down. Tread through this wilderness is lightly maintained, with blowdown on the valley trail and stretches where the path is fainter on the ground than it looks on a map. The climb itself is short, well under two hours from the base, and unremarkable, essentially a heap of scree and talus with parallel ribs running up it.",
+     "objHaz": [
+      "loose rock",
+      "cliff bands within the ascent gully",
+      "steep cliffed north face nearby",
+      "cross-country route-finding",
+      "no cell coverage"
+     ],
+     "season": "Mid-July to September",
+     "hazards": [
+      "Avalanche debris choking the lower gully (snapped timber, rubble)",
+      "Loose scree and talus on the ascent and worse on the descent",
+      "Short rock steps and cliff bands within the gully",
+      "Steep cliffed north face immediately off the summit crest; stay on the south side",
+      "Difficult creek crossings during snowmelt (June-early July)",
+      "Limited water on the high traverses between the peaks",
+      "Afternoon thunderstorms common on exposed ridges in July-August"
+     ],
+     "storedRow": true,
+     "baseFinding": "The base is a gully, and it identifies itself by being a mess. A scree-and-talus gully drops south off the Carru-Lago col and runs down to meet the trail; where it meets the trail it is typically choked with avalanche debris, meaning snapped timber, jammed branches and rubble piled in the bed. That debris is both the marker and the reason not to start there. Instead, climb the open forest on the right-hand, western side of the gully and step into the bed higher up, at about 6,600 ft, above the worst of the wreckage. Once in the gully the route is contained and hard to lose: scramble up it, weaving round a couple of short rock steps and small cliff bands, until the walls fall back and the ground opens out near the col. That opening-out is the second checkpoint. At that point turn left, to the west, onto the broad southeast ridge and follow the parallel scree ribs to the summit; the ribs run in the direction of travel and any of them will do. The single thing to watch on the upper mountain is which side of the crest you are on. Carru's north side is a steep, cliffed face and is not part of any route here, so if the ground in front of you falls away as a wall rather than a slope you have crossed the crest and should step back south."
+    },
+    {
+     "name": "From Slate Pass down the Middle Fork Pasayten",
+     "trip": {
+      "bivy": [
+       {
+        "name": "Shellrock Basin",
+        "role": "main",
+        "type": "camp"
+       },
+       {
+        "elev": 7500,
+        "name": "The high bench southwest of Shellrock Pass",
+        "role": "main",
+        "type": "bivy",
+        "notes": "This is the staging camp that makes Mount Carru and Mount Lago short days instead of enormous ones, and it is deliberately not the same ground as the Shellrock Basin and Eureka Creek meadow camps lower down. It is a bench at around 7,500 ft immediately southwest of the pass, high enough that every summit in the group is within reach from it. For Carru the line runs west along the east fork of Eureka Creek, leaves the trail at a creek crossing and follows, for a few hundred feet, a red talus gully lying east of the Carru-Lago saddle — under two hours from camp to the 8,595 ft summit. Lago at 8,745 ft is the highest thing in this part of the wilderness and goes from the same saddle. What you pay for the position is water and weather. There is no tree cover, the pass funnels wind, and a party that has not carried enough will be walking back down for it. Snow holds on the north sides of these passes into late July in an ordinary year and much later after a heavy winter, which is the real constraint on when this is worth doing. Larches turn in the last days of September and the nights at this height are properly cold by then.",
+        "water": "Snowmelt and a small tarn below the pass, both of them seasonal. By late summer there may be nothing at all up here and the passes on either side are reliably dry. Carry water up from the Eureka Creek meadows or the river; this is the single most common mistake made on these summits.",
+        "permit": "Free self-issue Pasayten permit, no quota and no reservation anywhere in this wilderness. Northwest Forest Pass to park. The bench is thin alpine ground that holds a footprint for years, so pitch on gravel or rock and leave the turf alone. Assume no fires — there is nothing to burn at this elevation and the meadows below are fragile.",
+        "capacity": "Roughly half an acre of usable bench, so realistically two or three small parties. No established sites, no facilities and no shelter of any kind."
+       },
+       {
+        "name": "The Berk Creek junction and the Middle Fork Pasayten river camps",
+        "role": "route",
+        "type": "camp",
+        "notes": "This is the hinge of the whole Middle Fork approach and it is where a party bound for Mount Carru, Mount Lago or Lost Peak actually sleeps on the first night. Two roads reach it: the high start from Slate Pass at nearly 6,900 ft with a short connector down to the Middle Fork trail, or the low start from the Robinson Creek trailhead at about 2,560 ft over Robinson Pass at 6,220 ft, which is nine and a half miles before the valley walking even begins. The high start is shorter by a long way and is what most parties use. From the junction the climb to Freds Pass and the crossing of the upper Eureka Creek country puts you in position for the summits; the whole approach from a road is around fifteen miles. Being on the river rather than up at the lakes costs you height on the second day and buys you shelter, running water and a warmer night — a real trade when the high camps are exposed and dry. The forest here is patchy burn in places and blowdown varies. This is remote country by any standard and there is no mobile service anywhere in the valley.",
+        "water": "Reliable — the Middle Fork Pasayten and Berk Creek meet here and both run all season. This is the last easy water before the long climb to the passes, and the country above lives on tarns and snowmelt, so fill completely.",
+        "permit": "Free self-issue wilderness permit from the kiosk at Slate Pass or Robinson Creek, no quota and no reservation. Northwest Forest Pass or interagency pass to park. Weed-free feed for stock and no tying animals to trees overnight. Fires legal in existing rings outside a ban, though the valley is dry and bans are common by August.",
+        "capacity": "A single established site at the junction where the trail up to Freds Lake and Doris Lake leaves the Middle Fork, plus scattered ground along the river flats above and below it. One or two parties each, nothing developed."
+       }
+      ],
+      "approachLogistics": {
+       "trailhead": "Buckskin Ridge Trailhead (Slate Pass)",
+       "trailheadLat": 48.7323,
+       "trailheadLng": -120.6683
+      }
+     },
+     "notes": "The shorter and more common start. From Slate Pass the trail drops north to the Middle Fork Pasayten; follow it up-valley past the Berk Creek junction, then climb toward Fred's Lake and Shellrock Basin below Carru. Most parties combine Carru with Osceola and Lago over two or three days.",
+     "objHaz": [
+      "loose rock",
+      "cross-country route-finding",
+      "no cell coverage",
+      "possible lingering snow/ice in the gully early season"
+     ],
+     "hazards": [
+      "Blowdown and faint tread on the Middle Fork Pasayten Trail; off-trail navigation required",
+      "Difficult crossings of the Middle Fork Pasayten and Eureka Creek during snowmelt",
+      "Long remote approach, about 15 miles one-way with no mobile service",
+      "Limited water on the high bench and ridge traverses; seasonal tarns and snowmelt only",
+      "Snow holds on north sides of passes into late July",
+      "Loose scree and talus on the ascent and worse on the descent",
+      "Steep cliffed north face off the summit crest; avoid"
+     ],
+     "primary": true
+    }
+   ]
+  },
+  "set": {
+   "approach_variants": [
+    {
+     "name": "The south gully below the Carru-Lago col",
+     "camps": [
+      "Shellrock Basin",
+      "The high bench southwest of Shellrock Pass",
+      "The Berk Creek junction and the Middle Fork Pasayten river camps"
+     ],
+     "notes": "Carru sits between Osceola and the higher Mount Lago and is almost always climbed as one summit of several on a multi-day trip out of the Harts Pass road end. Two lines reach the country below it: the shorter drops from Slate Pass and Buckskin Ridge into the Middle Fork Pasayten, then goes by Fred's Lake and over the ridge crest into upper Eureka Creek and Shellrock Basin; the Monument Creek trail is longer with more up and down. Tread through this wilderness is lightly maintained, with blowdown on the valley trail and stretches where the path is fainter on the ground than it looks on a map. The climb itself is short, well under two hours from the base, and unremarkable, essentially a heap of scree and talus with parallel ribs running up it.",
+     "objHaz": [
+      "loose rock",
+      "cliff bands within the ascent gully",
+      "steep cliffed north face nearby",
+      "cross-country route-finding",
+      "no cell coverage"
+     ],
+     "season": "Mid-July to September",
+     "hazards": [
+      "Avalanche debris choking the lower gully (snapped timber, rubble)",
+      "Loose scree and talus on the ascent and worse on the descent",
+      "Short rock steps and cliff bands within the gully",
+      "Steep cliffed north face immediately off the summit crest; stay on the south side",
+      "Difficult creek crossings during snowmelt (June-early July)",
+      "Limited water on the high traverses between the peaks",
+      "Afternoon thunderstorms common on exposed ridges in July-August"
+     ],
+     "storedRow": true,
+     "baseFinding": "The base is a gully, and it identifies itself by being a mess. A scree-and-talus gully drops south off the Carru-Lago col and runs down to meet the trail; where it meets the trail it is typically choked with avalanche debris, meaning snapped timber, jammed branches and rubble piled in the bed. That debris is both the marker and the reason not to start there. Instead, climb the open forest on the right-hand, western side of the gully and step into the bed higher up, at about 6,600 ft, above the worst of the wreckage. Once in the gully the route is contained and hard to lose: scramble up it, weaving round a couple of short rock steps and small cliff bands, until the walls fall back and the ground opens out near the col. That opening-out is the second checkpoint. At that point turn left, to the west, onto the broad southeast ridge and follow the parallel scree ribs to the summit; the ribs run in the direction of travel and any of them will do. The single thing to watch on the upper mountain is which side of the crest you are on. Carru's north side is a steep, cliffed face and is not part of any route here, so if the ground in front of you falls away as a wall rather than a slope you have crossed the crest and should step back south."
+    },
+    {
+     "name": "From Slate Pass down the Middle Fork Pasayten",
+     "trip": {
+      "bivy": [
+       {
+        "name": "Shellrock Basin",
+        "role": "main",
+        "type": "camp"
+       },
+       {
+        "elev": 7500,
+        "name": "The high bench southwest of Shellrock Pass",
+        "role": "main",
+        "type": "bivy",
+        "notes": "This is the staging camp that makes Mount Carru and Mount Lago short days instead of enormous ones, and it is deliberately not the same ground as the Shellrock Basin and Eureka Creek meadow camps lower down. It is a bench at around 7,500 ft immediately southwest of the pass, high enough that every summit in the group is within reach from it. For Carru the line runs west along the east fork of Eureka Creek, leaves the trail at a creek crossing and follows, for a few hundred feet, a red talus gully lying east of the Carru-Lago saddle — under two hours from camp to the 8,595 ft summit. Lago at 8,745 ft is the highest thing in this part of the wilderness and goes from the same saddle. What you pay for the position is water and weather. There is no tree cover, the pass funnels wind, and a party that has not carried enough will be walking back down for it. Snow holds on the north sides of these passes into late July in an ordinary year and much later after a heavy winter, which is the real constraint on when this is worth doing. Larches turn in the last days of September and the nights at this height are properly cold by then.",
+        "water": "Snowmelt and a small tarn below the pass, both of them seasonal. By late summer there may be nothing at all up here and the passes on either side are reliably dry. Carry water up from the Eureka Creek meadows or the river; this is the single most common mistake made on these summits.",
+        "permit": "Free self-issue Pasayten permit, no quota and no reservation anywhere in this wilderness. Northwest Forest Pass to park. The bench is thin alpine ground that holds a footprint for years, so pitch on gravel or rock and leave the turf alone. Assume no fires — there is nothing to burn at this elevation and the meadows below are fragile.",
+        "capacity": "Roughly half an acre of usable bench, so realistically two or three small parties. No established sites, no facilities and no shelter of any kind."
+       },
+       {
+        "name": "The Berk Creek junction and the Middle Fork Pasayten river camps",
+        "role": "route",
+        "type": "camp",
+        "notes": "This is the hinge of the whole Middle Fork approach and it is where a party bound for Mount Carru, Mount Lago or Lost Peak actually sleeps on the first night. Two roads reach it: the high start from Slate Pass at nearly 6,900 ft with a short connector down to the Middle Fork trail, or the low start from the Robinson Creek trailhead at about 2,560 ft over Robinson Pass at 6,220 ft, which is nine and a half miles before the valley walking even begins. The high start is shorter by a long way and is what most parties use. From the junction the climb to Freds Pass and the crossing of the upper Eureka Creek country puts you in position for the summits; the whole approach from a road is around fifteen miles. Being on the river rather than up at the lakes costs you height on the second day and buys you shelter, running water and a warmer night — a real trade when the high camps are exposed and dry. The forest here is patchy burn in places and blowdown varies. This is remote country by any standard and there is no mobile service anywhere in the valley.",
+        "water": "Reliable — the Middle Fork Pasayten and Berk Creek meet here and both run all season. This is the last easy water before the long climb to the passes, and the country above lives on tarns and snowmelt, so fill completely.",
+        "permit": "Free self-issue wilderness permit from the kiosk at Slate Pass or Robinson Creek, no quota and no reservation. Northwest Forest Pass or interagency pass to park. Weed-free feed for stock and no tying animals to trees overnight. Fires legal in existing rings outside a ban, though the valley is dry and bans are common by August.",
+        "capacity": "A single established site at the junction where the trail up to Freds Lake and Doris Lake leaves the Middle Fork, plus scattered ground along the river flats above and below it. One or two parties each, nothing developed."
+       }
+      ],
+      "approachLogistics": {
+       "trailhead": "Buckskin Ridge Trailhead (Slate Pass)",
+       "trailheadLat": 48.7323,
+       "trailheadLng": -120.6683
+      }
+     },
+     "notes": "The shorter and more common start. From Slate Pass the trail drops north to the Middle Fork Pasayten; follow it up-valley past the Berk Creek junction, then climb toward Fred's Lake and Shellrock Basin below Carru. Most parties combine Carru with Osceola and Lago over three or four days.",
+     "objHaz": [
+      "loose rock",
+      "cross-country route-finding",
+      "no cell coverage",
+      "possible lingering snow/ice in the gully early season"
+     ],
+     "hazards": [
+      "Blowdown and faint tread on the Middle Fork Pasayten Trail; off-trail navigation required",
+      "Difficult crossings of the Middle Fork Pasayten and Eureka Creek during snowmelt",
+      "Long remote approach, about 15 miles one-way with no mobile service",
+      "Limited water on the high bench and ridge traverses; seasonal tarns and snowmelt only",
+      "Snow holds on north sides of passes into late July",
+      "Loose scree and talus on the ascent and worse on the descent",
+      "Steep cliffed north face off the summit crest; avoid"
+     ],
+     "primary": true
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 8.5,
+   "climb": 3.5,
+   "descent": 10.5,
+   "total": 22.5
+  },
+  "printedAfter": {
+   "approach": 8.5,
+   "climb": 3.5,
+   "descent": 10.5,
+   "total": 22.5
+  }
+ },
+ {
+  "id": "wa_mount_goode_northeast_buttress",
+  "area_id": "wa_mount_goode",
+  "name": "Northeast Buttress",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 16.2 hr (stored 12.5 lengthened by model); written descent_text: 8-10+ hr summit to car; itinerary: 12.5 hr. Printed descent well above both written figures."
+  ],
+  "verdict": "text_wrong",
+  "correct": "descent about 12.5 hr summit to car, spread over two days; 8-10 hr understates it",
+  "evidence": "A 2022 party took 18 hr from the summit to the Bridge Creek trailhead by way of Park Creek; a 2025 party took about 10 hr from the summit to a lower camp plus 1.5 hr to High Bridge; a third party needed 7 hr just to get from the summit back to camp. The stored 12.5 hr is consistent with these.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-08-16.4035302077",
+   "https://www.rajahamid.com/journal/2025/7/14/goode-mountain-climb-beta",
+   "https://summitpost.org/mt-goode/531522"
+  ],
+  "seen": {},
+  "set": {},
+  "text_edits": [
+   {
+    "col": "descent_text",
+    "find": "report taking 8-10+ hours from summit to car",
+    "replace": "report taking 12 hours or more from summit to car"
+   }
+  ],
+  "printedBefore": {
+   "approach": 8.5,
+   "climb": 5.3,
+   "descent": 16.2,
+   "total": 30
+  },
+  "printedAfter": {
+   "approach": 8.5,
+   "climb": 5.3,
+   "descent": 16.2,
+   "total": 30
+  }
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "area_id": "wa_mount_howard",
+  "name": "South Slope",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 13.2 hr (approach modelled; stored total 7.5); written plan: 8.1 hr car to car. Modelled approach inflates total about 60% above plan.",
+   "total: PUBLISHED TIMES total is 7.5 hr (legs {\"a\":null,\"s\":null,\"d\":5.3,\"t\":7.5}); Full trip time prints 13.2 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to car about 8.5 hr: about 5 hr up (3 hr to Crescent Lake, 2 hr to the summit) and 3.5 hr down",
+  "evidence": "A club-site route page gives 4-6 hr to the summit; a relaxed 2025 day party took 9:05 with breaks, a 2019 party did Mastiff plus Howard in 9.5 hr, and another did both in under 10 hr with over 3 hr stopped. The stored 5.3 hr descent cannot fit a 7.5 hr total; the split of the way up at Crescent Lake is an estimate, not a published figure.",
+  "sources": [
+   "https://summitpost.org/mount-howard/154417",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-09-14.085447376729",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-07-04.6219320622",
+   "https://stevensong.com/usa/washington/mount-mastiff-mount-howard-and-rock-mountain/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 7.5,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 5.3,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early/pre-dawn given the long car-to-car day and the afternoon-thunderstorm risk on the exposed upper slope"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 8.5,
+    "summitTimeHrs": 2,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 3,
+    "recommendedStart": "Early/pre-dawn given the long car-to-car day and the afternoon-thunderstorm risk on the exposed upper slope"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.7,
+   "climb": 2.2,
+   "descent": 5.3,
+   "total": 13.2
+  },
+  "printedAfter": {
+   "approach": 3,
+   "climb": 2,
+   "descent": 3.5,
+   "total": 8.5
+  }
+ },
+ {
+  "id": "wa_mount_rainier_liberty_ridge",
+  "area_id": "wa_mount_rainier",
+  "name": "Liberty Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 6 hr; Full trip time and TRIP PROFILE print 9.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "descent 7-8 hr summit to car; approach to Thumb Rock about 7-9 hr",
+  "evidence": "Park route brief: trailhead to Thumb Rock 7-8 hr, Thumb Rock to summit 8-9 hr, summit to trailhead 7-8 hr. A timed three-day report: 9 hr to Thumb Rock, 6 hr to the summit, 4.5 hr down. Stored summit 7 hr sits between them and is unchanged.",
+  "sources": [
+   "https://www.nps.gov/mora/planyourvisit/upload/Liberty-Ridge-Routebrief.pdf",
+   "https://stephabegg.com/?p=8880"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 24,
+    "summitTimeHrs": 7,
+    "descentTimeHrs": 6,
+    "approachTimeHrs": 11,
+    "recommendedStart": "1:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 6,
+      "note": "From White River Campground, hike via Glacier Basin to St. Elmo Pass, then descend and cross the Winthrop Glacier to a camp near 7,400 ft.",
+      "fromTo": "Approach to base camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 5,
+      "note": "Moderate snow/ice climbing up the lower ridge to the exposed bivy at Thumb Rock, where most parties dig tent platforms into the snow.",
+      "fromTo": "Climb to Thumb Rock",
+      "section": "Approach"
+     },
+     {
+      "hrs": 7,
+      "note": "The most committing day: alpine start onto steep ice above the bergschrund and across the summit ice cap, then descend the Emmons-Winthrop to Camp Schurman.",
+      "fromTo": "Summit day",
+      "section": "Climb"
+     },
+     {
+      "hrs": 6,
+      "note": "Descend the Inter Glacier and hike through Glacier Basin back to the White River trailhead.",
+      "fromTo": "Exit to White River",
+      "section": "Descent"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "Most parties climb in late May–July, before summer melt-out strips snow off the ridge and exposes loose rock/increases icefall/rockfall danger; NPS climbing permits and a Liberty Ridge-specific route briefing are required.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Drive to the White River trailhead, hike the Glacier Basin trail onto the Inter Glacier, cross St. Elmo Pass, then traverse the Winthrop Glacier below Curtis Ridge to a flat camp around 7,200 ft. Full expedition packs with rope, pickets, and several days of food/fuel.",
+      "hours": 6,
+      "miles": 6,
+      "title": "Approach to Curtis Ridge camp",
+      "gainFt": 3000,
+      "lossFt": 200,
+      "packLb": 48,
+      "schedule": [],
+      "objective": "Reach camp on Curtis Ridge (~7,200 ft)"
+     },
+     {
+      "n": 2,
+      "note": "A short but steep day: cross the Carbon Glacier below Willis Wall, then climb rock/snow on the west flank of the ridge to the col at Thumb Rock. Camp spots are limited and exposed to rockfall, so most parties leave Curtis Ridge early to secure a site.",
+      "hours": 5,
+      "miles": 2,
+      "title": "Carbon Glacier crossing to Thumb Rock",
+      "gainFt": 3600,
+      "lossFt": 0,
+      "packLb": 42,
+      "schedule": [
+       {
+        "time": "5:30 AM",
+        "label": "Leave Curtis Ridge camp",
+        "detail": "Early start to cross the Carbon Glacier before it warms up."
+       },
+       {
+        "time": "~10:00 AM",
+        "label": "Arrive Thumb Rock",
+        "detail": "About 4.5 hours camp-to-camp; set up in the exposed bivy sites above 10,500 ft."
+       }
+      ],
+      "objective": "Reach high camp at Thumb Rock (10,800 ft)"
+     },
+     {
+      "n": 3,
+      "note": "An alpine-start summit day: climb steep snow/ice past the Black Pyramid, weave through the upper ice cliffs, and cross the summit bergschrund (usually the technical crux) to reach Liberty Cap. Most fit parties then continue straight down the standard Emmons-Winthrop route past Camp Schurman to the White River trailhead the same day, making this a very long final day; slower or more cautious parties add a 4th day and overnight at Camp Schurman instead.",
+      "hours": 13,
+      "miles": 10.8,
+      "title": "Summit push and full descent to trailhead",
+      "gainFt": 3300,
+      "lossFt": 9700,
+      "packLb": 35,
+      "schedule": [
+       {
+        "time": "1:00 AM",
+        "label": "Leave Thumb Rock",
+        "detail": "Climb the ice gully or rock bypass behind camp to the ridge crest."
+       },
+       {
+        "time": "~4:00 AM",
+        "label": "Reach the Black Pyramid",
+        "detail": "Steep snow along the ridge crest above the rock bands."
+       },
+       {
+        "time": "~6:30 AM",
+        "label": "Cross the summit bergschrund",
+        "detail": "The technical crux, where the ridge meets the Liberty Cap Glacier."
+       },
+       {
+        "time": "~7:30-8:00 AM",
+        "label": "Summit Liberty Cap",
+        "detail": "Roughly 6.5-7 hours of climbing time from Thumb Rock."
+       },
+       {
+        "time": "~10:30 AM",
+        "label": "Pass Camp Schurman",
+        "detail": "Standard Emmons-Winthrop descent route; some parties overnight here instead of pushing all the way out."
+       },
+       {
+        "time": "~2-3 PM",
+        "label": "Reach White River trailhead",
+        "detail": "Long descent via the Inter Glacier and Glacier Basin trail to finish the car-to-car push."
+       }
+      ],
+      "objective": "Summit Liberty Cap via the Black Pyramid and bergschrund, then descend to the car"
+     }
+    ],
+    "totalNote": "A 3-day trip is standard (Curtis Ridge, then Thumb Rock, then a long summit-and-descend day) totaling roughly 9,900 ft gain over ~18.8 mi; very fit parties in perfect conditions compress it to 2 days, and slower/more cautious parties add a 4th night at Camp Schurman on the way down."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 22.75,
+    "summitTimeHrs": 7,
+    "descentTimeHrs": 7.5,
+    "approachTimeHrs": 8.25,
+    "recommendedStart": "1:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 6,
+      "note": "From White River Campground, hike via Glacier Basin to St. Elmo Pass, then descend and cross the Winthrop Glacier to a camp near 7,400 ft.",
+      "fromTo": "Approach to base camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 5,
+      "note": "Moderate snow/ice climbing up the lower ridge to the exposed bivy at Thumb Rock, where most parties dig tent platforms into the snow.",
+      "fromTo": "Climb to Thumb Rock",
+      "section": "Approach"
+     },
+     {
+      "hrs": 7,
+      "note": "The most committing day: alpine start onto steep ice above the bergschrund and across the summit ice cap, then descend the Emmons-Winthrop to Camp Schurman.",
+      "fromTo": "Summit day",
+      "section": "Climb"
+     },
+     {
+      "hrs": 6,
+      "note": "Descend the Inter Glacier and hike through Glacier Basin back to the White River trailhead.",
+      "fromTo": "Exit to White River",
+      "section": "Descent"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "Most parties climb in late May–July, before summer melt-out strips snow off the ridge and exposes loose rock/increases icefall/rockfall danger; NPS climbing permits and a Liberty Ridge-specific route briefing are required.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Drive to the White River trailhead, hike the Glacier Basin trail onto the Inter Glacier, cross St. Elmo Pass, then traverse the Winthrop Glacier below Curtis Ridge to a flat camp around 7,200 ft. Full expedition packs with rope, pickets, and several days of food/fuel.",
+      "hours": 5,
+      "miles": 6,
+      "title": "Approach to Curtis Ridge camp",
+      "gainFt": 3000,
+      "lossFt": 200,
+      "packLb": 48,
+      "schedule": [],
+      "objective": "Reach camp on Curtis Ridge (~7,200 ft)"
+     },
+     {
+      "n": 2,
+      "note": "A short but steep day: cross the Carbon Glacier below Willis Wall, then climb rock/snow on the west flank of the ridge to the col at Thumb Rock. Camp spots are limited and exposed to rockfall, so most parties leave Curtis Ridge early to secure a site.",
+      "hours": 3.25,
+      "miles": 2,
+      "title": "Carbon Glacier crossing to Thumb Rock",
+      "gainFt": 3600,
+      "lossFt": 0,
+      "packLb": 42,
+      "schedule": [
+       {
+        "time": "5:30 AM",
+        "label": "Leave Curtis Ridge camp",
+        "detail": "Early start to cross the Carbon Glacier before it warms up."
+       },
+       {
+        "time": "~10:00 AM",
+        "label": "Arrive Thumb Rock",
+        "detail": "About 4.5 hours camp-to-camp; set up in the exposed bivy sites above 10,500 ft."
+       }
+      ],
+      "objective": "Reach high camp at Thumb Rock (10,800 ft)"
+     },
+     {
+      "n": 3,
+      "note": "An alpine-start summit day: climb steep snow/ice past the Black Pyramid, weave through the upper ice cliffs, and cross the summit bergschrund (usually the technical crux) to reach Liberty Cap. Most fit parties then continue straight down the standard Emmons-Winthrop route past Camp Schurman to the White River trailhead the same day, making this a very long final day; slower or more cautious parties add a 4th day and overnight at Camp Schurman instead.",
+      "hours": 14.5,
+      "miles": 10.8,
+      "title": "Summit push and full descent to trailhead",
+      "gainFt": 3300,
+      "lossFt": 9700,
+      "packLb": 35,
+      "schedule": [
+       {
+        "time": "1:00 AM",
+        "label": "Leave Thumb Rock",
+        "detail": "Climb the ice gully or rock bypass behind camp to the ridge crest."
+       },
+       {
+        "time": "~4:00 AM",
+        "label": "Reach the Black Pyramid",
+        "detail": "Steep snow along the ridge crest above the rock bands."
+       },
+       {
+        "time": "~6:30 AM",
+        "label": "Cross the summit bergschrund",
+        "detail": "The technical crux, where the ridge meets the Liberty Cap Glacier."
+       },
+       {
+        "time": "~7:30-8:00 AM",
+        "label": "Summit Liberty Cap",
+        "detail": "Roughly 6.5-7 hours of climbing time from Thumb Rock."
+       },
+       {
+        "time": "~10:30 AM",
+        "label": "Pass Camp Schurman",
+        "detail": "Standard Emmons-Winthrop descent route; some parties overnight here instead of pushing all the way out."
+       },
+       {
+        "time": "~2-3 PM",
+        "label": "Reach White River trailhead",
+        "detail": "Long descent via the Inter Glacier and Glacier Basin trail to finish the car-to-car push."
+       }
+      ],
+      "objective": "Summit Liberty Cap via the Black Pyramid and bergschrund, then descend to the car"
+     }
+    ],
+    "totalNote": "A 3-day trip is standard (Curtis Ridge, then Thumb Rock, then a long summit-and-descend day) totaling roughly 9,900 ft gain over ~18.8 mi; very fit parties in perfect conditions compress it to 2 days, and slower/more cautious parties add a 4th night at Camp Schurman on the way down."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 11,
+   "climb": 7,
+   "descent": 6,
+   "total": 24
+  },
+  "printedAfter": {
+   "approach": 8.3,
+   "climb": 7,
+   "descent": 7.5,
+   "total": 22.8
+  }
+ },
+ {
+  "id": "wa_mount_sefrit_southeast_ridge",
+  "area_id": "wa_mount_sefrit",
+  "name": "Southeast Ridge",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.9 hr modelled; written approach text: roughly 45 minutes from pullout to base of Wall Street couloir. Also total 11.3 hr against plan 8.5 and stored 8.4.",
+   "total: PUBLISHED TIMES total is 8.4 hr (legs {\"a\":null,\"s\":5.6,\"d\":2.8,\"t\":8.4}); Full trip time prints 11.3 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "0.75 hr to the couloir, 5.6 hr car to summit, 2.8 hr summit to car, about 8.4 hr total",
+  "evidence": "The one timed report found (same account on two sites) gives 45 minutes of brush to the avalanche debris, 5.6 hr up from the car and 2.8 hr down. The stored summit leg is car to summit, so the modelled approach was counted twice. Only one source.",
+  "sources": [
+   "https://trailcatjim.com/mt-sefrit-via-northwest-glacier-southeast-ridge/",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2004050114"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 8.4,
+    "summitTimeHrs": 5.6,
+    "descentTimeHrs": 2.8,
+    "approachTimeHrs": null,
+    "recommendedStart": "Pre-dawn/alpine start to cross the Wall Street couloir and glacier bowl while snow is firm"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 8.25,
+    "summitTimeHrs": 4.75,
+    "descentTimeHrs": 2.75,
+    "approachTimeHrs": 0.75,
+    "recommendedStart": "Pre-dawn/alpine start to cross the Wall Street couloir and glacier bowl while snow is firm"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2.9,
+   "climb": 5.6,
+   "descent": 2.8,
+   "total": 11.3
+  },
+  "printedAfter": {
+   "approach": 0.8,
+   "climb": 4.8,
+   "descent": 2.8,
+   "total": 8.3
+  }
+ },
+ {
+  "id": "wa_mount_shuksan_white_salmon_glacier",
+  "area_id": "wa_mount_shuksan_climbs",
+  "name": "White Salmon Glacier",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 2.5 hr; Full trip time prints 7 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach 2.5-2.75 hr car to glacier toe with snow cover; about 6 hr car to summit, 4 hr summit to car, 10 hr round trip",
+  "evidence": "Snow-season reports: 5 hr up and about 4 hr back (ski); 6.7 hr up and 3.8 hr down (snowshoe); one overnight party reached the glacier foot about 2.75 hr after leaving the lodge. So the stored 2.5 hr approach holds. Without snow the valley brush takes far longer.",
+  "sources": [
+   "https://turns-all-year.com/trip-reports/march-19-white-salmon-glacier-mt-shuksan",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2008050901",
+   "https://www.jeffreyjhebert.com/adventures/white-salmon-glacier-on-mount-shuksan"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early morning to cross glaciers on firm snow"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 10,
+    "summitTimeHrs": 3.5,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early morning to cross glaciers on firm snow"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 7,
+   "climb": 0,
+   "descent": 5.7,
+   "total": 12.7
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 3.5,
+   "descent": 4,
+   "total": 10
+  }
+ },
+ {
+  "id": "wa_mount_si_haystack_scramble",
+  "area_id": "wa_mount_si",
+  "name": "Haystack Scramble",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 7.2 hr modelled (sum of legs); written plan: single day 5 hr. Same one-day outing; total is over 40% longer."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "about 4.5 hr car to car (2.5 up, 2 down)",
+  "evidence": "Timed reports: 3 hr 58 min car to car over the Haystack (2 hr up, 2 hr down); about 4 hr moving and 5 hr out; 5.3 hr by a longer 9.3 mile loop.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-04.040203814925",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-11-05.185435334093",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-08-21.161922609796"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "approachTimeHrs": 2.5,
+    "descentTimeHrs": 2,
+    "totalHrs": 4.5
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.9,
+   "climb": 0,
+   "descent": 3.3,
+   "total": 7.2
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 0,
+   "descent": 2,
+   "total": 4.5
+  }
+ },
+ {
+  "id": "wa_mount_si_trail",
+  "area_id": "wa_mount_si",
+  "name": "Mount Si Trail",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 7 hr modelled (sum of legs); written plan: single day 4.5 hr. Same one-day hike; total is over 50% longer."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "about 3.5 hr car to car (2 up, 1.5 down)",
+  "evidence": "The trail association's hike page treats under 2 hr to the end of the trail as a strong pace; one report took about 2 hr up, and another did the trail plus the Haystack in 3 hr 58 min car to car.",
+  "sources": [
+   "https://www.wta.org/go-hiking/hikes/mount-si",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-11-05.185435334093",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-04.040203814925"
+  ],
+  "seen": {
+   "timing": null
+  },
+  "set": {
+   "timing": {
+    "approachTimeHrs": 2,
+    "descentTimeHrs": 1.5,
+    "totalHrs": 3.5
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.7,
+   "climb": 0,
+   "descent": 3.2,
+   "total": 7
+  },
+  "printedAfter": {
+   "approach": 2,
+   "climb": 0,
+   "descent": 1.5,
+   "total": 3.5
+  }
+ },
+ {
+  "id": "wa_mount_skokomish_standard",
+  "area_id": "wa_mount_skokomish",
+  "name": "Standard Scramble (Putvin Trail / Lake of the Angels approach)",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 5.1 hr stored, lengthened by model; written descent text: about 2.5 hours summit to trailhead (one party, good conditions); stored descent 2.5. Printed descent is double; Full trip 16.1 also exceeds stored 13.5.",
+   "descent: PUBLISHED TIMES says 2.5 hr; Full trip time and TRIP PROFILE print 5.1 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "summit to car 2.5 hr; car to summit about 3.75 hr",
+  "evidence": "Two timed climbs agree: 3.8 hr up and 2.5 hr down (lake at 2.3 hr); about 3.75 hr up and 2.5 hr down (lake at about 2 hr). The stored 2.5 hr descent is right, but the 13.5 hr total leaves 7.5 hr for a summit leg of about 1.5 hr from the lake.",
+  "sources": [
+   "https://trailcatjim.com/mt-skokomish-via-southeast-slope-south-ridge/",
+   "https://mountainflamingo.com/2019-06-01-mt-skokomish/"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 13.5,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 2.5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "5:00 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "The Putvin Trail is steep and rough - the headwall below the lake takes hand-and-foot scrambling on roots and rock - so most parties treat it as a half-day in with a full overnight pack. Camp at Lake of the Angels, which also serves as the base for nearby Mount Stone.",
+      "fromTo": "Backpack in to Lake of the Angels camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10,
+      "note": "An early start lets you cache overnight gear at camp and climb light: scramble talus and side-hill terrain up toward the summit ridge, then a short class 2-3 section (rock is notor…",
+      "fromTo": "Summit push and hike out",
+      "section": "Climb"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "The Putvin trailhead sits on FR-25, the Hamma Hamma River road.",
+    "days": [
+     {
+      "n": 1,
+      "note": "The Putvin Trail is steep and rough - the headwall below the lake takes hand-and-foot scrambling on roots and rock - so most parties treat it as a half-day in with a full overnight pack. Camp at Lake of the Angels, which also serves as the base for nearby Mount Stone.",
+      "hours": 3.5,
+      "miles": 3.5,
+      "title": "Backpack in to Lake of the Angels camp",
+      "gainFt": 3400,
+      "lossFt": 0,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Set up basecamp at Lake of the Angels"
+     },
+     {
+      "n": 2,
+      "note": "An early start lets you cache overnight gear at camp and climb light: scramble talus and side-hill terrain up toward the summit ridge, then a short class 2-3 section (rock is notoriously rotten) to the top. After descending to camp, break camp and hike the brutal trail back out the same afternoon - a long but standard weekend pattern for this approach.",
+      "hours": 10,
+      "miles": 8.7,
+      "title": "Summit push and hike out",
+      "gainFt": 1700,
+      "lossFt": 5300,
+      "packLb": 15,
+      "schedule": [
+       {
+        "time": "5:00 AM",
+        "label": "Alpine start from camp",
+        "detail": "Light daypacks, overnight gear cached at camp."
+       },
+       {
+        "time": "7:30 AM",
+        "label": "Reach base of summit scramble terrain",
+        "detail": "Talus, side-hilling, and contouring below the summit ridge on loose, rotten rock."
+       },
+       {
+        "time": "9:30 AM",
+        "label": "Summit",
+        "detail": "Class 2-3 finish; take care on the rotten rock near the top."
+       },
+       {
+        "time": "12:00 PM",
+        "label": "Back at camp",
+        "detail": "Down-climb the summit section carefully, then break camp and re-pack for the hike out."
+       },
+       {
+        "time": "1:00 PM",
+        "label": "Begin hike out",
+        "detail": "Full overnight pack back down the steep, rooted Putvin Trail."
+       },
+       {
+        "time": "4:00 PM",
+        "label": "Trailhead",
+        "detail": "End of trip."
+       }
+      ],
+      "objective": "Climb Mount Skokomish (6,434 ft) and return to the trailhead"
+     }
+    ],
+    "totalNote": "A 2-day, 1-night weekend trip: roughly 12 miles round trip with about 5,100 ft of cumulative gain, most parties backpacking in on day one and combining the summit push with the full hike-out on day two."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 7.5,
+    "summitTimeHrs": 1.5,
+    "descentTimeHrs": 2.5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "5:00 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "The Putvin Trail is steep and rough - the headwall below the lake takes hand-and-foot scrambling on roots and rock - so most parties treat it as a half-day in with a full overnight pack. Camp at Lake of the Angels, which also serves as the base for nearby Mount Stone.",
+      "fromTo": "Backpack in to Lake of the Angels camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10,
+      "note": "An early start lets you cache overnight gear at camp and climb light: scramble talus and side-hill terrain up toward the summit ridge, then a short class 2-3 section (rock is notor…",
+      "fromTo": "Summit push and hike out",
+      "section": "Climb"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "The Putvin trailhead sits on FR-25, the Hamma Hamma River road.",
+    "days": [
+     {
+      "n": 1,
+      "note": "The Putvin Trail is steep and rough - the headwall below the lake takes hand-and-foot scrambling on roots and rock - so most parties treat it as a half-day in with a full overnight pack. Camp at Lake of the Angels, which also serves as the base for nearby Mount Stone.",
+      "hours": 3.5,
+      "miles": 3.5,
+      "title": "Backpack in to Lake of the Angels camp",
+      "gainFt": 3400,
+      "lossFt": 0,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Set up basecamp at Lake of the Angels"
+     },
+     {
+      "n": 2,
+      "note": "An early start lets you cache overnight gear at camp and climb light: scramble talus and side-hill terrain up toward the summit ridge, then a short class 2-3 section (rock is notoriously rotten) to the top. After descending to camp, break camp and hike the brutal trail back out the same afternoon - a long but standard weekend pattern for this approach.",
+      "hours": 4,
+      "miles": 8.7,
+      "title": "Summit push and hike out",
+      "gainFt": 1700,
+      "lossFt": 5300,
+      "packLb": 15,
+      "schedule": [
+       {
+        "time": "5:00 AM",
+        "label": "Alpine start from camp",
+        "detail": "Light daypacks, overnight gear cached at camp."
+       },
+       {
+        "time": "7:30 AM",
+        "label": "Reach base of summit scramble terrain",
+        "detail": "Talus, side-hilling, and contouring below the summit ridge on loose, rotten rock."
+       },
+       {
+        "time": "9:30 AM",
+        "label": "Summit",
+        "detail": "Class 2-3 finish; take care on the rotten rock near the top."
+       },
+       {
+        "time": "12:00 PM",
+        "label": "Back at camp",
+        "detail": "Down-climb the summit section carefully, then break camp and re-pack for the hike out."
+       },
+       {
+        "time": "1:00 PM",
+        "label": "Begin hike out",
+        "detail": "Full overnight pack back down the steep, rooted Putvin Trail."
+       },
+       {
+        "time": "4:00 PM",
+        "label": "Trailhead",
+        "detail": "End of trip."
+       }
+      ],
+      "objective": "Climb Mount Skokomish (6,434 ft) and return to the trailhead"
+     }
+    ],
+    "totalNote": "A 2-day, 1-night weekend trip: roughly 12 miles round trip with about 5,100 ft of cumulative gain, most parties backpacking in on day one and combining the summit push with the full hike-out on day two."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.5,
+   "climb": 7.5,
+   "descent": 2.5,
+   "total": 13.5
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 1.5,
+   "descent": 2.5,
+   "total": 7.5
+  }
+ },
+ {
+  "id": "wa_mount_torment_torment_forbidden_traverse",
+  "area_id": "wa_mount_torment",
+  "name": "Torment-Forbidden Traverse",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 17.5 hr stored; written way in: 2.5-4 hr to high camp, about 1-2 more to the notch. Tile appears to include climbing Torment to the ridge bivy."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach car to camp about 3.5 hr (about 4.5 hr to the base of Torment); camp to Forbidden summit about 19.5 hr over two days; descent about 7.5 hr; total about 30.5 hr",
+  "evidence": "One trip report gives 4.5 hr car to base of the climb, 9 hr car to Torment's summit, 16.5 hr on day one and 13 hr on day two (29.5 hr moving). Another writer gives about 2 hr car to Boston Basin camp and 1 hr camp to the route. The stored 17.5 hr approach contains the whole of the Torment climbing day; the new summit leg is what remains of the 30.5 hr total.",
+  "sources": [
+   "https://www.desktodirtbag.com/torment-forbidden-traverse/",
+   "https://stephabegg.com/?p=8940",
+   "https://summitpost.org/torment-forbidden-traverse/224484"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 30.5,
+    "summitTimeHrs": 5.5,
+    "descentTimeHrs": 7.5,
+    "approachTimeHrs": 17.5,
+    "recommendedStart": "3:00-5:00 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "A steep, rough climbers' trail off Cascade River Road gains about 2,500 ft in 3-4 hours to benched campsites in upper Boston Basin below the Taboo Glacier. Afternoon is spent racki…",
+      "fromTo": "Approach to Boston Basin camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 14,
+      "note": "An alpine start crosses the Taboo Glacier to a snow/rock couloir that gains Torment's south ridge; low-5th-class rock leads to the summit around midday. Rather than pushing straigh…",
+      "fromTo": "Climb Torment, bivy on the connecting ridge",
+      "section": "Climb"
+     },
+     {
+      "hrs": 5.5,
+      "note": "From the ridge bivy, parties reach the notch below Forbidden's West Ridge by mid-morning and simul-climb to the summit around noon.",
+      "fromTo": "Ridge bivy to Forbidden's summit",
+      "section": "Climb"
+     },
+     {
+      "hrs": 7.5,
+      "note": "Descend via the West Ridge and the Cat Scratch Gullies (roughly 6-8 rappels) back to Boston Basin and out to the trailhead, often not reaching the car until evening.",
+      "fromTo": "Forbidden's summit down to the car",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 30.5,
+    "summitTimeHrs": 19.5,
+    "descentTimeHrs": 7.5,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "3:00-5:00 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 3.5,
+      "note": "A steep, rough climbers' trail off Cascade River Road gains about 2,500 ft in 3-4 hours to benched campsites in upper Boston Basin below the Taboo Glacier. Afternoon is spent racki…",
+      "fromTo": "Approach to Boston Basin camp",
+      "section": "Approach"
+     },
+     {
+      "hrs": 14,
+      "note": "An alpine start crosses the Taboo Glacier to a snow/rock couloir that gains Torment's south ridge; low-5th-class rock leads to the summit around midday. Rather than pushing straigh…",
+      "fromTo": "Climb Torment, bivy on the connecting ridge",
+      "section": "Climb"
+     },
+     {
+      "hrs": 5.5,
+      "note": "From the ridge bivy, parties reach the notch below Forbidden's West Ridge by mid-morning and simul-climb to the summit around noon.",
+      "fromTo": "Ridge bivy to Forbidden's summit",
+      "section": "Climb"
+     },
+     {
+      "hrs": 7.5,
+      "note": "Descend via the West Ridge and the Cat Scratch Gullies (roughly 6-8 rappels) back to Boston Basin and out to the trailhead, often not reaching the car until evening.",
+      "fromTo": "Forbidden's summit down to the car",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 17.5,
+   "climb": 5.5,
+   "descent": 7.5,
+   "total": 30.5
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 19.5,
+   "descent": 7.5,
+   "total": 30.5
+  }
+ },
+ {
+  "id": "wa_mount_watson_scramble",
+  "area_id": "wa_mount_watson",
+  "name": "South/East Scramble",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 6.8 hr modelled; written descent text: roughly 3+ hours from summit to car. Printed descent is about double; total 16.3 also exceeds plan 13."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to the col about 2.75 hr, col to summit about 1.5 hr, summit to car about 3.5 hr; about 7.75 hr car to car",
+  "evidence": "SummitPost gives 2.5-3 hr car to the col, then a short scramble to the summit. Club trip reports, seen only as search summaries because the site blocks automated reading, give about 4-4.75 hr car to summit, 2.5 hr back down in one case, and about 9.5 hr car to car with stops in another. The stored 4.5 hr approach plus 8.5 hr summit leg is far longer than any of these.",
+  "sources": [
+   "https://www.summitpost.org/mount-watson/155079",
+   "https://mountaineers.org/activities/trip-reports/alpine-scramble-mount-watson"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 13,
+    "summitTimeHrs": 8.5,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 4.5,
+    "recommendedStart": "5:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 4.5,
+      "note": "From the Anderson-Watson Lakes trailhead (~4,200 ft), Trail 611 climbs steeply (~2.5 mi to a ~4,800 ft saddle above Watson Lakes) before the route contours south past Watson/Anders…",
+      "fromTo": "Backpack to high camp below Mount Watson",
+      "section": "Approach"
+     },
+     {
+      "hrs": 8.5,
+      "note": "Leave camp early for the short push to the ~5,900 ft col between Watson's East Peak and the true summit, then traverse the basin to the gully below the summit block. Parties report…",
+      "fromTo": "Summit push via the east gully, then hike out",
+      "section": "Climb"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "Within the July-September window, earlier is easier on the snow finger and gullies - by mid-to-late summer melt-out opens moats between snow and rock (especially in the west gully) and can add ice to the glacier traverse, making the route harder and slower.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Walk or bike the closed part of Anderson-Watson Road from the washout to the Watson Lakes trailhead first. From the Anderson-Watson Lakes trailhead (~4,300 ft), Trail 611 climbs steeply (~2.5 mi to a ~4,800 ft saddle above Watson Lakes) before the route contours south past Watson/Anderson Lakes and up open heather, rock slabs and talus to a camp with views of Baker and Shuksan. Expect a hot, buggy, sometimes overgrown trail early in the day and route-finding once the maintained tread fades near the lakes.",
+      "hours": 4.5,
+      "miles": 10.9,
+      "title": "Backpack to high camp below Mount Watson",
+      "gainFt": 2900,
+      "lossFt": 100,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Reach a camp around 5,400-5,600 ft on the open slopes below Watson's north side"
+     },
+     {
+      "n": 2,
+      "note": "Leave camp early for the short push to the ~5,900 ft col between Watson's East Peak and the true summit, then traverse the basin to the gully below the summit block. Parties report the west gully often holds a nasty moat/snow bridge later in the season, so most now take the more stable east gully; the final airy Class 2-3 summit block has real but short exposure. After tagging the top, reverse the route, break camp, and hike out.",
+      "hours": 8.5,
+      "miles": 12.4,
+      "title": "Summit push via the east gully, then hike out",
+      "gainFt": 900,
+      "lossFt": 3700,
+      "packLb": 20,
+      "schedule": [
+       {
+        "time": "5:30 AM",
+        "label": "Break camp",
+        "detail": "Quick breakfast, leave overnight gear staged or start packing it out."
+       },
+       {
+        "time": "6:00 AM",
+        "label": "Traverse to the col",
+        "detail": "Rising traverse across heather/rock slabs to the ~5,900 ft saddle between the East Peak and main summit."
+       },
+       {
+        "time": "7:00 AM",
+        "label": "East gully",
+        "detail": "Take the east gully over the west, which often has a moat/snow bridge by mid-summer."
+       },
+       {
+        "time": "8:30 AM",
+        "label": "Summit block",
+        "detail": "Short Class 2-3 exposed scramble to the small summit; only room for a few people at a time."
+       },
+       {
+        "time": "9:30 AM",
+        "label": "Begin descent",
+        "detail": "Reverse the route back to camp."
+       },
+       {
+        "time": "~2:00 PM",
+        "label": "Back at trailhead",
+        "detail": "Full pack out after breaking camp."
+       }
+      ],
+      "objective": "Tag the summit and return to the trailhead same day"
+     }
+    ],
+    "totalNote": "A moderate 2-day trip: backpack roughly 4.5-5 miles to a high camp near 5,400-5,600 ft below Mount Watson, then scramble to the 6,221 ft summit via the east gully and hike all the way out the next day (~9-10 mi round trip, ~3,500-4,000 ft total gain); fit, fast parties compress the whole thing into a single long car-to-car day (~9-10 hrs)."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 7.75,
+    "summitTimeHrs": 1.5,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 2.75,
+    "recommendedStart": "5:30 AM from camp",
+    "sectionBreakdown": [
+     {
+      "hrs": 4.5,
+      "note": "From the Anderson-Watson Lakes trailhead (~4,200 ft), Trail 611 climbs steeply (~2.5 mi to a ~4,800 ft saddle above Watson Lakes) before the route contours south past Watson/Anders…",
+      "fromTo": "Backpack to high camp below Mount Watson",
+      "section": "Approach"
+     },
+     {
+      "hrs": 8.5,
+      "note": "Leave camp early for the short push to the ~5,900 ft col between Watson's East Peak and the true summit, then traverse the basin to the gully below the summit block. Parties report…",
+      "fromTo": "Summit push via the east gully, then hike out",
+      "section": "Climb"
+     }
+    ]
+   },
+   "itinerary": {
+    "cal": "Within the July-September window, earlier is easier on the snow finger and gullies - by mid-to-late summer melt-out opens moats between snow and rock (especially in the west gully) and can add ice to the glacier traverse, making the route harder and slower.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Walk or bike the closed part of Anderson-Watson Road from the washout to the Watson Lakes trailhead first. From the Anderson-Watson Lakes trailhead (~4,300 ft), Trail 611 climbs steeply (~2.5 mi to a ~4,800 ft saddle above Watson Lakes) before the route contours south past Watson/Anderson Lakes and up open heather, rock slabs and talus to a camp with views of Baker and Shuksan. Expect a hot, buggy, sometimes overgrown trail early in the day and route-finding once the maintained tread fades near the lakes.",
+      "hours": 2.75,
+      "miles": 10.9,
+      "title": "Backpack to high camp below Mount Watson",
+      "gainFt": 2900,
+      "lossFt": 100,
+      "packLb": 35,
+      "schedule": [],
+      "objective": "Reach a camp around 5,400-5,600 ft on the open slopes below Watson's north side"
+     },
+     {
+      "n": 2,
+      "note": "Leave camp early for the short push to the ~5,900 ft col between Watson's East Peak and the true summit, then traverse the basin to the gully below the summit block. Parties report the west gully often holds a nasty moat/snow bridge later in the season, so most now take the more stable east gully; the final airy Class 2-3 summit block has real but short exposure. After tagging the top, reverse the route, break camp, and hike out.",
+      "hours": 5,
+      "miles": 12.4,
+      "title": "Summit push via the east gully, then hike out",
+      "gainFt": 900,
+      "lossFt": 3700,
+      "packLb": 20,
+      "schedule": [
+       {
+        "time": "5:30 AM",
+        "label": "Break camp",
+        "detail": "Quick breakfast, leave overnight gear staged or start packing it out."
+       },
+       {
+        "time": "6:00 AM",
+        "label": "Traverse to the col",
+        "detail": "Rising traverse across heather/rock slabs to the ~5,900 ft saddle between the East Peak and main summit."
+       },
+       {
+        "time": "7:00 AM",
+        "label": "East gully",
+        "detail": "Take the east gully over the west, which often has a moat/snow bridge by mid-summer."
+       },
+       {
+        "time": "8:30 AM",
+        "label": "Summit block",
+        "detail": "Short Class 2-3 exposed scramble to the small summit; only room for a few people at a time."
+       },
+       {
+        "time": "9:30 AM",
+        "label": "Begin descent",
+        "detail": "Reverse the route back to camp."
+       },
+       {
+        "time": "~2:00 PM",
+        "label": "Back at trailhead",
+        "detail": "Full pack out after breaking camp."
+       }
+      ],
+      "objective": "Tag the summit and return to the trailhead same day"
+     }
+    ],
+    "totalNote": "A moderate 2-day trip: backpack roughly 4.5-5 miles to a high camp near 5,400-5,600 ft below Mount Watson, then scramble to the 6,221 ft summit via the east gully and hike all the way out the next day (~9-10 mi round trip, ~3,500-4,000 ft total gain); fit, fast parties compress the whole thing into a single long car-to-car day (~9-10 hrs)."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 4.5,
+   "climb": 5,
+   "descent": 3.5,
+   "total": 13
+  },
+  "printedAfter": {
+   "approach": 2.8,
+   "climb": 1.5,
+   "descent": 3.5,
+   "total": 7.8
+  }
+ },
+ {
+  "id": "wa_north_face_left_buttress",
+  "area_id": "wa_castle_peak_pasayten",
+  "name": "Fight or Flight",
+  "state": "Washington",
+  "conflict": [
+   "days: printed total 25.8 hr modelled; plan titled Day trip; written bivy text: a three to five day trip for a fit party. Plan calls it a day trip while camping text says several days."
+  ],
+  "verdict": "text_wrong",
+  "correct": "at least an overnight trip from Manning Park (two days for a fit, fast pair); not a day trip",
+  "evidence": "The first ascent account: about seven miles in to the pass, a camp under the face, the climb the next day and a walk out that night. A later overnight ascent report says the approaches take multiple days for most parties. No source gives clean per-leg hours, so no times are set.",
+  "sources": [
+   "https://alpinist.com/?p=54856",
+   "https://stevensong.com/castle-peak-pasayten-wa"
+  ],
+  "seen": {
+   "itinerary": {
+    "days": [
+     {
+      "n": 1,
+      "note": "From the lawful Ross Lake side the walk in to a camp below the north face is itself a multi-day trip, so plan on more than 3 days car to car. The Manning Park line, which is not a lawful border crossing, runs 3+ days: day 1 to a high camp near the border/Crow Creek basin, day 2 climb the route and descend to camp, day 3+ hike back out. The approach length makes this a serious multi-day undertaking rather than a single push.",
+      "hours": null,
+      "miles": null,
+      "title": "Day trip",
+      "gainFt": null,
+      "lossFt": null,
+      "packLb": null,
+      "schedule": [],
+      "objective": ""
+     }
+    ]
+   }
+  },
+  "set": {
+   "itinerary": {
+    "days": [
+     {
+      "n": 1,
+      "note": "From the lawful Ross Lake side the walk in to a camp below the north face is itself a multi-day trip, so plan on more than 3 days car to car. The Manning Park line, which is not a lawful border crossing, runs 3+ days: day 1 to a high camp near the border/Crow Creek basin, day 2 climb the route and descend to camp, day 3+ hike back out. The approach length makes this a serious multi-day undertaking rather than a single push.",
+      "hours": null,
+      "miles": null,
+      "title": "Multi-day trip",
+      "gainFt": null,
+      "lossFt": null,
+      "packLb": null,
+      "schedule": [],
+      "objective": ""
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 4.2,
+   "climb": 10.9,
+   "descent": 10.8,
+   "total": 25.8
+  },
+  "printedAfter": {
+   "approach": 4.2,
+   "climb": 10.9,
+   "descent": 10.8,
+   "total": 25.8
+  }
+ },
+ {
+  "id": "wa_northeast_buttress_4",
+  "area_id": "wa_colchuck_peak",
+  "name": "Northeast Buttress",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 25.4 hr stored legs with modelled descent; written plan: 17 hr car-to-car; stored total 17. Stored climb time is already car-to-car, so approach and descent are added twice.",
+   "total: PUBLISHED TIMES total is 17 hr (legs {\"a\":3,\"s\":17,\"d\":null,\"t\":17}); Full trip time prints 25.4 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "about 3.25 hr car to the toe of the buttress, 10.25 hr to the summit, 3.5 hr summit to car, 17 hr car to car",
+  "evidence": "A timed car-to-car report left just before 6, reached the base at 9:15, topped out a little after 7 pm, started down at 7:30 and reached the car just after 10:30, a little under 17 hr. Another one-day party reports 14 hr car to car. The stored 17 hr summit leg is the whole day.",
+  "sources": [
+   "https://www.jeffreyjhebert.com/adventures/ne-buttress-on-colchuck-peak",
+   "https://summitpost.org/northeast-buttress-of-colchuck-peak/689764"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 17,
+    "summitTimeHrs": 17,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 3,
+    "recommendedStart": "5:45 AM from the trailhead",
+    "sectionBreakdown": [
+     {
+      "hrs": 17,
+      "note": "A committing, mostly-technical rock route done as one very long single push rather than a camp-based trip. Expect a pre-dawn approach, a tricky moat crossing to the toe of the butt…",
+      "fromTo": "Car-to-car ascent of the Northeast Buttress",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 17,
+    "summitTimeHrs": 10.25,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 3.25,
+    "recommendedStart": "5:45 AM from the trailhead",
+    "sectionBreakdown": [
+     {
+      "hrs": 17,
+      "note": "A committing, mostly-technical rock route done as one very long single push rather than a camp-based trip. Expect a pre-dawn approach, a tricky moat crossing to the toe of the butt…",
+      "fromTo": "Car-to-car ascent of the Northeast Buttress",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3,
+   "climb": 17,
+   "descent": 5.4,
+   "total": 25.4
+  },
+  "printedAfter": {
+   "approach": 3.3,
+   "climb": 10.3,
+   "descent": 3.5,
+   "total": 17
+  }
+ },
+ {
+  "id": "wa_northwest_face_2",
+  "area_id": "wa_kangaroo_temple",
+  "name": "Northwest Face",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 11 hr (legs {\"a\":2,\"s\":4,\"d\":4,\"t\":11}); Full trip time prints 10 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to base 2.75 hr with gearing up, climb 4 hr, summit to car 4.25 hr, total 11 hr",
+  "evidence": "A timed party log gives 2 h 12 to the base plus 34 min gearing up, 4 h 07 on route, about 3 h 25 of timed descent segments and 11 h 38 car to car. A second party took about 1 hr to the pass and 2.5 hr on route; the club route figure of 11 hr car to car was seen only in a search summary.",
+  "sources": [
+   "https://yellowleaf.org/scramble/g/r/2006-09-23-kangaroo.html",
+   "http://www.alpinedave.com/kangaroo/kangaroo_nw.html"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 11,
+    "summitTimeHrs": 4,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 2,
+    "recommendedStart": "Early (dawn) start recommended to beat afternoon thunderstorms and other parties to the rap stations"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 11,
+    "summitTimeHrs": 4,
+    "descentTimeHrs": 4.25,
+    "approachTimeHrs": 2.75,
+    "recommendedStart": "Early (dawn) start recommended to beat afternoon thunderstorms and other parties to the rap stations"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2,
+   "climb": 4,
+   "descent": 4,
+   "total": 10
+  },
+  "printedAfter": {
+   "approach": 2.8,
+   "climb": 4,
+   "descent": 4.3,
+   "total": 11
+  }
+ },
+ {
+  "id": "wa_olympus_summit_block_west_edge",
+  "area_id": "wa_mount_olympus",
+  "name": "Summit Block — Northwest Edge Finish (variation)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3 hr; Full trip time and TRIP PROFILE print 11 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to Glacier Meadows about 10.75 hr, camp to summit about 7 hr, summit to car about 14 hr (about 5 hr back to camp plus 9 hr hike out)",
+  "evidence": "Trip reports give 10.5 and 11.25 hr from the trailhead to Glacier Meadows, summit days of 13 h 40, about 16.5 (with a 4 hr queue, others saying nearly 12) and 16.5 (9.5 up) camp to camp, and about 9 hr hiking out. A 3 hr descent cannot be summit to car from a camp 17.5 miles in.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-07-11.3316686484",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2026-06-23.081200414632",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-07-25.6964676096"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 15.5,
+    "summitTimeHrs": 11,
+    "descentTimeHrs": 3,
+    "approachTimeHrs": 1.5,
+    "recommendedStart": "Same as standard route; reach summit block base mid-to-late morning"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 31.75,
+    "summitTimeHrs": 7,
+    "descentTimeHrs": 14,
+    "approachTimeHrs": 10.75,
+    "recommendedStart": "Same as standard route; reach summit block base mid-to-late morning"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.5,
+   "climb": 11,
+   "descent": 3,
+   "total": 15.5
+  },
+  "printedAfter": {
+   "approach": 10.8,
+   "climb": 7,
+   "descent": 14,
+   "total": 31.8
+  }
+ },
+ {
+  "id": "wa_roan_wall_stage_right",
+  "area_id": "wa_waterfall_basin",
+  "name": "Roan Wall - Stage Right",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 3.5 hr stored; written way in: 2 hours. Start-time note says 3-3.5 hr, so the way in is the outlier."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "car to base 3-3.5 hr; 2 hr only reaches the open creek bed in the basin",
+  "evidence": "The route page says to allow 3 to 3.5 hr for the approach and that the party breaks into the open about 2 hr from the car, short of the base. A 2007 account also reports an approach of 3 hr or more.",
+  "sources": [
+   "https://www.mountainproject.com/route/106257989/roan-wall-center-stage",
+   "https://climbcanada.blogspot.com/2007/07/darrington-wa-roan-wall.html"
+  ],
+  "seen": {
+   "approach_variants": [
+    {
+     "name": "Squire Creek road walk, white-boulder streambed and ford into Waterfall Basin",
+     "hours": "2",
+     "notes": "Darrington: Madison Ave south to a T, right on Darrington Street, which becomes Squire Creek Road, to the washout gate.\n\nOld roadbed on foot — flagged landslide crossing about five minutes in, original road end at 30-40 minutes, then 20-30 minutes more on the old trail to a large dry streambed about 50 feet across and full of white boulders. That streambed is the Waterfall Basin turn-off and it is the last one before the trail heads south for Squire Creek Pass.\n\nDescend the bed about 200 feet, trend left into alders to pick up an informal path, follow it roughly 30 minutes to the ford of Squire Creek, then continue as the trail fades along the underground creek bed until the basin opens up, about two hours from the car.",
+     "season": "Summer, once the ford is low; the base commonly holds residual avalanche snow",
+     "hazards": [
+      "Ford of Squire Creek in high flow",
+      "Landslide crossing on the old roadbed",
+      "Residual avalanche snow at the base",
+      "Path fades in the basin"
+     ],
+     "baseFinding": "Follow the creek bed in the basin until a thin boulder-filled watercourse drops directly out of the wall; scramble it to the base of Roan Wall, the large red slab with the prominent corner system. Martha's Place, the huge overhung boulder with sport routes under it, sits near the base.\n\nStage Right is the right-hand of the two Roan Wall lines; Center Stage takes the middle. Both share the same base and the same two easy approach pitches — a bolted 80-foot 5.8 slab and a low-fifth 150-foot groove — before the real climbing starts, so easy ground at the bottom is expected."
+    }
+   ]
+  },
+  "set": {
+   "approach_variants": [
+    {
+     "name": "Squire Creek road walk, white-boulder streambed and ford into Waterfall Basin",
+     "hours": "3-3.5",
+     "notes": "Darrington: Madison Ave south to a T, right on Darrington Street, which becomes Squire Creek Road, to the washout gate.\n\nOld roadbed on foot — flagged landslide crossing about five minutes in, original road end at 30-40 minutes, then 20-30 minutes more on the old trail to a large dry streambed about 50 feet across and full of white boulders. That streambed is the Waterfall Basin turn-off and it is the last one before the trail heads south for Squire Creek Pass.\n\nDescend the bed about 200 feet, trend left into alders to pick up an informal path, follow it roughly 30 minutes to the ford of Squire Creek, then continue as the trail fades along the underground creek bed until the basin opens up, about two hours from the car.",
+     "season": "Summer, once the ford is low; the base commonly holds residual avalanche snow",
+     "hazards": [
+      "Ford of Squire Creek in high flow",
+      "Landslide crossing on the old roadbed",
+      "Residual avalanche snow at the base",
+      "Path fades in the basin"
+     ],
+     "baseFinding": "Follow the creek bed in the basin until a thin boulder-filled watercourse drops directly out of the wall; scramble it to the base of Roan Wall, the large red slab with the prominent corner system. Martha's Place, the huge overhung boulder with sport routes under it, sits near the base.\n\nStage Right is the right-hand of the two Roan Wall lines; Center Stage takes the middle. Both share the same base and the same two easy approach pitches — a bolted 80-foot 5.8 slab and a low-fifth 150-foot groove — before the real climbing starts, so easy ground at the bottom is expected."
+    }
+   ]
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 3.5,
+   "climb": 7.5,
+   "descent": 7.5,
+   "total": 18.4
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 7.5,
+   "descent": 7.5,
+   "total": 18.4
+  }
+ },
+ {
+  "id": "wa_robinson_mountain_southeast_ridge",
+  "area_id": "wa_robinson_mountain",
+  "name": "Southeast Ridge",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 12 hr (legs {\"a\":6.1,\"s\":3.3,\"d\":null,\"t\":12}); Full trip time prints 15.5 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "day trip: car to tarn about 3.25 hr, tarn to summit 2.75 hr, summit to car 4 hr, total about 10.5 hr",
+  "evidence": "Day parties report 10 hr (6 up, 3.5 out, 0.5 on top), 10 hr (tarn at 3 hr, summit at 5.5 hr) and 11.25 hr car to car. The 6.1 hr approach matches only an overnight party's time to the tarn.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2021-06-05-5871159533",
+   "https://www.jeffreyjhebert.com/adventures/se-ridge-on-robinson-mountain",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2006061904"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 12,
+    "summitTimeHrs": 3.3,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 6.1,
+    "recommendedStart": "Pre-dawn/early-morning start given the long (~14-15 mile) round trip with 6,100-6,500 ft of gain and an exposed, largely shadeless ridge."
+   },
+   "itinerary": {
+    "cal": "Season is late June to September. The climb can also be done as an overnight, camping at the Southeast Robinson Tarn (or lower in the Beauty Creek valley or at the Robinson Creek bridge) to split the approach and summit push.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Climb the southeast ridge as a very long single day, about 14-15 miles round trip with 6,100-6,500 ft of gain. Reported car-to-car times are around 12 hours.",
+      "hours": 12,
+      "miles": 14.5,
+      "title": "Climb Robinson Mountain car-to-car",
+      "gainFt": 6166,
+      "lossFt": 6166,
+      "packLb": 20,
+      "schedule": [],
+      "objective": "Summit via the southeast ridge and return"
+     }
+    ],
+    "totalNote": "A very long single day: about 14-15 miles round trip and 6,100-6,500 ft of gain, around 12 hours car-to-car."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 10.5,
+    "summitTimeHrs": 2.75,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 3.25,
+    "recommendedStart": "Pre-dawn/early-morning start given the long (~14-15 mile) round trip with 6,100-6,500 ft of gain and an exposed, largely shadeless ridge."
+   },
+   "itinerary": {
+    "cal": "Season is late June to September. The climb can also be done as an overnight, camping at the Southeast Robinson Tarn (or lower in the Beauty Creek valley or at the Robinson Creek bridge) to split the approach and summit push.",
+    "days": [
+     {
+      "n": 1,
+      "note": "Climb the southeast ridge as a very long single day, about 14-15 miles round trip with 6,100-6,500 ft of gain. Reported car-to-car times are around 12 hours.",
+      "hours": 10.5,
+      "miles": 14.5,
+      "title": "Climb Robinson Mountain car-to-car",
+      "gainFt": 6166,
+      "lossFt": 6166,
+      "packLb": 20,
+      "schedule": [],
+      "objective": "Summit via the southeast ridge and return"
+     }
+    ],
+    "totalNote": "A very long single day: about 14-15 miles round trip and 6,100-6,500 ft of gain, around 12 hours car-to-car."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 6.1,
+   "climb": 3.3,
+   "descent": 6.1,
+   "total": 15.5
+  },
+  "printedAfter": {
+   "approach": 3.3,
+   "climb": 2.8,
+   "descent": 4,
+   "total": 10
+  }
+ },
+ {
+  "id": "wa_ruby_mountain_happy_creek",
+  "area_id": "wa_ruby_mountain",
+  "name": "Happy Creek Route",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 15.7 hr modelled (sum of legs); written plan: single day 8.5 hr. Same one-day outing; total is nearly double."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to summit about 5.5 hr, summit to car about 3.75 hr, total about 9.25 hr",
+  "evidence": "One party started just after 8, summited about 1:50 and was back at 5:30; another, starting farther out at the closed highway gate with a route-finding delay, took 12 hr car to car.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2022-06-05-9885713113",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-03-31.1171593587"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": 5,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early morning to take advantage of firmer overnight-refrozen snow and to be off open slopes before afternoon warming"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 9.25,
+    "summitTimeHrs": 5.5,
+    "descentTimeHrs": 3.75,
+    "approachTimeHrs": 0,
+    "recommendedStart": "Early morning to take advantage of firmer overnight-refrozen snow and to be off open slopes before afternoon warming"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.8,
+   "climb": 5,
+   "descent": 4.9,
+   "total": 15.7
+  },
+  "printedAfter": {
+   "approach": 0,
+   "climb": 5.5,
+   "descent": 3.8,
+   "total": 9.3
+  }
+ },
+ {
+  "id": "wa_se_ridge_aka_shield_wall",
+  "area_id": "wa_mount_washington_olympic",
+  "name": "SE Ridge AKA Shield Wall",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 16.5 hr (sum of modelled tiles); written plan: single day of 11 hr. Total is 50% above the plan's one day; stored approach 1.1 and descent 2.5 also differ from tiles 2.1 and 6.9.",
+   "descent: PUBLISHED TIMES says 2.5 hr; Full trip time and TRIP PROFILE print 6.9 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?",
+   "approach: PUBLISHED TIMES says 1.1 hr; Full trip time prints 2.1 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "car to base about 1.25 hr, on route about 8.25 hr, summit to car 1.5 hr, total about 11 hr",
+  "evidence": "One party was on route almost 8 hr, down to the car in 1 h 45, and reached the start in 2 hr including about an hour lost. A club report seen only in a search summary gives 1.5 hr to the base, 8.5 hr on route and 1.5 hr down.",
+  "sources": [
+   "https://sverdina.com/washington2.asp",
+   "https://www.mountaineers.org/activities/trip-reports/mount-washington-shield-wall"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 2.5,
+    "approachTimeHrs": 1.1,
+    "recommendedStart": "Alpine start (predawn) recommended to complete all 13 pitches plus the standard-route descent within a single long day"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 11,
+    "summitTimeHrs": 8.25,
+    "descentTimeHrs": 1.5,
+    "approachTimeHrs": 1.25,
+    "recommendedStart": "Alpine start (predawn) recommended to complete all 13 pitches plus the standard-route descent within a single long day"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.1,
+   "climb": 7.6,
+   "descent": 2.5,
+   "total": 11.2
+  },
+  "printedAfter": {
+   "approach": 1.3,
+   "climb": 8.3,
+   "descent": 1.5,
+   "total": 11
+  }
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "area_id": "wa_sheep_gap_mountain",
+  "name": "Standard Scramble",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 18.3 hr (modelled approach plus stored climb and descent); written plan: 4 + 9 = 13 hr over 2 days. Descent 9 is the whole second plan day, then climb 4 is added again; text's 10-17 hr also below.",
+   "total: PUBLISHED TIMES total is 13 hr (legs {\"a\":null,\"s\":4,\"d\":9,\"t\":13}); Full trip time prints 18.3 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 4 hr car to Gothic Basin camp, camp to summit 4 hr, summit to car 5 hr, total 13 hr",
+  "evidence": "The route page on SummitPost gives 10-17 hr for this as a single day from Barlow Pass, so a 13 hr total holds. The stored descent of 9 is the whole second plan day including the 4 hr to the summit, leaving about 5 hr summit to car; no readable report splits the legs, so the split rests on the plan days.",
+  "sources": [
+   "https://www.summitpost.org/sheep-gap-mountain/808715"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 13,
+    "summitTimeHrs": 4,
+    "descentTimeHrs": 9,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 4,
+      "note": "From Barlow Pass, walk the gated Monte Cristo road about a mile, then climb the rough, rocky Weden Creek/Gothic Basin Trail #724 through timber and steep switchbacks into subalpine…",
+      "fromTo": "Approach to Gothic Basin camp",
+      "section": "Climb"
+     },
+     {
+      "hrs": 9,
+      "note": "Traverse steep heather and talus south of camp to Weden Pass (5,120'), then traverse south-west beneath the cliff bands to the notch below the main summit and its short roped step…",
+      "fromTo": "Weden Pass traverse, main summit, hike out",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 13,
+    "summitTimeHrs": 4,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": 4,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 4,
+      "note": "From Barlow Pass, walk the gated Monte Cristo road about a mile, then climb the rough, rocky Weden Creek/Gothic Basin Trail #724 through timber and steep switchbacks into subalpine…",
+      "fromTo": "Approach to Gothic Basin camp",
+      "section": "Climb"
+     },
+     {
+      "hrs": 9,
+      "note": "Traverse steep heather and talus south of camp to Weden Pass (5,120'), then traverse south-west beneath the cliff bands to the notch below the main summit and its short roped step…",
+      "fromTo": "Weden Pass traverse, main summit, hike out",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 5.3,
+   "climb": 4,
+   "descent": 9,
+   "total": 18.3
+  },
+  "printedAfter": {
+   "approach": 4,
+   "climb": 4,
+   "descent": 5,
+   "total": 13
+  }
+ },
+ {
+  "id": "wa_south_early_winter_spire_southwest_couloir",
+  "area_id": "wa_south_early_winters_spire",
+  "name": "Southwest Couloir",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 9.9 hr modelled; written itinerary and plan: roughly 6 hours car to car. Same single-day car-to-car outing; printed is 65% higher.",
+   "approach: PUBLISHED TIMES says 1 hr; Full trip time prints 2.3 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "about 6 hr car to car: approach 1.75 hr, base to summit 1.5 hr, descent to car 2.75 hr",
+  "evidence": "Two party reports give about 6 hr car to car (one left about 7, topped about 10, back about 1); these were seen only as search excerpts because the pages refuse automated reading. Mountain Project puts about 1 hr on the maintained trail before the climber path even begins, so the stored 1 hr to the base is short; the up/down split of the climb and descent is approximate.",
+  "sources": [
+   "https://www.mountaineers.org/activities/trip-reports/south-early-winter-spire-southwest-couloir-5",
+   "https://www.mountaineers.org/activities/trip-reports/south-early-winter-spire-southwest-couloir-6",
+   "https://www.mountainproject.com/v/106257377"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 1,
+    "recommendedStart": "Early/alpine start recommended for firm snow and to beat rockfall as the day warms"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 6,
+    "summitTimeHrs": 1.5,
+    "descentTimeHrs": 2.75,
+    "approachTimeHrs": 1.75,
+    "recommendedStart": "Early/alpine start recommended for firm snow and to beat rockfall as the day warms"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1,
+   "climb": 3.3,
+   "descent": 4.2,
+   "total": 8.6
+  },
+  "printedAfter": {
+   "approach": 1.8,
+   "climb": 1.5,
+   "descent": 2.8,
+   "total": 6
+  }
+ },
+ {
+  "id": "wa_south_face_3",
+  "area_id": "wa_concord_tower",
+  "name": "South Face",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 9 hr (legs {\"a\":null,\"s\":null,\"d\":3.2,\"t\":9}); Full trip time prints 11.8 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 2 hr, base to summit 3.75 hr, summit to car 3.25 hr, total about 9 hr",
+  "evidence": "The stored 5.8 hr climb is just total minus descent, so the approach is counted twice. Published approaches to this group run about 1.5-2.5 hr (guide and club figures, seen as search excerpts; Mountain Project puts about 1 hr on the trail before the climber path); no Concord South Face car-to-car figure was found, so the 9 hr total is left as stored.",
+  "sources": [
+   "https://www.mountaineers.org/activities/routes-places/liberty-bell-blue-lake-trail-area-review/liberty-bell-southwest-face",
+   "https://www.mountainproject.com/v/106257377",
+   "https://summitpost.org/mountain/151560"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 9,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 3.2,
+    "approachTimeHrs": null,
+    "recommendedStart": "6:00 AM from the trailhead",
+    "sectionBreakdown": [
+     {
+      "hrs": 9,
+      "note": "Hike the Blue Lake Trail and climber's path to the Concord-Lexington col, then climb the South Face's sandy ledges, crack, V-groove and finger traverse to the summit block. Reverse…",
+      "fromTo": "Car-to-car: South Face",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 9,
+    "summitTimeHrs": 3.75,
+    "descentTimeHrs": 3.2,
+    "approachTimeHrs": 2,
+    "recommendedStart": "6:00 AM from the trailhead",
+    "sectionBreakdown": [
+     {
+      "hrs": 9,
+      "note": "Hike the Blue Lake Trail and climber's path to the Concord-Lexington col, then climb the South Face's sandy ledges, crack, V-groove and finger traverse to the summit block. Reverse…",
+      "fromTo": "Car-to-car: South Face",
+      "section": "Climb"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2.8,
+   "climb": 5.8,
+   "descent": 3.2,
+   "total": 11.8
+  },
+  "printedAfter": {
+   "approach": 2,
+   "climb": 3.8,
+   "descent": 3.2,
+   "total": 9
+  }
+ },
+ {
+  "id": "wa_south_rib",
+  "area_id": "wa_guye_peak",
+  "name": "South Rib",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 1 hr; Full trip time prints 2 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach 1 hr, base to summit 3 hr, summit to car 2 hr, total 6 hr",
+  "evidence": "The only timed South Rib report gives 1 hr car to the gully, 4 hr to the top including about 1 hr lost route-finding, and 2 hr down to the Alpental lot, so the stored 1 hr approach is right. Single source, a snowy off-season ascent from a slightly higher parking spot.",
+  "sources": [
+   "https://sverdina.com/guye1.asp"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 1,
+    "recommendedStart": "Early morning. The route is short enough that a mid-morning start works in midsummer, but the descent over the subsummits and down the Southeast Couloir is slow and faint, so bank the daylight at the front of the day."
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 6,
+    "summitTimeHrs": 3,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 1,
+    "recommendedStart": "Early morning. The route is short enough that a mid-morning start works in midsummer, but the descent over the subsummits and down the Southeast Couloir is slow and faint, so bank the daylight at the front of the day."
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1,
+   "climb": 0.8,
+   "descent": 2.2,
+   "total": 4.1
+  },
+  "printedAfter": {
+   "approach": 1,
+   "climb": 3,
+   "descent": 2,
+   "total": 6
+  }
+ },
+ {
+  "id": "wa_sw_couloir_and_face",
+  "area_id": "wa_mount_shuksan_climbs",
+  "name": "SW Couloir and Face",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 20.8 hr (sum of modelled tiles); written approach and descent text: about eight hours round trip from Lake Ann. Even adding the car-to-lake walk both ways, the text implies far less than 20.8 hr."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 2.5 hr car to Lake Ann, lake to summit 5 hr, summit to car 5.5 hr, total 13 hr; 8 hr is the round trip from Lake Ann",
+  "evidence": "SummitPost's route page gives 8 hr round trip from Lake Ann, so the sentences in the page text are right and the stored 8 hr descent is really the whole lake-to-lake day. The Mountaineers give 2-3 hr trailhead to the lake camp (seen as a search excerpt); the up/down split of the 8 hr is approximate.",
+  "sources": [
+   "https://summitpost.org/sw-couloir-and-face/990312",
+   "https://www.mountaineers.org/activities/routes-places/mt-shuksan-fisher-chimneys"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": 8,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early start to have full daylight for the ~8-hour Hourglass descent"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 13,
+    "summitTimeHrs": 5,
+    "descentTimeHrs": 5.5,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early start to have full daylight for the climb and the Hourglass descent"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 7,
+   "climb": 4.6,
+   "descent": 8,
+   "total": 19.6
+  },
+  "printedAfter": {
+   "approach": 2.5,
+   "climb": 5,
+   "descent": 5.5,
+   "total": 13
+  }
+ },
+ {
+  "id": "wa_tenpeak_mountain_north_couloir",
+  "area_id": "wa_tenpeak_mountain",
+  "name": "North Couloir",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 1 hr modelled; written bivy text: most parties take three days, wanting a third day from a basin camp. A one-hour total cannot be the same multi-day outing."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 8.5 hr car to camp, camp to summit 4 hr, summit to car 9 hr, total about 21.5 hr over 2-3 days",
+  "evidence": "One party left the White River trailhead at 1 pm and reached about 6,200 ft before dark, then topped the couloir at 9:30 next morning; another took 9 hr 40 min to a high camp, about 4 hr round trip on the couloir from its base and 7 hr 15 min out; a guide-style page calls Tenpeak about a 6 hr round push from Thunder Basin and says most parties need three days. The legs are built from these, which use different camps.",
+  "sources": [
+   "https://turns-all-year.com/trip-reports/tenpeak-north-couloir-july-19-20",
+   "https://stephabegg.com/?p=8925",
+   "https://wenatcheeoutdoors.org/?p=2417"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": null,
+    "summitTimeHrs": null,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": "Pre-dawn (before 6am) to climb/ski the couloir on firm snow and be off it before it softens"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 21.5,
+    "summitTimeHrs": 4,
+    "descentTimeHrs": 9,
+    "approachTimeHrs": 8.5,
+    "recommendedStart": "Pre-dawn (before 6am) to climb/ski the couloir on firm snow and be off it before it softens"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 0,
+   "climb": 0.6,
+   "descent": 0.4,
+   "total": 1
+  },
+  "printedAfter": {
+   "approach": 8.5,
+   "climb": 4,
+   "descent": 9,
+   "total": 21.5
+  }
+ },
+ {
+  "id": "wa_the_tempest",
+  "area_id": "wa_colchuck_balanced_rock",
+  "name": "The Tempest",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.5 hr stored; written approach text and way in: 3.5 to 4 hours trailhead to base. 2.5 hr is only the hike to Colchuck Lake, not to the base of the wall."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach 3.5 hr car to the base of the wall",
+  "evidence": "Timed parties on the same wall took 3:12 and about 3:15 to the basin or base on two routes (about 3:30 to the base with the last scramble), and another logged 3:47; 2.5 hr only covers reaching or just passing Colchuck Lake (1:48-2:10).",
+  "sources": [
+   "https://stephabegg.com/?p=8702",
+   "https://stephabegg.com/?p=8701",
+   "https://stephabegg.com/?p=58493"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 17.25,
+    "summitTimeHrs": 10.75,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 2.5,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 2.5,
+      "note": "The Tempest is a serious 9-pitch aid line, slower per pitch than the free routes on this wall, so most parties base out of a Colchuck Lake camp rather than pushing it car-to-car.",
+      "fromTo": "Hike in to Colchuck Lake",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10.75,
+      "note": "Alpine start from camp up to the base, then a long day of aid and free climbing on sustained 5.9-5.11/A2 terrain to the top.",
+      "fromTo": "Camp to the summit of The Tempest",
+      "section": "Climb"
+     },
+     {
+      "hrs": 4,
+      "note": "Rappel and scramble back down to the basin and camp after the climb, then an easy morning hike back down to the car.",
+      "fromTo": "Descend to camp, then hike out",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 18.25,
+    "summitTimeHrs": 10.75,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 3.5,
+    "recommendedStart": "Early start",
+    "sectionBreakdown": [
+     {
+      "hrs": 2.5,
+      "note": "The Tempest is a serious 9-pitch aid line, slower per pitch than the free routes on this wall, so most parties base out of a Colchuck Lake camp rather than pushing it car-to-car.",
+      "fromTo": "Hike in to Colchuck Lake",
+      "section": "Approach"
+     },
+     {
+      "hrs": 10.75,
+      "note": "Alpine start from camp up to the base, then a long day of aid and free climbing on sustained 5.9-5.11/A2 terrain to the top.",
+      "fromTo": "Camp to the summit of The Tempest",
+      "section": "Climb"
+     },
+     {
+      "hrs": 4,
+      "note": "Rappel and scramble back down to the basin and camp after the climb, then an easy morning hike back down to the car.",
+      "fromTo": "Descend to camp, then hike out",
+      "section": "Descent"
+     }
+    ]
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 2.5,
+   "climb": 10.8,
+   "descent": 4,
+   "total": 17.3
+  },
+  "printedAfter": {
+   "approach": 3.5,
+   "climb": 10.8,
+   "descent": 4,
+   "total": 18.3
+  }
+ },
+ {
+  "id": "wa_traverse_of_mount_index",
+  "area_id": "wa_main_peak_2",
+  "name": "Traverse of Mount Index",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 11 hr stored; written way in: 2 to 3 hr (Lake Serene Trail to the north face). Stored approach equals plan day 1, which includes climbing the North Face."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "approach about 3 hr car to the base of the North Face",
+  "evidence": "A timed party left the Lake Serene trailhead at 1:30 am and reached the base of the North Face at first light in early July (about 3 hr), in line with the 2-3 hr way in; 11 hr includes climbing the face, so the extra 8 hr moves into the summit leg and the total is unchanged.",
+  "sources": [
+   "https://climberkyle.com/2020/07/05/north-index-attempt/",
+   "https://summitpost.org/north-face-of-north-peak/158148"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 17.5,
+    "summitTimeHrs": 3,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 11,
+    "recommendedStart": "5-6am to ensure adequate daylight"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 17.5,
+    "summitTimeHrs": 11,
+    "descentTimeHrs": 3.5,
+    "approachTimeHrs": 3,
+    "recommendedStart": "5-6am to ensure adequate daylight"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 11,
+   "climb": 3,
+   "descent": 3.5,
+   "total": 17.5
+  },
+  "printedAfter": {
+   "approach": 3,
+   "climb": 11,
+   "descent": 3.5,
+   "total": 17.5
+  }
+ },
+ {
+  "id": "wa_washington_ellinor_traverse_ridge",
+  "area_id": "wa_mount_washington_olympic",
+  "name": "Washington Ellinor Traverse (Ridge)",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 4.25 hr (legs {\"a\":1.5,\"s\":3.25,\"d\":null,\"t\":4.25}); Full trip time prints 8.4 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "stored_wrong",
+  "correct": "about 3.25 hr car to Washington summit, 3.25 hr traverse to Ellinor, 2 hr down; 8.5 hr car to car",
+  "evidence": "One party's full report took just under 3 hr to the ridge below Washington and about 9 hr in all with long breaks. A club trip report (read only as a search summary, the site refuses fetches) gives 3 hr 19 min to Washington's summit, 3 hr 21 min on to Ellinor and about 8.5 hr car to car; 4.25 hr is far short.",
+  "sources": [
+   "https://summitpost.org/mount-washington-to-mt-ellinor-traverse/539326",
+   "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-washington-ellinor-traverse"
+  ],
+  "seen": {
+   "timing": {
+    "totalHrs": 4.25,
+    "summitTimeHrs": 3.25,
+    "descentTimeHrs": null,
+    "approachTimeHrs": 1.5,
+    "recommendedStart": "Early morning departure recommended — one GPS-tracked ascent took about 4.25 hrs from the Washington trailhead to Ellinor's summit at a relaxed pace, plus additional time to descend Ellinor's trail and return to a car"
+   }
+  },
+  "set": {
+   "timing": {
+    "totalHrs": 8.5,
+    "summitTimeHrs": 3.25,
+    "descentTimeHrs": 2,
+    "approachTimeHrs": 3.25,
+    "recommendedStart": "Early morning departure recommended: the ridge is long, and Ellinor's trail still has to be descended to return to a car"
+   }
+  },
+  "text_edits": [],
+  "printedBefore": {
+   "approach": 1.5,
+   "climb": 3.3,
+   "descent": 3.7,
+   "total": 8.4
+  },
+  "printedAfter": {
+   "approach": 3.3,
+   "climb": 3.3,
+   "descent": 2,
+   "total": 8.5
+  }
  }
 ]

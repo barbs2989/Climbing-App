@@ -238,5 +238,1221 @@
    "descent": 2.5,
    "total": 16.5
   }
+ },
+ {
+  "id": "wa_elephant_butte_standard_route",
+  "area_id": "wa_elephant_butte",
+  "name": "Elephant Butte Standard Route (Stetattle/Sourdough Ridge)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4 hr; Full trip time and TRIP PROFILE print 8.9 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no published or timed figure found for this route",
+  "evidence": "The pages read give no times for Elephant Butte itself. The stored 4 hr fits a camp-to-car hike out on the second day, which would not be the same stretch as the modelled summit-to-car figure, but nothing confirms it.",
+  "sources": [
+   "https://www.summitpost.org/elephant-butte/153837",
+   "https://stephabegg.com/?p=8908"
+  ],
+  "printsNow": {
+   "approach": 7,
+   "climb": 5,
+   "descent": 4,
+   "total": 16
+  }
+ },
+ {
+  "id": "wa_ez_way",
+  "area_id": "wa_shark_rock",
+  "name": "EZ Way",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 1.5 hr; Full trip time and TRIP PROFILE print 3.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no published or timed descent found",
+  "evidence": "The area and route pages give the hike distances (about 5 miles each way, with about 600 ft of climbing on the return) and the rappel, but no times. The stored 1.5 hr looks short for that walk and should be checked.",
+  "sources": [
+   "https://www.mountainproject.com/area/113734269/shark-rock",
+   "https://www.mountainproject.com/route/113734342/ez-way"
+  ],
+  "printsNow": {
+   "approach": 2.5,
+   "climb": 2,
+   "descent": 1.5,
+   "total": 6
+  }
+ },
+ {
+  "id": "wa_forbidden_peak_northwest_face",
+  "area_id": "wa_forbidden_peak",
+  "name": "Northwest Face",
+  "state": "Washington",
+  "conflict": [
+   "summit day: printed climb 12.5 hr stored + descent 4.5 hr modelled (total 20.5); written itinerary: ~12 hr face day camp to camp; plan 12.5 hr. Round-trip summit day is printed as climb alone, then descent added again.",
+   "total: PUBLISHED TIMES total is 16.5 hr (legs {\"a\":3.5,\"s\":12.5,\"d\":null,\"t\":16.5}); Full trip time prints 20.5 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "unresolved",
+  "correct": "not settled; the one full timed account suggests camp to summit about 10-12 hr and summit to car about 6-7 hr",
+  "evidence": "One full trip report (bivy on the North Ridge) took 12 hr from camp to summit including about 2 hr of route errors, then 7 hr to the car, partly in the dark. The route's Mountain Project page gives only approach times (6-7 hr via Sharkfin Col, about 4 via the West Ridge notch). No second timed account could be read, so whether the stored 12.5 hr ends at the summit or back in camp is open.",
+  "sources": [
+   "https://summitpost.org/forbidden-via-nw-face-in-late-summer/1042698",
+   "https://www.mountainproject.com/route/112030839/northwest-face"
+  ],
+  "printsNow": {
+   "approach": 3.5,
+   "climb": 12.5,
+   "descent": 4.5,
+   "total": 20.5
+  }
+ },
+ {
+  "id": "wa_fortress_mountain_southwest_face",
+  "area_id": "wa_fortress_mountain",
+  "name": "Southwest Face",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 6.5 hr; Full trip time and TRIP PROFILE print 8.9 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 6.5 hr summit to car (stored value holds; the modelled 8.9 is too long)",
+  "evidence": "A timed 2009 report left the summit at 2:20, was at Pass No Pass at 4:50, left there at 5:35 and reached Trinity at 9:45: about 7.4 hr including the break, about 6.7 hr moving. A 2005 day-hike report did Fortress plus Helmet Butte car to car in 12.5 hr, which also implies a descent well under 8.9 hr.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2009-09-16.2974174269",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2005063008"
+  ],
+  "printsNow": {
+   "approach": 5,
+   "climb": 2.5,
+   "descent": 6.5,
+   "total": 14
+  }
+ },
+ {
+  "id": "wa_fortune_peak_east_slope",
+  "area_id": "wa_fortune_peak",
+  "name": "East Slope Route (Headlight Basin)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 3.5 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no published summit-to-car time found",
+  "evidence": "A guide-style write-up gives 8.7 mi and 3,422 ft round trip and a WTA report 9.5 mi and 3,250 ft, but neither gives times; no timed account of this line could be read.",
+  "sources": [
+   "https://wenatcheeoutdoors.org/2018/10/29/fortune-peak/",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-10-08-4292706612"
+  ],
+  "printsNow": {
+   "approach": 2.5,
+   "climb": 1.5,
+   "descent": 2,
+   "total": 6
+  }
+ },
+ {
+  "id": "wa_garfield_mountain_southwest_ledges",
+  "area_id": "wa_garfield_mountain",
+  "name": "Southwest Ledges",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4 hr; Full trip time and TRIP PROFILE print 5.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?",
+   "approach: PUBLISHED TIMES says 0.75 hr; Full trip time prints 2.3 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "unresolved",
+  "correct": "descent of about 4 hr is plausible from Infinite Bliss reports; no time found for the approach to the Southwest Ledges",
+  "evidence": "One Infinite Bliss account rappelled the route in about 2.7 hr and was at the car 3.8 hr after topping out, and gives 30 min to 1 hr from parking to the Infinite Bliss base. That times a neighbouring line's base, not the forest and class 4 approach to the ledges, and nothing readable timed the Southwest Ledges.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/garfield-infinite-bliss/",
+   "https://www.summitpost.org/garfield-mountain-infinite-bliss/901763"
+  ],
+  "printsNow": {
+   "approach": 0.8,
+   "climb": 5.2,
+   "descent": 4,
+   "total": 9.9
+  }
+ },
+ {
+  "id": "wa_helmet_butte_standard_route",
+  "area_id": "wa_helmet_butte",
+  "name": "Helmet Butte Standard Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4.25 hr; Full trip time and TRIP PROFILE print 6.3 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 4.25-4.75 hr summit to car (stored 4.25 holds; the modelled 6.3 is too long)",
+  "evidence": "A 2009 report walked from the Pass No Pass basin to Trinity in about 4 hr 10 min (5:35 to 9:45), and a SummitPost page gives 1-2 hr for the round trip to the summit from camp. Together that is about 4.75 hr summit to car.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2009-09-16.2974174269",
+   "https://www.summitpost.org/helmet-butte/979358"
+  ],
+  "printsNow": {
+   "approach": 4.5,
+   "climb": 1,
+   "descent": 4.3,
+   "total": 9.8
+  }
+ },
+ {
+  "id": "wa_hourglass_gully_winter",
+  "area_id": "wa_main_peak_2",
+  "name": "Hourglass Gully (Winter)",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.5 hr stored; written waysIn: Lake Serene Trail, southwest ridge, 5-8 hr. Cannot tell whether 5-8 hr times the base, the summit or a different way."
+  ],
+  "verdict": "both_ok",
+  "correct": "2.5 hr is car to the Lake Serene camp; 5-8 hr is car to the foot of the gully or lower ridge",
+  "evidence": "One report reached Lake Serene in about 2 hr. A winter party took 4.5 hr from the car to a camp on the lower east ridge just below the face, and another party reached the foot of the gully about 8 hr after leaving the trailhead. A third did the route car to car in about 12 hr, in line with the stored 13.5.",
+  "sources": [
+   "https://stevensong.com/usa/washington/mount-index-hourglass-gully/",
+   "https://tedpiotrowski.svbtle.com/mount-index",
+   "https://climberkyle.com/2017/05/21/mt-index-hourglass-gully/"
+  ],
+  "printsNow": {
+   "approach": 2.5,
+   "climb": 5.5,
+   "descent": 5.5,
+   "total": 13.5
+  }
+ },
+ {
+  "id": "wa_hozomeen_mountain_south_peak_southwest_route",
+  "area_id": "wa_hozomeen_mountain",
+  "name": "Southwest Route (South Peak)",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 14.8 hr modelled; written plan: 8.5 + 16 + 3.6 = 28.1 hr over three days. Printed total is about half the plan."
+  ],
+  "verdict": "unresolved",
+  "correct": "only one fully timed account: about 26.7 hr moving over three days (the plan matches it); the modelled 14.8 is not supported by it",
+  "evidence": "A 2006 group took 7.5 hr to its bivy, 9 hr to the summit, 6.6 hr back to camp and 3.6 hr out, which is what the plan prints; they were slowed by lack of water and route finding. A 2019 solo party gives no usable clock times, and a 12 hr day report covered other summits of the massif, so a fit-party figure could not be set.",
+  "sources": [
+   "https://trailcatjim.com/hozomeen-mtn-south-peak-via-west-gully-south-face-west-ridge/",
+   "https://onehikeaweek.com/2019/07/21/hozomeen-mountain-south-peak/",
+   "https://drdirtbag.com/2017/08/04/hozomeen-the-hard-way-sw-and-n-peaks/"
+  ],
+  "printsNow": {
+   "approach": 8,
+   "climb": 0,
+   "descent": 6.8,
+   "total": 14.8
+  }
+ },
+ {
+  "id": "wa_inspiration_traverse",
+  "area_id": "wa_main_peak",
+  "name": "Inspiration Traverse",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 8.5 hr; Full trip time and TRIP PROFILE print 11.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 8.5 hr summit to car (stored value holds; the modelled 11.2 is too long)",
+  "evidence": "One party took 10.7 hr from its Klawatti camp over Dorado Needle to the car, summit climb included. Another walked from the camp on Eldorado's east ridge to the car in one morning, finishing before 11 am.",
+  "sources": [
+   "https://trailcatjim.com/inspiration-traverse-primus-peak-austera-peak-klawatti-peak-dorado-needle/",
+   "https://www.jeffreyjhebert.com/adventures/inspiration-traverse-eldorado-austera-dorado-needle"
+  ],
+  "printsNow": {
+   "approach": 18.5,
+   "climb": 3.5,
+   "descent": 8.5,
+   "total": 30.5
+  }
+ },
+ {
+  "id": "wa_jack_mountain_nohokomeen_headwall",
+  "area_id": "wa_jack_mountain",
+  "name": "Nohokomeen Glacier and Headwall",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 8.5 hr; Full trip time and TRIP PROFILE print 11.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 8.5-9 hr summit to car, so the stored 8.5 hr holds and the modelled 11.2 hr is too long",
+  "evidence": "One party summited at 7:30 a.m., was off the face within about an hour, reached the East Bank Trail around 2 p.m. and then had 8 miles of trail, about 9 hr in all; a second account of the same weekend gives a 13 hr summit day including the climb from a 7,900 ft camp. No source states the total gain, so no figure is changed (stored 10,000 ft looks high against the plan days' 7,700 ft).",
+  "sources": [
+   "https://lemkeclimbs.com/jack-mountain.html",
+   "https://stevensong.com/jack-mountain-nohokomeen-headwall/"
+  ],
+  "printsNow": {
+   "approach": 7,
+   "climb": 4.5,
+   "descent": 8.5,
+   "total": 20
+  }
+ },
+ {
+  "id": "wa_johannesburg_mountain_cj_couloir",
+  "area_id": "wa_johannesburg_mountain",
+  "name": "Cascade-Johannesburg Couloir (East Ridge)",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 6 hr stored; written waysIn: under 1 hr to the couloir apron. Stored 6 hr goes to the C-J col bivy, not the foot of the couloir."
+  ],
+  "verdict": "both_ok",
+  "correct": "car to couloir base about 0.5 hr; the stored 6 hr times the walk to the col bivy, a different stretch",
+  "evidence": "Trip reports on neighbouring lines put the base of the couloir about 25-30 min from the Cascade Pass lot, matching the way-in's under 1 hr; the stored 6 hr and plan day 1 are to the high bivy, which is where a multi-day approach time ends.",
+  "sources": [
+   "https://summitpost.org/johannesburg-mountain/154446",
+   "https://sverdina.com/Johannesburg1.asp"
+  ],
+  "printsNow": {
+   "approach": 6,
+   "climb": 11.2,
+   "descent": 7.8,
+   "total": 25
+  }
+ },
+ {
+  "id": "wa_klawatti_peak_southeast_face",
+  "area_id": "wa_klawatti_peak",
+  "name": "Southeast Face / Klawatti Glacier",
+  "state": "Washington",
+  "conflict": [
+   "days: printed plan 4 days; written approach: most parties treat this as a 2-3 day trip. Plan is one to two days longer than the text says is usual."
+  ],
+  "verdict": "both_ok",
+  "correct": "usually 2-3 days; the 4-day plan is a relaxed split of the same trip",
+  "evidence": "SummitPost calls it a multi-day outing that can be done in two days with a reason to stay an extra one, and a winter party did Klawatti with Austera and Eldorado over a weekend, so the text's 2-3 days holds. The 4-day plan is longer than usual, but its per-day hours were not contradicted.",
+  "sources": [
+   "https://summitpost.org/mountain/152520",
+   "https://www.countryhighpoints.com/klawatti-austera-eldorado-winter-ascents/"
+  ],
+  "printsNow": {
+   "approach": 10.5,
+   "climb": 3.5,
+   "descent": 9.5,
+   "total": 23.5
+  }
+ },
+ {
+  "id": "wa_lichtenberg_mountain_west_face",
+  "area_id": "wa_lichtenberg_mountain",
+  "name": "West Face (5.9+ rock route)",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.8 hr modelled; written beta: about an hour from Smithbrook; stored approach also 1 hr. Tile prints nearly three times the written and stored hour.",
+   "approach: PUBLISHED TIMES says 1 hr; Full trip time prints 2.8 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "both_ok",
+  "correct": "walk in roughly 1-2 hr; the printed 2.8 hr has no climbing leg and so covers the whole way up (about 3-3.5 hr to the summit at an easy pace)",
+  "evidence": "SummitPost gives under 90 min each way from Smithbrook to Lake Valhalla, with the face above the lake, and 6-7 hr round trip to the summit at a leisurely pace. No source read times car to the base of the face itself, so the stored 1 hr may be somewhat short.",
+  "sources": [
+   "https://summitpost.org/mountain/431462",
+   "https://publications.americanalpineclub.org/articles/12199514901/"
+  ],
+  "printsNow": {
+   "approach": 2.8,
+   "climb": 0,
+   "descent": 2.5,
+   "total": 5.3
+  }
+ },
+ {
+  "id": "wa_magic_mountain_south_ridge",
+  "area_id": "wa_magic_mountain",
+  "name": "South Ridge / Southeast Slopes",
+  "state": "Washington",
+  "conflict": [
+   "days: printed plan 3 days; written approach and approach_variants: most parties treat this as a 2-day trip. Plan shows one day more than the text says is usual."
+  ],
+  "verdict": "both_ok",
+  "correct": "a 2-day trip is usual; 3 days is the slower split with a separate hike out",
+  "evidence": "A club area review (search excerpt only) gives 7-9 hr trailhead to summit and 6-7 hr back with a camp advised, and a ski party did a loop over the peak's glaciers in one day, so the text's two days holds. The 3-day plan's 8 hr summit day makes a slower itinerary rather than a different time for one stretch.",
+  "sources": [
+   "https://www.mountaineers.org/activities/routes-places/cascade-pass-area-review/magic-mountain-south-ridge",
+   "https://turns-all-year.com/trip-reports/june-11-2014-magic-s-loop-ncnp"
+  ],
+  "printsNow": {
+   "approach": 5.5,
+   "climb": 4.7,
+   "descent": 8.3,
+   "total": 18.5
+  }
+ },
+ {
+  "id": "wa_mount_adams_wilson_glacier_headwall",
+  "area_id": "wa_mount_adams",
+  "name": "Wilson Glacier Headwall",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 5 hr; Full trip time and TRIP PROFILE print 7 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 5 hr summit to Cold Springs (the published 5 hr stands; the longer modelled 7 hr is not supported)",
+  "evidence": "A guided itinerary for the same South Climb walk-off budgets 5-6 hr from the summit to Cold Springs, and a 2017 trip report took 2 hr down. Nothing read supports 7 hr; no timed report of the headwall route itself was found.",
+  "sources": [
+   "https://www.alpineascents.com/climbs/mount-adams/itinerary/",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2017-08-02.2130757769"
+  ],
+  "printsNow": {
+   "approach": 10,
+   "climb": 8,
+   "descent": 5,
+   "total": 23
+  }
+ },
+ {
+  "id": "wa_mount_claywood_standard",
+  "area_id": "wa_mount_claywood",
+  "name": "Standard Route",
+  "state": "Washington",
+  "conflict": [
+   "days: printed plan 3 days, approach 9 hr stored; written bivy: two-day approach each way, a four to five day objective. Text doubles the walk-in the plan and Approach tile give."
+  ],
+  "verdict": "both_ok",
+  "correct": "the two-day walk-in in the text is from the washed-out Dosewallips road; the 9 hr plan approach is the Grand Pass and Cameron Pass side, another start",
+  "evidence": "The text's two-day approach is stated for Dose Meadows reached up the closed Dosewallips road (17-19 miles by the page's own figures), while the plan goes 12 miles to Lost Basin and exits by Cameron and Grand Passes, the Obstruction Point side. A 2024 backpack report has Hurricane Ridge to upper Cameron basin as two days (11.4 and 6.5 miles); no timed Claywood climb was found.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-09-05.220307381877"
+  ],
+  "printsNow": {
+   "approach": 9,
+   "climb": 4.1,
+   "descent": 12.4,
+   "total": 25.5
+  }
+ },
+ {
+  "id": "wa_mount_despair_northeast_buttress",
+  "area_id": "wa_mount_despair",
+  "name": "Northeast Buttress (\"Bipolar Buttress\")",
+  "state": "Washington",
+  "conflict": [
+   "days: printed total 9.8 hr modelled, plan \"Day trip\"; written pro_tips: budget a full three days. One-day figures against a three-day trip."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "about three full days car to car (approach, climb to a high bivy, summit and exit); the modelled one-day 9.8 hr is wrong, and no hourly figures were found",
+  "evidence": "The first-ascent party's journal account (2014) says to plan for three physical days, with a day of approach, a bivy on the upper buttress and an exit by Triumph Pass and Thornton Lakes. It gives no hours, and it is the only full account that could be read.",
+  "sources": [
+   "http://publications.americanalpineclub.org/articles/13201213261/Mt-Despair-Northeast-Buttress-Bipolar-Buttress"
+  ],
+  "printsNow": {
+   "approach": 0,
+   "climb": 5.8,
+   "descent": 4,
+   "total": 9.8
+  }
+ },
+ {
+  "id": "wa_mount_hinman_west_ridge",
+  "area_id": "wa_mount_hinman",
+  "name": "West Ridge",
+  "state": "Washington",
+  "conflict": [
+   "days: printed plan 3 days; written approach: a two-day trip for most parties. Plan shows one day more than the text says is usual."
+  ],
+  "verdict": "stored_wrong",
+  "correct": "two days for most parties (in to La Bohn lakes; summit and hike out on day two), as the text says; the three-day plan has one day too many and its days 2 and 3 would need merging",
+  "evidence": "A 2025 party hiked in to La Bohn Lakes, summited the next morning and was back at camp to move on, and a 2015 party day-hiked it (23 miles) in just under 9 hr. No time change is given because merging plan days is not an hours edit.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-16.162030785472",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2015-07-19.2924866004"
+  ],
+  "printsNow": {
+   "approach": 9.8,
+   "climb": 0,
+   "descent": 8.7,
+   "total": 18.5
+  }
+ },
+ {
+  "id": "wa_mount_index_bluebell",
+  "area_id": "wa_north_norwegian_buttress",
+  "name": "Bluebell",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 35.7 hr modelled; written plan: 12 + 12 = 24 hr. Printed total is about half again the plan."
+  ],
+  "verdict": "unresolved",
+  "correct": "two days is supported; no published hour figures for approach, climb, descent or total were found",
+  "evidence": "The first free ascent account says many parties may take multiple days, and two of its authors freed the route over two days; it and the route listing give no hours, so neither the modelled 35.7 hr nor the plan's 24 hr can be confirmed.",
+  "sources": [
+   "https://publications.americanalpineclub.org/articles/13201216755",
+   "https://www.mountainproject.com/route/124804426/bluebell"
+  ],
+  "printsNow": {
+   "approach": 4.1,
+   "climb": 16.5,
+   "descent": 15,
+   "total": 35.7
+  }
+ },
+ {
+  "id": "wa_mount_lincoln_standard",
+  "area_id": "wa_mount_lincoln",
+  "name": "North Ridge from Flapjack Lakes",
+  "state": "Washington",
+  "conflict": [
+   "climb: printed climb 5 hr stored; written beta text: about three hours from the lakes (camp to summit). Same camp-to-summit stretch; the Climb tile is well over the written figure."
+  ],
+  "verdict": "unresolved",
+  "correct": "no published or timed camp-to-summit figure from Flapjack Lakes was found to choose between 3 hr and 5 hr",
+  "evidence": "The one full Lincoln account read took a different, bushwhacking ridge from near Staircase and turned back below the summit, so it does not time this stretch. Other results cover Flapjack Lakes or Mount Cruiser.",
+  "sources": [
+   "https://explorerron.com/2024/09/11/mount-lincoln-olympic-mountains-sawtooth-range-no-easy-steps/"
+  ],
+  "printsNow": {
+   "approach": 4.5,
+   "climb": 5,
+   "descent": 6,
+   "total": 15.5
+  }
+ },
+ {
+  "id": "wa_mount_maude_r2",
+  "area_id": "wa_mount_maude",
+  "name": "Entiat Ice Fall",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4.5 hr; Full trip time and TRIP PROFILE print 7.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 4.5-5 hr summit to car; the published 4.5 hr is reasonable and the modelled 7.4 hr is too long",
+  "evidence": "A 1999 icefall party took 30 min from the summit down the South Ridge to its Ice Lakes bivy and was at the trailhead by 6 pm the same day, after a 4 am start that included about 5 hr of icefall and rock. Only this one timed account of the route was found, and it gives no exact summit clock time.",
+  "sources": [
+   "https://alpinedave.com/maude.html"
+  ],
+  "printsNow": {
+   "approach": 6,
+   "climb": 7.5,
+   "descent": 4.5,
+   "total": 18
+  }
+ },
+ {
+  "id": "wa_mount_pugh_pika_slab",
+  "area_id": "wa_mount_pugh",
+  "name": "Pika Slab",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3 hr; Full trip time and TRIP PROFILE print 4.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent 2-3 hr summit to car; the published 3 hr stands and the modelled 4.4 hr is too long",
+  "evidence": "Timed day-hike reports for the same summit ridge give 2:15 down (2008) and, in a search summary of a 2025 report, 2:20 down; another 2025 party left the top after 11:50 am and was at the car by 3:40 pm including any stops. The page's own descent sentence (2-3 hr) agrees.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2008090901",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-09.133025736955",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-24.224534449836"
+  ],
+  "printsNow": {
+   "approach": 3.5,
+   "climb": 1.5,
+   "descent": 3,
+   "total": 8
+  }
+ },
+ {
+  "id": "wa_mount_rainier_curtis_ridge",
+  "area_id": "wa_mount_rainier",
+  "name": "Curtis Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 6 hr; Full trip time and TRIP PROFILE print 8.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "descent about 7.5 hr summit to car (Emmons-Winthrop)",
+  "evidence": "The park's route brief for the neighbouring ridge, with the same Emmons descent, puts summit to White River at 7-8 hr, and its Emmons brief gives two thirds of the ascent time to Schurman plus 3 hr or more out. A guide itinerary gives 8-10 hr loaded and one fast timed report 4.5 hr. No Curtis Ridge-specific descent time was found.",
+  "sources": [
+   "https://www.nps.gov/mora/planyourvisit/upload/Liberty-Ridge-Routebrief.pdf",
+   "https://www.nps.gov/mora/planyourvisit/upload/Emmons-Winthrop-Routebrief-2017_FINAL.pdf",
+   "https://www.alpineascents.com/climbs/mount-rainier-climb-emmons/itinerary/",
+   "https://stephabegg.com/?p=8880"
+  ],
+  "note": "No time for this route was found; the proposed descent was borrowed from a neighbouring route's brief. Left as stored."
+ },
+ {
+  "id": "wa_mount_rainier_sunset_ridge",
+  "area_id": "wa_mount_rainier",
+  "name": "Sunset Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 7 hr; Full trip time and TRIP PROFILE print 11 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 6.5-7 hr summit to Paradise; the stored 7 hr holds and the modelled 11 hr is too long",
+  "evidence": "The park's Disappointment Cleaver brief gives summit to Camp Muir as two thirds of the ascent time (about 4 hr), and a timed party took 4 hr to Muir plus 2.5 hr to Paradise. No Sunset Ridge-specific descent time was found. No stored value needs changing.",
+  "sources": [
+   "https://www.nps.gov/mora/planyourvisit/upload/Disappointment-Cleaver-Routebrief-2017_FINAL.pdf",
+   "https://mitoc-cag.mit.edu/?p=1267"
+  ],
+  "printsNow": {
+   "approach": 12,
+   "climb": 9,
+   "descent": 7,
+   "total": 28
+  }
+ },
+ {
+  "id": "wa_mount_rainier_willis_wall",
+  "area_id": "wa_mount_rainier",
+  "name": "Willis Wall",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4 hr; Full trip time and TRIP PROFILE print 8.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "descent about 7.5 hr summit to car (Emmons-Winthrop)",
+  "evidence": "Park route briefs for the same summit-to-White River descent give 7-8 hr; a guide itinerary gives 8-10 hr loaded and one fast timed report 4.5 hr. Stored 4 hr is below all of them. No Willis Wall-specific time was found.",
+  "sources": [
+   "https://www.nps.gov/mora/planyourvisit/upload/Liberty-Ridge-Routebrief.pdf",
+   "https://www.nps.gov/mora/planyourvisit/upload/Emmons-Winthrop-Routebrief-2017_FINAL.pdf",
+   "https://www.alpineascents.com/climbs/mount-rainier-climb-emmons/itinerary/",
+   "https://stephabegg.com/?p=8880"
+  ],
+  "note": "No time for this route was found; the proposed descent was borrowed from the park's brief for a neighbouring route, and the stored 4 hr is the exit day of the plan, not summit to car. Left as stored."
+ },
+ {
+  "id": "wa_mount_roosevelt_standard",
+  "area_id": "wa_mount_roosevelt",
+  "name": "Standard Scramble",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 10.5 hr stored legs; written beta text: around 7 hours car-to-car; itinerary note: 8-9 strong, 10-12 most. Beta car-to-car figure is well under Full trip time and contradicts the trip plan note too."
+  ],
+  "verdict": "unresolved",
+  "correct": "one timed report about 7.75 hr car to car including stops",
+  "evidence": "Only one clean timed report of this scramble was read: 7 hr 45 min total with 1 hr 20 min stopped, 12.5 miles and 4,290 ft. Other material was a traverse or a multi-peak day and gives no comparable time, so the 7 hr, 8-12 hr and 10.5 hr figures cannot be settled.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-18.7772722195",
+   "https://summitpost.org/mountain/154681"
+  ],
+  "printsNow": {
+   "approach": 3.5,
+   "climb": 2,
+   "descent": 5,
+   "total": 10.5
+  }
+ },
+ {
+  "id": "wa_mount_stuart_north_ridge",
+  "area_id": "wa_mount_stuart",
+  "name": "North Ridge (Complete)",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 12 hr stored; written approach text and way in: about 4-5 hours to the base of the climbing. Tile seems to include lower-ridge climbing to the bivy; bivy text also implies less."
+  ],
+  "verdict": "both_ok",
+  "correct": "4-5 hr is camp-less walking to the base of the climbing; 12 hr is car to the bivy on the ridge",
+  "evidence": "The stored 12 hr is day one of a two-day plan and includes climbing the lower ridge to the bivy, while the text times only the walk to the base. A climber's forum post gives 4-6 hr to the base and 6-8 hr to climb, which is consistent.",
+  "sources": [
+   "https://www.mountainproject.com/forum/message/111978991"
+  ],
+  "printsNow": {
+   "approach": 12,
+   "climb": 6.5,
+   "descent": 4.5,
+   "total": 23
+  }
+ },
+ {
+  "id": "wa_mount_teneriffe_kamikaze_trail",
+  "area_id": "wa_mount_teneriffe",
+  "name": "Kamikaze Trail (SW Ridge Scramble)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 2.5 hr; Full trip time and TRIP PROFILE print 3.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent about 2.5 hr or less; the stored figure holds and the modelled 3.6 hr is too long",
+  "evidence": "One timed report went up Kamikaze in 2.5 hr and came down a longer logging-road way in about 2.5 hr; another did a 13.5 mile loop over the summit in about 5 hr in all. No clean descent split was found, and no stored value is changed.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2011-09-06.4488569444",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-07-17-7779203799"
+  ],
+  "printsNow": {
+   "approach": 1.5,
+   "climb": 2.5,
+   "descent": 2.5,
+   "total": 6.5
+  }
+ },
+ {
+  "id": "wa_mount_teneriffe_standard_route",
+  "area_id": "wa_mount_teneriffe",
+  "name": "Mount Teneriffe Trail (Standard Route)",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3 hr; Full trip time and TRIP PROFILE print 4.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "descent about 3 hr summit to car; the stored 3 hr is right and the modelled 4.6 hr is too long",
+  "evidence": "A timed June 2024 day-hike report on this trail gives 3.5 hr up and 3 hr down. An August 2025 report gives just under 6.5 hr moving for a 13.8 mi outing. Both support the stored descent, so no stored value needs to change; the 4.6 hr comes only from the app's model.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-06-21.185549755060",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-08-05.061915603244"
+  ],
+  "printsNow": {
+   "approach": 2,
+   "climb": 3,
+   "descent": 3,
+   "total": 8
+  }
+ },
+ {
+  "id": "wa_mount_triumph_west_route",
+  "area_id": "wa_mount_triumph",
+  "name": "West Route",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 1.3 hr modelled; written plan: three days, 23.9 hr, including an 11-hour summit round trip. Printed total and approach 0.8 hr are wildly short."
+  ],
+  "verdict": "unresolved",
+  "correct": "no published time found for the West Route; the modelled 1.3 hr total cannot be right for a multi-day climb",
+  "evidence": "SummitPost's peak page says the West Face approach leaves the Thornton Lakes trail after about a mile and does not describe or time it; the trail alone reaches the lake overlook in about 4.5 mi. All timed reports found are for the Northeast Ridge, a different line, so no leg can be set from a source.",
+  "sources": [
+   "https://www.summitpost.org/mount-triumph/151949"
+  ],
+  "printsNow": {
+   "approach": 0.8,
+   "climb": 0,
+   "descent": 0.6,
+   "total": 1.3
+  }
+ },
+ {
+  "id": "wa_narcos",
+  "area_id": "wa_cutthroat_creek_wall_or_little_liberty_bell",
+  "name": "Narcos",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 2.5 hr modelled; written waypoints: about 1-1.5 hr to the base; stored approach 1.25. Printed approach is well above both written figures.",
+   "approach: PUBLISHED TIMES says 1.25 hr; Full trip time prints 2.5 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach about 1-1.5 hr car to the base; the stored 1.25 hr is right and the modelled 2.5 hr is too long",
+  "evidence": "Mountain Project's Cutthroat Wall page puts the car to base at 1.5-2 mi and cites a guidebook figure of about 45 minutes, which it calls a bit optimistic. That supports the stored 1.25 hr and the written 1-1.5 hr; only one readable published source was found, and none for the climb or descent times.",
+  "sources": [
+   "https://www.mountainproject.com/area/113436052/cutthroat-wall",
+   "https://www.mountainproject.com/route/119269320/narcos"
+  ],
+  "printsNow": {
+   "approach": 1.3,
+   "climb": 3.4,
+   "descent": 4.4,
+   "total": 9.1
+  }
+ },
+ {
+  "id": "wa_navaho_peak_south_slopes",
+  "area_id": "wa_navaho_peak",
+  "name": "South Slopes",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3.5 hr; Full trip time and TRIP PROFILE print 4.8 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "descent about 2.5-3.5 hr summit to car; the stored 3.5 hr is right and the modelled 4.8 hr is too long",
+  "evidence": "A timed report gives 45 min from summit to Navaho Pass and 2.5 hr from the pass to the car, about 3.25 hr. A club trip report, seen only as a search summary, gives 2 hr 36 min summit to car. No stored value needs to change; the 4.8 hr comes only from the app's model.",
+  "sources": [
+   "https://www.wta.org/go-hiking/hikes/navaho-pass/@@related_tripreport_listing?b_start%3Aint=530",
+   "https://mountaineers.org/activities/trip-reports/alpine-scramble-navaho-freedom-peaks"
+  ],
+  "printsNow": {
+   "approach": 5,
+   "climb": 0.5,
+   "descent": 3.5,
+   "total": 9
+  }
+ },
+ {
+  "id": "wa_ne_ridge",
+  "area_id": "wa_cathedral_peak_pasayten",
+  "name": "NE Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 8 hr; Full trip time and TRIP PROFILE print 10.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "summit to car about 9-10 hr (about 45 min down to camp, then about 8-9 hr out); stored 8 and printed 10.6 both sit within a third",
+  "evidence": "One account gives summit to Upper Cathedral Lake camp 45 min (from the neighbouring SE Buttress) and over 10 hr for the 19 mi hike in. A fast solo account reached the lake in about 6 hr and was back at the car about 8.5 hr after leaving it, including a side climb.",
+  "sources": [
+   "https://stephabegg.com/?p=8705",
+   "https://www.countryhighpoints.com/cathedral-peak-and-amphitheater-mountain/"
+  ],
+  "printsNow": {
+   "approach": 8,
+   "climb": 5.5,
+   "descent": 8,
+   "total": 21.5
+  }
+ },
+ {
+  "id": "wa_north_gardner_mountain_nw_couloir",
+  "area_id": "wa_north_gardner_mountain",
+  "name": "Northwest Couloir (Cedar Creek approach)",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 16.8 hr modelled legs; written plan: 7.1 hr car to car; stored total 7.1. Printed total more than doubles the plan and stored figure.",
+   "descent: PUBLISHED TIMES says 2.67 hr; Full trip time and TRIP PROFILE print 5.7 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no published time found for the Cedar Creek couloir",
+  "evidence": "The pages with Cedar Creek detail were behind bot checks or gave no times; the timed reports read use the Wolf Creek approach. Note for review: the stored 4.43 + 2.67 equals the stored 7.1 total, so the summit leg looks like car to summit and the modelled 6.7 hr approach is probably counted twice, but no source settles it.",
+  "sources": [
+   "https://summitpost.org/north-gardner-mountain/150471",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2026-05-18.213534100998"
+  ],
+  "printsNow": {
+   "approach": 6.7,
+   "climb": 4.4,
+   "descent": 2.7,
+   "total": 13.8
+  }
+ },
+ {
+  "id": "wa_north_star_mountain_east_route",
+  "area_id": "wa_north_star_mountain",
+  "name": "East Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 5 hr; Full trip time and TRIP PROFILE print 6.6 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "hike out from the Lyman Lake camp about 4-5 hr; with the walk back to camp from the summit, about 6.6 hr summit to trailhead is also reasonable",
+  "evidence": "A July 2025 report gives about 4.5 hr moving Holden to Lower Lyman and 3.75 hr back with packs, so the stored 5 hr works as camp to trailhead. The 9 hr summit day appears to include the return to camp; no published summit times were found.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-06.194511732442"
+  ],
+  "printsNow": {
+   "approach": 9,
+   "climb": 9,
+   "descent": 5,
+   "total": 23
+  }
+ },
+ {
+  "id": "wa_north_twin_sister_west_ridge",
+  "area_id": "wa_north_twin_sister",
+  "name": "West Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 4 hr; Full trip time and TRIP PROFILE print 5.2 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "summit to car about 4-5 hr for a typical party; the stored 4 hr is supported",
+  "evidence": "The club route page, seen only as a search summary, gives 6-7 hr up and 4-5 hr down. A timed blog report puts the whole bike-and-scramble round trip at about 11 hr. The printed 5.2 hr is only just above the range, so nothing needs to change.",
+  "sources": [
+   "https://mountaineers.org/activities/routes-places/north-twin-sister-w-ridge",
+   "https://geoffzenger.com/north-twin-sister-w-ridge"
+  ],
+  "printsNow": {
+   "approach": 1.5,
+   "climb": 5.5,
+   "descent": 4,
+   "total": 11
+  }
+ },
+ {
+  "id": "wa_pernod_spire_standard",
+  "area_id": "wa_pernod_spire",
+  "name": "Standard Rock Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 4.3 hr modelled; written itinerary schedule: top out 10:00 AM, back at car 5:00 PM (about 7 hr). Also climb 6.2 hr against schedule of 4-4.5 hr; summit-day sum agrees."
+  ],
+  "verdict": "unresolved",
+  "correct": "no published or timed account of this line found",
+  "evidence": "Pages found cover Pernod's west and south face lines or neighbouring Burgundy Spire; none times the northeast corner from the Pernod-Chianti notch. A Burgundy page gives about 3 hr from the road to Burgundy Col, which does not settle the descent.",
+  "sources": [
+   "https://www.mountainproject.com/area/108106031/pernod-spire",
+   "https://stephabegg.com/trip-reports/washington/paisano-burgundy/"
+  ],
+  "printsNow": {
+   "approach": 4.5,
+   "climb": 6.2,
+   "descent": 4.3,
+   "total": 15
+  }
+ },
+ {
+  "id": "wa_prusik_peak_taylor_wood_route",
+  "area_id": "wa_prusik_peak",
+  "name": "Taylor-Wood Route",
+  "state": "Washington",
+  "conflict": [
+   "climb: printed climb 6.5 hr stored; written turnaround text: roughly 10-hour total climbing time. Start-time note also says about 10 hours; plan climb day is 11."
+  ],
+  "verdict": "both_ok",
+  "correct": "about 10 hr of climbing (first ascent party); the stored 11 hr is the whole summit day from camp",
+  "evidence": "The only account of this route says the climb took the first ascent party 10 hours, which matches the page text; the stored 11 hr summit day from Gnome Tarn includes the rappels back to camp. Single source.",
+  "sources": [
+   "https://summitpost.org/new-route-the-taylor-wood-route-on-prusik-peak-wa/1079948",
+   "https://www.mountainproject.com/route/124913765/taylor-wood-route"
+  ],
+  "printsNow": {
+   "approach": 8,
+   "climb": 6.5,
+   "descent": 10.5,
+   "total": 25
+  }
+ },
+ {
+  "id": "wa_rimrock_ridge_scramble",
+  "area_id": "wa_rimrock_ridge",
+  "name": "Standard Scramble",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 12.1 hr modelled; approach 6.5; written plan: 7 + 8 + 5 = 20 hr over three days just to reach the col. Printed total is far below the plan, which does not even include the return."
+  ],
+  "verdict": "unresolved",
+  "correct": "no published time for this summit found",
+  "evidence": "No page describing a Rimrock Ridge scramble was found; Ptarmigan Traverse reports do not time the summit or the return, so no legs can be set.",
+  "sources": [
+   "https://www.mountaineers.org/explore/routes-places/ptarmigan-traverse"
+  ],
+  "printsNow": {
+   "approach": 6.5,
+   "climb": 0,
+   "descent": 5.5,
+   "total": 12.1
+  }
+ },
+ {
+  "id": "wa_ruby_mountain_northwest_ridge",
+  "area_id": "wa_ruby_mountain",
+  "name": "Northwest Ridge Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 3.25 hr; Full trip time and TRIP PROFILE print 4.4 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "summit to car 3.25 to 4.25 hr",
+  "evidence": "One timed winter party took 5 h 15 up, 3 h 15 down and 9 hr car to car; another took 5 h 45 up, 4 h 10 down and 11 hr. The stored 3.25 and the printed 4.4 each sit close to one of them.",
+  "sources": [
+   "https://stephabegg.com/?p=8877",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2017-05-08.2159242567"
+  ],
+  "printsNow": {
+   "approach": 0,
+   "climb": 5.3,
+   "descent": 3.3,
+   "total": 8.5
+  }
+ },
+ {
+  "id": "wa_scramble_route",
+  "area_id": "wa_eagle_peak",
+  "name": "Scramble Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 3.3 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "summit to car about 2 hr",
+  "evidence": "One hiker took about 2 hr up and 1 h 40 back on Eagle Peak; another party walked from the saddle to the car in about 1 h 40. The stored 2 hr holds and the modelled 3.3 hr is too long.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2008-10-02.4437378176",
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2000073017"
+  ],
+  "printsNow": {
+   "approach": 2.5,
+   "climb": 1,
+   "descent": 2,
+   "total": 5.5
+  }
+ },
+ {
+  "id": "wa_sentinel_peak_standard",
+  "area_id": "wa_sentinel_peak",
+  "name": "Standard Route",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 8 hr; Full trip time and TRIP PROFILE print 11.7 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "stored 8 hr is the exit day from camp to the car; summit to car also includes about 1.5 to 2 hr back down to camp",
+  "evidence": "The stored legs add up as approach days, summit day and an exit day, so the 8 hr descent times camp to car. A party on the traverse took 4 hr round trip to Sentinel from a camp short of the col and 3.5 hr is its quoted camp-to-camp figure; no page times this exit directly.",
+  "sources": [
+   "https://sverdina.com/Ptarmigan_Traverse1.asp"
+  ],
+  "printsNow": {
+   "approach": 15,
+   "climb": 9,
+   "descent": 8,
+   "total": 32
+  }
+ },
+ {
+  "id": "wa_south_ridge",
+  "area_id": "wa_south_peak",
+  "name": "South Ridge",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 4.5 hr modelled; written bivy text: nine to eleven hours from the car to Cub Lake. Just part of the approach takes over twice the printed figure; total 11.1 is implausible too."
+  ],
+  "verdict": "unresolved",
+  "correct": "approach about 13 hr car to the high camp at the Dome-Chickamin col (two days); summit and descent not found",
+  "evidence": "One timed trip gives 10 hr car to Itswoot Ridge plus 3 hr to the Dome-Chickamin col, with a 12.5 hr hike out from that camp; a slower heavily loaded party took about 21 hr to the col. No timing for this South Gunsight route itself was found, so the modelled climb and descent remain and the descent in particular is far too short.",
+  "sources": [
+   "https://stephabegg.com/?p=8693",
+   "https://wenatcheeoutdoors.org/?p=9272",
+   "https://www.mountainproject.com/route/106324294/south-ridge"
+  ],
+  "note": "Only the two-day walk to the high camp (about 13 hr) was found, no summit or descent time; a lone approach beside a modelled climb and descent would not add up. Left as is."
+ },
+ {
+  "id": "wa_south_ridge_6",
+  "area_id": "wa_aiguille_de_l_m",
+  "name": "South Ridge",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 2 hr; Full trip time and TRIP PROFILE print 3.5 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no published summit-to-car time found; the stored 2 hr looks like summit back to high camp only",
+  "evidence": "Mountain Project gives 1.5-3.5 hr for the trail up to Boston Basin and a commenter says the descent from this peak takes about as long as the ascent or more, which points above 2 hr to the car, but no page times summit to car. The SummitPost South Ridge page with a half-day figure is Mount Torment, a different peak.",
+  "sources": [
+   "https://www.mountainproject.com/route/112057303/south-ridge",
+   "https://www.alpineinstitute.com/route-profile-aiguille-de-i-m-north-ridge/"
+  ],
+  "printsNow": {
+   "approach": 3.5,
+   "climb": 2.5,
+   "descent": 2,
+   "total": 8
+  }
+ },
+ {
+  "id": "wa_the_exorcism_of_mark_hanna",
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "name": "The Exorcism of Mark Hanna",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 0.75 hr; Full trip time prints 1.4 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "figures_wrong",
+  "correct": "approach 0.75 hr car to base",
+  "evidence": "A timed report on the neighbouring route Ellen Pea gives about 45 min from the highway up the gully to the wall, and the page text says about 1 hr to the lower ledge, so the stored 0.75 is reasonable and the modelled 1.4 is too long. No published climb or descent time for this route was found.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/supercave/",
+   "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+  ],
+  "printsNow": {
+   "approach": 0.8,
+   "climb": 2.4,
+   "descent": 2.8,
+   "total": 5.9
+  }
+ },
+ {
+  "id": "wa_the_l_h_route_free_variation",
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "name": "The L & H Route (Free Variation)",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 14.6 hr (sum of modelled tiles); written plan: single day of 10 hr. Printed is 46% above the plan's day."
+  ],
+  "verdict": "unresolved",
+  "correct": "approach about 0.75-1 hr is supported; no published climb, descent or car-to-car time found",
+  "evidence": "The Mountain Project route page describes the 8 pitches and descent but gives no times, and no trip report for this line turned up; the plan's 10 hr day could not be checked against anything outside.",
+  "sources": [
+   "https://mountainproject.com/route/111075283/the-l-h-route-free-variation",
+   "https://stephabegg.com/trip-reports/washington/supercave/"
+  ],
+  "printsNow": {
+   "approach": 1,
+   "climb": 7.1,
+   "descent": 6.1,
+   "total": 14.2
+  }
+ },
+ {
+  "id": "wa_the_monk_west_cracks_left_crack",
+  "area_id": "wa_the_monk_pasayten",
+  "name": "The Monk - West Cracks - Left Crack",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 0.5 hr; Full trip time prints 11.1 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "unresolved",
+  "correct": "approach about 8 hr car to Upper Cathedral Lake camp, camp to summit about 2 hr, summit to car about 8.5 hr, total about 18.5 hr over 2 or more days",
+  "evidence": "Timed trips up Andrews Creek give about 6 hr (a fast solo) and 10+ hr (loaded party, wet) to the lake; camp to the gully beside The Monk is 40 min and summit back to camp 45 min on the neighbouring SE Buttress, and the fast party took about 8.5 hr from the peak to the car. The stored 0.5 is only camp to base; the two walk-in times differ by more than a third and the 2 hr climb figure is partly estimated.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/pasayten-2016/",
+   "https://www.countryhighpoints.com/cathedral-peak-and-amphitheater-mountain/"
+  ],
+  "note": "The two timed walk-ins differ by more than a third and the climb time was partly estimated. The stored 0.5 hr (camp to the base) is left, and the page now prints it as published."
+ },
+ {
+  "id": "wa_the_monk_west_cracks_right_crack",
+  "area_id": "wa_the_monk_pasayten",
+  "name": "The Monk - West Cracks - Right Crack",
+  "state": "Washington",
+  "conflict": [
+   "approach: PUBLISHED TIMES says 0.5 hr; Full trip time prints 11.1 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "unresolved",
+  "correct": "approach about 8 hr car to Upper Cathedral Lake camp, camp to summit about 2 hr, summit to car about 8.5 hr, total about 18.5 hr over 2 or more days",
+  "evidence": "Timed trips up Andrews Creek give about 6 hr (a fast solo) and 10+ hr (loaded party, wet) to the lake; camp to the gully beside The Monk is 40 min and summit back to camp 45 min on the neighbouring SE Buttress, and the fast party took about 8.5 hr from the peak to the car. The stored 0.5 is only camp to base; the two walk-in times differ by more than a third and the 2 hr climb figure is partly estimated.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/pasayten-2016/",
+   "https://www.countryhighpoints.com/cathedral-peak-and-amphitheater-mountain/"
+  ],
+  "note": "The two timed walk-ins differ by more than a third and the climb time was partly estimated. The stored 0.5 hr (camp to the base) is left, and the page now prints it as published."
+ },
+ {
+  "id": "wa_the_tiger",
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "name": "The Tiger",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 19.3 hr (sum of modelled tiles); written plan: car-to-car day of 12 hr. Printed is 61% above the plan's car-to-car day.",
+   "approach: PUBLISHED TIMES says 1 hr; Full trip time prints 1.5 hr modelled from the stored distance and gain. Which is right for car to the base?"
+  ],
+  "verdict": "unresolved",
+  "correct": "approach about 1 hr car to base (stored figure holds); no published total or descent time found",
+  "evidence": "One route page says about 1 hr car to base and the first ascent write-up says 40 minutes, so the stored 1 hr is right and the modelled 1.5 hr is long. No timed car-to-car or descent report for this route was found to check the 12 hr plan against the 19.3 hr total.",
+  "sources": [
+   "https://www.mountainproject.com/route/109429099/the-tiger",
+   "https://blakeclimbs.blogspot.com/2014/08/the-tiger-1000-512b.html"
+  ],
+  "printsNow": {
+   "approach": 1.5,
+   "climb": 9.8,
+   "descent": 8.1,
+   "total": 19.3
+  }
+ },
+ {
+  "id": "wa_three_fingers_south_peak_lookout",
+  "area_id": "wa_three_fingers",
+  "name": "South Peak via Lookout",
+  "state": "Washington",
+  "conflict": [
+   "descent: PUBLISHED TIMES says 6 hr; Full trip time and TRIP PROFILE print 8.7 hr, because the walk down modelled from the stored distance and gain is longer than the published descent. Which is right for summit to car?"
+  ],
+  "verdict": "both_ok",
+  "correct": "summit to car about 4.5 hr biking the closed road, about 5 hr from an open trailhead; longer if the road is walked",
+  "evidence": "One day-trip party took about 4.5 hr from summit to car with bikes on the closed road, another about 4.5 hr from the lookout back to bikes, and an older open-road account says descent equalled the ascent of just under 5 hr. The stored 6 hr and the longer printed 8.7 hr differ mainly by how the closed road (about 9 miles) is travelled.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-09-13-3872428111",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-08-11.101319951124",
+   "https://stephabegg.com/trip-reports/washington/three-fingers-lookout/"
+  ],
+  "printsNow": {
+   "approach": 4.5,
+   "climb": 3,
+   "descent": 6,
+   "total": 13.5
+  }
+ },
+ {
+  "id": "wa_trapper_mountain_north_couloir",
+  "area_id": "wa_trapper_mountain",
+  "name": "North Couloir",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 14.7 hr (stored legs plus modelled descent); written plan: car-to-car day of 11 hr. Printed is a third above the plan's day; stored total is 11.75."
+  ],
+  "verdict": "unresolved",
+  "correct": "one ski party: 4.4 hr to the base of the couloir, 11.75 hr car to car",
+  "evidence": "The only fully timed report found left at 3:15, reached the couloir at 7:40 and was back at the car at 3 pm (11.75 hr), skiing the descent; this matches the stored total and base time. No second or on-foot timing was found to settle the descent leg.",
+  "sources": [
+   "https://turns-all-year.com/trip-reports/n-couloir-trapper-mountain",
+   "https://turns-all-year.com/trip-reports/trapper-mountain-north-couloir"
+  ],
+  "printsNow": {
+   "approach": 4.4,
+   "climb": 4.3,
+   "descent": 3,
+   "total": 11.8
+  }
+ },
+ {
+  "id": "wa_up_in_arms",
+  "area_id": "wa_concord_tower",
+  "name": "Up In Arms",
+  "state": "Washington",
+  "conflict": [
+   "total: printed total 12.3 hr (sum of modelled tiles); written plan: single day of 8 hr. Printed is 54% above the plan's day."
+  ],
+  "verdict": "unresolved",
+  "correct": "no published time for this route",
+  "evidence": "The journal account gives six pitches, 700 ft, 5.11, with no times; no readable page timed this route or its approach and descent, so neither the 8 hr plan nor the modelled 12.3 hr can be confirmed.",
+  "sources": [
+   "https://publications.americanalpineclub.org/articles/13201216754",
+   "https://summitpost.org/concord-tower/151560"
+  ],
+  "printsNow": {
+   "approach": 2.2,
+   "climb": 4.9,
+   "descent": 5.2,
+   "total": 12.3
+  }
+ },
+ {
+  "id": "wa_vanishing_point",
+  "area_id": "wa_dolomite_tower",
+  "name": "Vanishing Point",
+  "state": "Washington",
+  "conflict": [
+   "descent: printed descent 6.1 hr (stored 3, lengthened by the model); written descent text and plan walk off: 3 hours to parking. Double the written figure; climb tile 4.4 also disagrees with plan's 7.5 hr climb."
+  ],
+  "verdict": "figures_wrong",
+  "correct": "descent 2.5-3 hr summit to car (stored 3 hr holds); climb about 7.5 hr from the base of the tower",
+  "evidence": "A timed party topped out about 4 pm, 7.5 hr after starting at the tower base, and was at the car by 6:30 pm (2.5 hr); other beta gives 2.5-3 hr for the walk off, and car to car was 12.5 hr. Stored times and text are right; the printed 6.1 hr descent is the model lengthening it, apparently because summitTimeHrs 7.5 (base to summit) is being treated as including the approach.",
+  "sources": [
+   "https://nathanhadley.pages.dev/stories/vanishing-point",
+   "https://www.mountainproject.com/area/119221018/dolomite-tower",
+   "https://blakeclimbs.blogspot.com/2012/09/mt-baring-vanishing-point.html"
+  ],
+  "printsNow": {
+   "approach": 3.3,
+   "climb": 4.4,
+   "descent": 6.1,
+   "total": 13.8
+  }
+ },
+ {
+  "id": "wa_vasiliki_ridge_standard",
+  "area_id": "wa_vasiliki_ridge",
+  "name": "Standard Route (Ares Tower)",
+  "state": "Washington",
+  "conflict": [
+   "total: PUBLISHED TIMES total is 15.5 hr (legs {\"a\":null,\"s\":4.5,\"d\":null,\"t\":15.5}); Full trip time prints 13.5 hr. A leg is missing from the stored times or the stored total is not the sum of its legs. What are the right legs and total?"
+  ],
+  "verdict": "unresolved",
+  "correct": "no timed source for Ares Tower; same approach trail: car to Burgundy Col about 2.25-3 hr, col to car about 2 hr",
+  "evidence": "No report found times Ares Tower itself; other parties on the same trail give 2 hr 20 min to 3 hr car to Burgundy Col and about 2 hr back down. The stored 15.5 hr equals the two plan days (4.5 + 11) with no descent leg stored, and nothing found confirms either figure or a split.",
+  "sources": [
+   "https://stephabegg.com/?p=8704",
+   "https://stevensong.com/usa/washington/burgundy-spire/",
+   "https://www.countryhighpoints.com/ares-tower-and-the-acropolis/"
+  ],
+  "printsNow": {
+   "approach": 4.8,
+   "climb": 4.5,
+   "descent": 4.2,
+   "total": 13.5
+  }
+ },
+ {
+  "id": "wa_waterfall_buttress",
+  "area_id": "wa_waterfall_basin",
+  "name": "Waterfall Buttress",
+  "state": "Washington",
+  "conflict": [
+   "approach: printed approach 3.5 hr stored; written way in: 2 hours. Way in is far shorter; start-time note says 3 to 3.5 hours, supporting the stored figure."
+  ],
+  "verdict": "unresolved",
+  "correct": "about 2 hr car to the open creek bed in Waterfall Basin; time to the buttress toe not published",
+  "evidence": "The area page gives about 2 hr to where the path breaks into the open in the basin, short of the buttress, and a search summary gives 3-3.5 hr for a different, higher wall in the same basin. No timing to the toe of this buttress was found, so neither 2 hr nor 3.5 hr is confirmed for it.",
+  "sources": [
+   "https://www.mountainproject.com/area/109502647/waterfall-basin",
+   "https://www.mountainproject.com/route/113865042/waterfall-buttress",
+   "https://www.mountainproject.com/route/106257989/roan-wall-center-stage"
+  ],
+  "printsNow": {
+   "approach": 3.5,
+   "climb": 4.1,
+   "descent": 5.1,
+   "total": 12.7
+  }
  }
 ]

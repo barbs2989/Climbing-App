@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (v) => v == null ? null : Array.isArray(v) ? v.map(norm) : typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] != null).map((k) => [k, norm(v[k])])) : v;
 const eq = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 const TEXT = ["overview", "description", "beta", "approach", "descent_text", "descent", "bivy", "turnaround", "pro_tips", "commitment", "crux", "bail", "approach_logistics"];
-const cols = ["id", "area_id", "timing", "itinerary", "approach_variants", "gain_ft", "loss_ft", ...TEXT].join(",");
+const cols = [...new Set(["id", "area_id", "timing", "itinerary", "approach_variants", "gain_ft", "loss_ft", ...TEXT, ...plan.flatMap((p) => Object.keys(p.set))])].join(",");
 const read = async () => new Map((await selectAllIn("routes", cols, "id", [...new Set(plan.map((p) => p.id))], { key })).map((r) => [r.id, r]));
 const want = (p, r) => {
   const body = {}; const notes = [];
