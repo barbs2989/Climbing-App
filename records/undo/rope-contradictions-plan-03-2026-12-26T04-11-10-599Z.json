@@ -1,0 +1,219 @@
+{
+ "job": "rope-contradictions-plan-03",
+ "table": "routes",
+ "at": "2026-12-26T04:11:10.601Z",
+ "rows": [
+  {
+   "id": "wa_east_face",
+   "before": {
+    "descent": "Rappel the south-facing side of the peak (2 double-rope rappels, or about 4 on a single 60 m rope) to avoid the climb-back problem of ascending the east face descent.",
+    "gear": [
+     "Medium trad climbing rack (0.5-1.5 inch cams, stoppers)",
+     "Ice axe",
+     "Crampons",
+     "Ice tools (if early season)",
+     "3 quickdraws minimum",
+     "60m rope (doubled recommended for rappels)",
+     "Harness",
+     "Helmet",
+     "Belay device",
+     "Carabiners"
+    ],
+    "detailed_rack": "Medium rock rack: 1-2 each of 0.5-1.5 in cams, a medium nut set, 2-3 slings, 2-3 quickdraws, and a single 50-60 m rope for climbing.",
+    "rack": [
+     "Cams 0.5–1.5in (1-2 each)",
+     "Medium stopper set",
+     "2-3 slings",
+     "2-3 quickdraws",
+     "50-60 m rope for climbing"
+    ]
+   },
+   "wrote": {
+    "descent": "Rappel the south-facing side of the peak (2 rappels on two ropes) to avoid the climb-back problem of ascending the east face descent.",
+    "gear": [
+     "Medium trad climbing rack (0.5-1.5 inch cams, stoppers)",
+     "Ice axe",
+     "Crampons",
+     "Ice tools (if early season)",
+     "3 quickdraws minimum",
+     "60 m rope, plus a second rope for the rappels",
+     "Harness",
+     "Helmet",
+     "Belay device",
+     "Carabiners"
+    ],
+    "detailed_rack": "Medium rock rack: 1-2 each of 0.5-1.5 in cams, a medium nut set, 2-3 slings, 2-3 quickdraws, and a 50-60 m rope for climbing, plus a second rope for the rappels.",
+    "rack": [
+     "Cams 0.5–1.5in (1-2 each)",
+     "Medium stopper set",
+     "2-3 slings",
+     "2-3 quickdraws",
+     "50-60 m rope for climbing, plus a second for the rappels"
+    ]
+   }
+  },
+  {
+   "id": "wa_eldorado_peak_eldorado_glacier_nw",
+   "before": {
+    "gear": [
+     "helmet",
+     "two ice tools",
+     "crampons",
+     "5-6 ice screws, including a couple of stubbies",
+     "light rock rack to about 2 in, with a few pitons useful for belay anchors",
+     "70m rope for full-length rappels on descent (a 60m works but needs an extra rappel)",
+     "pickets for glacier travel",
+     "rope for glacier travel"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "helmet",
+     "two ice tools",
+     "crampons",
+     "5-6 ice screws, including a couple of stubbies",
+     "light rock rack to about 2 in, with a few pitons useful for belay anchors",
+     "60 m rope for the rappels on the way in to the couloir (a 70 m may save a rappel)",
+     "pickets for glacier travel",
+     "rope for glacier travel"
+    ]
+   }
+  },
+  {
+   "id": "wa_flycatcher_buttress",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "60 m is the stated minimum rope for this line; a 70 m makes every station comfortable.",
+      "notes": "First rappel, off a tree down a short 5.0 slab from the summit exit area.",
+      "anchor": "tree, on the 5.0 slab, about 30m below and skier's-right of the summit exit",
+      "lengthM": null,
+      "station": "The descent does not start where the route tops out. The rappel line begins roughly 30 m down and skier's right of the top-out, reached by walking and downclimbing from the summit exit, so hunt for it rather than rigging off the first thing at the finish."
+     },
+     {
+      "n": 2,
+      "notes": "First of four bolted single-rope rappels with a 60m rope.",
+      "anchor": "bolted station (blank section of West Face)",
+      "hazards": [
+       "hanging station - get tethered in before unweighting the rope"
+      ],
+      "lengthM": null,
+      "station": "Top of the bolted line down the right side of the West Face. The first rappel drops straight down the face to a station described as a hanging belay with no ledge to stand on."
+     },
+     {
+      "n": 3,
+      "notes": "Continues down the bolted West Face line.",
+      "anchor": "bolted station",
+      "hazards": [
+       "the line steps sideways here, so the next anchor is not directly below the rope"
+      ],
+      "lengthM": null,
+      "station": "Next bolted station down the face; from here the line is described as trending climber's left rather than falling straight down."
+     },
+     {
+      "n": 4,
+      "pull": "A 70 m rope removes the squeeze entirely.",
+      "notes": "Continues down the bolted West Face line.",
+      "anchor": "bolted station",
+      "hazards": [
+       "rope ends land in the working zone on a 60 m - knot both ends",
+       "mixed piton-and-bolt anchor at one station on this line; inspect before loading"
+      ],
+      "lengthM": null,
+      "station": "Commonly reported as the third rappel of the bolted sequence, and the tight one: on a 60 m rope parties describe reaching down to clip a tether to the anchor and then feeding rope through the device to close the last bit. One station on this line is described as a piton backed by a bolt rather than two bolts."
+     },
+     {
+      "n": 5,
+      "pull": "Pulls on this line are reported clean and direct, but at least one rappel clears a roof, so expect the ends to hang free of the wall.",
+      "notes": "Final bolted rappel reaching the base.",
+      "anchor": "bolted station (lowest)",
+      "lengthM": null,
+      "station": "Lowest station; the line puts you back essentially where packs are left at the base. Accounts differ on the bottom of the sequence - some describe the last one or two rappels off tree slings above and below the chimney rather than off bolts."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "60 m is the stated minimum rope for this line; a 70 m makes every station comfortable.",
+      "notes": "First rappel, off a tree down a short 5.0 slab from the summit exit area.",
+      "anchor": "tree, on the 5.0 slab, about 30m below and skier's-right of the summit exit",
+      "lengthM": null,
+      "station": "The descent does not start where the route tops out. The rappel line begins roughly 30 m down and skier's right of the top-out, reached by walking and downclimbing from the summit exit, so hunt for it rather than rigging off the first thing at the finish."
+     },
+     {
+      "n": 2,
+      "notes": "First of four bolted single-rope rappels with a 60m rope.",
+      "anchor": "bolted station (blank section of West Face)",
+      "hazards": [
+       "hanging station - get tethered in before unweighting the rope"
+      ],
+      "lengthM": null,
+      "station": "Top of the bolted line down the right side of the West Face. The first rappel drops straight down the face to a station described as a hanging belay with no ledge to stand on."
+     },
+     {
+      "n": 3,
+      "notes": "Continues down the bolted West Face line.",
+      "anchor": "bolted station",
+      "hazards": [
+       "the line steps sideways here, so the next anchor is not directly below the rope"
+      ],
+      "lengthM": null,
+      "station": "Next bolted station down the face; from here the line is described as trending climber's left rather than falling straight down."
+     },
+     {
+      "n": 4,
+      "pull": "A 70 m rope removes the squeeze entirely.",
+      "notes": "Continues down the bolted West Face line.",
+      "anchor": "bolted station",
+      "hazards": [
+       "rope ends land in the working zone on a 60 m - knot both ends",
+       "mixed piton-and-bolt anchor at one station on this line; inspect before loading"
+      ],
+      "lengthM": null,
+      "station": "The third rappel of the bolted sequence is the tight one: a 60 m rope reaches, but only just, so expect to reach down to clip a tether to the anchor and then feed rope through the device to close the last bit. One station on this line is described as a piton backed by a bolt rather than two bolts."
+     },
+     {
+      "n": 5,
+      "pull": "Pulls on this line are reported clean and direct, but at least one rappel clears a roof, so expect the ends to hang free of the wall.",
+      "notes": "Final bolted rappel reaching the base.",
+      "anchor": "bolted station (lowest)",
+      "lengthM": null,
+      "station": "Lowest station; the line puts you back essentially where packs are left at the base. Accounts differ on the bottom of the sequence - some describe the last one or two rappels off tree slings above and below the chimney rather than off bolts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_forbidden_peak_northeast_face",
+   "before": {
+    "gear": [
+     "Two ice tools and crampons",
+     "Ice screws for the 15 ft vertical wall out of the bergschrund and the 300 ft, 50 degree ice patch higher on the face",
+     "A light alpine rock rack — about 300 ft of the face is Grade III rock on the ground left of the ice patch, and it is not protectable with screws",
+     "A few pitons — the rock band takes pins better than nuts, and parties on the face have relied on them",
+     "Pickets for the moderate snow and ice runouts",
+     "Two ropes: the approach crosses Sharkfin Col on two rappels, and you rappel into the bergschrund to start",
+     "Full crevasse rescue kit — the approach crosses the Quien Sabe and then the Boston Glacier, the largest in the park",
+     "Helmet",
+     "North Cascades National Park backcountry permit"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "Two ice tools and crampons",
+     "Ice screws for the 15 ft vertical wall out of the bergschrund and the 300 ft, 50 degree ice patch higher on the face",
+     "A light alpine rock rack — about 300 ft of the face is Grade III rock on the ground left of the ice patch, and it is not protectable with screws",
+     "A few pitons — the rock band takes pins better than nuts, and parties on the face have relied on them",
+     "Pickets for the moderate snow and ice runouts",
+     "One 60 m rope: the approach crosses Sharkfin Col by rappel on a single rope, and you rappel into the bergschrund to start",
+     "Full crevasse rescue kit — the approach crosses the Quien Sabe and then the Boston Glacier, the largest in the park",
+     "Helmet",
+     "North Cascades National Park backcountry permit"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+[
+ {
+  "id": "ut_kor_ingalls_route",
+  "name": "Kor-Ingalls Route",
+  "area_id": "ut_castleton_tower",
+  "answer": "A single 70 m rope is enough for the four North Face rappels, using the intermediate anchors; two ropes are only needed for the longer two-rappel option.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "two 70 m ropes for the descent",
+    "replace": "a 70 m rope for the four North Face rappels"
+   }
+  ]
+ },
+ {
+  "id": "ut_lend_me_a_dime",
+  "name": "Lend Me a Dime",
+  "area_id": "ut_kermits_wall",
+  "answer": "A single rope is enough: two rappels to the ground, stopping at the anchors atop Revenge of the Nerds / All Chalk.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "rappel about 165 ft with two ropes",
+    "replace": "two rappels to the ground on a single rope, stopping at the anchors atop Revenge of the Nerds / All Chalk"
+   }
+  ]
+ },
+ {
+  "id": "ut_lonely_vigil",
+  "name": "Lonely Vigil",
+  "area_id": "ut_lighthouse_tower",
+  "answer": "Both work: rappelling the route needs two ropes, while the northeast-side descent works with a single 70 m rope (the long rappel is nearly full length).",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "Two ropes are needed.",
+    "replace": "The northeast-side rappels work with a single 70 m rope, and the long one uses nearly all of it."
+   }
+  ]
+ },
+ {
+  "id": "ut_north_ridge_2",
+  "name": "North Ridge",
+  "area_id": "ut_monster_tower",
+  "answer": "A single 70 m rope works: single-rope rappels down the route from anchor to anchor.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "four or five double-rope rappels down the route",
+    "replace": "single-rope rappels down the route with a 70 m rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_austera_peak_southwest_ridge",
+  "name": "Standard Route (McAllister and Klawatti Glaciers)",
+  "area_id": "wa_austera_peak",
+  "answer": "A single 60 m rope covers the rappels, including the 75 ft (23 m) notch rappel. A 30 m rope appears only as the low end of one listed '30-60 m' range; nothing says it reaches that rappel.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "A single 30–60 m rope is sufficient for both the chimney raps and the ~75 ft (23 m) col rappel;",
+    "replace": "A single 60 m rope is enough for both the chimney raps and the ~75 ft (23 m) col rappel;"
+   },
+   {
+    "field": "corrections",
+    "find": "a single 30-60m rope is standard (one ~75ft single-strand rappel)",
+    "replace": "a single 60 m rope is standard (one ~75 ft rappel)"
+   }
+  ]
+ },
+ {
+  "id": "wa_cathedral_rock_standard",
+  "name": "Standard Route (Southwest Face)",
+  "area_id": "wa_cathedral_rock",
+  "answer": "Bring a 60 m rope for the descent rappel; nothing found says a 30 m rope is enough for it.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "30m rope plus a few slings/small-to-medium cams for parties who want to protect the short awkward step below the ridge crest",
+    "replace": "60 m rope for the descent rappel, plus a few slings/small-to-medium cams for parties who want to protect the short awkward step below the ridge crest"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "a 30m rope plus 2-3 slings and a few small-to-medium cams/nuts covers the one short, awkward step some parties choose to protect below the ridge crest on the Southwest Face.",
+    "replace": "a 60 m rope plus 2-3 slings and a few small-to-medium cams/nuts covers the one short, awkward step some parties choose to protect below the ridge crest on the Southwest Face, and the rappel back down it."
+   },
+   {
+    "field": "what_to_bring",
+    "find": "light rack + 30m rope (optional, for the crux step)",
+    "replace": "light rack + 60 m rope (for the crux step and its rappel)"
+   },
+   {
+    "field": "pro_needs",
+    "find": "a light rack (30m rope, a few slings/small cams) covers the one awkward, near-5th-class move some parties protect below the ridge crest.",
+    "replace": "a light rack (60 m rope, a few slings/small cams) covers the one awkward, near-5th-class move some parties protect below the ridge crest and the rappel back down."
+   }
+  ]
+ },
+ {
+  "id": "wa_chair_peak_voie_de_chaise",
+  "name": "Voie de Chaise",
+  "area_id": "wa_chair_peak",
+  "answer": "A single 60 m rope makes every rappel since two stations were added in 2023; several leave under 5 ft spare, so knot the ends.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60m lead rope + rappel rope (for double-rope rappel)",
+    "replace": "60 m rope (reaches every rappel)"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "A single 60m rope plus a second rope (or a 70m+ tag line) for the double-rope rappel descent;",
+    "replace": "A single 60 m rope, which reaches every rappel on the descent;"
+   },
+   {
+    "field": "descent",
+    "find": "Rappel the route with two joined 60m ropes, or descend via the East Gully",
+    "replace": "Rappel the route on a single 60 m rope, or descend via the East Gully"
+   }
+  ]
+ },
+ {
+  "id": "wa_chianti_spire_east_face",
+  "name": "East Face (Rebel Yell area / standard)",
+  "area_id": "wa_chianti_spire",
+  "answer": "Two ropes are not mandatory: a separate single-rope rappel line with its own anchors was installed in 2022. A 60 m rope is a stretch on it and the last rappel ends about 15 ft short (easy fifth class); a 70 m avoids that. The original stations need two ropes (4 rappels).",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "a single 60 m rope may work, but the number of rappels on one rope is not published",
+    "replace": "a separate single-rope rappel line is fixed; a 60 m rope is a stretch on it, and the last rappel ends about 5 m short, leaving easy fifth class to downclimb"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60 m rope is reported as possible, and a lower anchor has been added at one station for single-rope rappelling, but no station list, count or lengths for one rope have been found.",
+    "replace": "A separate single-rope rappel line has its own anchors. A 60 m rope is a stretch on it and the last rappel ends short; a 70 m rope reaches. Station count and lengths are not confirmed."
+   },
+   {
+    "field": "gear",
+    "find": "two ropes for descent",
+    "replace": "two ropes for the original rappel stations, or one (70 m preferred) for the single-rope line"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "Single rack of cams to #4 Camalot with doubles in the offwidth-prone sizes (#0.75, #1, #2, #3 or equivalent), a set of nuts, 12-16 slings, and two 60m ropes for the rappels.",
+    "replace": "Single rack of cams to #4 Camalot with doubles in the offwidth-prone sizes (#0.75, #1, #2, #3 or equivalent), a set of nuts, 12-16 slings, and two 60 m ropes for the original rappel stations, or one rope (70 m preferred) for the single-rope line."
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two 60m ropes",
+    "replace": "two 60 m ropes, or one 70 m rope for the single-rope rappel line"
+   },
+   {
+    "field": "pro_tips",
+    "find": "Two 60m ropes are mandatory for the 4 double-rope rappels down the route",
+    "replace": "Two 60 m ropes serve the 4 double-rope rappels on the original stations; a separate single-rope line is the other choice, and it is a stretch on a 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "find": "its stations are spaced for longer rappels than one 60 m rope reaches, and no single-rope sequence is documented.",
+    "replace": "its original stations are spaced for longer rappels than one 60 m rope reaches, but a separate single-rope line with its own anchors is also fixed; a 60 m rope is a stretch on it and the last rappel ends short."
+   },
+   {
+    "field": "beta",
+    "find": "Descent via 4 double-rope rappels on fixed anchors.",
+    "replace": "Descent via 4 double-rope rappels on fixed anchors, or by the separate single-rope rappel line."
+   }
+  ]
+ },
+ {
+  "id": "wa_chianti_spire_lichen_bouquet",
+  "name": "Lichen Bouquet (East Face)",
+  "area_id": "wa_chianti_spire",
+  "answer": "Two 60 m ropes are not essential for the rappel descent: the Rebel Yell side has a separate single-rope line (2022). A 60 m rope is a stretch on it and the last rappel ends short; a 70 m avoids that. The original stations need two ropes.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "a single 60 m rope may work;",
+    "replace": "a separate single-rope line is fixed, a stretch on a 60 m rope with the last rappel ending short;"
+   },
+   {
+    "field": "rappels",
+    "find": "the count on one rope is not published);",
+    "replace": "the station count on it is not confirmed);"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60 m rope is reported as possible and a lower anchor has been added at one station for single-rope rappelling, but no station list, count or lengths for one rope have been found.",
+    "replace": "A separate single-rope rappel line has its own anchors. A 60 m rope is a stretch on it and the last rappel ends short; a 70 m rope reaches. Station count and lengths are not confirmed."
+   },
+   {
+    "field": "gear",
+    "find": "Two 60 m ropes",
+    "replace": "Two 60 m ropes, or one 70 m rope for the single-rope rappel line"
+   },
+   {
+    "field": "descent",
+    "find": "or rappel the neighbouring Rebel Yell line with two 60 m ropes,",
+    "replace": "or rappel the neighbouring Rebel Yell line (two 60 m ropes on the original stations, or one rope on the single-rope line),"
+   },
+   {
+    "field": "descent_text",
+    "find": "using a single 60 m rope (reported as workable, though the number of rappels on one rope is not published),",
+    "replace": "using the separate single-rope line if carrying one rope (a 60 m rope is a stretch and the last rappel ends short),"
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 60 m ropes are essential for the descent, and for the option of escaping onto the Rebel Yell rappel line.",
+    "replace": "Two 60 m ropes cover the original Rebel Yell stations; with one rope, use the separate single-rope line."
+   }
+  ]
+ },
+ {
+  "id": "wa_chockstone_route",
+  "name": "Chockstone Route",
+  "area_id": "wa_north_early_winters_spire",
+  "answer": "A single 60 m rope reaches the rappel stations, but only just on at least one of them; keep knots in the ends.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "every station is reached on a single 60 m rope.",
+    "replace": "every station is reached on a single 60 m rope, though at least one rappel only just makes it, so knot the ends."
+   }
+  ]
+ },
+ {
+  "id": "wa_classic_route_2",
+  "name": "Classic Route",
+  "area_id": "wa_unicorn_peak",
+  "answer": "A 30 m rope is enough for the usual summit rappel; the other station, which drops to the notch, has left a 30 m rope short.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "Short face means a single 30m rope usually suffices, though it can come up just short on the rappel.",
+    "replace": "A single 30 m rope covers the short face and the usual rappel; the other station, dropping to the notch, can leave it short."
+   },
+   {
+    "field": "rappels",
+    "find": "A 30 m rope is reported sufficient;",
+    "replace": "A 30 m rope is enough for the usual rappel;"
+   },
+   {
+    "field": "descent_text",
+    "find": "a 30m rope is generally described as enough to both lead the route and make the rappel, though at least one party found a 30m rope fell just short and recommended a 37-40m rope to be safe, and notes there are effectively two rappel options from the top",
+    "replace": "a 30 m rope is enough to both lead the route and make the usual rappel, though a longer rope gives more margin. There are effectively two rappel options from the top"
+   }
+  ]
+ },
+ {
+  "id": "wa_complete_south_buttress",
+  "name": "Complete South Buttress",
+  "area_id": "wa_cutthroat_peak",
+  "answer": "A single 60 m rope is enough for the West Ridge rappels, though some use nearly all of it (the one from the summit especially).",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "a 60m rope is reportedly just long enough, 70m gives margin",
+    "replace": "a single 60 m rope is enough, though some rappels use nearly all of it"
+   },
+   {
+    "field": "rope_note",
+    "find": "A trip report records a 70 m 9.2 mm rope.",
+    "replace": "A single 60 m rope is enough for the West Ridge rappels, with little to spare on some."
+   }
+  ]
+ },
+ {
+  "id": "wa_concerto_in_c_for_drill_and_hammer",
+  "name": "Concerto in C for Drill and Hammer",
+  "area_id": "wa_south_face",
+  "answer": "Two ropes are required to rappel the route; a single 70 m does not reach (one rappel is a full 60 m and many exceed 35 m).",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "a party on a single rope should expect to need a 70 m rope or to stop at any anchor that is within half a rope.",
+    "replace": "a single 70 m rope does not solve this."
+   },
+   {
+    "field": "descent",
+    "find": "several rappels need a full 60 m rope.",
+    "replace": "several rappels need two ropes."
+   },
+   {
+    "field": "itinerary",
+    "find": "some rappels need a full 60 m rope.",
+    "replace": "some rappels need two ropes."
+   }
+  ]
+ }
+]

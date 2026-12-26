@@ -1,0 +1,17 @@
+[
+ {
+  "id": "wa_gato_negro",
+  "answer": "Two ropes are not required: the route is climbed on a single rope and there are trees to rappel from low down, but above pitch 5 retreating means leaving gear, and a second rope means leaving less of it.",
+  "confidence": "one-source",
+  "sources": [
+   {"url": "http://www.supertopo.com/rock-climbing/Washington-Pass-Whine-Spire-Gato-Negro", "says": "Once past Pitch 5, you would need to leave gear, having two ropes means leaving less gear.", "kind": "snippet"},
+   {"url": "http://www.supertopo.com/rock-climbing/Washington-Pass-Whine-Spire-Gato-Negro", "says": "Goldie and Johnston took a full rack, a hammer, a few pins and one rope.", "kind": "snippet"},
+   {"url": "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-silver-star-mountain-gato-negro/", "says": "Descent was by rappel and downclimbing in the gully (no retreat or rope count stated).", "kind": "page"},
+   {"url": "https://www.mountainproject.com/route/113324178/gato-negro", "says": "Rack listed; no rope count or retreat described", "kind": "page"}
+  ],
+  "edits": [
+   {"field": "bail", "find": "The route can be descended from most belay stances by rappelling the line of the route on double ropes, using existing anchors/gear belays where present;", "replace": "The route can be descended from most belay stances by rappelling the line of the route, using existing anchors/gear belays where present, though high up this means leaving gear and a second rope means leaving less of it;"}
+  ],
+  "note": "Rests on one publisher, seen only as a search snippet (the page would not load). No page says whether a single 60 m reaches between every stance, and pitches run long, so the owner may prefer to keep the two-rope advice. The stored rope_type 'single 60m' is not one of the allowed values (single, double, twin, half)."
+ }
+]

@@ -1,0 +1,169 @@
+[
+ {
+  "id": "wa_roan_wall_center_stage",
+  "answer": "Rappelling the wall takes two 60 m ropes; a single 60 m rope does not reach from the fixed belays. Some parties instead leave over the top without rappelling the route.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "http://cascadeclimbers.com/forum/ubbthreads.php/topics/965413/Re_Roan_Wall_Center_Stage_Darr",
+    "says": "You need 2 ropes to rap from fixed belays",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/74511-tr-squire-creek-darrington-stage-right-510b-10-pitches-6262010/",
+    "says": "double 60m ropes; about 10 rappels down Center Stage",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/113653393/roan-wall-stage-right",
+    "says": "Double 60 m ropes. (Stage Right, which descends to the top of Center Stage)",
+    "kind": "page"
+   },
+   {
+    "url": "https://galenweld.com/blog/2026/8/4/trip-report-climbing-the-roan-wall-and-salish-peak",
+    "says": "climbed Center Stage, walked off over the top; rappelled only the approach pitches",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "No source gives the number of rappels or any station length, so it is not known whether a single 60 m rope reaches each belay from the one above on this 10-pitch wall.",
+    "replace": "The number of rappels is not recorded, and a single 60 m rope is not enough to rappel this 10-pitch wall."
+   },
+   {
+    "field": "descent_text",
+    "find": "verify that a single 60 m rope reaches each one.",
+    "replace": "plan on two 60 m ropes, since a single 60 m rope does not reach between them."
+   }
+  ],
+  "note": "CascadeClimbers pages refuse fetching (403), so both forum statements are search snippets. A 2026 trip report found a 60 m rope slightly short on the upper approach-pitch rappel (not part of the route's own rappels). Check the descent_text edit reads well with the words before it."
+ },
+ {
+  "id": "wa_roan_wall_stage_right",
+  "answer": "The Center Stage rappels used from Stage Right need two 60 m ropes; a single 60 m is not enough.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/113653393/roan-wall-stage-right",
+    "says": "Double 60 m ropes.",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/74511-tr-squire-creek-darrington-stage-right-510b-10-pitches-6262010/",
+    "says": "double 60m ropes; about 10 rappels down Center Stage",
+    "kind": "snippet"
+   },
+   {
+    "url": "http://cascadeclimbers.com/forum/ubbthreads.php/topics/965413/Re_Roan_Wall_Center_Stage_Darr",
+    "says": "You need 2 ropes to rap from fixed belays",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "value": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "No source gives a rappel count or station lengths, so it is not known whether a single 60 m rope reaches each of those stations;",
+    "replace": "A single 60 m rope is not enough for these rappels;"
+   },
+   {
+    "field": "descent_text",
+    "find": "From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open), confirming a single 60 m rope reaches each station.",
+    "replace": "From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open) with two 60 m ropes; a single 60 m rope does not reach."
+   }
+  ],
+  "note": "One 2010 party reported about 10 rappels down Center Stage (snippet only, not added to the text)."
+ },
+ {
+  "id": "wa_sahale_mountain_r1",
+  "answer": "Most parties rappel about 30 m off the summit block using a 60 m rope doubled or two 30 m ropes, but some report that a single 30 m rope was enough; landing spots and snow level vary.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-07-22.2189350408",
+    "says": "We rappelled off double 30m ropes to some loose rocks",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-07-18.5726823929",
+    "says": "a 60m rope let them reach a flat ledge in one south-side rappel",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-sahale-peak-quien-sabe-glacier-9",
+    "says": "a 30m rappel to a class-4 ledge about 15' above the snow",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.wta.org/go-hiking/trip-reports/trip_report-2026-06-01.124253452062",
+    "says": "We rappelled off the summit block using only a 30m rope",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-sahale-peak-quien-sabe-glacier-7",
+    "says": "A 30 meter rope was adequate for the rappel off the summit",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "Mountaineers and WTA refuse fetching (403), so all are search snippets and a snippet's URL may be matched imprecisely. The sentence in descent_text ('a single 30m rope is generally sufficient for this short rappel') does have some backing, but it cannot cover the ~30 m rappel that rappels and pitch_detail describe (doubled it gives 15 m). Owner may want it softened to say a 30 m rope reaches only 15 m doubled and a 60 m rope covers the full rappel."
+ },
+ {
+  "id": "wa_se_ridge_aka_shield_wall",
+  "answer": "A 40 m lead rope with a 30 m rappel line is enough; a 60 m rope is also adequate and is not a stated minimum.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://simmonsmountain.works/workshop/mt-washingtons-se-ridge-alpine-climbing-in-the-olympic-range",
+    "says": "I would use a 40m lead line and pack a 30m rappel line",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/120817414/se-ridge-aka-shield-wall",
+    "says": "three 30m rappels; as few as two placements in a 60m pitch",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/mount-washington-shield-wall",
+    "says": "60M rope (one party's gear list)",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "60m rope minimum recommended;",
+    "replace": "60 m rope, or a 40 m lead rope with a 30 m rappel line;"
+   }
+  ],
+  "note": "The 40 m + 30 m setup relies on tying the two ropes for the rappels (the 30 m rappels need it). Only one publisher describes it. The route listing mentions a 60 m pitch, which a 40 m rope would have to split or simul-climb."
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "answer": "Plan on a 45 m (150 ft) rope for the short summit step and its rappel; a rope somewhat over 100 ft is reported as adequate, which a 30 m rope is not.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/sheep-gap-mountain/808715",
+    "says": "one 150' rope for the climb and rappel, but anything over 100' would be adequate",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rack",
+    "find": "30m rope (100-150ft sufficient) for the short roped pitch/rappel",
+    "replace": "45 m (150 ft) rope for the short roped pitch and rappel"
+   }
+  ],
+  "note": "The only published statement found: 150 ft used, 'over 100 ft' adequate, roped section 50-60 ft. No source tests a 30 m (98 ft) rope; the stored 'a 100 ft rope reaches only about 50 ft' wording is consistent with it and was left."
+ }
+]

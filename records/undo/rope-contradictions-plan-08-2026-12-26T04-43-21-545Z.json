@@ -1,0 +1,330 @@
+{
+ "job": "rope-contradictions-plan-08",
+ "table": "routes",
+ "at": "2026-12-26T04:43:21.548Z",
+ "rows": [
+  {
+   "id": "wa_southwest_buttress",
+   "before": {
+    "gear": [
+     "single rack of cams to #3 Camalot (a #3 is rarely placed)",
+     "doubles in 0.5, 0.75, and 1 inch",
+     "set of nuts",
+     "glacier travel and crevasse rescue kit",
+     "ice axe and crampons for the approach gully",
+     "helmet",
+     "60m rope for a double-rope rappel off the summit"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "single rack of cams to #3 Camalot (a #3 is rarely placed)",
+     "doubles in 0.5, 0.75, and 1 inch",
+     "set of nuts",
+     "glacier travel and crevasse rescue kit",
+     "ice axe and crampons for the approach gully",
+     "helmet",
+     "60 m rope for the gully rappel (the boulder rappel off the summit needs two ropes)"
+    ]
+   }
+  },
+  {
+   "id": "wa_the_scoop_2",
+   "before": {
+    "descent": "Rappel with two 60m ropes using natural tree/horn anchors to avoid loose terrain; or top out and take the standard single 30 m rappel east from a slung horn, then scramble around the peak",
+    "itinerary": {
+     "cal": "Day-use only needs a self-issue trailhead permit.",
+     "days": [
+      {
+       "n": 1,
+       "note": "The longest free route on the wall at 10 pitches; strong parties still do it car-to-car in one very long day rather than camping, given how hard Enchantments overnight permits are to get.",
+       "hours": 15.5,
+       "miles": 10.6,
+       "title": "Car-to-car day climb",
+       "gainFt": 4760,
+       "lossFt": 4760,
+       "packLb": 24,
+       "schedule": [
+        {
+         "time": "1:30 AM",
+         "label": "Leave trailhead",
+         "detail": ""
+        },
+        {
+         "time": "3:15 AM",
+         "label": "Reach Colchuck Lake",
+         "detail": ""
+        },
+        {
+         "time": "4:15 AM",
+         "label": "Start climbing",
+         "detail": "10 pitches, 5.11c."
+        },
+        {
+         "time": "1:00 PM",
+         "label": "Top out",
+         "detail": "~8.75 hrs of climbing."
+        },
+        {
+         "time": "1:15 PM",
+         "label": "Begin rappel descent",
+         "detail": "Two 60m ropes on tree/horn anchors to avoid loose rock."
+        },
+        {
+         "time": "5:00 PM",
+         "label": "Back at car",
+         "detail": ""
+        }
+       ],
+       "objective": "Climb The Scoop (10 pitches, 5.11c) and return same day"
+      }
+     ],
+     "totalNote": "A single very long day, roughly 15-16 hrs car-to-car for the full 10-pitch route."
+    },
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Ten pitches with a sustained 5.11c finger and hand crack crux.",
+      "hiking": "About 4,760 ft of gain overall, with a steep pass above the lake."
+     },
+     "approachTime": "About 4 miles and 2,280 ft of gain to Colchuck Lake, roughly 1:45 to 2:00 hiking, then the pass above.",
+     "requiredSkills": [
+      "5.11c finger and hand crack leading",
+      "Double rack of cams to 3 inches",
+      "Single-rope rappel from a slung horn",
+      "Natural anchor building",
+      "Class 3-4 scrambling on the descent"
+     ],
+     "experienceLevel": "Strong 5.11c finger-and-hand crack leader who is solid on sustained jams and ready for a long mountain day."
+    }
+   },
+   "wrote": {
+    "descent": "Rappelling the route instead of walking off takes two 60 m ropes on natural tree/horn anchors and avoids loose terrain; or top out and take the standard single 30 m rappel east from a slung horn, then scramble around the peak",
+    "itinerary": {
+     "cal": "Day-use only needs a self-issue trailhead permit.",
+     "days": [
+      {
+       "n": 1,
+       "note": "The longest free route on the wall at 10 pitches; strong parties still do it car-to-car in one very long day rather than camping, given how hard Enchantments overnight permits are to get.",
+       "hours": 15.5,
+       "miles": 10.6,
+       "title": "Car-to-car day climb",
+       "gainFt": 4760,
+       "lossFt": 4760,
+       "packLb": 24,
+       "schedule": [
+        {
+         "time": "1:30 AM",
+         "label": "Leave trailhead",
+         "detail": ""
+        },
+        {
+         "time": "3:15 AM",
+         "label": "Reach Colchuck Lake",
+         "detail": ""
+        },
+        {
+         "time": "4:15 AM",
+         "label": "Start climbing",
+         "detail": "10 pitches, 5.11c."
+        },
+        {
+         "time": "1:00 PM",
+         "label": "Top out",
+         "detail": "~8.75 hrs of climbing."
+        },
+        {
+         "time": "1:15 PM",
+         "label": "Begin rappel descent",
+         "detail": "Rappelling the route instead takes two 60 m ropes on tree/horn anchors and avoids loose rock."
+        },
+        {
+         "time": "5:00 PM",
+         "label": "Back at car",
+         "detail": ""
+        }
+       ],
+       "objective": "Climb The Scoop (10 pitches, 5.11c) and return same day"
+      }
+     ],
+     "totalNote": "A single very long day, roughly 15-16 hrs car-to-car for the full 10-pitch route."
+    },
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Ten pitches with a sustained 5.11c finger and hand crack crux.",
+      "hiking": "About 4,760 ft of gain overall, with a steep pass above the lake."
+     },
+     "approachTime": "About 4 miles and 2,280 ft of gain to Colchuck Lake, roughly 1:45 to 2:00 hiking, then the pass above.",
+     "requiredSkills": [
+      "5.11c finger and hand crack leading",
+      "Double rack of cams to 3 inches",
+      "Single-rope rappel from a slung horn on the summit walk-off",
+      "Natural anchor building",
+      "Class 3-4 scrambling on the descent"
+     ],
+     "experienceLevel": "Strong 5.11c finger-and-hand crack leader who is solid on sustained jams and ready for a long mountain day."
+    }
+   }
+  },
+  {
+   "id": "wa_the_tooth_fairy",
+   "before": {
+    "pro_tips": [
+     "Bring a 60m rope specifically for the final double-rope rappel off P6.",
+     "The route is popular as an alternative when the trad South Face/Southwest Face are backed up — go early on summer weekends."
+    ]
+   },
+   "wrote": {
+    "pro_tips": [
+     "Bring a 60 m rope for the six single-rope rappels down the route from the top of P6.",
+     "The route is popular as an alternative when the trad South Face/Southwest Face are backed up — go early on summer weekends."
+    ]
+   }
+  },
+  {
+   "id": "wa_the_tooth_south_face",
+   "before": {
+    "itinerary": {
+     "cal": "Best conditions run June-September once the Pineapple Pass gully has melted out or firmed up; an early-season snow-filled pass may call for an ice axe.",
+     "days": [
+      {
+       "n": 1,
+       "note": "Approach via the Source Lake trail and Pineapple Basin to Pineapple Pass, then climb 4 pitches of low 5th-class (5.4) alpine rock to the summit, including the exposed 'Catwalk' traverse near the top. Descend via four double-rope rappels back to the pass and hike out the same way. This is one of the busiest alpine rock routes in Washington, so expect other parties and possible pitch queues on summer weekends.",
+       "hours": 10,
+       "miles": 6,
+       "title": "South Face, car-to-car",
+       "gainFt": 2500,
+       "lossFt": 2500,
+       "packLb": 15,
+       "schedule": [
+        {
+         "time": "4:30 AM",
+         "label": "Leave Alpental parking lot",
+         "detail": "Early start to beat crowds on this very popular route."
+        },
+        {
+         "time": "6:00 AM",
+         "label": "Pass Source Lake",
+         "detail": "Continue south into Pineapple Basin."
+        },
+        {
+         "time": "7:30 AM",
+         "label": "Reach Pineapple Pass",
+         "detail": "Rope up at the base of the South Face."
+        },
+        {
+         "time": "10:00 AM",
+         "label": "Summit",
+         "detail": "Via the Catwalk traverse, the route's crux."
+        },
+        {
+         "time": "10:30 AM",
+         "label": "Begin descent",
+         "detail": "Four double-rope rappels from fixed anchors back to Pineapple Pass."
+        },
+        {
+         "time": "2:30 PM",
+         "label": "Back at trailhead",
+         "detail": "Hike out via Pineapple Basin and Source Lake."
+        }
+       ],
+       "objective": "Summit The Tooth via the South Face and rappel back to Pineapple Pass"
+      }
+     ],
+     "totalNote": "A single long day car-to-car: roughly 10-12 hours round trip, about 6 miles and 2,500 ft of gain, with 4 pitches of easy 5th-class climbing and 4 rappels."
+    }
+   },
+   "wrote": {
+    "itinerary": {
+     "cal": "Best conditions run June-September once the Pineapple Pass gully has melted out or firmed up; an early-season snow-filled pass may call for an ice axe.",
+     "days": [
+      {
+       "n": 1,
+       "note": "Approach via the Source Lake trail and Pineapple Basin to Pineapple Pass, then climb 4 pitches of low 5th-class (5.4) alpine rock to the summit, including the exposed 'Catwalk' traverse near the top. Descend via four rappels on a single 60 m rope back to the pass and hike out the same way. This is one of the busiest alpine rock routes in Washington, so expect other parties and possible pitch queues on summer weekends.",
+       "hours": 10,
+       "miles": 6,
+       "title": "South Face, car-to-car",
+       "gainFt": 2500,
+       "lossFt": 2500,
+       "packLb": 15,
+       "schedule": [
+        {
+         "time": "4:30 AM",
+         "label": "Leave Alpental parking lot",
+         "detail": "Early start to beat crowds on this very popular route."
+        },
+        {
+         "time": "6:00 AM",
+         "label": "Pass Source Lake",
+         "detail": "Continue south into Pineapple Basin."
+        },
+        {
+         "time": "7:30 AM",
+         "label": "Reach Pineapple Pass",
+         "detail": "Rope up at the base of the South Face."
+        },
+        {
+         "time": "10:00 AM",
+         "label": "Summit",
+         "detail": "Via the Catwalk traverse, the route's crux."
+        },
+        {
+         "time": "10:30 AM",
+         "label": "Begin descent",
+         "detail": "Four single-rope rappels from fixed anchors back to Pineapple Pass."
+        },
+        {
+         "time": "2:30 PM",
+         "label": "Back at trailhead",
+         "detail": "Hike out via Pineapple Basin and Source Lake."
+        }
+       ],
+       "objective": "Summit The Tooth via the South Face and rappel back to Pineapple Pass"
+      }
+     ],
+     "totalNote": "A single long day car-to-car: roughly 10-12 hours round trip, about 6 miles and 2,500 ft of gain, with 4 pitches of easy 5th-class climbing and 4 rappels."
+    }
+   }
+  },
+  {
+   "id": "wa_the_west_face",
+   "before": {
+    "rappels": "~6 bolted rappels down the West Face (new bolts roughly every 100 ft; 60m rope adequate, 70m more comfortable)",
+    "rappel_count_note": "Six bolted rappel stations are reported on this line, not four bolted stations plus one tree rappel (five total); the anchor count appears to have grown as more bolts were added over time. Four of the rappels are reported at about 31, 32, 28 and 28 m; the top and bottom ones are not measured. The line is rigged for a single 70 m rope; a 60 m works but leaves no margin. The Chockstone Route joins this line lower down, after a tree rappel, and so counts five.",
+    "rope_note": "Published descriptions do not state rope length explicitly; ~710ft across 6 pitches makes 70m practical for full pitch lengths. Original descent: 3 single-rope raps into the North/South spire notch, one free-hanging rap off a large chockstone, then a short tree rap or downclimb.",
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Six pitches with a sustained 5.11- tips crack crux.",
+      "hiking": "About 2,372 ft of gain overall, one to two hours car to base."
+     },
+     "approachTime": "About 1.5 miles on the Blue Lake Trail, then a climbers' path across the basin; allow 1-2 hours car to base.",
+     "requiredSkills": [
+      "5.11 trad leading",
+      "Thin crack and tips protection",
+      "Rappelling bolted stations with a 60 m rope",
+      "Layback and undercling technique"
+     ],
+     "experienceLevel": "Strong 5.11a trad leader who is solid on thin tips cracks, laybacks and underclings in an alpine setting."
+    }
+   },
+   "wrote": {
+    "rappels": "~6 bolted rappels down the West Face (new bolts roughly every 100 ft; a 60 m rope only just reaches, so a 70 m is better)",
+    "rappel_count_note": "Six bolted rappel stations are reported on this line, not four bolted stations plus one tree rappel (five total); the anchor count appears to have grown as more bolts were added over time. Four of the rappels are reported at about 31, 32, 28 and 28 m; the top and bottom ones are not measured. The line is best done with a single 70 m rope; a 60 m works but leaves no margin. The Chockstone Route joins this line lower down, after a tree rappel, and so counts five.",
+    "rope_note": "A 70 m rope is best for the bolted rappel line, where a 60 m only just reaches; ~710ft across 6 pitches makes 70m practical for full pitch lengths. Original descent: 3 single-rope raps into the North/South spire notch, one free-hanging rap off a large chockstone, then a short tree rap or downclimb.",
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Six pitches with a sustained 5.11- tips crack crux.",
+      "hiking": "About 2,372 ft of gain overall, one to two hours car to base."
+     },
+     "approachTime": "About 1.5 miles on the Blue Lake Trail, then a climbers' path across the basin; allow 1-2 hours car to base.",
+     "requiredSkills": [
+      "5.11 trad leading",
+      "Thin crack and tips protection",
+      "Rappelling bolted stations, ideally with a 70 m rope",
+      "Layback and undercling technique"
+     ],
+     "experienceLevel": "Strong 5.11a trad leader who is solid on thin tips cracks, laybacks and underclings in an alpine setting."
+    }
+   }
+  }
+ ]
+}
