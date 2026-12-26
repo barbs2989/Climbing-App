@@ -22,3 +22,11 @@ The two-rope sentence stays only where the text says two ropes are needed, or gi
 A pitch relayed from a book or another climber rather than climbed by the writer, or one where the writer may have been off route, comes out. The table goes with it if what is left no longer starts at pitch 1 or no longer covers every stored pitch but one.
 
 A table with more pitches than the stored pitch count comes out, and the route becomes a skip with the reason given. Report it as a stored-value contradiction.
+
+More, added after b796:
+
+- An anchor may be named in a descent or rappel line only if the text names that anchor.
+- A line saying one 60 m rope gets down a route comes out when the route or any rappelled pitch is 29 m or
+  longer and the text does not give the number of rappels and their stations.
+- A rappel line that covers only part of the way down from the top of the route comes out.
+- "Should reach" is a hedge: the line comes out.
