@@ -1,0 +1,572 @@
+{
+ "tn_ba_th_party_politics": {
+  "area": "tn_7_orange_blossom_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 12,
+    "notes": "Head up the slot on its left side to a roof, work out from beneath it, and carry on to grassy ledges. Set a gear belay where the big corner starts."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 21,
+    "notes": "Follow the corner by the tree into an offwidth crack that leads to bolted ring anchors on the right, close to the top. A standard rack is enough, with no big pieces needed."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112533081"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112533081": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_ba_th_party_politics.txt"
+   },
+   "changed": "Both pitches written; grades omitted as they match the route grade. Added descent_text. Review: removed descent_text; number of rappels unstated, 60 m reach hedged, 70 m only what was used.",
+   "pitch_count_found": 2,
+   "unsure": "The text only thinks a 60 m rope would probably reach, so the descent line names the 70 m that was actually used."
+  }
+ },
+ "tn_chanchors": {
+  "area": "tn_wild_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Take an easy ramp to a flake and climb the crack beside some trees, using a small cam or two at the start and slings on the trees. From the crack's top, move left onto plentiful chickenheads to a ledge of paler rock, then angle a bit left and step up to a short dihedral for the belay."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Climb the dihedral and trend slightly right, where gear can be found, to an easy mantle onto the top. Large cams in sizes 5 and 6 help protect this pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111740656"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111740656": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_chanchors.txt"
+   },
+   "changed": "Both pitches written. No rappel or descent line: a 70 m rope is said to only barely reach.",
+   "pitch_count_found": 2,
+   "other_findings": "Descent: a slung tree with a rap ring about 30 ft climber's left of the top, through thorny brush; a 70 m barely reaches, otherwise rappel in two stages via a tree at the cliff edge."
+  }
+ },
+ "tn_cheap_seats": {
+  "area": "tn_o_w_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the left end of the starting ledge, go straight up on thin protection to a two-bolt anchor. The ledge is reached by a scramble from the ground."
+   },
+   {
+    "pitch": "2",
+    "notes": "Start again toward the left and climb on thin gear to a roof, leaving it leftward to a bolt. Manage rope drag once past the roof. Small wires and cams are useful."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106569675"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106569675": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_cheap_seats.txt"
+   },
+   "changed": "Both pitches written. No rope length given, so no rappel line.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is said to start from the left end of the ledge again, which reads oddly after pitch 1 ends at an anchor."
+  }
+ },
+ "tn_don_t_tread_on_me": {
+  "area": "tn_butte_walls_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "lengthM": 18,
+    "notes": "Climb a left-facing dihedral with a finger crack and good edges to a ledge, and belay beneath the roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "notes": "Track the hand-size crack system through the roof out to where the flake ends, and romp up that flake. Past a little overhang of loose blocks, an exposed offwidth finishes on a ledge with a pine tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the pine tree ledge, walk off to the south."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114344073"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114344073": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_don_t_tread_on_me.txt"
+   },
+   "changed": "Both pitches written. descent_text gives the walk-off only; the tree rappel has no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "tn_green_elbow": {
+  "area": "tn_crack_house_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Chicken wing up the overhanging wide crack or slot, using the many face holds, until a ledge appears up and rightward. The belay there has two bolts."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "notes": "Pass two bolts going up and right into a chimney groove that is hidden from the ground, then use offwidth and chimney technique to the top. Carry a standard rack with big cams; some smaller gear fits in the chimney."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107898384"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107898384": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_green_elbow.txt"
+   },
+   "changed": "Both pitches written. Tree rappel has no rope length, so no descent line.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says to rappel from a tree on top to the ground."
+  }
+ },
+ "tn_let_s_face_it": {
+  "area": "tn_7_orange_blossom_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 12,
+    "notes": "Begin at a left-facing corner and take either the large crack on its left face, which is easier, or the varying crack in the corner itself, to a big ledge. Large cams are needed for the offwidth; the slung chockstone on the ledge may be unstable, so consider building a gear anchor higher and extending it to see your second."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "notes": "Climb an orange corner past blocks to a big roof, traverse left beneath it, and continue up a brushy left-facing corner over dirty ledges to the top. A standard rack is enough."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106075995"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106075995": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_let_s_face_it.txt"
+   },
+   "changed": "Both pitches written; grades match the route so omitted. Rappel line from the single-rope option. Review: removed the rappels and descent lines; no rope length or drop lengths for the two single-rope rappels.",
+   "pitch_count_found": 2,
+   "unsure": "The text does not say where the intermediate rappel station is."
+  }
+ },
+ "tn_live_and_direct": {
+  "area": "tn_7_orange_blossom_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 8,
+    "notes": "Climb a steep right-facing corner on good jams, then move left to a ledge to belay. An alternate 5.10+ start five feet to the left climbs the face and a small overhang to a stance on the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 18,
+    "notes": "Follow a long, thin crack and corner that slants rightward to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120258789"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120258789": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_live_and_direct.txt"
+   },
+   "changed": "Both pitches written; alternate start noted on pitch 1.",
+   "pitch_count_found": 2
+  }
+ },
+ "tn_smith_wesson_oil": {
+  "area": "tn_no_business_butte",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Find a short, wide, fairly steep crack and climb it to a ledge for the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the crack above until it widens, then thrash up the chimney to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114350110"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114350110": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_smith_wesson_oil.txt"
+   },
+   "changed": "Both pitches written. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "tn_sonic_temple": {
+  "area": "tn_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "1 bolt and gear",
+    "notes": "Climb the face to a big lieback and belay on the ledge from a single bolt backed with gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Shift left at the large crack and carry straight on to the top. The pitch is somewhat dirty and largely shares ground with the neighboring route Lucy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108733707"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108733707": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_sonic_temple.txt"
+   },
+   "changed": "Both pitches written. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "tn_south_face": {
+  "area": "tn_no_business_butte",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The start is marked by a fixed pin in a pocket. Climb the face to a crack slanting up and left, and build a belay on a big horizontal shelf."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the belay, angle up and right along good cracks to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114350093"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114350093": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_south_face.txt"
+   },
+   "changed": "Both pitches written. No descent in text. Review: pin age was not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "tn_under_the_big_top": {
+  "area": "tn_o_w_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Go straight up beneath a short roof, staying left of a knife-edged arete, to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "notes": "A pin and two bolts protect the crux moves to a small ledge. A shallow left-facing corner then leads to another ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106569659"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106569659": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_under_the_big_top.txt"
+   },
+   "changed": "Both pitches written. No rope length, so no rappel line.",
+   "pitch_count_found": 2,
+   "unsure": "The crux is described as on pitch 2 but the pitch itself is not named the crux, so no crux flag."
+  }
+ },
+ "tn_whiz_bang": {
+  "area": "tn_lichen_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Stem up a V-shaped notch and pull through a roof. Bring small gear and use a natural anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse left over some lichen and past a bush into a crack, which leads to a ledge. Hand-size gear is useful, with a natural anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115561781"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115561781": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_whiz_bang.txt"
+   },
+   "changed": "Both pitches written. No descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "tx_close_to_the_top": {
+  "area": "tx_devil_s_slide",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the slab immediately right of the point where the large overlap meets the ground, and belay from the crack under the big flake at the weakness in the overlap."
+   },
+   {
+    "pitch": "2",
+    "notes": "Get up the flake and mantle to reach the first bolt. Friction on large feldspar crystals takes you past the crux there to a second bolt, shared with Walk in the High Country, and on to a belay at some blocks."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107055130"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107055130": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_close_to_the_top.txt"
+   },
+   "changed": "Leads taken from the named belays in running text. No descent in text.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch numbers come from the two named belays, and the crux is a single bolt move so no crux flag."
+  }
+ },
+ "tx_coup_stick": {
+  "area": "tx_lawless_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a black face with pockets to a sloping ledge. The route is bolt protected."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12c",
+    "notes": "Pull over the roof on bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112474645"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112474645": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_coup_stick.txt"
+   },
+   "changed": "Both pitches written from a brief description. No descent in text.",
+   "pitch_count_found": 2,
+   "unsure": "The description is very short."
+  }
+ },
+ "tx_eden": {
+  "area": "tx_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 5,
+    "notes": "Start just under the first bolt of Stranger than Friction, staying on the face well left of its starting flake, and pass the overlap to that bolt. Angle up and right to clip bolt two on God's Elastic Acre, track that line up leftward, then borrow the fourth Stranger than Friction bolt and follow that route rightward to its top, where an anchor can be built. A variation heads left to the anchors of Texas Radio and God's Elastic Acre."
+   },
+   {
+    "pitch": "2",
+    "bolts": 0,
+    "anchor": "2 rap rings",
+    "notes": "Continue toward the top with no protection at all, so take care. Two rap rings sit up and left of the lower anchors, in the gap between two flat eyebrow-like slabs."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110845876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110845876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_eden.txt"
+   },
+   "changed": "Both pitches written. Rappels are optional with no rope length, so no line. Review: added direction to bolt two.",
+   "pitch_count_found": 2,
+   "unsure": "The first belay is either the top of Stranger than Friction or the Texas Radio anchors, depending on the line taken."
+  }
+ },
+ "tx_elastic_happiness": {
+  "area": "tx_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Begin up Sixth Happiness as far as its bolt number two, cut rightward to pick up God's Elastic Acre at its third clip, and stay on that line to the anchor bolts it shares with Texas Radio."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 0,
+    "anchor": "rap rings",
+    "notes": "An optional lead goes up and left to rap rings. There are no bolts on the way, so climb carefully."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110845261"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110845261": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_elastic_happiness.txt"
+   },
+   "changed": "Both pitches written. No rope length, so no rappel line.",
+   "pitch_count_found": 2
+  }
+ },
+ "tx_god_s_elastic_acre": {
+  "area": "tx_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Clip the opening bolt of Stranger than Friction, then break rightward to bolt two of this line. Trend diagonally left toward the fourth Stranger than Friction bolt and finish up Texas Radio to an anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 0,
+    "anchor": "2 rap rings",
+    "notes": "Head up and left to the top, with no protection until you reach two rap rings."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top of the second pitch, walk off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110845386"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110845386": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_god_s_elastic_acre.txt"
+   },
+   "changed": "Both pitches written. descent_text gives the walk-off; rappels have no rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "tx_hartford": {
+  "area": "tx_cheap_wine_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "notes": "Climb a thin slab past one bolt toward the overlap just left of a tree, and pull through on big holds. Thin slab past three more bolts reaches anchors just under the ledge system called Beer Can Alley. A hand or fist size cam is optional at the overlap, and the pitch is about 35 m."
+   },
+   {
+    "pitch": "2",
+    "bolts": 6,
+    "notes": "Step right from the anchors and clip three bolts on the way to a treed ledge. Several routes' bolts appear above: go straight up and then slightly right past three more to anchors on a sloping face. The pitch is about 40 m."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105860359"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105860359": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_hartford.txt"
+   },
+   "changed": "Both pitches written; approximate lengths kept in notes. No rope length, so no rappel line.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says to rappel the route; pitch lengths are about 35 m and 40 m, so a single rope may not reach."
+  }
+ },
+ "tx_matrimonio_feliz": {
+  "area": "tx_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "Begin on the first two bolts of Pummel Jenga, angle up and left to join Elastic Happiness at its second bolt, then climb toward the fifth bolt of Texas Radio and up right to the Texas Radio anchors. It is thin and somewhat run out between the third and fourth bolts, and there is a long gap of about 35 feet below the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 0,
+    "anchor": "2 rap rings",
+    "notes": "An optional lead goes up and left to two rap rings. It has no bolts, so climb carefully."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111337474"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111337474": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_matrimonio_feliz.txt"
+   },
+   "changed": "Both pitches written. No rope length, so no rappel line.",
+   "pitch_count_found": 2
+  }
+ },
+ "tx_mexican_radio": {
+  "area": "tx_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Follow Texas Radio past its first two bolts, then, where it bends right, stay with the bolt line going up and left to the two anchors of Real Gravy. Do not rappel from these: the rope will not pull."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 0,
+    "anchor": "2 rap rings",
+    "notes": "An optional lead goes up and rightward, unbolted the whole way, to a pair of rappel rings. Take care."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, walk off. Do not rappel from the bolts at the end of the first pitch, because the rope cannot be pulled afterward."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110845602"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110845602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_mexican_radio.txt"
+   },
+   "changed": "Both pitches written. descent_text gives the walk-off and the anchor warning. Review: removed the optional rappel from the pitch 1 note (no rope length). Kept the do-not-rappel warning: the two bolts meant are the route's own finishing anchors.",
+   "pitch_count_found": 2,
+   "unsure": "The text calls the unsafe bolts the Mexican Radio anchors, taken here to be the first pitch anchors."
+  }
+ },
+ "skip_reasons": {
+  "tn_classic_corner": "no per-pitch text",
+  "tn_dog_and_pony_show": "no clear per-pitch description or belays",
+  "tn_he_said_she_said": "little beyond grades and crux; no per-pitch description",
+  "tn_what_madness": "no per-pitch text",
+  "tx_castle_in_the_sky": "text says route closure suggested for loose rock and a missing hanger"
+ }
+}
