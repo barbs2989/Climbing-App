@@ -757,6 +757,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   including a scale missing from `SYS_ORDER`), the picked chip says `aria-pressed`, and the
   removed line may not come back. What it cannot see: climbs with NO parseable grade are on no
   scale and no chip; the CLIMBS HERE headline is still where the whole count is read.
+  **One aligned line of grades (2026-12-25).** The owner disliked the 2026-12-23 answer to a crowded phone
+  axis (every second label dropped to a second line). With more than nine columns on a phone the scale's
+  prefix ("5.", "V", "M") is now printed once at the left and each column carries its number; the label row
+  uses the bars' own `gap + "%"`, so label i is centred on bar i. The guard fails on a stagger (`twoLines`,
+  a `paddingTop` keyed on `i % 2`) and on a label row with another gap. It reads source only: measured in
+  Chrome at 320, 390 and 1280px over 16 rock, 19 V, 13 M, 7 WI and 5 Class columns, every label was within
+  0.04px of its bar's centre, on one line, at least 2.7px from its neighbour.
   **Dropdowns on the website, and every grade named (2026-12-23).** The website draws the two
   pickers as `<select>`s, so the guard requires them to list `discs` and `scales` whole, as the
   phone's chips do, and requires a label under every column (every other one used to be blank).
