@@ -32,7 +32,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
   const [priv, setPriv] = useState(!!p.private);
   // WHERE is Partners › By Area's picker (AreaPlacePicker, owner 2026-12-16): any crag, canyon or range by name, or down the tree.
   const partners = Array.isArray(p.partners) ? p.partners : [];
-  const chip = (on, disabled) => ({ padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: disabled ? C.textMuted : on ? "#fff" : C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer" });
+  const chip = (on, disabled) => ({ padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: disabled ? C.textMuted : on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer" });
   const field = { width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14 };
   const setPlace = (a) => { setArea(a ? { ...a, disciplines: [] } : null); const d = a ? firstDisc(a) : ""; if (d) { setDisc(d); setCap(crewMax({ discipline: d })); } };
   const pickDisc = (d) => { setDisc(d); setCap(crewMax({ discipline: d })); };

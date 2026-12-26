@@ -332,7 +332,7 @@ export function finderChips(af: RouteFinderPanelFilters, setAf: (fn: (a: RouteFi
 export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPanelChip[]; onClearAll: () => void; C: typeof Palette }) {
   if (!chips.length) return null;
   return <div role="group" aria-label="Applied filters" className="cm-hscroll" style={{ display: "flex", gap: 8, alignItems: "center", overflowX: "auto", overscrollBehaviorX: "contain", paddingBottom: 3, marginBottom: 8 }}>
-    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 12px 8px 12px", border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
+    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 12px 8px 12px", border: "1px solid " + C.brand, background: "transparent", color: C.text }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
     {/* Clears the FILTERS; the order is not a filter, so it stays. */}
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;

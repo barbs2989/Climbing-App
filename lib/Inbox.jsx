@@ -1,3 +1,4 @@
+import { FONT_DISPLAY } from "./fonts.js";
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
 import { tx } from "./tapWords.js";
@@ -165,7 +166,7 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
   return (<div ref={rootRef} style={pane?PANE_STYLE[pane]:{position:"fixed",inset:0,background:C.bg,zIndex:1100,overflowY:"auto",overscrollBehavior:"contain",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
     <div style={{position:"sticky",top:0,background:C.surface,borderBottom:"1px solid "+C.border,padding:"calc(12px + env(safe-area-inset-top)) 16px 12px",display:"flex",alignItems:"center",gap:12,zIndex:2}}>
       {pane==="drop"?null:<button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>}
-      <div style={{fontSize:16,fontWeight:700,color:C.text,flex:pane==="drop"?1:undefined}}>Messages</div>
+      <div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase",fontSize:20,fontWeight:600,color:C.text,flex:pane==="drop"?1:undefined}}>Messages</div>
       {pane==="drop"&&onExpand?<button onClick={onExpand} style={{background:"none",border:"none",padding:"4px 2px",color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer"}}>Open messages</button>:null}
     </div>
     <div style={{maxWidth:560,margin:"0 auto",padding:"16px 16px 40px",color:C.text}}>
