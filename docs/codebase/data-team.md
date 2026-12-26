@@ -2,8 +2,7 @@
 
 A team of agents that researches and fills route and area data, and re-checks what is already live
 (owner, 2026-12-26). Each role has one job and only the tools that job needs. Every step that can be a script is
-a script. The team logs every finished step to an admin-only table; the Review desk's **Data team** section over
-that table is its own pull request, which lands once the table is live.
+a script. The team reports to the Review desk's **Data team** section (`review.html#datateam`).
 
 Read this before you run a batch, change a role, or change what the team is allowed to write.
 
@@ -200,10 +199,6 @@ itself is a target beside them.
   scripts in rotation, with the size of its output compared with the last run.
 
 ## The dashboard
-
-The desk section is not in this change: it reads a table that exists only after migration 0695 has applied, and
-`check:schema-drift` rightly refuses a read of a table the database does not have. It follows in its own pull
-request. Until then `npm run data-team -- status` prints where each batch is.
 
 `data_team_activity` (migration 0695): one row per finished step with counts, and one scoreboard row per batch.
 Admins read it; only the service key writes. A row is saved on the machine first and sent when a command holds
