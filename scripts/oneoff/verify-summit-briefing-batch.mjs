@@ -60,7 +60,7 @@ for (const n of process.argv.slice(2)) {
       if (e.value !== v) { held.push(`${at}: ledger value ${e.value} is not the set value ${v}`); continue; }
       const errs = validateEntry(e, new Date());
       if (errs.length) { held.push(`${at}: ${errs.join("; ")}`); continue; }
-      if (k === "gain_ft" && !(Number.isInteger(v) && v >= 50 && v <= 20000)) { held.push(`${at}: ${v} is not a possible gain`); continue; }
+      if (k === "gain_ft" && !(Number.isInteger(v) && v >= 50 && v <= (Number(n) <= 78 ? 20000 : 30000)) /* a multi-day range traverse publishes more than 20,000 ft (LA Freeway, Continental Divide Tour) */) { held.push(`${at}: ${v} is not a possible gain`); continue; }
       if (k === "gain_ft" && w.summit_ft && v > w.summit_ft) { held.push(`${at}: ${v} ft is more than the summit's own height (${w.summit_ft})`); continue; }
       if (k === "dist_km" && !(typeof v === "number" && v >= 0.05 && v <= 120)) { held.push(`${at}: ${v} is not a possible one-way distance`); continue; }
       // every page is opened again; the stored figure must be the page's figure (or half / the km of it)
