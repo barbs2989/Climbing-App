@@ -496,6 +496,8 @@ async function advance(inc, paused, open) {
   const BLOCKED = "THE REVIEWER BLOCKED THE FIRST FIX. Read what it said (reviewer_said above), then either correct the same pull request or say why it should wait for the owner.";
   const start = async (extra) => {
     if (paused) return log("  paused: no agent started for", inc.title);
+    // A problem whose tests pass right now is not worth an agent: the settling step closes it once they have held.
+    if (passingNow(inc)) return log("  its tests pass again; no agent is started while that holds:", inc.title);
     if (busyArea) return log("  the", ROLE[inc.agent], "is on another problem; this one waits its turn:", inc.title);
     if (fixesToday() >= CFG.maxFixesPerDay) return log("  today's limit of", CFG.maxFixesPerDay, "automatic fixes is reached; waits until tomorrow:", inc.title);
     const m = modelFor(inc.agent, (inc.attempts || 0) + 1);
@@ -675,6 +677,7 @@ log(`tests: ${checks.length} run, ${failing.length} failing${failing.length ? ":
 const errors = await mustRead("/rest/v1/app_errors?select=user_id,kind,message,screen,op,build,user_agent,created_at&created_at=gte." + iso(now() - CFG.errorWindowMin * 60000) + "&order=created_at.desc&limit=1000", "the device reports");
 let incidents = await mustRead("/rest/v1/system_incidents?select=*&or=(resolved_at.is.null,resolved_at.gte." + iso(now() - 864e5) + ")&order=opened_at.asc&limit=300", "the incidents");
 const open = () => incidents.filter((i) => !i.resolved_at);
+const passingNow = (inc) => { const t = (inc.evidence || {}).tests; return Array.isArray(t) && t.length > 0 && !allChecks.some((c) => c.part === inc.part && t.includes(c.check_key) && c.ok === false); };
 const openFp = () => new Set(open().map((i) => i.fingerprint));
 
 // 3a. tests that have failed twice in a row -> one incident per ROOT part

@@ -80,7 +80,7 @@ function Incident({ inc, health, onPick }) {
   const [err, setErr] = useState(null);
   const open = !inc.resolved_at, waiting = inc.state === "waiting_owner";
   const tone = !open ? (inc.state === "fixed" ? [C.green, C.greenBg, "Fixed by the team"] : [C.textSub, C.surface, "Closed"])
-    : waiting ? [C.amber, C.amberBg, "Waiting for you"] : [C.red, C.redBg, "The team is fixing this"];
+    : waiting ? [C.amber, C.amberBg, "Waiting for you"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
   const hitIds = open && health ? Object.keys(reach(inc.part, health.graph.users)).filter((id) => health.status[id] && health.status[id].state === "hit") : [];
   const screens = names(hitIds.filter((id) => health.graph.byId[id].col === "screen")), between = names(hitIds.filter((id) => health.graph.byId[id].col !== "screen"));
   const notBack = ((inc.steps || []).filter((x) => x && x.step === "take_back_failed").pop() || {}).note || "";
@@ -105,7 +105,7 @@ function Incident({ inc, health, onPick }) {
     {inc.review_verdict ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
     <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
       <span style={{ flex: "1 1 320px", fontSize: 12.5, lineHeight: 1.5, color: C.textSub, overflowWrap: "anywhere" }}>
-        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live." : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
+        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? (inc.state === "noticed" ? "Nothing for you to do. An agent starts on this when its turn comes: one problem at a time per area, and at most 4 fixes a day." : "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.") : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
       </span>
       {inc.fix_url ? <a className="rd-btn" href={safeHref(inc.fix_url)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Read the fix</a> : null}
       {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : "Approve and apply"}</button> : null}
@@ -217,7 +217,7 @@ export default function SystemMapSection() {
   }, [health, focus, chain, tested]); // eslint-disable-line react-hooks/exhaustive-deps -- stateOf, inUp and inDown are rebuilt from health, focus and chain, which are listed
 
   const open = d ? d.incidents.filter((i) => !i.resolved_at) : [];
-  const waiting = open.filter((i) => i.state === "waiting_owner"), working = open.filter((i) => i.state !== "waiting_owner");
+  const waiting = open.filter((i) => i.state === "waiting_owner"), working = open.filter((i) => i.state !== "waiting_owner"), queued = working.filter((i) => i.state === "noticed");   // noticed: no agent has started on it yet
   const settled = d ? d.incidents.filter((i) => i.resolved_at && Date.now() - Date.parse(i.resolved_at) < 864e5) : [];
   const untracked = tested ? health.roots.filter((id) => health.status[id].state === "bad") : [];
   const team = d ? d.team : null;
@@ -242,7 +242,7 @@ export default function SystemMapSection() {
     {d ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
       {cell("PARTS WORKING", tested ? health.working + " of " + health.total : "not tested yet")}
       {cell("PROBLEMS NOW", tested ? (open.length + untracked.length ? String(open.length + untracked.length) : "None") : "unknown", open.length + untracked.length ? C.red : null, open.length + untracked.length ? C.red : null)}
-      {cell("THE TEAM", team && team.paused ? "Paused" : waiting.length ? "Waiting for you on " + waiting.length : working.length ? "Fixing " + working.length : "Watching", team && team.paused ? C.amber : waiting.length ? C.amber : working.length ? C.blue : null)}
+      {cell("THE TEAM", team && team.paused ? "Paused" : waiting.length ? "Waiting for you on " + waiting.length : working.length ? (queued.length === working.length ? queued.length + " waiting for an agent" : "Fixing " + (working.length - queued.length) + (queued.length ? ", " + queued.length + " queued" : "")) : "Watching", team && team.paused ? C.amber : waiting.length ? C.amber : working.length ? C.blue : null)}
       {cell("LAST CHECKED", ago(health.beat))}
     </div> : null}
 
