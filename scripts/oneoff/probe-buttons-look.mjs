@@ -80,7 +80,31 @@ const rechip = () => page.evaluate(look => {
     } else { set(b, { background: "transparent", "border-color": T.orange, color: T.text, "box-shadow": "none" }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.orange; v.style.stroke = "currentColor"; }); }
   }
 }, LOOK);
-const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
+// ONE RULE FOR "ON" (LOOK=da|db), for the chips and tab bars mockup. A tab bar is a row of buttons where one carries
+// aria-current; a chip is anything else that is on (aria-pressed/checked/selected, or a navy or green "on" fill).
+// da: tabs become words with an orange underline, an on chip is an orange edge on nothing. db: tabs keep their boxes
+// with an orange edge, an on chip is a solid light fill with dark text.
+const reon = () => page.evaluate(look => {
+  const T = { text: "#f1ede6", muted: "#a69d90", orange: "#ff8a3d", dark: "#12110f" };
+  const set = (b, st) => Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important"));
+  const inBar = b => { for (let n = b; n && n !== document.body; n = n.parentElement) if (n.tagName === "NAV") return true; return false; };
+  const fillOn = b => { const st = getComputedStyle(b); return /^rgb\((24, 38, 46|28, 39, 23)\)$/.test(st.backgroundColor) && /^rgb\((98, 174, 232|132, 185, 114|61, 90, 107)\)$/.test(st.borderTopColor) && parseFloat(st.borderTopLeftRadius) >= 16; };
+  const all = [...document.querySelectorAll("button")].filter(b => !inBar(b) && b.getBoundingClientRect().width > 0);
+  const done = new Set();
+  for (const b of all.filter(x => x.getAttribute("aria-current") === "true")) {
+    const group = [...b.parentElement.children].filter(n => n.tagName === "BUTTON"); if (group.length < 2 || done.has(b.parentElement)) continue; done.add(b.parentElement); group.forEach(n => done.add(n));
+    const big = group.length <= 4 && !b.closest("[data-cm-route-tabs]") && parseFloat(getComputedStyle(b).borderTopLeftRadius) < 16;
+    if (look === "da") { set(b.parentElement, { gap: group.length > 4 ? "16px" : "20px", "justify-content": "flex-start", background: "none" });
+      for (const n of group) { const on = n === b; set(n, { background: "none", border: "none", "border-bottom": "2px solid " + (on ? T.orange : "transparent"), "border-radius": "0", "box-shadow": "none", color: on ? T.text : T.muted, padding: "0 2px", "min-height": "44px", flex: "0 0 auto", width: "auto", "flex-direction": "row" }); if (big) set(n, { "font-family": '"Barlow Condensed","Arial Narrow",sans-serif', "font-size": group.length > 3 ? "17px" : "18px", "font-weight": "600", "letter-spacing": "0.7px", "text-transform": "uppercase" }); else set(n, { "font-size": "14px", "font-weight": on ? "700" : "600" }); n.querySelectorAll("svg").forEach(v => { v.style.display = "none"; }); }
+    } else { set(b, { background: "transparent", "border-color": T.orange, color: T.text, "box-shadow": "none" }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.orange; }); }
+  }
+  for (const b of all.filter(x => !done.has(x) && (["aria-pressed", "aria-checked", "aria-selected"].some(a => x.getAttribute(a) === "true") || fillOn(x)))) {
+    if (b.getAttribute("role") === "switch") continue;
+    if (look === "da") { set(b, { background: "transparent", "border-color": T.orange, color: T.text, "box-shadow": "none" }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.orange; }); }
+    else { set(b, { background: T.text, "border-color": T.text, color: T.dark, "box-shadow": "none" }); b.querySelectorAll("svg").forEach(v => { v.style.color = T.dark; }); b.querySelectorAll("span").forEach(v => { v.style.setProperty("color", T.dark, "important"); }); }
+  }
+}, LOOK);
+const shot = async name => { await page.waitForTimeout(1200); if (LOOK === "a" || LOOK === "b") { await restyle(); await page.waitForTimeout(300); } if (LOOK === "ca" || LOOK === "cb") { await rechip(); await page.waitForTimeout(300); } if (LOOK === "da" || LOOK === "db") { await reon(); await page.waitForTimeout(300); } const vp = page.viewportSize(); const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 6000) }); await page.waitForTimeout(700); } await page.screenshot({ path: `${DIR}/${PRE}-${name}.png` }); await page.setViewportSize(vp); log("shot ", name); };
 const census = async name => { const m = await page.evaluate(() => { const bs = [...document.querySelectorAll("main button, [role=dialog] button, #root button")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); const kind = b => { const s = getComputedStyle(b), bg = s.backgroundColor, bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopColor !== "rgba(0, 0, 0, 0)"; const solid = bg !== "rgba(0, 0, 0, 0)" && !/^rgb\((1[0-9]|2[0-9]|3[0-9]), /.test(bg) && !/^rgba?\(5[01], 4[0-9]/.test(bg); return solid ? "solid " + bg : bd ? "outlined" : bg !== "rgba(0, 0, 0, 0)" ? "filled-dark" : "text"; }; const c = {}; bs.forEach(b => { const k = kind(b); c[k] = (c[k] || 0) + 1; }); const radii = {}; bs.forEach(b => { const r = getComputedStyle(b).borderTopLeftRadius; radii[r] = (radii[r] || 0) + 1; }); return { buttons: bs.length, kinds: c, radii }; }); log("     ", name, JSON.stringify(m)); };
 try {
   for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
@@ -129,6 +153,11 @@ try {
     if (doing("editprofile")) {
       await go(""); await page.getByRole("button", { name: "Profile", exact: true }).last().click(); await page.getByRole("button", { name: /Edit profile/ }).first().click({ timeout: 60000 }).catch(e => log("no Edit profile", e.message.slice(0, 80)));
       want(await until(/Climbing since|Disciplines/i), `editprofile at ${width}: drawn`); await page.evaluate(() => { const n = [...document.querySelectorAll("div,span")].filter(x => /^climbing since$/i.test((x.innerText || "").trim())).pop(); if (n) n.scrollIntoView({ block: "start" }); }); await page.waitForTimeout(500); await shot("editprofile-" + width);
+    }
+    if (doing("logbook")) {
+      await go(""); await page.getByRole("button", { name: "Logbook", exact: true }).last().click();
+      want(await until(/Objectives/), `logbook at ${width}: drawn`); await shot("logbook-" + width);
+      await page.getByRole("button", { name: /^Saved/ }).first().click().catch(e => log("no Saved", e.message.slice(0, 80))); await until(/Itineraries/); await shot("saved-" + width);
     }
     if (doing("route")) {
       await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), `route at ${width}: drawn`); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await shot("route-" + width); await census("route-" + width);
