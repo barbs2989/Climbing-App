@@ -70,7 +70,8 @@ console.log(failures ? `\ncheck:unsent-logs FAILED — ${failures} finding(s).` 
   ok(k > 0 && s2 > k, "App keeps a log's topo photo before it sends it");
   ok(/_held&&isConnectionFailure\(e\)\?"No signal/.test(body), "with no signal it says the photo is kept, only when the device did keep it");
   ok(/uploadTopoPhoto\(rec\.areaId, rec\.routeId, rec\.file, undefined, undefined, rec\.id\)/.test(topos) && /insert\(\{ \.\.\.\(id \? \{ id \} : \{\}\), area_id: areaId, route_id: routeId/.test(photos), "the photo goes up under the id made on the device");
-  ok(/code === "23505"\)\) \{ if \(!isConnectionFailure\(e\)\) await drop\(rec\.id\); throw e; \}/.test(topos), "a second send of that id reads as landed; a connection failure keeps the photo; a refusal lets it go");
+  ok(/code === "23505"\)\) \{/.test(topos) && /if \(photoRefused\(e\) \|\| rec\.tries >= TRIES_MAX\) await drop\(rec\.id\);/.test(topos) && /return isRefusal\(e\) \|\|/.test(topos), "a second send of that id reads as landed; only a refusal of THIS photo lets it go (an expired sign-in or a server error keeps it)");
+  ok(/if \(topoStillKept\(e\)\) break;/.test(read("lib/useUnsentTopos.js")), "a photo still kept is tried again later without a couldn't-add toast");
   ok(/sending\.get\(rec\.id\)/.test(topos), "one send per photo at a time");
   ok(/useUnsentTopos\(\{uid:USE_DB\?uid:null/.test(app2), "App sends kept topo photos when there is a way through");
   ok(/onWithdrawGpxTrack&&withdrawn\.current!==_old&&\(!keepTrack\|\|visibility!=="public"\)/.test(form), "the form takes a sent track back when it is removed or the report is no longer public");

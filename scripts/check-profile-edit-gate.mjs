@@ -120,6 +120,8 @@ if (!paySrc || !draftSrc) { console.error("FAIL — could not balance a lifted e
 const weekOf = () => ["sat_am"];
 const showRealName = true;                       // App state the draft literal closes over
 const profile = {};                              // ...and so is profile (climbingSince, 0299), unset here
+const mySpeedFtHr = 1500;                        // ...and the saved trail pace, which is NOT on ME when signed in
+const uid = "u1";                                // signed in
 const _since = null;                             // saveEdit's validated climbing_since (0299), computed above its payload
 const draftFrom = (ME) => eval("(" + draftSrc + ")");            // eslint-disable-line no-eval
 const patchFrom = (d) => {                                        // eslint-disable-line no-eval
@@ -142,6 +144,10 @@ const unread = patchFrom(draftFrom(UNREAD));
 ok("CONTROL — a hydrated profile round-trips its own values",
   healthy.bio === REAL.bio && healthy.location === REAL.location && healthy.sport_grade === REAL.sportGrade,
   "the lift is wrong, not the app — re-anchor before believing anything above");
+// The pace lives in mySpeedFtHr, never on ME, for a signed-in climber. Seeded from ME, every Save wrote it back empty
+// (2026-12-24 to 2026-12-26): a saved pace must come back out of the editor as itself.
+ok("a saved trail pace survives opening the editor and saving", healthy.hiking_speed_ft_hr === 1500,
+  "openEdit seeds the pace from something other than the saved value, so Save empties it");
 const wiped = Object.entries(unread)
   .filter(([, v]) => v === "" || v === null || (Array.isArray(v) && !v.length)).map(([k]) => k);
 ok("the payload is still destructive, so the gate is still load-bearing", wiped.length > 0,
