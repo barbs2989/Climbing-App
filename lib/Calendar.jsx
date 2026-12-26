@@ -90,7 +90,7 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
     }
     if (x.kind === "target") {
       const r = x.route;
-      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 12, padding: "12px 12px", cursor: "pointer" }}>
+      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid " + C.borderLight, marginBottom: 12, padding: "12px 0 16px", cursor: "pointer" }}>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><ActionIcon name="target" size={18} color={C.textMuted} /></span>
         <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{r.name}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{(r.grade ? r.grade + " · " : "") + "Your target day"}</div></div>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>
@@ -101,7 +101,7 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
 
   const eventRow = (x, going) => {
     const e = x.event, gc = (e.going || []).length, cap = e.capacity || 0;
-    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 12, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8,    marginBottom: 12, padding: "4px 0 16px", flexWrap: "wrap",borderBottom:"1px solid "+C.borderLight }}>
       <div {...clickable(() => onOpenEvent && onOpenEvent(e.groupId, e.id))} style={{ display: "flex", gap: 12, alignItems: "center", flex: "1 1 220px", minWidth: 0, padding: "8px 4px 8px 12px", cursor: "pointer" }}>
         <EventDate e={e} date={x.date} />
         <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{e.title}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{(going ? "You’re going · " : "") + e.groupName + (e.time ? " · " + e.time : "") + " · " + gc + (cap ? " / " + cap : "") + " going"}</div></div>

@@ -25,10 +25,10 @@ export default function RappelTable({route,onEdit}: RappelTableProps){
   const partial=known.length>0&&known.length<raps.length;
   /* The SECTION heading, as the no-table branch of the rappels block already had it: a table used
      to demote RAPPELS to a card title, so the same section changed look with its data. */
-  return <><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit rappel information"/>:null}>{rappelHeaderLabel(route)||"RAPPELS"}</SL><div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`}}>
+  return <><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit rappel information"/>:null}>{rappelHeaderLabel(route)||"RAPPELS"}</SL><div style={{background:C.card,borderRadius:12,padding:"12px 16px"}}>
     {total>0?<div style={{fontSize:12,color:C.textMuted,marginBottom:8}}>{uLen(total)+(partial?(" across "+known.length+" of "+raps.length):" total")}</div>:null}
     {(function(){const w=rappelSingleRopeWarning(route);return w?<div style={{fontSize:12,color:C.amber,lineHeight:1.5,marginBottom:8,background:C.amberBg,border:"1px solid "+C.amber,borderRadius:8,padding:"8px 8px"}}>{w}</div>:null;})()}
-    {route.rappelCountNote?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:8,background:C.surface,borderRadius:8,padding:"8px 8px"}}>{route.rappelCountNote}</div>:null}
+    {route.rappelCountNote?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:8,padding:"8px 0",borderBottom:"1px solid "+C.borderLight}}>{route.rappelCountNote}</div>:null}
     {/* A rappel row answers four questions in the order you ask them on the ground:
         WHERE is the station (`station`) — the one a party actually gets stuck on, and the one
         a bare "60m, bolted" row never answered; HOW LONG and off WHAT (`lengthM`/`anchor`);

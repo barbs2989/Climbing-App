@@ -11,6 +11,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { ROUTE_EXTRA, TOPO_SVG } from "./probe-pages-look-fixture.mjs";
 if (!process.env.CI) assertQuietBox("probe-pages-look.mjs");
 const port = 20000 + Math.floor(Math.random() * 20000), base = `http://127.0.0.1:${port}/Climbing-App/`, log = console.log;
 const DIR = process.env.OUT || (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/pages-look"; mkdirSync(DIR, { recursive: true });
@@ -28,6 +29,7 @@ const PEOPLE = [mine, mate, other, asker];
 const ymd = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const area = { id: "wa", name: "Index Town Walls", path: "usa.washington.wa", area_type: "crag", parent_id: "us_washington", lat: 47.82, lng: -121.57, route_count: 2, description: "Steep granite above the Skykomish River, a short walk from the road." };
 const R = (i, name, grade, extra) => ({ id: i, name, grade, discipline: "trad", style: "trad", area_id: "wa", areas: area, pitches: 3, length_ft: 300, lat: 47.82, lng: -121.57, description: "A steep corner to a finger crack, then a wide finish on good holds.", approach: "Ten minutes from the parking lot on a good trail. Turn left at the first fork and follow the wall to the big corner.", descent: "Rappel the route with one 70m rope.", gear: "Doubles to 3 inches.", stars: 3.6, star_votes: 41, season: "May to October", aspect: "S", ...extra });
+Object.assign(area, ROUTE_EXTRA.area_wa);
 const CRAG = [R("r1", "Godzilla", "5.9"), R("r2", "Princely Ambitions", "5.9", { pitches: 2, length_ft: 180, stars: 3.2, star_votes: 18 })];
 // A fuller climb, so the route page draws the sections a thin crag row leaves out (pitches, descent, trip plan, hazards, what to bring).
 const peakArea = { id: "pk", name: "Sample Peak", path: "usa.washington.pk", area_type: "peak", parent_id: "us_washington", lat: 48.51, lng: -121.06, route_count: 1 };
@@ -42,6 +44,7 @@ const rosters = await import("../../lib/rosters.js");
 const peakRoute = p => ({ id: "probe_" + p.id, name: "Standard Route", grade: "Class 3", discipline: "mountaineering", style: "mountaineering", area_id: p.id, areas: { id: p.id, name: p.name, path: "usa.x." + p.id, area_type: "peak" } });
 const peaks = [...rosters.PEAK_ROSTERS.bulgers.slice(0, 23), ...rosters.PEAK_ROSTERS.cascade.slice(0, 4)].filter((p, i, a) => a.findIndex(x => x.id === p.id) === i);
 const fifty = rosters.FIFTY_CLASSICS.filter(e => e.id && !e.closed).slice(8, 20).map(e => ({ id: e.id, name: e.route, grade: "5.8", discipline: "alpine", style: "alpine", area_id: "a_" + e.id, areas: { id: "a_" + e.id, name: e.peak, path: "usa.x.a", area_type: "peak" } }));
+Object.assign(CRAG[0], ROUTE_EXTRA.r1); Object.assign(ALPINE, ROUTE_EXTRA.r3);
 const ROUTES = [...CRAG, ALPINE, ...peaks.map(peakRoute), ...fifty];
 const LOGS = [...peaks.map(peakRoute), ...fifty, CRAG[1]].map((r, i) => ({ id: "00000000-0000-4000-8000-" + String(100000000000 + i), user_id: UID, route_id: r.id, discipline: r.discipline, date_climbed: "2026-0" + (1 + i % 9) + "-1" + (i % 9), created_at: "2026-10-01T00:00:00Z", trip_report_visibility: "public", tick_type: r.discipline === "mountaineering" ? "Summit" : "Redpoint", summited: true, stars: 4, notes: i % 5 === 0 ? "Dry rock and a cold start. The upper ridge was quicker than we planned for." : null, cond_tags: i % 5 === 0 ? ["Dry"] : [], photos: [], partners: [] }));
 const member = (u, extra) => ({ user_id: u, status: "confirmed", joined_at: "2026-12-01T00:00:00Z", gear_extras: [], gear_claims: [], ...extra });
@@ -67,7 +70,7 @@ const text = () => page.evaluate(() => document.body.innerText);
 const until = async (re, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (re.test(await text())) return true; await page.waitForTimeout(250); } return false; };
 const snap = async name => { const html = await page.evaluate(() => { const d = document.documentElement.cloneNode(true); d.querySelectorAll("script,link[rel=modulepreload],link[rel=manifest],#cm-boot,#cm-splash,vite-error-overlay").forEach(n => n.remove()); const b = document.createElement("base"); b.href = "https://barbs2989.github.io/Climbing-App/"; d.querySelector("head").prepend(b); return "<!DOCTYPE html>" + d.outerHTML; }); writeFileSync(`${DIR}/${name}.html`, html); };
 // tall: grow the window to the page's height so one picture holds the whole screen. A pop-up is fixed to the window, so it is photographed as the phone shows it.
-const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); if (LOOKS[name]) { await page.addScriptTag({ content: RESTYLE }); marks[name] = { look: LOOKS[name], marks: await page.evaluate(l => window.__restyle(l === "keep" ? "a" : l, { dry: true }), LOOKS[name]) }; } await page.setViewportSize(vp); log("shot ", name); };
+const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); const pop = /^pop-/.test(name); if (LOOKS[name] || pop) { await page.addScriptTag({ content: RESTYLE }); marks[name] = { look: pop ? "a" : LOOKS[name], marks: await page.evaluate(([l, pop]) => window.__restyle(l === "keep" ? "a" : l, pop ? { dry: true, root: "dialog" } : { dry: true }), [pop ? "a" : LOOKS[name], pop]) }; } await page.setViewportSize(vp); log("shot ", name); };
 try {
   for (let i = 0; i < 240; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 60000 });
@@ -79,6 +82,7 @@ try {
   await page.route(/supabase\.co\//, r => {
     const q = r.request(), u = decodeURIComponent(q.url()), one = /vnd\.pgrst\.object/.test(q.headers().accept || "");
     if (q.method() === "OPTIONS") return json(r, {});
+    if (/storage\/v1\/object\/public\/topo-photos/.test(u)) return r.fulfill({ contentType: "image/svg+xml", body: TOPO_SVG }).catch(() => {});
     const what = (u.match(/\/(?:rest\/v1|auth\/v1|storage\/v1)\/([a-z_/]+)/) || [])[1] || u.slice(0, 80);
     for (const [k, v] of Object.entries(EXTRA)) if (what === k) { const body = typeof v === "function" ? v(u, q) : v; if (body !== undefined) return json(r, one && Array.isArray(body) ? body[0] || null : body); }
     if (q.method() !== "GET" && !/\/rpc\//.test(u)) return json(r, one ? {} : [{}]);
@@ -140,6 +144,70 @@ try {
     for (let i = 1; i < tabs.length; i++) { const nm = tabs[i].trim().split("\n")[0].toLowerCase().replace(/[^a-z]+/g, ""); if (!["plan", "conditions", "safety"].includes(nm)) continue; await page.locator("[data-cm-route-tabs] button").nth(i).click(); await page.waitForTimeout(3500); await shot("route2-" + nm); }
   });
   await step("log", async () => { await go("?route=r1"); await until(/Godzilla/); await page.waitForTimeout(2500); await page.getByRole("button", { name: /^Log/ }).first().click(); await page.waitForTimeout(2500); await shot("log-a-climb"); });
+
+  // ---- POP-UPS AND SHEETS (second pass, 2026-12-26): each is opened from a fresh load and photographed with the reader
+  // pointed at the pop-up alone. tap() takes the LAST visible match, which is the one on the top layer.
+  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 5000 }); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
+  const rtab = async w => { await page.locator("[data-cm-route-tabs] button", { hasText: w }).first().click(); await page.waitForTimeout(2500); };
+  const route = async (r = "r1", w) => { await go("?route=" + r); await until(/Log|Save/, 60000); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2000); if (w) await rtab(w); };
+  const pop = (name, start, ...taps) => step("pop-" + name, async () => { await start(); for (const t of taps) await tap(t); await page.waitForTimeout(1200); await shot("pop-" + name); });
+  const friends = async () => { await menu(/^Friends/); await until(/River|Find more friends/); }, groups = async () => { await menu(/^Groups/); await until(/Create group|Start a group|Discover/); };
+  const areaPg = async () => { await go("?area=wa"); await until(/Index Town Walls/); await page.waitForTimeout(3500); }, wash = async () => { await bar("Climbs"); await until(/Washington/); await tap(/^Washington/); await page.waitForTimeout(2500); };
+  await pop("settings-privacy", () => menu(/^Settings/), /^Privacy & safety/);
+  await pop("settings-notifs", () => menu(/^Settings/), /^Notifications$/);
+  await pop("settings-data", () => menu(/^Settings/), /^Your data & account/);
+  await pop("settings-legal", () => menu(/^Settings/), /^Legal & help/);
+  await pop("blocked", () => menu(/^Settings/), /^Privacy & safety/, /Blocked climbers/);
+  await pop("your-conditions", () => menu(/^Your conditions/));
+  await pop("share-profile", () => menu(null), /Share profile/);
+  await pop("contributions", () => menu(/^Your contributions/));
+  await pop("listed-areas", () => menu(/^Listed areas/));
+  await pop("add-climb", () => menu(/^Add a climb/));
+  await pop("edit-profile", () => bar("Profile"), /^Edit profile/);
+  await pop("calendar", () => menu(/^Calendar/));
+  await pop("manage-areas", () => bar("Climbs"), /Manage areas/);
+  await pop("messages", () => go(""), /^Messages/);
+  await pop("route-share", () => route(), /Share this climb/);
+  await pop("contribute", () => route(), /^Contribute/);
+  await pop("flag", () => route(), /^Contribute/, /^Flag/);
+  await pop("wrong-place", () => route(), /^Wrong place/);
+  await pop("sun", () => route("r1", "Conditions"), /sun correction|Add your sun report/);
+  await pop("skill-guide", () => route("r3", "Find"), /^Guide:/);
+  await pop("trip-report", () => route("r1", "Reports"), /River Walker/);
+  await pop("trip-report-share", () => route("r1", "Reports"), /River Walker/, /Share trip report/);
+  await pop("start-crew", () => route("r1", "Find"), /^Start a crew/);
+  await pop("area-suggest", areaPg, /Suggest an edit/);
+  await pop("area-warning", areaPg, /Raise a warning|Raise an access/);
+  await pop("wall-order", areaPg, /Add the wall order|Suggest a different order/);
+  await pop("add-area", wash, /Add an area to Washington/);
+  await pop("area-tree", wash, /^Area tree/);
+  await pop("new-list", () => bar("Logbook"), /Create custom list/);
+  await pop("share-list", () => bar("Logbook"), /^Share Index weekend|^Share…/);
+  await pop("challenges-all", () => bar("Logbook"), /^Challenges/, /Browse all/);
+  await pop("rank-breakdown", async () => { await bar("Ranks"); await page.waitForTimeout(3500); }, /^How .+ got/);
+  await pop("vouches-given", () => bar("Profile"), /^Vouches/, /Vouches you.ve given/);
+  await pop("resume", () => bar("Profile"), /climbing résumé/);
+  await pop("report-vouch", () => bar("Profile"), /^Vouches/, /Report the vouch/);
+  await pop("give-vouch", friends, /Morgan Hill/, /^Vouch for Morgan/);
+  await pop("friends-all", friends, /See all friends/);
+  await pop("report-climber", friends, /River Walker/, /^Report$/);
+  await pop("crew-invite", friends, /Morgan Hill/, /^Invite to crew/);
+  await pop("group-create", groups, /Create group/);
+  await pop("group-invite", groups, /Index Dawn Patrol/, /^\+ Invite/);
+  await pop("group-report", groups, /Index Dawn Patrol/, /^About/, /Report this group/);
+  await pop("group-settings", groups, /Cascade Alpine Starts/, /^About/, /Group settings/);
+  await pop("event", groups, /^Events/, /Lower Wall laps/);
+  await pop("event-form", groups, /Cascade Alpine Starts/, /^Events/, /Create event/);
+  await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
+  // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
+  if (!ONLY || ONLY.includes("wide")) {
+    await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
+    await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
+    await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); });
+    await wide("settings", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/^Climbs$/); await tap(/Manage areas/); });
+    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   await ctx.close();
 } catch (e) { bad++; log("threw", e.message.slice(0, 400)); }
 finally { if (browser) await browser.close().catch(() => {}); server.kill(); }

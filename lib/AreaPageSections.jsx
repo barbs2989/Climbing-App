@@ -95,14 +95,14 @@ function FactTile({ label, value, C }) {
   const [icon, tone] = FACT_LOOK[label] || ["info", "teal"];
   // A long value (a parking lot described in a sentence) takes the whole row rather than wrapping into a tall, thin tile.
   const wide = String(value).length > 22;
-  return <div style={{ gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 12, minWidth: 0, padding: "8px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+  return <div style={{borderTop:"1px solid "+C.borderLight, gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 12, minWidth: 0, padding: "8px 8px 8px 0",   }}>
     <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C[tone + "Bg"] }}><ActionIcon name={icon} size={17} color={C[tone]} /></span>
     <div style={{ minWidth: 0 }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 14, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{value}</div></div>
   </div>;
 }
 // A month strip with its heading on the left and what it says on the right, on the inset surface the tiles use.
 function MonthBlock({ title, summary, tone, first, children, C }) {
-  return <div style={{ marginTop: first ? 0 : 12, padding: "12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+  return <div style={{ marginTop: first ? 0 : 12, padding: "12px 0",   }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}><span style={factLbl(C)}>{title}</span><span style={{ fontSize: 13, fontWeight: 700, color: C[tone] }}>{summary}</span></div>
     {children}
   </div>;

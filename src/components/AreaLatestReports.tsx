@@ -156,7 +156,7 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
   };
 
   return (
-    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 16, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 12px" }}>
+    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 16, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : "transparent"), padding: "12px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: rows.length || totalAll > FIRST || hazardTags.length ? 8 : 0 }}>
         <CardHead C={C} style={{}}>Latest from this area</CardHead>
         {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 8px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
