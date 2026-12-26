@@ -29,7 +29,7 @@ export default function PeakPicker({ C, value, onPick, savedPeaks, label }: Peak
   const dbHits: PeakHit[] = ((searchQ.data && searchQ.data.rows) || []).filter((a: PeakHit) => a && a.id && a.area_type === "peak");
   const seedHits: PeakHit[] = !USE_DB && q.trim().length >= 2 ? MOUNTAINS.filter((m) => m.areaType === "peak" && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: "peak" })) : [];
   const hits = seedHits.concat(dbHits.filter((d) => !seedHits.some((x) => (x.name || "").toLowerCase() === (d.name || "").toLowerCase())));
-  const chip = (on: boolean) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", maxWidth: "100%", overflowWrap: "anywhere" as const });
+  const chip = (on: boolean) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", maxWidth: "100%", overflowWrap: "anywhere" as const });
   if (value) return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, background:C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 700, color: C.blue, overflowWrap: "anywhere" }}>{"Searching " + value.name}</span>

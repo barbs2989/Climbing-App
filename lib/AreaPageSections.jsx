@@ -409,7 +409,7 @@ export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, o
       {/* RIGHT WHEN CLOSED, DOWN WHEN OPEN, and big enough to read as the button (owner, 2026-11-25: "make the
           dropdown button on the right larger ... the collapsed view to point right at all times"). It was a 12px
           "▾" that pointed DOWN while closed: under the Grade spread chart it read as already open. */}
-      <span aria-hidden="true" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center" }}><Chevron open={open} size={20} color={C.blue} /></span>
+      <span aria-hidden="true" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: "transparent", border: "1px solid " + C.border, display: "flex", alignItems: "center", justifyContent: "center" }}><Chevron open={open} size={20} color={C.text} /></span>
     </button> : stats && !spread ? <EmptyState C={C} icon="chart" style={{ padding: "12px 16px 8px" }}>No climbs filed here yet.</EmptyState> : null}
     {open && rows.length ? <ClimbsChart stats={stats} loading={loading} error={error} C={C} discOptions={discOptions} onDisc={onDisc} bare>{null}</ClimbsChart> : null}
   </div>;

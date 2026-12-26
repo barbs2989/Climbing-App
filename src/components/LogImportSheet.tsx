@@ -1,3 +1,4 @@
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useState } from "react";
 import { C, catOf, tickTypesFor, shortDate, localYmd } from "../../ClimbMatchCore.jsx";
 import { knotHead } from "../../lib/accents.js";
@@ -172,7 +173,7 @@ export default function LogImportSheet({ uid, logs, logsReady, onClose, onImport
   const rowLine = (x: ImportItem) => <div style={{ minWidth: 0 }}><div style={{ color: C.text, fontSize: 14, fontWeight: 600, overflowWrap: "anywhere" }}>{x.route ? x.route.name : x.name}{x.route && x.route.grade ? <span style={{ color: C.textSub, fontWeight: 500 }}> · {x.route.grade}</span> : null}</div><div style={{ color: C.textSub, fontSize: 12, overflowWrap: "anywhere" }}>{x.route ? placeLine(x.route) : x.placeText}{x.date ? " · " + shortDate(x.date) : ""}</div></div>;
 
   return <div role="dialog" aria-label="Import climbs" style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.72)", zIndex: 1400, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, boxSizing: "border-box" }}><div style={{ background: C.surface, width: "100%", maxWidth: 520, borderRadius: 12, border: "1px solid " + C.borderHi, boxShadow: "0 20px 60px rgba(0,0,0,0.65)", padding: 16, maxHeight: "88vh", overflowY: "auto", overscrollBehavior: "contain", boxSizing: "border-box" }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}><div style={{ color: C.text, fontSize: 18, fontWeight: 700, ...knotHead(C.brand) }}>Import climbs</div><button aria-label="Close import climbs" onClick={onClose} disabled={step === "saving"} style={POP_CLOSE}>✕</button></div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}><div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase", color: C.text, fontSize:20, fontWeight:600, ...knotHead(C.brand) }}>Import climbs</div><button aria-label="Close import climbs" onClick={onClose} disabled={step === "saving"} style={POP_CLOSE}>✕</button></div>
 
     {step === "pick" ? <>
       <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6, marginBottom: 12 }}>Bring your ticks from another app as a CSV file. On Mountain Project, open your profile, then Ticks, then Export CSV. theCrag and 8a.nu export their logbooks as CSV too. Each climb is matched to the same climb here by its name and where it is; nothing is added until you review the list.</div>
