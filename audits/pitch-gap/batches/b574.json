@@ -1,0 +1,120 @@
+{
+ "ut_cowboy_ridge": {
+  "area": "ut_mt_kinesava",
+  "set": {
+   "descent_text": "From the south summit, keep heading north down class 2 ground to a large meadow full of prickly pear. The descent gully begins on the meadow's east side, past a few notches."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106601197"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106601197": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_cowboy_ridge.txt"
+   },
+   "changed": "Descent line only; the text never divides the climb into pitches. No rappel line: the text does not say how the gully itself is descended.",
+   "approach_figures": [
+    "It should take about 15 minutes hiking to get to this point.",
+    "about 200-300 hundred yards further",
+    "Allow about 2-3 hours from car to the ridge crest.",
+    "class 2 or 3 for 200 feet to the south summit"
+   ],
+   "unsure": "The line reaches only the top of the descent gully; the text does not say how the gully goes."
+  }
+ },
+ "ut_the_vigil": {
+  "area": "ut_watchman_the",
+  "set": {
+   "descent_text": "It is possible to hike off from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106116794"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106116794": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_vigil.txt"
+   },
+   "changed": "Descent line for the walking option only; no pitch detail in the text. Review: rappelling mention removed; walk-off kept as the text offers it.",
+   "unsure": "The text offers hiking off as an alternative to rappelling and gives no direction for it."
+  }
+ },
+ "nv_lady_wilson_s_cleavage": {
+  "area": "nv_horseshoe_wall",
+  "set": {
+   "descent_text": "The most obvious way down is by way of First Creek."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105797217"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105797217": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_lady_wilson_s_cleavage.txt"
+   },
+   "changed": "Descent line only; the climb is not divided into individual pitches.",
+   "unsure": "The text names only the drainage used to get down, with no detail."
+  }
+ },
+ "ut_rites_of_passage_2": {
+  "area": "ut_red_arch_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "grade": "5.10+",
+    "notes": "Stay in the lower corner, climbing fist and offwidth cracks until you reach a ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11+",
+    "bolts": 2,
+    "notes": "Step left from the ledge onto the face and clip two bolts. The climbing then eases and leads to another ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11",
+    "notes": "Weave up the face to a bolted belay on the face, just right of a grubby corner system. Expect some moss and dirt."
+   },
+   {
+    "pitch": "6-9",
+    "notes": "Move right into a single crack splitting the face and follow it to the top. The climbing is easier, mostly hand cracks."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106128780"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106128780": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_rites_of_passage_2.txt"
+   },
+   "changed": "Four entries covering all nine pitches, grouped as the text groups them. No descent information in the text. Review: removed crux flag (word not used) and praise; kept grouped 1-3 grade as the text gives it for the block.",
+   "pitch_count_found": 9,
+   "unsure": "The 5.10+ on the first block covers pitches 1-3 together."
+  }
+ },
+ "skip_reasons": {
+  "me_pamola_iv_ridge": "no per-pitch text",
+  "ab_north_ghost_this_house_of_sky": "no per-pitch text",
+  "bc_mt_chek_frontside_180": "no per-pitch text",
+  "ca_tradiban_s_traverse": "no per-pitch text",
+  "id_astro_elephant": "no per-pitch text",
+  "id_sideline": "no per-pitch text",
+  "nv_gwondonna_land_boogie": "no per-pitch text",
+  "ab_3_cmc_wall_direttissima": "no per-pitch text",
+  "ak_mt_hunter_bacon_and_eggs_on_mini_mini_moonflower": "no per-pitch text",
+  "bc_olesen_creek_a_scottish_tale": "no per-pitch text",
+  "ca_teabag_wisdom": "no per-pitch text",
+  "id_myopia": "no per-pitch text",
+  "mt_the_fellowship": "no per-pitch text",
+  "bc_mid_wall_dreamweaver_198": "no per-pitch text",
+  "ak_moose_s_tooth_ham_eggs": "no per-pitch text; descent fields already filled",
+  "ca_dream_team_2": "no per-pitch text; rappelling needs a tag line, so no descent line",
+  "ca_plastic_exploding_inevitable": "only 4 of 10 pitches described (unfinished write-up); rappel mentioned is a retreat option",
+  "ca_wet_denim_daydream": "no per-pitch text; route starts partway up another route",
+  "bc_khartoum_original_route": "no per-pitch text; rappel only referred to a topo and two ropes are listed",
+  "bc_the_dihedrals_the_gauntlet": "no per-pitch text; descent comes from a writer who has not climbed the route",
+  "ca_silver_lining_4": "no per-pitch text; descent only points at a rappel route described elsewhere"
+ }
+}
