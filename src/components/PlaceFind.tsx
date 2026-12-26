@@ -27,7 +27,8 @@ interface PlaceFindProps {
 /**
  * CREWS › FIND, SET TO ONE PLACE (owner 2026-12-02, PR 3 of the Crews redesign): the route page's Find tab and the area
  * page's Partners here draw the same search as the Crews tab -- open crews first, then climbers, then Start a crew here,
- * with the same cards and the Discipline and Distance filters -- locked to that climb or area, and a link to the full search.
+ * with the same cards -- locked to that climb or area, and a link to the full search. Since 2026-12-25 (owner note) it draws no
+ * listed-places row, no Discipline box and no Distance box: the climber is already on the place. When, Sort and Filters stay.
  */
 export default function PlaceFind({ kit, place, onStartHere, onSeeMore }: PlaceFindProps) {
   const key = place.mode === "route" ? "r:" + place.route.id : "a:" + place.area.id;
