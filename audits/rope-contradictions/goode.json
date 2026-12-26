@@ -1,0 +1,18 @@
+[
+ { "id": "wa_mount_goode_northeast_buttress", "name": "Northeast Buttress", "area_id": "wa_mount_goode", "edits": [
+  { "field": "rappels", "value": "6 total on one 60 m rope: 3 rappels to Black Tooth Notch, then 3 rappels into the Southwest Couloir." },
+  { "field": "descent", "find": "(60m rope barely sufficient for the longest)", "replace": "(one 60 m rope reaches every station)" },
+  { "field": "rope_note", "value": "A single 60 m rope is standard. It covers the six rappels of about 30 m on the descent: three from the summit to Black Tooth Notch and three into the Southwest Couloir. A second rope is not needed." },
+  { "field": "rappel_detail", "find": "on one of the raps in this section, a 60m rope only just reaches", "replace": "one rappel in this section uses nearly the full length of a 60 m rope, which does reach" },
+  { "field": "itinerary", "find": "Typically 2-5 rappels (30m) through steep sections.", "replace": "Six rappels of about 30 m through the steep sections, on one 60 m rope." }
+ ] },
+ { "id": "wa_goode_mountain_northeast_face", "name": "Northeast Face", "area_id": "wa_mount_goode", "edits": [
+  { "field": "rappel_detail", "find": "on one of the raps in this section, a 60m rope only just reaches", "replace": "one rappel in this section uses nearly the full length of a 60 m rope, which does reach" }
+ ] },
+ { "id": "wa_goode_mountain_southwest_couloir", "name": "Southwest Couloir", "area_id": "wa_mount_goode", "edits": [
+  { "field": "rappel_detail", "find": "a 60m rope is just barely long enough on one of the raps in this section", "replace": "one rappel in this section uses nearly the full length of a 60 m rope, which does reach" }
+ ] },
+ { "id": "wa_goode_mountain_megalodon_ridge", "name": "Megalodon Ridge", "area_id": "wa_mount_goode", "edits": [
+  { "field": "rappel_detail", "find": "a 60m rope is only just long enough for one of the raps in this section", "replace": "one rappel in this section uses nearly the full length of a 60 m rope, which does reach" }
+ ] }
+]

@@ -1,0 +1,167 @@
+[
+ {
+  "id": "wa_lane_peak_r1",
+  "answer": "The rappel into the Zipper is usually over 100 ft, so two ropes are the reliable setup; a single 70 m rope can reach only when the snow is high, with some downclimbing.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114089121/lovers-lane",
+    "says": "With high snow, a 70 m rope may suffice, with some downclimbing on moderate snow.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/lane-peak-zipper-lovers-lane",
+    "says": "rappel is usually more than 100 ft, so a double rope rappel is recommended",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://jdmartin86.github.io/articles/21/lane",
+    "says": "Two double-rope rappels got us most of the way down.",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "but too short for the rappel descent, which needs two ropes;",
+    "replace": "but too short for the rappel descent, which takes two ropes unless deep snow lets a single 70 m rope reach;"
+   },
+   {
+    "field": "gear",
+    "find": "but rappelling the couloir needs two ropes;",
+    "replace": "but rappelling the couloir takes two ropes unless deep snow lets a single 70 m rope reach;"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "two ropes to rappel the couloir)",
+    "replace": "two ropes to rappel the couloir, or a single 70 m in high snow)"
+   }
+  ],
+  "note": "The published rappel is the one described from the top of Lover's Lane into the Zipper. A SummitPost page gives the Zipper's own descent as the south-east side walk-off/downclimb, so this rappel may not be part of a normal Zipper descent. One 2012 forum report (seen only as a search snippet) says a 60 m reached in a very snowy season, against the stored 'a single 60 m rope does not reach'. Header 30 m single describes the climb only."
+ },
+ {
+  "id": "wa_lane_peak_r3",
+  "answer": "A single 70 m rope does not reliably reach: the rappel into the Zipper is usually over 100 ft and two ropes are recommended; a 70 m may suffice only when the snow is high, with some downclimbing.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114089121/lovers-lane",
+    "says": "usually more than 100 ft, so a double rope rappel is recommended",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/lane-peak-zipper-lovers-lane",
+    "says": "With high snow, a 70 m rope may suffice",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.jeffreyjhebert.com/adventures/lovers-lane-on-lane-peak",
+    "says": "We did the double rope rap down into The Zipper",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "made on the way up and best done on a single 70 m rope;",
+    "replace": "made on the way up; a single 70 m rope reaches only when the snow is high;"
+   },
+   {
+    "field": "rappel_detail",
+    "find": "A single 70 m rope folded in half allows some downclimbing on moderate snow first.",
+    "replace": "A single 70 m rope folded in half may reach when the snow is high, with some downclimbing on moderate snow."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 70 m rope is the one to carry for the first rappel, since a 60 m rope folded in half falls short of 100+ ft;",
+    "replace": "On a single rope the first rappel needs a 70 m and high snow to reach, with some downclimbing, and a 60 m rope folded in half falls short of 100+ ft;"
+   },
+   {
+    "field": "descent_text",
+    "find": "(best on a single 70 m rope, which allows some downclimbing on moderate snow first)",
+    "replace": "(usually done on two ropes; a single 70 m rope may reach when the snow is high, with some downclimbing on moderate snow)"
+   }
+  ],
+  "note": "pitch_detail, gear, pro_tips, beta and itinerary already say two ropes and are left alone. Two ropes are not strictly required (a 70 m can work), so the rappel fields keep the single-rope description with its condition rather than the house sentence."
+ },
+ {
+  "id": "wa_liberty_and_injustice_for_all",
+  "answer": "Rappelling the route from the top of pitch 5 is done with two ropes; a single 60 m is not the published setup.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/109462722/liberty-and-injustice-for-all",
+    "says": "Future parties can either continue on or rappel with two ropes from here.",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rack",
+    "find": "Single 60 m rope.",
+    "replace": "Two ropes to rappel the route."
+   },
+   {
+    "field": "descent_text",
+    "find": "Rappel lengths are not published, so check that your single rope reaches the next station before committing.",
+    "replace": "Rappel lengths are not known, so check that your ropes reach the next station before committing."
+   }
+  ],
+  "note": "Only the route page backs this; the alpine journal and first-ascent forum pages would not load. rappels and rappel_count_note are left as they are: nothing says a single rope fails to reach, only that the rappel lengths are unknown, so the house two-rope sentence would overstate it. Header rope_type holds 'double ropes', which is not one of the allowed values."
+ },
+ {
+  "id": "wa_liberty_bell_independence_route",
+  "answer": "Carry a 70 m rope to be able to rappel the route from the top of pitch 8. A 60 m rope covers only the standard summit descent to the Liberty Bell-Concord notch.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114579794/the-independence-route",
+    "says": "fixed rappel anchors allowed easy rappels from atop P8 with a single 70m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111959715/chockstone-route",
+    "says": "4 bolted rap stations with 60m rope (summit-side descent)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "Three rappels on a single 60 m rope, which is the rope this route recommends and the configuration these three stations describe.",
+    "replace": "Three rappels on a single 60 m rope from the summit, which is the descent these three stations describe; rappelling the route itself calls for a 70 m."
+   }
+  ],
+  "note": "The two statements are about two different descents. The 70 m rappel from pitch 8 rests on one publisher and describes anchors as of the late 1990s. rappels, rappel_detail and descent_text correctly tie the 60 m to the summit descent and are left alone."
+ },
+ {
+  "id": "wa_liberty_bell_serpentine_crack",
+  "answer": "One 60 m rope is enough: the Beckey Route descent can be done on single-rope rappels all the way to the Liberty Bell-Concord notch. Two ropes only allow it to be done in fewer, longer rappels.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://summitpost.org/southwest-face-the-beckey-route/159394",
+    "says": "There are also intermediate rap stations, so only 1 rope can be used.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111959715/chockstone-route",
+    "says": "4 bolted rap stations with 60m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/liberty-bell-blue-lake-trail-area-review/liberty-bell-southwest-face",
+    "says": "one double rope rappel or two single rope rappels reach the notch",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Two ropes \u2014 the standard Beckey Route descent needs a double-rope rappel to reach the Liberty Bell-Concord notch",
+    "replace": "One 60 m rope \u2014 the standard Beckey Route descent can be done on single-rope rappels all the way to the Liberty Bell-Concord notch"
+   }
+  ],
+  "note": "OUTLIER: gear 'Two ropes \u2014 the standard Beckey Route descent needs a double-rope rappel to reach the Liberty Bell-Concord notch' is the lone claim against the other fields and has no published backing. The descent field's optional double-rope rappel is true and is left alone."
+ }
+]

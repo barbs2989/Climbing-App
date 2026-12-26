@@ -1,0 +1,116 @@
+[
+ {
+  "id": "wa_mount_clark_standard",
+  "answer": "rule D: left: no source states a 30 m rope or contradicts it, the only figure is a party's own single rappel, and every stored field agrees on 30 m.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_mount_index_north_face",
+  "answer": "rule B: The page no longer says a single 70 m rope has been used; the gear and bail advice of two ropes stands, and the rappel fields keep only the anchor advice.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "a single 70 m rope has been used, so carry extra webbing and cord.",
+    "replace": "carry extra webbing and cord."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 70 m rope has been used for the descent, but the line is less obvious that way: after the first rappel, look climber's left for the next anchor, which is easy to miss.",
+    "replace": "After the first rappel, look climber's left for the next anchor, which is easy to miss."
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_mystery_standard",
+  "answer": "rule D: left: no source gives a rappel length or a rope length, and both 30 m and 60 m appear in more than one field, so there is no clear outlier.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_mount_rainier_nisqually_icefall",
+  "answer": "rule B: The header no longer shows 45 m, which no quoted source backs and which disagrees with the rope note.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_stickney_scramble",
+  "answer": "rule B: The descent text speaks of short rappels without a rappel length or a claim that a doubled 30 m rope is more than enough, since the two cannot both be true and neither is backed.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "consistent with a single short rappel of roughly 50-60 feet to get past the steepest, most exposed section — a single 30m/60m rope is more than sufficient either doubled or as a single strand.",
+    "replace": "consistent with short rappels to get past the steepest, most exposed section."
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_torment_south_ridge",
+  "answer": "rule A: The gear line now asks for a 60 m rope and limits 50 m to the roped climbing, matching the other fields.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "50m rope sufficient",
+    "replace": "60 m rope; a 50 m works for the roped climbing but is not advised for the rappels"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_washington_olympic_winter_direct",
+  "answer": "rule A: The descent advice is two 60 m ropes; the single 60 m wording is removed and the claim that single-rope rappels will not reach is dropped.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "on the steep snow below the summit ridge on a single 60 m rope, with face-in downclimbing elsewhere;",
+    "replace": "on the steep snow below the summit ridge, with face-in downclimbing elsewhere;"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "is rappelled from trees or snow anchors on a single 60 m rope, and the rest of the descent is downclimbed or walked.",
+    "replace": "is rappelled from trees or snow anchors, and the rest of the descent is downclimbed or walked."
+   },
+   {
+    "field": "descent_text",
+    "find": "carry a 60 m rope for rappels down the steepest slopes,",
+    "replace": "carry two 60 m ropes for rappels down the steepest slopes,"
+   },
+   {
+    "field": "pro_tips",
+    "find": "Bring two full 60m ropes specifically for the descent - single-rope rappels will not reach down the snow slopes.",
+    "replace": "Bring two full 60 m ropes specifically for the descent."
+   }
+  ]
+ },
+ {
+  "id": "wa_needle_peak_south_route",
+  "answer": "rule B: The rope note still says some back off the notch with a single rappel, but no longer gives it a 30 m length that the 30 m rope could not cover.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "others back off it with a single rappel of about 30 m,",
+    "replace": "others back off it with a single rappel,"
+   }
+  ]
+ },
+ {
+  "id": "wa_phantom_peak_south_route",
+  "answer": "rule B: The header no longer shows 50 m, which stands alone against the 60 m in the text and has no backing.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ }
+]

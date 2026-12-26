@@ -1,0 +1,143 @@
+[
+ {
+  "id": "wa_east_ridge_6",
+  "answer": "A 30 m rope covers the short summit-step rappel, but one party doing multiple rappels found 30 m a bit short on the second; a 35 m was sufficient for another party using all the stations.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.thewildoutsiders.com/adventure-journal/mount-thomson",
+    "says": "My 35m glacier rope was sufficient for utilizing the multiple rappel stations",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/mount-thompson-east-ridge-1",
+    "says": "the 30m rope we brought fell a bit short",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-08-19.2760366253",
+    "says": "rappel was about 30', so a 100' rope would probably be sufficient",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/110554160/east-ridge",
+    "says": "You can rappel that section if you bring a rope (no length)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Owner may prefer changing 'Bring a 30-35 m rope' and 'A 30-35 m single rope ... reaches every station' to 35 m, which matches all accounts. The snippets' page attribution comes from search summaries (sites returned 403)."
+ },
+ {
+  "id": "wa_east_ridge_9",
+  "answer": "A single 60 m gets down the South Ridge with a short downclimb where it comes up about 15 ft short; one publisher's East Ridge page says two ropes are needed.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/south-ridge-5-4/156856",
+    "says": "three raps with a single 60M rope ... will just barely get you to Class 3",
+    "kind": "page"
+   },
+   {
+    "url": "http://www.thereisnosomeday.com/route_beta/washington_alpine/ingalls_peak/",
+    "says": "1-rope rappels with a 60m rope will leave you at least 15ft short",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/108202801/ingalls-peak-east-ridge",
+    "says": "You need doubles ropes to rappel the south side.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/107664796/ingalls-peak-south-ridge",
+    "says": "60m does not reach on rap – it is about 15' short",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Weight of evidence favours 'single 60 m works if you downclimb the last bit', which the rappels fields already say. Suggested owner fix: change 'Carry two ropes for the descent.' (descent_text) and gear '(doubles recommended for the descent)' to say a second rope is optional; itinerary's 70 m is consistent with that."
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "answer": "No source says whether one 60 m is enough or two are required to reverse the route. One party on double/twin 60 m ropes reports a full 30 m rappel from the summit anchor to the Eye Col, which one 60 m doubled would just match; the gully below is described as scrambling and rappelling with no lengths.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/104511-tr-crescent-creek-spires-southern-picket-range-east-twin-needle-north-buttress-59-d-2000%E2%80%99-07312022",
+    "says": "This was a full 30M rap that took them to Eye Col (search summary)",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://americanalpineclub.org/publications/aaj/east-twin-needle-north-buttress/",
+    "says": "We downclimbed and rapped to Eye Col",
+    "kind": "page"
+   },
+   {
+    "url": "https://onehikeaweek.com/2023/08/28/west-twin-needle/",
+    "says": "two 60-meter ropes we brought let us bypass many vertical slabs (Himmelhorn-West Twin exit)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The flat 'Two 60 m ropes are needed for the rappel descent' (descent_text), gear/what_to_bring 2x60 m and the Himmelhorn notch text appear to mix the two exits: two ropes are only evidenced for the notch exit. Owner could make the gear say the second rope is for that exit (rope_note already does)."
+ },
+ {
+  "id": "wa_easy_getaway",
+  "answer": "Disagreement: one publisher calls it a single-rope rappel (with a 70 m welcome), while another lists two 60 m ropes for a 60 m rappel.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/area/113436052/cutthroat-wall",
+    "says": "A single rope rap (over a chockstone tunnel, which is a potential snag on the rope pull)",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/cutthroat-wall",
+    "says": "two 60 m ropes needed; descent is a single 60 m rappel (search summary)",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/101016-tr-wa-pass-cutthroat-wall-easy-getaway-9162017/",
+    "says": "follow cairns to a slung tree rappel (no rope length)",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "The 70 m evidence is a Mountain Project photo title ('Bottom of the single rappel (I was glad to have... 70m'). No page found confirms 'a single 60 m can fall short' beyond that. The two-rope figure may be a longer straight rappel; owner should decide."
+ },
+ {
+  "id": "wa_eldorado_peak_eldorado_glacier_nw",
+  "answer": "The rappels are on the way in, from the notch down to the couloir side, not on the summit descent (East Ridge walk-off). A 60 m rope gets parties down; a 70 m may save a rappel.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.jeffreyjhebert.com/adventures/nw-ice-couloir-on-eldorado-peak",
+    "says": "did a single rap with our 60m line to reach steep snow below",
+    "kind": "page"
+   },
+   {
+    "url": "https://engineeredforadventure.com/eldorado-peak-nw-couloir/",
+    "says": "clearable with 40m but you will have to downclimb a bit. A full 60m",
+    "kind": "page"
+   },
+   {
+    "url": "https://alpinedave.com/eldorado/nwcouloir/nwcouloir.htm",
+    "says": "two 30m rappels down snow and rock to reach the glacier",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2019/11/06/eldorado-peak-nw-ice-couloir-wi3/",
+    "says": "70 m rope will make the raps in 2 rappels, while a 60m rope might take 3",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "70m rope for full-length rappels on descent (a 60m works but needs an extra rappel)",
+    "replace": "60 m rope for the rappels on the way in to the couloir (a 70 m may save a rappel)"
+   }
+  ],
+  "note": "Rappel count varies by party (one to three). The approach field does not mention the notch rappel at all."
+ }
+]

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "ab_whiteman_falls_drainage_ice_mixed_whiteman_falls",
+  "verdict": "consistent"
+ },
+ {
+  "id": "az_bloody_mary_extension",
+  "verdict": "consistent"
+ },
+ {
+  "id": "az_crescent_crack_left_variation",
+  "verdict": "consistent"
+ },
+ {
+  "id": "az_moby_dick",
+  "verdict": "consistent"
+ },
+ {
+  "id": "ca_metal_pecker",
+  "verdict": "consistent"
+ },
+ {
+  "id": "co_green_dihedral",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "A single 50 m rope is enough (reaches 25 m doubled)"
+   },
+   {
+    "field": "longest_rappel_m",
+    "says": "Longest rappel is 27 m"
+   }
+  ],
+  "question": "Is the longest rappel on Green Dihedral within 25 m (single 50 m rope works), or does it need a longer rope?"
+ },
+ {
+  "id": "co_kidnapper_van",
+  "verdict": "consistent"
+ },
+ {
+  "id": "co_north_chimney",
+  "verdict": "consistent"
+ },
+ {
+  "id": "co_roger_s_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "nv_cat_in_the_hat",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "4 rappels on a single 70 m; a single 60 m works with some downclimbing"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "Long rappels are about 130-150 ft (more than a doubled 70 m reaches) and can optionally be split"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "Not known whether a single 60 m reaches the ground from the intermediate anchor on the last rappel"
+   }
+  ],
+  "question": "Can every rappel on Cat in the Hat be done on a single 70 m rope (must the 130-150 ft lengths be split), and does a single 60 m actually work?"
+ },
+ {
+  "id": "ut_cactus_flower",
+  "verdict": "consistent"
+ },
+ {
+  "id": "ut_kor_ingalls_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "ut_lonely_vigil",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "Northeast-side rappels work on a single 70 m rope; the long one uses nearly all of it (max 35 m)"
+   },
+   {
+    "field": "longest_rappel_m",
+    "says": "Longest rappel is 46 m"
+   }
+  ],
+  "question": "How long is the long northeast-side rappel on Lonely Vigil: does a single 70 m rope reach, or does the 46 m figure mean two ropes (or belong to the two-rope route rappel)?"
+ },
+ {
+  "id": "wa_accidental_discharge_east_face",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type",
+    "says": "double 60 m x 9 mm"
+   },
+   {
+    "field": "rappels",
+    "says": "Rappels on a single 70 m rope"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "A single 60 m does not reach the first rappel; a single 70 m does"
+   }
+  ],
+  "question": "Is the descent for Accidental Discharge done on a single 70 m rope, or on double 60 m ropes?"
+ },
+ {
+  "id": "wa_andersons_thumb_standard",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rope_note",
+    "says": "30 m is a conservative inference, not a confirmed figure; verify rappel length before relying on a short rope"
+   },
+   {
+    "field": "rappels / rappel_detail / descent_text",
+    "says": "A 30 m rope single-strand (or 60 m doubled) flatly reaches the col"
+   }
+  ],
+  "question": "How long is the summit rappel on Anderson's Thumb, and does a 30 m rope single-strand reach the col?"
+ },
+ {
+  "id": "wa_argonaut_peak_northeast_couloir",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels",
+    "says": "3 single-rope rappels, sometimes 4, down to the snow"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "Some drops are longer than a single 60 m covers; a one-rope party may need undocumented extra stations"
+   },
+   {
+    "field": "gear / what_to_bring",
+    "says": "Two 50 m ropes for the rappels"
+   }
+  ],
+  "question": "Can the Argonaut Northeast Couloir descent be done with single-rope rappels, or are two ropes needed?"
+ },
+ {
+  "id": "wa_austera_peak_southwest_ridge",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_cathedral_rock_northeast_ridge_2003_variation",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_chianti_spire_east_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_chianti_spire_lichen_bouquet",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_chockstone_route",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_classic_route_2",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_complete_south_buttress",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_concerto_in_c_for_drill_and_hammer",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_crooked_thumb_peak_south_route",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_type",
+    "says": "single dynamic"
+   },
+   {
+    "field": "rope_note",
+    "says": "Two thin ropes (30 m + 40 m) joined; a single 60 m doubled substitutes"
+   },
+   {
+    "field": "rappels / rappel_count_note / descent_text",
+    "says": "The horn rappels are longer than one 60 m reaches; no single-rope descent documented"
+   }
+  ],
+  "question": "Can a single 60 m rope do the north-ridge horn rappels on Crooked Thumb's South Route, or are two ropes needed?"
+ },
+ {
+  "id": "wa_e_se_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_early_winter_couloir",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_detail",
+    "says": "A single 60 m is sufficient for the whole descent"
+   },
+   {
+    "field": "rappel_count_note",
+    "says": "A 60 m only just works; reach down to clip in at the third station"
+   }
+  ],
+  "question": "Does a single 60 m comfortably reach every rappel on the West Couloir descent, or only just?"
+ },
+ {
+  "id": "wa_east_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_east_ridge_6",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_east_ridge_9",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent_text",
+    "says": "1-3 short rappels on a single 60 m reversing the route"
+   },
+   {
+    "field": "gear",
+    "says": "2 x 60 m ropes for rappelling the descent gully"
+   },
+   {
+    "field": "detailed_rack / what_to_bring / descent_text",
+    "says": "Two 60 m ropes (needed for the rappel descent)"
+   }
+  ],
+  "question": "Does the standard descent reversing the route to Eye Col need only one 60 m rope, with two needed only for the Himmelhorn-West Twin Needle notch exit?"
+ },
+ {
+  "id": "wa_easy_getaway",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_flycatcher_buttress",
+  "verdict": "hedge",
+  "claims": [
+   {
+    "field": "rappel_count_note",
+    "says": "Every station is reached on a single 60 m rope"
+   },
+   {
+    "field": "rappel_detail",
+    "says": "Third bolted rappel: a 60 m reaches but only just; reach down to clip in"
+   }
+  ],
+  "question": "Does a single 60 m comfortably reach every station on the Chockstone rappel line, or is one only just in reach?"
+ },
+ {
+  "id": "wa_flying_frog_2",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_garfield_mountain_leaning_spire_west_route",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rappels / descent / descent_text",
+    "says": "A single 70 m rope handles the descent (60 m probably)"
+   },
+   {
+    "field": "descent_text",
+    "says": "On the South Route section the slab's rappel stations are spaced farther apart than one rope reaches"
+   }
+  ],
+  "question": "On the Leaning Spire descent, can the South Route slab be managed with one 70 m rope, or does it need two ropes or downclimbing?"
+ },
+ {
+  "id": "wa_gato_negro",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_goode_mountain_megalodon_ridge",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_goode_mountain_northeast_face",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_goode_mountain_southwest_couloir",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_horseshoe_peak_scramble",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_hourglass_gully_winter",
+  "verdict": "contradiction",
+  "claims": [
+   {
+    "field": "rope_length_m / rope_type",
+    "says": "30 m single"
+   },
+   {
+    "field": "rappels / rappel_count_note / gear / descent",
+    "says": "Rappels of about 30 m need one 60 m rope or two 30 m ropes"
+   },
+   {
+    "field": "descent_text",
+    "says": "A 30 m rope works only if you downclimb where it runs out"
+   }
+  ],
+  "question": "What rope should the Hourglass Gully header give: one 60 m (or two 30 m), or is a single 30 m adequate?"
+ },
+ {
+  "id": "wa_idiot_s_delight",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_junior_s_farm",
+  "verdict": "consistent"
+ },
+ {
+  "id": "wa_labor_pains",
+  "verdict": "consistent"
+ }
+]

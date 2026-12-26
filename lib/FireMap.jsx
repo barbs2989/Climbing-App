@@ -1,3 +1,4 @@
+import { FONT_DISPLAY } from "./fonts.js";
 // The Fire map — a full-screen view of active wildfires, mapped fire perimeters,
 // and NWS fire-weather warnings, from the federal sources in lib/fire.js.
 //
@@ -468,7 +469,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
         <ActionIcon name="fire" size={19} color={C.red} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.2 }}>Fire map</div>
+          <div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase", fontSize:20, fontWeight:600, lineHeight: 1.2 }}>Fire map</div>
           <div style={{ fontSize: 11, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>
             Active wildfires, smoke &amp; fire weather
           </div>

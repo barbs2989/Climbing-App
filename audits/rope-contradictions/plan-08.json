@@ -1,0 +1,102 @@
+[
+ {
+  "id": "wa_southwest_buttress",
+  "name": "Southwest Buttress",
+  "area_id": "wa_dorado_needle",
+  "answer": "The ring anchor rappel off the boulder north of the summit is a double-rope rappel, so it needs two ropes to do in one. The single rope rappel is the one from the head of the approach gully.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60m rope for a double-rope rappel off the summit",
+    "replace": "60 m rope for the gully rappel (the boulder rappel off the summit needs two ropes)"
+   }
+  ]
+ },
+ {
+  "id": "wa_the_scoop_2",
+  "name": "The Scoop",
+  "area_id": "wa_colchuck_balanced_rock",
+  "answer": "Both are true for different descents. The usual way down from the summit is one short rappel east off a slung horn on a single rope, then a walk-off around the peak. Rappelling the route itself takes two 60 m ropes on natural anchors.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Rappel with two 60m ropes using natural tree/horn anchors to avoid loose terrain;",
+    "replace": "Rappelling the route instead of walking off takes two 60 m ropes on natural tree/horn anchors and avoids loose terrain;"
+   },
+   {
+    "field": "itinerary",
+    "find": "Two 60m ropes on tree/horn anchors to avoid loose rock.",
+    "replace": "Rappelling the route instead takes two 60 m ropes on tree/horn anchors and avoids loose rock."
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Single-rope rappel from a slung horn",
+    "replace": "Single-rope rappel from a slung horn on the summit walk-off"
+   }
+  ]
+ },
+ {
+  "id": "wa_the_tooth_fairy",
+  "name": "The Tooth Fairy",
+  "area_id": "wa_summer_fall_rock_2",
+  "answer": "All six rappels down the route from the top of pitch 6 can be done on one 60 m rope. Three double-rope rappels are only an option for a party with two ropes.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "Bring a 60m rope specifically for the final double-rope rappel off P6.",
+    "replace": "Bring a 60 m rope for the six single-rope rappels down the route from the top of P6."
+   }
+  ]
+ },
+ {
+  "id": "wa_the_tooth_south_face",
+  "name": "South Face (Standard)",
+  "area_id": "wa_the_tooth_climbs",
+  "answer": "One 60 m rope is enough for the South Face descent in four rappels. On one rappel, to the tree at the top of pitch 2, the doubled rope comes up slightly short, leaving a short downscramble.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "itinerary",
+    "find": "Descend via four double-rope rappels back to the pass and hike out the same way.",
+    "replace": "Descend via four rappels on a single 60 m rope back to the pass and hike out the same way."
+   },
+   {
+    "field": "itinerary",
+    "find": "Four double-rope rappels from fixed anchors back to Pineapple Pass.",
+    "replace": "Four single-rope rappels from fixed anchors back to Pineapple Pass."
+   }
+  ]
+ },
+ {
+  "id": "wa_the_west_face",
+  "name": "The West Face",
+  "area_id": "wa_north_early_winters_spire",
+  "answer": "A 60 m rope only just reaches on the bolted West Face rappels, so there is no margin; a 70 m rope is the better choice.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "60m rope adequate, 70m more comfortable",
+    "replace": "a 60 m rope only just reaches, so a 70 m is better"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "The line is rigged for a single 70 m rope;",
+    "replace": "The line is best done with a single 70 m rope;"
+   },
+   {
+    "field": "rope_note",
+    "find": "Published descriptions do not state rope length explicitly;",
+    "replace": "A 70 m rope is best for the bolted rappel line, where a 60 m only just reaches;"
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Rappelling bolted stations with a 60 m rope",
+    "replace": "Rappelling bolted stations, ideally with a 70 m rope"
+   }
+  ]
+ }
+]

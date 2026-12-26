@@ -65,7 +65,7 @@ export default function SavedPlaceAdd({ C, kind, savedIds, onSave }: SavedPlaceA
     if (peak && at.areaType !== "peak") return at.name + " isn’t a peak. Pick a peak inside it to save.";
     const had = isSaved(at.id);
     return <>
-      <button type="button" disabled={had} onClick={() => onSave(at.id)} style={{ width: "100%", minHeight: 44, padding: "12px", borderRadius: 8, border: "1px solid " + (had ? C.greenDim : C.blueDim), background: had ? C.greenBg : C.blueBg, color: had ? C.green : C.onSolid, fontSize: 13, fontWeight: 700, cursor: had ? "default" : "pointer", overflowWrap: "anywhere" }}>{had ? "✓ " + at.name + " is saved" : "+ Save " + at.name}</button>
+      <button type="button" disabled={had} onClick={() => onSave(at.id)} style={{ width: "100%", minHeight: 44, padding: "12px", borderRadius: 8, border: "1px solid " + (had ? C.greenDim : C.border), background: had ? C.greenBg : "transparent", color: had ? C.green : C.text, fontSize: 13, fontWeight: 700, cursor: had ? "default" : "pointer", overflowWrap: "anywhere" }}>{had ? "✓ " + at.name + " is saved" : "+ Save " + at.name}</button>
       {!peak && at.areaType === "peak" ? <div style={{ marginTop: 8 }}>{at.name + " is a peak, so it goes under Saved peaks."}</div> : null}
     </>;
   };

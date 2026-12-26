@@ -1,0 +1,110 @@
+[
+ {
+  "id": "wa_three_fingers_r1",
+  "answer": "Not settled: no page states a 30 m rope reaches the North Peak rappels, and the single 60 m figure could not be confirmed either. The one published rope advice found (a club climb listing, snippet only) asks for at least two 60 m ropes, possibly three, with hand lines and one double-rope rappel.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://mazamas.org/activity/350/",
+    "says": "at least 3 hand lines, one double rope rappel; carry at least two 60-meter ropes",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://trailcatjim.com/three-fingers-north-peak-via-west-couloir-south-face/",
+    "says": "Class 5.1 combined with considerable exposure warrants a rope (no length, no rappels)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: rope_length_m — the header value 30 with rope_type \"optional glacier rope\" has no published backing and stands alone against rappels \"2-3 rappels on a single 60 m rope through the chimney-and-ramp section to easier ground\". The club advice (two or three 60 m ropes, for a group) also does not match the stored single-rope wording. The club page itself returned 403, so it was read only as a search snippet."
+ },
+ {
+  "id": "wa_tooth_and_claw",
+  "answer": "Two 60 m ropes can get a party down, but not straight from the top anchor: that rappel needs two 70 m ropes to reach the anchor above pitch 5. With 60 m ropes, split it at an old nut-and-sling anchor about halfway up pitch 6, or turn around just above pitch 5.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/112067014/tooth-and-claw",
+    "says": "Doubled 60m ropes do not reach; stop at nut and sling anchor halfway up P6",
+    "kind": "page"
+   },
+   {
+    "url": "https://stg.openbeta.io/climb/477e80c6-881e-56af-baff-2d382db1df6b/tooth-and-claw",
+    "says": "If stopping above the crux P5 possible to get away with two 60m lines (same publisher)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "Carry a 70 m rope — standard 60 m ropes will leave you short both on route and on the rappel descent.",
+    "replace": "A 70 m rope and 70 m tagline are best — two 60 m ropes do not reach from the top rappel anchor to the anchor above pitch 5, so that rappel has to be split at an old nut-and-sling anchor about halfway up pitch 6."
+   },
+   {
+    "field": "descent_text",
+    "find": "two 60 m ropes work if you stop the rappels above pitch 5.",
+    "replace": "two 60 m ropes work if you split the top rappel at an old nut-and-sling anchor about halfway up pitch 6, or turn around just above pitch 5."
+   }
+  ],
+  "note": "Old nuts in the halfway-pitch-6 anchor should be checked before use. The claim that 60 m ropes come up short on the climbing itself was not found anywhere."
+ },
+ {
+  "id": "wa_vanishing_point",
+  "answer": "A 70 m single rope is what makes reversing the approach (turning around) safe. A 60 m rope is described as fine for the climbing itself, but no page says it reverses the approach.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://nathanhadley.com/stories/vanishing-point-2-0-a-classic-route-modernized/?category=climbing",
+    "says": "Just turning around with a single 70m is safe",
+    "kind": "page"
+   },
+   {
+    "url": "http://blakeclimbs.blogspot.com/2012/09/mt-baring-vanishing-point.html",
+    "says": "A 60m rope is fine (for the route, written before the new approach anchors)",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/119221018/dolomite-tower",
+    "says": "approach rap anchors spaced 30 to 35 m",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60-meter single rope",
+    "replace": "70-meter single rope to be able to reverse the approach (a 60 m is enough for the climbing itself)"
+   },
+   {
+    "field": "rope_length_m",
+    "value": 70
+   }
+  ],
+  "note": "The rope_length_m edit is optional: 70 is stated by the source for the approach reversal."
+ },
+ {
+  "id": "wa_waterfall_buttress",
+  "answer": "Rappel the route with two 60 m ropes. Nothing found shows that a single 60 m reaches the stations.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/113865042/waterfall-buttress",
+    "says": "Rappel the route with 2 x 60 m ropes",
+    "kind": "page"
+   },
+   {
+    "url": "https://open-tacos-bvohlxdg5-openbeta-dev.vercel.app/climb/972716da-f211-5266-a5b1-17d8e18473e8/waterfall-buttress",
+    "says": "same text (same publisher)",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "Descend by rappelling the route on a single 60 m rope where each station is within reach.",
+    "replace": "Descend by rappelling the route with two 60 m ropes."
+   }
+  ],
+  "note": "OUTLIER: descent_text — \"Descend by rappelling the route on a single 60 m rope where each station is within reach.\" has no published backing. rappels / rappel_count_note were left alone: no source says a single 60 m fails, only that two are used, so the house sentence was not forced in."
+ }
+]

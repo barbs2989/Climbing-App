@@ -67,7 +67,7 @@ function AreaFinder({ listed, onPick, chain, setChain }) {
   const kq = useAreaChildren(cur ? cur.id : null, { enabled: USE_DB });
   const kids = (Array.isArray(kq.data) ? kq.data : []).filter((a) => a && a.id && a.name);
   const crumb = { background: "none", border: "none", padding: "8px 2px", minHeight: 32, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left", overflowWrap: "anywhere" };
-  const listBtn = (a, parent, wide) => { const on = listed.has(a.id); return <button type="button" onClick={() => onPick(a, parent)} aria-label={(on ? "Edit your listing at " : "List me at ") + a.name} style={{ flexShrink: 0, minHeight: wide ? 44 : 40, width: wide ? "100%" : undefined, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (on ? C.green : C.blueDim), background: on ? C.surface : C.blueBg, color: on ? C.green : C.onSolid, fontSize: 13, fontWeight: 800, cursor: "pointer", overflowWrap: "anywhere" }}>{wide ? (on ? "Listed at " + a.name + " ✓ — edit" : "List me at " + a.name) : (on ? "Listed ✓" : "+ List")}</button>; };
+  const listBtn = (a, parent, wide) => { const on = listed.has(a.id); return <button type="button" onClick={() => onPick(a, parent)} aria-label={(on ? "Edit your listing at " : "List me at ") + a.name} style={{ flexShrink: 0, minHeight: wide ? 44 : 40, width: wide ? "100%" : undefined, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (on ? C.green : C.border), background: on ? C.surface : "transparent", color: on ? C.green : C.text, fontSize: 13, fontWeight: 800, cursor: "pointer", overflowWrap: "anywhere" }}>{wide ? (on ? "Listed at " + a.name + " ✓ — edit" : "List me at " + a.name) : (on ? "Listed ✓" : "+ List")}</button>; };
   return <div ref={topRef} style={{ marginBottom: 16, scrollMarginTop: 70 }}>
     <SL>Browse areas</SL>
     {cur ? <div role="group" aria-label="Where you are in the areas" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4, marginBottom: 8 }}>
@@ -128,7 +128,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
     return out;
   }, [cardsQ.data, suggestFrom, listed]);
   const [suggestOpen, setSuggestOpen] = useState(false);
-  const pill = (on, disabled) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: disabled ? C.textMuted : on ? "#fff" : C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.55 : 1 });
+  const pill = (on, disabled) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: disabled ? C.textMuted : on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.55 : 1 });
   const field = { width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 16 };
   const card = { background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
   /* SWIPE LEFT TO REMOVE a listing on a phone (owner note 2026-11-26), as Notifications do; the ✕ stays on the website (phoneX). */
