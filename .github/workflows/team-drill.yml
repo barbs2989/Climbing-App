@@ -1,0 +1,33 @@
+name: Agent team drill
+
+# The check of the agent team's fire drill (docs/codebase/system-map.md, "The fire drill"). It tests one small
+# function nothing in the app uses. A fault planted in that function turns this red on main, which is how the team
+# is shown to notice, fix, review, merge and confirm a fault from end to end. It does not run on pull requests:
+# a planted fault must reach main, and a pull request that plants one must not be stopped by its own drill.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/drill/**"
+      - "scripts/system-drill.mjs"
+  workflow_dispatch:
+
+concurrency:
+  group: team-drill
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Does the drill's function still give the right answers?
+        run: node scripts/system-drill.mjs

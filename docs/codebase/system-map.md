@@ -163,6 +163,16 @@ launchctl unload ~/Library/LaunchAgents/com.climbmatch.system-watch.plist   # st
 cd ~/dev/climbmatch-system-watch && node scripts/system-watch.mjs status    # where things stand
 ```
 
+### The fire drill
+
+To show the whole loop works without waiting for something real to break: `scripts/drill/team-drill-target.mjs`
+is one small function nothing in the app uses, `scripts/system-drill.mjs` tests it, and the workflow *Agent team
+drill* (`team-drill.yml`) runs that test on main (on a change to the drill, or by hand; never on a pull request).
+To hold a drill, plant a fault in the function through an ordinary pull request and merge it. The check goes red on
+main; the manager opens a problem for it like any other red check; the Release agent has to find and fix it, the
+Reviewer has to read the fix, and because the function is ordinary code in a place that is not owner-only, the
+manager merges it by itself and confirms the check is green again. Nothing in the manager knows the drill exists.
+
 ### What it cannot see
 
 - A screen that renders wrong without throwing. The browser guards and the walks cover that, and a red walk on
