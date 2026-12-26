@@ -124,10 +124,10 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
         {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:13,color:C.textSub,marginBottom:12}}>{active.label}</div>:null}
         {(active&&active.mine&&onEditLine)?<div style={{display:"flex",gap:8,marginBottom:8}}>
-          <button onClick={function(){onEditLine(photo,active);}} style={{...BTN,flex:2,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Edit your line</button>
+          <button onClick={function(){onEditLine(photo,active);}} style={{...BTN,flex:2,border:"1px solid "+C.border,background:"transparent",color:C.text}}>Edit your line</button>
           {onDeleteLine?<button onClick={function(){del(function(){return onDeleteLine(photo,active);});}} disabled={delBusy} style={{...BTN,flex:1,border:"1px solid "+C.red+"66",background:C.surface,color:C.red}}>{delBusy?"Deleting…":"Delete line"}</button>:null}
         </div>:null}
-        {(active&&active.mine&&onEditLine)?null:<button onClick={function(){onDraw(photo);}} style={{...BTN,width:"100%",border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>{photo.lines.length?"Draw your own line":"Draw this route's line"}</button>}
+        {(active&&active.mine&&onEditLine)?null:<button onClick={function(){onDraw(photo);}} style={{...BTN,width:"100%",border:"1px solid "+C.border,background:"transparent",color:C.text}}>{photo.lines.length?"Draw your own line":"Draw this route's line"}</button>}
         {onDeletePhoto?(photo.othersDrew
           ?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:12}}>Other climbers have drawn their lines on this photo, so it stays up for them.</div>
           :<button onClick={function(){del(function(){return onDeletePhoto(photo);});}} disabled={delBusy} style={{background:"none",border:"none",padding:"12px 0 0",color:C.red,fontSize:13,fontWeight:700,cursor:delBusy?"default":"pointer"}}>{delBusy?"Deleting…":"Delete this photo"}</button>):null}
