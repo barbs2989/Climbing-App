@@ -44696,3 +44696,43 @@ bare grade/length/pitch label) -- same category as the Garfield Mountain North R
 Mountain boilerplate rows from batches 671-674.
 
 Next batch continues id-ascending from `wa_himmelhorn_wild_hair_crack`.
+
+## Batch 677 (2026-12-26) — Honeymoon Route, Hoodoo Peak (2 routes), Horseshoe Peak, Hourglass Gully, House Buttress
+
+Checked: `wa_honeymoon_route`, `wa_hoodoo_peak_sawtooth_raven_ridge_traverse`,
+`wa_hoodoo_peak_sawtooth_scramble`, `wa_horseshoe_peak_scramble`, `wa_hourglass_gully_winter`,
+`wa_house_buttress`.
+
+0 fixed, 0 flagged, 6 clean (2 with an unconfirmed-but-not-contradicted detail, noted below):
+
+- **wa_honeymoon_route** (Mount Deception) — confirmed. Approach figures (Upper Dungeness
+  Trailhead ~2,500 ft, ~7 mi/2,500 ft gain to Royal Lake, Upper Royal Basin ~5,600 ft) and the
+  pillow-basalt rockfall hazard match independent trip-report descriptions of the Royal Basin
+  approach. The stored `fa` ("1965 Arnie & Diane Bloomer") could not be confirmed or contradicted
+  by any source found — left as unverified, not fixed.
+- **wa_hoodoo_peak_sawtooth_raven_ridge_traverse** and **wa_hoodoo_peak_sawtooth_scramble** —
+  confirmed. Hoodoo Peak's 8,475 ft summit (stored in the traverse route's waypoints) matches
+  Wikipedia exactly; both routes' Libby Creek Trail #415 approach via the Lake Chelan-Sawtooth
+  Wilderness matches the Forest Service's own wilderness page. Not fixed.
+- **wa_horseshoe_peak_scramble** — confirmed. Stored summit elevation (8,481 ft, in waypoints)
+  matches TopoZone exactly and is within ListsOfJohn's LiDAR figure (8,491 ft); Cascade Pass
+  trailhead/pass elevations (3,660 ft trailhead, 5,400 ft pass) are consistent with Wikipedia's
+  Cascade Pass figure (5,392 ft). Not fixed.
+- **wa_hourglass_gully_winter** (Mount Index, Main Peak) — confirmed. Stored summit elevation
+  (~5,991 ft, in the approach text) matches Wikipedia exactly. The stored `fa` ("Jim Pritchard,
+  Stan Jensen & Cecil Bailey, 1963") could not be confirmed or contradicted — a Cascade Climbers
+  forum post mentions an unrelated 1963 winter ascent on the mountain but names no climbers and
+  doesn't tie it to this gully. Left as unverified, not fixed.
+- **wa_house_buttress** (Poster Peak) — confirmed. Stored grade (5.9) and `fa` ("Steve House, free
+  solo, ~45 minutes, summer 2003") both match the American Alpine Institute's own route-profile
+  body text and a separate AAI blog listing that gives the grade as "III 5.9" — the AAI page's own
+  *title* ("5.7 III") is an inconsistency on AAI's part, already surfaced and left unchanged in
+  this repo's PR #3245 ("House Buttress is 5.9 in the row and 5.7 in the AAI profile"); re-checked
+  independently this run, same conclusion. Row is correct, not fixed.
+
+No confirmed errors this batch. Two facts (the Honeymoon Route and Hourglass Gully first-ascent
+attributions) are unconfirmed but not contradicted, so left as-is per the audit's
+do-not-guess rule.
+
+Next batch continues id-ascending from `wa_house_buttress`, starting with the 5-route Hozomeen
+Mountain cluster.
