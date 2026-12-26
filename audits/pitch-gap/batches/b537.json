@@ -1,0 +1,629 @@
+{
+ "tx_harder_than_it_looks": {
+  "area": "tx_devil_s_slide",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105860240"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105860240": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_harder_than_it_looks.txt"
+   },
+   "changed": "No per-pitch text; only the two-rope rappel line.",
+   "unsure": "The text says to rappel with a pair of ropes but does not say whether an intermediate station would allow one rope."
+  }
+ },
+ "ut_cracked_egg": {
+  "area": "ut_egg_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Slab with good knobs, protected by two bolts, leads to a crack that steepens under a flake. Layback the overhanging finger to hand crack to the belay. Start from a gear belay left of an overhang.",
+    "grade": "5.11c",
+    "lengthM": 25,
+    "anchor": "3 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Trend up and left onto a steep, well protected slab and follow the bolts to the belay on the summit of The Egg.",
+    "grade": "5.12a",
+    "lengthM": 20,
+    "bolts": 6,
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel the route.",
+   "descent_text": "Get down by rappelling the line of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106463899"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106463899": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_cracked_egg.txt"
+   },
+   "changed": "Both pitches and the descent lines.",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch 2 is given 5.12a while the stored route grade is 5.11c C0."
+  }
+ },
+ "ut_dunce_rock_mudgumbis": {
+  "area": "ut_dunce_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Pull a roof on small cams or angles into a mud crack that leans right. Nail up and rightward on a large expanding flake, then use beaks and a hook to move right onto the east ridge where the crack dies, and belay on the roomy ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse rightward across the north face to reach a ladder of drilled angles that goes to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106912249"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106912249": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_dunce_rock_mudgumbis.txt"
+   },
+   "changed": "Both pitches; per-pitch grades not given; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_extremopile_squid_pro_quo": {
+  "area": "ut_extremopile",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Enter the chimney, which starts easy and steepens, then follow a dihedral that faces right to an awkward mantel. A large block once used for the mantel is gone. Belay above.",
+    "grade": "5.11a"
+   },
+   {
+    "pitch": "2",
+    "notes": "Take the easy wide crack up to a bulging rock band, then work right at an angle to top out just left of the prominent diving board feature.",
+    "grade": "5.9"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202658829"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202658829": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_extremopile_squid_pro_quo.txt"
+   },
+   "changed": "Both pitches; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_factory_butte_shale_shakedown": {
+  "area": "ut_factory_butte",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A chimney through the first sandstone layer, reached by fourth class shale bands, ending on a talus slope.",
+    "grade": "5.6"
+   },
+   {
+    "pitch": "2",
+    "notes": "After more talus, skipping a couple of loose easier options, climb an offwidth with heel-toe jams and hand and fist stacks to the next talus bench.",
+    "grade": "5.9",
+    "lengthM": 15
+   },
+   {
+    "pitch": "3",
+    "notes": "A finger and hand crack in a right-facing feature gains the caprock. An easier walk-up avoids this lead.",
+    "grade": "5.8",
+    "lengthM": 9
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200299668"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200299668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_factory_butte_shale_shakedown.txt"
+   },
+   "changed": "Three technical leads in the order described; one 35 m rappel line; no rappel table. Review: removed descent lines; 35 m rappel versus 35 m rope is unclear, so one rope's reach is not established.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored count is 2; the text describes a chimney, an offwidth and an optional final crack.",
+   "unsure": "The last crack is optional, and the 35 m rappel may refer to rope length; a full 35 m drop would need a 70 m rope."
+  }
+ },
+ "ut_finvarra_the_fairy_path": {
+  "area": "ut_finvarra",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow plain crack systems with a few blank stretches. Where they end, move left to the belay.",
+    "grade": "A2",
+    "lengthM": 20,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "A short, easy wide crack gains the summit; take care with the large hanging block to the right. Anchor on top with a steel spike, a Spectre and a sling on a little knob across the fin."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Lower from the summit to the 2-bolt belay, then make one single-rope rappel to the ground.",
+   "descent_text": "Lower gently off the summit to the 2-bolt belay, then rappel to the ground on a single rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125288586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125288586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_finvarra_the_fairy_path.txt"
+   },
+   "changed": "Both pitches and the descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_monument_rock_the_pierced_nipple": {
+  "area": "ut_monument_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Aid the bolted line on the south face to where the angle eases, ending on a ledge that holds a register. The bolts are a motley mix."
+   },
+   {
+    "pitch": "2",
+    "notes": "Grovel from the ledge up to the summit tower, where old quarter inch bolts were found."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105855595"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105855595": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_monument_rock_the_pierced_nipple.txt"
+   },
+   "changed": "Both pitches and the rappel line; grades omitted (free grade is hedged); no table as drop lengths are not given. Review: removed descent lines; drop lengths not given, one rope's reach unclear.",
+   "pitch_count_found": 2,
+   "unsure": "Rappel drop lengths are not stated."
+  }
+ },
+ "ut_northern_frights_under_a_blood_red_sky": {
+  "area": "ut_northern_frights",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the face and blocky crack to a ledge about 20 feet up and traverse easily left to the arete. Tricky moves reach another ledge on the north side below a roof; belay at its left end.",
+    "grade": "5.10-"
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the obvious crack system to the top.",
+    "grade": "5.11"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202964040"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202964040": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_northern_frights_under_a_blood_red_sky.txt"
+   },
+   "changed": "Both pitches; two-rope descent sentence only.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_procrastinator_wall_northern_corn": {
+  "area": "ut_procrastinator_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the bolts to a chain anchor on the ledge.",
+    "anchor": "chains"
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on up from the ledge to finish in a good crack. The two pitches can be linked into one long lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124252167"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124252167": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_procrastinator_wall_northern_corn.txt"
+   },
+   "changed": "Both pitches and the rappel lines. Review: removed descent lines; no rope or drop length in the text.",
+   "pitch_count_found": 2,
+   "unsure": "The text does not say what rope the rappel needs."
+  }
+ },
+ "ut_right_fork_indian_canyon_ice_birdshit_cicle": {
+  "area": "ut_right_fork_of_indian_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on cauliflowered ice, usually easiest on the left. From the flatter bench, trend up and right to the steep pillared section, then roll over its top to a short curtain that ends the pitch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk up the drainage past a short ramp to a 15 foot curtain, followed closely by a steep 45 foot finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120034686"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120034686": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_right_fork_indian_canyon_ice_birdshit_cicle.txt"
+   },
+   "changed": "Both pitches; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_right_fork_indian_canyon_ice_the_ic_steps": {
+  "area": "ut_right_fork_of_indian_canyon",
+  "set": {
+   "rappels": "Rappel from trees."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127061333"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127061333": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_right_fork_indian_canyon_ice_the_ic_steps.txt"
+   },
+   "changed": "No per-pitch text; rappel line only."
+  }
+ },
+ "ut_santaquin_canyon_ice_holy_ghost": {
+  "area": "ut_santaquin_canyon_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in a shallow groove facing right, angle up and rightward, then cut left through a roof. The lower part is easier and the hard moves come at the end. There are roughly 16 bolts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on immediately right of the Angel of Fear line to gain the ice."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118264617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118264617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_santaquin_canyon_ice_holy_ghost.txt"
+   },
+   "changed": "Both pitches; pitch grade omitted.",
+   "pitch_count_found": 2,
+   "unsure": "The text writes M8++ for pitch 1 against a stored M8+, so no pitch grade is entered."
+  }
+ },
+ "ut_solstice_tower_jersey_girl": {
+  "area": "ut_solstice_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short lower wall gives access to a steep corner taking #1 Camalots. Continue past a roof and belay on natural gear below a little pod.",
+    "grade": "C1",
+    "lengthM": 30
+   },
+   {
+    "pitch": "2",
+    "notes": "Thin cams lead to a very thin corner arching left. The corner feeds an overhanging splitter that bends left, then right, to the top.",
+    "grade": "C1+"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106719020"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106719020": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_solstice_tower_jersey_girl.txt"
+   },
+   "changed": "Both pitches; two-rope descent sentence only. Review: cut first-ascent gear history.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_sticky_geranium": {
+  "area": "ut_millie_tower_12_crag_aka_killer",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy scrambling to a steeper step, then more scrambling up to a ledge and belay.",
+    "grade": "5.4",
+    "lengthM": 15,
+    "bolts": 2,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "A longer stretch of slab to the upper belay, with 3 or 4 bolts.",
+    "grade": "5.5",
+    "lengthM": 20,
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Either rappel the route or scramble down to the foot of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119193203"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119193203": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_sticky_geranium.txt"
+   },
+   "changed": "Both pitches and descent_text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_the_leaning_tower_of_hanksville_pisa_cake": {
+  "area": "ut_the_leaning_tower_of_hanksville",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb an overhanging crack in poor rock for some 30 feet until the wall turns vertical and a better crack appears. Go up it about 20 feet, angle left into a second crack and follow thinner cracks to the anchor. Belaying here is optional.",
+    "grade": "A3-",
+    "lengthM": 27,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Aid up to a flake facing right, climb it, then step left to finish on soft pale rock. The summit is soft; an anchor can be rigged from long webbing around an edge on the north side plus a metal spike near the topout.",
+    "grade": "A2",
+    "lengthM": 9
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123978028"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123978028": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_leaning_tower_of_hanksville_pisa_cake.txt"
+   },
+   "changed": "Both pitches; summit rappel is over 35 m, so only the fixed sentence.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_the_oddity_vicarious_veins": {
+  "area": "ut_the_oddity",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow broken cracks for about 60 feet, then shift left to a crack that reaches a ledge and belay.",
+    "grade": "A2+",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Shuffle about 20 feet left with no protection to a clean white corner crack and take it to the summit.",
+    "grade": "5.6 A2",
+    "anchor": "2 fixed snow pickets"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 8,
+    "anchor": "2 fixed snow pickets",
+    "station": "Summit",
+    "notes": "Down to the belay ledge. Bring 30 feet of new webbing for this anchor."
+   },
+   {
+    "n": 2,
+    "station": "Belay ledge",
+    "anchor": "2 bolts",
+    "notes": "About 100 feet to the ground."
+   }
+  ],
+  "set": {
+   "rappels": "Rappel 25 ft from the summit to the belay ledge, then about 100 ft to the ground.",
+   "descent_text": "Rappel about 25 feet from the summit to the belay ledge, then roughly 100 feet more to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203841572"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203841572": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_oddity_vicarious_veins.txt"
+   },
+   "changed": "Both pitches, rappel table and descent lines. Review: second drop is approximate, so kept in notes only.",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch 2 is marked R (runout) in the text."
+  }
+ },
+ "ut_the_pink_flamingo": {
+  "area": "ut_flying_raptor_s_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Awkward one-bolt chimney, about 5.9, up to a large, comfortable ledge.",
+    "lengthM": 8,
+    "bolts": 1,
+    "anchor": "2 bolts with a chain"
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave from the south end of the ledge, clipping the first bolt long, and aim for the arete's notch, up and leftward. Mantle onto the cut-out, place a .4 cam, and make a delicate traverse to a side pull. Side pulls and thin edging on the arete lead up, then cross to the face above and work up and right to the anchor. The upper half appears to hold two distinct cruxes, each high in the 5.10 range.",
+    "lengthM": 20
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113257946"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113257946": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_pink_flamingo.txt"
+   },
+   "changed": "Both pitches; descent fields already filled. Review: hedged grades moved to notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_the_shish_mahal_tikka_masala": {
+  "area": "ut_the_shish_mahal",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the right edge of the southeast face, follow an obvious vertical crack, deal with a small jog to the left halfway, and continue up to the anchor where the white caprock begins.",
+    "grade": "A2",
+    "lengthM": 20,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left and mix aid with free moves to the soft summit.",
+    "grade": "5.5 A2-",
+    "lengthM": 5
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "From the summit, downclimb on tension to the 2-bolt anchor, then rappel 65 ft to the ground.",
+   "descent_text": "The summit anchor, a Warthog and a Spectre, is weak. Downclimb gently with tension to the 2-bolt anchor and rappel 65 feet to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123975617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123975617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_shish_mahal_tikka_masala.txt"
+   },
+   "changed": "Both pitches and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_windy_canyon_lorena_likes_it_aka_amyloid_plaques": {
+  "area": "ut_windy_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Surmount the bulge past a couple of bolts on a distinct arete to a ledge with a rappel station. The climb can continue in one go, with rope drag, or stop here with kids or beginners.",
+    "grade": "5.5",
+    "lengthM": 35,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the obvious bolts up a fun spur like an arete to the top belay.",
+    "grade": "5.5",
+    "lengthM": 25,
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119492504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119492504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_windy_canyon_lorena_likes_it_aka_amyloid_plaques.txt"
+   },
+   "changed": "Both pitches and descent_text. Review: removed descent_text; the lower pitch is 35 m and the text does not say one rope reaches.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_windy_canyon_ribbed_for_your_pleasure": {
+  "area": "ut_windy_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A cleaned-up start, once loose, leads to the better climbing on the bolted arete. It goes somewhere from 5.3 to 5.6."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the arete to the second belay. A bolt from the original line sits about 60 feet above the gully. Only 2 bolts per pitch on the good rock, so micro cams help.",
+    "grade": "5.6",
+    "lengthM": 30,
+    "anchor": "2 bolts with chains"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "2 single-rope rappels down the route, or move across and rappel Amyloid Plaques.",
+   "descent_text": "Rappel the route in two stages on one rope, or walk over to Amyloid Plaques and rappel there."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119492836"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119492836": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_windy_canyon_ribbed_for_your_pleasure.txt"
+   },
+   "changed": "Both pitches and descent lines. Review: corrected the original-bolt wording.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 has only a hedged grade range and no stated belay details."
+  }
+ },
+ "wy_1_lower_bench_mean_streak": {
+  "area": "wy_1_lower_bench",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The crux, and very condition dependent: the ice may be poorly bonded with air behind it and can peel off quickly as temperatures rise. If it sounds hollow, protect sparingly or not at all. It leads to a ledge.",
+    "crux": true
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125450981"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125450981": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_1_lower_bench_mean_streak.txt"
+   },
+   "changed": "Pitch 1 only; pitch 2 is not described.",
+   "pitch_count_found": 1
+  }
+ },
+ "skip_reasons": {
+  "tn_the_camp_redneck_direct": "pitch 1 is only the first pitch of Buff Rubes",
+  "ut_cougar_crag_conspiracy_today": "no per-pitch text",
+  "vt_03w_ent_gully_area_2_ent_gully_var": "pitch 1 is only the first pitch of ENT Gully",
+  "sd_outer_outlet_ronnigan_variation": "running prose; the belay between the two leads is not stated"
+ }
+}
