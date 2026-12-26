@@ -1,0 +1,333 @@
+{
+ "wa_mount_hinman_west_route": {
+  "area": "wa_mount_hinman",
+  "set": {
+   "dist_km": 19.31
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 19.31,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://havetent.com/2015/07/19/mt-hinman-via-east-fork-fossnecklace-valley/",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 24 mi round trip via Necklace Valley, La Bohn Gap and the ridge to the summit (12 mi one way)"
+     },
+     {
+      "url": "https://trailcatjim.com/mt-hinman-via-west-ridge-foss-glacier/",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Fork Foss trailhead, via La Bohn Gap, summit reached, about 22 mi total (11 mi one way)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://havetent.com/2015/07/19/mt-hinman-via-east-fork-fossnecklace-valley/",
+    "https://trailcatjim.com/mt-hinman-via-west-ridge-foss-glacier/"
+   ],
+   "confidence": "medium",
+   "notes": "A second publisher that reached the summit via La Bohn Gap is within 10%, and the havetent line (from the gap along the ridge) is the line our approach text describes; the party that turned back is not used."
+  }
+ },
+ "wa_mount_rainier_wilson_headwall": {
+  "area": "wa_mount_rainier",
+  "set": {
+   "gain_ft": 9000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "Any summit route: more than 9,000 ft of gain"
+     },
+     {
+      "url": "https://www.theoutbound.com/washington/backpacking/climb-mt-rainier-via-disappointment-cleaver",
+      "retrieved_at": "2026-12-25",
+      "fact": "Disappointment Cleaver from Paradise to the summit: 8,993 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+    "https://www.theoutbound.com/washington/backpacking/climb-mt-rainier-via-disappointment-cleaver",
+    "https://www.mountainproject.com/route/114097472/wilson-headwall",
+    "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-wilson-glacier-headwall/"
+   ],
+   "confidence": "medium",
+   "notes": "Borrowed from Disappointment Cleaver (same trailhead, same summit): the route starts at Paradise and is continued to the summit. Some parties descend the Kautz from the top of the headwall."
+  }
+ },
+ "wa_mount_st_helens_butte_camp_route": {
+  "area": "wa_mount_st_helens",
+  "set": {
+   "gain_ft": 5305
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5305,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.oregonhikers.org/field_guide/Mount_Saint_Helens_via_Butte_Camp_Hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "Via Toutle Trail 238 and Butte Camp Trail 238A to 8,365 ft: 5,305 ft gain, 13.2 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.oregonhikers.org/field_guide/Mount_Saint_Helens_via_Butte_Camp_Hike",
+    "https://www.oregonhikers.org/field_guide/Red_Rock_Pass_Trailhead",
+    "https://www.wta.org/go-outside/seasonal-hikes/go-hiking/hikes/butte-camp"
+   ],
+   "confidence": "medium",
+   "notes": "The page's Red Rock Pass start is on Merrill Lake Road and uses the same Toutle Trail to 238A line as our trailhead; summit minus our 3,067 ft start is 5,298 ft."
+  }
+ },
+ "wa_prusik_peak_prayer_for_a_friend": {
+  "area": "wa_prusik_peak",
+  "set": {
+   "dist_km": 16.09
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 16.09,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.natureofmotion.com/prusik-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 10 mi from the Stuart/Colchuck Lake trailhead, approach to base"
+     },
+     {
+      "url": "https://stephabegg.com/?p=8743",
+      "retrieved_at": "2026-12-25",
+      "fact": "Aasgard Pass approach: about 9 mi to the base"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/prusik-peak/150823",
+    "https://www.natureofmotion.com/prusik-peak/",
+    "https://stephabegg.com/?p=8743",
+    "https://americanalpineclub.org/publications/aaj/prusik-peak-prayer-for-a-friend-free-ascent/",
+    "https://www.mountainproject.com/area/105808510/prusik-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base. Two publishers give 10 mi and a third gives 9 mi (within 10%); the route is on the same side of the peak that this approach reaches."
+  }
+ },
+ "wa_south_face_7": {
+  "area": "wa_red_mountain_snoqualmie",
+  "set": {
+   "gain_ft": 2900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/red_mountain/climbing_254.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,900 ft gain from the Pacific Crest Trailhead, summit 5,890 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+    "http://www.willhiteweb.com/snoqualmie_pass/red_mountain/climbing_254.htm",
+    "https://www.mountainproject.com/route/119517789/south-face"
+   ],
+   "confidence": "medium",
+   "notes": "The route page gives the same trailhead and a finish onto the summit, so the summit gain from that trailhead applies; a second publisher agrees."
+  }
+ },
+ "wa_borrowed_time": {
+  "area": "wa_sloan_peak",
+  "set": {
+   "gain_ft": 5046
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5046,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://northwestandup.com/sloan-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Bedal Creek trailhead (2,789 ft) to summit: 5,046 ft gain"
+     },
+     {
+      "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Bedal Creek trailhead to summit: about 5,300 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://northwestandup.com/sloan-peak/",
+    "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+    "https://www.mountainproject.com/route/200656568/borrowed-time",
+    "https://americanalpineclub.org/publications/aaj/sloan-peak-west-face-merrill-minton/"
+   ],
+   "confidence": "medium",
+   "notes": "The winter concern is small: a January party's cars stopped near 2,400 ft, about 400 ft below the trailhead, which keeps the gain within 10%."
+  }
+ },
+ "wa_superalpine": {
+  "area": "wa_sloan_peak",
+  "set": {
+   "gain_ft": 5046
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5046,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://northwestandup.com/sloan-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Bedal Creek trailhead (2,789 ft) to summit: 5,046 ft gain"
+     },
+     {
+      "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Bedal Creek trailhead to summit: about 5,300 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://northwestandup.com/sloan-peak/",
+    "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+    "https://americanalpineclub.org/publications/aaj/sloan-peak-west-face-merrill-minton/",
+    "https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/"
+   ],
+   "confidence": "medium",
+   "notes": "The route has been climbed to the summit, and winter starts seen (2,400 to 2,700 ft) keep the gain within 10% of the trailhead figure."
+  }
+ },
+ "wa_south_early_winters_spire_nothing": {
+  "area": "wa_south_early_winters_spire",
+  "set": {
+   "gain_ft": 2600
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/washington/rock-climbing/climb-south-early-winters-spire-south-arete",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Arete from Blue Lake trailhead to the summit: 2,600 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/washington/rock-climbing/climb-south-early-winters-spire-south-arete",
+    "https://www.mountainproject.com/v/106257377",
+    "https://www.mountainproject.com/route/124424403/nothing"
+   ],
+   "confidence": "medium",
+   "notes": "Borrowed from the South Arete to the same summit: Nothing tops out and descends the South Arete. 2,600 ft also matches summit minus trailhead."
+  }
+ },
+ "wa_sperry_peak_east_face": {
+  "area": "wa_sperry_peak",
+  "set": {
+   "gain_ft": 4000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/sperry-peak-via-west-ridge-west-slope/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sunrise Mine trailhead to Sperry summit: roughly 4,000 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+    "https://trailcatjim.com/sperry-peak-via-west-ridge-west-slope/",
+    "https://www.mountainproject.com/area/120745740/sperry-peak",
+    "https://www.mountainproject.com/route/124804131/east-face-2002"
+   ],
+   "confidence": "medium",
+   "notes": "A second independent publisher gives the same gain, and the route starts from that trailhead and ends on the summit."
+  }
+ },
+ "wa_sperry_peak_upper_south_ridge": {
+  "area": "wa_sperry_peak",
+  "set": {
+   "gain_ft": 4000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://trailcatjim.com/sperry-peak-via-west-ridge-west-slope/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sunrise Mine trailhead to Sperry summit: roughly 4,000 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+    "https://trailcatjim.com/sperry-peak-via-west-ridge-west-slope/",
+    "https://summitpost.org/upper-south-ridge/426544",
+    "https://sverdina.com/Sperry1.asp"
+   ],
+   "confidence": "medium",
+   "notes": "A second independent publisher gives the same gain, and the route starts from that trailhead and ends on the summit."
+  }
+ }
+}
