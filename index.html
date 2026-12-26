@@ -80,6 +80,11 @@
       /* Text inputs and dropdowns take the browser's own font (Arial on Windows) unless told to inherit. */
       input, textarea, select { font-family: inherit; }
       button:not(:disabled):active { opacity: 0.82; transform: scale(0.97); }
+      /* A MAIN BUTTON SINKS ONTO ITS LEDGE while it is pressed (owner 2026-12-26): the solid buttons stand 2px proud on a darker
+         edge (lib/buttonStyles.js SOLID_LEDGE, "0 2px 0"), so a press moves the face down those 2px and the edge is gone, in place
+         of the shrink every other button gives. Matched by the ledge itself as the browser writes it back, so every solid button
+         gets it and nothing else does. Under reduced motion it stays put and dims like any other button. */
+      @media (prefers-reduced-motion: no-preference) { button[style*="0px 2px 0px"]:not(:disabled):active { opacity: 1; transform: translateY(2px); box-shadow: none !important; } }
       /* A disabled button must LOOK disabled. 172 buttons take `disabled` and most (busy, form not
          ready) set no style for it, so they read exactly like live ones. A button that styles its own
          disabled look — a "Sent"/"Friends" confirmation sets cursor:default, a dimmed chip sets an
@@ -125,6 +130,8 @@
       @keyframes cm-draw { from{stroke-dashoffset:700} to{stroke-dashoffset:0} }
       @keyframes cm-chalk { from{transform:translate(0,0) scale(.4);opacity:.55} to{transform:translate(var(--x),var(--y)) scale(1.7);opacity:0} }
       @keyframes cm-slot { from{transform:translateY(24px) scale(.8);opacity:0} 70%{transform:translateY(-3px) scale(1)} to{transform:translateY(0);opacity:1} }
+      @keyframes cm-drop { 0%{transform:translateY(-150px);opacity:0} 55%{transform:translateY(0);opacity:1} 72%{transform:translateY(-9px)} 100%{transform:translateY(0)} }
+      @keyframes cm-mark { from{stroke-dashoffset:60;fill-opacity:0} 60%{fill-opacity:0} to{stroke-dashoffset:0;fill-opacity:1} }
       @keyframes cm-write { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
       .cm-nudge { animation: cm-nudge .34s cubic-bezier(.2,.8,.2,1); }
       /* Placeholder text is text (WCAG 1.4.3): #a69d90 (C.textMuted; #8b949e before 2026-11-04) is >= 4.5:1 on every surface the app
@@ -264,8 +271,7 @@
         *, *::before, *::after { animation: none !important; }
         [role="switch"] > * { transition: none; }
         [data-cm-tabbar] { transition: none !important; }
-        button:not(:disabled):active, [style*="cursor: pointer"]:active, [role="button"]:not([aria-disabled="true"]):active, [role="tab"]:active, [role="switch"]:active, [role="checkbox"]:not([aria-disabled="true"]):active, [role="option"]:active, [role="menuitem"]:active { transform: none; }
-      }
+        button:not(:disabled):active, [style*="cursor: pointer"]:active, [role="button"]:not([aria-disabled="true"]):active, [role="tab"]:active, [role="switch"]:active, [role="checkbox"]:not([aria-disabled="true"]):active, [role="option"]:active, [role="menuitem"]:active { transform: none; }      }
       /* 16px inputs so iOS doesn't auto-zoom the page when a field is focused. Forced on every TOUCH screen,
          as before. With a MOUSE (the website on a computer) nothing zooms, so there 16px is only the default a
          field's own size overrides: forced, it drew every field at 16px beside 13px labels and cut the Route
