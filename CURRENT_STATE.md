@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Objectives: *Show N more climbs* is the table's last row (2026-12-26)**: it sits inside the table in the rows' own layout, not in a box below it. → [logbook-crews-home.md](docs/features/logbook-crews-home.md)
 - **Picking a crew's day: marks that slide in, and a knot on the trip day** (owner, 2026-12-26: "do rest", from the "alive and interactive" mock-ups): in the Day sheet each proposed day shows the crew as round marks, yours slides in when you tap *I can make it*, and the trip day's row is edged, wears the knot and the other days stand back. `src/components/DayMarks.tsx`, `lib/nameMarks.js`. → [logbook-crews-home.md](docs/features/logbook-crews-home.md)
 - **Crews › Mine’s top wears Home’s look (2026-12-26)**: the contour band behind the figures and the Mine · Find switch on a phone, and figures (crews, next climb, past) in place of the sentence; owner picked look B. The figures row is one component now, `PageFigures`, shared with the Logbook. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **The Logbook’s top wears Home’s look (2026-12-26)**: the contour band behind the top of the page on a phone, and three figures (objectives, climbed, lists) in place of the sentence; owner picked look C of the more-branding mock-up. Detail in docs/features/logbook-crews-home.md.
