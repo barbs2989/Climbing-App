@@ -16,6 +16,7 @@ import { CARD } from "./cardStyles.js";
 import { clickable } from "./clickable";
 import { POP_REMOVE } from "./popupChrome.js";
 import { askConfirm } from "./ConfirmSheet.jsx";
+import { reportError } from "./errorReport.js";
 import CrewGearList from "./CrewGearList.jsx";
 import CrewStepSheet from "./CrewStepSheet.jsx";
 import CrewFriendsPicker from "./CrewFriendsPicker.jsx";
@@ -203,12 +204,12 @@ export default function CrewCard({openSheet,onSheetTaken,onSheetBack,onRecap,can
      The old "Exact pin" box saved nothing: its value lived on the organiser's screen until a reload. */
   const applyPin=async raw=>{const t=String(raw||"").trim();if(!t||pinBusy||!onUpdateCrew)return;setPinErr("");let r=parseMeetPin(t);if(r&&r.kind==="short"){if(!(USE_DB&&crew._dbId)){setPinErr("A short link can only be opened for a crew saved to your account. Paste the coordinates instead (47.5201, -121.8203).");return;}setPinBusy(true);try{const full=await resolveMapLink(r.url);r=parseMapsLink(full);if(!r||r.kind!=="pin")r={kind:"unreadable"};}catch(_e){r={kind:"failed"};}setPinBusy(false);}if(r&&r.kind==="pin"){const patch={meetLat:r.lat,meetLng:r.lng};if(!(crew.meetPlace||"").trim())patch.meetPlace=r.name||"Pinned spot";onUpdateCrew(crew.id,patch);setPinDraft("");return;}setPinErr(r&&r.kind==="failed"?"Couldn’t open that link just now. Try again, or paste the coordinates instead (47.5201, -121.8203).":"Couldn’t read a location from that. Paste a Google or Apple Maps link to a dropped pin, or the coordinates (47.5201, -121.8203).");};
   const commitDrafts=()=>{if(placeDraft!==null){const v=placeDraft.trim();/* A maps link pasted into the NAME box is the pin, not a name. */if(isMapsLink(v)){setPlaceDraft(null);applyPin(v);}else{if(v!==(crew.meetPlace||"")&&onUpdateCrew)onUpdateCrew(crew.id,{meetPlace:v});setPlaceDraft(null);}}if(noteDraft!==null){if(noteDraft!==(crew.openNote||"")&&onUpdateCrew)onUpdateCrew(crew.id,{openNote:noteDraft});setNoteDraft(null);}};
-  const goSheet=k=>{commitDrafts();setSheet(k);};
+  /* A WAY OUT ALWAYS WORKS (owner, 2026-12-26: "Do any other buttons don't work?"): the drafts are saved on the way out of a step, and a throw there used to stop before the sheet closed. */const keepDrafts=()=>{try{commitDrafts();}catch(err){reportError("error",err,null,"saving the crew step drafts");}};const goSheet=k=>{keepDrafts();setSheet(k);};
   /* OPENED FROM THE CREW CHAT (owner 2026-12-02): the chat's plan strip asks for one step; the card opens that sheet once, and closing it goes back to the chat. Moving on to another screen (leave) does not. */
-  const closeSheet=()=>{commitDrafts();setSheet(null);if(fromChatRef.current){fromChatRef.current=false;if(onSheetBack)onSheetBack(crew.id);}};
+  const closeSheet=()=>{keepDrafts();setSheet(null);if(fromChatRef.current){fromChatRef.current=false;if(onSheetBack)onSheetBack(crew.id);}};
   /* An action that opens ANOTHER screen or popup closes this sheet first: the sheet is portalled last in
      <body>, so lib/dialogA11y.js would keep treating it as the top dialog (Tab and Escape) under the new one. */
-  const leave=fn=>{commitDrafts();setSheet(null);fromChatRef.current=false;if(fn)fn();};
+  const leave=fn=>{keepDrafts();setSheet(null);fromChatRef.current=false;if(fn)fn();};
   const ST={fontSize:13,fontWeight:800,color:C.text,textTransform:"uppercase",letterSpacing:0.5,marginBottom:8};
   const HINT={fontSize:12,color:C.textMuted,lineHeight:1.45};
   const BOX={background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:12};
