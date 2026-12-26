@@ -1,0 +1,31 @@
+{
+ "co_northeast_ridge_knife_edge": {
+  "area": "co_capitol_peak",
+  "set": {
+   "dist_km": 13.68
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.68,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=capi1",
+      "retrieved_at": "2026-12-25",
+      "fact": "17 mi round trip, so 8.5 mi one way = 13.68 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=capi1",
+    "https://www.summitpost.org/capitol-peak/150528"
+   ],
+   "confidence": "high",
+   "notes": "Capitol Creek Trailhead (9,450 ft)."
+  }
+ }
+}

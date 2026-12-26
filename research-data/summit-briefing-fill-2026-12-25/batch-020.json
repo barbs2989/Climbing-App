@@ -1,0 +1,277 @@
+{
+ "ca_split_mountain_north_slope": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500,
+   "dist_km": 11.27
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.27,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip, so 7 mi one way = 11.27 km"
+     },
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "~14 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://shedreamsofalpine.com/blog/split-mountain-hike"
+   ],
+   "confidence": "medium",
+   "notes": "Red Lake Trailhead. SummitPost 1021002 and shedreamsofalpine use identical wording, counted as one publisher. theoutbound prints 19.7 mi / 9274 ft with no trailhead; not used."
+  }
+ },
+ "ca_east_maze": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     },
+     {
+      "url": "https://mountainproject.com/area/106847044/split-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Area page lists East Maze and gives the Red Lake / Red Mountain Creek trailhead in Getting There"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://mountainproject.com/area/106847044/split-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the North Slope figure to the same summit from the same trailhead. No summit or base distance published for this line."
+  }
+ },
+ "ca_split_mountain_northeast_couloir": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7,500 feet total elevation gain"
+     },
+     {
+      "url": "https://mountainproject.com/area/106847044/split-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Area page lists Northeast Couloir and gives the Red Lake / Red Mountain Creek trailhead in Getting There"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://mountainproject.com/area/106847044/split-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the North Slope figure to the same summit from the same trailhead. No summit or base distance published for this line."
+  }
+ },
+ "ca_mt_clarence_king_south_face": {
+  "area": "ca_mt_clarence_king",
+  "set": {
+   "gain_ft": 9169
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9169,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html"
+   ],
+   "confidence": "low",
+   "notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "ca_east_face_ramp_route": {
+  "area": "ca_mt_clarence_king",
+  "set": {
+   "gain_ft": 9169
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9169,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+     },
+     {
+      "url": "https://climber.org/reports/2000/570.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Ramp route party left the Onion Valley trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+    "https://climber.org/reports/2000/570.html"
+   ],
+   "confidence": "low",
+   "notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "ca_east_ridge_indirect_2": {
+  "area": "ca_mt_clarence_king",
+  "set": {
+   "gain_ft": 9169
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9169,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+     },
+     {
+      "url": "https://mountainproject.com/area/105993672/mt-clarence-king",
+      "retrieved_at": "2026-12-25",
+      "fact": "Area page lists East Ridge Indirect; Getting There starts at Onion Valley"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+    "https://mountainproject.com/area/105993672/mt-clarence-king"
+   ],
+   "confidence": "low",
+   "notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "ca_north_east_ridge_full": {
+  "area": "ca_mt_clarence_king",
+  "set": {
+   "gain_ft": 9169
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9169,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+     },
+     {
+      "url": "https://mountainproject.com/area/105993672/mt-clarence-king",
+      "retrieved_at": "2026-12-25",
+      "fact": "Area page lists North East Ridge (full); Getting There starts at Onion Valley"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+    "https://mountainproject.com/area/105993672/mt-clarence-king"
+   ],
+   "confidence": "low",
+   "notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_justification": "No distance or gain printed (MP area gives only 20-40 minutes; SummitPost only 'less than a mile from the trailhead').",
+  "ca_mammoth_rock_4_west_chimney": "No distance or gain figure printed for this line.",
+  "ca_south_gully": "No exact walk-in distance printed (only 'less than a mile from the trailhead').",
+  "ca_west_shoulder": "MP route and area pages print no distance or gain.",
+  "ca_st_jeans_couloir": "No distance to the summit or couloir base for this line (only 'over 4.3 miles' to just before Red Lake).",
+  "ca_east_maze": "dist_km only: no summit or base distance published for this line.",
+  "ca_split_mountain_northeast_couloir": "dist_km only: no base distance published.",
+  "ca_east_face_ramp_route": "dist_km only: no distance published for this line.",
+  "ca_east_ridge_indirect_2": "dist_km only: no distance published for this line.",
+  "ca_north_east_ridge_full": "dist_km only: no distance published for this line."
+ }
+}
