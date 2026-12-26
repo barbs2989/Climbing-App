@@ -1,0 +1,355 @@
+{
+ "co_every_which_way_but_loose": {
+  "area": "co_friendship_7_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 7,
+    "anchor": "2 chains",
+    "notes": "Begin as for Trash Can, clipping its first bolt, then move onto the face to the left and climb past 7 bolts at about 5.9+ to 5.10a. Hard moves come around bolts 5 to 7. Belay at two chains; helmets are wise for both climber and belayer because of loose rock."
+   },
+   {
+    "pitch": "2",
+    "bolts": 5,
+    "anchor": "2 chains",
+    "notes": "Put a 4 to 5 foot sling on the first bolt to cut severe rope drag. Stem right beneath the loose roof to the left wall of Trash Can, then continue past more bolts and a slab, which is another hard section, to a two-chain anchor. This pitch can be linked with the first."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106837623"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106837623": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_every_which_way_but_loose.txt"
+   },
+   "changed": "Two-pitch table and one-rope descent lines. No rappel table: no station lengths. Review: removed the rappels and descent lines: one rope with no length or drop given, and the descent from the first belay to the ground is not described. Table kept.",
+   "pitch_count_found": 2,
+   "unsure": "The text also offers a two rope rappel from the top and does not describe the second single-rope rappel from the first belay to the ground."
+  }
+ },
+ "co_factotum": {
+  "area": "co_gold_star_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "anchor": "2 baby angles",
+    "crux": true,
+    "notes": "Start from the top of a rock with small gear and work up features and ledges to the upward-tapering crack, the crux. Thin fingers widen to ring locks and cupped hands in a lightning bolt crack; where it fades, lieback a shallow corner and reach right into another crack. Belay on a ledge at two baby angles."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 rap hangers",
+    "notes": "Get past a band of rotten rock to a splitter corner that begins about four inches wide and narrows through cupped hands, hands and fingers. Belay at two rap hangers."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105958243"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105958243": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_factotum.txt"
+   },
+   "changed": "Two-pitch table; fixed two-rope sentence; no descent_text.",
+   "pitch_count_found": 2,
+   "unsure": "The text gives the descent as two raps with two 60 m ropes rather than saying in words that two are required."
+  }
+ },
+ "co_gunky": {
+  "area": "co_ridge_1_aka_stairway_to_heaven",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "A hard bouldery start on mail slots leads to a sloper or shallow pocket and a crack and flake, where placing gear is strenuous. Hook the right heel and work up poor holds to the left-leaning crack, the crux. On vertical ground climb to about the height of the fixed rappel sling of Like Heaven, then traverse hard right below a long shallow corner and belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Finish as for Slot: follow cracks up the shallow corner into and through a clean bombay chimney, about 5.8 and much easier than it looks, to the summit of Like Heaven."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106055473"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106055473": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_gunky.txt"
+   },
+   "changed": "Two-pitch table from prose. No descent line: rappel with no rope reach.",
+   "pitch_count_found": 2,
+   "unsure": "The belay position is given as advice to avoid rope drag, and the upper pitch is the finish of another route."
+  }
+ },
+ "co_i_am_not_zeus": {
+  "area": "co_greek_towers_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "From the northeast side of Sisyphus Tower, take that tower's northwest arete, with awkward climbing, up to the prominent ledge with boulders that separates the two towers. Belay there."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.0",
+    "notes": "Step across a large boulder and climb the south ridge of Salmoneus Tower to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113158564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113158564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_i_am_not_zeus.txt"
+   },
+   "changed": "Two-pitch table. No descent line: simul rappel with no rope reach.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_i_lichen_offwidths": {
+  "area": "co_west_ironing_board",
+  "set": {
+   "descent_text": "From the ridge, either scramble off northward or climb down the chimney beside Green Chimney, which is easier at 5.1."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107007534"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107007534": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_i_lichen_offwidths.txt"
+   },
+   "changed": "Descent lines only; the text does not divide the climb into pitches. Review: removed the None rappels line: the descent offers 5.1 downclimbing. descent_text kept."
+  }
+ },
+ "co_jesus_fish": {
+  "area": "co_underworld",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor",
+    "crux": true,
+    "notes": "An offwidth crack through a bulge gives the crux within the first 10 feet. Above, take the cracks leading up to the big chimney that divides the formation, and belay at the first bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor",
+    "notes": "Get into the chimney and follow its easy climbing to the summit, where there is a bolted anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113810373"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113810373": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_jesus_fish.txt"
+   },
+   "changed": "Two-pitch table. No descent stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_journeyman": {
+  "area": "co_journeyman",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Two bolts protect the entry into the crack. Struggle over bulges to the lip of the overhang, where the crack opens to #4 cam size or larger, and belay at the two-bolt anchor on the ledge just above; tape or mitts help."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "Leave the ledge by a finger crack, reach another stance, and finish on a bolted 5.11c slab that ends at a two-bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110536426"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110536426": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_journeyman.txt"
+   },
+   "changed": "Two-pitch table. No descent line: rappel the route with no rope reach.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_la_royal": {
+  "area": "co_nod_formerly_submitted_as_the_fable_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the left-angling crack, placing your own gear, then carry on traversing past the first bolt of the adjacent bolted line and down to a belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Take the short, sharply angled dihedral above, setting a #1 Friend in it before committing. Below a bulge, a crack traversing up and left leads to the top; extra runners help with rope drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105890577"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105890577": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_la_royal.txt"
+   },
+   "changed": "Two-pitch table from prose. No descent stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_last_rites_2": {
+  "area": "co_central_quarry_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the giant open-book corner, with a crux of baggy fingers low down, a rest, then a stout offwidth before the belay. Bat guano has left the lower part of the route slick."
+   },
+   {
+    "pitch": "2",
+    "notes": "Straight off the belay, throw dynamically to a steep finger lock. More than 20 feet of full-body stemming follows with only one marginal piece, a red #1 Camalot, which is essential for safety. From a last rest, choose a left-facing finger corner at 5.10 or the 5.9+ splitter to its right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106516383"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106516383": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_last_rites_2.txt"
+   },
+   "changed": "Two-pitch table from prose. No descent stated. Review: reworded the upper pitch: the marginal red piece is the #1 Camalot, and the ten fingers wording was garbled.",
+   "pitch_count_found": 2,
+   "unsure": "The text names one belay but never numbers the pitches, and the placement of the #1 Camalot for the stem crux is read together with the marginal red piece."
+  }
+ },
+ "co_lenten_passage": {
+  "area": "co_live_action_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "bolts": 10,
+    "notes": "Weave up corners and blocks. At the seventh bolt go left, keeping off the loose rock to the right, and continue to an intermediate anchor on the ledge about two thirds of the way up."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 11,
+    "bolts": 5,
+    "notes": "The last dihedral leads to the top of the wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121569868"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121569868": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_lenten_passage.txt"
+   },
+   "changed": "Two-pitch table. No descent stated.",
+   "pitch_count_found": 2,
+   "unsure": "The pitch descriptions are thin, and the seventh bolt is taken to be on the first pitch."
+  }
+ },
+ "co_milk_run": {
+  "area": "co_crescent_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Squirm through the chimney behind stacked flakes at the far left end of the cliff, then lieback a corner to a ledge with a conspicuous dead tree, and belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and left on unprotected knobby rock to easier slabs and cracks that lead to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107549166"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107549166": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_milk_run.txt"
+   },
+   "changed": "Two-pitch table from prose. No descent stated.",
+   "pitch_count_found": 2,
+   "unsure": "The belay at the dead tree is offered as optional."
+  }
+ },
+ "co_necronomicom_direct": {
+  "area": "co_second_grotto_wall",
+  "set": {
+   "descent_text": "Walk down to the right from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106015883"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106015883": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_necronomicom_direct.txt"
+   },
+   "changed": "descent_text only; no table because the first pitch belongs to another route and is not described.",
+   "unsure": "The text offers rappelling other routes as an alternative to the walk-down."
+  }
+ },
+ "co_ormes_chimney": {
+  "area": "co_east_face_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Climb the obvious chimney, its base marked by a big pile of pigeon droppings, to a bench with thorny bushes and belay on gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on in the chimney to a second bench, from which a scramble reaches the summit block. Protection is very sparse, with perhaps only one cam placement."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110274929"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110274929": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_ormes_chimney.txt"
+   },
+   "changed": "Two-pitch table. No descent stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "co_fall_out": "Only one pitch described; descent is a rappel with no rope reach.",
+  "co_flaked_out_3": "Only one pitch described; rappel with no rope reach.",
+  "co_flyback": "Belay is optional and the text default is to link; descent fields already filled.",
+  "co_free_falling": "Pitches not described pitch by pitch; descent only points at another route.",
+  "co_freedom_3": "Only the first belay is mentioned; second pitch not described; no descent stated.",
+  "co_gullwing": "Belays not defined; descent ends at another route's anchors and is partial.",
+  "co_johnson_route": "no per-pitch text (one pitch described)",
+  "co_lichen_the_look_of_this": "no per-pitch text; optional halfway belay, descent without detail.",
+  "co_marginal_line": "Only one pitch described; the 75 ft rappel is from below Library Ledge via another route, not a full descent.",
+  "co_moment_of_clarity": "no per-pitch text (one pitch described)",
+  "co_never_mind_it_doesn_t_matter": "Starts up another route that is not described; optional belay only."
+ }
+}

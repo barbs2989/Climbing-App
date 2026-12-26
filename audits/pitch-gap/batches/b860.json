@@ -1,0 +1,161 @@
+{
+ "ut_broke_dick": {
+  "area": "ut_evan_s_overlook",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The crag's widest crack, a bit up and left of the overlook. Squirm, jam and chimney for about half a rope to a narrow walkway and set the belay there. Bring big cams: two each of number 4 and 5, with a 9 inch piece as an option."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short step up and to the right gains the summit of the formation, where a juniper serves as the belay.",
+    "lengthM": 5,
+    "anchor": "juniper"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111144726"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111144726": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_broke_dick.txt"
+   },
+   "changed": "Two pitches written; no descent line (no rope length, and it relies on another route's slings). Review: kept; the unplaced hand-sized gear is not in either note.",
+   "pitch_count_found": 2,
+   "unsure": "The text does not say which belay the hand-sized gear is for."
+  }
+ },
+ "ut_devil_goat": {
+  "area": "ut_main_hellgate",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109160372"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109160372": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_devil_goat.txt"
+   },
+   "changed": "Two pitches written; fixed two-rope sentence for rappels; no descent_text. Review: table removed, pitch 1 is another route's first pitch plus a ledge traverse; two-rope sentence kept, the text states two ropes are needed."
+  }
+ },
+ "ut_fourplay": {
+  "area": "ut_grotto_base_of_great_white_throne",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the dark corner that faces right up to a two-bolt anchor. Carry plenty of large gear.",
+    "lengthM": 24,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Lieback and jam as the crack gets wider, pull out through the roof and finish at an anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106155440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106155440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_fourplay.txt"
+   },
+   "changed": "Two pitches written from the two leads the text describes.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_frankfurter": {
+  "area": "ut_black_table",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the flaky face to a belay in a corner that faces left. Gear up to hand size covers the route."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the corner, go past the Thing 8 belay and finish at the belay of a neighbouring line."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112854314"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112854314": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_frankfurter.txt"
+   },
+   "changed": "Two pitches written. The finishing route is not named (abbreviation only). No descent in text. Review: reworded the finish of pitch 2.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_gundersons_line": {
+  "area": "ut_perch_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the more obvious left-hand line on the north face, following a chimney and runnel and pulling through an offwidth to a belay ledge. A single set of cams from 1 to 4 plus a 5 and a 6 is the usual rack."
+   },
+   {
+    "pitch": "2",
+    "notes": "A gently overhanging offwidth leads to the top anchor. It is easier than it appears for anyone who knows offwidth technique."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117635391"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117635391": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_gundersons_line.txt"
+   },
+   "changed": "Two pitches written. No rappel line: no rope length stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_hd_s_chimney": {
+  "area": "ut_amasa_dome",
+  "set": {
+   "rappels": "None. Walk off the formation to the east.",
+   "descent_text": "After topping out, walk off the formation toward the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117389606"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117389606": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_hd_s_chimney.txt"
+   },
+   "changed": "Descent only; no pitch table because the ledge belay is optional. Review: walk-off lines kept; the optional belay does not change the way down."
+  }
+ },
+ "skip_reasons": {
+  "tn_shock_fortress": "pitch 1 is only another route's first pitch; rappel options not specific",
+  "tn_the_womb": "belay is optional, no default two-pitch split; no descent text",
+  "tx_50_cal": "link-up of two separate climbs; no descent text",
+  "tx_adrenaline": "pitch 1 is another route; no descent text",
+  "tx_second_taunt": "no per-pitch text",
+  "ut_big_lie": "no per-pitch text; rappel has no rope reach",
+  "ut_black_n_stacks": "no per-pitch text",
+  "ut_campground_route": "no per-pitch text",
+  "ut_clubs_full_of_jacks": "no per-pitch text; rappel the route with no stated reach",
+  "ut_dead_snag_direttissima": "no per-pitch text",
+  "ut_duck_waddle_variation": "pitch 1 is another route's approach pitch; no descent text",
+  "ut_edwards_line": "no per-pitch text",
+  "ut_fool_s_paradise": "variation describing one lead only; no descent text",
+  "ut_haggis_tower": "no per-pitch text",
+  "ut_halfway_arch": "writer did not complete the climb",
+  "ut_hueco_2nd_pitch": "no per-pitch text; rappel has no rope reach",
+  "ut_ipp": "no per-pitch text; rappel has no rope reach",
+  "ut_cdft_route": "no per-pitch text; rappel described only part of the way down",
+  "ut_explorien": "no per-pitch text; rappel starting anchor and stations not stated"
+ }
+}

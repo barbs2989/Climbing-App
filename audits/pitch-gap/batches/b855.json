@@ -1,0 +1,219 @@
+{
+ "id_easy_way_up": {
+  "area": "id_bath_rock_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Friction up the lower east face on the left side of the low-angled section. Protection is sparse, and a belay is set at the top of this stretch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the flake and squeeze chimney as it angles left up to the saddle-shaped summit. Bring large gear; there are no fixed anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Climb down the rebar steps on the west face.",
+   "descent_text": "From the summit, get down by the rebar steps on the west face."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105740975"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105740975": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_easy_way_up.txt"
+   },
+   "changed": "Two leads written from the described belay; no per-pitch grades given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ky_beaver_patrol": {
+  "area": "ky_sanitarium",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the chimney toward the right side of the wall, placing gear or clipping the bolts off to the left, to a large ledge and belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the belay take the crack on the right, which heads up and left to the top. Expect vegetation, vines and some friable rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110529925"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110529925": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_beaver_patrol.txt"
+   },
+   "changed": "Two pitches written from the described ledge belay.",
+   "pitch_count_found": 2
+  }
+ },
+ "ky_full_moon_2": {
+  "area": "ky_half_moon_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Layback or offwidth the opening crack, then use face holds and laybacks up the dihedral that leans right, and belay inside the chimney."
+   },
+   {
+    "pitch": "2",
+    "notes": "Finish by chimneying or groveling, topping out on the summit by its right-hand side. A 5.8 alternative climbs a crack in the left wall and finishes with a jump across the chimney."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105872766"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105872766": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_full_moon_2.txt"
+   },
+   "changed": "Two pitches written; the rappel is only mentioned as part of an alternate approach with no rope reach, so no descent line. Review: removed gear advice not tied to pitch 1; reworded the summit line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ma_green_route": {
+  "area": "ma_2_green_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Go up the left side of the large block to the big ledge under the Green Gremlin corner. Traverse right along it for around 60 feet and belay at the foot of a short open book."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the short dihedral on its good finger crack. The crux is getting out of the corner, either to the left or to the right, using a very good hold to pull over the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the left from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105907205"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105907205": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ma_green_route.txt"
+   },
+   "changed": "Two pitches written from the named belay; walk-off only in the descent line because no rope reach is given for the rappel.",
+   "pitch_count_found": 2,
+   "unsure": "Trees at the top can also be rappelled, left out for lack of a rope reach."
+  }
+ },
+ "md_ghetto_booty": {
+  "area": "md_cumber_honey_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 18,
+    "notes": "Begin by the tree roots that cross the path at eye level, climb to a large block behind a pine, and carry straight on to a set of grassy ledges. Belay off to the right at a small pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 24,
+    "notes": "Head straight up, left of the belay, to a shallow corner facing right that has flakes and a vertical crack system. Finish out through the notch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116074762"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116074762": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/md_ghetto_booty.txt"
+   },
+   "changed": "Two pitches with stated grades and lengths.",
+   "pitch_count_found": 2
+  }
+ },
+ "mt_train_tracks_to_the_top": {
+  "area": "mt_gorge_lakes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 9,
+    "notes": "Rope up in the gully below the summit notch for a short step of about 5.7 that leads to a tree and ledges."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "notes": "Go right around the corner into the clear dihedral with a big left-hand crack; the crux is at the start, before you stem into the arm-jam crack, and needs small gear. Higher, arm-jam the left crack and hand-jam or foot-jam the right one at about 5.7. At the top, belay by slinging the large boulder, not the loose one near the edge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Leave the spire on foot from its back side and scramble down a gully to the south.",
+   "descent_text": "Walk off the back of the spire, then scramble down a gully on its south side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106489935"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106489935": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_train_tracks_to_the_top.txt"
+   },
+   "changed": "Two pitches and walk-off written; grade hints are partial so no per-pitch grades. Review: removed the placing of the comfortable ledge at the top, which the text does not fix.",
+   "pitch_count_found": 2,
+   "unsure": "The opening 30 foot step is counted as pitch 1 to match the two leads described."
+  }
+ },
+ "nc_b_52": {
+  "area": "nc_south_side_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the slab on eyebrow holds, easing as you gain height, then mantle a block and make a few face moves to the first ledge. This belay can be skipped to make one long pitch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Pass a bulge by a short hand crack, the crux, to another ledge. Shift right, high step over the next bulge and angle leftward to a comfortable ledge where a hollow flake is slung; save #2 and #3 pieces for the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107321376"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107321376": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_b_52.txt"
+   },
+   "changed": "Two pitches split at the named first ledge; rappel line is the two-rope sentence.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "co_you_re_ugly_and_your_mother_dresses_you_funny": "one lead described with no belay; which pitches it covers is unclear",
+  "id_blue_sky_thinking": "no per-pitch text; writer unsure of the pitch count",
+  "id_down_and_out": "area is marked closed to climbing",
+  "id_eagle_feather": "pitch 1 is only another route's start; no usable descent",
+  "id_flaring_chosswidth_permanently_closed_to_climbing": "closed to climbing",
+  "ky_drag_city": "no per-pitch text",
+  "ky_gotta_get_away": "no per-pitch text",
+  "ky_sacred_geometry": "pitch 1 is only another route's start",
+  "me_thicker_than_water": "no per-pitch text",
+  "mi_14_indecent_exposure": "single lead reached by another climb; no descent given",
+  "mi_17_best_seat_in_the_house": "single lead reached by another climb; rappel has no rope reach",
+  "mt_voyager": "no per-pitch text",
+  "nc_barney_route": "no belay location for splitting pitches",
+  "co_wind_tunnel": "no belay points; 100 foot rappel with no rope that covers it, only two of three slung trees described",
+  "id_mano_izquierda": "rappel start and stations only implied; pitch 1 is the shared start of other routes",
+  "id_tiers_of_joy": "only a single lead described against a stored two; rappel has no rope length",
+  "md_gin_and_tonic": "description is relayed from an online guide, not the writer's own climb",
+  "mi_jungle_boogie": "reads as a single lead with an optional tree belay"
+ }
+}

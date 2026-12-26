@@ -1,0 +1,209 @@
+{
+ "ky_beachcomber": {
+  "area": "ky_pebble_beach",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A brief wide crack leads up to a ledge. Build the belay there from gear or bushes; wide pieces help low down."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move into the chimney on foot and start climbing where the dirt steepens. About halfway, commit fully to the rock and break out into the open. Smaller cams fit the horizontals inside. Anchor to vegetation on top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105872860"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105872860": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_beachcomber.txt"
+   },
+   "changed": "Two pitches from running prose. No descent_text: the short rappel has no stated drop or rope length.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_tomato": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a short flake and left-facing corner to a ledge, and build a gear belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up a left-facing corner that gets steadily harder until it meets the 5.3 ramp of Gunsight to South Peak, then follow the ramp to the summit. The ramp can be crowded."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106067705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106067705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_tomato.txt"
+   },
+   "changed": "Two pitches from prose plus descent_text. Review: removed descent_text; the text does not say whether the chimney is walked, downclimbed or rappelled.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_the_bad": {
+  "area": "nh_bw",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "notes": "Slab climbing that trends up and right. Where the slab ends, step left over the gully and make a few moves to reach a sandy buttress with a tree on its right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "From the buttress top, follow the slab to a roof. Protection is thin and the rock crumbly. Pull the roof with careful footwork, then fight up muddy grass to a solid tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "notes": "Scout the roof system from the tree, walk up the grassy slope to it, place gear and pull over using a crack that protects easily. Stay left, since the roof to the right holds many loose blocks. Slabs then lead to the treeline."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. From the top, bushwhack to an easy trail and walk out.",
+   "descent_text": "From the summit, bushwhack over to an easy trail and follow it out, which takes about an hour."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113198319"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113198319": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_bad.txt"
+   },
+   "changed": "Three numbered pitches; descent lines from the walk out. Review: kept; the walk out from the top is stated outright.",
+   "pitch_count_found": 3
+  }
+ },
+ "az_lb_s_rock": {
+  "area": "az_los_bandito_towers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolt",
+    "notes": "Head up to a piton, then make delicate moves through a crack and stacked rock out to the left. Squeeze up a short system to a comfortable ledge with a bolt. The second piton is visible from here. Rock is loose in places."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb to the second piton, steering clear of the big movable blocks, and work out the sequence into the upper section. Easier but still loose ground finishes on a roomy summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116355562"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116355562": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_lb_s_rock.txt"
+   },
+   "changed": "Two pitches from prose; two single-rope rappels with table and lines. Review: removed rappel table, rappels and descent_text; no drop or rope length, rappels named only in the gear section.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_tangled_up_in_blue": {
+  "area": "ca_v_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Go past the first bolt of Superfluous Bolt to the foot of a shallow ramp and dihedral. Head straight up past a bolt to a narrow right-facing corner holding a thin crack that widens, and follow it to an overlap. Pull over, face climb past one more bolt and belay atop the flake system."
+   },
+   {
+    "pitch": "2",
+    "notes": "Merge with Guillotine and take one last easy pitch to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113630261"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113630261": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tangled_up_in_blue.txt"
+   },
+   "changed": "Pitch 1 from prose; pitch 2 is the shared finishing pitch. Review: kept; second pitch is stated as one easy shared pitch to the top.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_crawford_s_corner": {
+  "area": "nv_tango_towers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A dirty lead up the brush-filled gully to the foot of the main crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "A long lead up the main crack in the corner to a ledge high on the feature. Carry gear up to 5 inches, weighted toward thin hands through fist sizes."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106273375"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106273375": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_crawford_s_corner.txt"
+   },
+   "changed": "Two pitches from prose. Review: kept; the text gives two leads matching the stored count; the ledge is not called the top and the note does not claim it.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_desperado_2": {
+  "area": "ut_bongeater_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a flaring, right-slanting offwidth with little protection to a ledge, then traverse left along a thin flared crack that takes gear poorly. At its end a very reachy, committing slab move, possibly 5.10a, gains a ledge. Belay from the sling at the chimney base, or link into the next lead."
+   },
+   {
+    "pitch": "2",
+    "notes": "Jam, lieback or squeeze up the twin cracks, around 5.9+ in feel, to a stance with a slung horn. Finish up the chimney, about 5.8, and exit right to chain anchors. Large cams are needed, with small cams and medium nuts near the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105854561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105854561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_desperado_2.txt"
+   },
+   "changed": "Two pitches from prose; grades left in notes since they are the writer's impressions. Review: kept; sling belay is stated (linking is an option) and the gear section refers to a second pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Text suggests the climb is harder than a 5.8 guide grade, with a slab move near 5.10a; stored grade is 5.9+."
+  }
+ },
+ "skip_reasons": {
+  "ut_nostrum": "no per-pitch text",
+  "va_ert_echo_rock_traverse": "no per-pitch text",
+  "ut_the_falcon": "no per-pitch text; descent only points to another route",
+  "nc_curt_johnson_memorial_route": "no per-pitch text",
+  "ut_urine_trouble": "no per-pitch text",
+  "ca_echoes": "no per-pitch text",
+  "ca_lucky_charms": "no per-pitch text; rappel mentions two ropes without saying they are required",
+  "co_carter_route_2": "no per-pitch text; rappel anchor called uninspiring",
+  "co_lost_in_the_netherlands": "no belay divisions; rappel has no stated rope reach",
+  "co_trash_it_and_move_on": "first pitch is another route; rappel rope reach unclear",
+  "nh_the_square_route": "no per-pitch text; two-rope rappel mentioned but not stated as required",
+  "ut_table_for_three": "text too terse to divide pitches",
+  "wv_pillow_rock": "first pitch is another route",
+  "ut_ana": "no per-pitch text; rappel is only an alternative to walking off",
+  "ca_pencil_necked_geek_2": "first belay only implied and pitches 2 and 3 not described individually",
+  "nc_black_bear_roof": "text describes one lead but 2 pitches are stored",
+  "ny_unwanted": "the only belay is hedged as a probable one; no pitch division stated"
+ }
+}

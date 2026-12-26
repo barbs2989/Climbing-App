@@ -1,0 +1,124 @@
+{
+  "wy_seminoe_sam": {
+    "area": "wy_east_side_of_seminoe_mountains",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start up the obvious off-hands splitter, which passes some precarious, medium-sized loose blocks. Belay at a hanging ledge above them."
+      },
+      {
+        "pitch": "2",
+        "notes": "Carry on to a ledge where a tree bars the way, and make a sketchy mantel on its skinny trunk. Head up and left through a huge, detached, hollow flake in a left-facing dihedral, where you have to commit to gear in the flake, then continue to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109054590"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109054590": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_seminoe_sam.txt"
+      },
+      "changed": "Two leads split at the hanging belay ledge. No per-pitch grades or lengths given. No descent in the text.",
+      "pitch_count_found": 2,
+      "unsure": "The split rests on the one belay ledge named in loosely written prose; the text never numbers the pitches."
+    }
+  },
+  "wy_skull": {
+    "area": "wy_poland_hill_climbs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "crux": true,
+        "notes": "Scramble up to reach an easy-angled crack for hands in a corner facing right. Power quickly through the overhanging section above, which is the crux. Stop to belay just under the wide section."
+      },
+      {
+        "pitch": "2",
+        "notes": "Tackle the slot, roughly 5.9, which takes good protection, and belay on top. The route has no bolts or fixed anchors."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. Walk off the back of the formation.",
+      "descent_text": "From the top, walk off the back side of the formation."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105752200"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752200": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_skull.txt"
+      },
+      "changed": "Two leads from the prose belays; walk-off written. The hedged 5.9 is in the notes only.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_soler_eclipse": {
+    "area": "wy_south_and_east_faces",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 12,
+        "crux": true,
+        "anchor": "hanging belay",
+        "notes": "Climb the face left of Soler to the first bolt, then follow technical face and arete moves to a reachy lieback onto a good hold above the obvious roof. A second hard section follows at once, leading to a hanging belay that stays out of sight until you reach it."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10a",
+        "notes": "Easier climbing leads to the top, with fewer than 12 bolts to the anchor. Stay with the bolt line, since deceptive holds can draw you right onto poor rock."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105715544"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105715544": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_soler_eclipse.txt"
+      },
+      "changed": "Two numbered bolt pitches. No lengths given; no descent in the text. Review: anchor type 'bolted' is not stated; left as hanging belay.",
+      "pitch_count_found": 2
+    }
+  },
+  "wy_solstice": {
+    "area": "wy_main_moonstone",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 58,
+        "bolts": 7,
+        "anchor": "2 bolts",
+        "notes": "Mostly bolted climbing that crosses a few cracks, where nuts or small cams up to 0.4 help. Only two bolts lead to an intermediate anchor about 70 feet up, just right of a large flake on a good ledge; it is best passed in favour of the higher anchor."
+      },
+      {
+        "pitch": "2",
+        "bolts": 8,
+        "notes": "Keep following bolts; the pitch tops out in a water groove immediately right of Central Crack."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112033036"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112033036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_solstice.txt"
+      },
+      "changed": "Two numbered pitches, breaking at the 190 ft anchor. Rappel line is the two-rope sentence; no descent_text. Review: the text does not give the intermediate anchor two bolts (two bolts lead to it); removed the unstated 'bolted' anchor on pitch 2. Two-rope sentence kept: the text rappels on two 60 m ropes and the first pitch is 190 ft.",
+      "pitch_count_found": 2,
+      "unsure": "The text says to rappel with two 60 m ropes; skipping the intermediate anchor is the writer's suggestion."
+    }
+  },
+  "skip_reasons": {
+    "wy_shake_your_money_maker": "upper part is a much harder alternative (5.11c) and the grades contradict the stored 5.7; little beyond bolt counts",
+    "wy_stairway_to_heaven_rainy_day_friends_guns_up": "no per-pitch text; describes three routes together",
+    "wy_ultra_violets": "writer did not climb the offwidth pitch; no descent given",
+    "wy_stone_moses": "reads as one lead to the first anchor plus an optional easy continuation onto a neighbouring route, described in one sentence",
+    "wy_tad_s_route_name_pending": "second pitch has no description beyond naming the arete"
+  }
+}

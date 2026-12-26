@@ -1,0 +1,284 @@
+{
+ "ca_ring_around_the_rosey": {
+  "area": "ca_sinister_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the west side, jam a hand crack to a flake, then move rightward across to a ledge and set the belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb upward from the ledge past a single bolt and finish by way of a crack. It is not certain that there are anchors on top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113924486"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113924486": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_ring_around_the_rosey.txt"
+   },
+   "changed": "Two-lead table from the prose belay; no grades or lengths; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_second_thoughts_3": {
+  "area": "ca_echo_rock_e_face_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on the south buttress of Echo Rock at the T.S. Special start. Rather than taking the prow, step right around the corner and follow a low-angle dihedral until it turns into a threatening bombay chimney, where you shift right to belay."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "crux": true,
+    "notes": "Head up and left, clipping three bolts through the hardest climbing to gain the prow, then finish by way of a corner, which tops out the buttress."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105859658"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105859658": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_second_thoughts_3.txt"
+   },
+   "changed": "Two-lead table; three bolts and crux on the second lead. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_solstice_celebration": {
+  "area": "ca_solstice_celebration_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "notes": "Follow the left-leaning black streak on the right side of the buttress, clipping two bolts, to a belay where the rock slopes."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left from the belay into a crack and stay with it to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Downclimb 4th class terrain to the right.",
+   "descent_text": "From the top, go down to the right on 4th class terrain."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105956475"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105956475": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_solstice_celebration.txt"
+   },
+   "changed": "Two-lead table and downclimb descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_squeeze_my_lemon": {
+  "area": "ca_avalanche_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Gear anchor",
+    "notes": "Fourth class scrambling gets you to the start. Climb a grubby, crumbling section into the big flaring black chimney, clip its lone bolt, and squeeze upward with sparse, inventive gear to an alcove under a short roof crack, where you build a gear anchor (two 3 inch pieces and one 2 inch)."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Bolted anchor",
+    "notes": "Stuff gear high into the roof crack and pull the strenuous moves around the lip onto an exposed slab; the belayer needs to stay sharp, particularly with the second. A crash pad is advised for this lead, which ends at a bolted anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107133730"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107133730": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_squeeze_my_lemon.txt"
+   },
+   "changed": "Two-lead table split at the gear anchor in the alcove; rappel line from the stated 70 m rope. Review: removed rappel and descent lines; starting anchor only implied, rope length only in the protection notes.",
+   "pitch_count_found": 2,
+   "unsure": "The split at the alcove is read from the gear anchor there plus the mention of a second pitch."
+  }
+ },
+ "ca_sublimation": {
+  "area": "ca_fortress_the_7",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "A long lead up the straight-in crack, with a thin crux section and plenty of sustained climbing, ending on a huge ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "A shorter, easier but runout lead continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107098732"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107098732": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_sublimation.txt"
+   },
+   "changed": "Two-lead table; no grades since the text does not grade either lead clearly. Review: removed descent line; it offers a rappel with no rope reach.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_tabby_treat": {
+  "area": "ca_v_north_face",
+  "set": {
+   "rappels": "None. Walk off to the right.",
+   "descent_text": "Walk off to the right from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105791213"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105791213": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tabby_treat.txt"
+   },
+   "changed": "Descent only; the pitches are not described one by one."
+  }
+ },
+ "ca_the_guillotine_2": {
+  "area": "ca_v_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Lieback big sharp flakes, the guillotine flake among them, up a right-facing corner into a short, well-protected squeeze chimney that is the crux, then struggle on to a comfortable belay. The chimney can be bypassed by a committing and very runout lieback."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "Easy but runout friction climbing leads to the top of the rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the right.",
+   "descent_text": "Walk off to the right from the top of the rock."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105791199"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105791199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_guillotine_2.txt"
+   },
+   "changed": "Two-lead table and walk-off.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_the_sanga_s_on_fire": {
+  "area": "ca_trad_crag_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starting from a 20 foot flake on the big ledge that splits the crag, follow a clean finger crack as it arches up the pale varnished face to a ledge about 40 feet short of the top. The lead is roughly 100 feet."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "A short, steep hand crack finishes to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105723274"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105723274": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_sanga_s_on_fire.txt"
+   },
+   "changed": "Two-lead table. Long rappel mentioned without rope length, so no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_tony_carbonie": {
+  "area": "ca_inauguron_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "On the right side of the dome, make tricky slab moves up and left, continue on steeper rock past bolts, then angle right over the face to the foot of a crack system and belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Follow the crack to the top, placing medium to large gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106783911"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106783911": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tony_carbonie.txt"
+   },
+   "changed": "Two-lead table; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_twinkie_defense": {
+  "area": "ca_right_side_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in a left-facing corner to the left of the tower and follow cracks to a gear belay in a large cave-like alcove."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the cave on its right side, taking care around a big loose block, and continue to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the left on 4th class terrain."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108396992"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108396992": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_twinkie_defense.txt"
+   },
+   "changed": "Two-lead table and walk-off; the optional two-rope rappel is left out.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_quit_while_you_re_ahead": "no per-pitch text",
+  "ca_sleight_of_hand": "no per-pitch text",
+  "ca_spider_s_line": "no per-pitch text",
+  "ca_stylite": "no per-pitch text",
+  "ca_take_a_number": "no per-pitch text",
+  "ca_the_balloon_that_would_not_die": "no per-pitch text",
+  "ca_the_soloist": "no per-pitch text",
+  "ca_the_trough": "optional split with several anchors; no per-pitch text",
+  "ca_trying_to_go_straight": "no per-pitch text",
+  "ca_scorpion": "pitches given only as bolt counts; both rappels are rope stretchers",
+  "ca_the_gambler": "first pitch is only another route's start; rappel has no rope length",
+  "ca_the_owl_s_revenge": "only one of two pitches described",
+  "ca_shady_character": "review: two-pitch split only suggested; no belay stated at the ledge",
+  "ca_the_powers_that_be": "review: pitch text is bolt counts; rappel start and stations only implied",
+  "ca_triple_overhang": "review: page reads as a single lead with an optional belay"
+ }
+}
