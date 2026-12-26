@@ -1,0 +1,648 @@
+{
+  "nh_viewfinder": {
+    "area": "nh_05_the_dark_passenger",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "oak tree",
+        "notes": "Gain the starting flake by stemming off the tree, or skip the tree at a slightly harder grade, and protect above it, placing gear only where the flake touches the cliff. Mantle to a good ledge, work out a tricky slab past a couple of bolts, then run up easy slab along a clean white streak to an oak tree belay with a rappel set-up."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "anchor": "2 bolts",
+        "notes": "Step above the tree onto ledges, go right to a big flake and use it to reach the low-angle slab. An easy, somewhat run-out slab leads to two short headwalls split by a ledge, climbed on bolts and gear. From below the last steep headwall, gain the obvious crack, avoid relying on one suspect block, and finish with a puzzling crux and a mantle to the anchor; good rope management matters here to avoid a ground fall."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113526036"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113526036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_viewfinder.txt"
+      },
+      "changed": "Both pitches, rappel line and descent. No station table (stations not listed). Review: kept the descent lines with the hedge on reach restored.",
+      "pitch_count_found": 2,
+      "unsure": "The text calls both the start moves and the finish move hardest, so no pitch is flagged as crux."
+    }
+  },
+  "nh_walkin_in_the_rain": {
+    "area": "nh_abel_s_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 46,
+        "anchor": "bolts",
+        "notes": "Head up the right side of the slab to a belay at bolts; little gear is called for."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 46,
+        "notes": "Carry on up the slab from the bolt belay to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111840521"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111840521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_walkin_in_the_rain.txt"
+      },
+      "changed": "Both pitches; per-pitch grade omitted (same as route). No descent given. Review: reworded the protection remark.",
+      "pitch_count_found": 2,
+      "unsure": "Text is very brief for both pitches."
+    }
+  },
+  "nh_waterloo": {
+    "area": "nh_ethan_s_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.3",
+        "lengthM": 30,
+        "notes": "Right of the tree island that splits the slab, climb poor, run-out rock to a pothole that sits higher than the island, and belay."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.4",
+        "lengthM": 46,
+        "notes": "Go directly up the slab above the pothole to the top, with little protection."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111840463"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111840463": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_waterloo.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nh_way_of_the_peaceful_warrior": {
+    "area": "nh_2_indigenous_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 15,
+        "anchor": "tree ledge",
+        "notes": "Two slab starts: the right one is 5.7, the left one a hard 5.9. Climb to a band of overlaps and follow the features through them to a ledge with trees. The route can also be run as one long pitch."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9",
+        "lengthM": 15,
+        "anchor": "tree",
+        "crux": true,
+        "notes": "Walk up and slightly left onto the slab, follow features up and right to a bolted overlap, pull the crux there and finish at a tree anchor on the right."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "From the finish, one option is to carry on up and leftward across clean rock, reach an anchor on a tree and leave on foot to the left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107652114"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107652114": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_way_of_the_peaceful_warrior.txt"
+      },
+      "changed": "Both pitches and descent; no rappels line.",
+      "pitch_count_found": 2,
+      "unsure": "The walk-off is offered as an optional continuation past the top."
+    }
+  },
+  "nh_weenie_route": {
+    "area": "nh_5th_flatiron",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 18,
+        "anchor": "gear",
+        "notes": "Climb the first slab by any of its mossy cracks to a large ledge and build a gear belay; the right-hand line is easiest but blockier and looser."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 12,
+        "anchor": "slung boulder",
+        "notes": "Step right from the belay, climb a small mossy chimney to the top of the cliff, watching for loose blocks, and sling a big boulder roughly 20 ft back from the edge."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. Rock hop a short way up to the Cornice Trail and walk down.",
+      "descent_text": "Hop over boulders a little way to reach the Cornice Trail, then either go on to the summit of Mt. Jefferson or pick a trail down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/119505602"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119505602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_weenie_route.txt"
+      },
+      "changed": "Both pitches, rappels and descent.",
+      "pitch_count_found": 2
+    }
+  },
+  "nh_wet_lichen_dreams": {
+    "area": "nh_3_the_big_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10",
+        "lengthM": 27,
+        "anchor": "2 bolts",
+        "crux": true,
+        "notes": "Climb a moderate slab on gear to a bolt about 20 ft up, continue past another bolt to beneath the big roof, clip the bolt above it and use a flake to make the crux pull over. Gear protects the face above to a ledge."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "lengthM": 21,
+        "anchor": "2 bolts",
+        "notes": "Follow a string of flakes and cracks, which take gear well, to the anchor on top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107651994"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107651994": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_wet_lichen_dreams.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nh_what_s_up_yankee": {
+    "area": "nh_1_left_side",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "trees",
+        "notes": "Climb the dirty corner at the far right end of the ledge, then traverse right on a flat slab to a belay in the trees, 40 to 50 ft in all."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go back left and up the slab between two large flakes about 2 ft apart. Leave the top of the left flake with a step left and a return rightward over a thin lichen streak and friction roughly 25 ft (about 5.4) to a flake that bends right. Finish leftward on B-Day, which tends to be drier, or continue up past the left end of the obvious horizontal overlap, 150 to 160 ft. A variation up the right-hand flake and a hollow razor flake is about 5.7 and very poorly protected."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109675195"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109675195": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_what_s_up_yankee.txt"
+      },
+      "changed": "Both pitches; grades omitted (same as route); length ranges kept in notes. No descent given.",
+      "pitch_count_found": 2,
+      "unsure": "The writer is not certain these flakes match the original line."
+    }
+  },
+  "nh_when_the_dog_bites": {
+    "area": "nh_middle_sugarloaf_main_face",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "After a move or two, pick up a well-protected crack system and follow it until it fades below a steep slab with a high bolt. Past the bolt, trend rightward to a good ledge; a shallow corner about 8 ft over it holds a natural thread. The pitch is 110 to 125 ft and about 5.8, perhaps 5.9."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 30,
+        "anchor": "rappel anchor",
+        "notes": "Climb the face just left of a shallow right-arching corner, pull over the arch near its high point and take the bolted slab above, trending left at the top to the rappel anchor of Suzy Q; 5.7 to 5.7+. Ignore an angle piton on a flake to the right, which belongs to Skyline Promenade."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111299056"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111299056": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_when_the_dog_bites.txt"
+      },
+      "changed": "Both pitches; graded as ranges so left in notes. No descent line (no rope reach given).",
+      "pitch_count_found": 2
+    }
+  },
+  "nh_yak_between_worlds": {
+    "area": "nh_2_height_of_land",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8",
+        "anchor": "gear",
+        "crux": true,
+        "notes": "Climb the shallow, mossy corner, step left at a stance to clip the lone bolt, and take the face immediately left of it, which is the crux. Set a gear belay above, or link into the next pitch."
+      },
+      {
+        "pitch": "2",
+        "anchor": "tree",
+        "notes": "Continue to the trees, or bear right to a tree island with a small oak, 3 to 4 inches thick."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109529901"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109529901": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_yak_between_worlds.txt"
+      },
+      "changed": "Both pitches, the single-rope rappel table and descent lines. The direct rappel from the trees was left out. Review: removed rappel table, rappels line and descent: a 95 ft drop with no single rope length named; rappel remark dropped from pitch 2.",
+      "pitch_count_found": 2,
+      "unsure": "Second pitch is described in only one line; the table is for the single-rope option, not the direct rappel from the trees."
+    }
+  },
+  "nh_zanzibar": {
+    "area": "nh_5_the_main_cliff",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin in a corner with some vegetation and climb easy rock past the fixed tree anchor of a neighbouring route to the top of the buttress."
+      },
+      {
+        "pitch": "2",
+        "anchor": "tree",
+        "notes": "Stay with the same crack system: low-angle at first, then a surprisingly steep section, continuing above it to a tree anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106494566"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106494566": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_zanzibar.txt"
+      },
+      "changed": "Both pitches; no grades. No descent given.",
+      "pitch_count_found": 2,
+      "other_findings": "Text calls the steep section of pitch 2 5.6; stored route grade is 5.5."
+    }
+  },
+  "nj_a_time_for_action": {
+    "area": "nj_headhunter_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Scramble to the highest tree on the slanting ledge and climb the orange corner to its right for about 15 ft until you can step left into the left of two parallel cracks. Go up to a horizontal crack, use it to reach the right-hand crack, then move right and take the middle of a ceiling at a corner crack to the ledge shared with Route 209."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go right along the ledge, where a seam and some small blocks lead upward to finish."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115791416"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115791416": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_a_time_for_action.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_another_roadside_attraction": {
+    "area": "nj_a_roadside_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6",
+        "notes": "Begin 10 ft to the right of Dead Man's Curve and follow the left-facing corner crack up to a block where you belay."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7",
+        "anchor": "gear in horizontals",
+        "notes": "Leaving the block, pass the first prow on its right, then take the second prow on its left to an overhang. Hand traverse about 8 ft left to a small ledge and go up a short slab to belay in horizontal cracks."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "1 rappel from a large chockstone 80 feet right, atop The Chiseler; a 70 m rope reaches the ground.",
+      "descent_text": "Scramble or lead on rightward to a grassy area; the rappel is 80 feet to the right at a large chockstone atop The Chiseler. A 70 m rope reaches the ground, while a 60 m rope should leave a downclimb from a safe spot, so knot the ends."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109286023"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109286023": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_another_roadside_attraction.txt"
+      },
+      "changed": "Both pitches, rappel line and descent. Review: dropped the all-capitals abbreviation from the lines.",
+      "pitch_count_found": 2,
+      "unsure": "Read the scramble or rightward lead as the way to reach the rappel, not as a separate walk-off."
+    }
+  },
+  "nj_buddha_s_delight": {
+    "area": "nj_j_friends_in_high_places_area",
+    "set": {
+      "rappels": "None. Walk off from the ledge at the top.",
+      "descent_text": "Walk off from the ledge above the notch."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118772706"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118772706": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_buddha_s_delight.txt"
+      },
+      "changed": "Descent only; the text describes one short lead, so no pitch table.",
+      "other_findings": "Stored pitch count is 2 but the text describes about 15 to 20 ft of crack to a ledge, sometimes used as a first-pitch variation of That Was Zen, This is Tao."
+    }
+  },
+  "nj_cast_less_point": {
+    "area": "nj_c_smiley_slopes",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start at a left-trending, left-facing inside corner and climb it to just right of the jutting nose about 25 ft up. Go into the gully and up its left side, using the nose rock for hands, move onto the right side of the ridge at a smaller nose, and finish up gully and ridge, passing right of two peeling cedars and just left of one that forks low into two trunks. A low directional on the ridge can cut rope drag; expect loose rock and vegetation."
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue up the slab, just left of an old cedar with drooping branches, to a flat block on the right at the summit platform, 15 to 20 ft right of a big dead stump. The top section is run-out."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114483260"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114483260": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_cast_less_point.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_chimney_sweep": {
+    "area": "nj_d_die_hard_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.3",
+        "anchor": "slung chockstone",
+        "notes": "Climb easy rock trending left to a crumbly, shale-layered overhang, traverse left beneath it and around a small corner to a notch ledge with a slung chockstone."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.5",
+        "anchor": "trees",
+        "notes": "Stem up the notch, or take the easier way around on its left, into the chimney. The overhanging exit is awkward and feels hard if done poorly; belay at medium-sized trees on top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115789284"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115789284": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_chimney_sweep.txt"
+      },
+      "changed": "Both pitches. No descent lines: the recommended rappel needs a second rope.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_dead_climber_s_society": {
+    "area": "nj_i_triumverate_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Right of Triumverate at the base of the block, climb a short dihedral onto the face, pass the ledge and work across into the upper dihedral. Follow that corner for 35 to 40 ft, then exit left under the overhang to belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Pull the overhang, using a long sling of about 4 ft to limit rope drag, and climb the upper face past two horizontal cracks to the top. Belay at the trees or at bolts far to the right."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106411644"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106411644": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_dead_climber_s_society.txt"
+      },
+      "changed": "Both pitches. No descent line (no rope reach given).",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_death_ledges": {
+    "area": "nj_h_the_black_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Follow the groove under the prow for about 20 ft to a bulging overhang, pass it on the left and reach the small belay ledge of Valhalla."
+      },
+      {
+        "pitch": "2",
+        "notes": "Leave the belay up and right toward the cave-like inset, then head up and left over steep rock to the big roof. The dark wall leads you round the roof and on upward; this part is run-out."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118772657"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118772657": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_death_ledges.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_dreams_of_jessica": {
+    "area": "nj_ronca_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the face 5 ft to the right of Do or Fly, aiming for the right side of the big ceiling, and belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go through the roof by way of a thin seam, with a strenuous move at the lip."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115792400"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115792400": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_dreams_of_jessica.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_easter_egg_hunt": {
+    "area": "nj_d_die_hard_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6",
+        "anchor": "gear at sawed-off stump",
+        "notes": "Climb the corner past an old piton into a wide groove, exit it on the left and build a gear belay at a sawn-off stump; a #3 Black Diamond cam is useful."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "crux": true,
+        "notes": "Follow the left-facing corner to a roof and make the awkward crux pull through the crack on its right, protectable with a #4 cam, into a vegetated corner. The old corner finish is choked with plants; a suggested alternative moves 5 ft left to a slabby face and finishes left of the jutting roof. Some rock is loose."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. Walk right to a 4th class ramp and downclimb it.",
+      "descent_text": "Walk right from the top to a 4th Class ramp and downclimb it."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109286160"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109286160": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_easter_egg_hunt.txt"
+      },
+      "changed": "Both pitches, rappels and descent.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_easy_day_for_an_old_lady": {
+    "area": "nj_h_the_black_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb up and left into a dihedral capped by an overhang, follow it to the roof and move left, then work back right past a steeper bit for about 18 ft to the belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Take the groove above up and left to the overhang, traverse right around it to an arete and climb that to the top. An extra belay before the last section will reduce rope drag, making three pitches."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106412877"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106412877": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_easy_day_for_an_old_lady.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_fissure_of_the_middle_way": {
+    "area": "nj_c_smiley_slopes",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb over short thin slanting cracks and up a straight 4 to 6 inch crack, traverse right 10 to 15 ft to a big left-facing corner and go up it 10 to 15 ft. Exit up and right onto the slab (5.3) to a tree at its center. A harder, poorly protected variation, perhaps 5.7, takes the steep face right of the corner."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.5",
+        "notes": "Head more or less straight up with some delicate footwork, finishing just right of a thick mature pine. Loose rock and vegetation are present."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115125745"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115125745": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_fissure_of_the_middle_way.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_forces_of_pfurry": {
+    "area": "nj_q_zombie_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start as for Zombie, taking the ramp until a level crack splits a wall that faces left. Follow that crack rightward and around an arete, climb the face and then angle right to the belay."
+      },
+      {
+        "pitch": "2",
+        "crux": true,
+        "notes": "Climb the arete out onto the crux roof, then carry on into the dihedral and up it to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118772796"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118772796": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_forces_of_pfurry.txt"
+      },
+      "changed": "Both pitches. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "nj_friends_in_high_places": {
+    "area": "nj_j_friends_in_high_places_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "gear",
+        "notes": "From the slab beside the open book, follow a groove to a small roof, pass it at its right end, then pull the middle of the bigger roof on large holds; it protects well there, but gear is thin above. Continue to a grassy ledge and belay at its left end with gear around 1.5 inches."
+      },
+      {
+        "pitch": "2",
+        "anchor": "gear or trees",
+        "notes": "Climb the corner above, cut hard right through poison ivy and a birch onto a sloping dirt ledge with loose rock, and weave through small trees to a 20 ft crack. At its top go left around suspect blocks and a tree and on to the top, belaying on small gear or trees. Rope drag can be bad."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110323704"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110323704": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_friends_in_high_places.txt"
+      },
+      "changed": "Both pitches, rappel line and descent. Review: removed rappels and descent lines: no rope length stated and they point at another route. Praise and the cam assumption removed.",
+      "pitch_count_found": 2,
+      "other_findings": "Route is noted as overgrown with trees, poison ivy and loose rock."
+    }
+  },
+  "skip_reasons": {
+    "nh_veterans_of_foreign_walls": "leads numbered two ways (P2 and P2-3); descent unsure whether one 70 m rope reaches",
+    "nj_denture_grip": "pitch 1 is only the start of another route with nothing of its own described"
+  }
+}

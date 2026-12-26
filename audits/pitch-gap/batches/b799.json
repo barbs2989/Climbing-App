@@ -1,0 +1,298 @@
+{
+ "nv_blind_spot": {
+  "area": "nv_jackrabbit_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Take the chimney until it pinches into an offwidth below an overhang, roughly 6 m up. The crux is squeezing through the bulge, tight and hard to see in; wide cams help here and may be wanted again higher. Belay a little way up the crack above."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106171424"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106171424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_blind_spot.txt"
+   },
+   "changed": "First pitch and rappel line; upper pitch not described. Review: removed both descent lines (60 m rope ends short, downclimbing needed; anchor hedged, on bushes). Pitch 1 kept: belay stated, covers 1 of 2.",
+   "pitch_count_found": 1
+  }
+ },
+ "nv_coronary_bypass": {
+  "area": "nv_mossy_ledges_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the left base of the buttress, head up and rightward to a stance below the right-hand edge of the hanging block, and belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Get past a small overhang, then follow the varnished face up to a large ledge, where a bolted rappel station sits on the right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106244796"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106244796": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_coronary_bypass.txt"
+   },
+   "changed": "Two leads from the described belays. No descent line: no rope length or drop stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_dane_s_death_route": {
+  "area": "nv_divided_sky_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A gully or wide chimney with a few moves around 5.5 to 5.6 and plenty of loose rock. After roughly 30 m, belay well below the black varnished hand crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Loose, unprotectable climbing of about 5.4 to 5.5 for the first 12 to 18 m, where the hard part is trusting the holds. At the headwall, take the short varnished crack (about 5.6 to 5.7, with good jugs, large cams useful) or slip left for an easy scramble to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119832431"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119832431": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_dane_s_death_route.txt"
+   },
+   "changed": "Two roped leads; the initial slab scramble is left as approach. No descent in text. Review: crux flag removed (word applies to one stretch, and the headwall crack is graded harder). Second lead kept to the top: no other belay is mentioned.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_geriatric_therapy": {
+  "area": "nv_black_wall_aka_happy_acres",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 18,
+    "anchor": "Bolted anchor",
+    "notes": "Climb the bolted face to a bolted anchor; carry four quickdraws."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "notes": "Step about 5 m left from the anchor, then go up the face beside a small left-facing corner, past little overhangs. Cracks and face holds then lead to an anchor on top of the neighbouring route. Gear is mostly 0.25 to 1 inch with a few pieces to 3 inches. The pitch is very long, and the belayer may need to shift left so the rope reaches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105933183"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105933183": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_geriatric_therapy.txt"
+   },
+   "changed": "Both pitches; no descent in text.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_gonzo_dogs": {
+  "area": "nv_hunter_s_thompson_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "notes": "Follow the right-hand of the two left-leaning cracks to a bolt just short of a large hueco, then go up and slightly right past three more bolts to a steep bulge split by a crack. Pull over to a ledge where a belay is possible at about 30 m, or carry on another 12 to 15 m to a ledge with a bush and belay there."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "A left-facing corner crack, shared with a neighbouring line, leads about 15 to 18 m to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the right and southeast, scrambling down a shallow gully and the boulder field to the base.",
+   "descent_text": "Walk off to the right, toward the southeast: cross the flat top, scramble down a shallow gully, then hike down through the boulder field to the base of the dome."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105813502"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105813502": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_gonzo_dogs.txt"
+   },
+   "changed": "Two pitches and walk-off. Review: kept the upper bush-ledge belay, which matches the stored two pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_grizzly": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "The left-hand approach pitch leads up to an anchor in a bowl."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Take the right-hand bolt line to a no-hands rest under a steep varnished wall. Positive holds shrink over the next three bolts, ending in the crux, a long reach off a tiny crimp right below the chain anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612042"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612042": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_grizzly.txt"
+   },
+   "changed": "Approach pitch plus main pitch; rappel line. Review: removed both descent lines: the starting anchor is not named, and a multi-pitch length has no rappel count or stations for one 60 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_intestinal_flu": {
+  "area": "nv_sheep_skull_crags",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Slings",
+    "notes": "Climb the wide chimney on the right side of the orange pillar to the top of the large wedged chockstone, about 15 m up. A belay with slings here is optional but helps limit rope drag. Bring wide gear."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Fixed slings",
+    "notes": "Swing out left around a roof and follow the offwidth to its top, belaying at fixed slings."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105733139"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105733139": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_intestinal_flu.txt"
+   },
+   "changed": "Two pitches split at the optional chockstone belay; descent lines. Review: removed both descent lines: rappel is only an alternative to a walk-off. Kept two leads, the split the text advises for rope drag.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_night_cap": {
+  "area": "nv_main_rock_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The bolt line on the south face, immediately left of the big crack, leads to a two-bolt anchor. Either stop there or continue over the top to a newer pair of stainless hangers and belay at those."
+   },
+   {
+    "pitch": "2",
+    "notes": "Keep following bolts to the summit, passing a small overhang of roughly 30 to 45 cm. The top anchor is a newer bolt alongside an old rusty piece of metal."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106762052"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106762052": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_night_cap.txt"
+   },
+   "changed": "Two pitches. Bolt counts omitted (text conflicts). No descent line: the top anchor includes a rusty piece called junk. Review: kept: the text names the stainless hangers as the first belay.",
+   "pitch_count_found": 2,
+   "other_findings": "Text gives both four and five bolts for the first pitch."
+  }
+ },
+ "nv_soul_to_bear": {
+  "area": "nv_fringe_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "The left-hand approach pitch goes to an anchor in a bowl."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Clip the first three bolts shared with the neighbouring line, then branch right into a left-facing corner. Follow it up and around some rotten rock where it steepens, which is the crux, and finish on easy ground to an anchor off to the right. Linking back into the neighbouring line is another way to finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107612034"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107612034": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_soul_to_bear.txt"
+   },
+   "changed": "Approach pitch plus main pitch; rappel line. Review: removed both descent lines: the starting anchor is not named, and a multi-pitch length has no rappel count or stations for one 60 m rope. Review: neighbouring route name replaced (tripped the validator).",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_under_control": {
+  "area": "nv_out_of_control_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the big cave on the left side of the sandstone tower and fight up the chimney above; the opening moves are strenuous. Continue into the chimney and set the belay low down by the broad pod on the left-hand wall."
+   },
+   {
+    "pitch": "2",
+    "notes": "Another struggle gets you over the pod and into a clean, sharp crack with many face holds around it. Near the top, look left and traverse across to a very large ledge to belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120063693"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120063693": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_under_control.txt"
+   },
+   "changed": "Two pitches. No descent line: a two-rope rappel or a scramble toward another route.",
+   "pitch_count_found": 2
+  }
+ },
+ "nv_welcome_to_red_rocks": {
+  "area": "nv_east_face_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "A short lead up ramp-like corners below the hanging right-facing dihedral, ending at a belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12",
+    "crux": true,
+    "notes": "Climb the corner to a good stance under a bolt, then take the blank corner direct at 5.12, or go easier (about 5.11) by foot-traversing right on a horizontal crack, climbing face holds and hand-traversing back on a second crack. Higher up, either go right to a threaded anchor or finish up the steep featured face, with big holds but some runouts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105959443"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105959443": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_welcome_to_red_rocks.txt"
+   },
+   "changed": "Approach pitch plus corner pitch; rappel line from the threaded anchor. Review: removed both descent lines: the 70 m descent serves only the right-hand finish, not the upper face finish.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length of 15 m looks far too short for two pitches needing a 70 m rope to descend."
+  }
+ },
+ "skip_reasons": {
+  "nv_south_spring_arete": "no per-pitch text; rappel anchor mentioned without rope length",
+  "nv_third_crack_left_of_the_maw": "only a possible belay stance, second lead barely described; rappel given with double ropes"
+ }
+}
