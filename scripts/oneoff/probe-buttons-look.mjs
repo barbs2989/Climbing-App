@@ -110,13 +110,19 @@ const reon = () => page.evaluate(look => {
 const rehead = () => page.evaluate(look => {
   const T = { text: "#f1ede6", muted: "#a69d90", orange: "#ff8a3d", card: "#221f1b", edge: "#514a41" };
   const set = (b, st) => Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important"));
+  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+  const navy = c => { const [r, g, b, a] = rgb(c); return a !== 0 && r < 60 && b >= r + 8 && b > g && b < 110; };
+  const blue = c => { const [r, g, b, a] = rgb(c); return a !== 0 && b > 150 && b >= r + 40; };
+  const warm = c => { const [r, g, b] = rgb(c); return r > 200 && g > 120 && g < 200 && b < 110; };
   for (const n of document.querySelectorAll("div,span,button,h1,h2,h3")) {
-    const st = getComputedStyle(n), own = [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
-    if (n.tagName !== "BUTTON" && /^rgb\(24, 38, 46\)$/.test(st.backgroundColor) && n.getBoundingClientRect().width > 120) set(n, { background: T.card, "border-color": T.edge });
-    if (n.tagName === "BUTTON" && /^rgb\((98, 174, 232|37, 99, 235|59, 130, 246)\)$/.test(st.backgroundColor) && n.getBoundingClientRect().width < 60) { set(n, { background: "transparent", border: "1px solid " + T.edge, color: T.text }); n.querySelectorAll("svg").forEach(v => { v.style.color = T.text; }); }
-    if (!own || n.tagName === "BUTTON" || n.closest("button,nav")) continue;
+    if (n.closest("nav")) continue;
+    const st = getComputedStyle(n), own = [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()), box = n.getBoundingClientRect();
+    if (navy(st.backgroundColor) && box.width > 80 && !(n.tagName === "BUTTON" && n.getAttribute("aria-current"))) set(n, { background: n.tagName === "BUTTON" ? "transparent" : T.card, "border-color": T.edge });
+    if (n.tagName === "BUTTON" && blue(st.backgroundColor) && box.width < 60) { set(n, { background: "transparent", border: "1px solid " + T.edge, color: T.text }); n.querySelectorAll("svg").forEach(v => { v.style.color = T.text; }); }
+    if (!own || n.tagName === "BUTTON" || n.closest("button")) continue;
     const size = parseFloat(st.fontSize), caps = st.textTransform === "uppercase", col = st.color;
-    if (caps && size <= 13 && /^rgb\((255, 138, 61|98, 174, 232|232, 179, 57|240, 180, 41)\)$/.test(col)) set(n, { color: look === "ha" ? T.muted : T.orange, "letter-spacing": "0.8px" });
+    if (caps && size <= 13 && (blue(col) || warm(col))) set(n, { color: look === "ha" ? T.muted : T.orange, "letter-spacing": "0.8px" });
+    else if (!caps && size <= 15 && parseInt(st.fontWeight) >= 700 && blue(col) && box.width > 100) set(n, { color: T.text });
     else if (!caps && size >= 14 && size <= 17 && parseInt(st.fontWeight) >= 700 && /^Your (crews|groups)|^Groups to join|^Upcoming/i.test((n.innerText || "").trim())) set(n, { "font-family": '"Barlow Condensed","Arial Narrow",sans-serif', "font-size": "18px", "font-weight": "600", "letter-spacing": "0.7px", "text-transform": "uppercase", color: T.text });
   }
 }, LOOK);
