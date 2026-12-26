@@ -115,6 +115,7 @@ function researchBriefs(b) {
 const factLine = (x) => ({ id: x.id, field: x.field, value: x.value });
 function writeBriefs(b, onlyRetry) {
   const briefs = [];
+  if (b.line === "verify") return briefs; // a re-check writes nothing, so nothing is written or copy-checked
   // A text whose facts hold for the whole crag (a permit) is written ONCE, for the first climb there, and `take`
   // gives the same text to the others. Twenty writers' worth of one sentence would also read as a template.
   const sharedOnly = (t, k) => { const fs_ = (b.facts || []).filter((x) => x.target === t.id && String(x.field).split(".")[0] === k && x.pre !== "no"); return fs_.length > 0 && fs_.every((x) => x.share); };
@@ -240,7 +241,7 @@ function citedPages(b) {
   return urls.map((u) => pageFile(u)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8"));
 }
 function takeTexts(b, src, round) {
-  const texts = readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
+  const texts = b.line === "verify" ? [] : readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
   const judged = new Map(readAnswers(src, tagOf(b, round === 1 ? "judge" : "rejudge")).flatMap((a) => a.judgements || []).map((j) => [j.target + "|" + j.field, j]));
   const fresh = texts.filter((t) => t && targetOf(b, t.target) && t.field && t.value != null).map((t) => ({ target: t.target, field: String(t.field), value: t.value, facts_used: (t.facts_used || []).map(String), round,
     judge: judged.has(t.target + "|" + t.field) ? { verdict: judged.get(t.target + "|" + t.field).verdict === "ours" ? "ours" : "close", reason: String(judged.get(t.target + "|" + t.field).reason || "").slice(0, 200) } : null }));

@@ -68,7 +68,11 @@ export function buildPublish(b, { now = new Date() } = {}) {
     if (b.line === "verify") {
       if (!mine.length) continue;
       const stored = (t.stored || {})[key], x = mine[0];
-      if (!agree(f, x.value, stored)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
+      // A stored first-ascent line often carries the free ascent after it ("A. Climber, 1975. FFA: B. Other"):
+      // only the part before that is the first ascent, and only that is compared.
+      const held = key === "fa" && typeof stored === "string" ? stored.split(/[\s.,;(]*\bF[FW]A\b/i)[0] : stored;
+      if (needsWriter(f) || f.shape === "object") continue; // prose is not compared by a script
+      if (!agree(f, x.value, held)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
       out.counts.confirmed_live++;
       const le = t.kind === "route" && ledgerEntry(f, stored, [x], now);
       if (le && le.level !== "unconfirmed") { const e = enrichOf(out.ledgerOnly, t); (e.ledger = e.ledger || []).push(le); out.counts.locked++; out.fields.push(t.id + "/" + key); }

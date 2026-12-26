@@ -18,7 +18,7 @@ import { selectAllIn, SUPABASE_URL, headers, requireServiceKey } from "../lib/su
 import { isActiveLock } from "../lib/research-ledger.mjs";
 import { usageWeight } from "../lib/coverage.mjs";
 import { isFillerApproach, isFillerDescent } from "../../lib/fillerText.js";
-import { FIELDS, relevant, blank } from "./fields.mjs";
+import { FIELDS, relevant, blank, needsWriter } from "./fields.mjs";
 import { readLog, alreadyLooked, rankSources, readBoard, lessonsFor, lowYield, group3, DATA_DIR } from "./learn.mjs";
 import { newBatchId, stamp } from "./batch.mjs";
 
@@ -93,6 +93,9 @@ export function openFields(kind, row, disc, line, ctx) {
     const empty = isBlank(f, row);
     if (line === "fill" ? !empty : empty) continue;
     if (line === "fill" && f.write === "owner") continue; // a classification is never blank-filled by the team
+    // A RE-CHECK COMPARES VALUES, NOT PROSE. A script can say whether two figures agree; it cannot say whether a
+    // stored paragraph and a fresh fact do. The first re-check batch asked for 13 text fields and had them written.
+    if (line === "verify" && (needsWriter(f) || f.shape === "object")) continue;
     if (alreadyLooked(ctx.log, row.id, f.key, now)) { skipped.push(f.key); continue; }
     if (ctx.low && ctx.low.has(f.key + "|" + group3(disc))) { low.push(f.key); continue; }
     wanted.push(f.key);
