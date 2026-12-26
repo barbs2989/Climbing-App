@@ -8,6 +8,8 @@ interface CrewsViewSwitchProps {
   view: CrewsView;
   /** Mine: the climber's own crews (tab "crew"). Find: open crews and climbers (tab "discover"). */
   onPick: (view: CrewsView) => void;
+  /** Space under the switch. 0 when it closes a contour band, so the underline sits on the band's edge. */
+  mb?: number;
 }
 
 /**
@@ -17,9 +19,9 @@ interface CrewsViewSwitchProps {
  * boxes with icons. Both screens draw it at their top; Friends and Requests, which open from the
  * Menu, do not.
  */
-export default function CrewsViewSwitch({ view, onPick }: CrewsViewSwitchProps) {
+export default function CrewsViewSwitch({ view, onPick, mb = 12 }: CrewsViewSwitchProps) {
   const opts: [CrewsView, string][] = [["mine", "Mine"], ["find", "Find"]];
-  return <div role="group" aria-label="Crews view" data-crews-view={view} style={{ display: "flex", gap: 24, marginBottom: 12 }}>{opts.map(x => {
+  return <div role="group" aria-label="Crews view" data-crews-view={view} style={{ display: "flex", gap: 24, marginBottom: mb }}>{opts.map(x => {
     const on = view === x[0];
     return <button key={x[0]} onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined} style={VIEW_TAB(C, on)}>{x[1]}</button>;
   })}</div>;
