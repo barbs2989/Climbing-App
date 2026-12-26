@@ -37,7 +37,7 @@ fine; **72 went to research**.
 ## 3. Research (`RESEARCH-BRIEF.md`, `build-research.mjs`, `build-plan.mjs`)
 130 routes (the 72, plus the published-against-printed gaps of 1.3x or more). Each was researched online against
 the route's own published pages and timed trip reports. Result:
-- `plan.json`: **63 routes written**, each with its evidence, sources and what the page printed before and prints
+- `plan.json`: 63 routes, **61 written** and re-read with 0 mismatched (2 skipped, reasons in `result.json`), each with its evidence, sources and what the page printed before and prints
   after. Mostly corrected or completed published times (approach, summit, descent, total); also 8 trip plans' day
   hours, 5 ways in, 4 sentences.
 - `no-change.json`: 67. 19 where both figures are right on a full reading; 18 where the stored time holds and only
