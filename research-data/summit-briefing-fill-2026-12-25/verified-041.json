@@ -1,0 +1,93 @@
+{
+ "me_baxter_peak_abol_trail": {
+  "area": "me_baxter_peak",
+  "set": {
+   "gain_ft": 3967
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3967,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/katahdin-baxter-state-park/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Abol Trail: elevation gain 3,967 feet"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=560",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation Gain: 3,982 Feet (heading says 3,900 foot gain)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/katahdin-baxter-state-park/",
+    "https://myoutdoorbasecamp.com/?p=560",
+    "https://www.summitpost.org/abol-trail/162388"
+   ],
+   "confidence": "medium",
+   "notes": "Abol Campground. Maine Trail Finder prints 3,365 ft, which is less than summit minus trailhead (about 3,967 ft), so not used. SummitPost total may end at the Hunt Trail junction."
+  }
+ },
+ "me_baxter_peak_saddle_trail": {
+  "area": "me_baxter_peak",
+  "set": {
+   "dist_km": 8.28
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.28,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/maine/hiking/hike-mt-katahdin-via-chimney-pond-and-saddle-trails",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.29 miles, Out-and-Back from Roaring Brook Campground, so 5.145 mi = 8.28 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/maine/hiking/hike-mt-katahdin-via-chimney-pond-and-saddle-trails"
+   ],
+   "confidence": "medium",
+   "notes": "Roaring Brook. Maine Trail Finder legs (3.3 + 2.2 mi, not used) imply about 7% longer. gain_ft left out: The Outbound prints 3730 ft and 3714 ft, slightly under summit minus trailhead (about 3,780 ft)."
+  }
+ },
+ "nh_mount_washington_summit_huntington_ravine_trail": {
+  "area": "nh_mount_washington_summit",
+  "set": {
+   "dist_km": 6.12
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.12,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=1148",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.8 miles to summit (7.6 miles roundtrip) = 6.12 km one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myoutdoorbasecamp.com/?p=1148"
+   ],
+   "confidence": "medium",
+   "notes": "Pinkham Notch. gain_ft left out: the same page prints 4,186, slightly under summit minus trailhead (about 4,250 ft)."
+  }
+ }
+}
