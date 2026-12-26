@@ -1,3 +1,4 @@
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 import type { AreaRow } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { knotHead } from "../../lib/accents.js";
@@ -180,7 +181,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <button title="Back" onClick={onClose} aria-label="Back" style={POP_BACK}>{"←"}</button>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ color: C.text, fontSize: 18, fontWeight: 800, ...knotHead(C.brand) }}>All areas</div>
+          <div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase", color: C.text, fontSize:20, fontWeight:600, ...knotHead(C.brand) }}>All areas</div>
           {/* The subtitle used to read "<state> — tap a name to jump, ▸ to expand", which
               answers "what can I do here" and never "where am I". This screen is opened
               from an area page and covers it completely, so without naming the area you
