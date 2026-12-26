@@ -1,0 +1,279 @@
+{
+ "ca_the_good_book": {
+  "area": "ca_4_the_folly",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105865214"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105865214": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_good_book.txt"
+   },
+   "changed": "Fixed sentence: the text gets down from the top with long rappels needing a pair of ropes and gives no single-rope way. descent_text left out for that reason."
+  }
+ },
+ "az_crows_nest": {
+  "area": "az_chimney_rock",
+  "set": {
+   "rappels": "None. The way down is on foot, heading right from the top.",
+   "descent_text": "From the top, leave on foot by heading right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105738593"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105738593": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_crows_nest.txt"
+   },
+   "changed": "Walk-off to the right as stated."
+  }
+ },
+ "co_el_supremo": {
+  "area": "co_wigwam_dome",
+  "set": {
+   "rappels": "None. Walk off the top, going right and then down to the foot of the dome.",
+   "descent_text": "From the top, head off to the right on foot and work down to the base of the dome."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105763152"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105763152": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_el_supremo.txt"
+   },
+   "changed": "Walk-off as stated."
+  }
+ },
+ "co_locksmith_aka_dihedral_route": {
+  "area": "co_sphinx_rock",
+  "set": {
+   "rappels": "None. An easy walk-off goes around toward the climber's right.",
+   "descent_text": "An easy descent on foot goes around from the top toward the climber's right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105751372"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751372": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_locksmith_aka_dihedral_route.txt"
+   },
+   "changed": "Walk-off as stated."
+  }
+ },
+ "ut_jam_crack_route": {
+  "area": "ut_mule_hollow_wall",
+  "set": {
+   "rappels": "Two 60 foot rappels in a loose gully at the south end of the wall, or none by continuing south to another gully and downclimbing.",
+   "descent_text": "From the top, head left (south) to the gully at the southern end of the wall, where two 60 foot rappels through big loose blocks reach the base. The other choice is to carry on south and downclimb a later gully, which needs no rope work."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105740378"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105740378": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jam_crack_route.txt"
+   },
+   "changed": "Both ways down given in the text; each rappel 60 ft."
+  }
+ },
+ "ca_west_pillar": {
+  "area": "ca_eichorn_pinnacle",
+  "set": {
+   "rappels": "One rope is enough: rappel from the summit.",
+   "descent_text": "Get off the summit by rappel, for which a single rope is enough. The walk out can then go by the John Muir Trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106110296"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106110296": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_pillar.txt"
+   },
+   "changed": "Text states a one-rope rappel from the summit; the trail exit comes from its note on the link-up loop. Ground route after the rappel not described, so nothing more added."
+  }
+ },
+ "co_chains_of_love": {
+  "area": "co_fiddlehead",
+  "set": {
+   "rappels": "A 70 m rope lowers you from the top anchors to the ground. With a 60 m, lower to the anchor atop pitch one while staying clipped in, then one rappel reaches the ground.",
+   "descent_text": "With a 70 m rope you can be lowered from the top anchors all the way down. With a 60 m, the leader stays clipped to the line while lowering to the first-pitch anchor, and a single rappel from there finishes the descent."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105753145"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105753145": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_chains_of_love.txt"
+   },
+   "changed": "Both single-rope methods as stated."
+  }
+ },
+ "tn_5_the_wasteland_circus_circus": {
+  "area": "tn_5_the_wasteland",
+  "set": {
+   "descent_text": "Rappel from the rings at the top of the second pitch. It takes a 70 m rope; a 60 m leaves you hanging short of the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105933651"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105933651": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_5_the_wasteland_circus_circus.txt"
+   },
+   "changed": "rappels already filled."
+  }
+ },
+ "or_right_corner_arete": {
+  "area": "or_great_arch_the",
+  "set": {
+   "descent_text": "From the top of the second pitch, get back to the ground in two rappels on a single rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105842920"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105842920": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_right_corner_arete.txt"
+   },
+   "changed": "rappels already filled; only the one-rope option written."
+  }
+ },
+ "ak_right_side_walls_catch_of_fire": {
+  "area": "ak_right_side_walls",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope: from the top anchor to the pitch two anchor, then to the ground.",
+   "descent_text": "Rappel from the rings at the top down to the second-pitch anchor, then make another rappel to the ground. A 60 m rope does it."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108976555"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108976555": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_right_side_walls_catch_of_fire.txt"
+   },
+   "changed": "Single 60 m rappel line as stated."
+  }
+ },
+ "ak_timeless": {
+  "area": "ak_wedge_the",
+  "set": {
+   "rappels": "None. The recommended way down from the top of the tower is to walk off."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110787215"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110787215": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_timeless.txt"
+   },
+   "changed": "Walk-off is the text's recommended way; its long-rope rappel alternative omitted. No walk-off line described, so no descent_text."
+  }
+ },
+ "ca_chicken_pie_3": {
+  "area": "ca_ap_new_diversions",
+  "set": {
+   "rappels": "None. After the second pitch, leave the top on foot toward the right.",
+   "descent_text": "If you finish the second pitch, get down on foot by heading right from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106655892"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106655892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_chicken_pie_3.txt"
+   },
+   "changed": "Walk-off from the top as stated; the common rappel after pitch one only is not a descent from the top and has no length."
+  }
+ },
+ "ca_flash_of_the_blade": {
+  "area": "ca_razor_back",
+  "set": {
+   "rappels": "Three rappels with a single 70 m rope.",
+   "descent_text": "Descend by rappel; a single 70 m rope gets you to the ground in three rappels."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106906235"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106906235": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_flash_of_the_blade.txt"
+   },
+   "changed": "70 m single-rope option as stated; the other option omitted."
+  }
+ },
+ "ca_sheltering_sky": {
+  "area": "ca_candlelight_buttress",
+  "set": {
+   "rappels": "Rappel the route with a 70 m rope. The third pitch rappel leaves only about 4 to 5 feet of spare rope, and a 60 m does not look long enough.",
+   "descent_text": "Rappel back down the line from the bolted anchors using a 70 m rope. It only just reaches on the third pitch, so watch the rope ends there."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106937095"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106937095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_sheltering_sky.txt"
+   },
+   "changed": "From the text's note on the rappels; the doubt about a 60 m is kept hedged. 'Watch the rope ends' is added caution."
+  }
+ },
+ "ca_three_springs": {
+  "area": "ca_emigrant_wall",
+  "set": {
+   "rappels": "None. Walk off; from the last anchors, hike up the slabs to the dome's summit and watch for loose rock."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115402837"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115402837": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_three_springs.txt"
+   },
+   "changed": "Text offers walking off, or rappelling another route's anchors with no lengths; only the walk-off written. Walk-off line down from the dome not described, so no descent_text."
+  }
+ },
+ "skip_reasons": {
+  "ca_hall_of_mirrors": "Only 'rappel the route' with no rope or lengths, or finish by another named route.",
+  "ca_autobahn_3": "Ends at the top of Half Dome; no descent given.",
+  "co_bearcat_goes_to_hollywood": "Two rappels with no rope or rappel lengths.",
+  "co_tiger_s_tooth": "Only names another descent without describing it.",
+  "me_story_of_o": "Both fields already filled (note: text says one 60 m rope does it in two rappels, which the stored lines do not say).",
+  "ca_native_son": "No descent given.",
+  "or_night_vision": "No descent given.",
+  "or_smerk": "60 m reaches from the second anchor only; from the top (pitch three) the text is unsure.",
+  "ak_stoned_monkeys": "No descent given.",
+  "az_batteries_not_included": "Only a quoted two-shut rappel note; no rope or rappel length for the descent.",
+  "az_bob": "rappels already filled; rappels have no rope or lengths, so no descent_text.",
+  "az_rocky_horror": "No descent given.",
+  "az_triple_j_direct": "Summit anchors only; no descent given.",
+  "bc_crown_mountain_widowmaker_arete": "Both fields already filled.",
+  "ca_aerial_boundaries": "No descent from the top given (the rappels in the text reach the start).",
+  "ca_bigcone_buttress": "Only 'rappel the route', no rope or lengths.",
+  "ca_bish": "Borderline: short rappel, then another route's rappels broken up to avoid needing a second rope, but no rope or rappel lengths.",
+  "ca_east_edge": "Two rappels down another route with no lengths; the walk-off mentioned is from part-way.",
+  "ca_green_arch": "No descent given.",
+  "ca_jardine_s_hand": "Only a 35.5 m drop to the belay ledge on a 70 m (over 35 m); way down from the ledge not given.",
+  "ca_light_special": "No descent given.",
+  "ca_the_alcove_right_the_fellowship_of_the_mountain": "No descent given.",
+  "ca_whiskey_bill": "Ends at the summit anchor; no descent given.",
+  "co_behind_the_sun": "Long ropes advised, 140 ft rappel, 100 ft sections mentioned; no clear single-rope answer and not the fixed-sentence case.",
+  "ca_the_gamoke": "dropped in review: the text does not say how you reach the ground"
+ }
+}

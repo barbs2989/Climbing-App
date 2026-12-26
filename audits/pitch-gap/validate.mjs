@@ -27,7 +27,7 @@ for (const f of process.argv.slice(2)) {
     const SRC = /\b(the text|the source|guide ?book|the book|the author|the description|according to|mountain ?project|summitpost|the mountaineers|supertopo|thecrag|reportedly|reporter|the party(?! ledge))\b|\b(?:we|our|I|my|us)\b/i;
     for (const p of [...pd, ...(e.rappel_detail || [])]) for (const v of Object.values(p)) if (typeof v === "string" && SRC.test(v)) say(`${id}: names a source: "${v.match(SRC)[0]}"`);
     for (const p of e.rappel_detail || []) if (!String(p.notes || p.station || "").trim()) say(`${id}: rappel ${p.n} empty`);
-    if (pd.length >= 3 && c.row.grade && pd.every((p) => p.grade === c.row.grade)) say(`${id}: every pitch carries the route grade ${c.row.grade}`);
+    if (pd.length >= 3 && c.row.grade && !(e.review || {}).every_pitch_graded_in_text && pd.every((p) => p.grade === c.row.grade)) say(`${id}: every pitch carries the route grade ${c.row.grade}`);
     if ((c.row.pitch_detail || []).length && pd.length && !e.replace_pitch_detail) say(`${id}: has stored pitch_detail, no replace flag`);
     if ((c.row.rappel_detail || []).length && (e.rappel_detail || []).length && !e.replace_rappels) say(`${id}: has stored rappel_detail`);
   }

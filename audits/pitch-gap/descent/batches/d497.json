@@ -1,0 +1,281 @@
+{
+ "co_acid_rock_unknown_arete": {
+  "area": "co_acid_rock",
+  "set": {
+   "rappels": "None. Walk off toward the saddle from the anchors shared with Odysseus.",
+   "descent_text": "Finish at the shared anchors above Odysseus, to climber's right of the arete's last bolt. From there, walk off toward the saddle."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202736146"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202736146": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_acid_rock_unknown_arete.txt"
+   },
+   "changed": "Wrote the walk-off. Left out the alternative rappel on a neighbouring route (no rope or lengths given)."
+  }
+ },
+ "co_block_tower_mister_mantel": {
+  "area": "co_block_tower",
+  "set": {
+   "rappels": "None. Head off the backside and downclimb the gully separating Block Tower from Poe Buttress.",
+   "descent_text": "After the full two pitches, leave by the backside and downclimb the gully that separates Block Tower from Poe Buttress."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105935877"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105935877": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_block_tower_mister_mantel.txt"
+   },
+   "changed": "Wrote the walk-off for the full climb. Left out the rappel used only when stopping after pitch one."
+  }
+ },
+ "co_east_face_and_south_ridge": {
+  "area": "co_fourth_flatironette",
+  "set": {
+   "rappels": "None. Downclimb the route about 75 feet, then walk off west along an easy ledge.",
+   "descent_text": "Reverse the route for roughly 75 feet, then leave it on an easy ledge that walks off to the west."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105755023"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105755023": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_and_south_ridge.txt"
+   },
+   "changed": "Wrote the downclimb and ledge walk-off."
+  }
+ },
+ "co_gem_lake_wall_gem_flake": {
+  "area": "co_gem_lake_wall",
+  "set": {
+   "rappels": "None. Scramble up to the head of the big chimney, then zigzag eastward, descending to Gem Lake.",
+   "descent_text": "Unrope and scramble up to the head of the big chimney. Then zigzag eastward, scrambling down to Gem Lake."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122796940"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122796940": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_gem_lake_wall_gem_flake.txt"
+   },
+   "changed": "Wrote the scramble descent the text describes."
+  }
+ },
+ "co_south_slabs_monkey_wrenching": {
+  "area": "co_south_slabs",
+  "set": {
+   "descent_text": "Rappel the route with a 70 m rope, knotting the ends. Angle to climber's right near the ground, where the rope comes up a little short."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202072643"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202072643": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_slabs_monkey_wrenching.txt"
+   },
+   "changed": "rappels already filled. Wrote descent_text matching it: 70 m required, slightly short at the bottom."
+  }
+ },
+ "co_turkey_s_delight": {
+  "area": "co_turkey_tail",
+  "set": {
+   "rappels": "None. From the top, head right and hop down between rocks to get off the back of Turkey Tail.",
+   "descent_text": "Get off the back by heading right from the top and picking out places to hop down among the rocks. The way is not obvious on a first visit."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105749287"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749287": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_turkey_s_delight.txt"
+   },
+   "changed": "Wrote the walk-off from the top. Left out the rappel from pitch one (a bail from part-way). Text speaks of three pitches, row says 2."
+  }
+ },
+ "co_virga_tower_arch_nemesis": {
+  "area": "co_tiara_rado",
+  "set": {
+   "rappels": "Two rappels with a single 70 m rope, scrambling a little to the second anchor, which is over the gap opposite the end of pitch 2.",
+   "descent_text": "Get down in two rappels on a single 70 m rope. Some scrambling leads to the second anchor, on the far side of the gap from where pitch 2 ends."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110003884"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110003884": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_virga_tower_arch_nemesis.txt"
+   },
+   "changed": "Wrote the single 70 m descent. Left out the unsure 60 m remark."
+  }
+ },
+ "ct_ursa_minor": {
+  "area": "ct_grizzly_cliff",
+  "set": {
+   "rappels": "None. Walk straight back, bear left into the clear chimney-gully and follow it down to the base.",
+   "descent_text": "From the top, head directly back, then descend leftward by the prominent chimney-gully, which leads around to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106417963"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106417963": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ct_ursa_minor.txt"
+   },
+   "changed": "Wrote the walk-off."
+  }
+ },
+ "id_ramshorn_canyon_main_wall_digital_fortitude": {
+  "area": "id_ramshorn_canyon_main_wall",
+  "set": {
+   "rappels": "Rappel the route with a 70 m rope, ends knotted. On the pitch one rappel, swing left into the gully and scramble down.",
+   "descent_text": "Use a 70 m rope with knotted ends to rappel the line. To get off the first pitch, swing left to reach the gully system and scramble the rest of the way."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126921224"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126921224": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_ramshorn_canyon_main_wall_digital_fortitude.txt"
+   },
+   "changed": "Wrote the single 70 m descent including the swing into the gully needed on the long first pitch (about 40 m)."
+  }
+ },
+ "id_sacajawea_peak_north_face_routes_broken_wings": {
+  "area": "id_sacajawea_peak_north_face_routes",
+  "set": {
+   "rappels": "None. Traverse the ridge west to the Sacajawea-Borah junction, then descend on foot by the Borah trail or a steep snow ramp to the east."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113956924"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113956924": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_sacajawea_peak_north_face_routes_broken_wings.txt"
+   },
+   "changed": "descent_text already filled. Wrote rappels as a foot descent."
+  }
+ },
+ "id_super_slab_bacon_and_legs": {
+  "area": "id_super_slab",
+  "set": {
+   "rappels": "None. Walk off to skier's left from the top of the buttress.",
+   "descent_text": "From the top of the buttress, walk off to skier's left. Do not count on rappelling instead: the old fixed hardware lower on the route is badly rusted."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127224496"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127224496": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_super_slab_bacon_and_legs.txt"
+   },
+   "changed": "Wrote the walk-off and the warning about rusted rappel hardware."
+  }
+ },
+ "md_sign_wall_hawk_s_aerie_d_route": {
+  "area": "md_sign_wall",
+  "set": {
+   "rappels": "None. Continue up the easy fourth class pitch to the top, then take the steep, brushy walk down about a hundred yards to the north.",
+   "descent_text": "Carry on up the fourth class pitch to the top. A steep, vegetated descent on foot lies roughly a hundred yards north, to the left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108157346"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108157346": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/md_sign_wall_hawk_s_aerie_d_route.txt"
+   },
+   "changed": "Wrote the walk-down. Left out the rappel alternative (no lengths or rope given)."
+  }
+ },
+ "nm_broken_blade_ridge": {
+  "area": "nm_broken_blade_ridge",
+  "set": {
+   "descent_text": "Walk off the summit, heading mainly east and slightly south."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107729712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107729712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_broken_blade_ridge.txt"
+   },
+   "changed": "Wrote the walk-off in descent_text. Left out rappels: a None line would read as no rappel on the climb, but pitch 3 has a rappel off the Blade back to the ridge."
+  }
+ },
+ "ut_buddha_s_delight": {
+  "area": "ut_convent_the",
+  "set": {
+   "rappels": "Rappel the Choir Boyz line at the Convent's north end, reached on foot from the top. A single 70 m rope gets you down.",
+   "descent_text": "Walk about 15 minutes north to the highest point of the Convent, then about 50 yards back south toward Castleton to a cairn under a mushroom roof. A distinct ledge leads to the Choir Boyz rappels, fine with one 70 m rope; stay in the corner reaching the last station."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112801204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112801204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_buddha_s_delight.txt"
+   },
+   "changed": "Wrote the Choir Boyz descent with the single 70 m statement."
+  }
+ },
+ "ut_jump_off_canyon_2_many_moons": {
+  "area": "ut_jump_off_canyon_2",
+  "set": {
+   "rappels": "None. Traverse and downclimb from the summit blocks to the exit gully on climber's left, minding the sudden exposure.",
+   "descent_text": "From the summit blocks, make a very exposed traversing downclimb to the exit gully, which lies east of the climb (climber's left)."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122436915"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122436915": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jump_off_canyon_2_many_moons.txt"
+   },
+   "changed": "Wrote the downclimb to the exit gully."
+  }
+ },
+ "skip_reasons": {
+  "co_big_thompson_canyon_ice_sharky_s_machine": "Downclimb/rappel off tree and rock with no rappel lengths or rope stated (one pitch length uncertain).",
+  "co_eagle_rock_frei_vogel": "No descent described.",
+  "co_goss_logan": "Ends at the canyon rim overlook; no descent described.",
+  "co_ne_buttress_hallett_peak_mixed_ice_the_slit": "No descent described.",
+  "co_said_the_duchess_to_the_cardinal": "Party rapped with double ropes but text does not say two are needed; no lengths.",
+  "co_seamstress_corner": "No descent described.",
+  "co_sheryl_s_peryl": "No descent; defers to another route.",
+  "co_south_face_direct_3": "Only names Otto's Route; two ropes merely 'better'.",
+  "id_east_face_chimney_rock_tarzan": "No descent described.",
+  "id_twin_flakes": "No descent described.",
+  "md_loving_it_loud": "Rappel anchor only; no rope or lengths.",
+  "mt_twin_falls_area_cleo_s_gargoyle": "Two ropes only in gear list; rappel not described.",
+  "nh_achille_s_heel": "Only a traverse off from part-way; upper route gone.",
+  "nh_main_cliff_4_black_sunday": "No descent described.",
+  "nh_the_milky_way": "Two ropes only hedged ('likely') and in gear list; no lengths.",
+  "nl_cholesterol_wall_the_lion_the_witch_and_the_wardrobe": "Both fields already filled.",
+  "nm_threadbare": "Both fields already filled.",
+  "nv_dark_shadows_wall_lost_voices": "Descent goes down rappel stations with no rope need or lengths.",
+  "nv_northeast_side_the_grand_slab": "No descent described.",
+  "or_little_pilot_rock_unnamed": "No descent described.",
+  "ut_anasazi_buttress_seam_crack": "No descent described.",
+  "ut_crazy_quilt": "Two-rope gear list only; no descent described.",
+  "ut_devil_s_castle_poon_limp_or_eat_crust": "CONFLICT: stored descent_text says walk off and do not rappel; source text says rappel the route with one 60 m in 3 raps. rappels not written; needs a human check.",
+  "ut_escape_route": "First-ascent rappel anchors named but no rope or lengths.",
+  "ut_kingfisher_weird_science": "'Rap the route' only; no rope or lengths."
+ }
+}
