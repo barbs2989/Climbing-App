@@ -317,6 +317,8 @@ npm run check:migration-claims # do two OPEN PRs claim the same migration number
 npm run check:sql -- fix.sql # would this hand-written SQL actually match anything? (run before handing it over)
 npm run check:merge-or-delete # merging or deleting a climb or area never takes a climber's row with it, and no new script does it by hand (in build)
 npm run check:data-job # the shared data-job helper previews by default, saves its undo file first, re-reads and compares; no pin dropped unsaid (in build)
+npm run check:data-team # the data team's rules hold: who may touch what, the thresholds, the evidence and copy checks, fill-only publishing (in build)
+npm run data-team -- status # where each data-team batch is (the commands are in docs/codebase/data-team.md)
 npm run check:merge-survival # did a merge silently DELETE what a parent added?
 npm run audit:silent-reverts # ...and did a SQUASH, which leaves no merge commit?
 npm run check:schema # lib/db.js never reads a table or column the database lacks (in build)
