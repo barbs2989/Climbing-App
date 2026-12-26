@@ -23,7 +23,7 @@ The owner sees all three on the Review desk: `review.html#system` (`review/Syste
 | `scripts/lib/vite-system-map.mjs` | Serves the result to the desk's build as `virtual:system-map`. |
 | `scripts/check-system-map.mjs` | `npm run check:system-map`, in the build. Fails when anything in the app is on no part. |
 
-**Nothing is generated into the repo.** An earlier draft committed `lib/system-map.json` and failed the build when
+**Nothing is generated into the repo.** An earlier draft committed the map as a JSON file under lib/ and failed the build when
 it drifted; with twenty sessions adding files, every pull request would have had to regenerate it and they would
 all have conflicted on it. The map is half a second of reading, so each reader does it: the desk's build, the
 manager on every pass, the guard.

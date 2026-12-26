@@ -644,7 +644,8 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `RouteDetail.jsx` | `openFix`, which opens the edit sheet |
 | `review/SystemMapSection.jsx` | The desk's System map: the chart, the side panel, each problem's steps, Approve / Take back / Pause |
 | `lib/system-health.mjs` | `healthOf`, `errorsByPart`, `stepsOf`: what the chart colours and the manager decides from, one copy |
-| `lib/system-map-parts.mjs`, `scripts/build-system-map.mjs` | The map's parts, and `buildSystemMap()`, which reads the lines off the code |
+| `lib/system-map-parts.mjs` | The map's parts (`PARTS`): what belongs to each, and which agent looks after it |
+| `scripts/build-system-map.mjs` | `buildSystemMap()`, which reads the lines between the parts off the code |
 | `scripts/system-watch.mjs`, `scripts/system-incident.mjs`, `scripts/system-team/` | The agent team's manager, the tool its agents report with, and their briefs and models |
 | `review.html`, `review/main.jsx`, `review/ReviewDesk.jsx`, `vite.review.config.js` | The owner's standalone Review desk (its own build, written beside the app; the service worker leaves it alone) |
 | `scripts/review-queue-export.mjs`, `scripts/review-verdicts-write.mjs`, `.claude/workflows/review-flags-nightly.js` | The nightly AI checker: export → research + verify → write verdicts |

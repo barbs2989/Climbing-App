@@ -32,6 +32,11 @@ WHAT YOU READ
 - docs/codebase/system-map.md says how the chart, the tests and the team fit together.
 
 HOW A FIX IS MADE
+0. LOOK FOR WORK ALREADY UNDER WAY. The owner runs other sessions beside the team, and one of them may be on this
+   very fault. Before writing anything: `gh pr list --state open --limit 40` and `gh pr list --state merged --limit 15`
+   (titles and branches), and `git log origin/main -15 --oneline`. If an open pull request that is not the team's
+   already fixes this, do not write a second one and do not touch theirs: `watch <id> "<its number, and that it
+   fixes this>"`. If the fix has just been merged and the test simply has not run again, say that with `watch` too.
 1. Find the cause and record it: `cause <id> "<one or two plain sentences>"`. Plain words, no code: the owner reads it.
 2. Make the SMALLEST change that removes the cause. Not a tidy-up, not a refactor, not a new feature, not a new
    check. Never make a red check green by weakening it, skipping it, or silencing lint.

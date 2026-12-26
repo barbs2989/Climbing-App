@@ -127,6 +127,20 @@ export function errorProblems(errors, liveBuilds) {
   return out;
 }
 /** Failing tests -> the parts whose fault it is: a part is left out when something it needs is failing too. */
+// WHEN A RED CHECK'S FAILING BEGAN: the oldest run of its current unbroken run of failures (newest first in, as gh
+// lists them). With no pass among them it began at least that long ago.
+export function streakStart(finished) {
+  let at = null;
+  for (const r of finished) { if (r.conclusion === "success" || r.conclusion === "neutral") break; at = r.createdAt; }
+  return at;
+}
+// THE ORDER PROBLEMS ARE TAKEN IN. Work already under way keeps its place. Among those still waiting for an agent,
+// the one that began most recently goes first: the change that caused it is at the top of the log and cheap to find,
+// and with a limit on fixes a day a week-old drift must not hold up this morning's breakage.
+export function launchOrder(list) {
+  const t = (i) => Date.parse((i.evidence && (i.evidence.since || i.evidence.first)) || i.opened_at) || 0;
+  return list.slice().sort((a, b) => (a.state === "noticed") - (b.state === "noticed") || (a.state === "noticed" ? t(b) - t(a) : 0));
+}
 export function rootParts(failingParts, alsoBroken) {
   const bad = new Set([...failingParts, ...alsoBroken]);
   return failingParts.filter((id) => !Object.keys(reach(id, G.needs)).some((d) => bad.has(d)));
@@ -136,6 +150,14 @@ export function rootParts(failingParts, alsoBroken) {
 if (args.includes("--selftest")) {
   let bad = 0; const must = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (!c) bad++; };
   must(ownerGate([{ path: "supabase/migrations/0700_x.sql" }]) !== null, "a migration waits for the owner");
+  {
+    const F = (c, d) => ({ conclusion: c, createdAt: "2026-12-" + d + "T10:00:00Z" });
+    must(streakStart([F("failure", 26), F("failure", 25), F("success", 24), F("failure", 23)]) === "2026-12-25T10:00:00Z", "a red check's failing began at the first failure after its last pass");
+    must(streakStart([F("success", 26), F("failure", 25)]) === null && streakStart([]) === null, "a check whose last run passed has no failing to date");
+    const I = (id, state, since, opened) => ({ id, state, evidence: since ? { since } : {}, opened_at: opened });
+    const order = launchOrder([I("old-drift", "noticed", "2026-12-20T00:00:00Z", "2026-12-26T10:00:00Z"), I("in-hand", "cause_found", "2026-12-01T00:00:00Z", "2026-12-26T09:00:00Z"), I("this-morning", "noticed", "2026-12-26T08:00:00Z", "2026-12-26T10:00:01Z"), I("no-date", "noticed", null, "2026-12-22T00:00:00Z")]).map((i) => i.id).join(" ");
+    must(order === "in-hand this-morning no-date old-drift", "work under way keeps its place, and of those waiting the most recent fault goes first (got: " + order + ")");
+  }
   must(ownerGate([{ path: "lib/auth.js" }]) !== null, "sign-in code waits for the owner");
   must(ownerGate([{ path: "scripts/system-watch.mjs" }]) !== null, "the team cannot change its own manager");
   must(ownerGate([{ path: "scripts/system-team/reviewer.md" }]) !== null, "the team cannot change its own briefs");
@@ -251,15 +273,17 @@ async function testOutside() {
   }
 }
 let liveBuilds = null;
+const began = {};   // check_key -> when its failing began, where the test itself can tell (a check's run history)
 async function testRelease() {
   // One question per workflow: its last FINISHED run on main, however long ago that was (a nightly walk is not among
   // the newest runs of a busy day). A workflow gh cannot answer for keeps its last answer.
   let unanswered = 0;
   for (const p of partsWith("workflows")) for (const w of p.members.workflows) {
     const m = /^name:\s*(.+)$/m.exec(fs.readFileSync(path.join(ROOT, ".github", "workflows", w), "utf8")), name = (m ? m[1] : w).trim().replace(/^["']|["']$/g, "");
-    const runs = gh(["run", "list", "--repo", GH_REPO, "--workflow", w, "--branch", "main", "--limit", "6", "--json", "conclusion,status,createdAt,url"]);
+    const runs = gh(["run", "list", "--repo", GH_REPO, "--workflow", w, "--branch", "main", "--limit", "20", "--json", "conclusion,status,createdAt,url"]);
     if (!Array.isArray(runs)) { unanswered++; continue; }
-    const r = runs.find((x) => x.status === "completed" && !["cancelled", "skipped"].includes(x.conclusion));
+    const finished = runs.filter((x) => x.status === "completed" && !["cancelled", "skipped"].includes(x.conclusion)), r = finished[0];
+    began["workflow:" + w] = streakStart(finished);
     if (r) test(p.id, "workflow:" + w, name + " passes on main", r.conclusion === "success" || r.conclusion === "neutral", "its last run on main " + (r.conclusion || "failed") + " (" + String(r.createdAt).slice(0, 16).replace("T", " ") + " UTC): " + r.url);
   }
   if (unanswered) log("gh could not answer for", unanswered, "workflow(s); those tests keep their last answers");
@@ -282,7 +306,7 @@ async function testRelease() {
 async function mustRead(q, what) { const r = await db(q); if (r.status !== 200) throw new Error("could not read " + what + ": " + why(r)); return json(r) || []; }
 async function writeChecks(prev) {
   const old = Object.fromEntries(prev.map((c) => [c.part + "|" + c.check_key, c]));
-  const rows = results.map((c) => { const o = old[c.part + "|" + c.check_key]; return { ...c, checked_at: iso(), since: o && o.ok === c.ok ? o.since : iso() }; });
+  const rows = results.map((c) => { const o = old[c.part + "|" + c.check_key]; return { ...c, checked_at: iso(), since: o && o.ok === c.ok ? o.since : (!c.ok && began[c.check_key]) || iso() }; });
   if (DRY) return rows;
   for (let i = 0; i < rows.length; i += 100) {
     const r = await db("/rest/v1/system_checks?on_conflict=part,check_key", { method: "POST", body: rows.slice(i, i + 100), prefer: "resolution=merge-duplicates,return=minimal" });
@@ -352,6 +376,15 @@ function launch(role, inc, extra) {
   log("  started the", ROLE[role], "(" + id + ", " + m.model + ", " + m.effort + " effort) on", inc.title);
   return id;
 }
+// THIS MAC IS SMALL (8 GB) and other sessions share it. An agent is not started while memory is short: the problem
+// waits one pass, which costs five minutes; a session started into a swapping box costs every session an hour.
+function boxOk() {
+  let freePct = 100;
+  try { freePct = +execFileSync("memory_pressure", ["-Q"], { encoding: "utf8", timeout: 15000 }).match(/free percentage: (\d+)/)[1]; } catch { /* not a Mac, or the tool is missing: proceed */ }
+  const perCore = os.loadavg()[1] / Math.max(1, os.cpus().length);
+  const ok = freePct >= CFG.minFreeMemPct && perCore < CFG.loadPerCoreMax;
+  return { ok, why: "memory free " + freePct + "% (needs " + CFG.minFreeMemPct + "%), 5-minute load " + perCore.toFixed(1) + " per core (limit " + CFG.loadPerCoreMax + ")" };
+}
 const minutesIn = (inc) => (now() - Date.parse(inc.updated_at)) / 60000;
 const toOwner = (inc, reason) => patchIncident(inc, { state: "waiting_owner", owner_reason: String(reason).slice(0, 600) });
 function prFacts(url) {
@@ -373,6 +406,8 @@ async function advance(inc, paused, open) {
   // passes close together, can never start two agents on one problem. If the session does not start, it is given back.
   const claimAndLaunch = async (role, claim, step, note, extra) => {
     if (NO_AGENTS) return log("  would start the", ROLE[role], "on", inc.title);
+    const box = boxOk();
+    if (!box.ok) return log("  this Mac is too busy to start the", ROLE[role], "now (" + box.why + "); it is tried again next run:", inc.title);
     const before = { state: inc.state, attempts: inc.attempts || 0 };
     await patchIncident(inc, claim, step, note);
     const id = launch(role, inc, extra);
@@ -460,7 +495,17 @@ async function advance(inc, paused, open) {
       const gate = ownerGate(pr.files);
       if ((gate || inc.agent === "database") && !inc.approved_at) return patchIncident(inc, { state: "waiting_owner", owner_reason: (gate || "It changes the live database.") + " Approving merges it." });
       if (pr.conflict) return toOwner(inc, "The fix no longer merges cleanly with main.");
-      if (pr.red.length) return minutesIn(inc) > 30 ? toOwner(inc, "The fix does not pass its checks: " + pr.red.slice(0, 4).join(", ") + ".") : null;
+      if (pr.red.length) {
+        if (minutesIn(inc) <= 30) return null;
+        // The red check may be main's own fault, put right since this fix was written. Its branch is brought up to date
+        // with main ONCE (GitHub merges main into it; nothing is written by hand) and the checks are waited for again.
+        if (!(inc.evidence && inc.evidence.refreshed)) {
+          if (!NO_AGENTS) sh("gh", ["pr", "update-branch", inc.fix_url]);
+          log("  the fix's checks are red (" + pr.red.slice(0, 3).join(", ") + "); its branch is brought up to date with main once:", inc.title);
+          return patchIncident(inc, { evidence: { ...(inc.evidence || {}), refreshed: iso() } });
+        }
+        return toOwner(inc, "The fix does not pass its checks, also after it was brought up to date with main: " + pr.red.slice(0, 4).join(", ") + ".");
+      }
       if (pr.pending || !pr.count) return minutesIn(inc) > CFG.checksTimeoutMin ? toOwner(inc, "The fix’s checks have not finished after " + Math.round(CFG.checksTimeoutMin / 60) + " hours.") : null;
       if (paused) return;
       if (NO_AGENTS) return log("  would merge", inc.fix_url);
@@ -514,10 +559,13 @@ const openFp = () => new Set(open().map((i) => i.fingerprint));
 // 3a. tests that have failed twice in a row -> one incident per ROOT part
 const twice = (c) => now() - Date.parse(c.since) >= (G.byId[c.part] && G.byId[c.part].agent === "services" ? CFG.outsideFailMin : 4) * 60000;
 const failingParts = [...new Set(failing.filter((c) => G.byId[c.part] && twice(c)).map((c) => c.part))];
-for (const id of rootParts(failingParts, open().map((i) => i.part).filter((p) => !failingParts.includes(p)))) {
-  const fp = "test:" + id;
-  if (openFp().has(fp)) continue;
-  const mine = failing.filter((c) => c.part === id && twice(c)), p = G.byId[id];
+const rootIds = rootParts(failingParts, open().map((i) => i.part).filter((p) => !failingParts.includes(p)));
+// A part's failing tests are ONE problem (eight tables of one group refusing has one cause), except the checks on
+// main: each workflow is its own fault with its own fix, so each red one is its own problem.
+const groups = rootIds.flatMap((id) => { const all = failing.filter((c) => c.part === id && twice(c)); return all.some((c) => c.check_key.startsWith("workflow:")) ? all.map((c) => [id, [c], "test:" + id + ":" + c.check_key]) : [[id, all, "test:" + id]]; });
+for (const [id, mine, fp] of groups) {
+  if (openFp().has(fp) || !mine.length) continue;
+  const p = G.byId[id];
   // A job does not unload itself, and the note runner stops itself only for a reason it writes down. Either may be
   // what the owner wanted, so neither is put right without them.
   const keys = mine.map((c) => c.check_key);
@@ -525,7 +573,7 @@ for (const id of rootParts(failingParts, open().map((i) => i.part).filter((p) =>
     : keys.every((k) => k === "job:loaded") ? "This job is not loaded on your Mac. A job does not unload itself, so someone stopped it. If that was on purpose, leave this as it is. Approving has the Jobs agent load it again."
     : keys.includes("job:stopped") ? "This job stopped itself and wrote down why (it is in the text above). Approving has the Jobs agent look into it." : null;
   const inc = await openIncident({ owner, fingerprint: fp, part: id, title: mine.length === 1 ? p.label + ": " + mine[0].label.charAt(0).toLowerCase() + mine[0].label.slice(1) + " — failing" : p.label + ": " + mine.length + " tests are failing",
-    detail: mine.map((c) => c.label + " has failed since " + c.since.slice(0, 16).replace("T", " ") + " UTC" + (c.detail ? " (" + c.detail + ")" : "") + ".").join(" "), evidence: { tests: mine.map((c) => c.check_key) } });
+    detail: mine.map((c) => c.label + " has failed since " + c.since.slice(0, 16).replace("T", " ") + " UTC" + (c.detail ? " (" + c.detail + ")" : "") + ".").join(" "), evidence: { tests: mine.map((c) => c.check_key), since: mine.map((c) => c.since).sort()[0] } });
   if (inc) incidents.push(inc);
 }
 // 3b. what devices reported
@@ -555,7 +603,7 @@ for (const inc of open()) {
   }
 }
 // 4. move every open problem along, oldest first
-for (const inc of open()) { try { await advance(inc, !!teamRow.paused, open()); } catch (e) { log("  could not advance", inc.title + ":", e.message); } }
+for (const inc of launchOrder(open())) { try { await advance(inc, !!teamRow.paused, open()); } catch (e) { log("  could not advance", inc.title + ":", e.message); } }
 // a fix the owner asked to take back
 for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_at=not.is.null&taken_back_at=is.null&fix_url=not.is.null&limit=20", "the fixes to take back")) {
   const s = state.sessions["back:" + inc.id];
@@ -563,6 +611,7 @@ for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_a
   if (teamRow.paused || NO_AGENTS) { log("  a fix waits to be taken back:", inc.title); continue; }
   if (inc.agent === "database") { log("  a database change is not taken back by a revert; left for the owner:", inc.title); continue; }
   if (s && s.n >= 2) { log("  two attempts to take this fix back ended without a result; left for the owner:", inc.title); continue; }
+  if (!boxOk().ok) { log("  this Mac is too busy to start a take-back now; tried again next run:", inc.title); continue; }
   const id = launch("release", inc, "THE OWNER ASKED FOR THIS FIX TO BE TAKEN BACK. Open a pull request that reverts " + inc.fix_url + " (git revert of its merge commit, nothing else), wait for its checks, merge it, confirm the deploy, then run the `taken-back` command. If it cannot be reverted cleanly, or the revert would undo a database change, do not force it: run `not-taken-back` and say why.");
   if (id && id !== "dry") state.sessions["back:" + inc.id] = { role: "release", session: id, at: now(), n: ((s && s.n) || 0) + 1 };
 }

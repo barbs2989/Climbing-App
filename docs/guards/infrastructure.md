@@ -682,7 +682,7 @@ how a live section gets deleted while the check stays green.
   it belongs to (`npm run system:map` prints the map). **Cannot see:** whether a part's `about` text is
   still a fair description, whether a line is the RIGHT kind of dependency (an import is counted, used
   or not), and anything the team does at run time: no session is started and no database is read.
-  **Traps met building it.** The first version committed the map as `lib/system-map.json` and failed on
+  **Traps met building it.** The first version committed the map as a JSON file under lib/ and failed on
   drift; every pull request that added a file would have had to regenerate it, so the map is now
   computed where it is read and nothing is stored. The build's runner drops a guard's arguments, so
   `node scripts/build-system-map.mjs --check` in the chain would have run WITHOUT `--check`, and

@@ -11,6 +11,7 @@
 //   DIST=<folder> node scripts/oneoff/probe-system-map.mjs --shots <dir>   # ...and a picture of each state
 //   DIST=<folder> node scripts/oneoff/probe-system-map.mjs --show [state]  # a visible window that stays open
 //                                                                           # state: healthy | fixing | waiting | never
+import { assertQuietBox } from "../lib/quiet-box.mjs";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { buildSystemMap } from "../build-system-map.mjs";
@@ -24,6 +25,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const argv = process.argv.slice(2), opt = (n) => { const i = argv.indexOf(n); return i < 0 ? null : argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : true; };
 const SHOW = opt("--show"), SHOTS = opt("--shots");
+// A window for the owner to look at gives no verdict, so --show opens on a busy Mac too; the test itself does not.
+const BOX = assertQuietBox("probe-system-map.mjs", SHOW ? { argv: [...process.argv, "--anyway"] } : {});
 if (!process.env.DIST) { console.error("Set DIST to a folder holding both builds (see the top of this file)."); process.exit(1); }
 let bad = 0, asserted = 0;
 const must = (c, m) => { asserted++; console.log(`  ${c ? "ok   " : "FAIL "} ${m}`); if (!c) bad++; };
@@ -206,5 +209,5 @@ try {
   if (browser) await browser.close().catch(() => {});
   if (server) server.kill();
 }
-if (!SHOW) console.log(bad ? `\n${bad} of ${asserted} FAILED.` : `\nSystem map: all ${asserted} checks pass.`);
+if (!SHOW) console.log((bad ? `\n${bad} of ${asserted} FAILED.` : `\nSystem map: all ${asserted} checks pass.`) + (BOX.caveat ? "\n" + BOX.caveat : ""));
 process.exit(bad ? 1 : 0);
