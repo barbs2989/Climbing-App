@@ -1,0 +1,352 @@
+{
+  "az_rock_quarriers_way": {
+    "area": "az_tralfamadore_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start up a clean, very low-angle fourth class corner, then step left into a thin hand crack and corner with the first short crux. Easier flakes and fins follow; some sound hollow but are solid. Belay under the dark alcove, or run it straight into the next lead by extending every draw."
+      },
+      {
+        "pitch": "2",
+        "notes": "Get into the alcove by working around its right side, which goes more easily than it looks, to a lower-angle dihedral with good gear. A crux move sits just above a small horizontal ledge, with a small wire or brass nut useful afterwards. Follow the crack past a solid wedge-shaped block and another crux section to good hands and face holds at the lip."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119189529"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119189529": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_rock_quarriers_way.txt"
+      },
+      "changed": "Two-pitch table from the named optional belay; no descent line because no rope length or drop is given. Review: kept the two-pitch split; the text states the belay under the alcove.",
+      "pitch_count_found": 2,
+      "unsure": "The text allows one long pitch or two; the table uses the split under the alcove."
+    }
+  },
+  "ut_center_face": {
+    "area": "ut_mule_hollow_wall",
+    "set": {
+      "rappels": "Rappel the face from the bolted stations with a 70 m rope; a 60 m rope is too short for the 110 ft third pitch.",
+      "descent_text": "Rappel back down the face using the bolted belay stations and a 70 m rope. Walking off is possible but long, brushy and dirty, and takes far more time than rappelling."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106430726"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106430726": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_center_face.txt"
+      },
+      "changed": "No pitch table: only per-pitch lengths are given, no climbing description. Wrote the descent lines. Review: kept descent lines; the text states a 70 m rope reaches and names the bolted belays.",
+      "unsure": "Stations are read as the bolted belays at the top of each pitch; longest stated pitch is 110 ft.",
+      "other_findings": "Text lists approximate pitch lengths of 100, 100, 110, 100 and 85 ft."
+    }
+  },
+  "ky_groundhog": {
+    "area": "ky_tower_rock",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A short lead up the first wide crack through blocky-looking rock, using good holds and the odd body jam, to a ledge with trees. Belaying here is optional, and fixed slings are sometimes found on a tree."
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue up and left along a second crack to a bigger ledge. A belay here is required."
+      },
+      {
+        "pitch": "3",
+        "notes": "Walk or scramble about half a rope length left along the ledge and over some blocks to an overhanging chimney, where a belay is optional. Squeeze up through the slot onto the summit of the tower."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106494791"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106494791": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_groundhog.txt"
+      },
+      "changed": "Three leads from the prose, split at the named ledges; no descent is given. Review: kept; the text calls the first lead a short pitch, so its optional ledge belay ends pitch 1.",
+      "pitch_count_found": 3,
+      "unsure": "The first ledge belay is optional in the text but is counted as the end of pitch 1."
+    }
+  },
+  "or_barred_reality": {
+    "area": "or_southside",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 9,
+        "notes": "A powerful boulder problem leaves the ground, then tricky moves over odd-looking rock reach a slab. Easy slab climbing with widely spaced bolts ends at an anchor on a big ledge."
+      },
+      {
+        "pitch": "2",
+        "bolts": 2,
+        "notes": "A second boulder problem, protected by two bolts, leads to the next anchor."
+      },
+      {
+        "pitch": "3",
+        "notes": "From the hole on The Cave Route, head directly up the featured, bolted slab to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106874388"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106874388": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_barred_reality.txt"
+      },
+      "changed": "Three pitches from the text; bolt counts from the protection line. No descent_text because the descent needs more than one rope.",
+      "pitch_count_found": 3
+    }
+  },
+  "ky_fat_man_s_misery": {
+    "area": "ky_purgatory",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the big ramp, using the offwidth on its left and whatever holds survive on the right. The start shares a bolt with Gluttony, gear is scarce, and the rock is very loose, so take care not to knock debris onto those below. Build an anchor in the soundest rock available at the top."
+      },
+      {
+        "pitch": "2",
+        "anchor": "2 bolts",
+        "notes": "Head for the daylight and crawl through a narrow, dirty tunnel in the cliff to the opening called the Devil's Window. Two bolted anchors on solid sandstone are to the left; clip in, ease out of the opening without dropping loose rock, and belay the second."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112504012"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112504012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_fat_man_s_misery.txt"
+      },
+      "changed": "Two leads from the prose; no descent line because no rope length is given.",
+      "pitch_count_found": 2
+    }
+  },
+  "ut_the_slash": {
+    "area": "ut_altered_states_gully",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.5",
+        "lengthM": 30,
+        "anchor": "2 bolts",
+        "notes": "Wander up slabs, ledges and corners toward the foot of the obvious hanging crack. Gear is sparse but the climbing is easy."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.12a",
+        "lengthM": 15,
+        "anchor": "2 bolts",
+        "notes": "A reachy first lock leads off the slabs into a strenuous traverse, then a tricky turn around the corner gains hand jams straight to the top. The crack overhangs about 30 degrees throughout and the jams are sharp and somewhat gritty."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112154188"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112154188": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_slash.txt"
+      },
+      "changed": "Two pitches as given. No rappel line: a single 60 m rope is tight for the 100 ft lower drop. Review: agreed, no rappel line.",
+      "pitch_count_found": 2,
+      "unsure": "Text says two rappels work with a single 60 m rope but warns to watch the ends; left out as the 100 ft drop barely reaches.",
+      "other_findings": "Stored grade 5.12c; text grades the crux pitch 5.12a."
+    }
+  },
+  "ca_bury_me_with_my_boots_on": {
+    "area": "ca_cactus_city",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "2 bolts",
+        "notes": "Begin as for Cactus Pete's, then head out right to a two-bolt belay that is easy to spot from the ground, roughly 40 to 50 ft up."
+      },
+      {
+        "pitch": "2",
+        "anchor": "2 bolts",
+        "notes": "A long lead of 165 ft or more goes up and right, then straight up past what may be six bolts to a hanging belay. Expect smearing on crystals that can roll underfoot."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105724378"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105724378": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bury_me_with_my_boots_on.txt"
+      },
+      "changed": "First two pitches only; the third is not described. Review: kept; pitch 1 has its own exit and stated belay. Corrected the crystals and runout wording. Review: removed the runout remark; the text only compares the whole route with its neighbour.",
+      "pitch_count_found": 2,
+      "unsure": "Pitch 1 has little of its own beyond the exit right to the belay.",
+      "other_findings": "Stored 3 pitches and 50 m; the text describes two leads totalling well over 50 m."
+    }
+  },
+  "ca_bumps": {
+    "area": "ca_west_face_center",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Follow a narrow fourth class ramp that leans right, with an optional belay near its top. Pull over a roof and climb the knobby face where several bolts lead up to a second roof; the bolted belay is just beyond it."
+      },
+      {
+        "pitch": "2",
+        "notes": "A sparsely protected lead joins Bitter Creek and continues to the summit of the dome."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121273342"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121273342": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bumps.txt"
+      },
+      "changed": "Two pitches from the prose; no descent line since the only rappel mentioned is from the first belay. Review: removed the rappel sentence from pitch 1; which anchor the text means is not certain. Review: bolt wording matched to the text; memory-based account kept since both leads and the bolted belay are clear.",
+      "pitch_count_found": 2,
+      "unsure": "The writer says the description comes from a ten-year-old memory."
+    }
+  },
+  "co_mojo_rising": {
+    "area": "co_third_buttress",
+    "set": {
+      "rappels": "None. From the top, hike north toward the Dome and go down a gully north of the 2nd Buttress.",
+      "descent_text": "Scramble left and up to the top, then hike north toward the Dome and descend a gully on the north side of the 2nd Buttress."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105750094"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105750094": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_mojo_rising.txt"
+      },
+      "changed": "No pitch table: where the first belay falls relative to the crux dihedral is unclear. Wrote the descent lines."
+    }
+  },
+  "co_pine_box": {
+    "area": "co_east_buttress",
+    "set": {
+      "descent_text": "Continue over blocky, loose ground to the large tree on the Mirror Wall approach ledge, then go down the ramp to the left."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119450735"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119450735": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_pine_box.txt"
+      },
+      "changed": "No pitch table: the text climbs it as one lead and leaves any split open. Wrote the descent lines. Review: removed the None line; the text does not say outright that the ramp is walked or downclimbed. Review: kept the ramp descent line; no rappel is mentioned.",
+      "unsure": "The text says to go down the ramp and offers no rappel; it is read as a walk or downclimb."
+    }
+  },
+  "wv_by_pass": {
+    "area": "wv_south_peak_west_face_main_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 30,
+        "notes": "Go up the main corner pitch of Conn's West for about 25 ft, until you can angle up and left toward the Westpole roofs. Keep trending left to a belay at the tree where Thais Escape ends."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 15,
+        "notes": "From the tree, a crack leads up to a sloping shelf. Traverse rightward and top out by the Westpole Direct Finish."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110715680"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110715680": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_by_pass.txt"
+      },
+      "changed": "Two numbered pitches written.",
+      "pitch_count_found": 2
+    }
+  },
+  "nv_just_missed_the_cleavage": {
+    "area": "nv_horseshoe_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1-3",
+        "notes": "Start in the crack by a boulder, about 20 ft right of the splitter wide crack beside the brushy cave. Wide cracks and squeezes, with no true offwidth moves needed, run up from the central V of the mountain until a ledge appears to the right."
+      },
+      {
+        "pitch": "4-6",
+        "notes": "Face climb right of the ledge to top out on a pillar, then work back left across it into a wide chimney."
+      },
+      {
+        "pitch": "7",
+        "notes": "Climb the runout chimney to a brushy ledge of third or fourth class ground."
+      },
+      {
+        "pitch": "8",
+        "notes": "Traverse the ledge back to where the chimney carries on."
+      },
+      {
+        "pitch": "9-11",
+        "notes": "Go up the chimney to a ledge, continue in it to a second ledge, then take the tightening squeeze chimney to another."
+      },
+      {
+        "pitch": "12-13",
+        "grade": "5.8",
+        "notes": "Where the chimney turns into a forbidding water groove, escape right to easier ground. Cracks and face climbing over ledges follow, with tree belays."
+      },
+      {
+        "pitch": "14-15",
+        "grade": "3rd class",
+        "notes": "From the last tree, follow the natural funnel out to the right."
+      },
+      {
+        "pitch": "16",
+        "notes": "Climb the chimney at the back of a gully, which has a prominent tree at its front, to the top of Mt. Wilson."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "From the summit, descend to climber's left into First Creek; allow about 3 hours."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112346740"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112346740": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_just_missed_the_cleavage.txt"
+      },
+      "changed": "Grouped pitches follow the text, 16 in all; descent_text written, no rappels line since walking is not stated outright.",
+      "pitch_count_found": 16
+    }
+  },
+  "skip_reasons": {
+    "az_kingsnake": "no per-pitch text: the 20 ft approach pitch is not described; stored rappel line already covers the descent and the way from the ledge to the ground is not given",
+    "ca_lichen_us": "no per-pitch text; rappel mentioned with no rope length",
+    "co_east_face_willy_b": "first pitches are only those of Swing Time; no descent given",
+    "co_pizza_face": "no per-pitch text; upper pitch is now treated as a separate route",
+    "co_battle_of_evermore": "writer did not climb all of it; rappel with no rope length",
+    "co_jester": "text describes a single pitch for a route stored as two and places it on another Flatiron; no descent",
+    "nc_fruit_of_the_poisonous_tree": "no per-pitch text",
+    "wv_thais_direct": "no per-pitch text: second pitch is not described; no descent",
+    "ca_wall_of_ages": "no per-pitch text; no descent",
+    "ca_bunnell_point_the_golden_bear": "no per-pitch text (only pitch 3); no descent",
+    "co_white_devil": "link-up using pitches of other climbs; no descent",
+    "ca_resurrection_5": "Text gives most leads only in groups and leaves one unnumbered; no table.",
+    "nc_mirage_direct_finish": "Two lettered leads that start part-way up another route; no table."
+  }
+}

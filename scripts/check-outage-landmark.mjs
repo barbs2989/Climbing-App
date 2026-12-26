@@ -174,11 +174,15 @@ for (const alt of ALTS) {
 // alternative is that bare word or the old vacuous phrase. Since 2026-10-15 the header's line is
 // per sub-tab and the Saved one reads "Everything you've saved — routes, peaks, …": it sits in the
 // header, OUTSIDE the lists region, so a bare "saved" landmark would still match it there.
-if (REST.includes("you\u2019ve saved") || REST.includes("you've saved")) {
-  ok('the Logbook header (outside the Saved view) says "everything you\u2019ve saved", so a landmark on bare ' +
+// Since 2026-12-26 the header holds three figures and no sentence (owner picked look C of the more-branding
+// mock-up), so "you’ve saved" is gone from it. The trap is unchanged: the switch in the header still prints the
+// word Saved on EVERY sub-tab, outside the lists region. Either form keeps a bare "saved" landmark vacuous.
+const SWITCH_SAYS_SAVED = REST.includes('["lists","saved"]');
+if (REST.includes("you\u2019ve saved") || REST.includes("you've saved") || SWITCH_SAYS_SAVED) {
+  ok('the Logbook header (outside the Saved view) says "Saved" (its switch, or the old "everything you\u2019ve saved" line), so a landmark on bare ' +
      '"saved" would be vacuous -- section 1 is what keeps the alternatives off it');
 } else {
-  bad('the Logbook header no longer says "everything you\u2019ve saved". Re-read the header prose ' +
+  bad('the Logbook header no longer says "Saved" (neither its switch nor a "you\u2019ve saved" line). Re-read the header prose ' +
       "before trusting this probe: it exists to catch a landmark the header satisfies.");
 }
 for (const alt of ALTS) {

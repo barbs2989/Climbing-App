@@ -1,0 +1,142 @@
+{
+ "co_face_value_2": {
+  "area": "co_helen_s_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts with slings and a rappel ring",
+    "notes": "Follow the right-facing dihedral, choosing at the bottom between an awkward offwidth and an awkward flared hand crack. Gear up to 3 inches. Belay at the two-bolt rappel station."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up slab climbing, run out in the usual South Platte way, with old bolts for protection. Finish where a rappel can be made from the neighbouring route, Fool's Gold."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105759660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_face_value_2.txt"
+   },
+   "changed": "Two-pitch table and rappel line; no grades or lengths stated. Review: rappel line removed (rope reach not given); table stands, its belay is the stated station.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "The text does not give rope length for the rappels, and pitch 2's finish is only known as the point where one rappels from the neighbouring route."
+  }
+ },
+ "co_snake": {
+  "area": "co_turkey_tail",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Work hard to get into the crack, then climb about 70 feet of wide offwidth taking number 5 and 6 cams. It narrows to hand jams and pinches through an overhang; belay above the squeeze, below the hanging triangular block."
+   },
+   {
+    "pitch": "2",
+    "notes": "Get around the block on its right side by a hand and fist crack, step through a bombay chimney, and finish with a mantel onto the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112132296"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112132296": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_snake.txt"
+   },
+   "changed": "Two-pitch table and descent lines; no pitch grades stated, and the 70 ft offwidth figure is a section, not a pitch length. Review: both descent lines removed (rappel reach not given); table stands, split at the stated belay.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "Pitches are unnumbered in the text, split at its single stated belay, and no rope length is given for the two rappels."
+  }
+ },
+ "me_maniacal_depression": {
+  "area": "me_precipice_aka_the_south_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "notes": "Climb the obvious open-book dihedral, which starts just left of a short roof crack, to where it ends. Belay on the right."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Traverse left to a very thin, flared finger crack, where a belay can be placed if wanted. The technical crux follows, up the crack past a steep bulge with tricky small gear, then the climbing eases."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106041985"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106041985": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_maniacal_depression.txt"
+   },
+   "changed": "Two-pitch table; the optional mid-pitch belay is left combined. Descent not given. Review: kept: the stated belay ends pitch 1, the mid-crack belay is optional, crux is the word used.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "Pitches are unnumbered in the text; the second lead is taken to run from the first belay to the top."
+  }
+ },
+ "ak_moose_s_tooth_shaken_not_stirred": {
+  "area": "ak_moose_s_tooth",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106170939"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106170939": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_moose_s_tooth_shaken_not_stirred.txt"
+   },
+   "changed": "No pitch table (climb not divided). Rappel line set because the descent is described as needing double ropes.",
+   "other_findings": ""
+  }
+ },
+ "bc_stawamus_river_headwall_the_goldilocks_zone": {
+  "area": "bc_stawamus_river_headwall",
+  "set": {
+   "descent_text": "Hike back up to gully number two and link into Robin's connector or the Habrich saddle, where a climbers' path drops to the gondola."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123037144"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123037144": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_stawamus_river_headwall_the_goldilocks_zone.txt"
+   },
+   "changed": "No pitch table (no per-pitch text). Walk-off lines added. Review: None line removed (it mentioned rappelling); walk-off description kept without the rappel remark.",
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "co_friday_s_folly": "text describes a single pitch (stored count 2); no descent from this route given",
+  "co_by_gully": "no per-pitch text (one lead only); the only descent note is an old, dated slung pinch",
+  "ca_magic_mushroom_3": "no per-pitch text",
+  "ab_ha_ling_sisyphus_summits": "no per-pitch text; descent already stored",
+  "ca_east_ellery_ridge": "no per-pitch text; descent not given",
+  "ca_the_xue_way": "no per-pitch text; descent not given",
+  "nc_linville_crusher": "link-up of separate climbs",
+  "ca_moon_goddess_arete": "no per-pitch text; descent already stored",
+  "bc_yak_peak_cardiyak_rhythm": "no per-pitch text; note: stored rappels line may need two ropes (text lists 12 rappels of 60 m)",
+  "ca_3_southeast_face_zodiac": "no per-pitch text; descent not given",
+  "id_four_horsemen": "no per-pitch text; descent not given",
+  "ab_castle_mountain_brewer_buttress": "no per-pitch text; descent already stored",
+  "ca_ten_days_after": "no per-pitch text; descent not given",
+  "bc_psyche_slab_schizophrenia": "no per-pitch text; unclear whether one rope can make the fixed rappels (text calls for two 60 m ropes)",
+  "ca_twilight_pillar": "no per-pitch text; descent already stored (note: text says follow summit ridge north, stored says west)",
+  "id_original_beckey": "no per-pitch text; first pitch is another route's start",
+  "mt_spirit_mountain_lunar_arete": "no per-pitch text; text does not clearly say how rappels are avoided; descent already stored",
+  "ut_olympus_traverse_loop_otl": "link-up of separate climbs",
+  "bc_free_and_easy_the_smoke_bluffs_interconnector": "link-up of separate climbs",
+  "ca_hairline": "no table: where the pitch 6 onward group ends is not stated, leaving under half of the pitches; descent already stored"
+ }
+}

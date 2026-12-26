@@ -1,0 +1,628 @@
+{
+ "ab_mount_indefatigable_joyless": {
+  "area": "ab_mount_indefatigable",
+  "set": {
+   "rappels": "None. Scree-run down a gully off the descent ridge and follow the trail back.",
+   "descent_text": "Get onto the descent ridge and drop down the third gully, which is the correct one when it looks more like dirt than scree. Run the scree to the bottom and reverse the approach trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113435696"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113435696": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_indefatigable_joyless.txt"
+   },
+   "changed": "Descent lines only; the leads are not divided clearly enough for a table."
+  }
+ },
+ "ab_outpost_peak_north_buttress": {
+  "area": "ab_outpost_peak",
+  "set": {
+   "rappels": "None. Scramble over Outpost and Memorial, then go down the southwest ridge of Memorial to the moraine."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121324309"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121324309": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_outpost_peak_north_buttress.txt"
+   },
+   "changed": "Rappel line only; no per-pitch text."
+  }
+ },
+ "ak_south_yuyanq_ch_ex_we_fear_change": {
+  "area": "ak_south_yuyanq_ch_ex",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Head up a gully on lower-angle snow or mixed ground, passing a 30 foot mixed slab on the gully's left side about 125 feet up. Belay on a ledge under an obvious left-facing dihedral."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 46,
+    "notes": "Move left along snow ledges with an occasional mixed move to a small stance, with the ice gully immediately to its left."
+   },
+   {
+    "pitch": "3",
+    "grade": "M4",
+    "notes": "Traverse left onto the ice and start up the first of three tiers. An M4 traverse to thin ice has been found here; difficulty varies with how much ice has formed."
+   },
+   {
+    "pitch": "4",
+    "notes": "The second ice tier, met as thin ice mixed with rock. Conditions set how hard it is."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI4",
+    "notes": "The upper ice column, protected with 10 and 13 cm screws. Above it, about 600 feet of snow climbing follows the gully, which narrows and steepens near the top; stay in the left branch where it splits, until it ends in rock."
+   },
+   {
+    "pitch": "6",
+    "notes": "Step right out of the top of the gully into a rocky mixed dihedral where protection is hard to find."
+   },
+   {
+    "pitch": "7",
+    "notes": "Climb a short rock step, after which the ground eases to steep snow leading to the ridge. About 200 feet of third class then reaches the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Go east down to 4600 feet, then turn north and drop 1000 feet down Hausers Gully, which is often windswept at the top and can hold avalanche hazard, especially in the lower pocket. From its foot head northwest between the two peaks back to Rabbit Lake."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123389064"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123389064": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_south_yuyanq_ch_ex_we_fear_change.txt"
+   },
+   "changed": "Seven leads taken from the running description; the long snow gully between 5 and 6 is noted on pitch 5. Added descent text.",
+   "pitch_count_found": 7
+  }
+ },
+ "ak_the_jester_2": {
+  "area": "ak_royal_tower_the",
+  "set": {
+   "descent_text": "From the top of the technical pitches, rappel fixed slings and anchors with a single 60 m rope, downclimbing where necessary."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108152317"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108152317": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_jester_2.txt"
+   },
+   "changed": "Descent text only; only the first technical pitch is described. Review: removed the optional second-rope sentence for the bergschrund."
+  }
+ },
+ "az_chimney_rock_chimney_rock": {
+  "area": "az_chimney_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin up George's Buttress at the west end. After traversing right beneath the roof, continue right to a belay at a small pillar just under the crux of Stoner's Boner."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up below the bulge on Centerpiece, then angle down rightward to where the neighbouring dihedral is broken. Climb until a 5.9 diagonal down and right leads to the apex where the dihedrals meet on Copperhead number 5."
+   },
+   {
+    "pitch": "3",
+    "notes": "Pull around the bulge at the apex and go right 25 feet at 5.9 to a bolt beside Jungle Gym, on its left. Make a downward mantle, then follow the chimney of the Standard Route. Belay to the right of a pinnacle-like ledge."
+   },
+   {
+    "pitch": "4",
+    "notes": "Head up to the roofs where Unstrung Harp has its pitch 2 crux, then move rightward to reach the hard section of Trickie Dickie. Reverse it and belay atop the pillar at the Stripper belay."
+   },
+   {
+    "pitch": "5",
+    "notes": "Continue across, beyond the belay of Thenedge, and get around the Veranda roofs at their right end."
+   },
+   {
+    "pitch": "6",
+    "notes": "From the hanging stance with three bolts, descend rightward to Another Roadside Attraction, then climb up rightward. The belay is a roomy ledge, with the 8th and Main corner to its right."
+   },
+   {
+    "pitch": "7-8",
+    "notes": "Finish on the final pitch and a half of Stonedmasters."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106249995"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106249995": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_chimney_rock_chimney_rock.txt"
+   },
+   "changed": "Pitches from the numbered girdle traverse description; the last two are grouped as the text gives them. Review: removed an all-capitals route abbreviation. Table kept: numbered account with a belay per pitch.",
+   "pitch_count_found": 7,
+   "other_findings": "Stored pitch count is 7; the traverse is described in 8. Stored length 106 m may not reflect a traverse of this size."
+  }
+ },
+ "ca_blue_crag_2_the_beholder": {
+  "area": "ca_blue_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Three pitches of mostly M3 to M4 climbing lead to a belay at the tree on Why Ya Sufferin at the top of the third."
+   },
+   {
+    "pitch": "4",
+    "notes": "Follow the main snow line of Why Ya Sufferin for one pitch."
+   },
+   {
+    "pitch": "5-7",
+    "notes": "Break off to the right and climb the right side of the Australia snowfield to the summit ridge. The crux is a large chockstone high up, just before topping out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202775118"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202775118": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_blue_crag_2_the_beholder.txt"
+   },
+   "changed": "Grouped entries as the text groups the pitches. No descent given.",
+   "pitch_count_found": 7
+  }
+ },
+ "ca_dream_of_wild_lizards": {
+  "area": "ca_lizard_gallery_the",
+  "set": {
+   "descent_text": "Descend Tumble Weeds in seven rappels of 35 m; a 70 m rope is needed."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117541787"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117541787": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_dream_of_wild_lizards.txt"
+   },
+   "changed": "Pitches 3 to 7 as described; the first two are shared with Racing Lizards and not described. Added descent text. Review: removed the pitch table (it did not start at pitch 1; the opening pitches belong to Racing Lizards and are not described). Added the 70 m rope to the descent line."
+  }
+ },
+ "ca_left_east_arete": {
+  "area": "ca_ruby_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 60,
+    "notes": "From the sandy stance reached by scrambling third and fourth class ledges just left of the dark alcove, climb cracks up and left into a big left-facing corner. Squeeze and stem up it to a small stance and block with bail slings."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 40,
+    "notes": "Continue up the chimney, then step left onto a large sandy ledge where the arete steepens."
+   },
+   {
+    "pitch": "3-7",
+    "notes": "Five long pitches follow the narrowing knife-edge arete to the summit ridge, with much exposure, short cruxes and a few sections up to 5.10. Choose cracks and corners as close to the edge as possible; straying onto the north side leads to poorer rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Scramble and downclimb off by way of the ridge to the south or to the north.",
+   "descent_text": "Either follow the ridge south to the true summit of Ruby Peak at class 5, then go down the third class east ridge and a gully to the lake; or head north over Ruby Wall, downclimb fourth class into a deep notch, climb out of the notch, go down east and work left up third class ground to the sandy plateau that leads toward Mono Pass, and take the loose class 2 to 3 gullies from the cairn at its northeast corner. Allow a couple of hours and keep some daylight for it."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109560712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109560712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_left_east_arete.txt"
+   },
+   "changed": "Two described leads plus one grouped entry for the five arete pitches; added descent lines. Review: took the approach scramble out of the 60 m pitch; corrected the north descent line.",
+   "pitch_count_found": 7,
+   "other_findings": "The text notes possible confusion with the East Arete line and says the original grade was 5.9."
+  }
+ },
+ "ca_the_third_pillar_one_that_almost_got_away": {
+  "area": "ca_the_third_pillar",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b/c",
+    "notes": "At the pillar's foot, find the clear dihedral and start on the right-slanting ramp immediately to its right."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "Two easy fifth class pitches, no harder than 5.7, reach a big ledge with belay bolts below the headwall."
+   },
+   {
+    "pitch": "4",
+    "grade": "A2+",
+    "anchor": "2 bolts",
+    "notes": "Aid the knifeblade crack up the middle of the headwall, using a bolt and drilled holes, to a belay."
+   },
+   {
+    "pitch": "5",
+    "notes": "Carry on up the crack with A1 aid mixed with free moves around 5.10+, ending at the shoulder of the pillar."
+   },
+   {
+    "pitch": "6",
+    "notes": "Walk along the rubble-strewn ledge to the upper wall and climb sharp, steep flakes at the ledge's right edge at 5.9. Higher, a short pillar holds a skinny finger crack (A1 and 5.10+); its top is a roomy, level ledge."
+   },
+   {
+    "pitch": "7",
+    "notes": "Follow the ledge left past an awkward move to a small freestanding pillar, climbed on its left at 5.9. Take the vertical crack above at A1 for about 40 feet to a tiny flat ledge, move to its right end and finish up the finger crack in the corner at 5.9."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126468548"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126468548": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_third_pillar_one_that_almost_got_away.txt"
+   },
+   "changed": "All seven pitches, with 2 and 3 grouped as the text gives them. No descent from the top given. Review: stated which side of the dihedral the ramp is on.",
+   "pitch_count_found": 7
+  }
+ },
+ "ca_whorl_mt_golden_pillar": {
+  "area": "ca_whorl_mt",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Scramble the rib from its lowest point on fourth and fifth class rock to near the base of the 200 foot golden block. This can be soloed, though a rope may be wanted in places."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 60,
+    "notes": "Take the corner on the golden pillar's left flank and belay at a small ledge not far below the top."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Finish the corner onto the top of the pillar, where a block makes a comfortable belay. The rock right at the top is very loose and grainy."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Traverse right and follow the large crack, with protection set deep in it, until a band of rock closes it off. Belay in the crack."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "lengthM": 25,
+    "notes": "Go left and up past the band onto good but very grainy face climbing, or head back right to cracks if preferred. Belay atop another pillar, less comfortably than before. This can be linked with pitch 7 with careful rope management."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 25,
+    "notes": "Take the clean corner crack on the right of the final face, then step back left and wander up face and arete with sparse protection, over the last block onto a sandy slope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Scramble to the middle summit, then downclimb the third-class southeast face route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123530534"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123530534": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_whorl_mt_golden_pillar.txt"
+   },
+   "changed": "Seven pitches as numbered, first two grouped. Added rappel line.",
+   "pitch_count_found": 7
+  }
+ },
+ "co_astromarmot": {
+  "area": "co_tijeras_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "4th class",
+    "notes": "From the upper right of the snowfield, near 12,600 feet, climb a narrow ramp that leans right to a good stance."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "Two pitches working left, over a face and then up a crack, end where the slanting, slabby ramp has its right-hand end."
+   },
+   {
+    "pitch": "4",
+    "notes": "A long pitch along the top of the ramp."
+   },
+   {
+    "pitch": "5",
+    "notes": "A short pitch that stops before the left end of the ramp, under a waterfall trough that will hopefully be dry."
+   },
+   {
+    "pitch": "6",
+    "crux": true,
+    "notes": "Climb straight up the trough."
+   },
+   {
+    "pitch": "7",
+    "notes": "One more pitch gains the crest of the east ridge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top of the east ridge, either simulclimb on to the summit or go down to the northwest."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106111032"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106111032": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_astromarmot.txt"
+   },
+   "changed": "Seven leads from the running description, pitches 2 and 3 grouped. Added descent text.",
+   "pitch_count_found": 7
+  }
+ },
+ "co_the_diamond_enos_mills_wall": {
+  "area": "co_diamond_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "There are several ways up these, at 5.5 and then 5.9. One choice is to start on the neighbouring route and, after two pitches, stop under the prominent block-like pillar off to the right; pins are fixed there. The original start used the North Chimney."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 46,
+    "anchor": "fixed nut",
+    "notes": "Climb the wide crack system on the left side of the blocky pillar and belay on its top."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 40,
+    "anchor": "fixed nuts",
+    "notes": "Pick either the crumbly corner at 5.10- or the much better finger crack at 5.11-, then move left and belay in a corner, choosing the lower ledge of the pair."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 30,
+    "anchor": "2 new bolts",
+    "notes": "The obvious right-facing dihedral, with some awkward placements, free at 5.11d or aided at C2, to a hanging belay."
+   },
+   {
+    "pitch": "6",
+    "grade": "A2",
+    "lengthM": 46,
+    "anchor": "rusted 1/4 inch bolt plus gear",
+    "notes": "A very short A2 section through a roof gains Table Ledge; traverse left to a two-bolt anchor. Keep going up the crack and use a roof system to move left to an old quarter-inch bolt, backed up with wide gear or thin hand cams."
+   },
+   {
+    "pitch": "7",
+    "grade": "C2",
+    "lengthM": 46,
+    "notes": "Aid directly up, pass the roof and continue by the offwidth to finish the wall; the 5.9 offwidth may be easier free than on aid. Extra number 3, 4 and 5 cams keep it at C2."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122783718"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122783718": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_diamond_enos_mills_wall.txt"
+   },
+   "changed": "All seven pitches, 1 and 2 grouped. Descent already stored. Review: reworded an all-capitals route name. Pitch 6 belay kept at the old bolt: the text places the gear anchor there.",
+   "pitch_count_found": 7
+  }
+ },
+ "mt_the_thunderdome_mad_max": {
+  "area": "mt_the_thunderdome",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Three pitches of easier ice with a few short steps, possible as one long simul block. Deep snow can mean some wallowing."
+   },
+   {
+    "pitch": "4",
+    "notes": "Steep ice in a corner, often with a mixed move or two near the top; a .75 or number 1 cam can protect the exit."
+   },
+   {
+    "pitch": "5",
+    "notes": "Climb the snow slope to the upper ice, where the routes split: stay left on thin ice for Mad Max, as the right-hand corner is Fury Road. The thin ice usually accepts 13 or 16 cm screws with careful placement and runs nearly a full rope to easier ground."
+   },
+   {
+    "pitch": "6",
+    "notes": "Easy rolling ice, perhaps with some mixed ground, to the base of either the corner or the face."
+   },
+   {
+    "pitch": "7",
+    "notes": "One long pitch to the top: the corner, to the right of the face, goes at WI4 and forms most years, while the face is WI5+ and rarely comes in."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118659769"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118659769": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_the_thunderdome_mad_max.txt"
+   },
+   "changed": "Pitches from the description, first three grouped. No descent given.",
+   "pitch_count_found": 7
+  }
+ },
+ "nt_terrace_tower_the_white_tower": {
+  "area": "nt_terrace_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.6",
+    "notes": "Trend leftward along a line of weakness until under the white pillar."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb the crack in the left-facing corner formed by the pillar's left side. No single hard move, but it is sustained and pumpy, feeling about 5.11a."
+   },
+   {
+    "pitch": "4",
+    "notes": "Go through a dark overhang and up the chimney using arm-bar style chicken wings, with marginal stoppers behind a wedged block. It frees at about 5.11a when dry, but the dark rock may well be unclimbable free when wet. Extra hand-sized gear can help."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10+",
+    "notes": "Steep cracks up the face to a huge ledge one pitch below the top; belay on its left side."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "notes": "Stay with the same crack system on worsening rock to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105905914"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105905914": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nt_terrace_tower_the_white_tower.txt"
+   },
+   "changed": "Six pitches described, 1 and 2 grouped. Descent already stored. Review: removed the approximate 5.11a from the grade fields of pitches 3 and 4 (kept in notes) and an opinion.",
+   "pitch_count_found": 7,
+   "other_findings": "Stored pitch count is 7; the text describes 6."
+  }
+ },
+ "qc_cap_trinit_les_gladiateurs": {
+  "area": "qc_cap_trinit",
+  "set": {
+   "descent_text": "One way off is to turn right on topping out and wander down easy-angled chimneys, where an ancient rope is fixed, then hike a long way through the woods to the Statue Trail and back to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127112969"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127112969": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_les_gladiateurs.txt"
+   },
+   "changed": "Descent lines only; the first three pitches belong to Les Grands Galets and are not described. Review: removed the None rappel line (a rappel descent may exist to the left) and the unconfirmed sentence."
+  }
+ },
+ "wy_buck_mt_the_buck_sanction": {
+  "area": "wy_buck_mt",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.6",
+    "notes": "Two pitches up the crack, easy to simulclimb, ending on a good ledge with no gear for the final belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Strike out leftward across slabs (3rd to 4th class, with big exposure) and stop on a ledge under a finger and hand crack in a steep wall."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8+",
+    "notes": "Climb the crack to a ledge. It may feel harder than its grade, more like 5.10- with poor protection."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "notes": "Go left to a thin crack, climb it about 40 feet, then make delicate moves back right to a ledge. Height gain is only about 40 feet but the traversing makes it 80 to 90 feet of climbing, on small and thin protection."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "notes": "A long, good crack above the belay ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.6",
+    "notes": "A long pitch of moderate rock into a chimney system with no protection, topping out roughly 100 m from the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125123061"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125123061": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_buck_mt_the_buck_sanction.txt"
+   },
+   "changed": "All seven pitches, 1 and 2 grouped. Descent already stored.",
+   "pitch_count_found": 7
+  }
+ },
+ "az_shelter_from_the_storm": {
+  "area": "az_pontatoc_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 55,
+    "notes": "Climb the huge left-facing corner to a small ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "Finish the corner, step right to a ledge, then wander up and right by the easiest line to a giant ledge. A 5.9 variation goes straight up through a small overhang from the top of the corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "4th class",
+    "notes": "Walk to the far left end of the ledge and follow the left-slanting ramp, down and left of the main mine, to its end."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "notes": "Go up, then diagonally left through bands of black rock, and belay just above a dead tree and a rotten corner."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "notes": "Angle right to a corner with several trees, squeeze awkwardly up past them, then set the belay off to the right on a second large, cactus-covered ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "anchor": "2 bolts",
+    "notes": "Move the belay along the ledge to the base of a short, clean chimney corner and climb it to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106692078"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106692078": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_shelter_from_the_storm.txt"
+   },
+   "changed": "All six pitches as numbered; added descent lines. Review: removed descent_text (two-rope descent takes the fixed rappel sentence only) and the advice naming another route in all capitals.",
+   "pitch_count_found": 6
+  }
+ },
+ "skip_reasons": {
+  "az_south_face_3_girdle_traverse_left_to_right": "no per-pitch text: belays do not divide the traverse clearly; no descent given",
+  "co_day_trippin": "only the opening linked pitches are described; upper pitches not climbed by the writer; no descent from the top",
+  "co_wigwam_dome_ramblin_trail": "link-up of other routes with no per-pitch text",
+  "id_aiguille_route": "no per-pitch text; no descent given",
+  "wa_ne_ridge": "text adds nothing to the stored table; descent fields already filled",
+  "wy_index_pika_hunter": "no per-pitch text; descent text stored; rappel needs an 80 m rope, so no rappel line written",
+  "wy_pricker_buttress": "no per-pitch text; no descent given",
+  "ca_don_t_take_your_love_to_town_center_route": "prose table removed in review: the belays after pitches 3 and 4 are not stated; no descent given"
+ }
+}

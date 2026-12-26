@@ -1,0 +1,495 @@
+{
+ "ut_northside_routes_bunny_ears_tower": {
+  "area": "ut_northside_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Work up a moderate chimney with reasonable gear, about 30 m. Belay at a vertical finger crack roughly 6 m under the chockstone roof; a ledge just above has a stance with only one modern bolt."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 15,
+    "notes": "Dusty, wide stemming gains a big ledge under the roof, then a traverse protected in a horizontal leads out to the chockstone, about 15 m. Awkward, wild moves go around and over it. Rock is mediocre, so double up gear where possible. Three fixed nuts sit on top; continue about 6 m up the loose gully to a hand crack for the anchor, placing directionals so the rope does not knock blocks down."
+   },
+   {
+    "pitch": "3",
+    "anchor": "1 bolt and a hex",
+    "notes": "Shift the belay to the foot of the right-trending crack. Wide moves and stemming around blocks lead to a strenuous thin hands crack that later opens to hand size. A lone bolt and a hex make the summit anchor; the hex is a rappel directional and may not help the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125642785"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125642785": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_northside_routes_bunny_ears_tower.txt"
+   },
+   "changed": "Three pitches and the two-rope rappel line. Review: removed crux flag, word not used.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says rappelling the line of ascent is not advised; descent is off the front of the tower. Tower is in Arches National Park and the writer suspects the bolts are illegal."
+  }
+ },
+ "ut_wire_spire_original_route": {
+  "area": "ut_wire_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Begin with a short wide crack and climb straight up through several bushes. Build a gear belay on the ledge just above the bushy section, using pieces around #1 Totem and #3 Camalot size."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on upward, then traverse directly right on holds to a ledgy area. From there go straight up to the shoulder and belay."
+   },
+   {
+    "pitch": "3",
+    "anchor": "2 bolts",
+    "notes": "Follow broken, discontinuous cracks to the top, where a two-bolt anchor sits just under the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127316833"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127316833": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_wire_spire_original_route.txt"
+   },
+   "changed": "Three leads taken from the belays named in the running text; no grades given per lead. Review: removed route-wide rock remark from pitch 1.",
+   "pitch_count_found": 3
+  }
+ },
+ "wy_canada_regional_air": {
+  "area": "wy_omega_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Start on the right side at the head of the snow gully. Slabby, mostly dry rock with a little ice and snow follows a vertical crack and a hanging corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "4th class",
+    "notes": "Traverse easy snow-covered slab ledges."
+   },
+   {
+    "pitch": "3",
+    "notes": "The main mixed and ice pitch of the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113868131"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113868131": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_canada_regional_air.txt"
+   },
+   "changed": "Three pitches in the order the text gives them; last pitch has no detail beyond being the mixed/ice one. Review: removed route-wide rack remark from pitch 3.",
+   "pitch_count_found": 3
+  }
+ },
+ "wy_cirque_of_the_moon_orbital_spin": {
+  "area": "wy_cirque_of_the_moon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the right side of the tree ledge, reached by a third class ledge, head up toward the open book and large chimney and belay at the base of the open book."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the open book to the foot of the big loose chimney. Instead of entering it, move out right onto the slab and belay under a roof."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 70,
+    "notes": "A long lead on easy flakes and slab goes to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203701900"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203701900": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_cirque_of_the_moon_orbital_spin.txt"
+   },
+   "changed": "Three leads from the running text; no grades given.",
+   "pitch_count_found": 3,
+   "unsure": "The writer describes bailing right from the intended chimney line, so this is the line as climbed."
+  }
+ },
+ "ab_1_first_cave_blue_blood": {
+  "area": "ab_1_first_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "bolts": 16,
+    "notes": "Loose rock past two bolts reaches a ramp ledge; move right past one more poor bolt onto excellent rock, then one bolt to the belay ledge with rap rings. There is no need to stop, though extending the first draw helps. Continue straight up on big holds and pockets to a thin pocketed crux, run up large jugs to a high, beta-heavy second crux with a superb undercling, then take a near hands-free rest before the final jugs to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123637127"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123637127": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_1_first_cave_blue_blood.txt"
+   },
+   "changed": "Written as one linked lead because the text says the intermediate belay is not needed. Review: removed top anchor type, not stated for that anchor.",
+   "pitch_count_found": 1,
+   "unsure": "Stored pitch count is 2; the split at the ledge is optional and is written as one lead."
+  }
+ },
+ "ab_patriot_s_groove_heartbeat": {
+  "area": "ab_patriot_s_groove",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor",
+    "notes": "Follow the shared bolt line up the obvious corner groove, the same start as New Patriot, to the first anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor",
+    "notes": "Take the left bolt line out left across slab, then come back right to the shared anchor. Both pitches can be linked in one lead with about 14 draws."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124564537"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124564537": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_patriot_s_groove_heartbeat.txt"
+   },
+   "changed": "Two pitches split at the first anchor; rappel lines added using the intermediate anchor. Review: removed descent lines; reach of the two rappels is not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "ak_5390_west_face_granitic_dreams": {
+  "area": "ak_5390_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "bolts",
+    "notes": "From a somewhat loose corner under the main dihedral, step up with care left of the central crack, where gear is delicate, to a short ramp. Step right to a big jug flake with a hand jam and the first crux, then stem across into the dihedral and reach a second flake on the left. A second crux with a slight runout on doubtful gear leads through left-leaning laybacks; jams and stemming then ease to anchors on a large sandy ledge. About 43 m, varying with the snowpack."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Follow the dihedral to the finish with hand, fist and stemming moves, and good finger jams on the left wall. From the second anchors it is a couple of quick steps to the top. Length grows as the snow below melts out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the south from the top of the formation."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201710716"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201710716": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_5390_west_face_granitic_dreams.txt"
+   },
+   "changed": "Two pitches split at the first anchors; walk-off line added.",
+   "pitch_count_found": 2
+  }
+ },
+ "ak_caribou_creek_2_robopick": {
+  "area": "ak_caribou_creek",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the moderate first flow and set the belay where the ice steepens. Keep the belayer clear of large falling chunks."
+   },
+   {
+    "pitch": "2",
+    "notes": "Steep, brittle ice that can resist screw placements leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121905567"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121905567": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_caribou_creek_2_robopick.txt"
+   },
+   "changed": "Two pitches, split where the steep climbing starts as the text recommends. Review: removed route-wide V-thread remark.",
+   "pitch_count_found": 2,
+   "unsure": "A single 70 m lead is possible but the text advises splitting it."
+  }
+ },
+ "ak_finding_the_sean": {
+  "area": "ak_shield_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Approach lead up a slightly awkward corner that turns into face climbing near the anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 45,
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Slabby bolted climbing goes up and left to a small roof, the crux, pulled on double underclings with a creaky hold. Continue to the obvious left-facing corner, fight around the arete to get established in it, and finish on a ledge. Sustained, technical granite."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115134136"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115134136": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_finding_the_sean.txt"
+   },
+   "changed": "Two pitches with lengths and anchors as stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_branching_out_lipshitz_5_9_to_5_11": {
+  "area": "az_mojo_wall_and_branching_out_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 old bolts",
+    "notes": "From the left side of the ledge go up and right to an old bolt with bail slings, clip a second, place gear and climb the corner. Either push on through a loose, scaly, steep section that is hard for 5.9, or hand traverse left to the arete and enjoy plate climbing up to a pair of ageing anchor bolts. The traverse line calls for running it out on the arete, using double ropes, or finding a more direct way to the arete from lower down. The old bolts are untrustworthy; a mid-size cam placed about 1.5 m higher backs up the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "A ramp on the left leads round a corner to an overhanging corner crack; you can belay below it if you like. The crack feels at least 5.11-, then run-out plates lead to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106942174"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106942174": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_branching_out_lipshitz_5_9_to_5_11.txt"
+   },
+   "changed": "Two pitches; the second follows the Lipshitz finish of the named variation. Review: moved the anchor backup to pitch 1, the only old anchor described; removed inferred rope drag.",
+   "pitch_count_found": 2,
+   "unsure": "Placement of the old-anchor backup on pitch 2 is uncertain.",
+   "other_findings": "The old-anchor backup note in the text may refer to the first anchor rather than the top."
+  }
+ },
+ "az_elsie_the_cow_tears_of_a_cow": {
+  "area": "az_elsie_the_cow",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Start up Rollings Route and about three quarters of the way up it head left on patina jugs, passing an optional two-bolt anchor. Keep going up 20 degree overhanging rock on jugs and slopers, with compression moves on patina, to the top. Carry gear for the Rollings section and quickdraws for the upper part."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121975985"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121975985": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_elsie_the_cow_tears_of_a_cow.txt"
+   },
+   "changed": "One linked lead with the optional midway anchor; descent line about lowering in stages. Review: removed lowering line; reach from the midway anchor is not stated.",
+   "pitch_count_found": 1,
+   "unsure": "The text says an 80 m rope also works for lowering in one go; that option is left out of the descent line."
+  }
+ },
+ "az_endless_edge": {
+  "area": "az_neptune",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Crack and face climbing with plenty of edging and laybacking follows a long, well protected flake. At a pair of bolts set nearly side by side, stay left along a bolted, left-angling flake and seam to a belay under a large roof. Bring long runners."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12-",
+    "notes": "Either go up and right at 5.7, or take the 2.5 m roof crack out left at 5.12-, where a chockstone makes hand holds and only one or two finger locks are needed. Micro cams protect the roof, which has one bolt above it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108243545"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108243545": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_endless_edge.txt"
+   },
+   "changed": "Two pitches split at the belay under the roof. Review: removed crux flag, word not used.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_flake_thing": {
+  "area": "az_waves_of_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "bolts": 5,
+    "crux": true,
+    "notes": "Follow the big flake straight up to a shallow roof with a horizontal crack and traverse right along it to the first bolt, an optional belay. Pull over the roof at the crux and follow bolts up the slab to the next belay. Gear and five bolts; sling the first few placements."
+   },
+   {
+    "pitch": "2",
+    "anchor": "chains",
+    "notes": "Keep following bolts up the slab, past another optional belay, to a long shallow roof with a big ledge below it. Mantle it, then a piton and a pair of bolts lead on to chains, found leftward. The first bolt of this pitch is missing its hanger."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107556381"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107556381": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_flake_thing.txt"
+   },
+   "changed": "Two pitches plus the two rappels; the optional intermediate belays are not split out. Review: removed rappel table and descent lines; rope reach not stated.",
+   "pitch_count_found": 2,
+   "unsure": "Rappel lengths are not stated; the text only says a 70 m rope is nice to have.",
+   "other_findings": "Text calls the roof 5.6 while the stored grade is 5.5."
+  }
+ },
+ "az_forgotten_wall_control_tower_up_the_creek_wall_abandonment_issues": {
+  "area": "az_forgotten_wall_control_tower_up_the_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Face climbing leads to a good belay ledge to the right of the corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "notes": "Step left into the large right-facing dihedral and climb it past four or five bolts, then continue on gear. The rock in the bolted lower corner is somewhat grainy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106080257"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106080257": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_forgotten_wall_control_tower_up_the_creek_wall_abandonment_issues.txt"
+   },
+   "changed": "Two pitches. Review: removed crux flag and stopper remark; the text does not place the crux on a pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_golden_wall_the_chasm_of_super_symmetry": {
+  "area": "az_golden_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Steep cracks give way to lower-angle climbing and a large ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear",
+    "notes": "Gain the upper ledge, then get into the chimney and climb it. A last step across reaches the summit, where you build a gear anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122026692"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122026692": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_golden_wall_the_chasm_of_super_symmetry.txt"
+   },
+   "changed": "Two pitches and the short descent rappel. Review: removed rappel table and descent lines; rappel length and rope reach not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_level_2_prerequisite": {
+  "area": "az_level_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "notes": "Scramble up the gully between the two buttresses to a belay bolt, then climb a short easy pitch to a ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the steep to overhanging wall above the ledge and past a roof to the third level of the buttress."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201739321"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201739321": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_level_2_prerequisite.txt"
+   },
+   "changed": "Two pitches; no grade stated for the upper one. Review: removed per-pitch anchor types (stated only for the route) and the other-route remark.",
+   "pitch_count_found": 2,
+   "unsure": "The quick link anchors are stated for the route in general, not per pitch."
+  }
+ },
+ "az_look_but_don_t_touch": {
+  "area": "az_tom_s_thumb",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "anchor": "bolted anchor",
+    "notes": "Climb the obvious offwidth and squeeze chimney between the tower and the leaning boulder until a ledge; its pair of bolts lacks lowering hardware, and belaying there is optional. Continue up the main wall above to the summit and a bolted anchor. Bring big gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119924611"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119924611": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_look_but_don_t_touch.txt"
+   },
+   "changed": "One linked lead because the middle belay is optional.",
+   "pitch_count_found": 1,
+   "unsure": "Stored pitch count is 2; the text treats the ledge belay as optional."
+  }
+ },
+ "skip_reasons": {
+  "ut_jump_off_canyon_2_fearless_girl": "pitches are numbered 4 to 6 from part-way up the buttress; descent only points to another route",
+  "ut_kentucky_fried_penguin_lyti_got_fired_ridge": "link-up of separate climbs",
+  "ut_pinyon_pining": "only the first pitch is described, fewer than half of 3; no descent detail beyond the stored value",
+  "wy_enclosure_vision_quest_couloir": "leads cannot be matched to the 3 stored pitches; no new descent information",
+  "wy_roof_of_tears": "no per-pitch text (only protection remarks)",
+  "ak_main_wall_2_godiva": "variation numbered P5 and P6 from part-way up; no descent stated",
+  "az_defrocked_direct_start": "second-hand, thin split that the climbing description cannot be matched to; rappel mentioned is an optional retreat",
+  "az_life_line_area_air_mail": "one pitch starting from a ledge part-way up another route; no descent stated"
+ }
+}
