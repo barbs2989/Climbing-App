@@ -1,0 +1,37 @@
+{
+ "or_east_side_2_wy_east": {
+  "area": "or_east_side_2",
+  "set": {
+   "gain_ft": 5454
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5454,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,454 feet gain, Timberline Lodge start (South Side, same summit)"
+     },
+     {
+      "url": "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,239 ft gain from Timberline Lodge (South Side, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+    "https://www.theoutbound.com/oregon/backpacking/climb-the-mt-hood-summit",
+    "https://mountainproject.com/route/106202622/wyeast"
+   ],
+   "confidence": "medium",
+   "notes": "Timberline Lodge trailhead, as our approach text says. Gain is the South Side's to the same summit, not a Wy'East track. No Wy'East distance found. MP also prints 5000 ft as the route length, not used."
+  }
+ }
+}

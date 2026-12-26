@@ -1,0 +1,90 @@
+{
+ "co_northwest_face": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://www.mountainproject.com/route/106251157/northwest-face",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_west_ridge_direct": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "gain_ft": 6200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=litt6",
+      "retrieved_at": "2026-12-25",
+      "fact": "2WD TH 8,000 ft: 6,200 ft gain, 14 mi round trip (West Ridge and Hourglass, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=litt6",
+    "https://mountainproject.com/route/108376829/west-ridge-direct",
+    "https://www.mountainproject.com/area/106016598/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the standard route to the same summit, 2WD Lake Como Road lot at 8,000 ft (4WD start at 8,800 ft would be 5,400 ft). No distance found for this line, so dist_km left out."
+  }
+ },
+ "co_southwest_ridge_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "dist_km": 5.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snef2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4WD Outhouse Parking 11,350 ft: 2,950 ft gain, 6.5 mi round trip, so 3.25 mi one way = 5.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snef2"
+   ],
+   "confidence": "medium",
+   "notes": "Yankee Boy Basin, 4WD outhouse lot (matches the 2,950 ft gain already on the route). 2WD start is 8.25 mi RT; upper 4WD trailhead 3 mi RT."
+  }
+ }
+}
