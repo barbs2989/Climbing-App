@@ -72,8 +72,11 @@ if (!/discs\.map\(k => <button.*aria-pressed=\{k === disc\}/.test(gradeBody)) fa
 // scrambling sat past the card's edge where a mouse could not reach them. The dropdown must offer the same whole list.
 if (!/<select aria-label="Grade spread discipline"[^\n]*\{discs\.map\(k => <option /.test(gradeBody)) fail("GradeSpread's website dropdown no longer lists every discipline the area has (`discs`)");
 if (!/<select aria-label="Grade spread grading scale"[^\n]*\{scales\.map\(k => <option /.test(gradeBody)) fail("GradeSpread's website dropdown no longer lists every scale the picked discipline is graded on (`scales`)");
-// EVERY GRADE UNDER THE CHART IS NAMED (owner, 2026-12-23: 5.3, 5.5, 5.7, 5.9, 5.11 and 5.13 were blank).
-if (!/\{full\.map\(\(c, i\) => <div key=\{c\.b\}[^\n]*\}\}>\{label\(c\)\}<\/div>\)\}/.test(gradeBody)) fail("GradeSpread no longer prints a label under EVERY column — a grade the chart draws would go unnamed");
+// EVERY GRADE UNDER THE CHART IS NAMED (owner, 2026-12-23: 5.3, 5.5, 5.7, 5.9, 5.11 and 5.13 were blank), ON ONE LINE
+// UNDER ITS OWN BAR (owner, 2026-12-25: every second label had been dropped to a second line, "not aligned").
+if (!/\{full\.map\(c => <div key=\{c\.b\}[^\n]*\}\}>\{crowded \? short\(c\) : label\(c\)\}<\/div>\)\}/.test(gradeBody)) fail("GradeSpread no longer prints a label under EVERY column — a grade the chart draws would go unnamed");
+if (/twoLines|paddingTop: [^,}\n]*i % 2/.test(gradeBody)) fail("GradeSpread staggers its grade labels onto two lines again — the owner asked for one aligned line (2026-12-25)");
+if (!/data-cm-grade-axis="" style=\{\{[^\n]*gap: gap \+ "%"/.test(gradeBody)) fail("GradeSpread's label row no longer uses the bars' own gap (gap + \"%\") — the labels drift off the bars' centres");
 if (!/const mine = rows\.filter\(g => g\.disc === disc\)/.test(gradeBody)) fail("GradeSpread's columns are no longer the PICKED discipline's rows — a chip would draw another discipline's climbs");
 if (!/by_grade_disc/.test(sections)) fail("the grade spread no longer reads area_climb_stats.by_grade_disc (0476) — without it the chart cannot tell trad from sport");
 // A scale holding a sliver of the picked discipline's climbs gets no chip (owner, 2026-11-18). The bar may be

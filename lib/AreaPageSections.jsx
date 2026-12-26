@@ -244,6 +244,8 @@ export function countAxis(max) {
     if (n <= 4) return Array.from({ length: n + 1 }, (_, i) => i * step);
   }
 }
+// What a scale's labels all start with: on a crowded phone axis it is printed once, and the columns carry the number.
+const AXIS_PREFIX = { yds: "5.", v: "V", wi: "WI", m: "M", aid: "A" };
 const countTick = t => t >= 1000 ? (t / 1000) + "k" : String(t);
 // Whether GradeSpread would draw anything: the area page lays the two charts side by side on the
 // website only when both exist.
@@ -290,9 +292,14 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   const W = 100, H = 56, gap = 2, bw = (W - gap * (full.length - 1)) / full.length;
   const label = c => bucketLabel(sys, c.b);
   // EVERY GRADE IS NAMED (owner note, 2026-12-23: "I would like to show all the grades or we don't show 5.3, 5.5, 5.7,
-  // 5.9, 5.11 or 5.13"). Sixteen labels do not fit side by side on a phone ("5.145.15" ran together at 390 and 320px),
-  // so with more than nine columns there every second one drops to a line of its own; the website has the width for one line.
-  const twoLines = !wide && full.length > 9;
+  // 5.9, 5.11 or 5.13"), ON ONE LINE, EACH UNDER ITS OWN BAR (owner note, 2026-12-25: "I don't like how grade spread on
+  // x axis has the grade not aligned"). Sixteen whole labels do not fit side by side on a phone ("5.145.15" ran together
+  // at 390 and 320px), and the first answer dropped every second one to a line of its own, which read as a ragged axis.
+  // So with more than nine columns there the scale's prefix ("5.", "V") is printed ONCE, at the left where the count
+  // axis leaves room, and each column carries its number alone: 5. 0 1 2 ... 15. The website has the width for whole labels.
+  const prefix = AXIS_PREFIX[sys];
+  const crowded = !wide && full.length > 9 && !!prefix;
+  const short = c => sys === "v" && c.b < 0 ? "B" : String(c.b);
   const desc = full.filter(c => c.n).map(c => label(c) + ": " + c.n).join(", ");
   const named = discs.some(k => k);
   // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
@@ -331,8 +338,14 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
     </div> : null}
     </div>
     </div>
-    <div style={{ display: "flex", gap: gap + "px", marginTop: 3, marginLeft: Y_AXIS_W + Y_GAP }}>
-      {full.map((c, i) => <div key={c.b} style={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "center", paddingTop: twoLines && i % 2 ? 12 : 0, fontSize: wide ? 11 : 9.5, lineHeight: 1.25, color: C.textMuted, whiteSpace: "nowrap" }}>{label(c)}</div>)}
+    {/* THE LABELS USE THE BARS' OWN SPACING (2026-12-25). The row was spaced 2px apart while the bars are spaced 2% apart, so
+        the first and last labels sat about 2px off their bars' centres. Same gap, same width: label i is centred on bar i.
+        The picture's aria-label already reads every count, so the row is not read out a second time. */}
+    <div aria-hidden="true" style={{ display: "flex", marginTop: 3, fontSize: wide ? 11 : 9.5, lineHeight: 1.25, color: C.textMuted, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+      <div style={{ width: Y_AXIS_W + Y_GAP, flexShrink: 0, boxSizing: "border-box", paddingRight: 1, textAlign: "right", fontWeight: 700 }}>{crowded ? prefix : null}</div>
+      <div data-cm-grade-axis="" style={{ flex: 1, minWidth: 0, display: "flex", gap: gap + "%" }}>
+        {full.map(c => <div key={c.b} style={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "center" }}>{crowded ? short(c) : label(c)}</div>)}
+      </div>
     </div>
   </div>;
 }
