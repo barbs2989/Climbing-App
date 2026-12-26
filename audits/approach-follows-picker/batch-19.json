@@ -1,0 +1,133 @@
+[
+ {
+  "id": "wa_early_morning_spire_southwest_face",
+  "single": false,
+  "why": "Second way by Sibley Pass and Triad Col starts from the Hidden Lake trailhead at the end of FR 1540, not the Eldorado trailhead (NPS climbing post names both; line per trip reports).",
+  "ways": [],
+  "mainCard": {
+   "name": "Eldorado approach, the glaciers and Dorado Col"
+  },
+  "newCards": [
+   {
+    "name": "Sibley Pass and Triad Col from the Hidden Lake trailhead",
+    "notes": "Start at the Hidden Lake trailhead at the end of the Sibley Creek road (FS Road 1540). Go over Sibley Pass, past The Triad and across Triad Col, then drop down the glacier into the Marble Creek cirque below the southwest face.",
+    "whyThisWay": "Take it to come in from Sibley Creek instead of over the Eldorado glaciers.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Hidden Lake Trailhead (Sibley Creek Road)",
+     "lat": 48.51416,
+     "lng": -121.22158
+    },
+    "sources": [
+     "catalog: wa_the_triad_traverse thLat/thLng",
+     "OSM node 243551291 Hidden Lake Trailhead 48.51419,-121.22192",
+     "https://www.nps.gov/noca/blogs/early-morning-spire.htm"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "One climbs from the Eldorado trailhead to the base of Eldorado's East Ridge, crosses the Inspiration and McAllister glaciers (obvious crevasses that are easy to avoid) and reaches Dorado Col. From Dorado Col, drop into the Marble Creek cirque over bare ice and snow to roughly 6,000 ft, contour west along a bench, then climb a snow gully to the foot of the southwest face. Good bivy sites are at the base of Eldorado's East Ridge, at Dorado Col, and on the 6,000 ft bench in the cirque.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "single": true,
+  "why": "One trailhead; 'Cross-Country Zone Access' is another name for it, and the basin camp is only a camp choice."
+ },
+ {
+  "id": "wa_south_rib",
+  "single": true,
+  "why": "The PCT North start is given for routes on other aspects, not for this south-face rib."
+ },
+ {
+  "id": "wa_artic_rose",
+  "single": true,
+  "why": "Iron Horse Trailhead only says which way the road heads; one pullout."
+ },
+ {
+  "id": "wa_astral_projection",
+  "single": true,
+  "why": "Iron Horse Trailhead only says which way the road heads; one pullout."
+ },
+ {
+  "id": "wa_astroglide",
+  "single": true,
+  "why": "Iron Horse Trailhead only says which way the road heads; one pullout."
+ },
+ {
+  "id": "wa_asymptotic",
+  "single": true,
+  "why": "Iron Horse Trailhead only says which way the road heads; one pullout."
+ },
+ {
+  "id": "wa_half_fast",
+  "single": true,
+  "why": "Iron Horse Trailhead only says which way the road heads; one pullout."
+ },
+ {
+  "id": "wa_hoodoo_peak_sawtooth_scramble",
+  "single": true,
+  "why": "Libby Lake and Libby Creek Trailhead are two names for the same place."
+ },
+ {
+  "id": "wa_hozomeen_mountain_north_peak_north_route",
+  "single": false,
+  "why": "With the border gate closed, the two US ways to the ranger station are by boat and by the East Bank Trail, each with its own parking.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [
+   {
+    "name": "East Bank Trail from SR 20",
+    "notes": "Start at the East Bank Trailhead on SR 20 near milepost 138 and hike the 31-mile East Bank Trail along Ross Lake to Hozomeen. It takes several days, and overnight camps need a backcountry permit. From the ranger station the route is the same.",
+    "whyThisWay": "Take it to reach Hozomeen on foot without a boat.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "East Bank Trailhead (SR-20 near milepost 138)",
+     "lat": 48.708,
+     "lng": -120.9779
+    },
+    "sources": [
+     "catalog: wa_jack_mountain_north_ridge thLat/thLng",
+     "OSM node 1951796670 East Bank Trailhead 48.70814,-120.97810",
+     "https://www.nps.gov/noca/planyourvisit/hozomeen.htm"
+    ],
+    "confidence": "high"
+   },
+   {
+    "name": "By boat up Ross Lake",
+    "notes": "Go up Ross Lake by boat to Hozomeen. The Ross Dam Trailhead on SR 20 near milepost 134 is the walk-in toward Ross Lake Resort, which can arrange boat transport; arrange it before you go. From the ranger station the route is the same.",
+    "whyThisWay": "Take it to skip the long walk up the lake.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Ross Dam Trailhead (SR-20 milepost 134)",
+     "lat": 48.7278,
+     "lng": -121.0628
+    },
+    "sources": [
+     "catalog: wa_luna_peak_southwest_ridge thLat/thLng",
+     "OSM node 4308362696",
+     "https://www.nps.gov/places/ross-lake-resort.htm",
+     "https://npshistory.com/publications/noca/brochures/ross-lake-4.pdf (water taxi to lake trailheads)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "The border gate at Hozomeen has been closed to vehicles and walkers until further notice, so Silver-Skagit Road from Hope, B.C. no longer reaches the trailhead. Start at the Hozomeen ranger station, elevation about 1,600 ft, and follow the little Trail of the Obelisk loop. Leave it eastward, cross Howlett Creek, and climb cross-country through moderately open forest on Hozomeen's western flank. There is no trail from here on; the forest is passable on the ascent but reports describe dense brush and jackstraw deadfall as a serious time sink on the way down. Continue to a heathery knoll at about 5,900 ft where you gain the north ridge proper. Round trip is roughly 15 miles with 6,800 ft of gain and the same in loss.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_hozomeen_mountain_west_face",
+  "single": true,
+  "why": "One way: the road from Hope to the ridge camp, then the traverse; the second stage is not a second way."
+ },
+ {
+  "id": "wa_huckleberry_mountain_west_route",
+  "single": true,
+  "why": "Gold Creek Trail #1314 is closed by forest order (06-17-03-2026-12, June 2026 to June 2028, Gold Creek restoration), so it is not a usable option now. The row paragraph still offers it."
+ }
+]

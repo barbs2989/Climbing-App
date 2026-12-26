@@ -156,7 +156,7 @@ npm run check:no-rack-class-1-3 # RULE: a Class 1-3 route (headline grade, any d
 npm run check:trailhead-directions # ONE way to drive there, coordinates with it, labels that match (in build)
 npm run check:trailhead-direction-shape # ...and those directions END AT THE TRAILHEAD, not a hike narrative (in build; --live daily)
 npm run check:stored-facts-shown # Location on mountain routes, the when-to-go note, the rope note and a region's own facts reach the page (in build)
-npm run check:approach-section # ONE approach section; the most-used way in is first, marked, and carries the paragraph (in build)
+npm run check:approach-section # ONE approach section showing ONLY the picked way in; every way in is in the picker; the main one carries the paragraph (in build)
 npm run check:area-name-embed # an areas() embed missing `name` prints "undefined" at a climber (in build)
 npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a crag (in build)
 npm run check:area-edit-fields # the seven editable AREA fields are ONE list — constraint, applier, editor and page agree (in build)

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "wa_mount_sefrit_southwest_ridge",
+  "single": true,
+  "why": "Hannegan Pass is only a 'do not confuse' warning; the Wall Street Couloir line is a different route on the peak, not a way into this one."
+ },
+ {
+  "id": "wa_gorillas_direct",
+  "single": true,
+  "why": "Lake Ingalls is the same lot; the Mountaineer Creek side and Longs Pass text refer to other routes, not to a way into this wall."
+ },
+ {
+  "id": "wa_king_kong_gorillas_direct_direct",
+  "single": true,
+  "why": "'Lake Ingalls' is another name for the stored Esmeralda lot; one way in."
+ },
+ {
+  "id": "wa_mount_stuart_west_ridge",
+  "single": true,
+  "why": "The longer northern approach from Stuart Lake over Stuart Pass is one passing sentence, stated as not the standard line; no detail to make a card from."
+ },
+ {
+  "id": "wa_sherpa_glacier",
+  "single": true,
+  "why": "The southern Goat Pass traverse is a one-clause passing mention across upper glacier, not a described way in."
+ },
+ {
+  "id": "wa_mount_tom_scramble",
+  "single": false,
+  "why": "Bailey Range approach from Sol Duc is a separate trailhead and a real second way to the Tom-Olympus col.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main",
+    "sources": [
+     "card text: Hoh River"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [
+   {
+    "name": "From the Sol Duc side by the High Divide and Bailey Range crest",
+    "notes": "From the Sol Duc trailhead, follow the Sol Duc River and High Divide trail system to Cat Basin, then take the off-trail Bailey Range crest over Stephen Peak, Mount Pulitzer, Mount Fitzhenry and Ferry Basin to reach the Mount Tom-Olympus col area. This way does not use the Hoh River or the Blue Glacier.",
+    "whyThisWay": "Take this way if you want to reach the col along the Bailey Range crest instead of crossing the Blue Glacier.",
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Sol Duc Trailhead",
+     "lat": 47.95525,
+     "lng": -123.83584
+    },
+    "sources": [
+     "catalog: wa_mount_carrie_se_route / wa_mount_ferry_standard thLat/thLng",
+     "https://www.wta.org/go-hiking/hikes/sol-duc-river (47.9551,-123.8353)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "From the Hoh River Trailhead (end of Upper Hoh Road, roughly 18 miles east of US-101 south of Forks), follow the Hoh River Trail upriver — a well-graded, mostly flat rainforest path through old-growth Sitka spruce and big-leaf maple for its first ~12 miles. Checkpoints: Mount Tom Creek camp (~mile 2.5-3, elev ~600-700 ft), the first spot with real views of Mount Tom's icefields across the valley; 5 Mile Island (mile 5); Happy Four shelter camp (mile 5.8); Olympus Guard Station (mile 9, water plus a ranger kiosk, with the High Divide/Bogachiel Peak junction 0.6 mile beyond); Lewis Meadow (mile 10.3); and Elk Lake (mile 14.8, elev ~2,500 ft), the last reliable camp and a common high-camp/turnaround point. Past Elk Lake the trail steepens hard, gaining roughly 1,800 ft in the final 2.3 miles to Glacier Meadows (mile 17.1-17.6, elev ~4,200-4,300 ft), the standard high camp for both Mount Olympus and Mount Tom objectives. About half a mile below Glacier Meadows a major washout forces a fixed-ladder descent/crossing (roughly 100 ft, rope-assisted, one person on the ladder at a time) — treat this as the approach trail's own crux hazard, not just a nuisance. From Glacier Meadows, take the Lateral Moraine Trail (~0.8 mile, +800 ft) up onto the moraine crest for the first full view of the Blue Glacier and the terrain beyond; a shorter Terminal Moraine Trail (0.4 mile) offers an alternate viewpoint. From the moraine, glacier travel begins: descend onto and cross the (crevassed) Blue Glacier roped as a team, then climb the broad snow dome (Snow Dome) that most Olympus parties also ascend. Rather than continuing toward Olympus's summit, the Mount Tom line splits off Snow Dome and traverses horizontally along the snowy upper massif, staying below the main Olympus peaks, until it connects with Mount Tom's own White Glacier (on its NE slope) or drops via the Hubert Glacier on the south side to reach the Mount Tom-Olympus connecting ridge. Expect open crevasses on both the Blue and White/Hubert Glaciers requiring standard roped glacier travel, and a final class 3-4 scramble over loose rock to the summit block. Water is abundant along the Hoh River Trail itself (river and creek crossings throughout) but is glacier-melt/snowmelt only above Glacier Meadows, so plan treatment accordingly. The round-trip distance (~69 km/43 mi) reflects the long valley approach plus the extended high-massif traverse to Tom and back — well beyond a standard Olympus summit day. After crossing the Blue Glacier in early August, a camp on the rocks about 200 ft below Panic Peak's summit puts you close to the climb, and it can be windy there.",
+  "cardNotesNew": [
+   {
+    "index": 0,
+    "notes": "The long rainforest walk to Elk Lake and then a steep last couple of miles to Glacier Meadows, including a washout crossed on a fixed ladder — one person on it at a time. From camp, the moraine trail, then roped travel across the Blue Glacier and up Snow Dome."
+   }
+  ]
+ },
+ {
+  "id": "wa_early_winter_couloir",
+  "single": true,
+  "why": "Blue Lake Trailhead is named only as the wrong side of the mountain."
+ },
+ {
+  "id": "wa_flycatcher_buttress",
+  "single": true,
+  "why": "Blue Lake Trailhead is named only as the one not to use."
+ },
+ {
+  "id": "wa_north_tower_ridge_route",
+  "single": true,
+  "why": "Three drives to the same campground; Freezeout Pass is a passing mention of general access to the area, with no line described from it to the north face."
+ },
+ {
+  "id": "wa_old_snowy_mountain_r1",
+  "single": true,
+  "why": "Berry Patch is overflow parking half a mile down the same road, joining the same trail."
+ },
+ {
+  "id": "wa_overcoat_peak_southeast_route",
+  "single": true,
+  "why": "[reviewer] left as one card: its notes compare three lines up the peak from one trailhead and splitting one out left the rest inconsistent. Agent finding: Paragraph and card both give a second line via Dutch Miller Gap trail and Overcoat Lake from the same Dingford Creek trailhead. Card notes still count three lines; the third is now on the new card."
+ },
+ {
+  "id": "wa_poltergeist_pinnacle_north_route",
+  "single": true,
+  "why": "Signal is a false positive: Whatcom Peak is a landmark on the one approach."
+ }
+]

@@ -1,0 +1,325 @@
+[
+ {
+  "id": "ca_south_west_ridge_aka_yellow_brick_road",
+  "single": false,
+  "why": "Row has only a North Fork trailhead pin and no paragraph; card 0 is the one description of the way from that trailhead, so it stays main (a mainCard would show an empty section). South Fork hikers use the same Glacier Lodge road-end parking. Sill and Temple Crag catalog routes store no trailhead, so via would not help.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "Inyo NF trail page and OpenStreetMap: North and South Fork trails share the Glacier Lodge road-end parking; catalog South Fork pin 37.124805,-118.438913 matches the day-use lot"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_armstrong_mountain_great_range_trail_from_the_lake_road",
+  "single": false,
+  "why": "Neither card is the Lake Road way. Orebed Brook is reached from the Garden; the ridge traverse starts at Rooster Comb.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "The Garden Trailhead (Keene Valley)",
+     "lat": 44.18889,
+     "lng": -73.816332
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: ny_saddleback_mountain_ore_bed_trail pin",
+     "OpenStreetMap node The Garden Trailhead",
+     "https://www.lakeplacid.com/do/hiking/gothics (Orebed Brook approach is from the Garden)"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+     "lat": 44.1855,
+     "lng": -73.78671
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap: Roostercomb Parking Area 44.18550,-73.78671",
+     "https://www.backpacker.com/trips/adirondack-park-rooster-comb-snow-mountain-loop (44.185411,-73.786981)",
+     "card text names the Rooster Comb trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "Lake Road and Beaver Meadow Falls from St. Huberts"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ny_upper_wolfjaw_mountain_wedge_brook_trail",
+  "single": false,
+  "why": "Neither card is the Wedge Brook way. Orebed Brook is reached from the Garden; the ridge traverse starts at Rooster Comb.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "The Garden Trailhead (Keene Valley)",
+     "lat": 44.18889,
+     "lng": -73.816332
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: ny_saddleback_mountain_ore_bed_trail pin",
+     "OpenStreetMap node The Garden Trailhead",
+     "https://www.lakeplacid.com/do/hiking/gothics (Orebed Brook approach is from the Garden)"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+     "lat": 44.1855,
+     "lng": -73.78671
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "OpenStreetMap: Roostercomb Parking Area 44.18550,-73.78671",
+     "https://www.backpacker.com/trips/adirondack-park-rooster-comb-snow-mountain-loop (44.185411,-73.786981)",
+     "card text names the Rooster Comb trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": {
+   "name": "West River and Wedge Brook trails from St. Huberts"
+  },
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_alpine_lookout_round_mountain_trail",
+  "single": false,
+  "why": "Card 1 starts at the Merritt Lake trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Merritt Lake Trailhead",
+     "lat": 47.7912,
+     "lng": -120.8848
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_mount_howard_south_slope thLat/thLng",
+     "OpenStreetMap node Merritt Lake Trailhead 47.79098,-120.88503"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_south_face_12",
+  "single": false,
+  "why": "Card 1 comes over Stuart and Sherpa from Esmeralda; Sherpa West Ridge is the catalog route from that trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_sherpa_peak_west_ridge",
+    "sources": [
+     "catalog index: Sherpa West Ridge, Esmeralda Basin Trailhead",
+     "OpenStreetMap Esmeralda Trailhead agrees with catalog pin",
+     "card text"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_boston_peak_southeast_face",
+  "single": false,
+  "why": "Card 1 climbs Sahale first from Cascade Pass.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_sahale_mountain_sahale_glacier",
+    "sources": [
+     "catalog index: Sahale Arm / Sahale Glacier, Cascade Pass Trailhead",
+     "card text"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_buckner_mountain_north_face",
+  "single": false,
+  "why": "Card 1 goes over Sahale from the Cascade Pass side.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_sahale_mountain_sahale_glacier",
+    "sources": [
+     "catalog index: Sahale Arm / Sahale Glacier, Cascade Pass Trailhead",
+     "card text"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_burgundy_spire_north_face",
+  "single": false,
+  "why": "Both cards leave from the same SR-20 pullout; today's main (the bench camp) kept.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "same",
+    "sources": [
+     "card text: same milepost 166 pullout"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_cascade_peak_east_ridge",
+  "single": false,
+  "why": "Row paragraph is the couloir; the Mixup Arm way leaves from the same Cascade Pass trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: from the Cascade Pass trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_castle_peak_tatoosh_southeast_face",
+  "single": false,
+  "why": "Card 1 starts at Snow Lake and climbs Unicorn first.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_classic_route_2",
+    "sources": [
+     "catalog index: Unicorn Peak Classic Route, Snow Lake Trailhead",
+     "card text"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_cathedral_rock_standard",
+  "single": false,
+  "why": "Peggy's Pond variant walks the same trail from the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: walk to Cathedral Pass as for the standard"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]

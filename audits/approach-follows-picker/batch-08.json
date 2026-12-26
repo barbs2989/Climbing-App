@@ -1,0 +1,297 @@
+[
+ {
+  "id": "wa_east_slope",
+  "single": false,
+  "why": "Card 1 climbs Tricouni Peak first from Thunder Creek; the Tricouni route is in the catalog with the same trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "via",
+    "viaRouteId": "wa_tricouni_peak_southwest_slopes",
+    "sources": [
+     "catalog index: Thunder Creek Trailhead 48.6855,-121.0925; card text goes over Lucky Pass to Tricouni"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_primus_peak_south_ridge",
+  "single": false,
+  "why": "Card 1 is the Thunder Creek / Borealis way, a different trailhead from Eldorado Creek.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Thunder Creek Trailhead, Colonial Creek Campground",
+     "lat": 48.6855,
+     "lng": -121.0925,
+     "elevFt": 1210
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_east_slope thLat/thLng",
+     "OSM parking way 1210519116 48.68548,-121.09256"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_prusik_peak_west_ridge",
+  "single": false,
+  "why": "Snow-season version of the same Aasgard Pass line. Card 2 already carries Snow Lakes.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'Same line, different problem'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_raven_ridge_southeast_ridge_crater_lake",
+  "single": false,
+  "why": "Card 1 starts from the Libby Lake trailhead on the Libby Creek road.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Libby Lake Trailhead (Trail #415)",
+     "lat": 48.276,
+     "lng": -120.29,
+     "elevFt": 4430
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_raven_ridge_standard_route trailhead pin",
+     "OSM way 694759594 Libby Creek Trail #415 starts at 48.27624,-120.29018",
+     "WTA Libby Lake 48.2759,-120.2900 (search result)"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_raven_ridge_standard_route",
+  "single": false,
+  "why": "Card 1 starts from the Crater Creek trailhead.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Crater Creek Trailhead",
+     "lat": 48.2204,
+     "lng": -120.2678,
+     "elevFt": 4750
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: wa_raven_ridge_southeast_ridge_crater_lake thLat/thLng",
+     "OSM node 50246087 48.22010,-120.26805"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_reynolds_peak_scramble",
+  "single": false,
+  "why": "Card 1 is the Reynolds Creek way the row describes. Card 0 is not in cardsToClassify but its stored trip logistics have no coordinates, so they are given here.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "trailhead",
+    "trailhead": {
+     "name": "Williams Creek Trailhead (West Twisp River Road)",
+     "lat": 48.3979,
+     "lng": -120.4689,
+     "elevFt": 2800
+    },
+    "distMi": null,
+    "gainFt": null,
+    "hours": null,
+    "sources": [
+     "catalog: route trailhead pin",
+     "OSM node 9163527174 48.39791,-120.46885"
+    ],
+    "confidence": "high"
+   },
+   {
+    "index": 1,
+    "kind": "main"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_sahale_mountain_sahale_glacier",
+  "single": false,
+  "why": "Car-to-car version of the same line.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: nothing about the line changes"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_seven_fingered_jack_southwest_slopes",
+  "single": false,
+  "why": "Card 1 climbs Maude first from the same Phelps Creek trailhead and Leroy Basin camp. The catalog's Maude routes (North Face, Entiat Ice Fall, Nothing Couloir) do not clearly match the line from the col, so same rather than via.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: starts at the Phelps Creek trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_sharkfin_tower_southeast_ridge",
+  "single": false,
+  "why": "Late-season version of the same Boston Basin walk in.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: 'The walk in is identical'"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_sherpa_peak_west_ridge",
+  "single": false,
+  "why": "The link-up starts at the same Esmeralda Basin trailhead. It names Stuart's north ridge first, and the catalog north ridge route starts at Stuart Lake, so no via.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: starts at the Esmeralda Basin trailhead"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "wa_silver_star_glacier",
+  "single": false,
+  "why": "Same line with a camp at the bench.",
+  "ways": [
+   {
+    "index": 0,
+    "kind": "main"
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "sources": [
+     "card text: same line from the milepost 166 pullout"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "mainCard": null,
+  "newCards": [],
+  "approachNew": null,
+  "cardNotesNew": []
+ }
+]
