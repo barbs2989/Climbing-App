@@ -10,6 +10,8 @@
 //   npx vite build && npx vite preview --port 4873 &
 //   BASE=http://localhost:4873/Climbing-App/ node scripts/oneoff/probe-3d-areas.mjs [out-dir]
 import { chromium } from "playwright-core";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-3d-areas.mjs");
 const T = (process.argv[2] || ".") + "/";
 const D = ["trad", "sport", "bouldering", "alpine", "ice"];
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
