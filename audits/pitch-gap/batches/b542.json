@@ -1,0 +1,328 @@
+{
+ "ca_night_shift_3": {
+  "area": "ca_west_face_15",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Track the large dark streak, with Heart of Stone on one side and the Regular Route on the other. The line is heavily bolted."
+   },
+   {
+    "pitch": "4",
+    "notes": "Traverse about 20 feet right along the dike, then climb the thin golden plates, which serve as both handholds and footholds."
+   },
+   {
+    "pitch": "5",
+    "crux": true,
+    "notes": "The crux, climbing in a similar style to the pitch below but harder."
+   },
+   {
+    "pitch": "6-8",
+    "notes": "Easier climbing leads to a large U-shaped ledge. Two further easy pitches continue above the ledge and finish on the dome summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106479549"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106479549": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_night_shift_3.txt"
+   },
+   "changed": "Grouped table as the text numbers it, plus the two-rope rappel line. Review: removed the two-rope line (rappel from the ledge is optional, descent from the top not given); removed the wandering/cam sentence (unclear which pitches).",
+   "pitch_count_found": 8,
+   "other_findings": "Text mentions two extra easy pitches above the U-shaped ledge beyond the 8.",
+   "unsure": "The two-rope rappel is from the U-shaped ledge, the alternative being to climb on to the top; unclear whether the wandering last two pitches are 7-8 or the optional ones."
+  }
+ },
+ "co_via_alpinista": {
+  "area": "co_ophir_wall_southwest",
+  "set": {
+   "rappels": "Rappel the route from the bolted stations with a single 70 m rope; a 60 m rope will not reach.",
+   "descent_text": "Rappel the route from its bolted belay stations using a 70 m rope. Watch for loose rock when hiking between pitches or pulling the rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112213424"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112213424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_via_alpinista.txt"
+   },
+   "changed": "Descent lines only; only one pitch is singled out in the text."
+  }
+ },
+ "id_slick_rock_caudill_queen_king_route_aka_memorial_route": {
+  "area": "id_slick_rock",
+  "set": {
+   "descent_text": "Descend on foot by heading right. Expect steep ground with a bit of downclimbing and then brush in the gully, where a trail returns you to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106018806"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106018806": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_slick_rock_caudill_queen_king_route_aka_memorial_route.txt"
+   },
+   "changed": "Walk-off line only; pitch table skipped as the per-pitch listing is mostly bare grades.",
+   "other_findings": "Stored grade 5.8+; the text says pitch 8 is 5.9 if the bolts over the roof are followed."
+  }
+ },
+ "nh_pendulum_route": {
+  "area": "nh_mordor_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "notes": "Reaching the start now takes steep aid on the bolts of Highway 61. Then undercling rightward along the overlap to a reasonable belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "notes": "Go straight up the grooved corner, shared at the start with Lights in the Forest, then step left over bulges to a ceiling crack. A mantle by a fixed lost arrow piton gains a crack that leads to the stance."
+   },
+   {
+    "pitch": "3",
+    "notes": "A short horizontal move leads to a cramped belay at the foot of a shallow corner that faces right."
+   },
+   {
+    "pitch": "4",
+    "notes": "Make hard, thin moves up the corner, around 5.10c to 5.10d and run out, then head left beneath a giant ceiling to a reasonable belay ledge."
+   },
+   {
+    "pitch": "5",
+    "notes": "Either aid the pendulum roof crack directly at A2, or go up and left, traverse back right above the ceiling and make a dynamic free lunge to jugs at 5.11d; the lunge can also be aided. Belay higher on a good ledge."
+   },
+   {
+    "pitch": "6",
+    "notes": "The crack continues upward with fine jams, with the wider crack climbing typical of Cathedral Ledge near the finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106922081"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106922081": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_pendulum_route.txt"
+   },
+   "changed": "Six leads from the prose; no descent given. Review: reworded the roof option; kept six leads because the text states a belay at the end of each, including the cramped one after the short horizontal move.",
+   "pitch_count_found": 6,
+   "other_findings": "Stored pitch count is 8; the text divides the climb into 6 leads.",
+   "unsure": "The short horizontal move to the cramped belay is counted as its own lead and may belong to pitch 2 or 4."
+  }
+ },
+ "bc_central_apron_born_again": {
+  "area": "bc_central_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 35,
+    "notes": "Begin 20 m right of Snake, where the access path dips lowest. Bolts and broken cracks lead up the slab to a right-hand ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Delicate, closely bolted moves give way to easy scrambling and a belay 10 m above the big ledge. The older anchor out left on that ledge belongs to Dream On."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 45,
+    "notes": "Shift rightward to a slender corner and take all of it, placing plenty of nuts and small cams. A few face moves leftward reach the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "notes": "Above the corner, clip past a disused chain anchor, then cut rightward over the slab, and at your fourth bolt cut across the line of Dancing in the Light. Carry on rightward to the foot of a crack system."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "notes": "Follow broken cracks until pushed right around the arete onto flakes on the wall of the Diedre corner. After a few metres, return left past two bolts to the next crack system and belay on the big ledge with a cedar. Leave room for Diedre parties in the tight section."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Set off behind the tree, on its right side, up a splitter corner taking hands to fingers, then the face crack above it."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 50,
+    "notes": "Move rightward to a scoop, then follow the rounded arete up, belaying just under a ramp that leads to Broadway ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Keeping the rope on to reach Broadway ledge is sensible. Then head down and right to the top of Diedre and take the standard Apron descent to the south; expect about 40 m of 4th class."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118898258"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118898258": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_central_apron_born_again.txt"
+   },
+   "changed": "All 7 pitches with grades and lengths, plus descent. Review: reworded descent so the 4th class distance is not tied to one leg.",
+   "pitch_count_found": 7
+  }
+ },
+ "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_cilley_barber": {
+  "area": "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas",
+  "set": {
+   "rappels": "None. Walk down by the Cathedral Trail when you can see well, or else along the ridge to the Saddle Trail.",
+   "descent_text": "With clear weather, take the Cathedral Trail down. Otherwise stay on the ridge and go down the Saddle Trail, and carry a map and compass."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106061987"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106061987": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_cilley_barber.txt"
+   },
+   "changed": "Descent lines only; only the first two pitches are described.",
+   "other_findings": "Stored pitch count is 7; the text places the crux around what would be pitch 9."
+  }
+ },
+ "nv_lady_luck": {
+  "area": "nv_first_creek_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Excellent slabs with comfortable ledge belays and limited protection, so routefinding and belay choice matter. The third lead trends leftward and upward, parting from Big Sky, and ends beneath a well-varnished corner that faces left."
+   },
+   {
+    "pitch": "4",
+    "notes": "Take that corner directly, then exit rightward to a little belay perch level with the large overhangs."
+   },
+   {
+    "pitch": "5",
+    "notes": "Rather than continuing up the crack, make a few easy but unlikely-looking steps left to reach a finger crack right above the overhang."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106133508"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106133508": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_lady_luck.txt"
+   },
+   "changed": "Pitches 1-5 as numbered; the finish above is not divided. No descent given. Review: cut the upper rib and finish from pitch 5: several belays lie above and the text does not divide them.",
+   "pitch_count_found": 5,
+   "other_findings": "Text says the climbing is rarely harder than 5.2 against a stored grade of 5.7. Retreat would mean leaving gear."
+  }
+ },
+ "nv_my_little_pony": {
+  "area": "nv_black_velvet_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Begin as for Sour Mash for three leads, then finish by shifting right, away from the comfortable ledge under its fourth pitch, to a similarly roomy ledge with one cold shut, a little lower than the usual belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Two left-facing corners show far above; aim for the left one. A long lead angles rightward and upward, adequately but sparsely protected, to a good ledge under the corner."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11d",
+    "lengthM": 24,
+    "crux": true,
+    "notes": "The crux: stemming up the varnished corner past one bolt to an awkward, less than ideal belay on the right wall."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11",
+    "lengthM": 30,
+    "notes": "Stay in the corner as it changes aspect, then pull through a roof into steep, exposed climbing on some poor rock. The stance is a slim ledge with a pair of bolts."
+   },
+   {
+    "pitch": "7",
+    "notes": "A long crack with plenty of face holds gains a terrace that sits higher than the Black Tower, on its left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107443433"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107443433": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_my_little_pony.txt"
+   },
+   "changed": "Table from the text numbering plus single-rope rappel lines. Review: removed both rappel lines (text wants two ropes for a safe descent, single 70 m only possible); dropped praise.",
+   "pitch_count_found": 7,
+   "unsure": "The text also sends parties down the Epinephrine rappels with a pair of ropes; only the single-rope option down the route is written."
+  }
+ },
+ "nv_the_big_horn": {
+  "area": "nv_brass_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.7",
+    "notes": "As for the opening of Birdland, a crack leads to a ledge; then climb the chimney system, inside or alongside it, to a big bushy ledge with bolted anchors. Begin under a large boulder."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "lengthM": 15,
+    "notes": "Scramble leftward over boulder-like pillars to the bottom of the huge right-facing corner below the obvious crack, and set up on trad gear."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "crux": true,
+    "notes": "A crack up the middle of the varnished face, wide at first, narrowing to hands. A lip forms the short crux, with good hands and poor feet, then the crack thins to fingers with good face holds up to a bolted anchor with slings."
+   },
+   {
+    "pitch": "5-6",
+    "grade": "5.7",
+    "notes": "Face climbing finishes the wall, with R-rated protection."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105819223"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105819223": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_big_horn.txt"
+   },
+   "changed": "Six pitches as numbered. No descent text written because the rappel needs two ropes. Review: dropped quality opinions.",
+   "pitch_count_found": 6,
+   "other_findings": "Stored pitch count 7; the text covers 6."
+  }
+ },
+ "skip_reasons": {
+  "ab_tall_storey_area_tall_storey": "no per-pitch text",
+  "bc_far_far_left_wall_stone_marmot": "no per-pitch text",
+  "bc_far_far_left_wall_sugar_marmot_var": "no per-pitch text",
+  "ca_fishhook_ar_te": "no per-pitch text",
+  "ca_whodunit": "no per-pitch text",
+  "ab_east_end_of_rundle_eeor_true_grit": "no per-pitch text",
+  "co_cloaked_interpretation": "link-up of two other climbs; no descent given",
+  "bc_central_apron_dream_symphony": "link-up of two other climbs; no descent given",
+  "ca_the_consolation_direct": "first four pitches only point at another route; no descent given",
+  "ca_the_lurch": "per-pitch listing is bare grades only; no descent given",
+  "bc_howe_sound_redoubt_wall_throne_of_kings": "no per-pitch text; descent lines removed: pitches up to 35 m and a 60 m rope conflict, so one-rope reach is unclear",
+  "ca_goodrich_pinnacle_right_side": "prose: the stance ending lead 5 is not stated; no descent given",
+  "ca_the_regular_route_castle_rock_spire": "prose: crux lead number and end not stated; descent fields already filled",
+  "ca_winter_route": "no per-pitch text; rappel line removed: rope reach not stated and a second rappel may be needed",
+  "nh_labyrinth_wall_direct": "prose: belays for some leads are not stated; descent fields already filled",
+  "nv_sour_mash": "no per-pitch text; descent only points at another route"
+ }
+}
