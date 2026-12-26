@@ -1,0 +1,195 @@
+[
+ {
+  "id": "wa_sherpa_peak_east_ridge",
+  "answer": "The West Ridge rappel descent goes on a single 60 m rope; the long last rappel can be split in two, so two ropes are not required.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114613859/west-ridge",
+    "says": "4 single rope rappels down the ascent route; 60 m reaches the first belay",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2017/07/31/west-ridge-of-stuart-and-sherpa/",
+    "says": "One 60 m rope is perfect for Sherpa",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/102990-tr-sherpa-peak-west-ridge-07292019/",
+    "says": "brought two ropes for a reported double-rope rappel, but that was not true",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/ingalls-stuart-area/sherpa-peak-w-ridge",
+    "says": "Double rope rappel to the base of the climb (the lone dissent)",
+    "kind": "snippet"
+   },
+   {
+    "url": "http://ericsbasecamp.net/trips/Sherpa/Sherpa.htm",
+    "says": "50m rope for rappels (South/East side descent, 2002)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Single 30-40 m rope covers the technical sections and the Balanced Rock;",
+    "replace": "A single 30-40 m rope covers the ascent's technical sections and the Balanced Rock;"
+   },
+   {
+    "field": "gear",
+    "find": "the stored West Ridge descent needs two ropes for its final ~50 m double-rope rappel to the west notch",
+    "replace": "the West Ridge rappel descent goes on a single 60 m rope, with its long last rappel to the west notch split in two"
+   },
+   {
+    "field": "descent_text",
+    "find": "a 50m rope was reported as sufficient.",
+    "replace": "a 60 m rope covers the West Ridge line."
+   },
+   {
+    "field": "approach",
+    "find": "a 50m rope is worth carrying from here",
+    "replace": "a 60 m rope is worth carrying from here"
+   }
+  ],
+  "note": "One club route guide still lists a final double-rope rappel. The 50 m statements have thin backing for descending the East Ridge side itself (one 2002 solo), not the West Ridge line. The 30-40 m rope figure in gear was not verified."
+ },
+ {
+  "id": "wa_sherpa_peak_west_ridge",
+  "answer": "A single 60 m rope does every rappel, splitting the long last one in two; a 50 m rope is not confirmed for the rappels and does not give the 60 m reach to the first belay.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114613859/west-ridge",
+    "says": "4 single rope rappels down the ascent route; 60 m reaches the first belay",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2017/07/31/west-ridge-of-stuart-and-sherpa/",
+    "says": "One 60 m rope is perfect for Sherpa",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/102990-tr-sherpa-peak-west-ridge-07292019/",
+    "says": "brought two ropes for a reported double-rope rappel, but that was not true",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/ingalls-stuart-area/sherpa-peak-w-ridge",
+    "says": "Double rope rappel to the base of the climb (the lone dissent)",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.countryhighpoints.com/sherpa-peak/",
+    "says": "enough anchors for single-length rappels back to the notch",
+    "kind": "page"
+   },
+   {
+    "url": "http://www.alpinedave.com/sherpa/sherpa.htm",
+    "says": "made a double rope rap all the way back to the notch (a choice, not stated as required)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Reverse the route by rappel (about four rappels, the last a double-rope rappel), then descend the approach slopes.",
+    "replace": "Reverse the route by rappel (about four rappels on a single 60 m rope; the long last one can be split in two), then descend the approach slopes."
+   },
+   {
+    "field": "pro_tips",
+    "find": "The rock pitches are short, so a 50 m rope is enough;",
+    "replace": "The rock pitches are short, but bring a 60 m rope to reach the first belay;"
+   }
+  ],
+  "note": "OUTLIER: pro_tips 'The rock pitches are short, so a 50 m rope is enough;' has no published backing found (one 2023 log, seen only as a snippet, said 40-50 m would work with extra rappels). A club route guide lists a final double-rope rappel; a 2019 party reports it is not needed."
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "answer": "Carry a single 60 m rope; it is the length recorded for a rappel past the bergschrund below the Dome-Chickamin col. Nothing shows whether a 50 m rope would do.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://onehikeaweek.com/2014/07/06/dome-peak/",
+    "says": "a single 60-meter rappel past the large bergschrund; gear list 'rope (60m)'",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.snwburd.com/bob/trip_reports/sinister_1.html",
+    "says": "brought a short rope; most of it stayed in the pack (no rappel)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "50m single or 60m double rope",
+    "replace": "60 m single rope"
+   },
+   {
+    "field": "rack",
+    "find": "50m single or 60m double rope",
+    "replace": "60 m single rope"
+   },
+   {
+    "field": "pro_needs",
+    "find": "and 50-meter rope for belay anchors on exposed ridge sections.",
+    "replace": "and a 60 m rope for belay anchors on exposed ridge sections."
+   }
+  ],
+  "note": "Thin evidence: one 2014 party, and its wording ('a single 60-meter rappel') could mean the drop or the rope. No source states a required length or tests a 50 m rope; conditions often make the schrund a step-across. Apply only if one 2014 account is enough to drop the 50 m wording."
+ },
+ {
+  "id": "wa_smears_jugs_and_rock_roll",
+  "answer": "No published page states a rope count or length; the only listing says it is a short route that can be top-roped by slinging a boulder at the top.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/119263740/smears-jugs-and-rock-roll",
+    "says": "can be set as a top rope by slinging a boulder at the top",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/119263689/viviane-campsite",
+    "says": "Small craggy area close to camping at lake Viviane",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: rack 'Two 60m ropes (or set as top-rope)' and detailed_rack 'For top-rope setup: two 60m ropes or two shorter ropes (single rope climbing via natural anchor).' have no published backing; they also disagree with rope_type, gear and descent_text (one rope). Protection listed: a #2 cam and a couple of small stoppers. Also rope_type holds 'single 60m', which is not one of the allowed values."
+ },
+ {
+  "id": "wa_south_face_5",
+  "answer": "Not settled: a 60 m rope is said to be likely enough for the roughly 30 m ridge stations, but the one single-rope account of the whole South Face descent used a 70 m and needed every bit of it on the last rappel to the glacier.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/south-face/321118",
+    "says": "stations every 30 meters... a 60 meter rope will likely allow a descent",
+    "kind": "page"
+   },
+   {
+    "url": "https://spokalpine.com/2024/08/09/inspiration-peak-east-ridge-iii-5-9/",
+    "says": "70m single rope; final rappel used every bit of rope we had",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/126437847/west-ridge",
+    "says": "Single 60 works great on decent (West Ridge descent only)",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-2/",
+    "says": "3.5 double rope rappels down the west ridge, 4 down the south face",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.jeffreyjhebert.com/adventures/east-ridge-on-inspiration-peak",
+    "says": "nearly a full rope length free hanging (double ropes, below the notch)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "No source says outright that a 60 m rope falls short, and none records anyone doing the South Face rappels on a single 60 m. Safest wording for the owner: the ridge is fine on 60 m; bring 70 m for the lower South Face. That would be a judgement, not a sourced fact. rope_type holds 'single dynamic', which is not one of the allowed values."
+ }
+]
