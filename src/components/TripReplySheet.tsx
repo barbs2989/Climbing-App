@@ -57,7 +57,7 @@ export default function TripReplySheet({ report, placeName, onClose, showToast }
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>Your side</div>
       </div>
       <div style={{ padding: "16px 16px 40px" }}>
-        <div style={{ display: "flex", gap: 12, alignItems: "center", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>
+        <div style={{ display: "flex", gap: 12, alignItems: "center", background: C.card, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>
           <Av src={who ? who.avatar : null} size={38} />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 14, color: C.text, lineHeight: 1.45 }}><b>{name}</b>{" marked you "}<b>{label}</b></div>

@@ -108,6 +108,16 @@ const needsOwner = (v) => !!(v && v.auto_action === "needs_owner" && (!v.auto_ha
 // One source so far, and the autopilot's deeper phase has not looked yet (scripts/lib/review-ai.mjs isDeep): it is
 // neither decided nor left for the owner until that phase has run.
 const inDeeper = (v) => !!(v && v.confidence === "1-source" && !/\bdeep\b/i.test(String(v.model || "")) && !v.auto_action);
+// The third phase: still one source after the deeper pass, so the owner researches it by hand.
+const isManual = (v) => !!(v && v.confidence === "1-source" && /\bdeep\b/i.test(String(v.model || "")));
+const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_e) { return null; } };
+// What the AI found, one click from the row: manual research starts at the page it read, not in the expanded panel.
+function SourceLinks({ v }) {
+  const src = ((v && v.sources) || []).filter((s) => s && siteOf(s.url)).slice(0, 2);
+  if (!src.length) return null;
+  return <div style={{ marginTop: 3, display: "flex", gap: 8, flexWrap: "wrap" }}>{src.map((s, i) =>
+    <a key={i} href={safeHref(s.url)} target="_blank" rel="noopener noreferrer" title={s.quote || ""} onClick={(e) => e.stopPropagation()} style={{ color: C.blue, fontSize: 11.5, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>{siteOf(s.url)} ↗</a>)}</div>;
+}
 function VerdictChip({ v }) {
   const k = v ? v.verdict : "none";
   const s = VERDICT[k] || VERDICT.none;
@@ -115,7 +125,7 @@ function VerdictChip({ v }) {
     <span style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: s.col, background: s.bg, border: "1px solid " + (k === "none" ? C.border : s.col), borderRadius: 12, padding: "2px 8px" }}>
       {s.label}{v && v.confidence !== "none" ? " · " + v.confidence : ""}
     </span>
-    {needsOwner(v) ? <span title={v.auto_note || ""} style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 12, padding: "2px 8px" }}>Needs you</span> : null}
+    {needsOwner(v) ? <span title={v.auto_note || ""} style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 12, padding: "2px 8px" }}>{isManual(v) ? "Manual research" : "Needs you"}</span> : null}
     {inDeeper(v) ? <span title="One source so far. The AI looks for a second one before deciding or asking you." style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: C.textSub, background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "2px 8px" }}>Deeper research next</span> : null}
   </span>;
 }
@@ -184,22 +194,23 @@ export default function ReviewDesk() {
 // DATA REQUESTS (0685, review.html#datarequests): what climbers asked for from Settings, Your data; admin only.
 // FROM TRIP REPORTS (review.html#reportleads): what climbers reported that a climb's page does not hold; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
-const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
+const SECTIONS = [["home", "Needs you"], ["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];
-const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : "edits"; };
+const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : admin ? "home" : "edits"; };
 function Desk({ admin }) {
   const [sec, setSec] = useState(() => fromHash(admin));
   const countsQ = useAdminQueueCounts(admin);
   const n = countsQ.data || null;
   const [note, setNote] = useState(null);
-  const pick = (k) => { setSec(k); setNote(null); try { window.history.replaceState(null, "", k === "edits" ? window.location.pathname + window.location.search : "#" + k); } catch (_e) { /* the section still switches */ } };
+  const [start, setStart] = useState(null); // the filter a workflow step opens the edits table on
+  const pick = (k, st) => { setSec(k); setStart(st || null); setNote(null); try { window.history.replaceState(null, "", k === (admin ? "home" : "edits") ? window.location.pathname + window.location.search : "#" + k); } catch (_e) { /* the section still switches */ } };
   const notify = (t) => { setNote(t); countsQ.refetch(); };
   const openRoute = (id) => { window.open(BASE + "?route=" + encodeURIComponent(id), "_blank", "noopener"); };
   return <div>
     {admin ? <HealthStrip /> : null}
     <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 12 }}>
       {SECTIONS.filter(([, , rev]) => admin || rev).map(([k, label]) => {
-        const c = n ? (k === "edits" && !admin ? n.fieldEdits + n.flags : n[k]) : null; // a reviewer is not shown wall orders, so they are not in the count either
+        const c = n ? (k === "home" ? waitingTotal(n) : k === "edits" && !admin ? n.fieldEdits + n.flags : n[k]) : null; // a reviewer is not shown wall orders, so they are not in the count either
         return <button key={k} role="tab" aria-selected={sec === k} className={"rd-btn" + (sec === k ? " rd-ok" : "")} onClick={() => pick(k)}>{label}{c ? " · " + c : ""}</button>;
       })}
     </div>
@@ -223,7 +234,68 @@ function Desk({ admin }) {
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
     </div> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
-      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : <EditsTable admin={admin} />}
+      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
+  </div>;
+}
+
+// ── the first screen: what to do next, in order (owner, 2026-12-26: "I want to make a good workflow") ──────────
+// A WORKFLOW, not a dashboard: the queues in the order they should be worked, each with what is waiting and one
+// button into it, already filtered. Safety first (it has a 24-hour clock), then what the AI could not settle, then
+// what it confirmed and only needs a yes, then the queues only a person can judge, then the notes that want a reply.
+// A step with nothing waiting is listed under "Clear", so the screen also says what is finished. What the AI is
+// still working on is shown apart: it is not the owner's to do.
+const waitingTotal = (n) => (n.safety || 0) + (n.edits || 0) + (n.proposals || 0) + (n.placements || 0) + (n.warnings || 0) + (n.trails || 0) + (n.basepins || 0) + (n.access || 0) + (n.datarequests || 0) + (n.feedback || 0);
+function DeskHome({ n, countsError, go }) {
+  const editsQ = useFieldContributions("pending", EDIT_CAP);
+  const flagsQ = useOpenRouteFlags(true);
+  const aiQ = useAiVerdicts(true);
+  const ai = aiQ.data || null;
+  const phase = useMemo(() => {
+    if (!ai || !editsQ.data || !flagsQ.data) return null;
+    const vs = editsQ.data.map((r) => ai["contribution:" + r.id] || null).concat(flagsQ.data.map((fl) => ai["flag:" + fl.id] || null));
+    const asked = vs.filter(needsOwner);
+    return { unchecked: vs.filter((v) => !v).length, deeper: vs.filter(inDeeper).length, manual: asked.filter(isManual).length, asked: asked.length - asked.filter(isManual).length,
+      ready: vs.filter((v) => v && v.verdict === "agree" && v.confidence === "2-source" && !v.auto_action).length };
+  }, [ai, editsQ.data, flagsQ.data]);
+  if (countsError) return <div role="alert" style={{ color: C.red, fontSize: 13 }}>Could not count what is waiting — {countsError.message}. This is not a report that nothing is. Open a section above to look.</div>;
+  if (!n) return <p style={{ color: C.textMuted }}>Counting what is waiting…</p>;
+  const hrs = n.safetyOldestAt ? Math.floor((Date.now() - new Date(n.safetyOldestAt).getTime()) / 3600000) : null;
+  const p = phase || {};
+  const judged = (p.manual || 0) + (p.asked || 0) + (p.ready || 0);
+  const steps = [
+    { k: "safety", c: n.safety, t: "Safety reports and appeals", d: hrs != null ? "The oldest has waited " + (hrs < 1 ? "under an hour" : hrs + " hour" + (hrs === 1 ? "" : "s")) + ". Answer within 24." : "Reports about climbers, content and photos, and appeals.", warn: hrs != null && hrs >= 18 },
+    { k: "edits", st: { verdict: "manual" }, c: p.manual, t: "Manual research", d: "The AI found one source and no second one, even after its deeper pass. Open its source from the row, check it yourself, then decide." },
+    { k: "edits", st: { verdict: "needs" }, c: p.asked, t: "The AI could not settle these", d: "Nothing usable online, an edit that removes something, a locked detail, or a value that does not fit. Each row says which." },
+    { k: "edits", st: { verdict: "ready" }, c: p.ready, t: "Confirmed by two sources", d: "Approve them together with one button, or open any to read the sources first." },
+    { k: "edits", c: phase ? Math.max(0, (n.edits || 0) - judged - (p.unchecked || 0) - (p.deeper || 0)) : null, t: "Other edits, flags and wall orders", d: "Wall orders and whatever the AI has a view on but did not mark." },
+    { k: "proposals", c: n.proposals, t: "Proposed climbs and areas", d: "Nothing shows in the app until you approve it. Read any possible duplicate first." },
+    { k: "placements", c: n.placements, t: "Wrong place claims", d: "A climber says an area or climb is filed in the wrong place." },
+    { k: "warnings", c: n.warnings, t: "Area warnings", d: "Live already. Keep each one or take it down." },
+    { k: "trails", c: n.trails, t: "Trails and GPS tracks", d: "Check the line on the map before it becomes the climb’s." },
+    { k: "basepins", c: n.basepins, t: "Base check-ins", d: "A confirmed check-in more than 200 m from the Base pin." },
+    { k: "access", c: n.access, t: "Accessibility reports", d: "The statement promises a reply." },
+    { k: "datarequests", c: n.datarequests, t: "Data requests", d: "Settings promises a person answers them." },
+    { k: "feedback", c: n.feedback, t: "Feedback and ratings", d: "Notes and commented ratings from the app." },
+  ];
+  const todo = steps.filter((s) => s.c > 0), clear = steps.filter((s) => s.c === 0);
+  const working = (p.unchecked || 0) + (p.deeper || 0);
+  return <div style={{ maxWidth: 760 }}>
+    {aiQ.error || editsQ.error || flagsQ.error ? <div role="alert" style={{ color: C.amber, fontSize: 12.5, marginBottom: 10 }}>The AI’s research could not be read, so the edits are counted as one step below. This is not a report that it found nothing.</div> : null}
+    {todo.length ? <>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
+        <h2 style={{ fontSize: 16, margin: 0 }}>{todo.length} step{todo.length === 1 ? "" : "s"} to work, in this order</h2>
+        <button className="rd-btn rd-ok" onClick={() => go(todo[0].k, todo[0].st)}>Start: {todo[0].t}</button>
+      </div>
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>{todo.map((s, i) =>
+        <li key={s.t}><button onClick={() => go(s.k, s.st)} style={{ width: "100%", textAlign: "left", display: "flex", gap: 12, alignItems: "center", padding: "12px 12px", borderRadius: 12, border: "1px solid " + (s.warn ? C.amber : C.border), background: C.card, color: C.text, cursor: "pointer", fontFamily: "inherit" }}>
+          <span aria-hidden="true" style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 13, border: "1px solid " + C.border, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12.5, fontWeight: 700, color: C.textSub }}>{i + 1}</span>
+          <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>{s.t}</span><span style={{ display: "block", fontSize: 12.5, color: s.warn ? C.amber : C.textSub, lineHeight: 1.45, marginTop: 2 }}>{s.d}</span></span>
+          <span style={{ flexShrink: 0, fontSize: 18, fontWeight: 700, color: s.warn ? C.amber : C.text }}>{s.c}</span>
+        </button></li>)}</ol>
+    </> : <div role="status" style={{ border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, borderRadius: 12, padding: "14px 16px", fontSize: 14, fontWeight: 700 }}>Nothing is waiting on you.</div>}
+    {phase && working ? <p style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, margin: "14px 0 0" }}><b>The AI is still working on {working}</b>, nothing for you to do yet: {p.unchecked ? p.unchecked + " not checked yet" : ""}{p.unchecked && p.deeper ? ", " : ""}{p.deeper ? p.deeper + " in line for deeper research (one source so far)" : ""}. It runs every hour. <button className="rd-btn" style={{ minHeight: 0, padding: "3px 8px", marginLeft: 4 }} onClick={() => go("edits", { verdict: p.deeper ? "deeper" : "none" })}>Look anyway</button></p> : null}
+    {clear.length && phase ? <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, margin: "14px 0 0" }}><b>Clear:</b> {clear.map((s) => s.t).join(" · ")}.</p> : null}
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, margin: "14px 0 0" }}>Not counted here, and never urgent: <button className="rd-btn" style={{ minHeight: 0, padding: "3px 8px" }} onClick={() => go("reportleads")}>From trip reports</button> <button className="rd-btn" style={{ minHeight: 0, padding: "3px 8px" }} onClick={() => go("worklist")}>Worklist</button></p>
   </div>;
 }
 
@@ -240,7 +312,9 @@ function ProposalsSection() {
 }
 
 // ── the table ────────────────────────────────────────────────────────────────────────
-function EditsTable({ admin }) {
+// An edit the AI confirmed with two sources that the owner can approve as sent (the bulk button's rule).
+const isReady = (r) => r.kind === "edit" && !!r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes && !r.challenge;
+function EditsTable({ admin, start }) {
   const editsQ = useFieldContributions("pending", EDIT_CAP);
   const flagsQ = useOpenRouteFlags(true);
   const fieldsQ = useContributionFields();
@@ -258,7 +332,7 @@ function EditsTable({ admin }) {
   const wallIds = useMemo(() => Array.from(new Set(orders.map((o) => o.area_id).filter(Boolean))), [orders]);
   const wallsQ = useWallRoutesByAreaIds(wallIds);
 
-  const [f, setF] = useState({ type: "all", verdict: "all", state: "all", field: "all", q: "" });
+  const [f, setF] = useState({ type: "all", verdict: (start && start.verdict) || "all", state: "all", field: "all", q: "" });
   const [sort, setSort] = useState({ k: "age", dir: -1 });
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState(null);
@@ -343,7 +417,7 @@ function EditsTable({ admin }) {
     const q = f.q.trim().toLowerCase();
     const vRank = { disagree: 0, partly: 1, unsure: 2, agree: 3 };
     return rows.filter((r) => (f.type === "all" || r.kind === f.type)
-      && (f.verdict === "all" || (f.verdict === "none" ? !r.ai && r.kind !== "order" : f.verdict === "needs" ? needsOwner(r.ai) : r.ai && r.ai.verdict === f.verdict))
+      && (f.verdict === "all" || (f.verdict === "none" ? !r.ai && r.kind !== "order" : f.verdict === "needs" ? needsOwner(r.ai) : f.verdict === "manual" ? needsOwner(r.ai) && isManual(r.ai) : f.verdict === "deeper" ? inDeeper(r.ai) : f.verdict === "ready" ? isReady(r) : r.ai && r.ai.verdict === f.verdict))
       && (f.state === "all" || r.state === f.state) && (f.field === "all" || r.label === f.field)
       && (!q || (r.name + " " + r.note + " " + fmtVal(rowVal(r, r.said))).toLowerCase().includes(q)))
       .sort((a, b) => {
@@ -361,7 +435,7 @@ function EditsTable({ admin }) {
     finally { setBusy(null); }
   };
   // Bulk: edits the AI agrees with at 2-source confidence, approved as the climber sent them.
-  const bulk = shown.filter((r) => r.kind === "edit" && r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes && !r.challenge);
+  const bulk = shown.filter(isReady);
   const runBulk = async () => {
     if (!window.confirm("Approve " + bulk.length + " edit(s) the AI confirmed with two independent sources?")) return;
     setBusy("bulk"); setMsg(null);
@@ -405,7 +479,7 @@ function EditsTable({ admin }) {
     </div>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
       <select aria-label="Type" className="rd-sel" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}><option value="all">Everything</option><option value="edit">Suggested edits</option><option value="flag">Flags</option><option value="order">Wall orders</option></select>
-      <select aria-label="AI verdict" className="rd-sel" value={f.verdict} onChange={(e) => setF({ ...f, verdict: e.target.value })}><option value="all">Any AI verdict</option><option value="needs">Needs you (AI could not settle it)</option><option value="agree">AI agrees</option><option value="disagree">AI disagrees</option><option value="partly">Partly right</option><option value="unsure">AI unsure</option><option value="none">Not checked yet</option></select>
+      <select aria-label="AI verdict" className="rd-sel" value={f.verdict} onChange={(e) => setF({ ...f, verdict: e.target.value })}><option value="all">Any AI verdict</option><option value="needs">Needs you (AI could not settle it)</option><option value="manual">Manual research (one source after the deeper pass)</option><option value="deeper">Deeper research next</option><option value="ready">Confirmed by two sources, ready to approve</option><option value="agree">AI agrees</option><option value="disagree">AI disagrees</option><option value="partly">Partly right</option><option value="unsure">AI unsure</option><option value="none">Not checked yet</option></select>
       <select aria-label="State" className="rd-sel" value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })}><option value="all">All states</option>{states.map((s) => <option key={s} value={s}>{s}</option>)}</select>
       <select aria-label="Field" className="rd-sel" value={f.field} onChange={(e) => setF({ ...f, field: e.target.value })}><option value="all">All fields</option>{fieldsList.map((s) => <option key={s} value={s}>{s}</option>)}</select>
       <input aria-label="Search" className="rd-in" placeholder="Search route, note, value" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} style={{ flex: "1 1 180px" }} />
@@ -427,7 +501,7 @@ function EditsTable({ admin }) {
               <td><span className="rd-lab">Field</span>{r.label}</td>
               <td style={{ color: C.textSub }}><span className="rd-lab">Now</span>{r.kind === "order" && !r.order.loaded ? <i style={{ color: r.order.failed ? C.red : C.textMuted }}>{r.order.failed ? "could not load the wall" : "loading…"}</i> : isEmpty(r.cur) ? <i style={{ color: C.textMuted }}>{r.kind === "order" ? "no order stored" : "empty"}</i> : short(r.cur)}</td>
               <td><span className="rd-lab">Climber</span>{r.kind === "flag" ? <i>“{short(r.note, 120)}”</i> : short(rowVal(r, r.said))}</td>
-              <td><span className="rd-lab">AI</span>{r.kind === "order" ? <span style={{ color: C.textMuted }}>—</span> : <VerdictChip v={r.ai} />}</td>
+              <td><span className="rd-lab">AI</span>{r.kind === "order" ? <span style={{ color: C.textMuted }}>—</span> : <><VerdictChip v={r.ai} /><SourceLinks v={r.ai} /></>}</td>
               <td><span className="rd-lab">AI value</span>{r.ai && !isEmpty(r.ai.ai_value) ? short(rowVal(r, r.ai.ai_value)) : <span style={{ color: C.textMuted }}>—</span>}</td>
               <td style={{ whiteSpace: "nowrap", color: C.textMuted }}><span className="rd-lab">Age</span>{when(r.created_at)} · {ageDays(r.created_at)}d</td>
             </tr>,

@@ -135,6 +135,42 @@ stored prints "one 60 m rope" for it. South Buttress therefore keeps its 32 m in
 
 The other gap routes have no pitch-by-pitch text on disk; each would need its own web research.
 
+### Round 3, lists b455-b470 (2026-12-26)
+
+Round 3 was split between two sessions working at once: this one took `b455`..`b470`, the session for the note item
+"fill trip profile, rappels and climbing route sections" took `b471`..`b486` (its own PR).
+
+**b455-b470 are applied and re-read live: 303 routes, 1,834 pitch entries, 14 rappel tables, 17 routes skipped**
+(unfinished projects, grade-only listings, text written by someone who had not climbed the pitches, numbering that
+restarts part-way). Every batch was read line by line before it was applied; changed in review:
+
+- crux flags removed wherever the text never says "crux" or a draft flagged more than one pitch (about 30 routes);
+- several pitches the text describes together are one entry ("4-6"), never split into invented per-pitch notes;
+- rappel tables removed where the rappel is only an optional alternative to a walk-off, or where a second rope or
+  tag line may be needed; a table with a 31-35 m drop says in its notes that a 70 m rope is needed;
+- joke grades, a person's name, an invented un-numbered "pitch 5" and a pitch summarised second-hand were taken out.
+
+`validate.mjs` flags "every pitch carries the route grade" as a copied grade; ca_velveeta's text really does grade all
+three pitches 5.10a, so that one was applied with the check read by hand.
+
+**What went wrong once, and the fix.** `apply-all.sh` applies every file in `batches/` not in `applied.txt`. A drafting
+agent's file landed in `batches/` while b455 was being applied, so 14 routes of b456 were written before they had been
+reviewed. They had passed the validator and the copy check; the batch was then reviewed in full, one optional-rappel
+table was removed from the live row, and the rest applied. Since then agents write to `drafts/` (git-ignored) and
+`apply-one.sh bNNN` applies only the batches it is given. Use that, not `apply-all.sh`, while anything is drafting.
+
+### Round 4, lists b487-b500 (2026-12-26)
+
+After round 3 the census (`census.mjs`, rerun) shows 22,127 roped multi-pitch routes, 14,173 of them with fewer
+pitches described than stored. Of the 12,190 not yet in any list, 5,328 have saved text and 6,862 have none. The saved
+text was searched again with a wider test than `build-worklist.mjs` uses: 68 routes match the standard test (pages
+saved since the last worklist) and 193 more describe their pitches as "pitch one / pitch two" or in running prose
+("the first pitch ... the next pitch ... the last pitch", at least two such markers, 400+ characters, no table yet).
+Those 261 are `lists/b487.txt` .. `b500.txt`, with context files beside the others. The brief for them adds: write a
+route only when it is clear which pitch each passage describes.
+
+The other ~5,000 routes with saved text do not describe their pitches one by one, and ~6,900 have no saved text at
+all: for those the on-disk sources are dry, and each would need its own web research.
 ### Round 3, second half: lists b471-b486, with the descent lines filled in the same pass (2026-12-26)
 
 Owner note: "Fill out the missing trip profile section on routes, rappels, and climbing route sections at once ... add

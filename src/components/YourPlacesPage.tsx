@@ -36,7 +36,7 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
   const ql = q.trim().toLowerCase();
   const rows = places.filter(p => !ql || fuzzyMatch(ql, p.name));
   const none = !picked.length;
-  const row = (on: boolean) => ({ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "12px 12px", borderRadius: 12, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.card, color: C.text, cursor: "pointer", textAlign: "left" as const, fontFamily: "inherit", boxSizing: "border-box" as const });
+  const row = { display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "12px 0", borderRadius: 0, border: "none", borderBottom: "1px solid " + C.borderLight, background: "none", color: C.text, cursor: "pointer", textAlign: "left" as const, fontFamily: "inherit", boxSizing: "border-box" as const };
   const tick = (on: boolean) => <span aria-hidden="true" style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid " + (on ? C.blue : C.border), background: on ? C.blue : "transparent" }}>{on ? <ActionIcon name="check" size={14} color={C.onSolid} /> : null}</span>;
   return createPortal(<PopupFrame C={C} kind="column" z={9500} role="dialog" aria-modal="true" aria-label="Your places" onKeyDown={e => { if (e.key === "Escape" && !((e.target as { value?: string }).value)) { e.stopPropagation(); onClose(); } }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
@@ -49,9 +49,9 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
         <input type="search" aria-label="Search your places" value={q} onChange={e => setQ(e.target.value)} placeholder="Search your places" style={{ width: "100%", minWidth: 0, height: 44, boxSizing: "border-box", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit", padding: "0 44px 0 12px", fontSize: 14, outline: "none" }} />
         {q ? <button type="button" onClick={() => setQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}
       </div> : null}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        {!ql ? <button type="button" onClick={onAll} aria-pressed={none} style={row(none)}>{tick(none)}<span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700 }}>All places</span></button> : null}
-        {rows.map(p => { const on = picked.indexOf(p.id) >= 0; return <button type="button" key={p.id} onClick={() => onToggle(p.id)} aria-pressed={on} aria-label={p.name + ", " + (p.kind === "listed" ? "you’re listed here" : "saved")} style={row(on)}>{tick(on)}<span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{p.name}</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 1 }}>{p.kind === "listed" ? "You’re listed here" : "Saved"}</span></span></button>; })}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {!ql ? <button type="button" onClick={onAll} aria-pressed={none} style={row}>{tick(none)}<span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700 }}>All places</span></button> : null}
+        {rows.map(p => { const on = picked.indexOf(p.id) >= 0; return <button type="button" key={p.id} onClick={() => onToggle(p.id)} aria-pressed={on} aria-label={p.name + ", " + (p.kind === "listed" ? "you’re listed here" : "saved")} style={row}>{tick(on)}<span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{p.name}</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 1 }}>{p.kind === "listed" ? "You’re listed here" : "Saved"}</span></span></button>; })}
       </div>
       {!rows.length ? <EmptyState C={C} icon="search" style={{ padding: "28px 16px" }}>{"None of your places match “" + q.trim() + "”."}</EmptyState> : null}
     </div>
