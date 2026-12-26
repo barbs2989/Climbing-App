@@ -245,7 +245,7 @@ export function countAxis(max) {
   }
 }
 // What a scale's labels all start with: on a crowded phone axis it is printed once, and the columns carry the number.
-const AXIS_PREFIX = { yds: "5.", v: "V", wi: "WI", m: "M", aid: "A" };
+const AXIS_PREFIX = { yds: "5.", v: "V", wi: "WI", m: "M", aid: "A" }; /*disc-label-exempt: keyed by grading scale; "A" is how an aid GRADE starts (A2), not the discipline's name*/
 const countTick = t => t >= 1000 ? (t / 1000) + "k" : String(t);
 // Whether GradeSpread would draw anything: the area page lays the two charts side by side on the
 // website only when both exist.
