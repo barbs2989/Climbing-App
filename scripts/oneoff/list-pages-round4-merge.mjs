@@ -1,6 +1,6 @@
 // Round 4 of the tick-list page fill (2026-12-25): merges the researched batch files under
 // research-data/list-pages-2026-12-25/ into one apply file, with the lead's review edits.
-//   node scripts/oneoff/list-pages-round4-merge.mjs <prefix> <out.json>     e.g. batch-fifty apply-fifty.json
+//   node scripts/oneoff/list-pages-round4-merge.mjs <prefix> <out.json> [earlier-apply.json]     e.g. batch-fifty apply-fifty.json
 // The review edits are below, each with its reason; a dropped field stays empty on the page.
 import fs from "node:fs";
 const DIR = "research-data/list-pages-2026-12-25";
@@ -13,6 +13,19 @@ const DROP = [
   ["yt_mount_logan_hummingbird_ridge", "gain_ft", "from the 1965 party's base camp, single source"],
   ["ca_southeast_face_4", "gain_ft", "from the direct-start variation and a different trailhead"],
   ["ca_south_face_14", "season", "no page fixed the months for this dome"],
+  ["ca_north_palisade_clyde_couloir", "season", "the peak's whole window, low confidence for a couloir"],
+  ["ca_atop_the_northwest_ridge", "season", "when most people go, not a stated season"],
+  ["nh_mt_lafayette_greenleaf_trail", "season", "stated for a loop, not this trail"],
+  ["nh_mount_monroe_ammonoosuc_ravine_trail", "season", "April is still winter on the Presidentials; one page"],
+  ["id_leatherman_peak_north_face_and_northeast_ridge", "dist_km", "8 miles not said to be one way or round trip"],
+  ["nh_the_deceiving_off_width", "gain_ft", "the row is a short rock climb under the summit; the figure is the hike's"],
+  ["nh_the_deceiving_off_width", "dist_km", "the row is a short rock climb under the summit; the figure is the hike's"],
+  ["me_hamlin_peak_hamlin_ridge_trail", "season", "the park's trails above treeline open later than May"],
+  ["nh_007", "gain_ft", "the row is a rock climb; the figure is the hike's"],
+  ["nh_007", "dist_km", "the row is a rock climb; the figure is the hike's"],
+  ["nh_007", "approach", "the rappel-in is one reading of one page"],
+  ["nh_007", "descent_text", "rests on the same reading"],
+  ["nh_mount_flume_flume_slide_trail", "season", "a thin page covering under a year"],
   ["wy_east_ridge_9", "gain_ft", "a sum of two legs from one trip, and the distance beside it runs short of another page"],
   ["wy_east_ridge_9", "dist_km", "half a round trip that another page contradicts"],
   ["co_south_face", "gain_ft", "three reports give three figures"],
@@ -35,11 +48,14 @@ const SET = {
 };
 const SUB = { bc_mount_robson_wishbone_arete: { approach: [["The first ascent line then crosses", "The route then crosses"]] } };
 const merged = {}, log = [];
+// A route on two lists is researched twice; the first batch (by file name) wins a field.
+const taken = new Set((process.argv[4] ? Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${process.argv[4]}`, "utf8"))) : []).flatMap(([id, e]) => Object.keys(e.set).map(k => id + "." + k)));
 for (const f of fs.readdirSync(DIR).filter(f => f.startsWith(prefix + "-") && f.endsWith(".json")).sort()) {
   for (const [id, e] of Object.entries(JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8")))) {
     const set = { ...(e.set || {}) };
     let ledger = (e.ledger || []).slice();
     for (const [rid, field, why] of DROP) if (rid === id && field in set) { delete set[field]; ledger = ledger.filter(l => l.field !== field); log.push(`drop ${id}.${field}: ${why}`); }
+    for (const k of Object.keys(set)) if (taken.has(id + "." + k)) { delete set[k]; ledger = ledger.filter(l => l.field !== k); log.push(`drop ${id}.${k}: already filled from an earlier apply file`); }
     for (const [k, v] of Object.entries(SET[id] || {})) if (k in set) { set[k] = v; log.push(`rewrite ${id}.${k}`); }
     for (const [k, pairs] of Object.entries(SUB[id] || {})) if (typeof set[k] === "string") for (const [a, b] of pairs) set[k] = set[k].replace(a, b);
     // a figure nobody could tie to the route's own ledger is not written

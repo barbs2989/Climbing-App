@@ -1,0 +1,323 @@
+{
+  "nh_mt_lincoln_falling_waters_trail": {
+    "area": "nh_mt_lincoln",
+    "set": {
+      "overview": "Falling Waters Trail is the waterfall way up to Franconia Ridge. It gains Little Haystack in roughly 3 miles, and the ridge is then followed for about 0.7 mile to Mount Lincoln. Expect long, steep stretches of big rock below and open, weather-exposed walking on the crest.",
+      "approach": "Park at the Lafayette Place lots on either side of I-93 in Franconia Notch, and arrive early because they fill. Falling Waters Trail passes several cascades, including tall Cloudland Falls at about 1.4 miles, and reaches Little Haystack after about 3 miles. Turn onto Franconia Ridge Trail for the last 0.7 mile to Lincoln.",
+      "descent_text": "Going back the same way is about 3.9 miles from the top. Follow the ridge to Little Haystack, then take care on Falling Waters Trail, where the large steep rocks are harder and riskier going down than coming up.",
+      "hazards": ["Very steep section on Falling Waters Trail with large rocks, riskiest on the way down", "Franconia Ridge is fully open to wind and storms", "Icy patches near the falls and awkward brook crossings in early winter"],
+      "gain_ft": 3400,
+      "dist_km": 6.28
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3400, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/franconia.html", "retrieved_at": "2026-12-25", "fact": "Lincoln by Falling Waters: 3,400 ft"},
+        {"url": "https://myoutdoorbasecamp.com/mount-lincoln/", "retrieved_at": "2026-12-25", "fact": "3,645 ft"}]},
+      {"field": "dist_km", "value": 6.28, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/franconia.html", "retrieved_at": "2026-12-25", "fact": "7.8 mi round trip, halved"},
+        {"url": "https://myoutdoorbasecamp.com/mount-lincoln/", "retrieved_at": "2026-12-25", "fact": "7.8 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/franconia.html", "https://myoutdoorbasecamp.com/mount-lincoln/", "https://www.theoutbound.com/new-hampshire/hiking/hike-falling-waters-trail"], "confidence": "high", "notes": "Season skipped: no page stated months."}
+  },
+  "nh_south_twin_mountain_gale_river_trail_and_twinway": {
+    "area": "nh_south_twin_mountain",
+    "set": {
+      "overview": "This route reaches South Twin by way of Galehead Hut: up the Gale River valley, along a short piece of Garfield Ridge, then up the Twinway. The lower miles are gradual; the finish from the hut is a short and very steep climb to a summit with some of the finest views in the White Mountains.",
+      "approach": "Start at the Gale River Trail parking lot on Gale River Loop Road. The trail follows the North Branch of the Gale River, crossing on a bridge near 1.7 miles and on stepping stones near 2.5 miles, then steepens into rock steps before meeting Garfield Ridge Trail. Galehead Hut is about 4.6 miles in; the Twinway climbs about 0.8 mile from there to the top.",
+      "descent_text": "Reverse the route: drop steeply on the Twinway to Galehead Hut, then take Garfield Ridge Trail and Gale River Trail back to the lot. Recheck the stepping-stone crossing if rain has fallen during the day.",
+      "hazards": ["Gale River stepping-stone crossing near 2.5 miles can be hard in high water", "Steep, rough upper section of the Gale River Trail", "Very steep climb on the Twinway between the hut and the summit", "Gale River Loop Road is generally closed November through May"],
+      "gain_ft": 3350,
+      "dist_km": 8.69
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3350, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/galehead-hut.html", "retrieved_at": "2026-12-25", "fact": "2,200 ft to the hut plus 1,150 ft hut to South Twin"}]},
+      {"field": "dist_km", "value": 8.69, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/galehead-hut.html", "retrieved_at": "2026-12-25", "fact": "4.6 mi to the hut plus 0.8 mi (half of 1.6 round trip)"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/galehead-hut.html", "https://bmhatfield.github.io/white-mountains/garfield.html", "https://www.hikingproject.com/trail/7018261/gale-river"], "confidence": "medium", "notes": "Gain and distance are a sum of two legs from one publisher. Season skipped."}
+  },
+  "nh_carter_dome_nineteen_mile_brook_trail_and_carter_dome_trail": {
+    "area": "nh_carter_dome",
+    "set": {
+      "overview": "Carter Dome by Nineteen Mile Brook and the Carter Dome Trail is the easiest way to this wooded Carter Range summit, about 5 miles each way. A brook-side start gives way to switchbacks up to Zeta Pass, and the Carter-Moriah Trail finishes the climb, with an optional rough, open detour over Mount Hight.",
+      "approach": "Park at the Nineteen Mile Brook trailhead on the east side of NH 16, about 1 mile north of the Mount Washington Auto Road and 6.8 miles south of Gorham. Follow Nineteen Mile Brook Trail, then turn onto Carter Dome Trail, which climbs beside a small stream past a cascade and switchbacks to Zeta Pass. Take Carter-Moriah Trail south from there to the summit.",
+      "descent_text": "The simple return is back through Zeta Pass and down Carter Dome Trail. A loop of about the same length continues south from the summit on Carter-Moriah Trail, drops steeply into Carter Notch and follows Nineteen Mile Brook Trail out.",
+      "hazards": ["Climb from Zeta Pass over Mount Hight is steep, very rough and exposed to weather", "Repeated small stream crossings on Carter Dome Trail", "Steep descent into Carter Notch if looping that way"],
+      "gain_ft": 3350,
+      "dist_km": 8.05
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3350, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/carters.html", "retrieved_at": "2026-12-25", "fact": "3,350 ft"}]},
+      {"field": "dist_km", "value": 8.05, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/carters.html", "retrieved_at": "2026-12-25", "fact": "10.0 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/carters.html", "https://www.trailfinder.info/trails/trail/carter-notch-carter-dome"], "confidence": "medium", "notes": "Row description says the line goes via Carter Notch; the named trails reach the summit via Zeta Pass. Season skipped."}
+  },
+  "nh_mount_eisenhower_edmands_path": {
+    "area": "nh_mount_eisenhower",
+    "set": {
+      "overview": "Edmands Path is a well-graded, never very steep route up the west side of Mount Eisenhower, finished by the short Mount Eisenhower Loop over the bare dome. Footing is mostly good, with rougher ledge and talus higher up, and the top is completely open to the weather.",
+      "approach": "From US 302 near the AMC Highland Center, drive 2.3 miles up Mount Clinton Road to the lot on the right; the road is closed in winter. The path starts level, crosses small brooks and bridges Abenaki Brook, then climbs the west ridge past rock cribbing near 2 miles. It crosses a talus slope to the Eisenhower Loop, which leads to the summit, about 3.3 miles in all.",
+      "descent_text": "Take the Eisenhower Loop back to the Edmands Path junction and follow the path down to Mount Clinton Road, for about 6.6 miles round trip. Watch for the junction just short of the Crawford Path.",
+      "hazards": ["Summit dome is fully exposed to wind, storms and lightning", "Brook crossings in the lower mile can be hard in high water", "Water crossing near 2.25 miles can be icy", "Mount Clinton Road is closed roughly November through May"],
+      "gain_ft": 2750,
+      "dist_km": 5.31
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 2750, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/spresi.html", "retrieved_at": "2026-12-25", "fact": "2,750 ft"}]},
+      {"field": "dist_km", "value": 5.31, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/spresi.html", "retrieved_at": "2026-12-25", "fact": "6.6 mi round trip, halved"},
+        {"url": "https://www.trailfinder.info/trails/trail/mount-eisenhower", "retrieved_at": "2026-12-25", "fact": "3.3 mi to summit"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/spresi.html", "https://www.trailfinder.info/trails/trail/mount-eisenhower", "https://www.hikingproject.com/trail/7018246/edmands-path"], "confidence": "high", "notes": "Season skipped: only the road closure months are stated."}
+  },
+  "nh_north_twin_mountain_north_twin_trail": {
+    "area": "nh_north_twin_mountain",
+    "set": {
+      "overview": "North Twin Trail runs about 4.3 miles to a wooded summit with outlooks. The first two miles follow the Little River on an old logging railroad bed and gain very little; after the third river crossing the climb turns steep, eroded and ledgy for the rest of the way up.",
+      "approach": "Turn south off US 3 onto Haystack Road, about 3 miles west of Twin Mountain village, and drive about 2.5 miles to the small lot at its end. The trail crosses the Little River at roughly 0.75, 1.25 and 1.9 miles; a use path along the east bank can skip the first two. Beyond the third crossing it climbs steadily past an outlook to the summit.",
+      "descent_text": "Retrace the trail. The descent is steep for close to two miles before the river, and the crossings come again at the bottom, so allow for higher water or tired legs.",
+      "hazards": ["Three Little River crossings, very hard or impassable in high water", "Steep, eroded, rocky trail above the last crossing, slick when wet", "Haystack Road is closed in winter and may not reopen until June"],
+      "gain_ft": 2950,
+      "dist_km": 6.92
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 2950, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://www.summitpost.org/route/165170/north-twin-trail.html", "retrieved_at": "2026-12-25", "fact": "about 2,950 ft"}]},
+      {"field": "dist_km", "value": 6.92, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://www.summitpost.org/route/165170/north-twin-trail.html", "retrieved_at": "2026-12-25", "fact": "4.3 mi"},
+        {"url": "https://ritzhikes.blogspot.com/2019/09/north-twin.html", "retrieved_at": "2026-12-25", "fact": "4.3 mi"}]}
+    ],
+    "review": {"sources": ["https://www.summitpost.org/route/165170/north-twin-trail.html", "https://ritzhikes.blogspot.com/2019/09/north-twin.html", "https://dailey7779.blogspot.com/2017/06/forgiving-trails-for-most-part-twins.html"], "confidence": "high", "notes": "Season skipped: only road opening is stated."}
+  },
+  "me_hamlin_peak_hamlin_ridge_trail": {
+    "area": "me_hamlin_peak",
+    "set": {
+      "overview": "Hamlin Ridge Trail climbs a steep, open rib of Katahdin above Chimney Pond to Hamlin Peak. The ridge is piled with big angular granite blocks, with hands-on scrambling in places and ledges that can unsettle anyone uneasy with heights. About 4.5 miles each way from Roaring Brook.",
+      "approach": "Drive to Roaring Brook Campground in Baxter State Park and sign in with the ranger. Walk Chimney Pond Trail about 2.3 miles, turn right on North Basin Cut-off, go 0.7 mile and turn left on North Basin Trail, then in 0.2 mile reach Hamlin Ridge Trail. It climbs about 1.3 miles to the summit.",
+      "descent_text": "Reverse the ridge, sitting and lowering through the larger boulders. A loop of about 10 miles instead continues past the summit, takes Northwest Basin Trail and Saddle Trail down to Chimney Pond, then follows Chimney Pond Trail out.",
+      "season": "May-Oct",
+      "hazards": ["Long exposed ridge; turn back in poor weather", "Large boulders make for tricky footing, especially going down", "Steep ledges with exposure in places", "Many trail junctions; carry a map"],
+      "gain_ft": 3267,
+      "dist_km": 7.24
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3267, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://myoutdoorbasecamp.com/hiking-hamlin-peak/", "retrieved_at": "2026-12-25", "fact": "3,267 ft"}]},
+      {"field": "dist_km", "value": 7.24, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://www.bangordailynews.com/2020/10/01/outdoors/act-out/katahdins-hamlin-ridge-is-a-lesser-known-hiking-gem/", "retrieved_at": "2026-12-25", "fact": "about 4.5 mi one way"},
+        {"url": "https://myoutdoorbasecamp.com/hiking-hamlin-peak/", "retrieved_at": "2026-12-25", "fact": "9.2 mi round trip, 4.6 one way"}]}
+    ],
+    "review": {"sources": ["https://www.bangordailynews.com/2020/10/01/outdoors/act-out/katahdins-hamlin-ridge-is-a-lesser-known-hiking-gem/", "https://myoutdoorbasecamp.com/hiking-hamlin-peak/"], "confidence": "medium", "notes": "Season is May through October as the Hamlin page states; a search result (page not opened) says the park advises against a Katahdin summit before June 1, so consider Jun-Oct."}
+  },
+  "nh_mount_carrigain_signal_ridge_trail": {
+    "area": "nh_mount_carrigain",
+    "set": {
+      "overview": "Signal Ridge Trail is the standard way up Mount Carrigain, about 5 miles each way. The first couple of miles are gentle along brooks; the last three climb much harder to the open crest of Signal Ridge and on to a summit fire tower with views all round.",
+      "approach": "Turn off US 302 onto Sawyer River Road and drive about 2 miles to the Signal Ridge trailhead. The trail runs beside Whiteface Brook, crosses Carrigain Brook before the Carrigain Notch Trail junction, where you bear left, then climbs to Signal Ridge and the summit. In winter the road is closed, adding about 2 miles each way on foot.",
+      "descent_text": "Go back along Signal Ridge and down the same trail to Sawyer River Road, about 10 miles for the round trip. Cross Carrigain Brook with care if it has risen.",
+      "hazards": ["Signal Ridge is fully exposed to wind and bad weather", "Early stream crossing can require wading after rain or in spring", "Sawyer River Road closes in winter and lengthens the day"],
+      "gain_ft": 3250,
+      "dist_km": 8.05
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3250, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/otherpemi.html", "retrieved_at": "2026-12-25", "fact": "3,250 ft"},
+        {"url": "https://myoutdoorbasecamp.com/hiking-mount-carrigain/", "retrieved_at": "2026-12-25", "fact": "3,250 ft"}]},
+      {"field": "dist_km", "value": 8.05, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/otherpemi.html", "retrieved_at": "2026-12-25", "fact": "10.0 mi round trip, halved"},
+        {"url": "https://myoutdoorbasecamp.com/hiking-mount-carrigain/", "retrieved_at": "2026-12-25", "fact": "about 10 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/otherpemi.html", "https://myoutdoorbasecamp.com/hiking-mount-carrigain/", "https://www.theoutbound.com/new-hampshire/hiking/hike-mt-carrigain", "https://kaibab.org/kaibab.org/nh13p/nh13p.htm"], "confidence": "high", "notes": "Season skipped."}
+  },
+  "nh_mount_bond_lincoln_woods_trail_and_bondcliff_trail": {
+    "area": "nh_mount_bond",
+    "set": {
+      "overview": "Mount Bond is reached from the south by a very long day through the Pemigewasset Wilderness. Flat railroad-grade walking leads to the Bondcliff Trail, which follows Black Brook, climbs through a short ledge scramble onto the open ridge of Bondcliff, then continues to Bond, a little over 10 miles from the road.",
+      "approach": "Start at the Lincoln Woods fee lot on the Kancamagus Highway (NH 112) in Lincoln. Follow the Lincoln Woods Trail about 5 miles to the Bondcliff Trail. It crosses Black Brook several times, reaches Bondcliff at about 9 miles, and carries on over rough ground to Mount Bond at about 10.2 miles.",
+      "descent_text": "Return the way you came: back over Bondcliff, down the Bondcliff Trail and out the flat Lincoln Woods Trail. That means climbing over Bondcliff again, and the final miles often feel far longer than in the morning.",
+      "hazards": ["Over 20 miles round trip; darkness is a real risk", "Open ridge at Bondcliff is exposed to weather", "Repeated Black Brook crossings", "Ledge scramble and rough footing below Bondcliff, icy in late season"],
+      "gain_ft": 3960,
+      "dist_km": 16.42
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3960, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "retrieved_at": "2026-12-25", "fact": "3,245 ft to Bondcliff plus 718 ft to Bond"}]},
+      {"field": "dist_km", "value": 16.42, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://kaibab.org/kaibab.org/nh12j/nh12j.htm", "retrieved_at": "2026-12-25", "fact": "10.2 mi"},
+        {"url": "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "retrieved_at": "2026-12-25", "fact": "9.1 plus 1.2 = 10.3 mi"}]}
+    ],
+    "review": {"sources": ["https://kaibab.org/kaibab.org/nh12j/nh12j.htm", "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "https://bmhatfield.github.io/white-mountains/bondrts.html"], "confidence": "medium", "notes": "Season skipped."}
+  },
+  "nh_middle_carter_mountain_imp_trail_and_carter_moriah_trail": {
+    "area": "nh_middle_carter_mountain",
+    "set": {
+      "overview": "This way up Middle Carter climbs the Imp Trail past the Imp Face cliff viewpoint, takes the North Carter Trail to the ridge, and follows the Carter-Moriah Trail south to a wooded summit without views. It is a long outing of nearly 5 miles each way with some steep, rocky pitches.",
+      "approach": "The two Imp trailheads are roadside pullouts on NH 16 south of Gorham, about half a mile apart. From the southern or northern end, follow the Imp Trail up to the North Carter Trail junction, climb that trail about 1.2 miles to the ridge, then go south about 0.6 mile on the Carter-Moriah Trail to Middle Carter.",
+      "descent_text": "Return north on the Carter-Moriah Trail and descend the North Carter and Imp trails. The Imp Trail splits into two branches, so you can go back the way you came or take the other side and walk about half a mile of NH 16 to your car.",
+      "hazards": ["Steep, rocky pitches on the Imp Trail below Imp Face", "Cliff edge at the Imp Face viewpoint", "Long ridge day where weather can change quickly"],
+      "gain_ft": 3500,
+      "dist_km": 7.89
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3500, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/carters.html", "retrieved_at": "2026-12-25", "fact": "3,500 ft"}]},
+      {"field": "dist_km", "value": 7.89, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/carters.html", "retrieved_at": "2026-12-25", "fact": "9.8 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/carters.html", "https://myoutdoorbasecamp.com/middle-carter-mountain/", "https://adventures-in-the-outdoors.blogspot.com/2024/06/hiking-imp-loop-in-pinkham-notch-white.html"], "confidence": "medium", "notes": "Line also uses the North Carter Trail, not in the row name. Season skipped."}
+  },
+  "nh_west_bond_lincoln_woods_trail_and_west_bond_spur": {
+    "area": "nh_west_bond",
+    "set": {
+      "overview": "West Bond is the most remote of the Bond summits from the south: the full Bondcliff approach over Bondcliff and Mount Bond, then a short spur to a small rocky top. At more than 11 miles each way from Lincoln Woods, distance is the main difficulty.",
+      "approach": "From the Lincoln Woods lot on NH 112, walk the Lincoln Woods Trail about 5 miles and take the Bondcliff Trail, crossing Black Brook several times, over Bondcliff and Mount Bond. About 0.6 mile past Bond, turn onto the West Bond Spur, which reaches the summit in roughly half a mile.",
+      "descent_text": "Take the spur back to the Bondcliff Trail, then climb over Mount Bond and Bondcliff again before dropping to the Lincoln Woods Trail and walking out. Save strength for those climbs; the round trip is about 22.6 miles.",
+      "hazards": ["About 22.6 miles round trip with re-climbs on the way back", "Open ridge at Bondcliff is exposed to weather", "Repeated Black Brook crossings", "West Bond Spur holds deep, poorly packed snow in winter and spring"],
+      "gain_ft": 4380,
+      "dist_km": 18.19
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 4380, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "retrieved_at": "2026-12-25", "fact": "3,245 plus 718 plus 420 ft"}]},
+      {"field": "dist_km", "value": 18.19, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://kaibab.org/kaibab.org/nh12j/nh12j.htm", "retrieved_at": "2026-12-25", "fact": "11.3 mi"},
+        {"url": "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "retrieved_at": "2026-12-25", "fact": "9.1 plus 1.2 plus 1.0 = 11.3 mi"}]}
+    ],
+    "review": {"sources": ["https://kaibab.org/kaibab.org/nh12j/nh12j.htm", "https://www.franklinsites.com/hikephotos/NewHampshire/bondcliff-2020-1203.php", "https://bmhatfield.github.io/white-mountains/bondrts.html"], "confidence": "medium", "notes": "Spur length differs: 0.5 mi vs about 1 mi. Season skipped."}
+  },
+  "nh_mount_garfield_garfield_trail": {
+    "area": "nh_mount_garfield",
+    "set": {
+      "overview": "Garfield Trail is a long, steady climb on an old tractor road that once served a fire tower. Grades are easy and footing good for most of the way, without views, until a short, steep, rocky finish on the Garfield Ridge Trail to the old tower foundation and a wide outlook.",
+      "approach": "The trailhead is about midway along Gale River Loop Road, off US 3. Follow Garfield Trail for about 4.8 miles to Garfield Ridge, then turn onto the Garfield Ridge Trail for the last 0.2 mile to the summit. When the road is gated in winter, park by US 3 and add about 1.2 miles each way.",
+      "descent_text": "Come down the short rocky pitch carefully, turn onto Garfield Trail and follow it back to Gale River Loop Road, for about 10 miles round trip.",
+      "hazards": ["Short, very steep, rocky final section to the summit", "Gale River Loop Road is gated in winter, adding road walking"],
+      "gain_ft": 3000,
+      "dist_km": 8.05
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3000, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/garfield.html", "retrieved_at": "2026-12-25", "fact": "3,000 ft"},
+        {"url": "https://myoutdoorbasecamp.com/hiking-mount-garfield/", "retrieved_at": "2026-12-25", "fact": "2,959 ft"}]},
+      {"field": "dist_km", "value": 8.05, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/garfield.html", "retrieved_at": "2026-12-25", "fact": "10.0 mi round trip, halved"},
+        {"url": "https://myoutdoorbasecamp.com/hiking-mount-garfield/", "retrieved_at": "2026-12-25", "fact": "10 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/garfield.html", "https://myoutdoorbasecamp.com/hiking-mount-garfield/", "https://blog.komoot.nl/smarttour/e2813328946/mount-garfield-trail"], "confidence": "medium", "notes": "Season skipped: only an auto-generated page gave months."}
+  },
+  "nh_the_deceiving_off_width": {
+    "area": "nh_mt_liberty_franconia_notch",
+    "set": {
+      "approach": "Hike about 4 miles up the Liberty Spring Trail, part of the Appalachian Trail; water is available at Liberty Spring about 1.5 miles short of the top. Turn south on the Franconia Ridge Trail to just below the summit of Mount Liberty, then go down beneath the summit ledge to the ramp. The off width is about halfway up its right side.",
+      "hazards": ["Hikers on the summit may drop or throw objects onto climbers below; wear a helmet", "Leaning opening crux needs very large cams; a fall onto the low-angle ramp would be hard", "Little to anchor a belay to at the base of the ledges"],
+      "gain_ft": 3250,
+      "dist_km": 6.44
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 3250, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/liberty.html", "retrieved_at": "2026-12-25", "fact": "3,250 ft to Mount Liberty"},
+        {"url": "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/", "retrieved_at": "2026-12-25", "fact": "about 3,250 ft"}]},
+      {"field": "dist_km", "value": 6.44, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/liberty.html", "retrieved_at": "2026-12-25", "fact": "8.0 mi round trip, halved"},
+        {"url": "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/", "retrieved_at": "2026-12-25", "fact": "ascent about 4 mi"}]}
+    ],
+    "review": {"sources": ["https://www.mountainproject.com/area/108333350/mt-liberty-franconia-notch", "https://www.mountainproject.com/route/108333374/the-deceiving-off-width", "https://bmhatfield.github.io/white-mountains/liberty.html", "https://explore-mag.com/mount_liberty_via_the_liberty_spring_trail/"], "confidence": "medium", "notes": "This row is a short rock climb under Liberty's summit, not the hiking trail; figures are to the summit. Descent and season skipped: none stated."}
+  },
+  "nh_south_carter_mountain_imp_trail_and_carter_moriah_trail": {
+    "area": "nh_south_carter_mountain",
+    "set": {
+      "overview": "This route to South Carter starts on the Imp Trail, passes the Imp Face viewpoint, gains the Carter ridge by the North Carter Trail and follows the Carter-Moriah Trail south over Middle Carter. It is a long ridge day with some steep, rocky climbing early on.",
+      "approach": "Park at either Imp trailhead on NH 16 south of Gorham. Follow the Imp Trail to the North Carter Trail junction and take that trail about 1.2 miles to the ridge. Turn south on the Carter-Moriah Trail, reaching Middle Carter after about 0.6 mile and continuing along the crest to South Carter.",
+      "hazards": ["Steep, rocky pitches on the Imp Trail below Imp Face", "Cliff edge at the Imp Face viewpoint", "Long ridge day where weather can change quickly"]
+    },
+    "ledger": [],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/carters.html", "https://myoutdoorbasecamp.com/middle-carter-mountain/", "https://adventures-in-the-outdoors.blogspot.com/2024/06/hiking-imp-loop-in-pinkham-notch-white.html"], "confidence": "medium", "notes": "Gain, distance, descent skipped: no figure or stated return for this line. Season skipped."}
+  },
+  "nh_wildcat_mountain_wildcat_ridge_trail": {
+    "area": "nh_wildcat_mountain",
+    "set": {
+      "overview": "Wildcat Ridge Trail is a notably steep way to Wildcat's high summit from Pinkham Notch. It starts with a river crossing and a near-vertical, ledgy climb, then goes up and down over several named humps to the A peak, about 3.5 miles out. It is much harder than the mileage suggests.",
+      "approach": "Park at the Glen Ellis Falls lot on NH 16 in Pinkham Notch. Cross under the road and ford the Ellis River, then climb steeply to the E peak at about 1.75 miles and follow the ridge over the other summits to Wildcat A. If the river is high, start at the visitor center and use the Lost Pond Trail.",
+      "descent_text": "Without a second car, reverse the ridge; the very steep lower section is the hardest part going down, and the river must be crossed again. With a car spot, many continue to Carter Notch and walk out the Nineteen Mile Brook Trail.",
+      "hazards": ["Ellis River crossing at the start can be difficult or dangerous in high water", "Near-vertical ledges on the lower climb; unsuited to anyone uneasy with heights", "Lower ledges are dangerous when icy"],
+      "dist_km": 5.63
+    },
+    "ledger": [
+      {"field": "dist_km", "value": 5.63, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://kaibab.org/kaibab.org/nh07a/nh07a.htm", "retrieved_at": "2026-12-25", "fact": "3.5 mi to Wildcat Mountain"}]}
+    ],
+    "review": {"sources": ["https://kaibab.org/kaibab.org/nh07a/nh07a.htm", "https://myoutdoorbasecamp.com/wildcat-mountains/", "https://bmhatfield.github.io/white-mountains/carters.html"], "confidence": "medium", "notes": "Gain skipped: no page gave a figure for Wildcat A by this trail. Season skipped."}
+  },
+  "nh_mount_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+    "area": "nh_mount_hancock",
+    "set": {
+      "overview": "The walk to North Hancock is easy for several miles on the Hancock Notch and Cedar Brook trails, with a few minor stream crossings, before the Hancock Loop Trail tilts sharply up very steep, eroded slopes. North is the higher of the two Hancock summits, and many hikers circle over both.",
+      "approach": "Start from the Hancock trail parking lot on the Kancamagus Highway (NH 112), about 10 miles east of Lincoln. Follow Hancock Notch Trail about 1.75 miles, turn onto Cedar Brook Trail for 0.7 mile, then take the Hancock Loop Trail about 1.1 miles to where the loop splits. The north branch reaches North Hancock in roughly 0.7 mile.",
+      "descent_text": "Come down the north branch to the split, or continue over South Hancock and drop from there to the same spot, which is longer. Then retrace the Hancock Loop, Cedar Brook and Hancock Notch trails to the road.",
+      "hazards": ["Very steep, eroded climbs on both sides of the summit loop", "Several stream crossings that can be difficult in high water", "Ice on the steep loop trails in the colder months"],
+      "dist_km": 6.84
+    },
+    "ledger": [
+      {"field": "dist_km", "value": 6.84, "method": "single-source", "level": "unconfirmed", "evidence": [
+        {"url": "https://kaibab.org/kaibab.org/nh11e/nh11e.htm", "retrieved_at": "2026-12-25", "fact": "loop base 3.55 mi; base to North Hancock 0.7 mi"}]}
+    ],
+    "review": {"sources": ["https://kaibab.org/kaibab.org/nh11e/nh11e.htm", "https://bmhatfield.github.io/white-mountains/otherpemi.html"], "confidence": "medium", "notes": "Gain skipped: published figure covers the whole two-summit loop. Season skipped."}
+  },
+  "vt_mansfield_the_chin_sunset_ridge_trail": {
+    "area": "vt_mansfield_the_chin",
+    "set": {"season": "Jun-Oct"},
+    "ledger": [],
+    "review": {"sources": ["https://summitpost.org/sunset-ridge-trail/394696", "https://greenmountainclub.org/hikes/mount-mansfield-halfway-house-and-sunset-ridge-loop/"], "confidence": "medium", "notes": "Window from Underhill State Park's Memorial Day to Oct 15 season."}
+  },
+  "nh_south_kinsman_mountain_fishin_jimmy_trail_and_kinsman_ridge_trail": {
+    "area": "nh_south_kinsman_mountain",
+    "set": {
+      "overview": "This route passes Lonesome Lake, climbs the steep, rocky Fishin' Jimmy Trail to the ridge, and follows the Kinsman Ridge Trail over North Kinsman to South Kinsman, about 5 miles from the road. Expect wet ground, stone steps and a dip between the two summits.",
+      "approach": "Start at Lafayette Campground in Franconia Notch. Take the Lonesome Lake Trail about 1.2 miles to the lake, then the Cascade Brook Trail around to the hut. Fishin' Jimmy Trail runs about 2 miles to the Kinsman Ridge Trail; go south 0.6 mile to North Kinsman and another 0.9 mile to South Kinsman.",
+      "descent_text": "Go back over North Kinsman, taking care on its steep drop, then down Fishin' Jimmy, past Lonesome Lake and out the Lonesome Lake Trail. Remember the climb back up to North Kinsman when timing the return.",
+      "hazards": ["Steep, rocky upper half of Fishin' Jimmy, slick when wet or icy", "Steep descent off North Kinsman, worse with tired legs", "Roadside parking fills early at Lafayette Campground"],
+      "dist_km": 7.81
+    },
+    "ledger": [
+      {"field": "dist_km", "value": 7.81, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://kaibab.org/kaibab.org/nh13n/nh13n.htm", "retrieved_at": "2026-12-25", "fact": "4.85 mi"},
+        {"url": "https://summitpost.org/kinsman-mtn-n-s-via-lonesome-lake-fishin-jimmy-kinsman-ridge-trails/421118", "retrieved_at": "2026-12-25", "fact": "about 10 mi round trip, halved"}]}
+    ],
+    "review": {"sources": ["https://kaibab.org/kaibab.org/nh13n/nh13n.htm", "https://summitpost.org/kinsman-mtn-n-s-via-lonesome-lake-fishin-jimmy-kinsman-ridge-trails/421118", "https://www.hikingproject.com/trail/7018515/fishin-jimmy-trail", "https://bmhatfield.github.io/white-mountains/kinsman.html"], "confidence": "medium", "notes": "Gain skipped: 3,550 ft is a round-trip total, 2,588 ft is net only. Season skipped."}
+  },
+  "nh_mount_field_a_z_trail_and_willey_range_trail": {
+    "area": "nh_mount_field",
+    "set": {
+      "overview": "This way up Mount Field leaves Crawford Notch on the Avalon Trail, continues on the A-Z Trail to the saddle between Mount Tom and Mount Field, and follows the Willey Range Trail up to the summit. It is a forested climb with eroded, wet ledge in places and limited views on top.",
+      "approach": "Park at the Crawford Depot on US 302 and cross the tracks to the Avalon Trail. After about 1.2 miles go straight onto the A-Z Trail and climb about 0.8 mile to the Willey Range saddle. Turn toward Mount Field on the Willey Range Trail.",
+      "descent_text": "Reverse it: Willey Range Trail down to the A-Z junction, then the A-Z and Avalon trails back to the depot. The Avalon Trail direct from the summit is a shorter but steep alternative.",
+      "hazards": ["Eroded trail with wet, slippery ledge", "Steep, rough stretches on the Willey Range Trail"]
+    },
+    "ledger": [],
+    "review": {"sources": ["https://www.trailfinder.info/trails/trail/crawford-notch-west-side-peaks", "https://bmhatfield.github.io/white-mountains/tom-field-willey.html", "https://franklinsites.com/hikephotos/NewHampshire/mtfield-2018-0627.php"], "confidence": "medium", "notes": "Gain and distance skipped: published figures are for the Avalon Trail direct, not the A-Z line. Season skipped."}
+  },
+  "nh_mount_osceola_summit_mount_osceola_trail": {
+    "area": "nh_mount_osceola_summit",
+    "set": {
+      "overview": "Mount Osceola Trail from Tripoli Road is one of the gentler 4000-foot climbs, about 3.2 miles each way. A rocky start leads to switchbacks and ledges, with mostly easy grades, ending at an open summit ledge where a fire tower once stood.",
+      "approach": "From I-93 Exit 28, take NH 49 for about 10 miles, turn onto Tripoli Road and continue about 3.3 miles to the trailhead on the right; a recreation pass is needed to park. The trail starts rocky, passes a spring about two thirds of the way up, then climbs steeper switchbacks to the top.",
+      "descent_text": "Return down the same trail to Tripoli Road, about 6.4 miles for the round trip. The rocky lower section is slow and slippery when wet.",
+      "hazards": ["Rocky, rough footing that is slippery when wet", "Open summit ledges above steep cliffs", "Tripoli Road is closed to cars in winter"],
+      "gain_ft": 2050,
+      "dist_km": 5.15
+    },
+    "ledger": [
+      {"field": "gain_ft", "value": 2050, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/waterville.html", "retrieved_at": "2026-12-25", "fact": "2,050 ft"},
+        {"url": "https://www.waterville.com/hikes/mount-osceola", "retrieved_at": "2026-12-25", "fact": "2,070 ft"}]},
+      {"field": "dist_km", "value": 5.15, "method": "agree-2", "level": "locked", "evidence": [
+        {"url": "https://bmhatfield.github.io/white-mountains/waterville.html", "retrieved_at": "2026-12-25", "fact": "6.4 mi round trip, halved"},
+        {"url": "https://www.waterville.com/hikes/mount-osceola", "retrieved_at": "2026-12-25", "fact": "6.1 mi trip"}]}
+    ],
+    "review": {"sources": ["https://bmhatfield.github.io/white-mountains/waterville.html", "https://www.waterville.com/hikes/mount-osceola", "https://www.trailfinder.info/trails/trail/osceola-peaks"], "confidence": "high", "notes": "Season skipped."}
+  }
+}
