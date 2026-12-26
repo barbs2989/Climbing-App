@@ -113,6 +113,13 @@ holds it back). The chart says
 "Waiting for an agent" for it, not "The team is fixing this". No agent is started on a problem whose tests pass
 again right now (a check another session has already put right): it is held, and closes once the pass has lasted.
 
+When the Reviewer blocks a fix, the manager records a `sent_back` step and puts the problem back in the queue
+for the same specialist, who is told what the Reviewer said and corrects the same pull request (a second block goes
+to the owner). The chart keeps the Reviewer's reason on the card until the corrected fix is recorded.
+
+A table that does not answer is asked once more, 2.5 seconds later, before the manager records it as failing: one
+slow read on a busy Mac is not an outage, and the chart would otherwise show every part that reads it as hit.
+
 ### What is decided in code, not by any agent
 
 - **Only the manager merges**, and only when the Reviewer agreed AND every check on the pull request is green.
