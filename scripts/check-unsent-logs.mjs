@@ -6,6 +6,9 @@
 //   2. lib/logLimits.js: the dates and numbers the form keeps out of a save match the database's own checks.
 //   3. The seams, read from the source: the log is kept before it is sent, the insert carries its own id, a second
 //      insert of that id is an update, "Remove track" reaches the account, and a logbook is read past 1000 rows.
+//   4. The topo photo added while logging, and the track sent for review: the photo is kept before it is sent, goes up
+//      under an id made on the device (a second send is refused, which reads as landed), and stays kept on a connection
+//      failure; a track taken off the log, off a report no longer public, or gone with a deleted log, is taken back.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -60,4 +63,19 @@ for (const f of ["useMyLogs", "useClimberReports", "useUserLogs"]) {
 }
 
 console.log(failures ? `\ncheck:unsent-logs FAILED — ${failures} finding(s).` : "\ncheck:unsent-logs passed.");
+{
+  const topos = read("lib/unsentTopos.js"), photos = read("lib/db-photos.js"), form = read("lib/LogAscent.jsx"), contrib = read("lib/db-contributions.js"), del = read("lib/deleteLogEntry.js"), app2 = read("ClimbMatch.jsx");
+  const body = app2.slice(app2.indexOf("const addLogTopo=function"), app2.indexOf("const withdrawLogTrack="));
+  const k = body.indexOf("keepUnsentTopo("), s2 = body.indexOf("sendKeptTopo(");
+  ok(k > 0 && s2 > k, "App keeps a log's topo photo before it sends it");
+  ok(/_held&&isConnectionFailure\(e\)\?"No signal/.test(body), "with no signal it says the photo is kept, only when the device did keep it");
+  ok(/uploadTopoPhoto\(rec\.areaId, rec\.routeId, rec\.file, undefined, undefined, rec\.id\)/.test(topos) && /insert\(\{ \.\.\.\(id \? \{ id \} : \{\}\), area_id: areaId, route_id: routeId/.test(photos), "the photo goes up under the id made on the device");
+  ok(/code === "23505"\)\) \{ if \(!isConnectionFailure\(e\)\) await drop\(rec\.id\); throw e; \}/.test(topos), "a second send of that id reads as landed; a connection failure keeps the photo; a refusal lets it go");
+  ok(/sending\.get\(rec\.id\)/.test(topos), "one send per photo at a time");
+  ok(/useUnsentTopos\(\{uid:USE_DB\?uid:null/.test(app2), "App sends kept topo photos when there is a way through");
+  ok(/onWithdrawGpxTrack&&withdrawn\.current!==_old&&\(!keepTrack\|\|visibility!=="public"\)/.test(form), "the form takes a sent track back when it is removed or the report is no longer public");
+  ok(/\.eq\("status", "pending"\)\.eq\("contributor", me\)/.test(contrib) && /same\(r\.value\[0\], pts\[0\]\) && same\(r\.value\[r\.value\.length - 1\], pts\[pts\.length - 1\]\)/.test(contrib), "only the climber's own waiting edit that is this track is taken back");
+  ok(/withdrawMyWaitingTrack\(had\.routeId, had\.gpxTrack\.pts\)/.test(del), "deleting a log takes its waiting track back");
+}
+
 process.exit(failures ? 1 : 0);

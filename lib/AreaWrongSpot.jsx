@@ -53,7 +53,7 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
         <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each claim and moves the " + what + " if it is in the wrong place."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
-        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55,    padding: "12px 0 16px", marginBottom: 12,borderBottom:"1px solid "+C.borderLight }}>
           {"Tell us where "}<b>{name}</b>{route && area && area.name ? " belongs. It is filed under " + area.name + " now. Nothing on the page changes: ClimbMatch checks every claim and moves the climb." : " belongs. Nothing on the page changes: ClimbMatch checks every claim and moves the " + what + "."}
         </div>
         <div style={{ marginBottom: 16 }}>

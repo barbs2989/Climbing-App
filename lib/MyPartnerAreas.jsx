@@ -130,7 +130,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
   const [suggestOpen, setSuggestOpen] = useState(false);
   const pill = (on, disabled) => ({ minHeight: 36, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.surface, color: disabled ? C.textMuted : on ?C.text: C.textSub, fontSize: 13, fontWeight: 700, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.55 : 1 });
   const field = { width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 16 };
-  const card = { background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
+  const card = { background: C.card, borderRadius: 12 };
   /* SWIPE LEFT TO REMOVE a listing on a phone (owner note 2026-11-26), as Notifications do; the ✕ stays on the website (phoneX). */
   const wide = useWideScreen(), px = phoneX(wide);
   const searchRef = useRef(null);
@@ -236,7 +236,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, listingsL
               {l.note ? <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, fontStyle: "italic" }}>{l.note}</span> : null}
             </button>
             <button onClick={() => remove(l)} aria-label={"Remove " + l.name} className={px.className} style={{ ...POP_REMOVE, ...px.style }}>✕</button>
-          </div></SwipeRow>; }) : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, padding: "12px 16px", border: "1px dashed " + C.border, borderRadius: 12 }}>You’re not listed anywhere yet. Search above or browse below{suggestions.length ? tx(", or open Suggested from your climbs") : ""}, or use “List me here” on any area page.</div>}
+          </div></SwipeRow>; }) : <div style={{borderBottom:"1px solid "+C.borderLight, fontSize: 13, color: C.textMuted, lineHeight: 1.5, padding: "12px 0 16px",  }}>You’re not listed anywhere yet. Search above or browse below{suggestions.length ? tx(", or open Suggested from your climbs") : ""}, or use “List me here” on any area page.</div>}
           {routeListingsError ? <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5, padding: "12px 2px 0" }}>Couldn’t load the climbs you’re listed on — check your connection and try again.</div> : routeListingsLoading ? <div role="status" style={{ fontSize: 13, color: C.textMuted, padding: "12px 2px 0" }}>Loading the climbs you’re listed on…</div> : (routeListings || []).length ? <div style={{ marginTop: 16 }}>
             <SL>{"Climbs you’re listed on · " + routeListings.length}</SL>
             <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.5 }}>Climbers who open one of these can find you on its Find tab. {onOpenRouteFind ? tx("Tap a climb to change its dates or note on its Find tab.") : "To change the dates or note, open the climb and go to Find."}</div>

@@ -61,7 +61,7 @@ export default function AreaWarningSheet({ area, C, onClose, onSubmit, onSignIn 
         <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Climbers see it on " + name + " and every climb there, marked as reported by a climber, until its end date. ClimbMatch reviews every warning and can take it down."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
-        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55,    padding: "12px 0 16px", marginBottom: 12,borderBottom:"1px solid "+C.borderLight }}>
           {"Something climbers at "}<b>{name}</b>{" need to know for now: a closure, a loose block, a bad bolt, a locked gate. It shows right away, marked as reported by a climber (never your name), and ClimbMatch reviews it."}
         </div>
         <div style={{ marginBottom: 16 }}>
