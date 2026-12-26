@@ -39180,3 +39180,5604 @@ stale note, not a wrong number, not worth a SQL fix.
 
 0 confirmed errors fixed, 1 newly flagged for human review, 8 clean.
 Next batch will continue id-ascending from `wa_bears_breast_mountain_timeless_treasure` (pass 9).
+
+## 2026-11-18 — Batch 557 (pass 9)
+
+Checked Prusik Peak (Beckey-Davis), Big Kangaroo (Beckey-Tate, Going Down Under), Morning Star
+Peak (Beyond Redlining, on Vega North Tower / Eros Tower), Big Craggy Peak (Standard Scramble),
+and Big Four Mountain (Northwest Ridge, Spindrift Couloir, Tower Route) — 8 routes across 5
+peaks, id-ascending from `wa_bears_breast_mountain_timeless_treasure`.
+
+**Clean (7):** Prusik Peak's 8,008 ft matches the modern LiDAR figure (listsofjohn.com,
+Peakbagger-sourced Wikipedia); its Beckey-Davis FA (south face, June 29 1962) is confirmed by
+Mountain Project and the 1963 AAJ note, correctly distinct from the later Stanley-Burgner (1968)
+line. Big Kangaroo's Beckey-Tate FA (5/29/1967) is confirmed verbatim by Mountain Project and a
+trip report. Big Craggy Peak's 8,478 ft matches Wikipedia/PeakVisor (a dedicated theodolite survey
+puts the east summit at 8,473.1 ft — within normal rounding). Big Four Mountain's 6,170 ft sits
+inside the commonly-cited 6,160–6,180 ft range (Wikipedia/SummitPost/TopoZone). Big Four's
+Spindrift Couloir FA (Bart Paull and Doug Littauer, March 2 1996, north face, 5.9) is confirmed
+verbatim by the 1996 AAJ account. Going Down Under (Big Kangaroo, 2012 FA) returned no hits
+either way and was not flagged.
+
+**Flagged for human review (1, new):** `wa_big_four_mountain_tower_route`'s FA, stored as "Ben
+Guydelkon and Ron Miller, July 25, 1972" — zero corroboration found in either direction. One trip
+report mentions an unattributed "Tower Route" on the NE Ridge with no climbers named, and "Ben
+Guydelkon" is an unusual name that didn't surface anywhere in climbing-history sources, raising
+the possibility of a transcription artifact. Worth checking against the original ingestion
+source. No SQL written — nothing to confirm a fix against.
+
+**Noted, not flagged:** Big Kangaroo's stored 8,326 ft elevation matches Wikipedia/Peakbagger-
+cited figures, but a newer theodolite+LiDAR survey (countryhighpoints.com) gives 8,318 ft and
+older Mountaineers/Mountain Project pages use 8,280 ft — normal datum/survey spread across
+sources, not a contradiction worth a fix. Big Four's Northwest Ridge FA (Forest Farr and Art
+Winder, July 19 1931) matches the only source found (Wikipedia, repeated via mirrors) but has no
+second independent source to cross-verify against — not contradicted, so left alone. Beyond
+Redlining's FA (Rad Roberts and Kurt Hicks, July 2020) also returned no hits either way and was
+not flagged.
+
+0 confirmed errors fixed, 1 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_big_kangaroo_going_down_under` (pass 9).
+
+## 2026-11-18 — Batch 558 (pass 9)
+
+Checked Big Kangaroo (Kearney-Thomas, Skinny Start, Walkabout, West Face), Big Snagtooth (West
+Ridge / Standard Route), and Big Snow Mountain (East Buttress, East Ridge/Hardscrabble Route,
+North Slope/Dingford Route) — 8 routes across 3 peaks, id-ascending from
+`wa_big_kangaroo_going_down_under`.
+
+**Confirmed error fixed (1):** `wa_big_snagtooth` — the area's `elevation_ft` (8379) and its own
+West Ridge route's summit waypoint `elevFt` (also 8379) both disagreed with a 2023 theodolite
+survey (Country High Points: 8374.3 ft) and with that same route's `high_point_ft` and the very
+same waypoint object's `elev` field, which were already 8374. Both numbers were the outliers
+against the modern survey and against the rest of the row. Fixed in
+`audits/sql/2026-11-18-batch-558.sql`.
+
+**Clean (6):** Walkabout's 9 pitches and 259 m (~850 ft) match an AAC "Big Kangaroo, south face,
+Walkabout" account almost exactly (ground-up FA, IV 5.11 A2, 850'). West Face's FA (Fred Beckey,
+Helmy Beckey, Walt Varney, June 21 1942, 5.6, 3 pitches, 200 ft) matches Mountain Project
+verbatim. Big Snagtooth's West Ridge FA (Beckey, O'Neil, Welsh, Sept 29 1946) is corroborated by
+the AAJ 1948 "First Ascents in the Cascades" report, which places the same three climbers at
+Snagtooth Ridge in Sept 1946 with a summit push beginning at daybreak on the 29th. Big Snow
+Mountain's 6,680 ft (the area row and all three of its routes here) matches Wikipedia/Peakbagger
+and PeakVisor; the North Slope route's Myrtle Lake waypoint (3,777 ft) matches Wikipedia's 3,779
+ft within normal rounding.
+
+**Flagged for human review (1, new):** `wa_big_kangaroo_kearney_thomas` — stored `pitches: 7`
+vs. Mountain Project's dedicated route page, which lists Kearney-Thomas at 8 pitches. The grade
+matches exactly (5.11a), so it's confirmed to be the same route, but only one outside source gives
+a pitch count, so this isn't auto-fixed — worth checking the Mountain Project page directly.
+
+**Noted, not flagged:** Skinny Start (3 pitches, 259 m) returned no dedicated source in either
+direction — its length happens to match Walkabout's, but that's plausible since both climb the
+same ~800-900 ft south face as Beckey-Tate (900 ft/6p) and South Face (800 ft/8p), not evidence of
+a copy error. Big Snow Mountain's East Buttress, East Ridge (Hardscrabble), and North Slope
+(Dingford) routes returned no first-ascent-level corroboration beyond the shared peak facts above
+— the peak's route documentation online is sparse — so nothing on them was flagged. A stale
+`data_quality` note on Big Kangaroo's West Face (referencing an old id,
+`wa_big_kangaroo_southwest_rib`) is left over from a since-completed rename; the row's actual id is
+already `wa_big_kangaroo_west_face`, matching its content, so the note is stale text, not a live
+error.
+
+1 confirmed error fixed, 1 newly flagged for human review, 6 clean.
+Next batch will continue id-ascending from `wa_big_snow_mountain_north_slope_dingford_route`
+(pass 9).
+
+## 2026-11-18 — Batch 559 (pass 9)
+
+Checked Big Snow Mountain's remaining two routes (Sasquatch's Breath, Southwest Ridge), Black Peak
+(Northeast Ridge), Blizzard Peak (Standard Route), and Bonanza Peak (Cascadian, Mary Green
+Glacier, Northeast Buttress, Oregonian) — 8 routes across 4 peaks, id-ascending from
+`wa_big_snow_mountain_north_slope_dingford_route`.
+
+**No confirmed errors this batch.**
+
+**Clean (7):** Black Peak Northeast Ridge's FA (Roger Jackson and Michael Kennedy, September 1,
+1973) matches Mountain Project and OpenBeta exactly. Black Peak's 8,970 ft elevation matches
+SummitPost and older Wikipedia mirrors (current Wikipedia has since moved to 8,975 ft on a NAVD88
+remeasurement — a normal source-vintage gap, not a contradiction). Blizzard Peak's stored 7,622 ft
+and 1,138 ft prominence both match PeakVisor's figures (7,621 ft / ~1,138 ft) almost exactly — a
+single weaker source (TopoZone, ~7,602 ft) that doesn't match was outweighed by the
+elevation+prominence pair agreeing together. Big Snow Mountain Southwest Ridge's Dingford Creek
+Trailhead waypoint (47.51744, -121.45276) matches WTA's listed trailhead coordinates within
+rounding. Sasquatch's Breath (a brand-new 2026 FA by Carson Cummins and Aiden Roake) has no
+outside source yet to check against, but its row is honestly sparse — grade/pitches/length/FA only,
+no fabricated detail — so there's nothing to contradict.
+
+**Flagged for human review (1, new):** Bonanza Peak's main-summit `high_point_ft` (9511, stored
+on both the Mary Green Glacier and Northeast Buttress routes) disagrees with each of those same
+routes' own embedded "Bonanza Peak summit" waypoint (`elev` 9516) and with the area row's
+`elevation_ft` (also 9516) — an internal inconsistency layered on top of outside sources
+themselves being split (SummitPost/ListsOfJohn's map-based value is 9511; Wikipedia/Peakbagger
+give 9516). Not auto-fixed since there's no way to tell which figure a human would want to
+standardize on; worth picking one and applying it across the area row and both routes' fields
+together.
+
+**Noted, not flagged:** The two Southwest Summit routes (Cascadian, Oregonian) agree with each
+other on `high_point_ft` (9320) for that subsidiary summit — a useful internal consistency check,
+even though no outside source for that specific subsidiary summit's height was found either way.
+
+0 confirmed errors fixed, 1 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_bonanza_peak_oregonian_route` (pass 9).
+
+## 2026-11-18 — Batch 560 (pass 9)
+
+Checked Booker Mountain (Northeast Face), Boston Peak (Southeast Face), Prusik Peak
+(Boving-Christensen), South Early Winters Spire (Boving Roofs), Buckner Mountain (North Face,
+Southwest Face), Bulls Tooth (South Ridge), Burgundy Spire (Corkscrew Route, North Face), and
+Burnt Boot Peak (North Ridge) — 10 routes across 8 peaks, id-ascending from
+`wa_bonanza_peak_oregonian_route`.
+
+**Confirmed error fixed (1):** Bulls Tooth's `areas.elevation_ft` was stored as 6849 ft, disagreeing
+with its own route's `high_point_ft` (6840) and with Wikipedia/Peakbagger and GNIS-derived topo
+data, which all converge on ~6840 ft. SQL in `audits/sql/2026-11-18-batch-560.sql`, checked clean
+by `check:sql`. **Note:** this is the same fix batch 387 (pass 7, 2026-10-08) already proposed in
+`audits/sql/2026-10-08-batch-387.sql` — the live DB still reads 6849, so that SQL was apparently
+never run. Re-flagging rather than assuming a human rejected it.
+
+**Clean (3):** Boving Roofs' grade/length/pitches/FA match Mountain Project verbatim, its access
+rules (no climbing permit, Okanogan-Wenatchee NF) check out, and its rappel-station history (June
+2022 rockfall, new bolted stations from North Cascades Mountain Guides) is independently
+corroborated by Mountaineers.org. Burgundy Spire's Corkscrew Route FA (Carla First, Brad Fowler,
+Jemy Barnari, Jim McCarthy, 1973) matches Mountain Project exactly, including the unusual spelling
+of "Jemy Barnari" — confirmed a real name, not a typo. Burnt Boot Peak's North Ridge checks out on
+elevation, coordinates, both the 1971 route FA (Williamson/Bucher/Oas) and the distinct 1963 peak
+FA, and the Dingford Creek/Hardscrabble approach.
+
+Booker Mountain, Buckner Mountain's two routes, and Burgundy Spire's North Face were also clean on
+every checkable fact (elevation, coordinates, FA, grade, approach, permit/access) — each carries
+one narrow flag below rather than a broader problem.
+
+**Flagged for human review (6):**
+- Booker Mountain NE Face: the stored Thunder Creek Fire closure notice is dated "September 14,
+  2026" — a future date relative to any source checkable now, so left unverified rather than
+  guessed at.
+- Boston Peak SE Face: `access.rules` describes Boston Basin as having two designated camps with
+  composting toilets, but current NPS language treats it as a cross-country zone (camp on
+  snow/rock/ground); may be an outdated simplification carried over from a secondary source.
+- Boving-Christensen (Prusik Peak): three unresolved items, none fixable — (1) elevation 8008 ft
+  matches Wikipedia/ListsOfJohn but Peakbagger/the Stuart Range list gives 7858 ft, a genuine
+  ~150 ft source split; (2) the FA party names are corroborated by the route's own name but the
+  stated "1977" year has no corroborating source; (3) the row's `access._raw` and top-level
+  `access` fields give two different specific Enchantments lottery dates for the same thing.
+- Buckner Mountain (both routes, shared `access.rules` text): claims a 12-person group limit
+  applies across eleven named cross-country zones including Forbidden; current NPS language may
+  restrict several of those zones (Forbidden among them) to 6, not 12 — couldn't reach nps.gov
+  directly this pass to confirm either way.
+- Burgundy Spire North Face: the FA's core facts (Beckey party, 1953, aid/fixed ropes, later freed
+  via a bypass tunnel) are corroborated, but the specific term "Burgundy Ledge" and the exact free-
+  ascent date weren't independently nameable in sources checked.
+
+1 confirmed error fixed, 6 newly flagged for human review, 3 clean.
+Next batch will continue id-ascending from `wa_burnt_boot_peak_north_ridge` (pass 9).
+
+## 2026-11-18 — Batch 561 (pass 9)
+
+Routes: Cardinal Peak (NW Couloir-North Ridge, Southeast Slopes), Carne Mountain (Trail route),
+Cascade Peak (East Ridge, NW Chimney), Whatcom Peak (Castle in the Sky), Castle Peak/Pasayten
+(East Ridge, North Ridge, The Drawbridge), and The Castle/Tatoosh (La Villa) — 10 routes across 6
+peaks.
+
+Verified against independent sources and found correct: Cardinal Peak's 8,596 ft elevation
+(matches ListsOfJohn's LiDAR figure); Cascade Peak's 7,428 ft and its July 23, 1950 Beckey/
+Schoening/Sharpe FA (matches Wikipedia exactly, coordinates too); Whatcom Peak's 7,574 ft and its
+1936 Berry/Buchanen FA (the unusual "Buchanen" spelling is correct, not a typo — confirmed on
+Wikipedia); Castle in the Sky's August 2022 Boyce/Chapko FA (confirmed via Boyce's own Cascade
+Climbers trip report); Castle Peak/Pasayten's 8,343 ft elevation (matches the 2023 differential-
+GPS survey that restored it to the WA Top 100 list — the older 8,306 ft USGS-map figure is now
+superseded); The Drawbridge's June 2017 Zentler/Schilling FA of the Middle North Buttress
+(confirmed via the original Cascade Climbers trip report); and The Castle/Tatoosh's 6,440 ft
+elevation (matches Wikipedia, though SummitPost/Mazamas give slightly higher figures).
+
+**Clean (7):** Cardinal Peak Southeast Slopes (internally consistent gain_ft against trailhead/
+summit elevation), Cascade Peak East Ridge and NW Chimney, Castle in the Sky (its 2022 Chilliwack
+Complex fire note is properly hedged as background, not asserted as a currently active closure),
+Castle Peak/Pasayten East Ridge (bare/unenriched, nothing to check), The Drawbridge, and The
+Castle La Villa (its Plummer Peak Fire mention is similarly hedged — "check current closure
+notices" — rather than stated as fact).
+
+**Flagged for human review (3):**
+- Castle Peak/Pasayten North Ridge: `fa` stores the literal string "John R" — reads as a
+  truncated/incomplete name, not a complete sourced fact. Could not find any source documenting
+  a "John Roper" (or other) first ascent of this route to confirm or complete it, so left as-is
+  rather than guessing.
+- Cardinal Peak NW Couloir-North Ridge and Carne Mountain Trail: both carry Little Giant Fire
+  closure text stating the order runs "September 3 through October 31, 2026 unless lifted
+  sooner." That end date has now passed (today is 2026-11-18); WTA reporting found only that the
+  closure order was "reduced" in September, with nothing confirming a full lift or an extension
+  past Oct 31. The text may now be describing an expired order as current.
+- Carne Mountain Trail: the route's own approach prose states the summit at "7,091 ft" while
+  `high_point_ft` and the area row both say 7,085 ft — a minor 6 ft internal mismatch. Sources
+  don't resolve it cleanly either way (WTA and Willhite both give 7,085 ft; other sources range
+  up to ~7,100 ft), so left unflagged for a SQL fix.
+
+0 confirmed errors fixed, 3 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_castle_peak_tatoosh_la_villa` (pass 9).
+
+## 2026-11-18 — Batch 562 (pass 9)
+
+Routes: The Castle/Tatoosh (Southeast Face), Cathedral Peak/Pasayten (Last Rites, Southeast
+Buttress), Cathedral Rock (Northeast Buttress, Northeast Ridge 2003 Variation, Southeast Face
+Chimney), and Chair Peak (Chair-Bryant Traverse, East Face, North Face, Northwest Ridge) — 10
+routes across 4 peaks.
+
+Verified against independent sources and found correct/plausible: The Castle's 6,440 ft elevation
+(matches the most-repeated figure across sources, though SummitPost/Mazamas give slightly higher
+6,460-6,480 ft); Cathedral Peak/Pasayten's 8,606 ft (matches Wikipedia's NAVD88 figure; the
+8,601 ft seen on Mazamas/SummitPost looks like the same peak under an older datum, not a
+different measurement); Cathedral Rock's 6,724 ft (matches Mountain Project and SummitPost);
+Chair Peak's 6,238 ft (matches Wikipedia/SummitPost/PeakVisor; ListsOfJohn's newer LiDAR figure
+runs a few feet higher at 6,243 ft); Cathedral Rock Northeast Buttress's 1984 Bellamy/Speer FA
+(corroborated by the 1985 American Alpine Journal report, which calls it the first ascent of the
+peak's "vertical east side" at III 5.7 — matches the stored grade); and Chair Peak North Face's
+January 1975 Lewis/Hampson/Harris/Jacobson FA and Northwest Ridge's 1965 Jackson/Krook FA (both
+confirmed via Mountain Project's route history, which also independently matches the stored
+grades). Chair Peak East Face's 1933 Blair/Winder FA could not be independently confirmed or
+contradicted in available sources (one hit for "Art Winder" in that era was for an unrelated 1930
+Chimney Rock route near Pete Lake, not this route) — left as-is per the no-guessing rule.
+
+**Clean (9):** The Castle Southeast Face; Cathedral Peak/Pasayten Southeast Buttress (its FA is
+already honestly stored as "First ascent party unrecorded; route established July 1973," so
+nothing to flag); Cathedral Rock Northeast Buttress, Northeast Ridge (2003 Variation), and
+Southeast Face Chimney; Chair-Bryant Traverse (its own stored text already flags itself as
+little-documented, which matches how little independent material exists on this route); Chair
+Peak East Face, North Face, and Northwest Ridge.
+
+**Flagged for human review (1):**
+- Cathedral Peak/Pasayten Last Rites: `fa` stores "Scott Bennett and Blake Herrington, August
+  2011." The route itself (300m, 5.11+, south face, finishing up the Southeast Buttress's last
+  pitch) is well corroborated — a 2012 American Alpine Journal report and Blake Herrington's own
+  trip blog both place it on an August 2011 Pasayten trip. But Scott Bennett's own well-documented
+  August 2011 trip with Herrington was in British Columbia's Waddington Range (with Graham
+  Zimmerman and Forest Woodward) — a different country, the same month. No source found names
+  Bennett on the Pasayten trip, and the actual second climber on Last Rites could not be confirmed
+  from available sources, so the name is left as-is rather than guessing a replacement.
+
+0 confirmed errors fixed, 1 newly flagged for human review, 9 clean.
+Next batch will continue id-ascending from `wa_chair_peak_northwest_ridge` (pass 9).
+
+## Batch 563 — 2026-11-19 (pass 9)
+
+Routes: Chair Peak (South Ridge, Southeast Face, West Ridge), Chalangin Peak (Little Giant Pass –
+Luahna Col Route), Chelan Butte (Chelan Butte Trail), and Chianti Spire (East Face, Lichen
+Bouquet, North Face) — 8 routes across 5 peaks.
+
+Verified against independent sources and found correct/plausible: Chair Peak West Ridge's hedged
+FA phrasing ("Martin Volken and party, reported July 25, 2007") matches Volken's own Cascade
+Climbers trip report calling it a "new route" on that date; Chianti Spire North Face's 1952
+Hieb/Maki FA is corroborated by an American Alpine Journal account of the party rappelling to the
+Chianti-Burgundy notch and finding the north face the only route (year carries its own "?" in
+secondary sources — an inherent gap in the historical record, not something this pass can
+resolve); Chelan Butte's stored 3,812 ft elevation matches TopoZone/MyTopo exactly (other sources
+range up to 3,835 ft, ordinary survey/datum variance).
+
+**Fixed (1):** Chianti Spire East Face carried three different numbers for one summit inside a
+single row — `high_point_ft` 8459, its own "Chianti Spire Summit" waypoint `elev` 8459, and that
+same waypoint's `elevFt` 8420 — while its two siblings on the same peak (Lichen Bouquet, North
+Face) and the `areas` row for Chianti Spire itself all agree on 8400 ft, which also falls inside
+the 8,380-8,400 ft range external sources (SummitPost, trip reports) give. Aligned East Face's
+figures to 8400 to match (`audits/sql/2026-11-19-batch-563.sql`).
+
+**Clean (5):** Chair Peak South Ridge and Southeast Face (bare rows, nothing to check); Chalangin
+Peak Little Giant Pass – Luahna Col (elevation matches the peak record; one access note flagged
+below); Chelan Butte Trail; Chianti Spire Lichen Bouquet and North Face's own facts otherwise
+check out.
+
+**Flagged for human review (2):**
+- Chianti Spire East Face: `fa` credits "Mark Bebie, Jim Nelson - 1986," but Mountain Project and
+  OpenBeta both credit Jim Nelson's partner as Carl Dietrich, not Bebie, for the same 1986 route.
+  Two sources disagree on the second climber's name and neither could be weighted as more
+  authoritative, so left as-is rather than picking one.
+- Chalangin Peak Little Giant Pass – Luahna Col: the stored access text cites a "Little Giant Fire
+  closure (order 06-17-07-2026-40)... through 31 October 2026" as a live closure reason. That end
+  date has already passed (today is 2026-11-19), web search turned up a different order number for
+  what looks like the same closure plus a superseding order dated 2026-10-14, and the fire is now
+  at 100% containment — but fs.usda.gov is unreachable from this sandbox, so the current official
+  wording couldn't be confirmed. The practical access conclusion doesn't change (the separate
+  storm-damage order keeps the road closed through 31 Dec 2027 regardless), so this is a
+  staleness/citation risk rather than a wrong bottom line.
+
+Could not verify Chianti Spire Lichen Bouquet's FA credit (Kearney/Culberson/Kelley, Sept 8 1989)
+against any source — every search variant tried returned only Chianti-wine results. Left alone
+per the no-guessing rule; nothing to flag since nothing could be checked either way.
+
+1 confirmed error fixed, 2 newly flagged for human review, 5 clean.
+Next batch will continue id-ascending from `wa_chianti_spire_north_face` (pass 9).
+
+## Batch 564 — 2026-11-19 (pass 9)
+
+Routes: Chimney Peak (The Chimney), and Chimney Rock (East Face Direct, North Ridge, Northeast
+Ridge, Northwest Ridge, Southeast Ridge, Southeast Shoulder, West Face) — 8 routes across 2 peaks.
+
+Verified against independent sources and found correct: The Chimney's FA ("Mike Banner and Vern
+Johnson, 1970," class 5.3) and Chimney Peak's own 1941 first-summit-ascent date both match
+Wikipedia's Chimney Peak (Olympic Mountains) article; its ~13.9 mi approach to Enchanted Valley
+sits inside the range independent sources give (NPS 13 mi, other guides 15 mi) — not a
+contradiction. East Face Direct's `gain_ft` (4,900) matches The Mountaineers' club page (4,900 ft,
+16 mi RT) almost exactly; its `high_point_ft` (7,727) is close to Lemke Climbs' 7,731 ft, ordinary
+survey variance. No confirmed errors with a clean, sourced fix this batch.
+
+**Clean (3):** The Chimney (one soft, unconfirmable note below); North Ridge (5.7) and Northwest
+Ridge (no grade stored) carry no claims beyond a grade and could not be corroborated or
+contradicted by any source found — left alone per the rule against flagging what can't be checked.
+
+**Flagged for human review (4):**
+- The Chimney's bear-canister rental location names "South Shore Lake Quinault Ranger Station,"
+  but a secondary (non-NPS) source names a different station ("Quinault Rain Forest Ranger
+  Station on North Shore Road") for the same rental. NPS's own page is unreachable from this
+  sandbox to confirm either name, so this is a staleness/citation risk rather than a resolved
+  error.
+- East Face Direct's stored pitch count (9) is contradicted by Mountain Project, which lists this
+  exact route as 7 pitches, but corroborated by a Lemke Climbs trip report describing 9 pitches.
+  Two independent sources disagree and neither could be weighted as more authoritative.
+- Three of Chimney Rock's bare rows — Northeast Ridge (Class 2), Southeast Ridge (Class 2),
+  Southeast Shoulder (Class 3) — plus the row filed as West Face (next item) carry non-technical
+  scrambling grades, while the `areas` row for Chimney Rock states in its own blurb "No walk-up
+  exists — every route to the summit involves roped 5th-class rock." That's an internal
+  contradiction between the area's own description and four of its own routes, worth a human look
+  at whether these routes actually reach the 7,727 ft main summit or stop at a lesser point.
+- Most notably: the row stored as `wa_chimney_rock_west_face` is internally named "South Peak via
+  East Gully," and every content field (`overview`, `beta`, `aspect`="E", `face`="South Peak
+  (7,440 ft) summit block") describes an east-aspect Class 4 gully/ledge route to the subsidiary
+  South Peak — not a west-aspect route to the main 7,727 ft summit. No source (Mountain Project,
+  SummitPost, Lemke Climbs) confirms a "West Face" route exists on this peak at all. This looks
+  like the same id/content conflation this audit has flagged before (batch 4's Cascade Peak East
+  Ridge, Boston Peak Southwest Face) and needs a human rename or split decision, not a
+  field-level SQL patch.
+
+0 confirmed errors fixed, 4 newly flagged for human review, 3 clean.
+Next batch will continue id-ascending from `wa_chimney_rock_west_face` (pass 9).
+
+## Batch 565 — 2026-11-19 (pass 9)
+
+Chiwawa Mountain (Southwest Route), North Early Winters Spire (Chockstone Route), Clark Mountain
+(id `wa_clark_mountain_west_ridge`), Unicorn Peak (Classic Route), and four Colchuck Balanced Rock
+rows (East Route, South Route, The Foot of Faith West Face P3 variation, West Face) — 8 routes
+across 5 peaks, continuing id-ascending from `wa_chimney_rock_west_face` (skipping
+`wa_clean_break`, on `wa_juno_tower`, a crag not a peak — out of scope).
+
+Verified against independent sources and found correct: Chiwawa Mountain's elevation (8,459 ft)
+and prominence (1,219 ft) match Wikipedia-derived figures exactly (ListsOfJohn's LiDAR figures of
+8,458 ft / 1,276 ft are ordinary survey variance); its FA ("Lorenz A. Nelson and a Mountaineers
+party, 1921") matches what Wikipedia, SummitPost and Armchair Mountaineer all give, though every
+one of those sources hedges it as unconfirmed rather than certain — an inherent historical-record
+gap, not a DB error. Chockstone Route's FA ("Wesley Grande, Pete Schoening, and Dick Widrig, May
+28, 1950") is confirmed by Mountain Project's own Chockstone Route page crediting the same trio and
+year; the row's own hedge ("historically also referenced as the Southwest Face Route") already
+anticipates SummitPost's inconsistent route-naming for this same 1950 ascent, so no fix needed.
+Unicorn Peak's elevation (6,971 ft) and prominence (2,091 ft) both match Wikipedia exactly (one
+outlier source, SummitPost's 2,120 ft prominence, does not override it). Colchuck Balanced Rock
+West Face: FA ("Tom Boley, Jack Lewis (1980)") matches Mountain Project exactly; the area blurb's
+first-winter-ascent credit ("Nathan Farr and Blake Herrington, late January 2012") matches an AAC
+Publications report of the same two climbers and month/year; the peak's overall FA ("Gene Prater
+and Thomas Quin, 1958") matches Wikipedia.
+
+**Clean (7):** Chiwawa Mountain Southwest Route, Chockstone Route, Unicorn Peak Classic Route,
+Colchuck Balanced Rock West Face (all verified above); Colchuck Balanced Rock East Route and South
+Route (stub rows carrying only a grade, no claims to check); The Foot of Faith West Face P3
+variation (a guidebook-style pitch description with no externally-checkable facts beyond the climb
+itself).
+
+**Flagged for human review (1):**
+- The row stored as `wa_clark_mountain_west_ridge` is named "Walrus Glacier" in its own `name`
+  field, has `face` = "Walrus Glacier (east side)" and `aspect` = "E", and every content field
+  (overview/beta/descent) describes the standard glacier route to Clark Mountain via Boulder Creek
+  Trail and Boulder Pass — not a west ridge. No source (Mountain Project, SummitPost, Wenatchee
+  Outdoors, The Mountaineers, Cascade Climbers trip reports) names a "West Ridge" route on Clark
+  Mountain at all; the mountain's documented approaches are Walrus Glacier, Richardson Glacier, a
+  Southeast Route, a non-technical South Ridge/basin scramble, and a Thunder Creek approach — none
+  called West Ridge. This is the same id/content conflation this audit has flagged before (Chimney
+  Rock West Face/"South Peak via East Gully," Cascade Peak East Ridge, Boston Peak Southwest Face)
+  and needs a human rename or split decision, not a field-level SQL patch — the id likely dates
+  from before the row's content was filled in with the Walrus Glacier description.
+
+0 confirmed errors fixed, 1 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_colchuck_balanced_rock_west_face` (pass 9).
+
+## Batch 566 — 2026-11-19 (pass 9)
+
+Routes: Colchuck Balanced Rock (West Face P3 "1984 Variation"), and Colchuck Peak (Colchuck
+Glacier, Holsten-Hilden, North Buttress Couloir, Northeast Couloir, Northeast Gully, South Face,
+South Route, West Ridge) — 9 routes across 2 peaks.
+
+Verified against independent sources and found correct: Colchuck Glacier's FA ("Elvin and Norma
+Johnson, William and Kathy Long, August 1948") matches SummitPost and Mountain Project exactly
+(same four climbers, same month); its `high_point_ft` (8,705) and `length_m` (945, matching
+Mountain Project's 3,100 ft) both check out. North Buttress Couloir's FA ("Ray Lilleby and Jim
+Wickwire, July 1962") matches SummitPost and Mountain Project exactly (July 15, 1962); its
+`high_point_ft` (8,705) agrees with Colchuck Glacier's. Colchuck Peak's 8,705 ft elevation matches
+Wikipedia, Mountain Project and SummitPost exactly across all four routes on file that store it.
+Holsten-Hilden's documented grade conflict (Mountain Project's current Grade III/WI3 vs. the 2011
+AAC first-ascent account's IV M6 AI3+) is already correctly captured in the row's own
+`corrections` field — re-confirmed, no change needed; its `length_m` (488, matching Mountain
+Project's 1,600 ft) checks out. Colchuck Balanced Rock West Face P3 "1984 Variation"'s coordinates
+(47.49184, -120.81797) sit within ~40m of the peak's own published location — plausible.
+
+No confirmed errors with a clean, sourced fix this batch.
+
+**Clean (6):** West Face P3 "1984 Variation", Colchuck Glacier, Holsten-Hilden, North Buttress
+Couloir (all verified above); Northeast Gully (fully bare row, no claims to check); South Route
+(bare row, grade only).
+
+**Flagged for human review (3):**
+- Northeast Couloir: `fa` ("Skip Edmunds, Clark Gerhardt, Paula Kregel, and Greg Markov, January
+  1975") could not be found in any source searched — Mountain Project's and SummitPost's own pages
+  for this exact route were unreachable from this sandbox (DNS blocked) to check directly, and no
+  secondary source names this party. Its stored `season` (Jun-Sep) also doesn't obviously match
+  either account already hedged in its own `best_season` text (late May-early June once bridged,
+  vs. a winter/early-spring high-pressure window) — a possible internal mismatch, but the exact
+  source page needed to confirm it one way or the other couldn't be reached this run, so this is
+  left as a flag rather than a guess.
+- South Face: `fa` ("Ed Cooper and Ron Niccoli on August 7, 1958") could not be confirmed or
+  contradicted by any source found.
+- West Ridge: `fa` ("Rick La Belle, Glen Sterr, and Pat Carney on July 18, 1971") could not be
+  confirmed or contradicted by any source found.
+
+All three are left as-is per the audit's rule against flagging or fixing what can't be verified
+either way.
+
+0 confirmed errors fixed, 3 newly flagged for human review, 6 clean.
+Next batch will continue id-ascending from `wa_colchuck_peak_west_ridge` (pass 9).
+
+---
+
+## 2026-11-23 — Pass 9, Batch 567
+
+Seven routes across 5 peaks, continuing id-ascending from `wa_colchuck_peak_west_ridge`: Colfax
+Peak (Cosley-Houston Couloir, Kimchi Suicide Volcano, Polish Route), Colonial Peak (West Ridge /
+Colonial Glacier), Cutthroat Peak (Complete South Buttress), Concord Tower (North Face), Copper
+Peak (South Route).
+
+Verified against independent sources and found correct: Colfax Peak's `high_point_ft` (9,440)
+matches a 2024 ground survey (9,439.9 ft ±0.1, Country High Points) almost to the foot, and is
+consistent across all three routes on the face. Kimchi Suicide Volcano's FA (Colin Haley and Sarah
+Hart, April 2015) and length (300 m / ~1,000 ft) match Haley's own write-up and the AAC's 2016
+publication (April 9, 2015; "M5 R AI4+, 1,000′") exactly. Polish Route's length (305 m / ~1,000
+ft) matches the same AAC account's figure for that route. Colonial Peak's FA (William Degenhardt
+and Herbert Strandberg, July 31, 1931) and elevation (7,771 ft) both match Wikipedia, PeakVisor and
+Peakbagger exactly, and its standard route is confirmed to be the West Ridge, a class 3 glacier/
+scramble, matching this row's own discipline and grade. Complete South Buttress's length (366 m /
+1,200 ft) and pitch count (22) match Mountain Project's dedicated page for this named route
+(1,200 ft / 364 m, 22 pitches) almost exactly; Cutthroat Peak's own elevation (8,066 ft) is close
+to the ~8,050 ft cited for its south (higher) summit, within normal survey variance. Concord
+Tower North Face's FA (Fred Beckey and John Parrott, June 12, 1956) and shape (5.7, 3 pitches,
+91 m / 300 ft) match Mountain Project's route page exactly. Copper Peak's elevation (8,965 ft) and
+FA (Franklin Bennet, Edgar Courtwright, Toivo Hagman, August 1937) both match Wikipedia exactly,
+and its grade (Class 4) is consistent with WTA's "Class 4-5" rating for the Southeast Glacier
+route.
+
+No confirmed errors with a clean, sourced fix this batch.
+
+**Clean (5):** Kimchi Suicide Volcano, Polish Route, Complete South Buttress, Concord Tower North
+Face, Copper Peak South Route (all verified above).
+
+**Flagged for human review (3):**
+- Cosley-Houston Couloir: stored `length_m` (305, ~1,001 ft) doesn't match either secondary
+  source found — Mountain Project's dedicated route page gives 800 ft (242 m, same 4 pitches as
+  our row), while SummitPost's area-listing figure is ~600 ft. The two secondary sources conflict
+  with each other and neither matches our stored value, so this is left as a flag rather than a
+  guess at which (if either) is right.
+- West Ridge / Colonial Glacier (Colonial Peak): the row's own `descent_text` describes
+  downclimbing "the east ridge back to the head of the Northeast Gully" — but an AAC publication
+  confirms Northeast Gully + East Ridge is a *separate*, distinctly-named route on this same peak
+  (a 1969 account), and neither term appears anywhere in this route's own ascent `waypoints`
+  (which only ever name the West Ridge and the Colonial-Snowfield col). Looks like a copy-paste
+  mixup from the other route rather than this route's real descent — the row's own `corrections`
+  field already hints at an id/content conflation here, re-confirming rather than resolving it.
+  Couldn't find the actual West Ridge descent detail in the sources reachable this run
+  (SummitPost's dedicated West Ridge page mentions "at least two descents off the summit" but its
+  full text wasn't in reach), so flagging rather than fabricating replacement text.
+- Copper Peak South Route: the row's `corrections` field argues the peak/route identity was
+  ambiguous between this North Cascades Copper Peak (SE Glacier, glaciated, reached via Holden
+  Village) and a same-named Olympics peak, and says it was resolved toward a Class 2-3 grade
+  matching the Olympics peak — but the row's own stored `grade` is "Class 4", not Class 2-3, and
+  every other field (coordinates, Holden Village/Railroad Creek approach, 8,965 ft elevation) is
+  confirmed to be the North Cascades peak. The note appears stale from an earlier pass and no
+  longer matches the row it's attached to; flagging for a human to clear it rather than editing a
+  free-text internal note on inference alone.
+
+0 confirmed errors fixed, 3 newly flagged for human review, 5 clean.
+Next batch will continue id-ascending from `wa_copper_peak_south_route` (pass 9).
+
+## 2026-11-23 — Pass 9, Batch 568
+
+Eight routes across 4 peaks, continuing id-ascending from `wa_copper_peak_south_route`: Corteo
+Peak (Southwest Ridge), Crater Mountain (Appassionata Smothered In Smoke, Standard Route), Crooked
+Thumb Peak (East Face, South Route), Cutthroat Peak (Cauthorn-Wilson Couloir, East Face — stored
+as `wa_cutthroat_peak_northeast_face`, South Buttress).
+
+Verified against independent sources and found correct: Corteo Peak's `high_point_ft` (8,107) and
+FA (John Lehmann and Hermann Ulrichs, July 1935) match Wikipedia and ListsOfJohn's LiDAR figure
+exactly. Crater Mountain Standard Route's `high_point_ft` (8,132) matches current Wikipedia
+(NAVD88); an older SummitPost figure of 8,128 ft is a minor non-contradicting variant, not worth
+flagging. Cauthorn-Wilson Couloir's length (244 m / 800 ft), pitch count (7), and FA party (Dan
+Cauthorn and Tim Wilson) match Mountain Project's dedicated route page almost exactly. Cutthroat
+Peak East Face's grade/shape (III 5.10, 6 pitches) and FA (Dale Bard, Yvon Chouinard, John
+Cunningham, 1976) match an AAC Publications editor's note describing this exact route exactly.
+South Buttress's length (259 m / 850 ft) and pitch count (12) match Mountain Project's South
+Buttress page almost exactly. Crooked Thumb Peak's elevation (8,129 ft) is confirmed on both
+routes against Wikipedia and Peakbagger.
+
+No confirmed errors with a clean, sourced fix this batch.
+
+**Clean (4):** Corteo Peak Southwest Ridge, Crater Mountain Standard Route, Cutthroat Peak East
+Face (plus, on their checked sub-fields, Cauthorn-Wilson Couloir and South Buttress).
+
+**Flagged for human review (4):**
+- Appassionata Smothered In Smoke (Crater Mountain): a brand-new 2025 micro-route (5.1 R, 1
+  pitch, 12 m, FA Leland Windham) isn't yet documented on Mountain Project, AAC, or anywhere else
+  reachable this run — too new to confirm or contradict.
+- Crooked Thumb Peak East Face and South Route: both routes' FA parties (Jackson/Jensen/Marts/
+  Schmechel and Ardussi/Magnusson/Mech/Swanson respectively, both "Mountaineers, July 31, 1963")
+  could not be confirmed by any source found — Wikipedia instead credits the peak's overall FA to
+  Fred and Helmy Beckey in 1940, which doesn't necessarily contradict a later named-route FA but
+  gives no primary source tying the 1963 party to either specific route. South Route's own
+  `corrections` field already flagged sparse sourcing from a prior pass; this re-confirms rather
+  than resolves it.
+- Cauthorn-Wilson Couloir's FA date ("April 1984"): the FA party is confirmed but no source found
+  gives a specific month, so the date itself is left unconfirmed rather than guessed.
+- South Buttress's `high_point_ft` (8,050) conflicts with the other two Cutthroat Peak routes in
+  this same batch (Cauthorn-Wilson Couloir, East Face), which both store 8,066 — and the sources
+  actively disagree with each other, not just with us: 8,050 ft is the older USGS "Washington
+  Pass" quad figure (also used by the Mountaineers' route page and an AAC note), while 8,066 ft is
+  a newer LiDAR-based figure (current Wikipedia, PeakVisor, ListsOfJohn's LiDAR column). Flagging
+  for a human to pick one canonical elevation across all of this peak's routes rather than
+  guessing between two sourced figures.
+
+0 confirmed errors fixed, 4 newly flagged for human review, 4 clean.
+Next batch will continue id-ascending from `wa_cutthroat_south_buttress` (pass 9).
+
+## 2026-11-23 — Pass 9, Batch 569
+
+Eight routes across 6 peaks, continuing id-ascending from `wa_cutthroat_south_buttress`: Cutthroat
+Peak (The Swarm, West Ridge), Dark Peak (Dark Glacier Route), Liberty Bell (Dark Side of Liberty),
+Davis Peak NC (Northeast Face Couloir, North Face / Burdo-Cairns), Dragontail Peak (Der Dihedral),
+Sloan Peak (Diamond In The Rough).
+
+Verified against independent sources and found correct: The Swarm's FA (Justin Willis and Alex
+Perz, July 2023) and shape (5.11c, 850 ft / 258 m, 8 pitches) match the AAC Publications
+first-ascent account and Mountain Project's dedicated route page exactly (our stored 259 m vs.
+258 m is rounding). Dark Peak's `high_point_ft` (8,507) sits inside a tight 8,501-8,520 ft range
+from TopoZone, a LiDAR listing and WTA — normal survey variance. Dark Side of Liberty's FA (Mikey
+Schaefer and Shanjean Lee, August 2019), grade (IV 5.13+) and length (1,100 ft) match Lee's own
+AAJ write-up exactly; a secondary blog giving 11 pitches / 350 m / 5.13d doesn't override the
+primary AAJ account our fields already match. Der Dihedral's existence and grade (5.9+) on
+Dragontail Peak are confirmed via a Mountain Project listing. Diamond In The Rough's FA (Rad
+Roberts and Brandon Workman, September 11, 2011), length (1,100 ft / 335 m) and pitch count (9)
+match the climbers' own CascadeClimbers first-ascent trip report exactly; that report's own
+on-the-day grade of 5.10 differs from our stored 5.11-, but 5.11- is the current Mountain Project
+consensus grade (confirmed via search), and the row's own `corrections` field already discloses
+this FA-vs-current-grade gap — not re-flagged. Sloan Peak (7,835 ft), Liberty Bell Mountain
+(7,720 ft) and Dragontail Peak (8,840 ft) elevations all check out exactly against
+Wikipedia/Mountain Project/SummitPost.
+
+North Face (Burdo-Cairns) on Davis Peak NC is a thin row (FA party named, no date, no independent
+source found either way) — nothing contradicted, left alone.
+
+No confirmed errors with a clean, sourced fix this batch.
+
+**Clean (7):** The Swarm, West Ridge, Dark Glacier Route, Dark Side of Liberty, North Face
+(Burdo-Cairns), Der Dihedral, Diamond In The Rough.
+
+**Flagged for human review (1):**
+- Northeast Face Couloir's stored first-winter-ascent date ("March 13, 2005", Stuart Taylor and
+  Ade Miller) matches the American Alpine Club's published annual summary, but conflicts by one
+  day with the climbers' own primary account — Ade Miller's personal trip page and his own
+  March 14, 2005 CascadeClimbers trip report both date the climb to March 12, 2005. Two source
+  types actively disagree (AAC editorial summary vs. the climbers' own first-person account);
+  flagging for a human to pick one rather than guessing. (Separately, SummitPost gives the
+  original 1976 Kloke-Simon FA a year of 1972, but that's a single weaker source against three
+  that agree on 1976 — our stored 1976 FA year is not disturbed by it, so not counted as a
+  separate flag.)
+
+Also worth noting: the AAC's own first-ascent account for The Swarm (checked this batch) states
+Cutthroat Peak's elevation as 8,050 ft, adding another citation to the existing 8,050-vs-8,066
+Cutthroat Peak elevation conflict already flagged in batch 568 (South Buttress vs.
+Cauthorn-Wilson Couloir / East Face) — not re-counted as a new flag here, just supporting evidence
+for that open item.
+
+0 confirmed errors fixed, 1 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_diamond_in_the_rough` (pass 9).
+
+## Batch 570 (pass 9) — 2026-11-23
+
+Checked 10 routes across 7 peaks, continuing id-ascending from `wa_diamond_in_the_rough`: Bear
+Mountain (Direct North Buttress), Dorado Needle (Direct Southwest Buttress, East Ridge/
+Inspiration Glacier), Pernod Spire (Direct West Face), South Early Winters Spire (Dolphin
+Chimney), Dome Peak (Dome Glacier, Indian Summer), Dot Mountain (Standard Scramble), Dragontail
+Peak (A Kidney for a Friend, Backbone Ridge).
+
+Direct North Buttress's FA (Kearney/Knight 1980, FFA Burdo/Merrand 1985), Direct Southwest
+Buttress's FA (Preiss/Bunker 2006), East Ridge/Inspiration Glacier's FA (Firey/Hoesli/Knudson/
+Renz 1971, including its own "attribution uncertain" caveat), Direct West Face's FA (Bentley/
+Peritore July 2006), Dome Glacier's FA (Freed/Larson 1936), A Kidney for a Friend's length/pitch
+count, and Backbone Ridge's FA plus its Fin Direct variation (Cruver/Lewis 1975) all matched
+their best available sources (mostly Mountain Project route pages, AAJ/trip-report primary
+accounts, SummitPost, Wikipedia) exactly. Peak elevations for Bear Mountain, Dorado Needle,
+South Early Winters Spire, Dome Peak and Dragontail Peak all checked out against Wikipedia/
+WTA/SummitPost/Mountaineers.org. Dot Mountain's 8,224 ft sits inside the spread the row's own
+`data_quality.gaps` already discloses — not re-flagged. Dolphin Chimney's 1967 Beckey/Madsen FA
+and the route's existence/grade (5.9+ R) were checked against its own Mountain Project page;
+the FA itself has no source either way, left unconfirmed per the no-guessing rule.
+
+**1 confirmed error, fixed:** Indian Summer (Dome Peak) stored `pitches` as 7; the only source
+found — the first-ascent party's own 2011 Cascade Climbers trip report — states "III, 5.10, 8
+pitches, ~1000ft" plainly, with no counter-source. Corrected to 8 in
+`audits/sql/2026-11-23-batch-570.sql`.
+
+**Clean (9):** Direct North Buttress, Direct Southwest Buttress, Direct West Face, Dolphin
+Chimney, Dome Glacier, East Ridge/Inspiration Glacier, Standard Scramble (Dot Mountain), A
+Kidney for a Friend, Backbone Ridge.
+
+1 confirmed error fixed, 0 newly flagged for human review, 9 clean.
+Next batch will continue id-ascending from `wa_dragontail_peak_backbone_ridge` (pass 9).
+
+## Batch 571 (pass 9) — 2026-11-24
+
+Checked 10 routes, all on Dragontail Peak, continuing id-ascending from
+`wa_dragontail_peak_backbone_ridge`: Boving Route, Colchuck Col Buttress, Complete Northeast
+Buttress, Dragon's Jaw, Dragonfruit, Dragons of Eden, East Ridge via Aasgard Pass, New Dark
+Ages, Northwest Face, Gerber-Sink.
+
+Dragon's Jaw's grade (5.11-), length (700ft/212m vs. stored 213m) and pitch count (6) all match
+its Mountain Project route page exactly. Dragons of Eden's length (2,250ft/686m, exact match)
+and pitch count (7, exact match) also match its Mountain Project page exactly. East Ridge via
+Aasgard Pass's stated Aasgard Pass elevation (7,841 ft) and Colchuck Lake elevation (5,570 ft)
+both check out exactly against Wikipedia/WTA, and its Enchantment Permit Area summary (quota
+permit May 15-Oct 31 via Recreation.gov lottery, free self-issued day-use permit otherwise)
+matches the Forest Service's and Recreation.gov's current rules. New Dark Ages' length
+(650ft/197m vs. stored 198m) and pitch count (5) match Mountain Project exactly. Gerber-Sink's
+length (2,000ft/606m vs. stored 610m) and pitch count (10) match Mountain Project exactly; its
+FA field already discloses that the exact Gerber/Sink given names and year aren't recorded,
+which is honest rather than wrong. Dragonfruit's grade (5.11) matches Mountain Project (5.11
+6c+); no source gives a pitch count either way, left unconfirmed. Colchuck Col Buttress has no
+findable source at all (grade, pitches, or the stored Barnett/Hansen 1974 FA) — thin row, left
+unconfirmed per the no-guessing rule, not flagged.
+
+No confirmed errors with a clean, sourced fix this batch — three genuine source conflicts
+flagged instead of guessed at:
+
+**Flagged for human review (3):**
+- **Boving Route** — stored `pitches` is 5. A Climbing.com retrospective confirms the FA (Paul
+  Boving, FFA with Matt Christensen, 1977, matching the stored FA) and the 5.10c grade (stored
+  "5.10" is a harmless truncation), but Joe Puryear's own published climbing résumé lists a
+  "Boving Route, Dragontail Peak" ascent (August 1998) as "IV 5.10c, 14 pitches" — a real
+  mismatch against the stored 5 pitches, not a different route (same peak, same name, same
+  grade). Could be a shorter named variation vs. the full buttress combination; left for a human
+  to resolve rather than picking one source.
+- **Complete Northeast Buttress** — stored `length_m` is 610 (2,000 ft) with `pitches` 1. The
+  5.8 R grade checks out exactly against Mountain Project, but 2,000 ft of climbing in one pitch
+  is physically implausible with a standard rope, and every comparably-long Dragontail buttress
+  route in this same batch and recent ones (Backbone Ridge 12p, Serpentine Arete 13p) runs
+  10+ pitches — no source gives this route's own pitch count to confirm or correct it, so
+  flagging the implausibility rather than guessing a replacement number.
+- **Northwest Face** — stored FA is "Fred Beckey and Dan Davis on June 28, 1962," grade 5.9,
+  213m/3 pitches. Beckey's own first-ascent account (AAJ 1963, read directly from the scanned
+  journal page) describes two separate Davis/Beckey routes put up on Dragontail "early this
+  summer" 1962: a **north face** (mostly 4th class, to the "north summit... which may never have
+  been reached before") and a **west face** ("an estimated 1700 feet high," mostly 4th class with
+  two 5th-class pitches on "friction holds with poor protection" — i.e. low 5th class, not 5.9).
+  Neither matches a route named "Northwest Face," neither matches the stored 700ft length, and
+  the specific date "June 28" isn't in the primary source at all (which only says "early this
+  summer"). Mountain Project's own "Northwest Face" route page independently gives 898ft/272m,
+  6 pitches — also contradicting the stored 213m/3 pitches. Three numbers disagree at once;
+  flagging rather than picking a side.
+
+**Clean (7):** Colchuck Col Buttress, Dragon's Jaw, Dragonfruit, Dragons of Eden, East Ridge via
+Aasgard Pass, New Dark Ages, Gerber-Sink.
+
+0 confirmed errors fixed, 3 newly flagged for human review, 7 clean.
+Next batch will continue id-ascending from `wa_dragontail_peak_r2` (pass 9).
+
+## Batch 572 (pass 9) — 2026-11-24
+
+Checked 10 routes, continuing id-ascending from `wa_dragontail_peak_r2`: Pandora's Box (W
+Couloir), Triple Couloirs and Serpentine Arête on Dragontail Peak, East Face (Witches Tower),
+Standard Scramble (Eagle Rock), Southwest Ridge and Standup Creek Route (Earl Peak), East Face
+(Middle Peak / Middle Gunsight), East Face (Chimney Rock), and Northeast Buttress (East McMillan
+Spire).
+
+Triple Couloirs' WI3/Grade III rating, 2,500ft/762m length and 20 pitches, and its Joiner/Nelson/
+Seman May 1974 FA, all matched Mountaineers.org and American Alpine Institute's route profile.
+Serpentine Arête's 5.8 grade, 2000ft/606m length (vs. stored 610m — trivial rounding) and
+Hargis/Ossiander 1973 FA (dated July 1, 1973 in Beckey's guide per a Mountain Project comment)
+matched exactly; its pitch count (14, matching Mountaineers.org and SummitPost) is stored
+correctly against Mountain Project's own contradicting 13 — two sources beat one, not re-flagged.
+Witches Tower's East Face elevation (8,566ft) matched Wikipedia exactly (SummitPost's conflicting
+8,520ft is the minority source). Middle Peak/Middle Gunsight's East Face matched Mountain Project
+exactly on every field: 5.10d, 600ft/182m (vs. stored 183m — trivial), 7 pitches, Wertkin/Putelis
+2006 FA. Chimney Rock's East Face matched Wikipedia and Mountain Project exactly: Farr/Winder/
+Byington 1930 FA, 7,727ft summit, 3 pitches. East McMillan Spire's Northeast Buttress ("Come Over
+to the Dark Side") matched AAJ/Alpinist exactly: 5.10-, 25 pitches, Kearney/Johnson 2008 FA; its
+7,992ft high point matches the cited map elevation exactly (LiDAR gives 7,990ft, a trivial 2ft
+difference). Earl Peak's two routes share its 7,036ft summit, confirmed exactly by SummitPost and
+WTA; the Southwest Ridge's 3,600ft gain matches WTA's own figure exactly, and the Standup Creek
+Route's claim that the 2025 Labor Mountain Fire closure of Trail #1369 has been lifted checks out
+— the Forest Service's own closure order had a Dec 31, 2025 end date, and the separate 2026 Three
+Queens Fire closure does not cover this trail. Eagle Rock's 5,614ft summit sits inside the
+5,610–5,615ft spread multiple sources themselves disagree on — not a real discrepancy.
+
+Pandora's Box (W Couloir) has no findable source giving its length or pitch count either way —
+thin row, left unconfirmed per the no-guessing rule, not flagged.
+
+**Clean (9):** Triple Couloirs, Serpentine Arête, East Face (Witches Tower), Standard Scramble
+(Eagle Rock), Southwest Ridge (Earl Peak), Standup Creek Route (Earl Peak), East Face (Middle
+Peak), East Face (Chimney Rock), Northeast Buttress (East McMillan Spire).
+
+0 confirmed errors fixed, 0 newly flagged for human review, 9 clean, 1 left unconfirmed (no
+source).
+Next batch will continue id-ascending from `wa_east_mcmillan_spire_northeast_buttress` (pass 9).
+
+## Batch 573 (pass 9) — 2026-11-24
+
+Checked 10 routes, continuing id-ascending from `wa_east_mcmillan_spire_northeast_buttress`:
+West Ridge/Southwest Face (East McMillan Spire), East Ridge on Snowking Mountain, Silver Star
+Mountain, Inspiration Peak, Pinnacle Peak, and Ingalls Peak, East Slope (Primus Peak), and three
+East Twin Needle routes — North Buttress ("Thread of Gneiss"), South Route, Thread of Ice.
+
+Snowking's East Ridge matched Mountain Project exactly: Class 3/Easy Snow, Grade II, 1,800ft/
+545m (vs. stored 549m — trivial rounding), Ulrichs/Heath 1938 FA; approach (Cascade River Rd/
+FR-1570) and descent (Kindy Ridge/Cyclone Lake) both corroborated by Mountaineers.org. Pinnacle
+Peak's East Ridge matched Mountain Project exactly: 5.5, 3 pitches, Trad/Alpine; stored 91m is
+plausible for 3 short pitches and uncontradicted. Ingalls Peak's East Ridge matched Mountain
+Project almost exactly: 5.7, 6 pitches, Grade II, 900ft/273m (vs. stored 274m — trivial); the
+South-Ridge-rappel descent (not down the East Ridge itself) is corroborated by multiple sources.
+One source spells the FA's second climber "Barry Prayer" against our stored "Prather" — a single
+conflicting secondary transcription, not enough to override the stored spelling. East Twin
+Needle's North Buttress ("Thread of Gneiss") matched a Cascade Climbers trip report exactly:
+Wehrly/Boyce July 31 2022 FA, 5.9 D+, 9 pitches, ~2,000ft/610m. Its Thread of Ice matched
+stephabegg.com's own trip report and a Cascade Climbers thread title exactly: Abegg/Wallace
+June 27 2009 FA; stored AI3 alongside a "5.7 rock" crux mentioned in the source is not a
+conflict — mixed snow/ice routes commonly carry both an ice grade and a rock-crux grade.
+
+Five flagged, none fixed. East McMillan Spire's West Ridge/Southwest Face: every source tying a
+1940 Fred/Helmy Beckey FA and a "West Ridge" name to a McMillan spire attaches it to **West**
+McMillan Spire (OpenBeta, a Mountaineers trip report), not East; AAC/Alpinist sources on East
+McMillan Spire describe only a 1976 North Face and 1977/1987 North Buttress with different
+climbers. Possible wrong-twin-peak misattribution, but no source explicitly rules out a separate
+1940 Beckey ascent of East McMillan — needs the guidebook (Beckey's Cascade Alpine Guide), not a
+guess. Silver Star Mountain's East Ridge: OpenBeta credits Childs/Goldie Sept 14 2000 and grades
+it 5.8 IV (soloed, noting a continuous roped ascent "could push it to 5.9+ V"); Wikipedia gives
+5.8 Grade III; SummitPost gives Grade II Class 4/5; none confirms the stored "5.9+" outright, and
+a Cascade Climbers forum post claims Childs actually climbed it "in the early 90s," conflicting
+with the 2000 date — three-way source disagreement on both grade and date. Inspiration Peak's
+East Ridge: FA (Beckey/Cooper/Collins 1958) and 5.9 grade are solidly confirmed by Mountain
+Project and SummitPost, but Mountain Project's own listing gives only 800ft/242m over 6 pitches
+against the stored 396m/10 pitches — a real mismatch, not rounding; SummitPost's route
+description references pitch numbers past P9, suggesting MP's entry may cover only a sub-section
+of the full ridge rather than contradicting it outright. Can't resolve which pitch/length count
+is right without the full guidebook breakdown. Primus Peak's "East Slope": no source names a
+route by that exact name — all of Mountaineers.org, SummitPost and Cascade Climbers describe this
+Class 2-3 line via the Borealis Glacier from Lucky Pass as the "East Ridge" or "east side," though
+the approach/descent text otherwise matches closely; looks like a naming variant rather than a
+factual error, but flagged since the name itself isn't corroborated. East Twin Needle's South
+Route has no source naming it specifically; its descent (Eye Col/Crescent Creek Basin, optional
+Himmelhorn-West Twin Needle exit) is directionally consistent with how the peak's other routes
+are described, but with grade/pitches uncorroborated, flagging rather than passing it clean.
+
+**Clean (5):** East Ridge (Snowking Mountain), East Ridge (Pinnacle Peak), East Ridge (Ingalls
+Peak), North Buttress/Thread of Gneiss (East Twin Needle), Thread of Ice (East Twin Needle).
+
+0 confirmed errors fixed, 5 newly flagged for human review, 5 clean.
+Next batch will continue id-ascending from `wa_east_twin_needle_thread_of_ice` (pass 9).
+
+## Batch 574 (pass 9) — 2026-11-24
+
+Checked 8 routes, continuing id-ascending from `wa_east_twin_needle_thread_of_ice`: five routes
+on Eldorado Peak (East Ridge/Inspiration Glacier, Northwest Couloir/Eldorado Glacier, North
+Ridge, Northeast Face, West Arete), Elephant Butte's Standard Route (Stetattle/Sourdough Ridge),
+and two Elephant Head routes (Lower West Face, Variation P1 West Face).
+
+Eldorado Peak's own five routes disagree on the summit's `high_point_ft`: East Ridge stores
+8,868ft while the other four store 8,872ft — the same summit, so these can't both be right.
+No single source settles it either: Wikipedia gives 8,868ft (NGVD29), SummitPost/WTA give
+8,876ft, the federal GNIS record gives 8,861ft, and Mountain Project gives 8,860ft. 8,868ft has
+the stronger/more-cited corroboration of the two stored values, but nothing nails it down enough
+to pick a number and write a fix — flagged for a human to normalize the five routes to one
+figure. The East Ridge's first-ascent names (Blair/Grigg/Wilson/Winder, Aug 1933) match Mountain
+Project exactly (order differs, not an error); the exact day (Aug 27) isn't independently
+confirmable beyond "August 1933." West Arete's FA names (Emerson/Gove) match Mountain Project
+exactly, but a search snippet gives Aug 29, 1969 against our stored Aug 24 — a likely date error,
+but resting on one snippet (mountainproject.com itself wasn't fetchable this run) isn't enough
+corroboration to write a fix per the two-source rule, so flagged rather than corrected. Northwest
+Couloir, North Ridge, and Northeast Face carry no other checkable claim beyond the shared
+high_point_ft and pass clean on everything else.
+
+Elephant Butte's Standard Route matches Wikipedia's 7,380ft summit exactly, and its approach via
+the Sourdough Mountain Trail from Diablo is corroborated by trip reports. But its access/closures
+note claiming the Sourdough Mountain Trail "was closed from the 2023 Sourdough Fire until
+reopening on May 12, 2026" doesn't hold up — NPS releases describe that fire's 2023 closures
+being lifted in phases by September 2023, not a three-year closure, and no NPS source names a
+May 12, 2026 reopening. Looks fabricated or conflated with something else; flagged rather than
+deleted outright, since no source was found either confirming or fully ruling it out.
+
+Elephant Head itself checks out as a real, correctly-placed peak (Chelan Co., near Dome Peak —
+not a mixup with the better-known Wyoming or Icicle Canyon "Elephant Head"s), and an AAC
+Publications entry confirms a west face exists there via a documented Northwest Ridge route. But
+neither "Lower West Face" (5.9, 5 pitches, 122m) nor "Variation P1 West Face" (5.7, 1 pitch, 24m)
+is named or rated by any source found — Mountain Project, SummitPost, and AAJ results for
+"Elephant Head" all point elsewhere. Both routes are bare rows (no FA, season, or approach text)
+with nothing to cross-check them against; flagged as uncorroborated rather than passed clean,
+since unlike most bare rows this peak's one documented route doesn't match either of theirs.
+
+**Clean (3):** Northwest Couloir/Eldorado Glacier, North Ridge, Northeast Face (all Eldorado
+Peak).
+
+0 confirmed errors fixed, 5 newly flagged for human review, 3 clean.
+Next batch will continue id-ascending from `wa_elephant_head_variation_p1_west_face` (pass 9).
+
+## Batch 575 (pass 9) — 2026-11-24
+
+Checked 8 routes, continuing id-ascending from `wa_forbidden_peak_east_ledges`: Energizer Bunny
+(Prusik Peak), Southwest Slope/De Roux Creek (Esmeralda Peaks), Standard Scramble (Fifth of July
+Mountain), Fire on the Mountain (Sloan Peak), Fish & Whistle (Vesper Peak), Southwest Slope/
+Standard Route (Flora Mountain), Flycatcher Buttress (North Early Winters Spire), and East
+Ledges (Forbidden Peak).
+
+Energizer Bunny's 8,008ft high point, FA (Pobst/Abegg, June 2015 — already hedged in the stored
+overview as unconfirmed), coordinates, and Enchantment Permit Area fees all matched Wikipedia/AAC/
+Recreation.gov exactly. Fire on the Mountain's 7,835ft summit and Herrington/Roberts 2009 FA
+matched Wikipedia and Roberts's own trip report exactly. Flycatcher Buttress's FA (Marts/
+McPherson/McPherson 1965, FFA Burdo 1990 onsight free solo) matched OpenBeta exactly; an older
+trip report citing 9 pitches/5.9 A0 instead of the stored 10 pitches/5.10b is a plausible
+era/grading variance, not flagged.
+
+Forbidden Peak's East Ledges 8,815ft elevation matched the Wikipedia/Mountain Project/SummitPost
+consensus (TopoZone's 8,632ft is the lone outlier). But its stored hazard text claims a
+"documented fatality" on this specific route; the one real, NPS-confirmed Forbidden Peak fatality
+(Sept 2013) names only "a commonly-used rappel gully," not East Ledges by name — flagged for a
+human to either find a source naming the route or soften the wording.
+
+Esmeralda Peaks' 6,765ft high point matched Wikipedia, but no source gave an independently-
+checkable summit coordinate precise enough to cross-check the stored lat/lng — flagged.
+
+Fifth of July Mountain's 7,696ft summit and its Little Giant Fire road-closure claim (order
+06-17-07-2026-40) both matched USFS's own conditions page, but the closure's stated end date
+(Oct 31, 2026) has now passed (today is Nov 24, 2026) — not wrong, just stale/time-sensitive text
+better suited to `check:expiring-closures`/`audit:expiring-closures` than a fact fix — flagged
+for that.
+
+Fish & Whistle's 6,214ft high point matched The Mountaineers exactly, but no source
+independently ties its stored FA (Berdinka, Sept 2017) to this specific route, though Berdinka is
+confirmed FA of two neighboring lines on the same face — flagged as plausible-but-unconfirmed.
+
+Flora Mountain's FA (Leuthold/Metzger, Sept 11 1940) and ~8,323ft summit both matched Wikipedia,
+but its stored $5 one-way NPS shuttle fare (Stehekin Landing to Harlequin Bridge) looks stale
+against current reseller pricing and a 2026 flood-damage advisory for Stehekin Landing services —
+flagged for a human to check nps.gov/Stehekin Valley Adventures directly.
+
+**Clean (3):** Energizer Bunny (Prusik Peak), Fire on the Mountain (Sloan Peak), Flycatcher
+Buttress (North Early Winters Spire).
+
+0 confirmed errors fixed, 5 newly flagged for human review, 3 clean.
+Next batch will continue id-ascending from `wa_forbidden_peak_east_ledges` (pass 9).
+
+## 2026-11-24 — Pass 9, Batch 576
+
+Ten routes, continuing id-ascending from `wa_forbidden_peak_east_ledges`: East Ridge Direct,
+North Ridge, Northeast Face, Northwest Face, and West Ridge (all Forbidden Peak); East Ridge,
+Northeast Face, and Southwest Face (Fortress Mountain); East Slope Route and Standard Route
+(Fortune Peak).
+
+Four of the five Forbidden Peak routes' first ascents matched primary/secondary sources exactly:
+East Ridge Direct, North Ridge, Northwest Face, and West Ridge (the last being the peak's own
+June 1940 FA — Anderson/Beckey/Beckey/Crooks/Lind — per Wikipedia). The fifth, Northeast Face's
+FA (Cooper/Ferguson, Sept 15 1961), was tracked down directly in Ed Cooper's own 1961 AAC
+Publications trip report: it confirms the date and both partners verbatim, and its description
+("about 300 feet of climbing on rock, then a 50-degree ice patch, then steeper rock above")
+matches the stored overview's "50°" ice patch exactly. This closes a gap in the route's own
+`data_quality` note, which claimed an AAJ confirmation from 2026-07-15 without citing it.
+
+Fortress Mountain's East Ridge and Northeast Face rows carry pre-existing, already-documented
+caveats — summit elevation disagreement (8,679/8,760/8,671 ft across sources) and a "Northeast
+Face" vs. every source's "Northeast Ridge" naming mismatch. Re-checked against the same sources;
+nothing new to add. Both Fortress Mountain routes in this batch also repeat the same stale
+Little Giant Fire road closure text (order 06-17-07-2026-40, stated end date Oct 31 2026, now
+passed) already flagged in batch 575 for Fifth of July Mountain — same underlying fact, not
+re-flagged separately here.
+
+Fortress's Southwest Face (Class 3) and Fortune Peak's two routes (Class 2) are each broadly
+consistent with secondary trip-report sources (class 3-4 terrain, an easier line distinct from
+the harder Ingalls-ridge traverse) but not independently nailed down by name — no source
+confirms Fortress's "Pass No Pass" feature. Left unflagged per the audit rule against flagging
+what can't be verified either way. Fortune Peak's stored coordinates were already cross-checked
+against Wikipedia in a prior pass (corrections field); still matches.
+
+0 confirmed errors fixed, 0 newly flagged for human review, 10 clean.
+Next batch will continue id-ascending from `wa_fortune_peak_standard_route` (pass 9).
+
+## 2026-11-24 — Pass 9, Batch 577
+
+Eight routes, continuing id-ascending from `wa_fortune_peak_standard_route`: Southwest Route
+(Four Brothers), Free Mojo (South Early Winters Spire), South Route (Frenzel Spitz), Full Tilt
+/ Tempest Wall Free Version (Colchuck Balanced Rock), and East Rib, Infinite Bliss, Leaning
+Spire West Route, and North Route (all Garfield Mountain).
+
+Four Brothers' 6,485ft south-peak elevation, Frenzel Spitz's 7,440ft summit, its Sept 10 1961
+first ascent (Cooper/Denny/Firey/Firey/Whitmore) and the 2003 Wallace/Bunker/Haley Southern
+Pickets traverse ending there all matched Wikipedia, The Mountaineers, and AAC Publications
+("First Ascents in the Southern Pickets" / "Walking the Fence") exactly. Free Mojo's FA
+(Herrington/Zimmerman) was confirmed in Herrington's own 2013 blog post; South Early Winters
+Spire's 7,807ft summit, the June 2022 South Arete rockfall, and North Cascade Mountain Guides'
+replacement bolted rappel stations all matched The Mountaineers' route page and contemporaneous
+trip reports. Full Tilt's nine-person FA roster and 8,240ft Colchuck Balanced Rock summit
+matched Mountain Project and Wikipedia/listsofjohn exactly; its 5.12, 5-pitch, ~1,200ft
+stats also matched. East Rib is a bare stub (pitches only) with nothing else on file to check.
+
+Garfield Mountain's Infinite Bliss had its FA (Windham/Martin, Aug 2003) and its 23-pitch,
+792m, bolted-slab character confirmed by Mountain Project/OpenBeta/Steph Abegg, and the
+September 2014 rappel fatality confirmed in outline (Seattle Mountain Rescue's own blog names
+the climber and the September 2014 date) — but its summit elevation (4,804ft) has no
+independent source (the nearby, distinct "Garfield West" peak is 4,896ft per SummitPost, not
+the same point), and the fatality's specific mechanics (bypassed station, fading light, ran out
+of rope, fell three pitches) could not be confirmed beyond the broad fact of a fatal rappel
+fall — flagged for a human to pull the underlying AAC/Rock and Ice accident report directly.
+
+Two confirmed errors on Garfield Mountain, both fixed in `audits/sql/2026-11-24-batch-577.sql`:
+Leaning Spire West Route's stored 5,169ft summit elevation has no source anywhere, while
+SummitPost gives a specific, sourced 5,040ft (120ft prominence) figure with no competing value
+found — corrected to 5,040. North Route's stored first ascent ("Richard Berge and Pete
+Schoening in 1950 or 1951") turned out to be a likely mix-up with a different, well-documented
+mountain: a 1961 AAC/Mountaineer article by Beckey and Cooper ties these exact two climbers'
+only joint climbing of that era to two 1951 attempts on Mount Baring's north face (a separate
+peak ~15 mi away, where Berge died in a 1952 fall) — no source ties either climber to Garfield.
+Nulled rather than guessing a replacement FA, since no source gives one for Garfield's own
+North Route.
+
+Leaning Spire's FA party and exact date (Beckey, Lois Graham, and Walt Varney, Nov 9 1941) is
+also flagged: Mountain Project credits Beckey alone with no partners or date, and no other
+source was found to confirm or contradict the fuller claim — a specific, checkable-in-principle
+detail that would need the original Beckey guide text to nail down either way. Four Brothers'
+overview states the peak was named in the 1890s for miners John, Tom, Vic, and Lawrie Denny who
+had a cabin at its base; this story is repeated verbatim across several low-authority aggregator
+sites but traces to no primary source (USGS Board on Geographic Names, Beckey, or a historical
+society) — flagged as an unverified folk etymology.
+
+**Clean (4):** Four Brothers Southwest Route, Free Mojo, Frenzel Spitz South Route, Full Tilt.
+**Bare, nothing to check (1):** Garfield East Rib.
+
+2 confirmed errors fixed, 4 newly flagged for human review, 5 clean/bare.
+Next batch will continue id-ascending from `wa_garfield_mountain_north_route` (pass 9).
+
+## Batch 578 (pass 9) — 2026-11-24
+
+Checked 8 routes, continuing id-ascending from `wa_garfield_mountain_north_route`: Preiss
+Route, South Route (Main Peak) and Southwest Ledges (all Garfield Mountain), Southeast Face
+(Garfield Mountain), South Route (Ghost Peak), and Conrad Glacier, Meade Glacier, West Route
+(all Gilbert Peak).
+
+South Route (Main Peak)'s FA (Jim Crooks & Judson Nelson, Aug 27 1940) and 5,519ft summit
+matched Wikipedia and SummitPost exactly. Ghost Peak South Route's FA party (Carla Firey, Joan
+Firey, David Knudson, Peter Renz, July 17 1970, during the Carpetbaggers Traverse) and its
+~8,000ft elevation and "notch south of the peak, gained from the west" route description are
+confirmed almost verbatim by the 1971 American Alpine Journal report of that traverse. Gilbert
+Peak's three routes (Conrad Glacier, Meade Glacier, West Route) are internally consistent with
+each other and with Meade Glacier's own `corrections` field, which already discloses the
+8,184ft (USGS/Wikipedia) vs 8,201ft (USFS survey marker) conflict — a pre-existing, already-
+disclosed discrepancy, not a new finding.
+
+Three items flagged for human review, none fixed:
+- Preiss Route and Southwest Ledges both store `high_point_ft: 4804` for the "West
+  Peak"/"Infinite Peak" sub-summit they top out on. Batch 577 already flagged this exact
+  question for the neighboring Infinite Bliss route (which tops out on the same sub-summit) and
+  concluded the 4,896ft figure two independent sources (The Mountaineers, SummitPost) give for
+  "Garfield West Peak" may be a *different* point than the 4,804ft these routes store — not
+  resolved either way. Extending that open flag to these two routes rather than re-litigating
+  or guessing a fix; a human with the Beckey guide or a topo would need to settle whether
+  "West Peak" and the sub-summit these three routes top out on are the same point.
+- Southeast Face's stored FA (Pete Doorish, solo, September 1989) and Grade V/5.10 are
+  consistent with the one source that names Doorish at all (cascadeclimber.com's Mt. Garfield
+  page, hedged "apparently"): two Grade V, 5.10 routes on Garfield's south side in the late
+  80s/early 90s. But that source describes both of Doorish's routes as "over 20 pitches," while
+  this route stores 10 — too thin and hedged a source to correct confidently (it doesn't break
+  out the two routes individually), so flagging the pitch count rather than fixing it.
+
+Clean (2): South Route (Main Peak), Ghost Peak South Route.
+Consistent with an existing, already-disclosed source conflict (3): Conrad Glacier, Meade
+Glacier, West Route (Gilbert Peak).
+
+0 confirmed errors, 3 flagged for human review (2 of them extending an existing flag from
+batch 577), 5 clean/consistent. No SQL file this batch — nothing cleared the bar for a fix.
+Next batch continues id-ascending from `wa_gilbert_peak_west_route` (pass 9).
+
+## Batch 579 (pass 9) — 2026-11-24
+
+Checked 8 routes, continuing id-ascending from `wa_gilbert_peak_west_route`: Disappointment
+Peak Cleaver (Gerdine Ridge / Cool Glacier), Frostbite Ridge, Kennedy Glacier, and Sitkum
+Glacier (all Glacier Peak); South Tahoma Headwall and Tahoma Cleaver (both Mount Rainier, filed
+under a `wa_glacier_peak_` id prefix); and Eastern Route and South Ridge / Standard Scramble
+(both Goat Mountain).
+
+Sitkum Glacier's FA (Darcy Bard, A.H. Dubor, Thomas Gerdine, Sam Strom, June 1897) matches
+Mountain Project and Skimountaineer almost exactly — Wikipedia alone gives 1898, but every other
+source checked agrees on 1897, so the stored year is the well-supported one. Goat Mountain South
+Ridge's FA (Frank Calkins and George Otis Smith, 1904) matches Wikipedia, and its 6,891 ft high
+point matches SummitPost's own summit page exactly, though Wikipedia (6,844 ft, NAVD88) and a
+SummitPost trip report (6,725/6,860 ft for the separate West/East sub-peaks) give different
+numbers — ordinary datum/sub-peak variance, not an error. Frostbite Ridge's and Kennedy
+Glacier's FR-23/White Chuck road-closure text, including the specific "no end date given on the
+alert updated June 30, 2026" claim, checked out against the live USFS alerts: the original 2025
+order has technically lapsed, but a July 1, 2026 USFS closures update still lists the same
+closed segment with no new end date stated — the stored claim holds up as of this audit.
+
+Three items flagged for human review, none fixed:
+- South Tahoma Headwall's stored FA ("Steve Marts and Fred Beckey on July 12, 1963") — no source
+  found names any first-ascent party for this route at all. A 2004 cascadeclimbers.com thread
+  asking the same question got no definitive answer, suggesting the climb's early history may
+  not be documented to this level of specificity by anyone. Flagging as unverified rather than
+  guessing a replacement.
+- South Tahoma Headwall and Tahoma Cleaver both carry a `wa_glacier_peak_` id prefix but a
+  correct `area_id` of `wa_mount_rainier` — both are genuinely Rainier routes ("Tahoma" is
+  Rainier's Native name), so the row is filed right but the id string itself says the wrong
+  peak. Same kind of id/content split flagged for `wa_big_kangaroo_southwest_rib` back in batch
+  3 — a human rename decision per `route-identity.md`, not something to patch here.
+- Disappointment Peak Cleaver's added narrative detail — that the 1897 survey party first
+  summited a sub-peak in fog (later named Disappointment Peak) before the true summit — could
+  not be confirmed or denied by any source found; the FA party names themselves are
+  well-corroborated.
+
+Clean (4): Frostbite Ridge, Kennedy Glacier, Sitkum Glacier, Goat Mountain South Ridge.
+Bare, nothing to check (1): Goat Mountain Eastern Route.
+
+0 confirmed errors, 3 flagged for human review, 4 clean, 1 bare. No SQL file this batch —
+nothing cleared the bar for a fix. Next batch continues id-ascending from
+`wa_goat_mountain_south_ridge` (pass 9).
+
+## Batch 580 (pass 9) — 2026-11-25
+
+Ten routes, continuing id-ascending from `wa_goat_mountain_south_ridge`: Goat Mountain
+(Southeast Face, Southeast Route, Southwest Route), all four of Golden Horn's routes (East
+Face, North Face, Northeast Arête, Southwest Route), and three of Mount Goode's (Megalodon
+Ridge, Northeast Face, Southwest Couloir).
+
+Golden Horn's four routes all checked out clean: East Face's FA ("Joe Sambataro and Jason
+Schilling — June 27, 2015," route named "F*ck the Pain Away") matches Alpinist's news report and
+the climbers' own cascadeclimbers.com FA trip report exactly, including the route's 11 pitches,
+5.10+ R grade, and no-bolts/ground-up/onsight claims. North Face's FA ("Fred Beckey and Roe
+'Duke' Watson — 1958") matches the 1959 American Alpine Journal report, which gives the full
+date as July 27, 1958. Northeast Arête's FA ("Gordy Skoog and Jim Walseth — August 8, 1979")
+matches exactly, including the 5-pitch/5.8 grade. Southwest Route's FA of the peak itself
+("Fred Beckey, Keith Rankin, and Charles Welsh, September 18, 1946") matches multiple sources
+(one rendering spells the third climber "Walsh," but every source agrees on the two Beckey
+partners and the year). Golden Horn's 8,366 ft elevation — already corrected from an outlier
+Mountain Project figure in a prior pass, and used consistently across all four routes — checks
+out against Alpinist's reporting too.
+
+Mount Goode's Megalodon Ridge and Southwest Couloir also checked out clean. Megalodon Ridge's
+FA ("Blake Herrington and Sol Wertkin, September 6, 2007") and IV+ 5.10 grade match Wikipedia
+and Alpinist's news report exactly. Southwest Couloir's 1936 FA — July 5, 1936, crediting Wolf
+Bauer's Mountaineers climbing-course party — matches multiple sources on the date and 4 of its 5
+named climbers (Bauer, Halwax, Hossack, MacGowan); the 5th name's spelling varies across sources
+("Dickert" vs. "Dickett") but that's ordinary source noise, not a database error worth flagging.
+
+Two items flagged for human review, neither fixed:
+- Goat Mountain Southeast Face's FA ("Pete Doorish and Ross Guffey in September 1985") — this
+  Goat Mountain is the Baker Lake-area peak (off Baker Lake Road near Grandy Creek), which turns
+  up zero rock-climbing documentation anywhere searched: WTA, the Mountaineers, and SummitPost
+  only cover it as a hike/scramble, and no Mountain Project or cascadeclimbers.com page for it
+  was found. The claim can't be confirmed or denied from available sources, so flagging rather
+  than guessing.
+- Mount Goode Northeast Face's FA ("Fred Beckey and John Parrott, 1954") — a 1967 AAJ report does
+  describe an unnamed author and John Parrott making "an early ascent of the direct northeast
+  face" in 1954, but a separately documented account of Beckey's own 1954 season covers only
+  Mount McKinley, Mount Deborah, and Mount Hunter in Alaska — nothing in Washington. The route's
+  own stored `data_quality.gaps` already says "No confirmed first-ascent party/date found for
+  this specific line," which sits oddly next to a confidently named `fa` field. Flagging the
+  contradiction rather than nulling a field that might turn out to be right; a human with AAJ's
+  full 1967 text (not just the search snippet) could settle whether the unnamed author is really
+  Beckey.
+
+Clean (6): Golden Horn East Face, North Face, Northeast Arête, Southwest Route; Mount Goode
+Megalodon Ridge, Southwest Couloir.
+Bare, nothing to check (2): Goat Mountain Southeast Route, Southwest Route.
+
+0 confirmed errors, 2 flagged for human review, 6 clean, 2 bare. No SQL file this batch —
+nothing cleared the bar for a fix. Next batch continues id-ascending from
+`wa_goode_mountain_southwest_couloir` (pass 9).
+
+## Batch 581 (pass 9) — 2026-11-25
+
+Eight routes, continuing id-ascending from `wa_goode_mountain_southwest_couloir`: Gorillas
+Direct (Mount Stuart), Southeast Slopes / Standard Scramble (Gray Wolf Ridge), Gunnshy Peak
+Standard Route (Barclay Lake Approach), Gunrunner and Standard Route (both filed under the
+"Middle Peak" area in the Gunsight Range), and three of Guye Peak's routes (Improbable
+Traverse, West Face, North Route / "Hidden Ridge").
+
+Gorillas Direct's FA ("Sol Wertkin, Jens Holsten & Mark Westman, 2011") is confirmed by two
+independent, contemporaneous authoritative sources — Mountain Project and the American Alpine
+Journal — even though Wertkin's own 2016 retrospective blog post misremembers it as 2010; two
+sources closer to the event outweigh one written five-plus years later, so the stored 2011 date
+is the well-supported value, not an error. Gray Wolf Ridge's FA ("Leigh B. Lint, 1928") and
+7,218 ft high point match Wikipedia exactly. Gunnshy Peak's 6,218 ft high point and 4,295 ft
+gain match WTA's and SummitPost's "Peak 6218" listings exactly. Gunrunner's FA ("Blake
+Herrington and Dan Hilden, July 9, 2007") matches Mountain Project, Alpinist, and the AAJ
+write-up exactly. Gunsight Peak's Standard Route 8,198 ft high point matches the map elevation
+on listsofjohn.com and a Wenatchee Outdoors trip report; its own `data_quality.gaps` already
+discloses the prominence-figure discrepancy, so that's not a new finding. Guye Peak's
+Improbable Traverse FA ("Dave Hiser and Mike Borghoff, 1960; first winter ascent Kit Lewis,
+1975") matches Mountain Project and OpenBeta, and its stored account of the November 2021
+rockfall (a 30x40 ft section gone, now requiring 5.9-5.10 downclimbing) matches a July 2022
+cascadeclimbers.com trip report describing the same damage. Guye Peak's North Route / "Hidden
+Ridge" FA ("Charles Hazlehurst, Hector Abel, Paul Dubuar, and Mary Hard, October 6, 1912")
+matches Wikipedia exactly. The West Face route's 5,169 ft high point vs. the other two Guye
+routes' 5,168 ft is ordinary survey variance already flagged in the West Face's own text
+(LiDAR/WTA give 5,172-5,173 ft) — not a new error.
+
+One item flagged for human review, not fixed:
+- Gunrunner is filed solely under `area_id` `wa_middle_peak`, but its own stored content
+  describes a complete north-to-south traverse summiting all four Gunsight peaks (Northeast,
+  North, Middle, and South) — the same `area_id`/content mismatch already flagged for
+  `wa_big_kangaroo_southwest_rib` (batch 3) and the Tahoma-prefixed routes filed under Mount
+  Rainier (batch 579). Extending the existing pattern, not re-litigating it.
+
+Clean (7): Gorillas Direct, Southeast Slopes (Gray Wolf Ridge), Gunnshy Peak Standard Route,
+Gunsight Peak Standard Route, Improbable Traverse, West Face, North Route / "Hidden Ridge".
+
+0 confirmed errors, 1 flagged for human review, 7 clean. No SQL file this batch — nothing
+cleared the bar for a fix. Next batch continues id-ascending from `wa_guye_peak_r2` (pass 9).
+
+## Batch 582 (pass 9) — 2026-11-25
+
+Ten routes, continuing id-ascending from `wa_guye_peak_r2`: Cougar Divide and Skyline Divide
+(both Hadley Peak), North Slopes via Blum Lakes and South Slopes (both Hagan Mountain), two
+Half Moon routes (Southwest Slopes/"North Ridge" and Uncle Wehrly's Toupee), Helmet Butte
+Standard Route, Hibox Mountain South Face, and two Himmelhorn routes (Standard Route and
+Stonehenge).
+
+Six confirmed errors, applied as `audits/sql/2026-11-25-batch-582.sql`:
+- `areas.wa_hadley_peak.elevation_ft` (7522) disagreed with both of its own routes'
+  `high_point_ft`/summit waypoints (7515) and every outside source found (SummitPost,
+  Mountaineers.org, a cascadeclimbers.com trip report) — corrected to 7515, including the
+  area's own blurb text.
+- Skyline Divide's top-level `gain_ft`/`loss_ft` (2818) contradicted its own stored
+  `itinerary.days[0]` (3300) and the mileage that itinerary states — corrected to 3300.
+- Hagan Mountain South's `gear` list never named crampons despite its own waypoint
+  directions calling them required for the Hagan Glacier crossing — appended.
+- Helmet Butte's summit waypoint still carried the pre-correction 7420 ft figure its own
+  `corrections` field already rejected in favor of 7400 (matching `high_point_ft` and the
+  area row) — an earlier fix pass that updated the other two fields never reached this one.
+- Himmelhorn Standard Route's top-level `season` ("Jul-Oct") contradicted its own
+  `best_season` text and `seasonal_guidance.monthBreakdown`, neither of which mention
+  October — corrected to "Jul-Sep" (and the nested `approach_variants[0].season` with it).
+- Himmelhorn Stonehenge's `emergency.rangerStation` named the Sedro-Woolley park
+  headquarters address/phone as the Wilderness Information Center; per NPS's own contact
+  pages the WIC is in Marblemount with a different number — corrected to match, and to
+  match the sibling route on the same peak which already had it right.
+
+Half Moon's `wa_half_moon_southwest_slopes` turned out to be the same id/content-mismatch
+family as `wa_big_kangaroo_southwest_rib`: its `name` ("North Ridge") and content are
+correct and externally corroborated (SummitPost, Mountain Project, a 2018 trip report), but
+the `id` implies a "Southwest Slopes" line that doesn't exist on this peak. Flagged via a
+`data_quality.gaps` append (included in the SQL file) rather than renamed, per the existing
+precedent that an id rename needs a human FK/UI check first.
+
+Four more items flagged for human review, not fixed:
+- Skyline Divide's `permit` text disagrees with sibling Cougar Divide's for the same
+  Wilderness area; no trailhead-specific source found to settle which wording is current.
+- Hagan Mountain South's `approach`/`descent_text`/`bail` describe a Baker River Trailhead
+  approach while its own `waypoints`/`itinerary`/`access`/`road` independently and
+  consistently describe a different, externally-verified Watson Lakes Trailhead approach —
+  two research passes' content look merged into one row without reconciliation.
+- Himmelhorn Standard Route's `id` says "southeast_route" but every descriptive field
+  (aspect, face, overview, approach) describes a northwest-facing line, and its own
+  `corrections` field separately references an unrelated route/grade — a leftover
+  identity mix-up, not a plain field fix.
+- Himmelhorn Stonehenge's `emergency.nearestHospital` names a hospital further away than
+  its sibling route's answer for the identical approach; plausible but not confirmed by a
+  sourced mileage comparison.
+
+Clean (4): Cougar Divide, North Slopes via Blum Lakes, Uncle Wehrly's Toupee, Hibox
+Mountain South Face (the last one is mostly unenriched — most fields null, nothing to
+contradict).
+
+6 confirmed errors fixed, 5 flagged for human review (including the Half Moon id
+mismatch), 4 clean. Next batch continues id-ascending from `wa_himmelhorn_stonehenge`
+(pass 9).
+
+## 2026-11-25 — Pass 9, Batch 583
+
+Ten routes, continuing id-ascending from `wa_himmelhorn_stonehenge`: Wild Hair Crack
+(Himmelhorn), Honeymoon Route (Mount Deception), Raven Ridge Traverse and Standard Scramble
+(Hoodoo Peak), Standard Route (Horseshoe Peak), Hourglass Gully Winter (Mount Index Main
+Peak), North Ridge / Southeast Buttress / Southwest Route (Hozomeen Mountain South Peak), and
+Southwest Buttress (Hozomeen Mountain North Peak). Skipped `wa_house_buttress`, which falls
+between Hourglass Gully and the Hozomeen routes in id order: its area `wa_poster_peak` is
+`area_type = 'crag'`, not `peak`, so it's out of this audit's scope.
+
+1 confirmed error fixed:
+- Honeymoon Route's top-level `gain_ft`/`loss_ft` (7861/5400) didn't match this same row's
+  own itinerary, whose three days sum to 5250 gain / 5250 loss — and 7861 exceeds the route's
+  entire possible net gain (trailhead ~2,550 ft per `waypoints[0]` to summit 7,788 ft = 5,238
+  ft net). The route is there-and-back on one trail (its own `approach_variants` and
+  `descent_text` both describe returning the same way), so gain should equal loss, as the
+  itinerary already has it. Corrected both to 5250.
+
+0 flagged for human review this batch.
+
+Clean (9): Wild Hair Crack (high_point_ft 7,880 ft and FA "Silas Wild, Russ Kroeker, John
+Roper — 1981" both match the American Alpine Journal's account of the 1981
+Kroeker-Roper-Wild route on Himmelhorn's NW side); Raven Ridge Traverse and Standard Scramble
+on Hoodoo Peak (high_point_ft 8,475 ft matches ListsOfJohn's current figure; the scramble's
+own gain/loss/distance — 4500/4600 ft, 19.63 km — match its own `data_quality.gaps` note
+citing "12-12.5 mi/4,000-4,600 ft to the summit"); Horseshoe Peak Standard Route
+(high_point_ft 8,480 ft matches the 8,480-8,491 ft range from Mountaineers.org/TopoZone/
+ListsOfJohn; its own `data_quality.gaps` already discloses the SummitPost-noted naming/
+coordinate confusion with the separately-named "Ripsaw Ridge" high point at 8,300 ft, so
+nothing new to flag there); Hourglass Gully Winter (high_point_ft 5,991 ft for Mount Index
+Main Peak matches Wikipedia exactly; gain/loss 5500/5500 ft is a plausible, symmetric
+there-and-back figure); and all four Hozomeen Mountain routes (high_point_ft 8,003 ft for the
+South Peak and 8,071 ft for the North Peak both match Wikipedia/ListsOfJohn exactly;
+access/road/emergency blocks are identical and internally consistent across the three South
+Peak routes, and the cited Border 2 Fire/border-crossing closures match current reporting and
+are already self-dated for climbers to re-check). No waypoints are stored yet for any of the
+four Hozomeen routes — unenriched, not contradictory.
+
+1 confirmed error fixed, 0 flagged for human review, 9 clean. Next batch continues
+id-ascending from `wa_hozomeen_mountain_southwest_buttress` (pass 9).
+
+## 2026-11-25 — Pass 9, Batch 584
+
+Ten routes, continuing id-ascending from `wa_hozomeen_mountain_southwest_buttress`: West Face
+(Hozomeen Mountain, North Peak), East Ridge / North Route / North Spur / South Face / Southwest
+Slope / West Route (Huckleberry Mountain), South Ridge (Hurry-Up Peak), and the Ruth-Icy
+Traverse and Southwest Route (Icy Peak).
+
+3 confirmed errors fixed:
+- `wa_huckleberry_mountain_east_ridge`'s `loss_ft` was NULL while `gain_ft` was 5850; the row's
+  own itinerary (three days, trailhead to trailhead) sums to 5850 gain / 5850 loss, so `loss_ft`
+  should match, not be empty. Set to 5850.
+- `wa_icy_peak_ruth_icy_traverse`'s `loss_ft` was NULL while `gain_ft` was 8000; its own
+  single-day itinerary entry already states `lossFt: 8000` for the same round trip. Set to 8000.
+- `wa_icy_peak_southwest_route`'s top-level `gain_ft`/`loss_ft` (8000/3963) didn't match this
+  same row's own itinerary, whose two days sum to 5800 gain / 4300 loss. Corrected to 5800/4300.
+
+3 flagged for human review:
+- `wa_huckleberry_mountain_west_route`'s stored FA ("Gary Hehn & Dave Stephens, September 2001")
+  is disputed by a Cascade Climbers forum thread titled specifically about this first ascent:
+  Hehn's own post suggests 2001 is when he wrote it up for the Boealps newsletter, not
+  necessarily when he and Stephens climbed it, and a reply in the same thread relays a claim
+  from "Johnny Jeans" that he climbed the west face earlier. No guidebook/AAJ record found to
+  settle it.
+- `wa_huckleberry_mountain_south_face`'s stored FA ("Mark Bunker & Mike Press, 1998") could not
+  be corroborated against Mountain Project, AAJ, SummitPost, Mountaineers.org, or Cascade
+  Climbers in a focused search.
+- Even after the `wa_icy_peak_southwest_route` fix above, it and its sibling
+  `wa_icy_peak_ruth_icy_traverse` — which share nearly the same Hannegan-Pass-via-Ruth-Mountain
+  approach to Icy Peak, within half a mile of total distance — still disagree on total
+  round-trip gain/loss (5800/4300 vs. 8000/8000). Worth a human reconciling against a topo map
+  or GPS track.
+
+Clean: Hozomeen West Face (elevation 8071 ft and the FA/grade — Rolf Larson & Eric Wehrly,
+Aug 31–Sep 1 2013, 5.9 — both match AAJ/Cascade Climbers/skisickness.com's record of the "Zorro
+Face" first ascent); Huckleberry Mountain's North Route, North Spur, and Southwest Slope (no
+data on file for any — unenriched, not contradictory); Huckleberry West Route's elevation (sits
+inside the previously-disclosed 6,320–6,340 ft cross-source range; FA flagged separately above);
+and Hurry-Up Peak South Ridge (elevation 7821 ft matches Wikipedia/Peakbagger exactly; gain/loss
+already matched its own itinerary; its already-disclosed name/FA uncertainty needed no new
+flag).
+
+3 confirmed errors fixed, 3 flagged for human review. Next batch continues id-ascending from
+`wa_icy_peak_southwest_route` (pass 9).
+
+## 2026-11-25 — Pass 9, Batch 585
+
+Ten routes, continuing id-ascending from `wa_icy_peak_southwest_route`: Southwest Slopes
+(Indian Head Peak), Indian Mountain Scramble, East Peak Northeast Ridge/East Face and East
+Peak Low Fifth Class (both filed under Ingalls Peak's East Peak sub-area), East Peak
+Southwest Face / Friends In High Places / Ingalls Error / North Peak Southwest Face / South
+Ridge (all filed under the main Ingalls Peak area), and Northwest Buttress (Inner
+Constance).
+
+6 confirmed errors fixed — the same recurring gain_ft/loss_ft vs. itinerary pattern as prior
+batches:
+- `wa_indian_head_peak_southwest_slopes` (gain_ft 5900, loss_ft NULL) didn't match its own
+  two-day itinerary, which sums to 6000/6000 for this there-and-back route. Corrected to
+  6000/6000.
+- `wa_ingalls_peak_east_ne_ridge_route` (gain_ft/loss_ft both NULL) had its own single-day
+  itinerary entry already stating 3210/3210. Filled from it.
+- `wa_ingalls_peak_east_route`'s gain_ft (3500) didn't match its own itinerary (3300); loss_ft
+  already matched at 3300. Corrected gain_ft to 3300.
+- `wa_ingalls_peak_friends_in_high_places` (gain_ft/loss_ft both NULL) had its own itinerary
+  entry already stating 3400/3400. Filled from it.
+- `wa_ingalls_peak_south_ridge` (gain_ft/loss_ft 3500/3500) didn't match its own itinerary
+  (3600/3600) — also the more plausible figure given the ~4,100 ft trailhead to 7,662 ft
+  summit. Corrected to 3600/3600.
+- `wa_inner_constance_northwest_buttress` (gain_ft/loss_ft both NULL) had its own three-day
+  itinerary already summing to 2800/2800. Filled from it.
+
+1 addition: `wa_ingalls_peak_ingalls_error`'s `fa` was NULL; Mountain Project's page for the
+route credits Andy Kish & Adam Moorad (no date given). Filled from that single source; the
+stored grade (5.7 PG13) already matched MP exactly and needed no change.
+
+3 flagged for human review, not fixed:
+- `wa_ingalls_peak_east_peak_southwest_face`'s `area_id` is `wa_ingalls_peak` (the main
+  summit), but Mountain Project and the Mountaineers both describe this specific route as
+  being on Ingalls Peak's separate East Peak summit — starting at the chockstone in the notch
+  between the North and East Peaks — and explicitly warn not to confuse it with the main
+  peak's own, unrelated Southwest Face/Ledges route. Its two siblings
+  (`wa_ingalls_peak_east_ne_ridge_route`, `wa_ingalls_peak_east_route`) are already correctly
+  filed under `wa_ingalls_peak_east`; this one looks misfiled the same way, but reassigning
+  `area_id` touches the `route_count` trigger and the route-identity rules, so it needs a
+  human to re-home it rather than an audit-run UPDATE.
+- `wa_indian_mountain_baker_scramble`'s `dist_km` (25.7, ~16 mi) looks like a one-way figure:
+  doubled, it's ~31.9 mi, matching this same row's own hazards text ("about 32 mi round trip")
+  almost exactly. CLAUDE.md already documents that `dist_km` holds two conventions across this
+  table and warns against normalizing it in bulk, so left as a flag rather than corrected.
+- `wa_inner_constance_northwest_buttress`'s stored `fa` ("Eric Hardee and Dan Coffey, 1983")
+  could not be corroborated against any source found — Wikipedia and the American Alpine
+  Club's archive document only the peak's own 1939 first ascent (David Harrah's party) and an
+  unrelated 1963 Inner Constance Ridge traverse.
+
+Also noted, no action needed: `wa_ingalls_peak_south_ridge`'s `fa` ("Keith Rankin & Ken
+Solberg, May 30, 1941") is confirmed twice, independently, on OpenBeta exactly as stored — but
+Mountain Project names the second climber "Ken Colbert" instead of "Solberg." Two outside
+sources disagree with each other, not with our stored value, and nothing found settles which
+spelling is right.
+
+Clean (7, loosely — some count in more than one bucket): Indian Head Peak's `high_point_ft`
+(7447 ft, within rounding of the best current LiDAR estimate 7448 ft per Wikipedia/
+listsofjohn.com); Indian Mountain's `high_point_ft` (7133 ft, matching Wikipedia/
+listsofjohn.com exactly) and its Brush Creek Valley location (corroborated by PeakVisor)
+aside from the `dist_km` flag above; East Peak Low Fifth Class's `fa` (Nov 1952, Stan
+Butchart/Gene & Bill Prater, matching SummitPost exactly); Ingalls Error's `grade` (5.7 PG13,
+matching Mountain Project exactly); and East Peak Southwest Face and North Peak Southwest
+Face, both otherwise unenriched — no further stored facts to contradict.
+
+6 confirmed errors fixed, 1 addition, 3 flagged for human review. Next batch continues
+id-ascending from `wa_inner_constance_northwest_buttress` (pass 9).
+
+## 2026-11-26 — Pass 9, Batch 586
+
+Checked 10 routes, continuing id-ascending from `wa_inner_constance_northwest_buttress`:
+Sean's Route/Second Wind and the Standard Route (both Inner Constance), West Ridge
+(Inspiration Peak), Standard Scramble (Iron Peak), East Ridge / Nohokomeen Glacier and
+Headwall / Northeast Glacier / South Face / Southeast Ridge Direct (all Jack Mountain), and
+the Cascade-Johannesburg Couloir (East Ridge) on Johannesburg Mountain. Two sub-scope routes
+encountered in id order were skipped as out of scope per the audit's standing definition
+(`area_type = 'peak'` only): `wa_inspiration_traverse` (filed under the crag-type area
+"Alpine and Technical Traverses") and `wa_j_tnar` (filed under the crag-type "Jötunheim").
+
+6 confirmed errors fixed, all `gain_ft`/`loss_ft`/`permit` fixes:
+- `wa_inner_constance_seans_route`: `gain_ft`/`loss_ft` were both NULL despite the route's own
+  stored itinerary already giving a day-by-day breakdown (hike-in +2800 ft, hike-out -2800 ft,
+  the climbing day itself contributing no net change). Filled the top-level scalars from that
+  sum — the same recurring pattern as several prior batches.
+- `wa_iron_peak_teanaway_scramble`: a simple out-and-back (trailhead ~3800 ft to summit 6510
+  ft, no loop), so `gain_ft` should equal `loss_ft` — `loss_ft` (2710) already matched that
+  pin-derived delta, but `gain_ft` was stored as 2543. Wenatchee Outdoors, SummitPost and the
+  Mountaineers all cluster their quoted gain figures (2600-3300 ft) around 2710, not 2543.
+- `wa_jack_mountain_nohokomeen_headwall`: `loss_ft` was NULL. `gain_ft` (10000) is
+  independently corroborated by mountaineers.org's own route page (30 mi round trip, 10,000
+  ft gain) — the lower pin-derived and itinerary figures undercount because they miss the long
+  flat/bushwhack approach a straight-line calc can't see. Filled `loss_ft` to match the
+  already-correct `gain_ft` for this out-and-back.
+- `wa_jack_mountain_northeast_glacier`: `gain_ft` (4501) is confirmed impossible independent of
+  any external source — this route's own stored waypoints (trailhead 1880 ft -> summit 9075
+  ft) already require a one-way net gain of ~7195 ft, more than the stored round-trip total.
+  No authoritative sourced replacement was found (the itinerary's own 9400/9400 is plausible
+  but unsourced, and Beckey's Cascade Alpine Guide Vol. 2, cited by Wikipedia for this route,
+  wasn't accessible to confirm a number), so the known-wrong value was cleared to NULL rather
+  than guessed — needs human research to refill it.
+- `wa_jack_mountain_southeast_ridge_direct`: `permit` was NULL, but this route's own approach
+  text says its overnight camps/approach are shared with the South Face route on the same
+  peak, whose row already documents the required NPS backcountry permit. Copied that text over
+  rather than leaving this route silent about it.
+- `wa_johannesburg_mountain_cj_couloir`: `gain_ft`/`loss_ft` (4900/4600) undercounted the round
+  trip — this route's own waypoints (trailhead 3600 ft -> couloir base 3300 ft -> east-ridge
+  col 6765 ft -> summit 8200 ft, reversed on the way out) sum to 5200 ft of gain and 5200 ft of
+  loss, not 4900/4600, which dropped the final ~300 ft re-gain back up to the trailhead.
+
+Flagged for human review, not fixed:
+- `wa_inner_constance_standard`'s itinerary day-by-day `gainFt`/`lossFt` figures are mutually
+  inconsistent (day sums: 6000 ft gain vs 6172 ft loss, which should be equal for an
+  out-and-back) and don't match the route's own waypoint elevations either (day 1's stated
+  3800 ft vs a ~4100 ft pin-implied gain; day 2's stated 2200 ft vs a ~2872 ft pin-implied
+  camp-to-summit gain). The top-level `gain_ft`/`loss_ft` (7300/7300) looks plausible on its
+  own and was left untouched. Fixing the itinerary means rewriting multiple nested day objects
+  inside a JSONB array, and it isn't clear which day's number(s) are actually wrong — a human
+  call, not a safe scalar UPDATE.
+- `wa_inner_constance_standard`'s `high_point_ft` (7672) differs by 2 ft from its sibling
+  `wa_inner_constance_seans_route`'s 7670 and from Wikipedia's 7670 — the row's own prose
+  attributes 7672 to "LiDAR," a plausibly more precise source, so this is noted rather than
+  corrected.
+- `wa_inspiration_peak_west_ridge`'s itinerary day-sum (7800/7800) exceeds its own already-
+  correct, pin-matching top-level `gain_ft`/`loss_ft` (7291/7291, exactly `7891 - 600`) by 509
+  ft on both sides. Low priority since the rendered top-level stat is already right — the
+  itinerary, not the stat, would need the fix.
+- `wa_jack_mountain_east_ridge`'s `gain_ft`/`loss_ft` are NULL; the itinerary's own 9600/9600
+  is plausible by rough geometry (trailhead ~1800-1900 ft to the 9075 ft summit plus pass-
+  crossing terrain) but no route-specific sourced figure was found to confirm it before
+  writing it to the top level.
+- `wa_jack_mountain_south_face`'s `high_point_ft` (9075) disagrees with this same row's own
+  summit waypoint (9069), and outside sources don't converge either — SummitPost/WTA give
+  9066 ft, listsofjohn's LiDAR estimate gives 9070 ft, explore.com gives 9069 ft. Needs a
+  human to pick a canonical figure, not an audit-run guess.
+- `wa_jack_mountain_south_face`'s `gain_ft`/`loss_ft` (11500/11500, matching its own itinerary)
+  run about 1400 ft above a strict sum of this row's own waypoints reversed as an out-and-back
+  (~10089/10089) — plausibly explained by undulating glacier/ledge terrain the coarse pin list
+  doesn't capture, but not verifiable to the foot, so left as-is.
+- `wa_jack_mountain_southeast_ridge_direct`'s `gain_ft` (11450) vs. its own itinerary sum
+  (8800/8800) is unresolved — no reachable trip report or guidebook source confirmed either
+  number (Mountain Project and a Beckey-citing third-party site were both unreachable from
+  this run); `loss_ft` is NULL and wasn't filled with a guess either. Its `fa` ("John Anderson
+  and Alan Kearney, August 1977") likewise couldn't be independently confirmed or refuted this
+  pass.
+- `wa_johannesburg_mountain_cj_couloir`'s itinerary day totals (day 1 gain 3200/loss 0; day 2
+  gain 1400/loss 4600) should move toward roughly 3465/300 and 1735/4900 to agree with the
+  corrected top-level total fixed above — not patched here, since itinerary edits are
+  shape-guarded (`check:itinerary-shape`) and better made through the project's itinerary
+  tooling than a raw JSONB `UPDATE`.
+- `wa_johannesburg_mountain_cj_couloir`'s "Johannesburg Camp" waypoint (3400 ft) is never
+  visited by this route's own approach/itinerary text, which starts and ends at the Cascade
+  Pass trailhead (3600 ft) and bivvies at the 6765 ft col — looks like it may be a stray pin
+  belonging to the Northeast Buttress route, which the approach text says shares this same
+  trailhead. Needs a human to confirm whether it belongs on this route at all.
+- `wa_inner_constance_seans_route`'s `fa` ("Sean Allen and Peter Darragh, August 2021") could
+  not be corroborated against any source found this pass — not disconfirmed, just unverified.
+
+Clean: `wa_inner_constance_standard`'s `fa` ("Unknown; first ascent of peak 1939 by David
+Harrah party," matching Wikipedia); `wa_inspiration_peak_west_ridge`'s `fa` (Fred & Helmy
+Beckey, Aug 29 1940, matching Mountaineers.org and Mountain Project), `grade`/`pitches` (5.7 /
+14, matching Mountain Project) and `high_point_ft` (7891, matching Wikipedia and PeakVisor
+exactly); `wa_iron_peak_teanaway_scramble`'s `grade` (Class 2, matching SummitPost and the
+Mountaineers); `wa_jack_mountain_east_ridge`'s `fa` (Carl & Gordon Skoog, July 16 1984,
+matching Wikipedia/SummitPost) and `high_point_ft` (9075, within the normal 9066-9075 ft
+cluster cited across sources — noise, not an error); `wa_jack_mountain_nohokomeen_headwall`'s
+`grade` (Class 3, matching its description as a non-technical spring snow climb) and waypoint
+elevations (internally consistent with the sourced approach); `wa_jack_mountain_northeast_
+glacier`'s `fa` (Fred Beckey, Dallas Kloke & Reed Tindall, July 19 1978, matching Wikipedia's
+citation of Cascade Alpine Guide Vol. 2) and `grade` (Class 4, matching its description);
+`wa_jack_mountain_south_face`'s `grade` (Class 4, matching mountaineers.org's own route page);
+and `wa_johannesburg_mountain_cj_couloir`'s `fa` (Calder Bressler, Bill Cox, Ray W. Clough &
+Tom Myers, July 26 1938 — also the peak's own first ascent, matching an American Alpine Club
+publication). Coordinates for all 10 routes fell within a plausible bounding box for their
+named peak/area.
+
+6 confirmed errors fixed, 9 flagged for human review. Next batch continues id-ascending from
+`wa_johannesburg_mountain_cj_couloir` (pass 9).
+
+## 2026-11-26 — Pass 9, Batch 587
+
+Checked 10 routes, continuing id-ascending from `wa_johannesburg_mountain_cj_couloir`:
+Northeast Buttress and Northeast Rib (1951 Route) (both Johannesburg Mountain), North Face
+and Koala Krack (both Kangaroo Temple), Southwest Slopes / Gully (Kimtah Peak), King Kong -
+Gorillas Direct Direct (Mount Stuart), North Ridge / Southeast Face / SW Buttress (all
+Klawatti Peak), and the Standard Route (Kololo Peaks). No sub-scope routes were skipped in
+this batch's id range.
+
+1 confirmed error fixed:
+- `wa_kololo_peaks_standard`: `loss_ft` (9500) contradicted the route's own `gain_ft` (6150)
+  and its own `descent_text`, which states the descent reverses the ascent line back to the
+  same trailhead with no technical descent ("rappels: None typically needed") — a true
+  out-and-back on one line cannot lose more than it gains. mountaineers.org's own route page
+  for this exact line (North Fork Sauk -> White Chuck Glacier -> Kololo) independently states
+  "6,150 feet of gain," confirming 6150 as the sourced figure and `loss_ft`, not `gain_ft`, as
+  the wrong one. Corrected `loss_ft` to 6150.
+
+Flagged for human review, not fixed:
+- `wa_klawatti_peak_southeast_face` and `wa_klawatti_peak_sw_buttress` both store the identical
+  `fa` claim — "Lloyd Anderson, Karl Boyer, Tom Gorton, July 7, 1940 (also the peak's first
+  ascent)" — but only one route can actually be the line that 1940 party climbed. SW
+  Buttress's low-5th-class/"Easy Snow" character is a circumstantially better fit for 1940-era
+  technology than Southeast Face's glacier/bergschrund line, but no source found explicitly
+  names which named route follows the historical ascent (stephabegg.com and
+  publications.americanalpineclub.org were both unreachable this pass). Needs a human with
+  guidebook access (Beckey's Cascade Alpine Guide covers this peak) to resolve which row keeps
+  the "first ascent of the peak" claim.
+- `wa_klawatti_peak_north_ridge` has no `gain_ft` stored while its two siblings on the same
+  peak do (6900 and 6400) — a completeness gap from the same ~2164 ft Eldorado trailhead, not
+  a wrong fact; no authoritative figure was found to fill it with.
+- `wa_king_kong_gorillas_direct_direct`'s `grade` (5.12a) conflicts with first-ascensionist Sol
+  Wertkin's own 2016 blog post for this route, which states 5.11d — a genuine two-source
+  conflict with no tiebreaker found.
+- `wa_king_kong_gorillas_direct_direct`'s `high_point_ft` (9415, Mount Stuart's true summit) is
+  unconfirmed as this specific line's actual high point — a 2012 trip report on the parent
+  route (Gorillas in the Mist) notes parties can optionally continue "low 5th class to the
+  summit" or rappel the wall instead, implying the wall top and the true summit may not be the
+  same point, and no source confirms which this route's stored figure describes.
+- `wa_king_kong_gorillas_direct_direct`'s `watch_out` is stored as a single string with
+  embedded newlines instead of a JSON array like every other route's `watch_out` field — a
+  data-shape inconsistency, not a wrong fact; left alone since it's outside this audit's
+  write-targets-only SQL approach.
+- `wa_kololo_peaks_standard`'s `grade` (Class 2) sits next to a `hazards`/`watch_out` list
+  describing roped glacier travel, crevasse rescue gear and blue ice — SummitPost does call
+  the scrambling itself Class 2 with "the real challenges" being the glacier, so this isn't
+  necessarily wrong, but may read as misleadingly easy on its own; a presentation call for a
+  human, not a sourced factual error.
+- `wa_johannesburg_mountain_northeast_rib_1951_route`'s `grade` (5.7) vs. a stephabegg.com page
+  titled "Northeast Rib (1951 Route) (Class 4-5)" is unresolved — that site wasn't reachable
+  this pass to see whether it gives a more specific technical grade underneath the class
+  rating, so this may not actually be a conflict.
+- `wa_johannesburg_mountain_northeast_rib_1951_route` has `gain_ft` (4600) but no `loss_ft` for
+  a route that returns to the same 3600 ft trailhead — incomplete, no sourced figure found to
+  fill it.
+- `wa_kangaroo_temple_north_face`'s `fa` ("Crain, Gordon, McGowan & Miller, 1954") is
+  single-sourced to Mountain Project; no second source found either confirming or disputing it.
+- `wa_kangaroo_temple_north_face` / `wa_koala_krack` share a possible `access`/`permit`
+  ambiguity: the text says parking at the Hairpin Turnout is free, but also says a Northwest
+  Forest Pass is needed "at developed trailheads" — Forest Service sources confirm a pass
+  requirement at the nearby Washington Pass Overlook (0.4 mi away) but say nothing about the
+  hairpin pullout itself, so it's unclear which applies.
+- `wa_kimtah_peak_scramble`'s `fa` party names ("John Roper and Jerry Swanson") are
+  unconfirmed — a first-ascents index corroborates the year, exact date and former peak name
+  ("Gendarmes Peak," June 7 1970) but doesn't name the climbers.
+
+Clean: `wa_johannesburg_mountain_northeast_buttress`'s `high_point_ft` (8200, the dominant
+figure across Wikipedia/SummitPost/NPS), `fa` ("1957, by the Western Rib start; the 1951 rib
+is a separate route" — matches a cascadeclimbers.com thread literally titled "51, or 57
+route?" and Steph Abegg's/AAJ's description of two distinct, commonly-confused lines),
+`permit`/`access` fee text (matches NPS's current per-person backcountry fee structure), and
+trailhead coordinates (48.476, -121.076, matching the real Cascade Pass Trailhead);
+`wa_johannesburg_mountain_northeast_rib_1951_route`'s `high_point_ft` (8200), `fa` ("1951,
+party not identified" — an AAJ 1952 article describes only a 1951 attempt/exploration of this
+line, so "not identified" is the honest framing), trailhead coordinates, and permit/access
+text; `wa_kangaroo_temple_north_face`'s `high_point_ft` (7572, matching Mountaineers.org),
+`grade`/`pitches` (5.6 / 3, matching Mountain Project and SummitPost exactly), and descent
+(chain-anchor rappels, corroborated by Mountaineers.org trip reports); `wa_koala_krack`'s `fa`
+("William Kamens and Andrea Bedlington, July 2020," matching Mountain Project exactly);
+`wa_kimtah_peak_scramble`'s `high_point_ft` (8649, matching listsofjohn's LiDAR figure
+exactly) and approach distance/gain to Easy Pass (3.5-3.6 mi, 2800 ft to ~6550 ft, matching
+WTA's own figures); `wa_king_kong_gorillas_direct_direct`'s `pitches` (8, matching Mountain
+Project exactly) and `fa` text (reconciles Mountain Project's unnamed FFA partner with
+Wertkin's own blog naming Jon Gleason — not actually a conflict once read closely);
+`wa_kololo_peaks_standard`'s `high_point_ft` (8240, within the normal 8200-8243 ft cluster)
+and permit text (free self-issue Glacier Peak Wilderness permit, matching how that wilderness
+is generally administered); `wa_klawatti_peak_north_ridge`'s `high_point_ft` (8485) and summit
+coordinate (48.5544, -121.1044, matching Mountain-Forecast's published figure almost exactly);
+`wa_klawatti_peak_southeast_face`'s `high_point_ft`, coordinates and permit/fee text (matches
+current NPS/Recreation.gov figures exactly); and `wa_klawatti_peak_sw_buttress`'s
+`high_point_ft`, coordinates, permit/fee text, and grade ("5.3 Easy Snow" / 3 pitches,
+consistent with OpenBeta's description of the line as moderate low-5th-class rock).
+Coordinates for all 10 routes fell within a plausible bounding box for their named peak/area.
+
+1 confirmed error fixed, 10 flagged for human review. Next batch continues id-ascending from
+`wa_kololo_peaks_standard` (pass 9).
+
+## 2026-11-26 — Pass 9, Batch 588
+
+Checked 10 routes, continuing id-ascending from `wa_kololo_peaks_standard`: Glaciated Scramble
+and Northeast Ridge (both Kyes Peak), Labor Pains (North Early Winters Spire), Standard Scramble
+(Lake Mountain, Pasayten), The Zipper / The Fly / Lover's Lane (all three couloirs on Lane Peak),
+Northern Aspect (Le Conte Mountain), Leche La Vaca (Colchuck Balanced Rock), and East Route /
+Main Peak (Lemah Mountain). No sub-scope skips this batch.
+
+4 confirmed errors fixed, all gain_ft/loss_ft internal-consistency fixes against each route's own
+stored itinerary (the same recurring pattern as prior batches):
+- `wa_kyes_peak_glaciated_scramble` (6500/6023 → 6000/6000) — its own itinerary day and totalNote
+  both say ~6,000 ft for this out-and-back line.
+- `wa_labor_pains` (loss_ft NULL → 2400) — its own itinerary already carried 2400/2400.
+- `wa_lane_peak_r2`, The Fly (2000/2000 → 1500/1500) — stored figures looked copied from its
+  sibling couloirs (The Zipper, Lover's Lane), but The Fly's own itinerary day and totalNote
+  independently and explicitly state 1,500 ft, consistent with its own description of topping
+  out at a lower west-ridge notch rather than the summit.
+- `wa_le_conte_mountain_northern_aspect` (NULL/NULL → 17700/17700) — its own 3-day itinerary
+  breakdown (9000/6800, 1900/1900, 6800/9000) already summed to a consistent round-trip figure
+  that was never copied up to the top-level columns.
+
+Flagged for human review, not fixed:
+- `wa_kyes_peak_northeast_ridge` has no gain_ft/loss_ft, and its own itinerary's single day entry
+  is an empty template (no hours/miles/gainFt filled in) — no authoritative source found giving a
+  specific cumulative-gain figure for this exact line to fill it with confidently. Separately, the
+  stored approach text says the Quartz Creek Trail runs "about 4 miles" to Curry Gap, while the
+  primary 1968 American Alpine Journal first-ascent account (Mike Heath, confirmed as the FA source)
+  describes "two miles" from the road end to Curry Gap — this may simply reflect a trailhead/road
+  that has moved or lengthened since 1968 (common in the Cascades), so not treated as a contradiction,
+  but worth a human check against a current trail description (e.g. WTA) if anyone revisits this route.
+- `wa_le_conte_mountain_northern_aspect`'s `fa` names "Ray W. Clough" as the second climber, but the
+  only source found (Wikipedia, with several mirrors of the same article) names him "Ralph W. Clough"
+  instead — a real discrepancy, but from a single source (the mirrors aren't independent), and a
+  separate GPT-derived knowledge-graph snippet names an entirely different, less-reliable party
+  (Beckey, Beckey, Crooks) for the same peak — not corrected without stronger corroboration (e.g.
+  Beckey's Cascade Alpine Guide, which Wikipedia itself cites).
+- `wa_leche_la_vaca`'s `fa` ("Tom Ramier, Abe Traven and Craig Rankin") is single-sourced with no
+  corroborating or disputing source found. Separately, Mountain Project's own route page describes
+  this climb as 4 pitches at 5.10a/b, while our stored row has 5 pitches at 5.10b — the grades are
+  close enough to be a rounding difference, but the pitch-count mismatch (4 vs. 5) deserves a second
+  look from a human, since Mountain Project is normally authoritative for pitch counts on a route
+  this well-documented.
+
+Clean: `wa_kyes_peak_northeast_ridge`'s `fa` ("Mike Heath, September 14, 1968" — confirmed by a
+primary-source 1968 American Alpine Journal report of this exact ascent); `wa_labor_pains`'s `fa`
+("Steve Risse and Donna McBain, September 1988" — a Cascade Climbers trip-report thread names the
+same pair, consistent with Mountain Project's stored 1988 year); `wa_lake_mountain_pasayten_scramble`'s
+`high_point_ft` (8371, matching SummitPost exactly) and its gain_ft/loss_ft (7300/7300, matching the
+sum of its own 3-day itinerary exactly); `wa_lane_peak_r1` (The Zipper) and `wa_lane_peak_r3`
+(Lover's Lane), whose gain_ft/loss_ft (2000/2000 each) match their own itinerary entries exactly;
+`wa_lemah_mountain_east_route`'s `fa` ("Wallace Burr and party, July 7, 1923" — confirmed by
+Wikipedia and its mirrors) and its gain_ft/loss_ft (4680/4680, within rounding of its own
+itinerary's 4700/4700 sum); and `wa_le_conte_mountain_northern_aspect`'s `high_point_ft` (7762,
+matching Wikipedia exactly). All 10 routes store their coordinates in `waypoints` rather than
+top-level `lat`/`lng`; every summit waypoint checked fell within a plausible location for its
+named peak, and summit-waypoint elevations were within a few feet of each route's stored
+`high_point_ft` throughout.
+
+4 confirmed errors fixed, 3 flagged for human review. Next batch continues id-ascending from
+`wa_lemah_mountain_east_route` (pass 9).
+
+## 2026-11-26 — Pass 9, Batch 589
+
+Checked 10 routes, continuing id-ascending from `wa_lemah_mountain_east_route`: Goatshead Spire
+(Lemah Two), Let it Burn (Colchuck Balanced Rock), East Face (Lexington Tower), and seven Liberty
+Bell lines (Liberty and Injustice for All, Beckey Route, Freedom or Death, Freedom Rider, The Girl
+Next Door, The Independence Route, Northwest Face). `wa_lichen_rock_*` and later ids were not
+reached this batch, so no sub-scope (crag-type) skips applied.
+
+2 confirmed errors fixed, both the same recurring gain_ft/loss_ft pattern (missing field, same
+trailhead both ways):
+- `wa_let_it_burn` (loss_ft NULL -> 4760) — true out-and-back from the Stuart Lake Trailhead;
+  descent_text returns to "the base of the climb" before reversing the same approach.
+- `wa_liberty_bell_girl_next_door` (loss_ft NULL -> 2520) — its own descent_text says it rejoins
+  the Beckey Route's descent back to the same Blue Lake Trailhead its approach starts from.
+
+Flagged for human review, not fixed:
+- `wa_liberty_bell_freedom_rider`'s `fa` names "Brian Burdo"; Mountain Project's current route
+  page spells it "Bryan Burdo," but a 1992 AAC note using "Brian" for what may be a different
+  Liberty Bell route (not clearly the same climb) muddies a clean correction, and no source
+  confirms the stored 1988 date either way. Also missing gain_ft/loss_ft despite a stored
+  high_point_ft=7720 — the route's own descent_text crosses from the East Face pond pullout
+  (approach) to the Blue Lake Trailhead on the opposite side of the mountain (descent), so the
+  usual "same trailhead both ways" fill does not apply and no confident number was computed.
+- `wa_liberty_bell_freedom_or_death` is missing high_point_ft/gain_ft/loss_ft, and its only
+  waypoint is the Liberty Bell summit — but this route can be rappelled from the top of pitch 3
+  without reaching the true summit, so there's no safe way to fill those fields without guessing
+  which exit a given ascent used.
+- `wa_lemah_two_goatshead_spire`'s `fa` ("Donald Goodman and John Mason, August 8, 1982") has no
+  corroborating or conflicting source found anywhere — consistent with it being an obscure,
+  effectively unrepeated tower. Also missing gain_ft/loss_ft with no itinerary or other stored
+  figure on the row to derive them from.
+- `wa_let_it_burn`'s FA date ("late August to early September") doesn't cleanly match Jens
+  Holsten's own blog post (climbed "September 22nd," year inferred ~2010 from the post's URL,
+  vs. our stored "reported in 2011") — close enough to be the same event reported a year later,
+  but not a clean enough match to correct confidently.
+
+Clean (checked against Mountain Project / OpenBeta / AAC / Mountaineers / guidebook-derived
+sources): `wa_liberty_bell_beckey_route`'s `fa` (Fred Beckey, Jerry O'Neil, Charles Welsh,
+September 27, 1946 — matches the 1948 AAC notice and Wikipedia exactly); its gain_ft/loss_ft
+(2520/2546, a ~1% difference on a true out-and-back, within the GPS-jitter tolerance
+`check:profile-gain` already allows, not corrected without a source to prefer one figure over the
+other); `wa_liberty_bell_nw_face`'s `fa`/FFA (Hans Kraus & John Rupley, 1956; Sandy Bill, Ron
+Burgner, Ian Martin & Frank Tarver, 1966 — matches OpenBeta and the Mountaineers' route page
+exactly, including pitch count and grade); `wa_liberty_bell_independence_route`'s `fa`/FFA (Alex
+Bertulis & Don McPherson, 1966; Steve Risse & Keith Hertel, 1991 — matches the 1992 AAJ report and
+Mountain Project exactly) and its gain_ft (2500) vs. loss_ft (2400) difference, which is not an
+error: its own descent_text funnels into the standard Liberty Bell descent that ends at the Blue
+Lake Trailhead (~5400 ft), the opposite side from the East Face pond pullout (~5160-5200 ft) this
+route approaches from, so a different up-elevation and down-elevation is expected and both figures
+check out against each endpoint; `wa_liberty_bell_girl_next_door`'s `fa` (Goldie & Butler, 2011),
+grade (5.9), pitch count (3) and length_m (152, i.e. 500 ft) — all four match Mountain Project and
+OpenBeta exactly; `wa_liberty_bell_freedom_or_death`'s `fa` (Eli Helmuth), grade (5.12a) and pitch
+count (4) — all match Mountain Project exactly; `wa_lexington_tower_east_face`'s `fa` (Steve Marts
+& Don McPherson, 1966) confirmed, and its pitch count (10) and grade (5.9+) match Mountain
+Project's route page exactly (an older SummitPost page instead gives 8 pitches with an A3 section —
+a real source conflict, but Mountain Project's agreement with our own stored figures was treated as
+the stronger match, not independently corrected); `wa_let_it_burn`'s `fa` names (Jens Holsten, Max
+Hasson) confirmed via Holsten's own blog, and its grade (5.12-) and pitch count (9) match a
+stephabegg.com trip report exactly; and `wa_liberty_and_injustice_for_all`'s gain_ft/loss_ft
+(2400/2400, consistent with its own out-and-back East Face approach/descent).
+
+2 confirmed errors fixed, 4 flagged for human review. Next batch continues id-ascending from
+`wa_liberty_bell_nw_face` (pass 9).
+
+## 2026-11-26 — Pass 9, Batch 590
+
+Checked 10 routes, continuing id-ascending from `wa_liberty_bell_nw_face`: Overexposure,
+Serpentine Crack, Sidewinder (Southwest Corner), The Barber Pole, and Thin Red Line (all Liberty
+Bell), Liberty Crack and Liberty Crack (Free) (also Liberty Bell), Liberty Traverse (the 5-summit
+link-up ending on South Early Winter Spire), and both Lichtenberg Mountain routes. No sub-scope
+(crag-type) skips this batch.
+
+1 confirmed error fixed:
+- `wa_liberty_crack` (loss_ft 2546 -> NULL) — stored equal to gain_ft, implying a same-trailhead
+  round trip. But the route's own approach text starts at the SR-20 East Face hairpin pullout
+  (~5200 ft), and its own descent_text says explicitly: "Liberty Crack parties park at the East
+  Face pullout on SR-20 rather than at the Blue Lake Trailhead, so this descent puts you down on
+  the far side of the mountain from the car, meaning either a shuttle or roughly a mile back along
+  the highway shoulder." Its structurally identical sibling `wa_liberty_crack_free` (same approach,
+  same shared Beckey-side descent) already has loss_ft left NULL for this exact reason. No stored
+  waypoint marks the descent's actual exit elevation, so there's no safe number to fill in — nulled
+  the wrong value to match the sibling rather than guessing a replacement.
+
+Flagged for human review, not fixed:
+- `wa_liberty_bell_the_barber_pole`'s `fa` ("Sandy Bill, Cindy Wade, Ron Burgner, Frank Tarver
+  1966") and grade (5.9) have no dedicated source found anywhere (Mountain Project, SummitPost,
+  AAC) — the only hit was an AAC article mentioning the route by name in passing with no grade or
+  FA given. The row is otherwise almost entirely unenriched (no approach, descent, waypoints,
+  season, or hazards stored at all), so this reads as a route that never got a research pass
+  rather than one with a wrong fact on file.
+- `wa_lichtenberg_mountain_se_route`'s gain_ft (2100) and loss_ft (2500) differ by 400 ft despite
+  its own descent_text stating a literal reversal ("Descend by the same line used on the ascent"),
+  which should make the two figures equal. Looking at the stored `gpx`/`elev_pts` track to find the
+  source of the gap: it starts at roughly 47.766°N, -121.077°W, elevation ~3621-3680 ft — about 2.5
+  miles south of, and ~320-380 ft below, the route's own stated Smithbrook Trailhead waypoint
+  (47.8025°N, -121.0766°W, 4000 ft). The track may be sourced from a different start point than the
+  one the route text describes, which would explain the gain/loss mismatch; fixing it needs a
+  trailhead-matched track, not a guessed number.
+
+Already reviewed, no new action: `wa_liberty_crack_free`'s `fa` field mixes a 2016 partial-redpoint
+ascent (Herrington & Hadley) with the 2017 four-person team (Schaefer, Lee, Herrington & Hadley)
+that Mountain Project and the AAC credit for the current bolted free variation — this exact nuance
+was already investigated and deliberately left as-is on 2026-07-09 ("not a clear factual error,
+just incomplete"). Fresh research this round reached the same conclusion (Mountain Project and an
+AAC article both independently credit 2017 to the four-person team; the 2016 sources describe an
+earlier, partial attempt), so not re-flagging.
+
+Clean (checked against Mountain Project / OpenBeta / Wikipedia / SummitPost / PeakVisor):
+`wa_liberty_bell_overexposure`'s `fa` (Ron Burgner & Don McPherson, 1966), grade (5.8), pitch count
+(2) and length_m (61, i.e. 200 ft) — all match Mountain Project and OpenBeta exactly;
+`wa_liberty_bell_serpentine_crack`'s pitch count (4) and grade (5.11+, consistent with Mountain
+Project's "5.11 6c+" alpine rating) match Mountain Project and SummitPost; `wa_liberty_bell_sidewinder`'s
+`fa` (Pete Doorish & Leigh Nason, 1969; variation Bryan Burdo, 1991), pitch count (5), length_m
+(152, i.e. 500 ft) and grade (5.9+) all match Mountain Project exactly; `wa_liberty_bell_thin_red_line`'s
+`fa`/FFA (Jim Madsen & Kim Schmitz, 1967; Kate Rutherford & Mikey Schaefer, Sept 2008) and grade
+(5.12) match Mountain Project, OpenBeta and a Cascade Climbers trip report; `wa_liberty_crack`'s
+length_m (366, i.e. 1200 ft), pitch count (12), grade (5.11a free rating), `fa` (Steve Marts, Fred
+Stanley & Don McPherson, July 1965) and high_point_ft (7720) all match Mountain Project and
+Wikipedia exactly; `wa_liberty_crack_free`'s length_m/pitch count (same 1200 ft/12 pitches),
+original FFA (Brooke Sandahl, 1991) and grade (5.13b) match Mountain Project exactly;
+`wa_liberty_traverse`'s pitch count (26), length_m (610, matching Mountain Project's 606 m within
+rounding), grade (5.9) and high_point_ft (7807) all match Mountain Project/SummitPost/Wikipedia —
+notably its high_point_ft correctly uses South Early Winter Spire's own elevation (7807 ft, the
+traverse's actual final and highest summit) rather than being copy-pasted from Liberty Bell's 7720
+ft, which checks out against both peaks' independently confirmed elevations; and both Lichtenberg
+Mountain routes' high_point_ft (5844) and summit coordinates (47.7882°N, -121.0913°W) match
+Wikipedia and SummitPost within about 100 ft.
+
+1 confirmed error fixed, 2 flagged for human review. Next batch continues id-ascending from
+`wa_lichtenberg_mountain_southeast_ridge` (pass 9).
+
+## Batch 591 (pass 9) — 2026-11-26
+
+Checked 8 routes id-ascending from `wa_lichtenberg_mountain_west_face` through
+`wa_little_annapurna_south_face`.
+
+Note on this run's research tooling: WebFetch could not resolve any of the usual secondary
+sources (americanalpineclub.org publications, summitpost.org, lemkeclimbs.com,
+cascadeclimbers.com, even en.wikipedia.org) — every URL failed DNS resolution as outside this
+session's allowed network domains. Only WebSearch (which runs server-side, not from this
+container) was reachable. Findings below rely on WebSearch result snippets rather than full
+page reads; nothing here required the deeper reads WebFetch would normally allow, but a future
+run should flag this to the user if it blocks something that does.
+
+1 confirmed error fixed: `wa_lincoln_peak_standard`'s `pitches` was stored as 2, contradicted by
+the route's own `climbing_route` and `pitch_detail` arrays, which both independently break the
+climb into the same 5 roped sections (southwest basin/bergschrund approach, the bergschrund/serac
+crux, the lower basin and hidden gully, snow arêtes and traverses, and the X Couloir finish to the
+summit) — and by its own `rappel_detail`, which documents up to 10 rappels on the descent. 2
+pitches is not plausible for a route with that much roped terrain; it reads as a stale value never
+reconciled when the detailed breakdown was written. Set to 5 to match the route's own breakdown.
+
+2 flagged for human review:
+- `wa_lincoln_peak_north_ridge` (name: "Wilkes-Booth (Northwest Face)") — the route's own `name`,
+  `aspect` ("NW") and full description all agree it is a *northwest face* ice route, but its `id`
+  says `north_ridge`. FA (Daniel Coltrane & Michal Rynkiewicz, March 13 2015), grade (WI4,
+  matching the AAC's "IV WI4"), and length (610 m ≈ 2,000 ft, matching the AAC publication's
+  "2,000 feet" exactly) all check out — only the id itself looks mismatched to what the row
+  describes, the same kind of id/content mismatch flagged for `wa_big_kangaroo_southwest_rib` in
+  batch 3. Per route-identity.md this needs a human rename decision, not an auto-fix.
+- `wa_little_annapurna_boola_boola_buttress`, `wa_little_annapurna_northeast_face` and
+  `wa_little_annapurna_northwest_buttress` — all three are effectively unenriched stubs (just
+  `name`/`grade`/`grade_system`, one with `commitment`); nothing stored to fact-check. Flagging
+  for enrichment prioritization rather than auditing further.
+
+Clean / no action needed:
+- `wa_lichtenberg_mountain_west_face` (5.9+, aspect W, dist_km 5.6) — approach, access, hazards
+  and waypoints are all substantive and consistent with the Smithbrook Trailhead → Lake Valhalla
+  approach confirmed by WebSearch results (Lake Valhalla at 4,836 ft, summit 5,844 ft). The route
+  already honestly discloses its own biggest gap in its stored `descent_text` ("No descent is
+  described anywhere for this route"); that is a known gap, not a factual error, so nothing to fix.
+- `wa_lichtenberg_mountain_west_face_west_rib` (Class 4, high_point_ft 5800 on "The Lichtenhorn"
+  west sub-peak, below Lichtenberg's confirmed main-summit elevation of 5,844 ft) — internally
+  consistent, and a lower sub-summit reading below the true summit is expected, not a conflict.
+- `wa_lincoln_peak_north_ridge` / `wa_lincoln_peak_standard` — both store `high_point_ft` 9085 for
+  Lincoln Peak's summit; SummitPost and Wikipedia both give ~9,080 ft. A 5 ft gap is ordinary
+  survey/source variance, not flagged.
+- `wa_lincoln_peak_standard`'s FA (Fred Beckey, Wesley Grande, Herb Staley, John Rupley, July 22
+  1956) matches the same four names and July 1956 date given independently by Lemke Climbs and an
+  AAC publications snippet for Lincoln Peak's first ascent (the AAC snippet names the peak "West
+  Black Butte, Mount Lincoln" without confirming the exact line climbed, so the specific
+  attribution to the X Couloir/SW Face line is plausible but not independently nailed down —
+  noting this but not flagging it, since nothing contradicts it).
+- `wa_little_annapurna_south_face` (5.5, 3 pitches, 151 m, FA Eiichi Fukushima & Laurence
+  Campbell, Sept 6 1969) — grade matches trip-report consensus (~5.5/5.6) found via WebSearch; the
+  approach via Ingalls Creek is geographically consistent with reaching the peak's south side. The
+  specific FA could not be independently corroborated online, but the route is otherwise
+  substantively enriched and the names given (Fukushima in particular) are a known, real pairing
+  from that era of Cascades alpine rock climbing — not flagging an unenrichment-pattern finding
+  here the way the stub Little Annapurna routes above warranted it.
+
+1 confirmed error fixed, 2 flagged for human review. Next batch continues id-ascending from
+`wa_little_annapurna_south_face` (pass 9).
+
+## Batch 592 (pass 9) — 2026-11-26
+
+Checked 10 routes id-ascending from `wa_little_big_chief_mountain_falcon_route` through
+`wa_luahna_peak_east_slopes`.
+
+Note on this run's research tooling: WebFetch could resolve WebSearch's own result pages but
+failed DNS resolution for `publications.americanalpineclub.org` specifically (outside this
+session's allowed network domains) when trying to pull the full AAC Publications writeup on
+Little Mac Spire's Southwest Arête; relied on the WebSearch snippet instead.
+
+2 confirmed errors fixed: `wa_little_sister_north_face` and `wa_little_sister_west_face` both
+stored `high_point_ft` 6526, but the third route up the same peak already in this database,
+`wa_little_sister_southeast_ridge`, stores 6600 for that same true summit — and North Face's
+own overview says it finishes with unroped scrambling *to* that true summit, so its high point
+should agree with the other two routes, not read a lower, false high point. Two independent
+secondary sources corroborate the Southeast Ridge's existing value: SummitPost's Twin Sisters
+Range page gives Little Sister 6,600 ft, and Yellowleaf.org gives 6,620 ft (noting "Little
+Sister" is an unofficial name) — neither supports 6526. Set both to 6600 to agree with the
+peak's own correct route and the sourced elevation. SQL: `audits/sql/2026-11-26-batch-592.sql`
+(checked with `check:sql`, both targets exist).
+
+3 flagged for human review:
+- `wa_little_mac_spire_southwest_route` — its own `corrections` field reads "No route-specific
+  beta found for Little Mac Spire itself; located near Mac Peak in the Deception Lakes area,"
+  which contradicts every other field on the row: the overview, approach, gpx track and
+  coordinates are all specifically and consistently about the Southern Pickets (Terror Basin /
+  Goodell Creek / McMillan Spires, North Cascades NP), nowhere near the Alpine Lakes
+  Wilderness's Deception Lakes. This reads as a stale note left over from an earlier, wrong
+  research pass on a since-corrected row — `corrections` is not rendered to climbers (checked
+  `RouteDetail.jsx`), so it is not a user-facing error, but it is a data-hygiene flag worth a
+  human look, and it means this row's `gear_confidence: "inferred"` and `high_point_ft` (7680)
+  shouldn't be trusted further without a fresh pass. On the elevation specifically: WebSearch
+  turned up a secondary claim that USGS-era maps give Little Mac Spire a shared/undifferentiated
+  height of 7992 ft with neighboring East McMillan Spire, which conflicts with the stored 7680 —
+  but the route's own `data_quality.gaps` already flags "no confirmed GPS coordinates or
+  dedicated topo specific to Little Mac Spire," so this needs a human with a real topo, not a
+  guess from this run.
+- `wa_little_big_chief_mountain_falcon_route` — the only non-null fields are
+  name/grade/pitches/length_m/fa/detailed_rack/approach_logistics; no description, approach,
+  hazards, or waypoints. A Cascade Climbers trip-report thread (2023) confirms the route exists
+  and that Martin Volken named it after a falcon that circled the party near the top, but the
+  thread describes the climbing itself as "200-250m of 4th-low 5th class in a single simul
+  block" — well under this row's stored 549m/15-pitch figure. That trip report may only be
+  describing one section of a longer route rather than the whole thing, so this is not a
+  confirmed contradiction, just inconclusive corroboration; flagging for a deeper research pass
+  rather than guessing at a fix.
+- `wa_little_big_chief_mountain_southwest_face` — effectively an unenriched stub (name only, every
+  other column null); nothing to fact-check, flagging for enrichment prioritization.
+
+Clean / no action needed:
+- `wa_little_sister_southeast_ridge` — this is the route whose own `high_point_ft` (6600) turned
+  out to be the correct value the other two routes on the peak were fixed to match; nothing
+  further to flag here.
+- `wa_little_tahoma_east_shoulder` — FA (J.B. Flett & Henry H. Garrison, August 29, 1894) and
+  `high_point_ft` (11,138 ft) both independently confirmed by multiple sources (Wikipedia,
+  Mountain Project, OpenBeta all agree); approach/descent/permit detail is substantive and
+  internally consistent.
+- `wa_live_free_or_die` — well-documented 2017 Liberty Bell free route (Herrington/Hadley/
+  Keena-Levin); the row's own `data_quality.gaps` already discloses the FA-team-size source
+  dispute, so not re-flagging it here.
+- `wa_lizard_mountain_south_route` — richly enriched Ptarmigan Traverse side-scramble; its own
+  `data_quality.gaps` already discloses the unconfirmed FA and the 7,306-7,420 ft elevation
+  spread across sources, and nothing found this run resolves either gap further.
+- `wa_luahna_peak_east_slopes` — FA (Rodney Glisan, H.H. Prouty, Winthrop Stone, C.W. Whittlesey,
+  Mazamas, August 13, 1911) confirmed by Wikipedia; stored `high_point_ft` 8445 falls within the
+  8,400-8,445 ft range given across that same source's revisions, which is ordinary source
+  variance, not an error.
+
+2 confirmed errors fixed, 3 flagged for human review. Next batch continues id-ascending from
+`wa_luahna_peak_east_slopes` (pass 9).
+
+
+## Batch 593 (pass 9) — 2026-11-26
+
+Checked 8 routes id-ascending from `wa_luna_glacier` through `wa_magic_mountain_northeast_couloir`,
+spanning Phantom Peak, Lundin Peak and Magic Mountain.
+
+Note on this run's research tooling: WebFetch failed DNS resolution for every secondary-source
+domain tried (en.wikipedia.org, summitpost.org, mountainproject.com, climbing-history.org) — same
+restriction noted in batches 591/592. Relied on WebSearch snippets only.
+
+2 confirmed errors fixed:
+- `wa_lundin_peak_south_face_left` and `wa_lundin_peak_west_ridge` — both store the same hazard
+  claim, "a fatal fall on descent is documented (1980)" / "documented fatal fall, 1980". The only
+  Lundin Peak fatality found in repeated searches is an AAC accident report titled exactly "Fall
+  on Rock, Climbing Unroped, Washington, Lundin Peak"
+  (publications.americanalpineclub.org/articles/13198306002): Agris Moruss, 40, fell roughly 450m
+  to his death on Lundin Peak on May 9, **1982**, leading a Boeing Alpine Club student party. No
+  1980 Lundin Peak fatality turned up anywhere (a separate, later Lundin fatality — Rob Crapo,
+  1997 — is also not 1980). Corrected both routes' hazard text from 1980 to 1982. SQL:
+  `audits/sql/2026-11-26-batch-593.sql` (checked with `check:sql`, both targets exist).
+
+2 flagged for human review:
+- `wa_lundin_peak_northwest_face` — unenriched stub (name, discipline, FA, classic only; no
+  description/approach/hazards). Nothing to fact-check.
+- `wa_lundin_peak_southeast_ridge` — same, unenriched stub (gain_ft and classic only).
+
+Note (not flagged separately, left with the fix above): `wa_lundin_peak_south_face_left`'s FA is
+stored as "Mike Preiss & Don Preiss, 2004". The closest external match found is an OpenBeta page
+for a Lundin Peak "South Face (2001 Variation)" crediting FA as "m.preiss/d.preiss ?" (the source
+itself marks it uncertain) — different year, and unclear whether it's the same line as this row's
+South Face Left. Left the stored FA alone since nothing confirms it's wrong, but a human with a
+guidebook could settle the year.
+
+Clean / no action needed:
+- `wa_luna_glacier` (Phantom Peak) — stored `high_point_ft` 8016 agrees with ListsOfJohn (8023 ft
+  LiDAR) and TopoZone (8015 ft); FA (Fred & Helmy Beckey, 1940) independently confirmed by
+  WebSearch. The Access Creek approach detail (branching off the Big Beaver Trail past Luna Camp)
+  matches independent Picket Range trip reports describing that same creek crossing and cirque
+  approach.
+- `wa_lundin_peak_east_ridge` — `high_point_ft` 6057 matches Wikipedia/Mountain Project/the
+  Alpine Lakes peak list; approach mileage (PCT 2mi + Commonwealth Creek trail ~2.5mi to Red Pass)
+  is internally consistent with the stored `dist_km` (7.24 km ≈ 4.5 mi).
+- `wa_magic_mountain_north_face` and `wa_magic_mountain_northeast_couloir` — `high_point_ft` 7610
+  matches Peakbagger/Library of Congress/Mountain-Forecast; the Yawning Glacier span (6,200-6,800
+  ft) and Magic-Pelton col (~6,480 ft) both match SummitPost exactly; the Northeast Couloir's own
+  "Banana Couloir" name and roughly 2,000 ft length (stored `length_m` 610 ≈ 2,000 ft) are
+  independently confirmed by ski trip reports (turns-all-year.com).
+
+2 confirmed errors fixed, 2 flagged for human review. Next batch continues id-ascending from
+`wa_magic_mountain_northeast_couloir` (pass 9).
+
+## Batch 594 (2026-11-26, pass 9)
+
+Checked `wa_magic_mountain_south_ridge` through `wa_mesahchie_peak_west_ridge` (8 routes).
+No confirmed errors — nothing wrong found this run.
+
+Clean / no action needed:
+- `wa_magic_mountain_south_ridge` / `wa_magic_mountain_west_ridge` — `high_point_ft` 7610 matches
+  Wikipedia/SummitPost; the 1938 FA party (Bressler, Clough, Cox, Myers, on the first Ptarmigan
+  Traverse) is independently corroborated.
+- `wa_main_peak_tepeh_towers` — no authoritative elevation exists for the towers themselves
+  (already flagged in the route's own `data_quality`); nothing else contradicted by sources.
+- `wa_martin_peak_west_ridge` — `high_point_ft` 8509 and the unusual 1936 solo FA by Ida Zacher
+  Darr both confirmed via Wikipedia/ListsOfJohn; the summit waypoint (48.2416775, -120.8159911)
+  matches Wikipedia's coordinate (48.241679, -120.815844) almost exactly. The stored FSR
+  8301/Lucerne-dock closure note was cross-checked against Holden Village's own December 2025
+  release and remains accurate and current.
+- `wa_marvin_s_ear` — the AAJ's own Zentler trip report confirms the September 16, 2017 FA
+  date/party, resolving in the stored data's favor a year conflict with an OpenBeta listing
+  (which says 2016).
+- `wa_mcmillan_spire_west_southwest_ridge` — 8,004/8,000 ft summit and Terror Basin approach
+  corroborate.
+- `wa_mesahchie_peak_west_ridge` — `high_point_ft` 8795 and the summit waypoint (48.57845,
+  -120.88044) match ListsOfJohn/mountain-forecast's 48.58N/120.88W exactly.
+
+Flagged for human review:
+- `wa_mcmillan_spire_west_west_ridge` — stored FA "Fred Beckey and Helmy Beckey, August 29, 1940"
+  has an unverifiable exact date and a disputed party: Wikipedia and Peakbagger credit only Fred
+  Beckey, while one trip-report source (Eric's Base Camp) names both brothers; no source confirms
+  the August 29 date. Left unchanged — neither version could be confirmed against an authoritative
+  source (Beckey's own guidebook or the AAJ archive were not reachable this run).
+
+0 confirmed errors fixed, 1 flagged for human review, 7 clean. WebFetch was unavailable this run
+(DNS blocked for secondary-source domains, consistent with recent batches); relied on WebSearch
+snippets only. Next batch continues id-ascending from `wa_mesahchie_peak_west_ridge` (pass 9).
+
+## Batch 595 (2026-11-26, pass 9)
+
+Checked `wa_middle_peak_north_face` through `wa_monte_cristo_peak_standard_route_variation_1`
+(8 routes). 1 confirmed error fixed.
+
+Fixed (SQL in `audits/sql/2026-11-26-batch-595.sql`):
+- `wa_monte_cristo_peak_standard_route_variation_1` — `fa` spelled the first ascensionist
+  "James K. Keyes"; Wikipedia's Monte Cristo Peak entry (citing Beckey's Cascade Alpine Guide)
+  and this DB's own sibling route on the same peak, `wa_monte_cristo_peak_scramble` ("North Col"),
+  both give "James M. Keyes". Corrected the initial to match.
+
+Clean / no action needed:
+- `wa_middle_peak` (area) — `elevation_ft` 8185 and the summit coordinate (48.30639, -120.99403)
+  match ListsOfJohn's "Gunsight Peak" entry (8,184 ft LiDAR / 8,198 ft map, 48.30654/-120.99427)
+  almost exactly — LoJ tracks this as the single named summit of the Gunsight Range's three
+  sub-peaks (North/Middle/South), which Mountain Project lists separately; Middle Peak is
+  described there as the range's highest point, consistent with the coordinate match.
+- `wa_mixup_peak` (area) — `elevation_ft` 7440 matches the Peakbagger-sourced figure Wikipedia
+  cites for Mix-up Peak (other secondary sources give 7450-7460, within normal survey variance).
+- `wa_colchuck_balanced_rock` (area) — `elevation_ft` 8240 and coordinates (47.4914, -120.8188)
+  match Wikipedia/ListsOfJohn's LiDAR figure and 47°29'29"N 120°49'08"W exactly.
+- `wa_monte_cristo_peak` (area) — `elevation_ft` 7136 matches Wikipedia; FA "James M. Keyes and
+  W. Zerum — 1923" on `wa_monte_cristo_peak_scramble` matches Wikipedia/Beckey exactly.
+- `wa_south_early_winters_spire` (area) — `elevation_ft` 7807 and coordinates (48.512275,
+  -120.655395) match Wikipedia/SummitPost closely.
+- `wa_mojo_rising` — FA "Mark Allen, Tom Smith, Joel Kauffman, 2006" matches a 2006
+  cascadeclimbers.com first-ascent trip report by Mark Allen naming the same three climbers and
+  year (III 5.11 A1 then, later freed to the stored 5.11b).
+- `wa_milk_n_honey` — FA date (August 24, 2010) and two of three partners (Craig Rankin, Abe
+  Traven) corroborated by a cascadeclimbers.com trip report dated the same day; the report's
+  author (likely the third partner, "Thomas Ramier") refers to themself only as "myself," so
+  that name is uncontradicted but not independently confirmed.
+
+Checked but inconclusive (not flagged — no source contradicts the stored data, just none found
+to confirm it either):
+- `wa_middle_peak_north_face` FA "Doug Klewin and Dan McNerthney, December 1978" — no source
+  found either way.
+- `wa_mix_up_peak_east_face` FA "Wesley Grande and Jack Kendrick, 1947" — AAJ/Mountaineers hits
+  for Wes Grande place him on other 1948 Cascades first ascents, but nothing on Mix-up Peak
+  itself; Jack Kendrick doesn't appear in any source found.
+- `wa_mixup_peak_pbs_late_night_special` — a 2026 route with essentially no other stored data;
+  too new/obscure to find a corroborating source this run.
+- `wa_middle_peak_traverse_route` — minimal stored data (no `fa`, no elevation/coordinate fields
+  of its own); nothing to check beyond the area-level elevation above, which is clean.
+
+1 confirmed error fixed, 0 flagged for human review, 6 clean, 1 route (PBS Late Night Special)
+with too little data/too recent to check, plus the inconclusive FA checks noted above. WebSearch
+only this run (no WebFetch attempted). Next batch continues id-ascending from
+`wa_monte_cristo_peak_standard_route_variation_1` (pass 9).
+
+## Batch 596 (2026-11-26, pass 9)
+
+Checked `wa_monte_cristo_peak_standard_route_variation_2` through
+`wa_mount_adams_northwest_ridge` (8 routes, all but the first on Mount Adams). 1 confirmed
+error fixed, 2 flagged for human review.
+
+Fixed (SQL in `audits/sql/2026-11-26-batch-596.sql`):
+- `wa_monte_cristo_peak_standard_route_variation_2` — same "James K. Keyes" -> "James M.
+  Keyes" `fa` typo already fixed on its sibling `_variation_1` in batch 595. Same sources
+  (Wikipedia/Beckey, and this DB's own `wa_monte_cristo_peak_scramble`).
+
+Flagged for human review (not fixed — no clean source either confirms or contradicts
+cleanly enough to write a correction, but each is worth a second look):
+- `wa_mount_adams_lyman_glacier` — `fa` "Cornelius Molenaar and Robert W. Craig, September
+  1948." Both climbers have a well-documented joint first ascent the same year, but on a
+  *different* mountain: the Nisqually Icefall on Mount Rainier, dated July 15, 1948 (AAJ
+  1949). No source ties either climber to Mount Adams' Lyman Glacier specifically. This
+  doesn't prove the DB is wrong — the same pair could plausibly have climbed both in one
+  season — but the same-pair/same-year/different-peak coincidence is suspicious enough to
+  flag rather than leave silently as "clean."
+- `wa_mount_adams_northwest_ridge` — `name` ("North Ridge (West Face)") and `fa`
+  ("Molenaar, Johnson, Ostro, and Startzell, September 1960") are internally correct and
+  verbatim-match Mountain Project's own distinct route of that exact name
+  (mountainproject.com/route/119565020). The problem is the row's **id**: Mount Adams also
+  has a separate, differently-named "Northwest Ridge" route (summitpost.org/158220) and a
+  third "North Face of Northwest Ridge" ice route (summitpost.org/158222, FA credited there
+  to Givler/LeBlond/McGowan 1967) — neither of which this row's id should be aliasing. This
+  is a route-identity mismatch (wrong id attached to otherwise-correct name/fa content), not
+  a wrong fact shown to a climber, so it's out of scope for a simple UPDATE under this
+  audit's SQL-fix pattern and is left for a human to resolve via the route-identity
+  procedure (`docs/codebase/route-identity.md`) rather than renamed here.
+
+Clean / no action needed:
+- `wa_mount_adams_adams_glacier` — `fa` "Fred Beckey, Dave Lind, and Robert Mulhall, July
+  1945" confirmed independently by Mountain Project, Beckey's own 1946 AAJ article ("Cascade
+  Climbs, 1945"), and Wikipedia's Adams Glacier article — all three climbers and the month
+  agree. `elevation_ft`/coordinates consistent with the rest of the Mount Adams rows.
+- `wa_mount_adams_north_ridge` — `fa` "A.G. Aiken, Edward J. Allen, and Andrew J. Burge,
+  1854" (credited as the first ascent of Mount Adams itself) uses the spelling and party
+  most sources give (USGS/CVO's historical account, citing Aiken's own 1907 account to
+  historian George Himes); one 1913 secondary account names a different third climber
+  (Col. B.F. Shaw instead of Burge), a genuine historical dispute rather than a DB error, so
+  left as-is. No source places the 1854 ascent itself on the south side instead of the
+  north/North Ridge side the DB attaches it to, so the route attribution is not contradicted.
+
+Checked but inconclusive (not flagged — no source contradicts the stored data, just none
+found to confirm it either):
+- `wa_mount_adams_lava_glacier_headwall` `fa` "Edward Cooper and Mike Swayne, July 3, 1961"
+  — an AAJ note places Mike Swayne on Mount Adams' east side via Killen Creek in early July
+  1961, consistent with but short of confirming the exact headwall FA and Cooper's name.
+- `wa_mount_adams_avalanche_white_salmon_glaciers` `fa` "Angus, Moreau, 1957" — no source
+  found naming either climber in connection with Mount Adams.
+- `wa_mount_adams_mazama_glacier_headwall` — `fa` is null in the DB; nothing to check.
+  Approach/permit text (Yakama Nation tribal permit at Bird Creek Meadows) reads plausibly
+  but wasn't independently re-verified this run.
+
+1 confirmed error fixed, 2 flagged for human review, 2 clean, 3 inconclusive (not flagged).
+WebSearch only this run (WebFetch to usgs.gov/wikipedia.org/summitpost.org/
+americanalpineclub.org was blocked by this session's network allowlist; relied on
+search-engine snippets of those pages). Next batch continues id-ascending from
+`wa_mount_adams_northwest_ridge` (pass 9).
+
+## 2026-11-26 — batch 597 (pass 9): Mount Adams Pinnacle Glacier Headwall through Mount Baker Coleman–Deming
+
+Checked: `wa_mount_adams_pinnacle_glacier_headwall`, `wa_mount_adams_south_climb`,
+`wa_mount_adams_wilson_glacier_headwall`, `wa_mount_anderson_eel_glacier`,
+`wa_mount_baker_boulder_glacier`, `wa_mount_baker_boulder_park_cleaver`,
+`wa_mount_baker_cockscomb_ridge`, `wa_mount_baker_coleman_deming`.
+
+Flagged for human review (not fixed — no source confirms a specific correct replacement,
+but each is worth a second look):
+- `wa_mount_baker_boulder_glacier` `fa` "LaConnor Expedition, 1891" — a first climb of the
+  Boulder Glacier on Aug 24, 1891 is independently documented, but no source anywhere names
+  a "LaConnor Expedition," and the only other 1891 Mount Baker ascent found in sources (the
+  mountain's second overall ascent, Valentine Lowe + 8 men via Glacier Creek) was a
+  different route. The party name looks fabricated or garbled from another record; left
+  unfixed since no source gives who the Boulder Glacier climbers actually were.
+- `wa_mount_baker_cockscomb_ridge` `fa` "Chuck Murley, John Musser, and Klindt Vielbig, July
+  4, 1961 (first complete ascent)" — an OpenBeta/climbing-database entry matches this
+  exactly, but a SummitPost page dates the ridge's first complete ascent to July 4, 1960
+  (same day/month, no names given, one year off). Could be the same climb misdated by one
+  source or a separate claim; not clean enough to pick a side.
+- Area-vs-route elevation mismatch: `areas` row `wa_mount_anderson` stores
+  `elevation_ft` 7323, while its own route `wa_mount_anderson_eel_glacier` stores
+  `high_point_ft` 7330 — the two DB rows disagree with each other, and neither value is the
+  clean consensus figure externally either (Wikipedia: 7330; ListsOfJohn: 7326 LiDAR / 7321
+  map; SummitPost/Mountaineers: 7321). Left for a human to pick and reconcile both rows
+  rather than guessed here.
+
+Clean / no action needed:
+- `wa_mount_baker_coleman_deming` `fa` "Edmund Coleman and party, August 17, 1868 (first
+  ascent of Mount Baker)" — confirmed by Wikipedia and HistoryLink (Coleman, John Tennant,
+  Thomas Stratton, David Ogilvy, summit 4pm Aug 17, 1868); USGS CVO agrees on date/roster
+  with minor spelling variants.
+- `wa_mount_adams_pinnacle_glacier_headwall` `fa` "Gary Faulkes, Phil Lizee, 1965" —
+  matches Mountain Project (June 1965), uncontradicted elsewhere.
+- `wa_mount_anderson_eel_glacier` `fa` "1920 by Fairman B. Lee and party of 13" — confirmed
+  by Wikipedia and Mountaineers materials (Aug 5, 1920, Fairman B. Lee, party of 13; "Eel"
+  is "Lee" spelled backward). One SummitPost comment's "party of 20" looks like a minority
+  outlier against two independent confirming sources.
+- `wa_mount_adams_south_climb` stored permit text ($20/person 16+, required above 7,000 ft
+  May 1–Sep 30, group cap 12) matches Recreation.gov's current Mt. Adams Climbing Pass
+  listing and the standard Forest Service wilderness group-size rule exactly. gain_ft
+  6600 / loss_ft 6700 against high_point 12276 and the 5,600 ft trailhead check out
+  arithmetically (the ~100 ft gain/loss spread is explained by the route's own stated
+  up-and-over of Piker's Peak on both legs).
+
+Checked but inconclusive (not flagged — no source contradicts the stored data):
+- `wa_mount_baker_boulder_park_cleaver` `fa` "Joe Morovits and party, July 2, 1894" —
+  Mountain Project is the only source for this exact date/attribution. Morovits's famous,
+  well-documented ascent of Mount Baker was a *solo* 1892 trip (usually tied to Park
+  Glacier), so a separate 1894 ascent "with a party" on this line is plausible as a distinct,
+  lesser-known trip but not independently corroborated.
+- `wa_mount_adams_wilson_glacier_headwall` gain_ft/loss_ft both stored as exactly 6700/6700
+  for a loop that climbs one side of the mountain and descends a different, easier line —
+  directionally plausible (same start/end elevation) but identical-to-the-foot figures for
+  an asymmetric route read more like a placeholder than two independently measured numbers.
+  Not contradicted by anything concrete, so left as a soft note rather than flagged.
+
+0 confirmed errors fixed, 3 flagged for human review, 4 clean, 2 inconclusive (not
+flagged). WebSearch only this run; WebFetch was not attempted. Next batch continues
+id-ascending from `wa_mount_baker_coleman_deming` (pass 9).
+
+## Batch 598 (2026-11-27, pass 9)
+
+Checked `wa_mount_baker_coleman_headwall` through `wa_mount_blum_north_ridge`
+(id-ascending), 10 routes across Mount Baker (6 routes), Mount Barnes, Mount Berge,
+Mount Bigelow and Mount Blum.
+
+Confirmed error, fixed (SQL in `audits/sql/2026-11-27-batch-598.sql`):
+- `wa_mount_barnes` (`areas` table) `elevation_ft` was 5986, one foot off from this DB's
+  own `wa_mount_barnes_scramble.high_point_ft` (5987) and from Wikipedia, TopoQuest, and
+  Lists of John, which all independently agree on 5,987 ft — and whose coordinates all
+  match this DB's stored area lat/lng almost exactly. Corrected to 5987.
+
+Flagged for human review:
+- `wa_mount_berge_east_ridge` area/route `elevation_ft` 7948 — external sources split
+  7948 to 7960 ft, and one trip report specifically argues the north peak's surveyed
+  7948 ft point may be the true high point (not the commonly-cited 7951-7960 figure), so
+  this isn't a clean error in either direction.
+
+Verified clean:
+- `wa_mount_baker_north_ridge` `fa` "Fred Beckey, Ralph Widrig, Dick Widrig, August 7,
+  1948" — confirmed via an AAC first-ascent report and Beckey's own first-ascents list,
+  which both give the same date and roster.
+- `wa_mount_bigelow_tribute_to_richard` elevation + coordinates (8449 ft,
+  48.218615/-120.353895) — matches Wikipedia's elevation and TopoQuest's coordinates
+  (48.21847/-120.35370) almost to the decimal.
+- `wa_mount_barnes_scramble`'s own elevation + coordinates (5987 ft,
+  47.783995/-123.576185) — matches Wikipedia, TopoQuest, and Lists of John closely.
+- `wa_mount_blum_north_ridge` elevation (7685 ft) — the most-cited figure across sources,
+  despite a normal 7680-7687 ft spread between them.
+- Mount Baker's shared summit elevation (10781 ft), consistent across all 6 Baker routes
+  checked this batch and matching USGS.
+
+Checked but inconclusive (not flagged — no source contradicts the stored data):
+- `wa_mount_baker_coleman_headwall` `fa` "Ed Cooper, Phil Bartow, Donald Grimlund, David
+  Nicholson, August 1957" — could not reach a source this run that confirms or
+  contradicts it.
+- `wa_mount_baker_park_glacier_headwall` `fa` "Norm Bodine, Jim Friar, Tim Keliher, July
+  4-5, 1971" — an AAC note independently confirms Bodine and Friar completing a new
+  variation of the Cockscomb route on July 4-5, but doesn't name the article's author, so
+  Keliher as the third climber is unconfirmed rather than contradicted.
+- `wa_mount_blum_north_ridge` `fa` "Dave Hutchinson, Phil Leatherman, Mark Weigelt,
+  September 16, 1972" — unconfirmed; a 1972 regional AAJ note mentions Mark Weigelt among
+  active climbers that year but doesn't mention Mount Blum.
+
+1 confirmed error fixed, 1 flagged for human review, 5 clean, 3 inconclusive (not
+flagged). WebFetch could not resolve summitpost.org, publications.americanalpineclub.org,
+mountainproject.com, climberkyle.com, or en.wikipedia.org this run (blocked for this
+session); all research used WebSearch's own result summaries instead. Next batch
+continues id-ascending from `wa_mount_blum_north_ridge` (pass 9).
+
+## Batch 599 (2026-11-27, pass 9)
+
+Checked `wa_mount_buckindy_scramble` through `wa_mount_crowder_northeast_ridge`
+(id-ascending), 8 routes across Mount Buckindy, Mount Cameron, Mount Challenger, Mount
+Chaval, Mount Christie, Mount Claywood, Mount Constance and Mount Crowder.
+
+Confirmed error, fixed (SQL in `audits/sql/2026-11-27-batch-599.sql`):
+- `wa_mount_christie` (`areas` table) `elevation_ft` was 6182, one foot off from this
+  DB's own `wa_mount_christie_west.high_point_ft` (6181) and from Wikipedia (6,181 ft
+  NAVD 88) and TopoQuest (6181 ft MSL, NAD83), which independently agree; a stale
+  Wikipedia mirror (6183 ft) and SummitPost (6177 ft) are the only outliers. Corrected
+  to 6181.
+
+Flagged for human review:
+- `wa_mount_christie_west` — a route-identity mismatch, not a fact error: the id says
+  "west" but the row's own `name` ("North Couloir / Christie Glacier"), `face`, and
+  `approach`/`descent_text` all describe a line approached and climbed from the north
+  side of the peak. Left for human resolution via route-identity.md rather than SQL'd
+  here.
+
+Verified clean:
+- `wa_mount_buckindy_scramble` `fa` "Don Grimlund, Dave Nicholson, and Win Trueblood,
+  August 28, 1955" — matches Wikipedia's first-ascent credit (citing The Mountaineer,
+  1955) exactly.
+- `wa_mount_challenger_challenger_glacier` `fa` "Philip Dickert, Jack Hossack, and
+  George MacGowan, September 7, 1936" — matches Mountain Project and SummitPost, and
+  corroborated by Dickert's own 1936 Mountaineer article "The Challenge of Challenger."
+  The route's own `high_point_ft` (8207 ft) also matches the most-cited USGS/Wikipedia
+  figure (already self-noted in `data_quality`).
+- `wa_mount_chaval_north_ridge`'s own peak elevation (7127 ft) — matches Wikipedia; two
+  TopoZone/TopoQuest listings giving ~6502-6503 ft are clear outliers (likely a
+  different, nearby benchmark) and don't move the consensus.
+- `wa_mount_constance_west_arete`'s own peak elevation (7756 ft) — matches Wikipedia and
+  Peakery; SummitPost's 7743 ft is a minor (13 ft) outlier. The route's own
+  `corrections` field already discloses the 5.4-vs-5.5 grade-source split, so no action
+  needed there either.
+- `wa_mount_crowder_northeast_ridge`'s own peak elevation (7082 ft) and coordinates —
+  match Wikipedia closely; TopoQuest's 7099 ft and TopoZone's 7044 ft are the outliers.
+
+Checked but inconclusive (not flagged — no source contradicts the stored data):
+- `wa_mount_claywood_standard` `fa` "Mountaineers Club outing party (including Philip
+  Rogers and Winona Bailey), August 3, 1920" — confirmed only that Winona Bailey wrote
+  the 1920 Mountaineer account of that outing and that it mentions Mount Claywood by
+  sight from the Northeast Burn; could not reach a source confirming an actual summit,
+  Rogers' participation, or the August 3 date this run.
+- `wa_mount_cameron_standard` `fa` — none stored; the route's own `data_quality` field
+  already says "No confirmed first-ascent history or date found for Mount Cameron,"
+  which this run's search also failed to turn up, so the gap is already accurately
+  disclosed rather than hidden.
+
+1 confirmed error fixed, 1 flagged for human review, 5 clean, 2 inconclusive (not
+flagged). Next batch continues id-ascending from `wa_mount_crowder_northeast_ridge`
+(pass 9).
+
+## Batch 600 (2026-11-27, pass 9)
+
+Checked `wa_mount_crowder_southwest_route` through `wa_mount_degenhardt_southwest_route`
+(id-ascending), 8 routes across Mount Crowder, Mount Cruiser, Mount Custer, Mount Daniel,
+Mount Deception and Mount Degenhardt.
+
+No confirmed errors this batch (no SQL file).
+
+Verified clean:
+- `wa_mount_crowder_southwest_route` — peak elevation (7082 ft, already confirmed clean in
+  batch 599) and its `fa`/`corrections` wording, which explicitly credits the peak's 1962 FA
+  (Cal Magnusson, Jack Ardussi, Don Mech, Don Schmechel) as the *peak's* first ascent, not this
+  route's — a Wikipedia mirror independently confirms those four names and the 1962 date for
+  the peak.
+- `wa_mount_cruiser_nw_face_corner` and `wa_mount_cruiser_south_corner` — Mount Cruiser's shared
+  peak elevation (6104 ft) matches Wikipedia and SummitPost exactly.
+- `wa_mount_custer_standard` `fa` "Frank Dawe, Roy Mason, and Karl Teichman, 1958" matches
+  SummitPost's first-recorded-ascent credit; elevation (8630 ft) matches WTA and ListsOfJohn.
+- `wa_mount_daniel_daniel_glacier` and `wa_mount_daniel_lynch_glacier` — Mount Daniel's shared
+  peak elevation (7960 ft) matches SummitPost/Peakery/Yellowleaf (TopoZone's 7884 ft is the lone
+  outlier); both routes' cross-referenced claim that the Mountaineers made the first recorded
+  ascent via Lynch Glacier in 1925 is confirmed directly by the Mountaineers' own Lynch Glacier
+  route page and by Wikipedia.
+- `wa_mount_deception_standard` — peak elevation (7788 ft) matches Wikipedia, SummitPost, and a
+  LiDAR-based ListsOfJohn figure, all in agreement.
+- `wa_mount_degenhardt_southwest_route` — peak elevation (8107 ft) initially looked like an
+  outlier against Wikipedia's older 8,000 ft and TopoQuest's 8,021 ft, but ListsOfJohn's
+  LiDAR-based figure is exactly 8,107 ft (explicitly noting the older map value was 8,020 ft),
+  closely corroborated by Peakbagger's independent LiDAR figure of 8,102 ft — the stored value is
+  the more authoritative, modern survey figure, not an error.
+
+Checked but already self-disclosed, not re-flagged (same as the precedent set for
+`wa_mount_constance_west_arete` in batch 599 — a disclosed source split isn't a hidden error):
+- `wa_mount_cruiser_south_corner` `grade` "5.3" — the Mountaineers and SummitPost both give 5.0
+  for this route; the route's own `data_quality.gaps` already states this exact 5.0-vs-5.3 split
+  between The Mountaineers/Wikipedia and Mountain Project, so the ambiguity is already disclosed
+  rather than hidden.
+- `wa_mount_cruiser_nw_face_corner` `fa` "Wayne Wallace and David Parker, 2004" — consistent with
+  their documented Sawtooth Ridge traverse but not found verbatim in a primary source this run;
+  already flagged as "reasonably likely but not independently confirmed" in the route's own
+  `data_quality.gaps`.
+
+0 confirmed errors, 0 flagged for human review, 8 clean. WebFetch to Wikipedia/SummitPost/
+Mountaineers/Peakbagger mirrors was unavailable again this run (network allowlist); all research
+used WebSearch's result summaries. Next batch continues id-ascending from
+`wa_mount_degenhardt_southwest_route` (pass 9).
+
+## Batch 601 (2026-12-02, pass 9)
+
+Checked `wa_mount_despair_east_route` through `wa_mount_fricaba_standard` (id-ascending),
+8 routes across Mount Despair, Mount Ellinor, Mount Fairchild, Mount Fernow, Mount Ferry,
+Mount Formidable and Mount Fricaba.
+
+No confirmed errors this batch (no SQL file).
+
+Verified clean:
+- `wa_mount_despair_east_route` `fa` "Fred Beckey, Lloyd Anderson, and Clint Kelley, July 2,
+  1939" and `high_point_ft` 7296 — matches Wikipedia, the Mountaineers' own history, and
+  Beckey's own account calling Despair "my first first ascent" (already self-disclosed in
+  `corrections` re the 7,292-vs-7,296 ft split).
+- `wa_mount_despair_northeast_buttress` `fa` "Eric Wehrly and Rolf Larson, July 28-29, 2014" —
+  a July 28, 2014 trip report/forum thread for the NE ("Bipolar") Buttress, 5.9, ~3,700 ft,
+  tagged to Wehrly's own account, corroborates the date and route; Wehrly & Larson are a known
+  North Cascades new-routing partnership in the surrounding years (Zorro Face 2013, Mt. Triumph
+  Memento Mori 2015, South Hozomeen north face 2016 per AAJ), consistent with this being the
+  same pair's FA. No AAJ writeup found for this specific route this run.
+- `wa_mount_ellinor_southeast_chute`'s shared summit elevation (waypoint 5944 ft) — matches WTA
+  and the Mountaineers exactly; Wikipedia's 5952 ft is the lone outlier.
+- `wa_mount_fairchild_standard` `fa` "Denny Pruitt, Dan Baker, Jack Christiansen, and Roy Etten,
+  1963" and `high_point_ft` 6900 — both match Wikipedia/PeakVisor with no contradicting source.
+- `wa_mount_fernow_southeast_face` `fa` "Oscar Pennington and Hermann Ulrichs, 1932" and
+  `high_point_ft` 9249 — both match Wikipedia exactly (and Wikipedia's own caution that a
+  *different*, 6,190 ft Mount Fernow exists in King County doesn't apply here — this route's
+  area is the North Cascades/Glacier Peak Wilderness peak).
+- `wa_mount_ferry_standard` `high_point_ft` 6195 — matches Wikipedia/Peakbagger; TopoQuest's
+  6177 ft is the lone outlier.
+- `wa_mount_formidable_south_face` `fa` "Calder Bressler, Ray Clough, Bill Cox, and Tom Myers
+  (Ptarmigan Club), July 25, 1938" and `high_point_ft` 8325 — both match Wikipedia/SummitPost/
+  Mountain Project exactly (SummitPost's "Bessler"/"Ralph Clough" spellings are the same source
+  variance already seen elsewhere in this audit, not a conflict).
+- `wa_mount_fricaba_standard` `fa` "Don Bechlem & Jack Newman, 1957" and `high_point_ft` 7139 —
+  both match Wikipedia/SummitPost/Grokipedia (citing the Olympic Mountains Climbing Guide); the
+  7,132 ft LiDAR figure is a 7 ft, non-contradicting variant.
+
+Flagged for human review (not SQL'd — current status unconfirmed):
+- `wa_mount_fernow_southeast_face.road` names a specific Little Giant Fire closure order,
+  "06-17-07-2026-40," stated to run "September 3 through October 31, 2026 unless lifted
+  sooner." A search this run found a *different*, later order — "06-17-07-2026-46," dated
+  October 14, 2026 — for the same fire, with containment reported at 100% by some point
+  afterward, but no source surfaced the `-46` order's own terms or confirms whether it lifted,
+  extended, or merely renumbered the `-40` closure. Since today is well past the stated Oct 31
+  end date, this road/closure text is likely stale, but without the `-46` order's actual text
+  this run can't say what the correct replacement sentence should be. (The separate, unrelated
+  storm-damage closure on the same road, FR 6200 beyond Atkinson Flat Campground through Dec
+  31, 2027, was independently confirmed still active and is NOT the subject of this flag.)
+
+Checked but inconclusive, not flagged:
+- `wa_mount_despair_northeast_buttress`'s single waypoint is named "Mount Despair North
+  Summit" at the *same* coordinates (48.737185, -121.376675) as the plain "Mount Despair
+  summit" waypoint on `wa_mount_despair_east_route`. No source this run mentioned a separate
+  "North Summit" on Despair distinct from its one listed summit, so this reads as inconsistent
+  waypoint naming between the two routes rather than two real, distinct points — but since the
+  coordinates and elevation themselves are correct either way, there's nothing to fix in the
+  data, just a naming mismatch worth a human glance if anyone touches these waypoints.
+
+0 confirmed errors, 1 flagged for human review, 7 clean. WebFetch to cascadeclimbers.com,
+skisickness.com, and the Forest Service alerts pages was blocked by this session's network
+allowlist again; all research used WebSearch's result summaries. Next batch continues
+id-ascending from `wa_mount_fricaba_standard` (pass 9).
+
+## Batch 602 (2026-12-02, pass 9)
+
+Checked `wa_mount_fury_east_direct_east_ridge` through `wa_mount_herman_standard_scramble`
+(id-ascending), 8 routes across Mount Fury (East and West Peaks), Mount Goode, Mount Hardy and
+Mount Herman.
+
+1 confirmed error fixed — SQL in `audits/sql/2026-12-02-batch-602.sql`:
+- `wa_mount_fury_east_direct_east_ridge` and `wa_mount_fury_east_southeast_glaciers` both stored
+  `high_point_ft` 8356, a 2022 theodolite-survey figure for East Fury that its own author's 2024
+  GPS resurvey (countryhighpoints.com) superseded after finding the 2022 figure's reference point
+  (Luna Peak) was assumed at the wrong elevation; the 2024 resurvey puts East Fury's rock summit
+  at 8321.5 ft, independently corroborated by ListsOfJohn's LiDAR figure of 8325 ft — both close
+  to this DB's own `areas.elevation_ft` for `wa_mount_fury_east` (8322) and its third route,
+  `wa_mount_fury_east_north_buttress` (already 8322, untouched). Corrected both outliers to 8322.
+- `wa_mount_fury_west_west_ridge` stored `high_point_ft` 8322 — the East Fury figure above, not
+  West Fury's own. Its sibling route `wa_mount_fury_east_mongo_ridge` and the `wa_mount_fury_west`
+  area row both already agree on 8303, matching the 2022 survey's West Fury figure (8305 ± 10 ft,
+  the only figure found specific to West Fury). Corrected to 8303.
+
+Flagged for human review (not SQL'd):
+- `wa_mount_fury_east_mongo_ridge` is a route-identity mismatch like `wa_mount_christie_west` in
+  batch 599: its id says "fury_east" but its `area_id` is `wa_mount_fury_west`, and every source
+  (Wayne Wallace's solo FA account, AAC, Alpinist, Mountain Project) places Mongo Ridge on West
+  Fury's southwest buttress, not East Fury. Left for `route-identity.md` resolution.
+- `wa_mount_fury_east_north_buttress`'s `fa` "Fred Beckey and Dan Davis, July 1962" could not be
+  corroborated by any source this run. The only Beckey/Davis 1962 first ascent found elsewhere is
+  of a different mountain entirely (Gannett Peak, Wyoming), which raises suspicion of a mix-up,
+  but no source surfaced a verified correct FA for this route to replace it with.
+
+Checked but inconclusive, not flagged:
+- `wa_mount_fury_east_direct_east_ridge`'s `fa` date — Anthony Mendoza's own account is internally
+  split between a 1975 climb with Alan Fries (which he separately calls the "Standard direct
+  route") and a September 1976 climb he calls the Direct East Ridge; whether these are the same
+  route climbed twice or two different lines isn't resolved by available sources.
+- `wa_mount_fury_east_southeast_glaciers`'s `fa` claims "first ascent of East Fury" by Keller and
+  the Fireys in 1960; a secondary, non-authoritative account (a SummitPost summit-register
+  comment) instead credits East Fury's actual first ascent to the Ptarmigan Climbing Club in the
+  1930s. Could be a first-ascent-of-this-route vs. first-ascent-of-the-peak conflation rather than
+  an error, not clear enough either way to fix.
+
+Verified clean:
+- `wa_mount_fury_east_mongo_ridge`'s FA attribution (Wayne Wallace, solo, August 2006 — the exact
+  day range is disputed across sources, but person/year/grade all agree) and `grade` "5.10"
+  (matches Wallace's own VI 5.10 rating; Beckey's later V downgrade is a commitment-grade
+  reassessment, not a technical-grade dispute).
+- `wa_mount_goode_northeast_buttress` `fa` "Fred Beckey and Tom Stewart, August 6, 1966" (matches
+  the Mountaineers, Mountain Project and SummitPost) and `high_point_ft` 9220 ft (matches the area
+  row, uncontradicted by any source found).
+- `wa_mount_hardy_snow_scramble`'s elevation (8099 ft) matches Wikipedia and ListsOfJohn's
+  LiDAR-based figure.
+- `wa_mount_herman_standard_scramble`'s elevation (6285 ft) matches the Mountaineers' own route
+  page; other sources range 6240–6286 ft, but none states 6285 ft is specifically wrong.
+
+1 confirmed error (3 UPDATEs), 2 flagged for human review, 4 clean. WebFetch to wikipedia.org,
+summitpost.org, countryhighpoints.com and cascadeclimbers.com was blocked by this session's
+network allowlist again; all research used WebSearch's result summaries. Next batch continues
+id-ascending from `wa_mount_herman_standard_scramble` (pass 9).
+
+## Batch 603 (2026-12-02, pass 9)
+
+Checked `wa_mount_hinman_east_route` through `wa_mount_index_north_face` (id-ascending), 8 routes
+across Mount Hinman (5 routes), Mount Hopper, Mount Howard and Mount Index's North Peak. Skipped
+`wa_mount_index_bluebell` mid-range — its `area_id` (`wa_north_norwegian_buttress`) is `area_type`
+`crag`, out of this audit's peak-only scope.
+
+0 confirmed errors. 1 flagged for human review (not SQL'd):
+- `wa_mount_hopper_standard`'s `high_point_ft` (6120 ft, matching the `wa_mount_hopper` area row)
+  sits between two independent sources that disagree with each other: WTA and SummitPost both
+  give 6114 ft, while TopoQuest/MyTopo (USGS topo-quad based) give 6102 ft. No source matches
+  6120 ft exactly, and no figure here is clearly the authoritative one — this is a small (8-18 ft)
+  spread typical of an unsurveyed Olympics peak, not an obvious data error, but it doesn't
+  self-corroborate either. Left for a GNIS/LiDAR lookup rather than guessed at.
+
+7 verified clean:
+- `wa_mount_hinman_east_route`, `wa_mount_hinman_southeast_route` and `wa_mount_hinman_west_route`
+  are bare routes (approach/descent text only, or nothing) — nothing stored to contradict, and
+  the two with approach text describe the same East Fork Foss / Necklace Valley / La Bohn Gap
+  approach as the enriched `hinman_glacier` route on the same peak, consistently.
+- `wa_mount_hinman_west_ridge` — no contradicted facts; its "rotten ridge rock" watch_out and
+  approach via La Bohn Lakes match the peak's other routes.
+- `wa_mount_hinman_hinman_glacier`'s `high_point_ft` (7492 ft, matches Wikipedia and the area row
+  exactly) and `fa` ("1928, party unknown" — matches Wikipedia/The Mountaineers, which also have
+  no named 1928 party). Its hazard text describing the Hinman Glacier as dead/non-flowing since
+  2022 matches extensive 2022-23 press coverage (Mauri Pelto's survey found it reduced to a few
+  stagnant patches, 4% of its 1958 size) and a peak coordinate (47.568595, -121.214785) matching
+  an independent mountain-forecast.com listing almost exactly.
+- `wa_mount_howard_south_slope`'s `high_point_ft` (7063 ft) matches Wikipedia exactly, and its
+  coordinates match the route's own summit waypoint and a general westof-Lake-Wenatchee location
+  cross-checked against SummitPost.
+- `wa_mount_index_north_face`'s `fa` ("Lionel Chute and Victor Kaartinen, 1929... Fred and Helmy
+  Beckey, July 1, 1945, may have been first to the North Peak's true summit") matches a detailed,
+  corroborated climbing history: Chute/Kaartinen's ~1929 climb on today's standard north-face line
+  is now understood (per a 2004 Harry Majors account and Wikipedia's talk page) to have reached
+  only a false summit, while the Beckeys' 1945 ascent — following Chute's line to the final summit
+  — is credited by The Mountaineers as the actual first ascent of the true summit. `high_point_ft`
+  (5357 ft) matches that same account exactly, and matches the area row.
+- Mount Hopper's and Mount Index North Peak's coordinates both independently matched external
+  sources (Mount Hopper: 47.62934/-123.29657 vs. GNIS-sourced 47.62934°/-123.29657° almost exact;
+  Mount Index North Peak's area sits at the expected Gold Bar/US-2 location).
+
+0 confirmed errors, 1 flagged, 7 clean. WebFetch to wikipedia.org, summitpost.org and similar
+domains was blocked by this session's network allowlist again; all research used WebSearch's
+result summaries. Next batch continues id-ascending from `wa_mount_index_north_face` (pass 9).
+
+## Batch 604 (2026-12-02, pass 9)
+
+Checked `wa_mount_johnson_deception_chimney` through `wa_mount_lago_south_slope_south_face`
+(id-ascending), 8 routes across Mount Johnson (6 routes, Olympic Mountains Needles Range),
+Mount La Crosse, and Mount Lago (Pasayten Wilderness).
+
+0 confirmed errors. 1 flagged for human review (not SQL'd):
+- `wa_mount_johnson_staircase_route`'s `fa` ("Dick Oswin in 1920") predates Mount Johnson's own
+  documented naming history by 20 years: Wikipedia credits the peak's "believed" first ascent to
+  Elvin Johnson and George Martin in 1940 (the mountain is named for them), with some sources
+  hedging 1935. No source found this run mentions a "Dick Oswin" at all, in the Olympics or
+  elsewhere, so this isn't a case like batch 603's Mount Index North Face (where two corroborated
+  accounts explained a false-summit/true-summit split) — here there's no second source to
+  reconcile the dates with, just an unsupported claim that conflicts with the peak's own credited
+  history. Left for human lookup in a guidebook (Olympic Mountain Rescue's *Olympic Mountains: A
+  Climbing Guide*) rather than guessed at.
+
+7 verified clean:
+- `wa_mount_johnson_deception_chimney` and `wa_mount_johnson_rumble_gully` share an fa (Lex
+  Maxwell, Joe Gleason, and Louis Ulrich, 1933) that no source confirms or contradicts — Mount
+  Johnson's individual named routes (it is an obscure, guidebook-only Needles-range scramble peak
+  with no accessible Mountain Project route list or SummitPost route log this run) aren't
+  independently documented online, consistent with dozens of earlier Olympic/Needles-range routes
+  in this audit that could only be checked against the peak's own Wikipedia entry.
+- `wa_mount_johnson_northwest_face` (fa: Jim Kurtz and Tom Pinkerton, 1950) and
+  `wa_mount_johnson_south_terrace_route` (fa: Lex Maxwell, Louis Ulrich, and Rolla Goold, 1961) —
+  same: unconfirmable but not contradicted by anything found.
+- `wa_mount_johnson_southwest_route` (Class 3) — bare route, nothing stored to contradict.
+- `wa_mount_la_crosse_scramble`'s fa (Richard Paulson, William Ryer, Paul Wiseman, and Frank
+  Woodworth, 1928) is unconfirmed but not contradicted; its stored elevation/prominence vs.
+  Wikipedia discrepancy is already disclosed in the route's own `data_quality.gaps`, so it isn't a
+  new finding. Its road, approach, and hazards text (Duckabush River Road access, La Crosse Pass
+  Trail, no water at the pass, lingering snow, bears) are internally consistent and match the
+  Olympic NP wilderness-permit pattern established elsewhere in this audit.
+- `wa_mount_lago_south_slope_south_face`'s fa (Hermann Ulrichs and Dick Alt, 1933) matches a
+  Wikipedia mirror exactly; SummitPost's note (citing historian Harry Majors) that Wernstedt may
+  have made an earlier, unconfirmed 1926 ascent is itself speculative and doesn't contradict the
+  mainstream-credited date. Its elevation (8,745 ft) matches most sources; one listing's 8,748 ft
+  is a 3-ft rounding difference, not a contradiction. Its Pasayten Wilderness access/permit/road
+  text (Hart's Pass/Robinson Creek, free self-issue permit, Ptarmigan Fire closure note) is
+  internally consistent.
+
+0 confirmed errors, 1 flagged, 7 clean. WebFetch to wikipedia.org, mountainproject.com,
+summitpost.org and similar domains was blocked by this session's network allowlist again; all
+research used WebSearch's result summaries. Next batch continues id-ascending from
+`wa_mount_lago_south_slope_south_face` (pass 9).
+
+## Batch 605 (2026-12-02, pass 9)
+
+Checked `wa_mount_lawson_standard` through `wa_mount_mccausland_n_route` (id-ascending), 8
+routes across Mount Lawson (Olympic NP), Mount Logan (North Cascades NP, 3 routes), Mount
+Mathias (Olympic NP), Mount Maude (Chiwawa/Entiat, 2 routes), and Mount McCausland (Stevens
+Pass/Lake Valhalla).
+
+0 confirmed errors. 2 flagged for human review (not SQL'd):
+- `wa_mount_maude_r1`'s `fa` lists a fourth climber, "Don Gordon," on the 1957 North Face first
+  ascent alongside Beckey/Rupley/Staley. The only primary source found (the AAC's 1958 "North
+  Face of Mount Maude" report) names John Rupley, Fred Beckey, and Herb Staley plus an unnamed
+  fourth party member — the piece's own uncredited author/byline — and a different 1957 AAC item
+  pairs "Rupley and Gordon" on an unrelated climb that same year (Mount Baring, where they turned
+  back). That is not a contradiction, just a nearby name in an unrelated account, so Gordon's
+  presence on Maude is unconfirmed rather than disproven. Left for a full-text 1958 AAJ lookup
+  rather than guessed at.
+- `wa_mount_lawson`'s area row `prominence_ft` (2521) sits inside a source disagreement:
+  SummitPost's climbing list matches it exactly (2521 ft), while Wikipedia gives 2541 ft for the
+  same peak. No deciding source found this run, so left alone per the don't-guess rule — same
+  shape as batch 603's Mount Hopper elevation conflict.
+
+6 verified clean:
+- `wa_mount_logan_fremont_glacier` — elevation (9087 ft) and fa ("Lage Wernstedt, 1926") both
+  match Wikipedia and Cascade Alpine Guide-sourced accounts; this is the standard, most-climbed
+  route on the peak.
+- `wa_mount_logan_r1` (Banded Glacier) and `wa_mount_logan_r2` (Douglas Glacier) — both match
+  Beckey-derived Mountaineers route descriptions for the Easy Pass approach, Christmas Tree Col,
+  and the Banded-Douglas col linking the two glaciers; elevation matches the area row on both.
+- `wa_mount_mathias_scramble` — elevation (7156 ft) matches Wikipedia/PeakVisor; fa ("Yves
+  Eriksson and Jim Hawkins, 1957") matches Wikipedia's peak FA. No source explicitly ties that FA
+  to the west face specifically rather than another line, but that link is already disclosed in
+  the route's own `data_quality.gaps`, so it isn't a new finding.
+- `wa_mount_maude_r2` (Entiat Icefall) — elevation (9082 ft) matches the area row and Mount
+  Maude's documented height; its glacial-recession hazard note matches Mountaineers/SummitPost
+  accounts of that face.
+- `wa_mount_mccausland_n_route` — elevation (5747 ft) matches most trail sources (Mountaineers,
+  WTA) within Wikipedia's 6-ft rounding variance; the Smithbrook Trailhead/Lake Valhalla approach
+  matches WTA/Mountaineers descriptions.
+
+0 confirmed errors, 2 flagged, 6 clean. WebFetch to publications.americanalpineclub.org was
+blocked by this session's network allowlist again (same signature as prior runs' blocks on
+wikipedia/mountainproject/summitpost); all research used WebSearch's result summaries. Next
+batch continues id-ascending from `wa_mount_mccausland_n_route` (pass 9).
+
+## Batch 606 (2026-12-02, pass 9)
+
+Checked `wa_mount_meany_standard` through `wa_mount_persis_west_ridge` (id-ascending), 8 routes
+across Mount Meany (Olympic NP), Mount Mystery (Olympic NP), Mount Norton (Olympic NP), Mount
+Olympus (3 routes, Olympic NP), and Mount Persis (2 routes, Mt. Baker-Snoqualmie NF).
+
+1 confirmed error, fixed (`audits/sql/2026-12-02-batch-606.sql`):
+- Mount Meany's area row (`wa_mount_meany`) stored `elevation_ft` 6702 and `prominence_ft` 1935 —
+  no source found supports either number, including a direct check of listsofjohn.com's
+  LiDAR-based lists. Two independent sources (Wikipedia, citing Peakbagger.com, and PeakVisor)
+  agree on 6,695 ft / 1,895 ft, and this peak's own route row (`wa_mount_meany_standard.
+  high_point_ft`) already carries the correct 6695. Aligned the area row to match.
+
+1 flagged for human review (not SQL'd):
+- `wa_mount_norton_scramble`'s `high_point_ft` (6319) and the `wa_mount_norton` area row's
+  `elevation_ft` (6397) disagree by 78 ft, and both are independently sourced: 6319 matches
+  listsofjohn.com's LiDAR-based map figure, 6397 matches Wikipedia/PeakVisor. Unlike Mount Meany
+  above, there's no uncorroborated outlier here to correct — just two legitimate, differently-
+  measured values — so left alone per the don't-guess rule. This area's `prominence_ft` (600)
+  was already flagged on the same elevation-source split in an earlier batch; this is the
+  matching elevation-side split.
+
+Also noted, not SQL'd (a completeness gap, not a factual error — out of scope for this audit):
+`wa_mount_olympus_2_north_ridge_via_blue_glacier` ("North Ridge via Blue Glacier") is a real,
+distinct route — confirmed via SummitPost/Mountaineers route pages as the 5.4 rock finish to the
+summit block, separate from the 4th-class scramble finish of its sibling
+`wa_mount_olympus_blue_glacier` ("Blue Glacier (Standard Route)") — but the row itself is almost
+entirely unenriched (no coordinates, elevation, approach, descent, or hazards; only name,
+discipline, grade, pitches and length are populated). Worth a slot in `enrich:next-batch`.
+
+5 verified clean:
+- `wa_mount_mystery_standard` — elevation (7639 ft) and prominence (1119 ft) match Wikipedia and
+  PeakVisor exactly; no fa is stored and none was found either, consistent. The route's account
+  of a solo climber's fatal fall near the peak's south end/Del Monte ridgeline in July 2022
+  matches NPS and local news reporting in detail (name, age 38, dates, ~40 ft fall).
+- `wa_mount_olympus_blue_glacier` — elevation (7980 ft) and prominence (7838 ft) match the
+  standard figures; fa ("Lorenz A. Nelson party (The Mountaineers), Aug 13, 1907") matches the
+  American Alpine Club's detailed account of the West Peak's first ascent, which names Nelson
+  and that exact date (distinct from the July 17 Browne-led Middle Peak ascent and a less-
+  detailed Aug 12 source, both for different parties/peaks).
+- `wa_mount_olympus_west_ridge` — fa ("1964, Gary Maykut, Len Miller, and Joe Witte") matches
+  Mountain Project's route page exactly; single-sourced (user-contributed, no independent AAJ
+  confirmation found) but not contradicted, so not a new flag.
+- `wa_mount_persis_west_ridge` — elevation (5464 ft) matches multiple sources; fa ("Harry B.
+  Hinman's party, 1917") remains unconfirmed by any source found (as the row's own phrasing
+  already implies) but isn't contradicted either.
+- `wa_mount_persis_the_hexorcist` — fa ("Likely Bryan Burdo & Bill Enger, 1985") is already
+  hedged with "Likely" in the stored text; no corroborating or contradicting source found.
+
+1 confirmed error, 1 flagged, 5 clean, 1 completeness note. WebSearch only (no WebFetch attempts
+this batch). Next batch continues id-ascending from `wa_mount_persis_west_ridge` (pass 9).
+
+## 2026-12-03 (batch 607) — pass 9
+
+Checked eight routes: Mount Pilchuck (East Ridge, Standard Route), Mount Price (Hester Lake
+Route), Mount Pugh (Pika Slab), and four on Mount Rainier (Curtis Ridge, Disappointment
+Cleaver, East Success Couloir, Edmunds Headwall).
+
+1 confirmed error fixed, 1 flagged, 6 clean — and the fix is a **regression**, not a new find.
+`wa_mount_rainier_curtis_ridge`'s `high_point_ft` had reverted to 13800, the exact value this
+audit identified as wrong and corrected to 14406 in batch 433 (2026-10-23) — the row's own
+summit waypoint ("Columbia Crest") has carried `elevFt: 14406` the whole time and never
+changed, so the row was self-contradictory again. Batch 524 (2026-11-12) explicitly confirmed
+this row read 14406 "used consistently" across all ten Rainier routes checked that day, so the
+revert happened sometime between 2026-11-12 and today — re-applied the same fix (see
+`audits/sql/2026-12-03-batch-607.sql`).
+
+Flagged rather than fixed, same row: its `data_quality.gaps` still says "No public GPS track
+found for this route," but it now carries a 611-point `gpx` track sitting in the right place
+(White River/Glacier Basin/St. Elmo Pass/Winthrop Glacier/Curtis Ridge/Camp Schurman — not the
+~40-mile-off North Bend track batch 85 once cleared from this same row) — the gaps text is
+stale against the row's own data, but confirming the new track is genuine/usable needs a human
+look, not a guess. Also noted, not re-fixed: `dist_km` (29.77) matches the old doubled value
+batch 85 corrected to 13.7, but the `itinerary` has since been rewritten as a 3-day loop
+(6.5 + 5 + 5.5 mi) that doesn't cleanly re-derive that old one-way figure, so no replacement
+number was guessed — whether this is also a reverted regression or an intentional rewrite needs
+a human to say.
+
+Clean (6): `wa_mount_pilchuck_east_ridge` and `wa_mount_pilchuck_standard_route` — nothing new;
+the area's still-unresolved elevation figure (flagged in batches 2, 84 and 85 and not re-derived
+here) is unchanged. `wa_mount_price_hester_lake_route` — its Alpine Lakes Wilderness self-issue
+permit window ("May 15-Oct 31") checked against the Mt. Baker-Snoqualmie NF's own wilderness
+page, current. `wa_mount_pugh_pika_slab` — the fa/beta first-ascent contradiction flagged in
+batch 433 ("Leland Windham, July 2023" vs. beta's own "first-ascent info ... not published")
+persists unresolved; not a new finding. `wa_mount_rainier_disappointment_cleaver` — its
+`high_point_ft` (14410) is internally consistent with its own summit waypoint; this is the
+already-adjudicated 14406-vs-14410 Rainier elevation dispute (NGS's long-standing official
+figure vs. a newer survey), not a catalog error, and this audit does not re-litigate it.
+`wa_mount_rainier_edmunds_headwall` — its 1957 FA party and 14112 ft Liberty Cap high point
+(already confirmed in batch 434) are unchanged. `wa_mount_rainier_east_success_couloir` — FA
+(Senner/Walstrom, confirmed by Mountain Project as July 17, 1960) matches; the route is still
+almost entirely unenriched otherwise, a completeness gap outside this audit's scope.
+
+WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from
+`wa_mount_rainier_edmunds_headwall` (pass 9).
+
+## 2026-12-03 (batch 608) — pass 9
+
+Eight routes on Mount Rainier: Emmons-Winthrop, Fuhrer Finger, Fuhrer Thumb, Gibraltar Ledges,
+Ingraham Direct, Kautz Glacier, Kautz Headwall, Liberty Ridge.
+
+2 confirmed errors fixed (each touching multiple rows), 0 newly flagged, 1 clean (plus several
+already-adjudicated items left as-is).
+
+**Fixed:**
+- Seven of the eight routes (every one except Liberty Ridge) carried an identical permit
+  sentence: "...overnight high camps also need a wilderness permit." NPS's own climbing page
+  (nps.gov/mora/planyourvisit/climbing.htm) states the opposite of what that implies: "even if
+  you are not camping, or 'single pushing', you are still required to obtain a Wilderness
+  Permit." The old wording could read as "no camp, no permit needed," which is wrong and the
+  kind of thing a single-push climber would actually rely on. Liberty Ridge, in the same batch,
+  already had corrected wording ("...even for a single-push climb") — used as the template to
+  bring the other six in line (see `audits/sql/2026-12-03-batch-608.sql`). This looks like
+  shared boilerplate text likely present on other WA Rainier routes this pass hasn't reached
+  yet; left as a note for a future batch or a human sweep rather than hand-fixed outside this
+  batch's scope.
+- `wa_mount_rainier_kautz_headwall`'s `fa` misspelled "Patrik Callis." Every source found — the
+  AAC's 1964 report on the climb (Callis, Don Gordon, Dan Davis, July 8), an MSU Exponent
+  profile ("Patrick Callis — professor by day, climbing legend by night"), outsidebozeman.com's
+  "My First Time: Pat Callis" — spells it Patrick/Pat, never Patrik. Corrected; the rest of the
+  `fa` (Dan Davis, Don Gordon, July 8, 1963) already matches the AAC report and is unchanged.
+
+**Clean / already-adjudicated, not re-flagged:**
+`wa_mount_rainier_emmons_glacier` (fa matches the 1956 Mountaineers history and a 1935
+Mountaineer reprint of George James's own 1885 account); `wa_mount_rainier_fuhrer_finger` (fa
+matches Molenaar's 1956 route summary and SummitPost); `wa_mount_rainier_fuhrer_thumb` (fa
+matches SummitPost; single-sourced, not contradicted); `wa_mount_rainier_gibraltar_ledges` (fa
+is the mountain's well-documented 1870 FA); `wa_mount_rainier_ingraham_direct` (fa correctly
+states the route's own first ascensionist is unknown while citing the mountain's 1870 FA);
+`wa_mount_rainier_kautz_glacier` (fa party matches sources; the stored text doesn't commit to an
+exact date, so it doesn't collide with sources that disagree with each other — July 28 vs. June
+26-28, 1920). `wa_mount_rainier_liberty_ridge` — clean: its "Jim Borrow" was already confirmed
+in a past batch as an accepted alternate name for Will H. Borrow Jr.; its `alpine_grade` 'IV'
+(sources describe the route as commitment "Grade V") was already flagged for a human with a
+guidebook in a past batch and is unchanged; its 14,112 ft high point is the already-adjudicated
+Liberty Cap figure for this route, not re-litigated.
+
+WebSearch only; WebFetch to publications.americanalpineclub.org and nps.gov was blocked by this
+session's network allowlist (same signature as prior runs). Next batch continues id-ascending
+from `wa_mount_rainier_liberty_ridge` (pass 9).
+
+## 2026-12-03 (batch 609) — pass 9
+
+Eight routes: Mowich Face, Nisqually Icefall, North Mowich Icefall, Ptarmigan Ridge, Sunset
+Ridge, Tahoma Glacier, Willis Wall (all Mount Rainier) and South Face / Redoubt Glacier (Mount
+Redoubt).
+
+2 confirmed errors fixed, 1 flagged for human review, 1 completeness-only gap noted, 4
+clean/already-adjudicated.
+
+**Fixed:**
+- Six of these eight Rainier routes (`mowich_face`, `nisqually_icefall`, `ptarmigan_ridge`,
+  `sunset_ridge`, `tahoma_glacier`, `willis_wall`) still carried the stale permit sentence batch
+  608 already corrected on seven *other* Rainier routes and flagged as "likely present on other
+  WA Rainier routes not yet reached this pass." Reaching them now — brought them in line with
+  the same NPS-sourced wording (see `audits/sql/2026-12-03-batch-609.sql`).
+- `wa_mount_rainier_tahoma_glacier`'s `fa` invented a third climber, "Alfred Drewry," on the 1891
+  Tahoma Glacier first ascent. Every independent source found — an NPS Nature Notes list ("1891 -
+  Van Trump and Riley. Via North Tahoma Glacier."), an NPS elk-study compilation quoting the
+  original 1891 *Olympia Tribune* account ("Van Trump and Dr. W. Riley of Olympia"), and a 1920
+  Mountaineer annual's annotation on Van Trump's own route map — names exactly two climbers, never
+  a third, and none give Riley a first name. Corrected to "Philemon Van Trump and Dr. W. Riley of
+  Olympia, with a dog, 1891" — dropping the fabricated name, replacing the unconfirmed "Warren"
+  with what the sources actually say, and keeping "with a dog," which a Spokesman-Review
+  historical-records list independently corroborates ("first ascent by a dog: 1891").
+
+**Flagged, not fixed:**
+- `wa_mount_rainier_sunset_ridge`'s `fa` date, "August 27-28, 1938," doesn't cleanly match either
+  source found: the climbing party's own AAC account (Don M. Woods) describes a August 26-29 trip,
+  while a separate NPS route list gives the summit date as August 29, 1938. Neither pins down
+  "27-28" specifically, and the full AAC article (which would likely resolve this) sits behind
+  publications.americanalpineclub.org, blocked by this session's network allowlist. Needs a human
+  with access to that article or Beckey's guide to confirm the exact day(s).
+
+**Completeness gap, not an error:** `wa_mount_rainier_north_mowich_icefall` is almost entirely
+unenriched (no fa, grade, hazards, descent, gear — only an access.closures note survived from the
+batch that added the stub).
+
+**Clean / already-adjudicated, not re-flagged:** `wa_mount_rainier_mowich_face` — its Central
+Mowich Face fa party (Dee Molenaar, Gene Prater, Jim Wickwire, Dick Pargeter) matches Molenaar's
+own 1967 AAJ report naming the same four; the stored text gives no exact date for that party, so
+it doesn't collide with the 1967 publication year. `wa_mount_rainier_nisqually_icefall` — fa
+(Dee Molenaar and Bob Craig, July 15, 1948) matches Molenaar's own AAJ report "First Ascent of the
+Nisqually Icefall" exactly. `wa_mount_rainier_ptarmigan_ridge` — fa party (Wolf Bauer and Jack
+Hossack) matches The Mountaineer's 1935 annual and Mountain Project; stored text omits the exact
+date (September 8, 1935) but doesn't contradict it. `wa_mount_rainier_willis_wall` — fa (Charles
+Bell, solo, West Rib, June 1961) matches Wikipedia's current attribution, which it states was
+reached after Wickwire and Molenaar investigated and compared photographs with Bell; a secondary
+source calls Bell's claim disputed, but this is the same "single-sourced, not contradicted by a
+second investigated source" bar used in past batches, not a new finding.
+`wa_mount_redoubt_south_face` — fa (Jimmy Cherry and Bob Ross, 1930) matches Wikipedia and
+PeakVisor; coordinates for both this route and all seven Rainier routes above fall within a
+plausible bounding box for their respective peaks.
+
+WebSearch only; WebFetch to nps.gov, npshistory.com and en.wikipedia.org was blocked by this
+session's network allowlist — same signature as batch 608, now a consistent pattern worth a
+human checking the allowlist config. Next batch continues id-ascending from
+`wa_mount_redoubt_south_face` (pass 9).
+
+## Batch 610 (pass 9) — 2026-12-03
+
+Mount Sefrit (Bloody Head Couloir, Southeast Ridge), Mount Si (Trail), Mount Spickard (Silver
+Glacier, Southwest Route), Mount St. Helens (Monitor Ridge, Worm Flows), Mount Steel (First
+Divide Route). 3 confirmed errors fixed, 1 flagged, 4 clean.
+
+Fixed: (1) Mount St. Helens's elevation_ft/high_point_ft stored 8365 on the area row and both
+routes, but the worm_flows route's own text already said 8,363 ft — USGS CVO and Wikipedia both
+give 8,363 ft; corrected area + both routes to 8363. (2) Mount Spickard's area elevation_ft
+(8983) disagreed with its own routes' high_point_ft (8979) and Wikipedia/WTA (8,979-8,980 ft);
+corrected the area row to 8979. (3) `wa_mount_spickard_southwest`'s fa misspelled Fred Beckey's
+brother as "Helmi Beckey" — AAC's obituary and The Mountaineers both spell it "Helmy"; corrected.
+
+Flagged: `wa_mount_steel_first_divide`'s access field claims (as of Aug 23, 2026) the North Fork
+Skokomish and Home Sweet Home trails are closed for the Bear Gulch Fire; search found Staircase/
+FS-24 reopened July 8, 2026 (before that date) but nothing recent enough to confirm the North
+Fork Skokomish Trail's current status — left alone, needs a human check against NPS/USFS alerts.
+
+Clean (4): both Mount Sefrit routes (elevation/prominence match Wikipedia/Peakbagger exactly);
+Mount Si Trail (3,900 ft high point matches WTA's own figure for the maintained trail, distinct
+from the separate Haystack summit scramble); Mount Steel (elevation/prominence match Wikipedia/
+listsofjohn). All 8 routes' coordinates plausible for their peaks. WebSearch only; WebFetch to
+nps.gov confirmed still blocked by this session's network allowlist, same as every prior batch.
+Next batch continues id-ascending from `wa_mount_steel_first_divide` (pass 9).
+
+SQL: `audits/sql/2026-12-03-batch-610.sql`
+
+## 2026-12-09 — Pass 9, Batch 611
+
+Eight routes across two peaks, id-ascending from `wa_mount_steel_standard` through
+`wa_mount_stuart_stuart_range_traverse`: Standard Scramble (Mount Steel); Direct North Ridge,
+Girth Pillar, Gorillas in the Mist, Ice Cliff Glacier, North Ridge (Complete), Stuart Glacier
+Couloir, Stuart Range Traverse (Mount Stuart).
+
+**One error reconfirmed, still outstanding on the live DB — re-SQL'd:**
+`wa_mount_stuart_direct_north_ridge`'s top-level `lat`/`lng` (47.81595, -122.37455) is still the
+same lowlands-near-North-Bend coordinate first flagged in batch 526 (2026-11-12, pass 8); the
+live table shows that proposed fix was never applied by a human. Re-submitted unchanged in
+`audits/sql/2026-12-09-batch-611.sql` (same target: the area's verified summit coordinate,
+47.475118, -120.903144), pre-flighted clean with `check:sql`.
+
+Independently reconfirmed clean via fresh WebSearch: Mountain Project's own figures for Girth
+Pillar (2,000 ft/606 m, 11 pitches, Grade V) and Stuart Glacier Couloir (1,700 ft/515 m, 6
+pitches, Grade IV) match this catalog's `length_m`/`pitches` almost exactly. Ice Cliff Glacier's
+`length_m` (610) also matches MP's 2,000 ft/606 m header — not a copy-paste artifact despite
+sharing a near-identical `gain_ft` with Girth Pillar (the two lines genuinely converge at the
+same false summit). `wa_mount_steel_standard`'s approach/descent prose (Duckabush Trailhead,
+Big Hump, Five Mile/Ten Mile/Duckabush Camp, the unmarked Marmot Lake climbers' route) is
+internally consistent with its own stated one-way distance ("over 21 miles" plus cross-country),
+`gain_ft` 6200, `dist_km` 80.47 round trip, and `high_point_ft` 6225.
+
+**Needs human verification, not SQL'd — sources conflict, unchanged from batch 526:**
+- `wa_mount_stuart_direct_north_ridge`'s FA year (stored 1963): a fresh WebSearch of the Alpine
+  Institute's route history states the direct variation was established "seven years later" than
+  Beckey & Marts' 1963 ascent — i.e. 1970 — which would also make it consistent with this
+  catalog's own `wa_mount_stuart_north_ridge` row (already crediting the toe-to-summit Gendarme
+  line to "Hargis & Ossiander, 1970"). Mountain Project's own listing is internally
+  self-contradictory on this date (prose says 7 years later, its FA field says 1963), so this
+  stays flagged rather than fixed on cross-route inference alone.
+- `wa_mount_stuart_girth_pillar`'s FA year (1983 per Mountain Project vs 1984 per an Alpine
+  Institute trip report) — still unsettled, no new source found this pass.
+
+Not independently checked this batch: `wa_mount_stuart_stuart_range_traverse`'s 40-pitch figure
+(plausible for a multi-peak ridge traverse, not cross-checked pitch by pitch). No coordinates on
+the other six rows (all null at the route level) looked implausible. WebFetch to
+mountainproject.com and alpineinstitute.com both still blocked by this session's network
+allowlist, same signature as every prior batch — WebSearch snippets were the only source
+available. The live in-scope count is unchanged.
+
+Next batch continues id-ascending from `wa_mount_stuart_stuart_range_traverse` (the next in-scope
+id after it is `wa_mount_stuart_west_ridge`).
+
+SQL: `audits/sql/2026-12-09-batch-611.sql`
+
+
+## 2026-12-09 — Pass 9, Batch 612
+
+Eight routes, id-ascending from `wa_mount_stuart_west_ridge` through `wa_mount_thomson_west_ridge`
+(Mount Stuart West Ridge; Mount Teneriffe Kamikaze Trail + Standard Route; Mount Terror North
+Face, East Ridge [id `southeast_face`], Stoddard Buttress, West Ridge; Mount Thomson West Ridge).
+
+**Two confirmed errors fixed, both re-submissions of earlier-proposed fixes found still
+outstanding on the live DB** (same pattern as batch 611's Stuart coordinate re-submission —
+the research held up, the UPDATE just never got pasted into the SQL Editor):
+- All four `wa_mount_terror_*` routes still store an identical `gain_ft` of 6000 against a
+  shared 8151 ft summit and 600 ft trailhead — impossible, as batch 154 (2026-08-27) already
+  showed. Re-submitted that batch's 7551 ft fix unchanged; now also corroborated by a fresh
+  WebSearch hit (a SummitPost West Ridge comment citing "18.2 miles round trip, 7600' total
+  gain" for this approach).
+- `wa_mount_terror_west_ridge`'s `grade`/`rock_grade` still store "5.6" against batch 527's
+  (2026-11-12) four-independent-source finding that this is the easiest way up Terror, closer
+  to Class 5.0. Re-submitted that fix unchanged.
+
+**One prior flag resolved (upgraded from "unverified" to "confirmed"):**
+`wa_mount_thomson_west_ridge`'s `fa` ("Fred Beckey, Helmy Beckey, Robert Craig & William Ford,
+1940") was previously left merely uncontradicted. A fresh WebSearch found SummitPost's own West
+Ridge page names this exact four-person roster directly, while the one conflicting source
+(OpenBeta/UKClimbing's Anderson/Beckey/Beckey/Crooks/Lind roster) is independently known to be
+Forbidden Peak's 1940 FA party — a different mountain, not a second account of this climb. No
+SQL needed; the stored value is now directly corroborated.
+
+**Still flagged, unresolved (3):** `wa_mount_terror_stoddard_buttress`'s FA (solo 1984 + a 1985
+variant) — fresh search again found no AAJ or primary source either way. Mount Terror's
+`north_face`/`southeast_face` `dist_km` (28.97/32.99, implying ~36–41 mi round trip under the
+app's documented `dist_km*2` convention) against several external estimates clustering at
+18–20 mi — not fixed, per CLAUDE.md's warning against bulk-normalizing this column's mixed
+conventions. `wa_mount_terror`'s 1932 FA naming three climbers (Degenhardt, Martin, Strandberg)
+vs. Wikipedia/NPS's two (Degenhardt, Strandberg) — fresh search again sided with the two-climber
+version but didn't surface the earlier batch's specific third-climber source, so left open.
+
+**Clean (3):** Mount Stuart's elevation/coordinates and West Ridge FA; both Teneriffe routes —
+all reconfirmed, unchanged from prior passes.
+
+WebFetch to mountainproject.com/summitpost.org/americanalpineclub.org again blocked by this
+session's network allowlist; WebSearch snippets were the only source available.
+
+Next batch continues id-ascending from `wa_mount_thomson_west_ridge` (next in-scope id:
+`wa_mount_triumph_northeast_ridge`).
+
+## 2026-12-09 — Pass 9, Batch 613
+
+Eight routes id-ascending from `wa_mount_tom_scramble` through `wa_mushroom_tower_standard`
+(Olympics and North Cascades peaks). Note: the live in-scope query actually surfaces four
+routes between `wa_mount_thomson_west_ridge` and `wa_mount_triumph_northeast_ridge` that
+batch 612's note didn't anticipate — `wa_mount_tom_scramble`, `wa_mount_torment_south_ridge`,
+`wa_mount_torment_torment_forbidden_traverse`, and `wa_mount_townsend_standard` — all four are
+peaks with an alpine/mountaineering discipline tag, so in scope; re-ran the scope query live
+rather than trusting the prior note and picked up from there.
+
+**Fixed (1):** `wa_mount_triumph`'s area `elevation_ft` (7260) disagreed with its own route's
+`high_point_ft` (7270, on `wa_mount_triumph_northeast_ridge`). SummitPost and Mountaineers.org
+independently agree on 7,270 ft; Skyward Mountaineering gives 7,257 ft, and Wikipedia's infobox
+gives only an ambiguous contour-based "7240+ ft" with no exact figure. The two agreeing,
+more-frequently-cited sources back the route's already-stored 7270, so corrected the area row
+to match (`audits/sql/2026-12-09-batch-613.sql`, pre-flighted clean with
+`check:sql --table areas`).
+
+**Flagged, unresolved (2):** (1) `wa_mount_triumph_northeast_ridge`'s `fa` ("Joan and Joe Firey,
+1965") is also repeated verbatim in `wa_mount_triumph`'s own area `blurb` — but a fresh
+WebSearch found no source crediting the Fireys with Triumph's Northeast Ridge, and the AAC's own
+account of Joe Firey's 1965 season has him on the first ascent of the Citadel in Alaska's
+Neacola Mountains that same June, the same year this catalog places him and Joan on Triumph.
+No WebSearch-visible primary source (AAJ, Beckey's *Cascade Alpine Guide* vol. 3, or an MP/
+SummitPost route history) named an alternate FA party, so left as stored rather than guess — a
+real fix here would need to touch both the route's `fa` and the area's `blurb`. (2)
+`wa_mount_townsend_standard`'s pre-existing `data_quality` gap (summit elevation reported
+6,243–6,290 ft across sources; stored `high_point_ft` 6282) reconfirmed unchanged: WTA gives
+6,260 ft for the south summit, other sources cluster near 6,280 ft, none give exactly 6,282 —
+still no single authoritative figure.
+
+**Clean (6):** `wa_mount_tom_scramble` (7076 ft and the 1914 Meany/Thomas Martin FA story both
+match Wikipedia; Hoh River approach distance plausible), `wa_mount_torment_south_ridge` and
+`wa_mount_torment_torment_forbidden_traverse` (high points 8120/8815 match the peaks' accepted
+elevations; gain figures plausible against their stated trailheads), `wa_mount_washington_
+olympic_winter_direct`, `wa_mount_wilder_scramble` (5939 ft matches Wikipedia exactly; the
+~52 mi round trip is a known, genuinely huge Elwha/Bailey Range approach), and
+`wa_mushroom_tower_standard` (8180 ft is close to SummitPost's 8183 ft figure for the north-end
+Kangaroo Ridge point Mountain Project describes as this tower; FA matches Mountain Project's
+Beckey-brothers-and-Varney-1942 account).
+
+WebFetch to mountainproject.com/summitpost.org/alpineinstitute.com again blocked by this
+session's network allowlist; WebSearch snippets were the only source available. No coordinates
+looked implausible (all seven areas' lat/lng fall within their named ranges).
+
+Next batch continues id-ascending from `wa_mushroom_tower_standard` (next in-scope id:
+`wa_mutchler_peak_scramble`).
+
+SQL: `audits/sql/2026-12-09-batch-613.sql`
+
+SQL: `audits/sql/2026-12-09-batch-612.sql`
+
+## 2026-12-09 — Pass 9, Batch 614
+
+Eight routes id-ascending from `wa_mutchler_peak_scramble` through
+`wa_north_early_winter_spire_christianson_roskelley`: Mutchler Peak, Navaho Peak, Cathedral Peak
+(Pasayten), Bonanza Peak (Needle Peak traverse), and three on North Early Winters Spire.
+
+**No confirmed errors — no SQL this batch.**
+
+**Flagged, unresolved (1):** `wa_north_early_winter_spire_christianson_roskelley` — a nearly-bare
+row (grade 5.9, no FA, no approach/descent, elevation null) naming a route "Christianson-
+Roskelley" on North Early Winters Spire. A dedicated research pass found no trace of this route
+or either climber's name (Christianson/Christiansen, or John Roskelley) anywhere in Mountain
+Project, SummitPost, SuperTopo, or AAC results for this peak — the spire's actual documented 5.9
+lines are Northwest Corner (Boving-Pollack) and West Face (Beckey-Beckstead, 1965), and
+SummitPost credits the peak's 1950 FA to Grande/Schoening/Widrig, with no Roskelley connection.
+Could not find an authoritative source either confirming or debunking this as a real route, so
+left as stored per the "don't guess" rule — this looks like it may be a miscatalogued or
+fabricated entry and is worth a human look at whether it belongs on this peak at all, since a
+fix here would be a structural/identity call, not a field patch.
+
+**Noted, not SQL'd:** `wa_mutchler_peak`'s area `elevation_ft` (7150, matching its route's
+`high_point_ft`) is ~6 ft off Peakbagger's LiDAR figure of 7,144.49 ft — but that came from a
+single WebSearch snippet (WebFetch to peakbagger.com was blocked by this session's network
+allowlist, so the figure couldn't be cross-checked against the full page or a second
+independent source), and a 6 ft gap is within ordinary rounding/measurement noise for an
+unofficial summit with no USGS benchmark. Left as stored; not enough corroboration to justify a
+fix per the audit's "at least one authoritative source" bar, and one single-source snippet
+didn't clear it.
+
+**Clean (6):** `wa_mutchler_peak_scramble`'s own data agrees with itself (no FA/coordinates
+claimed, consistent with its own `corrections`/`data_quality` admitting no source coverage was
+found). `wa_navaho_peak_south_slopes` — 7,223 ft matches Wikipedia exactly. `wa_ne_ridge`
+(Cathedral Peak, Pasayten) — Mountain Project independently confirms the FA month/year (08/1973)
+and, like our DB, names no party; the stored "party not recorded" is accurate, not a gap in our
+own research. `wa_needle_peak_north_ridge` (Bonanza Peak traverse via Needle Peak/Dark
+Peak/Mary Green Glacier) — a real, documented line per a Cascade Climbers trip report and an AAC
+account, both describing the same Needle→Dark→Bonanza crest and Mary Green Glacier descent; AAC
+rates it V 5.8, matching our stored grade exactly. `wa_news_nw_corner` (North Early Winters
+Spire, Northwest Corner / Boving-Pollack) — FA party and September 25, 1976 date confirmed;
+sources split on "Pollack" vs. "Pollock," and our stored spelling matches Mountain Project's and
+OpenBeta/SuperTopo's common "Boving-Pollack" tag, so not flagged. `wa_nooksack_tower_
+beckey_route` (North Face) — the AAC's own 1947 report confirms both the FA party spelling
+("Fred Beckey and Clifford Schmidtke") and the July 5, 1946 date exactly. `wa_nooksack_tower_
+south_face` — a Cascade Classics trip report and a 2002 AAC account triangulate to the same
+Jens Klubberud / Ben Manfredi pairing; our stored "July 2001" is a reasonable rounding of the
+reported July 23-25, 2001 dates.
+
+WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org
+remained blocked by this session's network allowlist throughout; WebSearch snippets were the
+only source available. No coordinates looked implausible (all six areas' lat/lng fall within
+their named ranges, cross-checked against each peak's parent region in the `areas` hierarchy).
+
+Next batch continues id-ascending from `wa_north_early_winter_spire_christianson_roskelley`
+(next in-scope id: `wa_north_early_winter_spire_twitch_of_the_death_nerve`).
+
+## 2026-12-09 — Pass 9, Batch 615
+
+Eight routes id-ascending from `wa_north_early_winter_spire_twitch_of_the_death_nerve` through
+`wa_north_peak_southeast_buttress`: two more North Early Winters Spire lines, Lexington Tower's
+North Face, Castle Peak (Pasayten)'s "Fight or Flight", Concord Tower, North Gardner Mountain, and
+two on North Peak (Gunsight Range). `wa_north_face_of_the_mole`, which falls between two of these
+ids, was skipped — its area (Hook Creek Drainage) is `area_type = 'crag'`, out of this audit's
+peak-only scope.
+
+**Confirmed error, fixed (1):** `wa_north_face_var_right_directisimo` (Concord Tower) stored
+`high_point_ft` as 7560, but that contradicted three agreeing figures: this same route's own
+"Concord Tower Summit" waypoint (which has always read `elev: 7611`), the parent
+`areas.wa_concord_tower` row (`elevation_ft: 7611`), and Peakbagger's LiDAR-surveyed summit figure
+(7,610.6 ft) at the exact coordinates the waypoint and the area row both use. The row's own
+`corrections` field had wrongly claimed the waypoint already read 7560 — it never has. 7560 is an
+older Mountain Project/SummitPost listing. Fixed `high_point_ft` to 7611 and corrected the stale
+`corrections` text.
+
+SQL: `audits/sql/2026-12-09-batch-615.sql`
+
+**Flagged, unresolved (4):** `wa_north_early_winter_spire_twitch_of_the_death_nerve` and
+`wa_north_early_winter_spire_vulcan_death_grip` — neither route name, nor the claimed Greg Olson
+1987 solo FA, turned up anywhere in Mountain Project's, SummitPost's, or AAC's coverage of North
+Early Winters Spire, which instead documents West Face, Northwest Corner (Boving-Pollack and
+Risse-McBain variants), Southwest Face, Labor Pains, and Chockstone Route — no source either
+confirms or debunks these two. `wa_north_peak_north_ridge` and `wa_north_peak_southeast_buttress`
+(North Peak, Gunsight Range) — no source found names Risse/McBain or Gardner/Lingley on this
+specific peak. (A Risse/McBain pair did climb a Northwest Corner variant on North Early Winters
+Spire in 1988 — a real party active in the area the year before this row's claimed 1989 date, a
+plausible near-miss but not grounds to flag the North Peak row as wrong on its own.)
+
+**Noted, not SQL'd:** `wa_north_face_left_buttress` ("Fight or Flight", Castle Peak) — the FA
+(Blake Herrington and Peter Hirst, August 3, 2008), grade (IV 5.10+ / our stored 5.10d), and
+length (1,400 ft) are all independently confirmed (Alpinist, AAC). But Mountain Project's own
+route page for this exact route gives 12 pitches against this row's stored 14 — a single-source
+conflict, left as stored rather than guessed at.
+
+**Clean (2):** `wa_north_face_3` (Lexington Tower, North Face) — FA (Tim Kelley and Dick McGowan,
+July 5, 1954), the 5.7 crux near the base, the rappel descent, and the unfixed-slung-horn anchor
+style are all independently confirmed across Mountain Project, SummitPost, and Mountaineers.org.
+`wa_north_gardner_mountain_nw_couloir` — elevation (8,956 ft) matches the area row exactly, and
+the Cedar Creek ford / Shelokum Creek drainage approach and May-June season window match a 2009
+Cascade Climbers trip report closely.
+
+WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org
+remained blocked by this session's network allowlist throughout; WebSearch snippets were the only
+source available. No coordinates looked implausible — most routes in this batch store no lat/lng
+of their own, and the ones that do (Castle Peak, Concord Tower, North Gardner, Lexington Tower)
+match their parent areas' coordinates.
+
+Next batch continues id-ascending from `wa_north_peak_southeast_buttress` (next in-scope id:
+`wa_north_ridge_3`).
+
+## 2026-12-09 — Pass 9, Batch 616
+
+Eight routes id-ascending from `wa_north_ridge_3` through `wa_northwest_buttress`: Cutthroat
+Peak's North Ridge, Primus Peak's North Ridge, North Star Mountain's East Route, Colchuck Peak's
+Northeast Buttress, Mount Formidable's Northeast Face Direct, Johannesburg Mountain's Northeast
+Ridge (1963 Route), Argonaut Peak's Northwest Arete, and Sloan Peak's Northwest Buttress.
+`wa_north_ridge_7` (Aiguille de l'M), `wa_north_ridge_west_side` (Molar Tooth),
+`wa_north_tower_ridge_route` (North Face Tiffany Mountain), and `wa_northwest_face` (Vasiliki
+Tower) were skipped — all four sit on `area_type = 'crag'` areas, out of this audit's peak-only
+scope.
+
+**Confirmed errors, fixed (0):** none this batch — nothing cleared the two-source bar for a SQL
+fix. All eight routes' `high_point_ft` already matched their parent area's `elevation_ft` exactly
+(Cutthroat Peak 8,065; Primus Peak 8,508; North Star Mountain 8,096; Colchuck Peak 8,705; Mount
+Formidable 8,325; Johannesburg Mountain 8,200; Argonaut Peak 8,457; Sloan Peak 7,835), and
+`gain_ft` was consistent with each route's own stored trailhead waypoint on every route that
+shares a single, undivided approach.
+
+**Flagged, unresolved (2), both reaffirming an existing on-file gap rather than a new finding:**
+`wa_northeast_ridge_1963_route` (Johannesburg) — this row's own `data_quality.gaps` already notes
+the "1963" FA is sourced only to a 2020 crowdsourced Mountain Project submission, not a primary
+source. A fresh search didn't resolve it either way: an AAJ note describes a *Northeast Face*
+first climbed August 29, 1963 by Jim Stuart, Dave Beckstead and a third party, explicitly
+describing that face as lying *between* "the northeast-ridge route" and the standard east ridge —
+implying our Northeast Ridge route predates or is distinct from that 1963 face climb, not the same
+line. A separate AAC piece dates a "Northeast Rib" to 1957. Three different 1963/1957
+northeast-side features are now in play and no source cleanly maps "1963" onto this specific
+ridge route; left as stored. `wa_north_star_mountain_east_route` — this row's own `corrections`
+field already flags that no source specifically documents an "East Route"; still true after this
+pass (WTA/SummitPost describe only a Class 2 south-side/Lyman-Lake approach). Also noted but below
+the confirmation bar: this row's `gain_ft` (4,500) is about 370 ft less than the simple
+trailhead-to-summit difference (Holden Village trailhead 3,228 ft → summit 8,096 ft = 4,868 ft),
+which is backwards for a cumulative-gain figure on a route with no net descent on approach — but
+with no GPS track and a since-closed access road making the "standard" approach itself unsettled,
+this isn't verifiable against an authoritative source either way.
+
+**Clean (6):** `wa_north_ridge_3` (Cutthroat Peak) — FA (Beckey/Crooks/Kenney, Aug 19 1940)
+already correctly flagged in `data_quality` as MP-only/uncorroborated; nothing new found either
+way. `wa_north_ridge_4` (Primus Peak) — the 1986 Mark Bebie FA is now corroborated by a second,
+independent, primary source: Bebie's own first-hand account in the American Alpine Journal (1987)
+of climbing Primus Peak's North Ridge via an approach he says was "unlikely to have been used
+before," agreeing with SummitPost's existing attribution. `wa_northeast_buttress_4` (Colchuck
+Peak) — FA (Weigelt/Brugger, 1970) remains single-source (OpenBeta only); unchanged from the
+row's existing gap note. `wa_northeast_face_direct` (Mount Formidable) — no new issues; FA,
+grade, and hazard text are consistent with prior research noted in the row's own `corrections`.
+`wa_northwest_arete` (Argonaut Peak) — no new issues. `wa_northwest_buttress` (Sloan Peak) — the
+row's own `data_quality.gaps` already flags a 2000-vs-2020 FA date conflict (Mountain Project says
+2000; an OpenBeta mirror says 2020); a CascadeClimbers forum trip report titled literally "TR
+Central Cascades NW Buttress Sloan Peak FA 09/23/2000," describing a party of two (one partner's
+name shortened to "Mark B.") making what the title calls the first ascent, corroborates the
+stored 2000 date against OpenBeta's probable data-entry error. No SQL needed since the stored
+value (2000) was already correct.
+
+WebFetch to mountainproject.com, cascadeclimbers.com, americanalpineclub.org, and
+publications.americanalpineclub.org remained blocked by this session's network allowlist
+throughout (same restriction noted in prior batches); WebSearch snippets were the only source
+available, so the Sloan Peak and Johannesburg items above rest on search-result text rather than
+the full page.
+
+Next batch continues id-ascending from `wa_northwest_buttress` (next in-scope id in this pass:
+to be determined by querying `routes` for the next `area_type = 'peak'` alpine/mountaineering row
+after this id).
+
+## 2026-12-09 — Pass 9, Batch 617
+
+Eight routes id-ascending from `wa_northwest_face_2` through `wa_nw_face_var_remsberg_variation`:
+Kangaroo Temple's Northwest Face, Little Big Chief Mountain's Northwest Face (Falcon Route),
+South Early Winters Spire's Northwest Face (Boving-Pollock), Northwest Mox Peak's Northeast Ridge
+and Standard Route/Northwest Spire, Dorado Needle's Northwest Ridge, Boston Peak's Northwest
+Ridge, and Liberty Bell's NW Face Var. (Remsberg Variation).
+
+**Confirmed errors, fixed (0):** none this batch. All eight routes' `high_point_ft` already
+matched their parent area's `elevation_ft` exactly (Kangaroo Temple 7,572; Little Big Chief
+Mountain 7,225; South Early Winters Spire 7,807; Northwest Mox Peak 8,407; Dorado Needle 8,440;
+Boston Peak 8,894; Liberty Bell Mountain 7,720), and every route's `approach_logistics` peak
+coordinate matched its area row's lat/lng.
+
+**Flagged, unresolved (2):** `wa_northwest_mox_peak_northeast_ridge` and
+`wa_northwest_mox_peak_standard` both claim the identical first ascent — Fred and Helmy Beckey,
+1941 — on Northwest ("Easy") Mox Peak, for two differently-described lines (the Northeast Ridge's
+snow-finger-to-saddle line vs. the Standard Route's description). Only one line can be the actual
+1941 route. Web research corroborates the *peak-level* history (Beckey brothers made the FA of
+both Mox spires in June 1941, NW before SE — Wikipedia's "Mox Peaks" article and several
+trip-report summaries agree), but no source found (via search snippets only; WebFetch to
+mountainproject.com/summitpost.org/publications.americanalpineclub.org/stevensong.com was blocked
+by this session's network policy) ties the 1941 ascent to one named line over the other. The one
+dated AAJ reference surfaced (AAJ 1965, vol. 14 no. 2, p. 411) describes a 1965 ascent as the
+"third ascent and new route" via a West Ridge, implying the 1941 FA and 1965's predecessor used
+some other, still-unidentified line — consistent with a genuine duplicate/mix-up between these two
+database rows, but not enough to say which row is wrong. Needs a direct look at Beckey's Cascade
+Alpine Guide or the original AAJ first-ascent note (neither surfaced via search) rather than a
+guessed fix.
+
+**Clean (6):** `wa_northwest_face_2` (Kangaroo Temple) — FA (Fred & Helmy Beckey, 1942)
+corroborated independently by Mountaineers.org and a CascadeClimbers trip report literally titled
+"1942 Route - North West Face." `wa_northwest_face_4` (Little Big Chief Mountain) — FA date
+discrepancy (AAC's Sept 10, 2001 vs. Mountain Project's rounded "August 2001") already resolved in
+this row's own `corrections` field; nothing new. `wa_northwest_face_boving_pollock` (South Early
+Winters Spire) — the route name credits "Boving-Pollock" while the `fa` column reads "Boving and
+Kerns, 1977"; not a contradiction, since the row's own `overview` already explains this as two
+different ascents of the same line (aid FA by Boving & Pollock, 1976; free ascent by Boving &
+Kerns, 1977) — internally consistent, no fix needed. `wa_northwest_ridge` (Dorado Needle) — FA
+(Lloyd Anderson, Karl Boyer, Tom Gorton, July 1940) confirmed by Wikipedia, Mountain Project, and
+an NPS blog post, all agreeing on party and date (one source spells the third climber "Gordon,"
+but the majority, including Mountain Project, agree with the stored "Gorton"). `wa_northwest_ridge_2`
+(Boston Peak) — the FA month discrepancy (Mountain Project's July 2018 vs. AAJ's August 2018, same
+Boyce-Willis "Boston Marathon" enchainment) is already resolved in this row's own `corrections`
+field; nothing new. `wa_nw_face_var_remsberg_variation` (Liberty Bell) — no issues found; FA party
+(Dale Remsberg & Scott Stimpson) has no year on file, which is a data gap rather than a
+contradiction.
+
+WebFetch to mountainproject.com, summitpost.org, publications.americanalpineclub.org, and
+stevensong.com remained blocked by this session's network allowlist throughout; WebSearch
+snippets were the only source available for all three FA checks this batch.
+
+Next batch continues id-ascending from `wa_nw_face_var_remsberg_variation` (next in-scope id in
+this pass: `wa_nw_ridge_2`, Colchuck Balanced Rock).
+
+## Batch 618 — 2026-12-10 (pass 9)
+
+Routes: `wa_nw_ridge_2` (Colchuck Balanced Rock, NW Ridge), `wa_old_guard_peak_east_side_route` and
+`wa_old_guard_peak_southwest_route` (Old Guard Peak), `wa_old_snowy_mountain_r1` (Old Snowy
+Mountain), `wa_olympus_summit_block_north_face` / `wa_olympus_summit_block_west_edge` /
+`wa_olympus_traverse` (Mount Olympus West Peak), `wa_open_book_2` (Unicorn Peak).
+
+**No confirmed errors; no SQL file this batch.** All five peaks' `high_point_ft`/area
+`elevation_ft` values were cross-checked against independent authoritative sources and all held
+up:
+
+- **Colchuck Balanced Rock** 8240 ft — confirmed (ListsOfJohn LiDAR figure + Wikipedia).
+- **Old Guard Peak** 8260 ft — confirmed, and better supported than it looked: a 2025 precision
+  survey (countryhighpoints.com) measured 8259.6 ft ±0.1 ft NAVD88 and found the older 8240 ft some
+  sites (SummitPost, Peakery) still carry is a LiDAR undermeasurement of ~2 ft. **Do not "fix"
+  this row toward 8240 in a future pass** — 8260 is the row already getting this right.
+- **Old Snowy Mountain** 7880 ft — sources scatter 7880–7930 ft (Wikipedia "7,880+ ft," Kiddle
+  7,881 ft, Yellowleaf 7,900 ft, USFS prose "7,930-foot"); the stored value sits inside that
+  scatter and isn't confirmed wrong by any one authoritative figure beating the others.
+- **Mount Olympus West Peak** 7980 ft — confirmed by NPS and Wikipedia as the true-summit NAVD88
+  figure; the 7969 ft seen on one SummitPost subpage is the superseded older figure.
+- **Unicorn Peak** 6971 ft — confirmed by Wikipedia/consensus; two outlier figures (NPS trail PDF
+  6917 ft, one LiDAR listing 6942 ft) don't outweigh it.
+
+Also spot-checked `wa_nw_ridge_2`'s descent text ("a single rappel down the east face, then talus
+to the south saddle") against Wenatchee Outdoors and Stephabegg trip reports — matches in
+substance. Confirmed the LeConte Glacier line (`wa_old_guard_peak_southwest_route`) as the
+standard/easiest route on Old Guard Peak (SummitPost: Beckey lists three routes, west side is the
+easiest).
+
+**Flagged, not fixed (2):** `wa_old_guard_peak_southwest_route`'s `gain_ft` (10600) / `loss_ft`
+(12400) read like whole-Ptarmigan-Traverse multi-day totals rather than a single-peak ascent from
+a nearby camp — no authoritative source found either confirming or denying that framing, so this
+needs a human with the route's original research notes rather than a web-search guess.
+`wa_old_guard_peak_east_side_route` has no `approach`, `descent`, `hazards`, or `watch_out` text at
+all and only three campsite waypoints (no summit pin) — a data-completeness gap, not a factual
+error this audit is scoped to fix; worth a future enrichment pass.
+
+**Clean (6):** `wa_nw_ridge_2`, `wa_old_snowy_mountain_r1`, `wa_olympus_summit_block_north_face`,
+`wa_olympus_summit_block_west_edge`, `wa_olympus_traverse`, `wa_open_book_2` — elevations and
+descriptions all held up against sources, nothing to flag.
+
+WebSearch only this run (standard web search, no WebFetch attempted).
+
+Next batch continues id-ascending from `wa_open_book_2` (next in-scope id in this pass:
+`wa_osceola_peak_scramble`, Osceola Peak).
+
+## Batch 619 — 2026-12-10 (pass 9)
+
+Eight routes id-ascending from `wa_osceola_peak_scramble` through `wa_phantom_peak_west_ridge`:
+Osceola Peak (Southwest Slopes Scramble), Ottohorn (Southeast Route), Oval Peak (Standard
+Scramble), Overcoat Peak (North Face; East Face/`southeast_route`), Pernod Spire (Standard Rock
+Route), Phantom Peak (South Route; West Ridge). No crag-parented routes fell inside this
+particular 8-route id window (the next ones after it, `wa_plan_9_from_outer_space` and
+`wa_playing_not_spraying`, sit on crag-type parents and are correctly out of scope for whenever
+the id-ascending walk reaches them).
+
+**No confirmed errors; no SQL file this batch.** Checked and held up:
+
+- **Osceola Peak** 8587 ft, FA Hermann Ulrichs & Richard Alt 1933 — both confirmed exactly
+  (Wikipedia, SummitPost).
+- **Pernod Spire** 8507 ft, FA "Don Wilde, Dick McGowan, and Fred Beckey" — confirmed exactly
+  against the original AAJ 1953 report of the September 1952 first ascent (Beckey/Wilde/McGowan
+  on Pernod; Chianti was a separate party the same trip, which the stored row correctly doesn't
+  conflate with Pernod's own FA).
+- **Phantom Peak West Ridge** FA "Eric Wehrly & Rolf Larson, July 30, 2021" — confirmed exactly
+  against Wehrly's own AAJ report (climbed 2021, published AAJ 2022/vol 64); an initial search
+  snippet mis-citing the report's article-ID number as "2013" was a false lead, not a second
+  ascent — resolved by re-reading the same AAJ article, which gives July 30 with no year other
+  than 2021.
+- **Ottohorn** FA "Cooper, Denny, Firey, Firey, Whitmore, Sept 10 1961" — not independently
+  confirmed (no accessible source named Ottohorn directly), but corroborated in substance: a 2015
+  AAC report on the adjacent Himmelgeisterhorn (same 1961 Southern Pickets trip, per this route's
+  own `overview` text) cites the identical five-name party via AAJ 1962 for that peak's standard
+  route. Treated as clean, not flagged, on that corroboration.
+
+**Flagged, not fixed (4):**
+- `wa_oval_peak_scramble` — `high_point_ft` (8795) doesn't match its own area row's
+  `elevation_ft` (8800). Both are real published figures (WTA 8795 ft; Wikipedia 8800 ft;
+  TopoQuest 8743 ft) — sources scatter across all three, so this isn't a confirmed error, but the
+  route/area mismatch itself is worth a human decision on which figure the catalog should settle
+  on.
+- `wa_phantom_peak_south_route` — `gain_ft` (1916) and `loss_ft` (1000) disagree by ~900 ft on a
+  route whose own `descent_text` says to reverse the ascent back to the same high camp (an
+  out-and-back should gain ≈ loss). No authoritative source gives either figure to confirm which
+  is wrong — same shape of issue as `wa_old_guard_peak_southwest_route` in batch 618.
+- `wa_overcoat_peak_north_face` — missing `high_point_ft`, `gain_ft`, `loss_ft`, `grade`,
+  `season`/`best_season`, `access`, `permit`, `approach`, and `overview` entirely; only `fa`,
+  `descent_text`, `watch_out`, and the glacier/snow flags are populated. A completeness gap, not a
+  factual error — future enrichment pass, not this audit.
+- `wa_overcoat_peak_southeast_route` — the row's `id` says `southeast_route` but its `name` field
+  is "East Face"; its FA (July 1897, Charlton & Sylvester) is for the *peak*, distinct from
+  `wa_overcoat_peak_north_face`'s 1957 Jackson/White FA, which is for that *route* — the two FA
+  claims are consistent once read that way, not a contradiction. The id/name mismatch itself is a
+  catalog-naming question outside this audit's fact-checking scope, flagged for a human.
+
+Also could not corroborate `wa_overcoat_peak_north_face`'s "Roger Jackson and Ernest White in
+1957" FA against any source this run — not contradicted either, so left as unverified rather than
+flagged as wrong, per the audit's own rule not to guess.
+
+**Clean (4):** `wa_osceola_peak_scramble`, `wa_ottohorn_southeast_route`, `wa_pernod_spire_standard`,
+`wa_phantom_peak_west_ridge`.
+
+WebSearch only this run (standard web search, no WebFetch attempted). `route_field_evidence` is
+RLS-protected and returned empty under the anon key, so lock status for these fields could not be
+checked this run — all conclusions above are from independent web research only.
+
+Next batch continues id-ascending from `wa_phantom_peak_west_ridge` (next in-scope id in this
+pass: `wa_philadelphia_mountain_scramble`, Philadelphia Mountain).
+
+## Batch 620 — 2026-12-10 (pass 9)
+
+Eight routes id-ascending from `wa_philadelphia_mountain_scramble` through
+`wa_preacher_mountain_south_gully_south_spur` (Philadelphia Mountain, Point Success via Success
+Cleaver, Poltergeist Pinnacle x2, Preacher Mountain x4). No confirmed errors — the two elevation
+figures checked (Philadelphia Mountain 4,258 ft; Preacher Mountain 5,924 ft) both matched
+independent sources (SummitPost/Yellowleaf; Wikipedia) exactly, Point Success's 14,158 ft matches
+Wikipedia/The Mountaineers/SummitPost (NPS brochures use a slightly lower 14,153 ft — within
+normal source scatter, not a confirmed error), and the on-file $82/climber Mount Rainier climbing
+registration fee matches the NPS's current 2026 figure exactly. Mount Challenger's area elevation
+(8,207 ft) and Poltergeist Pinnacle's (8,198–8,200 ft) both sit within normal source scatter too
+(SummitPost/FKT give 8,236 ft for Challenger; Wikipedia gives "8,200+ ft" for the pinnacle) — left
+as-is.
+
+**Flagged, not fixed (2):**
+- `wa_poltergeist_pinnacle` / `wa_poltergeist_pinnacle_north_route` — these two rows are the same
+  physical climb (identical name "East Face" / "Poltergeist Pinnacle", identical FA "Dan Aylward &
+  Forrest Murphy, 2004", identical grade 5.9 and `length_m` 445 — a prior correction on the
+  `_north_route` row already states "the duplicate row `wa_poltergeist_pinnacle` already carries
+  445"), yet `gain_ft` (7,066 vs. 11,100), `loss_ft` (none vs. 10,700) and `dist_km` (4.8 vs.
+  28.17) diverge wildly between the two — roughly a day-trip's worth of stats on one row vs. a
+  full multi-day expedition's on the other. No source gives either figure directly; this reads
+  like one row measuring summit-day-only numbers and the other measuring the whole Hannegan
+  Pass-to-summit round trip, which is a data-modeling/duplicate-merge question for a human, not
+  something this audit can resolve by picking a "correct" figure.
+
+Could not independently confirm the FA party's full name: the one primary source found (a July
+2004 Cascade Climbers trip report) names "Dan Aylward" and a poster signed only "forrest_m" —
+not confirmed as "Forrest Murphy" by that source alone. A separate, unrelated AAJ entry mentions a
+different "Forrest Murphy" on a 2004 Denali climb, which is suggestive but not proof of the same
+person. Not contradicted either, and a prior pass's `corrections` field on this route already
+states "matches published FA/route description," so left as previously verified rather than
+re-flagged.
+
+**Nothing to audit (3):** `wa_preacher_mountain_east_gully`, `wa_preacher_mountain_north_route`,
+`wa_preacher_mountain_south_gully_south_spur` are stub rows carrying only `approach_logistics`
+(trailhead/parking info, consistent with their sibling `wa_preacher_mountain_scramble`) and no
+other enriched fields yet — not awaiting enrichment is this audit's job, so left alone.
+
+**Clean (3):** `wa_philadelphia_mountain_scramble`, `wa_point_success_south_side`,
+`wa_preacher_mountain_scramble`.
+
+WebSearch only this run; WebFetch was refused for every non-allowlisted host tried
+(cascadeclimbers.com, publications.americanalpineclub.org) so the AAJ/forum primary sources for
+the Poltergeist Pinnacle FA could only be read via WebSearch's synthesized snippets, not fetched
+directly. `route_field_evidence` is RLS-protected and returned empty under the anon key, so lock
+status for these fields could not be checked this run either.
+
+Next batch continues id-ascending from `wa_preacher_mountain_south_gully_south_spur`.
+
+## Batch 621 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_preacher_mountain_south_rib` through
+`wa_prusik_peak_sail_away` (Preacher Mountain x2, Primus Peak, Prusik Peak x5). Elevations checked
+independently: Primus Peak's 8,508 ft high point matches Wikipedia/WTA/TopoZone's majority value
+(one TopoZone outlier at 8,419 ft, not treated as a confirmed error), and Prusik Peak's 8,008 ft
+(via `wa_prusik_peak_der_sportsman.high_point_ft`) matches Wikipedia/PeakVisor exactly. Primus
+Peak's stored coordinate (48.5819, -121.092) matches TopoZone/WTA's GNIS-derived figure; Wikipedia's
+infobox carries an off-by-one-degree longitude typo (120.09°W, which would place the peak near
+Winthrop) and was correctly NOT the value on file. The $10/person + $6 reservation-fee NCNP
+wilderness permit structure on `wa_primus_peak_south_ridge` matches NPS's current fee schedule
+exactly. Three recent, highly specific FA attributions all checked out against named sources:
+`wa_prusik_peak_der_sportsman` (Brooke Sandahl, developed over ~3 undated years in the 1990s — Mountain
+Project's own entry hedges the decade with a "(?)" the same way), `wa_prusik_peak_sail_away`
+(Fletch Taylor & David Wood, August 9, 2025 — matches Mountain Project's route page exactly,
+including the 403 ft / 122 m / 6-pitch stats), and the aid-to-free history on
+`wa_prusik_peak_prayer_for_a_friend` (opened 2003 by Fitz Cahall, Becca Cahall & Aaron Webb at
+5.12- C1; freed by Adrian Vanoni, October 2023 — matches both the AAC Publications writeup and
+Mountain Project).
+
+**Fixed (1):**
+- `wa_prusik_peak_prayer_for_a_friend` — `pitches` was stored as 6. AAC Publications ("Prusik
+  Peak, Prayer for a Friend, Free Ascent") and Mountain Project both independently give 7 pitches
+  for the route's 600 ft / 182 m length (the stored `length_m` of 183 already matches); only
+  theCrag's aggregator entry agrees with the stored value of 6. SQL in
+  `audits/sql/2026-12-16-batch-621.sql`.
+
+**Flagged, not fixed (2):**
+- `wa_prusik_peak_der_sportsman` — the route's own `descent` field ("five single-rope rappels...
+  then a sixth from the balanced-rock landmark... to reach easier ground") reads as describing a
+  mandatory 5-6 rappel descent, while `rappels` and `descent_text` both describe a shorter "4
+  rappels, then downclimb" descent with "1-2 optional extra rappels" as an alternative to the
+  downclimb, plus a further avoidable rappel near the balanced rock. A Steph Abegg trip report (a
+  secondary source, per this audit's own sourcing tier) numbers a first-hand descent "Rappel 1 of
+  5" through "Rappel 5 of 5" down the north side plus one more avoidable rappel near the notch —
+  closer to the `descent` field's count than to `rappels`/`descent_text`'s "4 + downclimb," but a
+  single trip report isn't the authoritative corroboration this audit requires before rewriting a
+  prose field, and `rappels` is prose that must never be parsed for a count regardless. This looks
+  like exactly what `audit:rappels`/`check:rappel-single-rope` exist to catch — flagging for a
+  guard run and human read rather than guessing which prose is right.
+- `wa_prusik_peak_east_face` — FA is stored as "Fred Beckey and Dan Davis," a real and prolific
+  Cascades FA pair, but every source found names Beckey & Davis's Prusik Peak first ascent as the
+  well-documented **South Face** (June 29, 1962, AAC/Mountain Project/SummitPost all agree), not an
+  "East Face." Could not find any source confirming (or denying) a separate Beckey/Davis East Face
+  line — this is a stub row (only `approach_logistics` beyond name/FA), so there isn't enough on
+  file to tell a second, obscure FA from a mislabeled duplicate of the South Face route. Flagging
+  for human review rather than fixing on an absence of sources.
+
+**Nothing to audit (2):** `wa_preacher_mountain_south_rib`, `wa_preacher_mountain_west_face` are
+stub rows carrying only `approach_logistics` (Middle Fork Snoqualmie Trailhead info, which matches
+Trailforks/WTA coordinates within ~100m), same pattern as the Preacher Mountain stubs noted in
+batch 620.
+
+**Clean (3):** `wa_primus_peak_south_ridge`, `wa_prusik_peak_alpine_craggers_delight`,
+`wa_prusik_peak_sail_away`.
+
+WebFetch was refused for every host tried this run (publications.americanalpineclub.org,
+americanalpineclub.org, mountainproject.com — none on this session's network allowlist), so all
+corroboration came from WebSearch's synthesized snippets rather than directly-read primary pages.
+`route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_prusik_peak_sail_away`.
+
+## Batch 622 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_prusik_peak_solid_gold` through `wa_rapple_grapple` (Prusik
+Peak x5, Ptarmigan Peak [Pasayten], Vesper Peak, Liberty Bell). All four peaks' `high_point_ft`
+matched their own area row's `elevation_ft` exactly (8008, 8008, 8614, 6214, 7720), and all four
+areas' stored lat/lng fall inside a plausible bounding box for the named peak (Enchantments,
+central Pasayten, Mountain Loop Highway, Washington Pass respectively) — no coordinate anomalies.
+Checked FAs: `wa_prusik_peak_solid_gold` (Wayne Wallace & Tim Olson, 1989) matches Mountain
+Project, OpenBeta and a Steph Abegg trip report independently. `wa_ragged_edge` (Darin Berdinka &
+Gene Pires, August 18, 2013) matches Mountain Project and Steph Abegg exactly, including the date.
+`wa_rapple_grapple`'s FA (Bryan Burdo, no date given) matches Mountain Project, which also gives no
+date — consistent rather than contradicted. No SQL fix this batch — nothing cleared the
+two-independent-source confirmed-wrong bar.
+
+**Flagged for human review (3):**
+- `wa_prusik_peak_south_face_burgner_stanley` and `wa_prusik_peak_stanley_burgner` — these two
+  rows look like the same historic 1968 South Face route catalogued twice under different names.
+  Both carry the identical `pitches` (6) and `length_m` (152); their `pitch_detail`/`beta` text
+  describes the same opening sequence (a 5.6–5.8 chimney/wide-crack start to trees, P1+P2 and
+  P3+P4 linkable) in different words; and the stored grades split exactly along the real-world
+  source disagreement — `south_face_burgner_stanley` carries 5.10a (matching Mountain Project) and
+  `stanley_burgner` carries 5.9+ (matching SummitPost), as if two separate enrichment passes each
+  picked up one guidebook's grade for what is one route known interchangeably as "Burgner-Stanley,"
+  "Stanley-Burgner," and "the Chockstone Route." `stanley_burgner` also has no `fa` field populated
+  at all, while `south_face_burgner_stanley` has "Ron Burgner and Fred Stanley, 1968." This reads
+  as a catalog duplicate (the kind `check:catalog-duplicates`/the 0216 area-duplicate guard exists
+  to prevent), not a fact error — deciding which id is canonical and reconciling two different
+  rich JSON payloads needs a human call, not an automated UPDATE, so no SQL is proposed.
+- `wa_prusik_peak_west_ridge` — FA stored as "Fred Beckey, John Rupley, Don Gordon & Fred Ayres,
+  May 1957." Three independent sources (a Fred Beckey photo-caption page, SummitPost, and
+  Wikipedia) all credit Beckey with the West Ridge FA in 1957, matching the stored month/year, but
+  none of the three names Rupley, Gordon or Ayres as co-first-ascensionists of this specific route.
+  All three are real, era-contemporary Beckey climbing partners (Rupley's AAC obituary names
+  Beckey and "Don Gordon" as regular partners of his; Fred Donald Ayres, 1906–1970, was an active
+  Beckey-era Cascades/Canadian Rockies climber, ruling out an earlier mix-up with an unrelated
+  Fred Ayres who died in March 1957), so the claim is plausible but unconfirmed rather than
+  contradicted — flagging per the audit's own rule not to fix what can't be verified.
+
+**Clean (5):** `wa_prusik_peak_solid_gold`, `wa_prusik_peak_taylor_wood_route`,
+`wa_ptarmigan_peak_pasayten_scramble` (its `data_quality.gaps` already self-discloses the
+8,614–8,620 ft elevation-source spread; no new finding beyond what the row already states),
+`wa_ragged_edge`, `wa_rapple_grapple`.
+
+WebFetch was refused for every host tried this run (mountainproject.com, mountaineers.org,
+alpenglow.org, publications.americanalpineclub.org — none on this session's network allowlist), so
+corroboration again came from WebSearch's synthesized snippets rather than directly-read primary
+pages. `route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_rapple_grapple`.
+
+## Batch 623 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_raven_ridge_southeast_ridge_crater_lake` through
+`wa_ridge_traverse_from_east_fury` (Raven Ridge, Red Mountain [Snoqualmie Pass] x4, Remmel
+Mountain x2, Mount Fury traverse). `wa_waterfall_basin` (Roan Wall) routes between
+`wa_remmel_mountain_southeast_slope` and `wa_rock_mountain_northeast_ridge` were skipped per
+scope: that area's `area_type` is `crag`, not `peak`.
+
+Elevation/coordinate sanity: Raven Ridge's 8,572 ft `high_point_ft` matches its area row exactly
+and matches the figure most Wikipedia-derived/PeakVisor sources give (PeakVisor's "Corax Peak,"
+the east-end high point, lines up with the route's own summit waypoint name "Raven Ridge / Corax
+Peak summit" — consistent, not a coincidence worth flagging). Remmel Mountain's two routes give
+summit coordinates 15 m apart (48.9232028/-120.196762 vs 48.923342/-120.196887) for the same
+8,685 ft summit — within GPS noise, no conflict. Red Mountain (Snoqualmie)'s shared
+`trailhead_lat/lng` (47.428012, -121.413484) sits right at Snoqualmie Pass itself, consistent
+with the real peak's position ~3 mi north of the pass; its 5,890 ft elevation matches Wikipedia,
+Mountaineers and ListsOfJohn (one secondary source, TopoQuest, gives 5,803 ft — within normal
+USGS-map-vs-modern-survey spread, not flagged). Mount Fury's traverse route states East Fury
+8,322 ft / West Fury 8,301 ft (East higher, which matches every source that ranks the two peaks);
+published absolute values for the Fury summits vary widely across sources (8,280–8,356 ft
+depending on the source and survey method), which is normal for this rarely-surveyed pair and not
+itself a finding.
+
+**Flagged for human review (3):**
+- `wa_red_mountain_snoqualmie_west_ridge.fa` — stored as `"Fred Beckey, Helmy Beckey, Rob-"`,
+  cut off mid-word. This is a data-integrity bug independent of whether the underlying fact is
+  right: the string is visibly truncated, not merely short. No SQL fix is proposed because the
+  correct completion isn't known — Beckey-era Cascades first-ascent records for this specific
+  route aren't indexed in any web-searchable source this run could reach (no Mountain Project,
+  SummitPost or AAJ page ties a Beckey/Beckey/Rob- party to a "West Ridge" on this Red Mountain),
+  so guessing the missing name(s) would violate the audit's own rule against fabricating a fix.
+  Needs a human with access to Beckey's *Cascade Alpine Guide* text (the likely original source)
+  to supply the correct full field.
+- `wa_red_mountain_snoqualmie_southeast_face.fa` — "Don Blair and Art Winder on August 11, 1934."
+  Both names are real, period-correct Mountaineers climbers (Blair has credited 1931-annual first
+  ascents of Lundin Peak and Bryant Peak; Winder was a Mountaineer-annual editor in 1934), so the
+  claim is plausible, but no source this run could reach ties either of them to a Red Mountain
+  Southeast Face climb specifically — plausible but unconfirmed, not contradicted.
+- `wa_remmel_mountain_southeast_slope.fa` — "Sledge Tatum and George E. Louden Jr. (US-Canada
+  Boundary Survey), July 26, 1904." The US-Canada boundary survey was active in this exact area in
+  1904-1905 (a Harvard Peabody Museum photo of Remmel Mountain itself is dated July 1905 and
+  described as boundary-survey-era), so the circumstantial fit is good, but no source names either
+  Tatum or Louden in connection with Remmel specifically — plausible but unconfirmed.
+
+**Clean (5):** `wa_raven_ridge_southeast_ridge_crater_lake`, `wa_red_mountain_snoqualmie_east_face`
+(approach/trailhead fields only, nothing to contradict), `wa_red_mountain_snoqualmie_east_ridge`
+(same), `wa_remmel_mountain_nw_ridge`, `wa_ridge_traverse_from_east_fury`.
+
+No SQL fix this batch — nothing cleared the two-independent-source confirmed-wrong bar; the one
+clear-cut structural defect (the truncated FA string) has no verifiable correct replacement to
+write. `route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_ridge_traverse_from_east_fury`.
+
+## Batch 624 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_rikki_tikki_tavi` through `wa_ruth_mountain_south_slopes`
+(Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall
+routes (`wa_roan_wall_center_stage`, `wa_roan_wall_stage_right`, area `wa_waterfall_basin`) and
+`wa_safe_sex` (Green Giant Buttress) were skipped per scope — both areas are `crag`, not `peak`.
+
+**Confirmed error, fixed (1 underlying fact, 2 routes + the area row):** `wa_ruby_mountain`'s
+`elevation_ft` was stored as 7426 ft — a figure no outside source gives. SummitPost and WTA both
+state the summit as 7,408 ft; Wikipedia gives 7,412 ft (NAVD88, a few feet off for likely-datum
+reasons, not a real disagreement). All three of Ruby Mountain's own routes already carry
+`high_point_ft` 7408, agreeing with the two independent outside sources against the area row.
+Two of those three routes' own summit waypoints disagreed with their *own* `high_point_ft`,
+carrying `elev`/`elevFt` 7426 (`wa_ruby_mountain_northwest_ridge`, `wa_ruby_mountain_south_ridge`);
+the third (`wa_ruby_mountain_happy_creek`) was already internally consistent at 7408. Fixed the
+area row and both routes' waypoints to 7408 to match. SQL in
+`audits/sql/2026-12-16-batch-624.sql`, pre-flighted with `check:sql` against both tables.
+
+**Flagged for human review (2):**
+- `wa_rock_mountain_west_route` — elevation is a genuine three-way mess, not a confirmed error:
+  this route's own `high_point_ft` (6852) disagrees with its own "Rock Mountain summit" waypoint
+  in the same row (6856), and both disagree with the sibling route
+  `wa_rock_mountain_northeast_ridge`'s `high_point_ft` (6841, corrected from 6852 on 2026-07-31
+  per that route's `corrections` note, citing Wikipedia/GNIS). Checking that correction's own
+  citation against WTA found WTA's own hike page gives Rock Mountain's high point as 6,852 ft —
+  the exact number still stored on `west_route`, not the "corrected" 6841. External sources
+  genuinely split 6,840 (Wikipedia, PeakVisor) / 6,847 (TopoQuest) / 6,852 (WTA) / 6,860
+  (ListsOfJohn per Wikipedia's own citation) — no single value clears a 2-independent-source bar
+  over the others, so no further SQL is proposed; the 2026-07-31 fix to the sibling route may
+  itself deserve a second look given WTA's number, but that's a human call between two
+  similarly-credentialed sources, not a fact this audit can settle.
+- `wa_rikki_tikki_tavi.fa` — "Tom Ramier and Abe Traven." Neither name turned up in any search
+  tied to Cascades climbing, Colchuck Balanced Rock, or this route; Mountain Project does list a
+  route named "Rikki Tikki Tavi," but it's a 2025 Colorado sport route by a different climber,
+  not this one. "Abe Traven" also echoes "B. Traven," the pseudonym of a 20th-century novelist —
+  worth a second look, but not evidence of fabrication on its own. Can't confirm or deny; marking
+  needs-human-verification rather than guessing.
+
+**Clean (4):** `wa_rock_mountain_northeast_ridge` (consistent after its earlier correction),
+`wa_ruby_mountain_happy_creek`, `wa_ruth_icy_traverse` (Icy Peak's 7,073 ft waypoint matches two
+independent sources, Peakbagger/Wikipedia and ListsOfJohn's LiDAR reading), `wa_ruth_mountain_south_slopes`
+(FA year 1916 already independently verified in an earlier pass; elevation and waypoints all agree
+at 7115 ft).
+
+WebFetch was again refused for mountainproject.com (not on this session's network allowlist), so
+corroboration came from WebSearch's synthesized snippets only. `route_field_evidence` remains
+RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_ruth_mountain_south_slopes`.
+
+## Batch 625 — 2026-12-16
+
+Eight routes id-ascending from `wa_sahale_mountain_r1` through `wa_sharkfin_tower_southeast_ridge`
+(Sahale Mountain x2, Colchuck Balanced Rock, Mount Washington (Olympic), Sentinel Peak, South Early
+Winters Spire, Sharkfin Tower x2). `wa_safe_sex` was skipped — its area, Green Giant Buttress, is a
+crag, not a peak.
+
+**Confirmed errors fixed: 0.**
+
+Every checkable elevation matched its own area row *and* at least two independent outside sources:
+Sahale Mountain 8,680 ft (Wikipedia + several others), Colchuck Balanced Rock 8,240 ft (Wikipedia +
+Peakbagger-style consensus), Mount Washington 6,260 ft (Wikipedia, and a LiDAR-based survey giving
+the same figure against a 6,255/6,273 scatter from lesser sources), Sharkfin Tower 8,120 ft
+(Wikipedia + SummitPost), South Early Winters Spire 7,807 ft (internally consistent, area row ==
+route `high_point_ft`), and Sentinel Peak 8,257 ft, which actually lines up better against a
+precision LiDAR survey (8,256.9 ft, countryhighpoints.com) than the rounder Wikipedia/SummitPost
+figures (8,266/8,261) do.
+
+Three first-ascent credits checked out exactly: Sahale Mountain's 1897 ascent by John Charlton and
+Albert H. Sylvester (corroborated by a Sylvester biography independently of the mountain's own
+page); Sharkfin Tower Southeast Ridge's August 1947 ascent by Wesley Grande, Jay Todd, and Joseph
+Vance (Wikipedia, Mountain Project, and OpenBeta all agree, and none credit Beckey despite his
+guidebook documenting the tower's routes); and South Early Winters Spire's Southwest Rib, 1964,
+Donald Anderson and Larry Scott (Mountain Project), whose stored pitch count (7) and grade (5.8)
+also match that source exactly.
+
+`wa_sharkfin_tower_southeast_ridge`'s hazard/watch_out text about a rappel-anchor fatality checked
+out in unusual detail: AAC and 2005 news coverage confirm a six-person Mountaineers party lost
+three members (Jo Backus, Mark Harrison, John Augenstein) on July 10, 2005, when a sling anchor
+around a ~5-ton boulder failed roughly ten feet into the rappel — matching our stored "overloaded,
+unbacked anchor failed roughly 10 ft into a rappel" almost word for word, independently arrived at.
+
+**Flagged for human review (3):**
+- `wa_scarface_3.fa` — "Colin B. and Nate F., August 15, 2010." A 2010 Cascade Climbers thread
+  does corroborate Scarface's existence and era at Colchuck Balanced Rock, and a commenter named
+  "Colin" does discuss the route's history there — but no "Nate" turns up anywhere in that thread
+  or any other source found; the thread's other named poster goes by "NoahT." Not enough to call
+  the stored name wrong (forum handles and real names routinely don't match, and a different,
+  unindexed source may well confirm "Nate F." directly), but not confirmable either.
+- `wa_sentinel_peak_standard` — `gain_ft`/`loss_ft` of 8500/9200 look disproportionate next to an
+  8,257 ft summit, but nothing contradicts them: this route's standard approach is the remote,
+  multi-pass Glacier Peak Wilderness corridor (Cascade Pass/Cache Col side), and comparable nearby
+  Dome Peak trip reports (same wilderness, similar mileage) log 10,000–11,000 ft of total gain on
+  round trips of 28–35 miles. No source gives this specific route's own gain/loss figures to check
+  against, so this is plausible-but-unconfirmed rather than a fact to fix.
+- `wa_sharkfin_tower_flakes_and_chimneys_south_face` — missing `high_point_ft`, `gain_ft`,
+  `loss_ft`, `fa`, `season`, and `hazards` entirely. A completeness gap for a future enrichment
+  pass, not a factual error this audit can act on.
+
+**Clean (5):** `wa_sahale_mountain_r1`, `wa_sahale_mountain_sahale_glacier`,
+`wa_se_ridge_aka_shield_wall`, `wa_sews_sw_rib`, `wa_sharkfin_tower_southeast_ridge`.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only.
+
+Next batch continues id-ascending from `wa_sharkfin_tower_southeast_ridge`.
+
+## Batch 626 — 2026-12-16 (pass 9)
+
+Nine routes id-ascending from `wa_sherman_peak_baker_route` through `wa_sherpa_peak_west_ridge`
+(Sherman Peak/Mt. Baker crater rim x2, Sherpa Balanced Rock's own NE Couloir + its Standard Route,
+Mount Stuart's Sherpa Glacier, and Sherpa Peak's East/North/Northeast Face/West Ridge).
+
+**Confirmed errors fixed: 0.**
+
+Two items confirmed clean: `wa_sherpa_glacier.fa` ("Bill & Gene Prater, Don & Nelson Torrey, 1956")
+matches SummitPost's own account (June 1956, same four names) with no conflicting attribution
+found anywhere. And both Sherman Peak routes correctly describe their high point as Sherman
+Peak/the crater rim (~10,130–10,165 ft across sources) rather than Mount Baker's true summit,
+Grant Peak (10,781 ft) — confirmed against Mountaineers/USFS route descriptions.
+
+**Flagged for human review (5):**
+- Sherpa Peak's summit elevation, stored consistently as `high_point_ft` 8630 across all four of
+  its own routes (East Ridge, North Ridge, West Ridge, and the Balanced Rock NE Couloir, which is
+  filed under the `wa_sherpa_peak` area despite its route id), has no clean 2-source agreement
+  outside the app: Wikipedia/Peakbagger-style sources say 8,630 ft, SummitPost/PeakVisor say
+  8,605 ft, listsofjohn.com gives 8,635 ft from LiDAR but 8,605 ft off the map. Our figure sits at
+  one end of a genuine 8,605–8,635 ft source spread, and is at least internally self-consistent
+  across every route on the peak — not touching it.
+- `wa_sherpa_balanced_rock_standard.high_point_ft` (8605, on the separate `wa_sherpa_balanced_rock`
+  area/pinnacle, ~100 yards from and a bit lower than Sherpa Peak's true summit per the sources
+  found) lines up with the SummitPost/PeakVisor cluster above — plausible, not contradicted.
+- `wa_sherman_peak_baker_route`/`wa_sherman_peak_baker_squak_glacier.high_point_ft` (10133) sits
+  close to one source (PeakVisor, 10,128 ft) but about 30 ft below a cluster of others (USFS,
+  Mountaineers, SummitPost all ~10,160–10,165 ft). A real source spread, not a clean-cut error.
+- `wa_sherpa_peak_west_ridge.fa` ("Fred Dunham, Ray Lilleby, and James Wickwire, August 13, 1961")
+  — OpenBeta lists the same party and date but spells the third name "James Wick," not "Wickwire,"
+  and a Wenatchee Outdoors trip-report recollection gives 1962 instead. Route-database sourcing
+  only, with one conflicting secondary date — not confirmable either way.
+- `wa_sherpa_peak_north_ridge.fa` ("Rick La Belle and Pat Derr, 1971") matches Mountain Project and
+  OpenBeta, but both are route databases, not primary/historical sources — no AAJ or club-journal
+  corroboration found.
+- `wa_sherpa_balanced_rock_standard.fa` ("Dave Mahre, Gene Prater, Bill Prater — 1955") is the
+  strongest flag this batch: no source for a 1955 Balanced Rock ascent by this party turned up at
+  all. The only dated climb found pairing Mahre with a Prater is their 1959 first ascent of Little
+  Tahoma's north face (AAC) — a different peak, a different year. This may simply be an unindexed
+  fact, or it may be a mixed-up date/peak carried over from import; no source gives the actual
+  correct FA to fix it to, so flagging rather than guessing.
+
+**Completeness gap, not an error:** `wa_sherpa_peak_northeast_face` has no data beyond its id,
+area, name, and discipline — grade, description, FA, hazards, everything else is empty.
+
+**Clean (2):** `wa_sherpa_glacier`, and the Sherman Peak high-point framing on both its routes.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only; WebFetch to summitpost.org/mountaineers.org
+was blocked by this run's network policy, so all of the above comes from WebSearch's own page
+retrieval rather than direct fetches.
+
+Next batch continues id-ascending from `wa_sherpa_peak_west_ridge`.
+
+## Batch 627 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_silver_star_glacier` through `wa_sloan_peak_corkscrew`
+(Silver Star Mountain x2, Sinister Peak x2, Skookum Peak/Twin Sisters x2, Sky Mountain, Sloan
+Peak). Three Silver Peak routes, `wa_skeena26`, and `wa_slippery_slab_tower_ne_face` were skipped
+— their areas (`wa_silver_peak`, `wa_south_face`, `wa_thunder_mountain_and_slippery_slab_tower`)
+are crags/walls, not peaks.
+
+No confirmed errors this batch.
+
+**Clean (4):**
+- `wa_silver_star_glacier.high_point_ft` (8876) matches Wikipedia and Mountain Project exactly;
+  its `fa` (Fred Beckey, Joe Heib, Herb Staley, Don Wilde, May 1952, first ascent of the *west*
+  summit via its NE side from Silver Star Glacier) matches a 1953 American Alpine Journal account
+  and SummitPost.
+- `wa_silver_star_ne_ridge.high_point_ft` (8840) — the lower west-summit figure, correctly
+  distinct from the mountain's main 8876 summit — matches an AAC Publications report on a
+  neighboring west-summit route exactly.
+- `wa_skookum_peak_twinsisters_scramble.high_point_ft` (6534) matches Peakbagger's own LiDAR
+  reading (6534.1 ft, NAVD88) to a tenth of a foot; SummitPost's 6616 ft for "Skookum Peak" in the
+  same range list is the outlier here, not our figure.
+- `wa_sloan_peak_corkscrew.fa` (Harry Bedal & Nels Skaar, July 30, 1921) and `.high_point_ft`
+  (7835) both match SummitPost and the Mountain Project route page.
+
+Checked and not contradicted: `wa_sky_mountain_s_route.high_point_ft` (5482) sits a few feet from
+the Mountaineers' 5489 — ordinary source spread, not an error. `wa_sinister_peak_north_face` and
+`wa_sinister_peak_southwest_route` share `high_point_ft` 8444; Wikipedia and PeakVisor both give
+"8440+" for the peak, but trace to the same Peakbagger citation (not independent), and "8440+" is
+contour-band notation 8444 falls inside — not a contradiction.
+
+**Flagged for human review (4):**
+- `wa_skookum_peak_twinsisters_scramble.fa` credits "Dallas Kloke and Dave Dixon, September 1972
+  (first ascent of the peak)." A 2024 Cascade Climbers trip report states that exact 1972
+  Kloke/Dixon first ascent belongs to Hayden Peak (renamed Kloke Peak in 2022) — a different Twin
+  Sisters summit a few peaks over, not Skookum. No source found gives Skookum Peak's own actual
+  first ascent, so there is no corrected value to write — flagging only.
+- `wa_sinister_peak_north_face.fa` ("Gordy Skoog, Carl Skoog, and Gary Brill, August 1, 1980") has
+  only partial support: a 2005 trip report mentions a climber "Carl" (likely Carl Skoog) on the
+  north face's first ascent roughly 26 years earlier (~1979–80), consistent with but not
+  confirming the full party or exact date. No AAJ entry was found for it.
+- `wa_silver_star_glacier.fa` spells the second climber "Joe Heib," matching Mountain Project
+  exactly, while the 1953 AAJ account and SummitPost both spell it "Joe Hieb" — a genuine spelling
+  split across sources, not resolvable either way from what's available.
+- **Completeness gap, not an error:** `wa_skookum_peak_twinsisters_jaw_s_tooth_and_northwest_ridge`
+  has no data beyond id, area, name, discipline, grade, and pitch count.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebFetch to peakbagger.com and cascadeclimbers.com was
+blocked by this run's network policy, so the Peakbagger LiDAR figure and the Cascade Climbers trip
+report both came through WebSearch's own result summaries rather than a direct page fetch.
+
+Next batch continues id-ascending from `wa_sloan_peak_corkscrew`.
+
+## Batch 628 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_snowfield_peak_neve_glacier` through
+`wa_south_early_winters_spire_south_east_mank` (Snowfield Peak, Snowking Mountain, and six South
+Early Winters Spire routes). Skipped — area_type `crag`, not `peak`: `wa_smears_jugs_and_rock_roll`
+(Viviane Campsite), `wa_snoqualmie_mountain_boogie_wonderland` (Snoqualmie Mountain Northwest
+Face), `wa_snoqualmie_mountain_south_face` / `standard_route` / `west_ridge` (all three filed under
+area `wa_snoqualmie_mountain_climbs`, which is tagged `crag` despite holding actual summit routes
+— same shape as past skips, not something this audit fixes), and `wa_south_face` (Vasiliki Tower).
+
+No confirmed errors this batch.
+
+**Clean (6):**
+- `wa_snowfield_peak_neve_glacier.high_point_ft` (8351) matches Wikipedia's figure (which cites
+  Peakbagger) and sits within a foot of ListsOfJohn's LiDAR reading (8350); SummitPost's 8347 is
+  ordinary source spread. Its `fa` (William Degenhardt and Herbert Strandberg, August 1931) is
+  corroborated by a 1931 *Mountaineer Annual* account of the same two climbing "all the principal
+  summits in the Snowfield Peak area" that August, and the Mountaineers' own summit register for
+  the peak begins in 1931 — not a definitive match to "Snowfield Peak" by name, but reasonably
+  supportive.
+- `wa_snowking_mountain_standard.high_point_ft` (7433) matches Wikipedia, SummitPost, and WTA
+  exactly. Its null `fa` is consistent with no source anywhere naming a first-ascent party for the
+  mountain itself (only its sub-peaks have recorded climbs).
+- `wa_south_arete.fa` (Fred and Helmy Beckey, June 19, 1942) and `.high_point_ft` (7807) both match
+  SummitPost exactly.
+- `wa_south_early_winter_spire_direct_east_buttress.fa` (Fred Beckey and Doug Leen, 1968) matches
+  SummitPost and OpenBeta, plus a firsthand blog comment signed by Leen himself describing the
+  climb.
+- `wa_south_early_winter_spire_southwest_couloir.fa` (Kenneth Adam, Rafi Bedayn, W. Kenneth Davis,
+  July 20, 1937 — first ascent of the peak) matches Mountain Project's FA listing exactly.
+  SummitPost cites a Beckey-sourced caveat that the summit register itself shows only Bedayn and
+  Neil Ruge — a conflict between two *external* sources, not evidence against our row, so left
+  as-is.
+- `wa_south_early_winters_spire_backseat_driver.length_m` (177, vs Mountain Project's 176 m —
+  ordinary rounding), `.pitches` (7), and `.fa` party (Nathan Hadley, Andy Wyatt, Matt Carroll) all
+  match Mountain Project exactly. MP and a Rab Equipment first-ascent account both add the year
+  (2021) our `fa` field omits — a completeness gap for enrichment to fill later, not a stored
+  error.
+
+Waypoint/summit coordinates for South Arete, Passenger, and Southwest Couloir all converge on the
+same ~48.512, -120.655 @ 7807 ft point as South Early Winters Spire's own area coordinate —
+internally consistent, no bounding-box problem.
+
+**Flagged for human review (2):**
+- `wa_south_early_winter_spire_passenger.fa` (Bryan Burdo, Pete Doorish, Greg White, October 1991)
+  could not be independently confirmed. The only related hit was a different nearby route's page
+  that "believes but is still confirming" Burdo's involvement in one bolted pitch — no mention of
+  Doorish, White, or an October 1991 date anywhere else found. Needs a guidebook
+  (Nelson/Potterfield) or AAJ check.
+- `wa_south_early_winters_spire_south_east_mank` has no corroborating source at all beyond the row
+  itself (`length_m` 24, 1 pitch, 5.7, `fa` Leland Windham/James Mallory 1998) — a completeness gap
+  like last batch's Skookum Peak jaw/tooth route, not a confirmed error.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only this run; no WebFetch attempted.
+
+Next batch continues id-ascending from `wa_south_early_winters_spire_south_east_mank`.
+
+## Batch 629 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_south_early_winters_spire_the_rubbernecker` through
+`wa_south_face_8` — The Rubbernecker on South Early Winters Spire, plus South Face routes on
+Cathedral Peak, Argonaut Peak, Pernod Spire, Concord Tower, Kangaroo Temple, Inspiration Peak, and
+Lundin Peak. Skipped — area_type `crag`, not `peak`: `wa_south_face` (Vasiliki Tower),
+`wa_south_face_of_the_mole` (Hook Creek Drainage), `wa_south_peak_dike_chimney_and_east_ridge` /
+`northeast_face` / `south_arete` / `southeast_face` / `southwest_face` / `wa_south_ridge` (all five
+filed under area `wa_south_peak`, which is tagged `crag` despite the name), and `wa_south_ridge_6`
+(Aiguille de l'M).
+
+No confirmed errors this batch.
+
+**Clean (6):**
+- `wa_south_early_winters_spire_the_rubbernecker.grade` (5.14-) looked implausibly hard for an
+  alpine route at first glance, but is independently confirmed: Climbing.com's own headline reads
+  "Nathan Hadley Establishes 'The Rubbernecker': Steep 5.14- in Washington Alpine," and the row's
+  own pitch-by-pitch `overview` (P3 at 5.14- as the crux, flanked by 5.11–5.13 pitches) is
+  internally consistent with that grade and clearly distinct from Hadley's nearby, easier Backseat
+  Driver (5.8-ish, 580 ft / 7 pitches) on the same wall.
+- `wa_south_face_10.high_point_ft` (8606, Cathedral Peak) matches Wikipedia's NAVD88 figure
+  exactly; SummitPost/Mazamas' 8601 is the same peak under an older datum, ordinary source spread.
+  Its `fa` (Beckey, Wagner, Brottem, Leen, September 1968) already carries a 2026-08-01 correction
+  note citing the AAC first-ascent account.
+- `wa_south_face_2.fa` (Peter Jewitt, Cliff Leight, Dan Waters, July 10 1988) matches OpenBeta's
+  South Face listing for Pernod Spire exactly. Its `high_point_ft` (8507) has no direct
+  peak-database hit but sits plausibly among the neighboring Wine Spires (Burgundy 8400, Chablis
+  8350, Chianti 8400).
+- `wa_south_face_3.fa` (Cramer, Anderson, Schuler, Stanley, 1965) initially looked like a North
+  Face/South Face mix-up against a SummitPost snippet naming only 3 of the 4 climbers on a "South
+  Face, East Side" sub-route — but the row's own `corrections` note already cites Mountain
+  Project's dedicated South Face page as the primary source for the full 4-name party. SummitPost's
+  shorter list doesn't contradict that, it just omits a name.
+- `wa_south_face_4.fa` (Bill Marts, Steve Marts, Don McPherson, 1965) and `.high_point_ft` (7572)
+  both match Mountain Project and Yellowleaf exactly.
+- `wa_south_face_5.fa` (Bill Sumner and Mike Heath, "probably 1969") is already the product of a
+  careful 2026-07-09 research pass (documented in `data_quality.gaps`) that found Heath's own AAJ
+  account confirms the date "June 18" but not the year. This run found a SummitPost page giving
+  "1969" independently — suggestive, but as a search-snippet summary rather than a primary account,
+  it doesn't clear the bar that pass already set for full corroboration, so `fa` was left unchanged.
+- `wa_south_face_8.fa` (Jim Crooks & Ed Kennedy, 1941) and `.high_point_ft` (6057) both match
+  Mountain Project, OpenBeta, WTA, and Wikipedia/Peakbagger exactly.
+
+**Flagged for human review (2):**
+- `wa_south_face_12.fa` ("Ron Niccoli and Ed Cooper, 1958," Argonaut Peak) is already self-flagged
+  in this row's own `data_quality.gaps` as "no confirmed first-ascent record." This run turned up a
+  tantalizing but inconclusive lead: a 1959 AAJ account by Ed Cooper describes himself, Niccoli,
+  Fred Beckey, and Tony Hovey climbing Argonaut Peak's *north* face on August 17, 1958, then
+  descending about 500 ft down the south side hunting for an easier way off — not an ascent of a
+  South Face route. Worth a guidebook check (Beckey's Cascade Alpine Guide) to see whether the
+  on-file `fa` conflates that descent with a separate first ascent, or whether a real South Face FA
+  by the same two climbers exists.
+- `wa_south_face_4.pitches` (7, Kangaroo Temple) matches its own 7-entry `pitch_detail` and a
+  2026-08-05 correction that reconciled the `overview` text to it — but a Mountain Project
+  search-snippet result seen this run describes the same South Face route (same FA party/year,
+  same grade) as 8 pitches / 800 ft. Mountain Project itself could not be fetched directly this run
+  (`www.mountainproject.com` is not reachable from this session), so the snippet could not be
+  checked against the actual page. Worth a direct MP check before touching the already-reconciled
+  `pitches` field.
+
+WebSearch only this run; `www.mountainproject.com` and `summitpost.org` both refused direct
+WebFetch (host not resolvable from this session's network allowlist) — worth asking the user to
+allow them if a future run needs primary-page detail rather than search snippets.
+
+Next batch continues id-ascending from `wa_south_face_8`.
+
+## Batch 630 (pass 9) — 2026-12-17
+
+Eight routes id-ascending from `wa_south_face_center` through
+`wa_southeast_mox_peak_beckey_route_west_ridge` (South Face Center on Concord Tower; South
+Gully/South Spur and South Rib on Guye Peak; South Headwall on Mount Stuart; South Ridge on
+Eldorado's Main Peak; North Ridge on South Twin Sister; Southeast Face on Sharkfin Tower; Beckey
+Route/West Ridge on Southeast Mox Peak). Skipped — `area_type` `crag`, not `peak`:
+`wa_south_face_of_the_mole` (Hook Creek Drainage), `wa_south_peak_dike_chimney_and_east_ridge` /
+`northeast_face` / `south_arete` / `southeast_face` / `southwest_face` / `wa_south_ridge` (all
+filed under area `wa_south_peak`), and `wa_south_ridge_6` (Aiguille de l'M).
+
+**Confirmed error (1), SQL in `audits/sql/2026-12-17-batch-630.sql`:**
+- `wa_south_headwall.grade`/`.rock_grade` (Mount Stuart) are stored as 5.8 (`grade_num` 8), but
+  this contradicts the row's own `watch_out` text ("Sustained 5.7 climbing on south-facing
+  vertical terrain") and the only outside source found — Mountain Project's South Headwall page
+  (confirmed via its OpenBeta mirror, which also matches this row's `fa` exactly: Paul Myhre &
+  Darrell Sorenson, 1966, 5 pitches, Grade II) — which states the technical pitches are "never
+  harder than 5.7," with two short 5.7 sections as the crux. No source supports 5.8. Fixed to
+  5.7 / `grade_num` 7.
+
+**Clean (6):**
+- `wa_south_face_center.high_point_ft` (7569, Concord Tower) sits within the spread of outside
+  sources (Mountain Project/Mountain-Forecast ~7,560 ft; one trip report 7,621 ft) and matches this
+  same peak's `wa_south_face_4` (7572, confirmed clean in batch 629) closely — ordinary source
+  spread, not a new discrepancy. No `fa` is stored or claimed (already flagged in `data_quality` as
+  unrecorded).
+- `wa_south_gully_south_spur.length_m` (457, Guye Peak) looked like it might be double Mountain
+  Project's commonly-cited "800 ft (242 m)" South Gully/South Spur figure, until a second Mountain
+  Project listing turned up for the same route's winter/mixed version: "1500 ft (455 m), 4
+  pitches" — a near-exact match (457 vs 455 m), and consistent with this row's own text describing
+  the route as climbed as a summer scramble and, under snow, as a winter mixed climb.
+  `high_point_ft` (5168) matches Wikipedia's NGVD29 figure for Guye Peak exactly.
+- `wa_south_rib.high_point_ft` (5168, Guye Peak) matches Wikipedia exactly, same as its sibling
+  above. Its grade ("5.0") is an already-flagged, unresolved grade-convention ambiguity (this row's
+  own `corrections` field already notes "Task grade ('4th') is slightly easier than MP's listed
+  'Easy 5th class'"); this run's search turned up a Mountain Project fixed-hardware page titled
+  "South Rib 4th" and an OpenBeta description calling it "fourth-class... then third-class steps" —
+  consistent with the row's own prior note, not a new finding.
+- `wa_south_ridge_4.high_point_ft` (8873, Eldorado Peak's "Main Peak" sub-area) sits within the
+  well-documented spread of outside figures for Eldorado (Wikipedia 8868, a newer Wikipedia mirror
+  8872.9, SummitPost 8876, ListsOfJohn LiDAR 8878) — not an outlier. "Main Peak" itself is a
+  legitimate sub-area under parent `wa_eldorado_peak` (lat/lng/elevation on file), not a generic
+  placeholder name — Eldorado's summit ridge has multiple named points.
+- `wa_south_twin_sister_north_ridge.high_point_ft` (7004, South Twin Sister) matches Peakbagger's
+  NAVD88 range (7004–7044 ft) and SummitPost's rounded 7000 ft; lower LiDAR/TopoZone readings
+  (6936–6965) are the outliers here, not our figure.
+- `wa_southeast_face.fa` (Jim Nelson, Jim Martin, Kit Lewis, Bill Liddell, Dave Bale, 1990,
+  Sharkfin Tower), `.pitches` (2), and `.length_m` (46, vs Mountain Project's "150 ft (45 m)")
+  all match Mountain Project exactly; the row's own `corrections` field already notes this FA was
+  verified directly against the MP page.
+
+**Flagged for human review — not new, already on file:**
+- `wa_southeast_mox_peak_beckey_route_west_ridge` is the near-empty duplicate of
+  `wa_southeast_mox_peak_se_rib` (same area, same FA, transposed name) that batch ~mid-pass already
+  flagged for a human merge/dedupe decision — surfaced again here only because this batch's
+  id-ascending range reached it; no new content to add beyond what's already logged, and still no
+  DELETE proposed.
+
+Next batch continues id-ascending from `wa_southeast_mox_peak_beckey_route_west_ridge`.
+
+---
+
+## 2026-12-17 — Pass 9, Batch 632
+
+Seven routes id-ascending from `wa_spider_mountain_north_ridge` through `wa_sw_ridge` (skipping
+two crags in between — `wa_spontaneity_arete`/`wa_spontaneous_distraction` at Le Petit Cheval —
+which carry an alpine discipline tag but sit under a `crag` area, out of scope per the peak-only
+filter): Spider Mountain (Southeast Gully/East Ridge), Spinnaker Peak (South Slopes Scramble),
+Spire Mountain near Index (Standard Route/West Ridge), Spire Point (Southeast Face), Star Peak/
+Sawtooth Ridge (Northwest Ridge), Storm King (North Face), Middle Peak/Gunsight Range (Southwest
+Ridge).
+
+Same recurring network constraint as recent batches — WebFetch still DNS-refused on every
+external host this run; verification is WebSearch-snippet-only, no primary-source page read.
+
+**No confirmed errors; no SQL.**
+
+**Clean (5):** `wa_spider_mountain_north_ridge`'s FA (Bressler/Clough/Cox/Myers, Ptarmigan Club,
+July 25, 1938) and its 8,317 ft elevation both match outside sources (listsofjohn.com's LiDAR
+figure is exact). `wa_spinnaker_peak_s_route`'s 5,645 ft elevation matches SummitPost exactly;
+its *prominence* figure is still unresolved (a third source gives 865 ft against the row's own
+noted 845/857 ft split) but that lives only in the row's own `data_quality.gaps` caveat text, not
+a displayed value, so there's nothing to correct. `wa_star_peak_sawtooth_nw_ridge`'s FA
+(Mailhioti/Larson, Sept 7, 1997) and 8,693 ft elevation both check out against listsofjohn/
+SummitPost. `wa_storm_king_north_face`'s FA (Emerson/Gove, 1978) is specific to this route, not
+the peak's earlier 1933 FA — no conflict; elevation and coordinates both land within 1 ft /
+plausible range of outside sources. `wa_sw_ridge`'s "Middle Peak" naming matches Mountain
+Project's own usage for the Gunsight Range's high point, and its 8,200 ft is within 2 ft of
+listsofjohn's figure.
+
+**Flagged for human review, not fixed (2), both road-closure dates — time-sensitive claims
+WebSearch couldn't pin down confidently:** `wa_spire_mountain_scramble`'s claimed "FR-63 and
+FR-65 washed out per a Forest Service alert of June 30, 2026" turned up no corroborating alert
+for Beckler River Road/Mt. Baker-Snoqualmie NF — only unrelated FR-63 closures on different
+national forests (Mt. Hood, Gifford Pinchot). Possibly a misattributed or stale claim; needs a
+human read of the actual Skykomish Ranger District alerts page. `wa_spire_point_southwest_face`'s
+claimed Suiattle River Road (FR 26) closure "from milepost 12 to its end since November 5, 2026"
+doesn't line up with a USFS alert WebSearch found instead (started February 25, 2026, covering
+from the Suiattle Mountain Rd junction, plus a separate reported washout near milepost 4.5) — may
+be a since-superseded order rather than an error, but needs a direct read of the current MBS NF
+alert page to confirm either way.
+
+Next batch continues id-ascending from `wa_sw_ridge`.
+
+## 2026-12-17 — Pass 9, Batch 631
+
+Seven routes id-ascending from `wa_southern_man` through `wa_spider_mountain_north_face`:
+South Early Winters Spire (Southern Man), Dorado Needle (Southwest Buttress), Bonanza Peak
+Southwest Peak (Soviet Route), Spectre Peak (South Ridge "Spirited Away"), Sperry Peak (East
+Face (2002); Upper South Ridge), Spider Mountain (North Face, Kloke-Tindall Route). Re-reached
+`wa_southeast_mox_peak_se_rib` first (sorts before batch 630's stop point) — same already-flagged
+duplicate, not counted in this batch's 7.
+
+WebFetch again could not resolve any external host this run (mountainproject.com,
+cascadeclimbers.com, americanalpineclub.org, an OpenBeta mirror, even nps.gov/wikipedia/
+google.com all DNS-refused) — same recurring constraint as prior batches. Verification below is
+WebSearch-snippet-only, no primary-source read.
+
+**No confirmed errors; no SQL.**
+
+**Clean (4):** `wa_southern_man`'s FA/grade history (Allen/Falley/Kauffman 2008 aid, freed by
+Matthews/Burdo 2010 at 5.11d) matches a Cascade Climbers FA trip-report summary; the row's own
+text already correctly hedges the conflicting "Burdo freed it in 2009 at 5.12a" claim as
+unconfirmed, so nothing new. `wa_southwest_buttress`'s 5.8/9-pitch figures (Dorado Needle) match
+Mountain Project's primary listing; a Mountaineers.org page citing 13 pitches/5.7 is the outlier.
+`wa_sperry_peak_upper_south_ridge` stores no FA or coordinates — nothing to check.
+`wa_spider_mountain_north_face`'s FA (Dallas Kloke and Reed Tindall, 1972) is independently
+confirmed by a ski-descent writeup citing the same names/year for the original route.
+
+**Flagged for human review, not fixed (3):** `wa_soviet_route`'s stored FA date "Sept 10-12,
+1975" vs an AAJ snippet's single date "September 12, 1975" — plausibly the summit day of a
+multi-day push, not resolvable from a snippet alone. `wa_spectre_peak_south_route`'s FA party for
+"Spirited Away": the 2022 FA trip-report snippet names only "Joe Manning and a partner" at 5.8,
+while a 2025 second-ascent report credits "Sam Boyce and Joe Manning" at 5.9 (matching this row)
+— could be the later report just naming the unnamed partner, or a real discrepancy.
+`wa_sperry_peak_east_face`'s FA "Mike Preiss and M. Bunker, Sept 2002" has no external
+corroboration; a same-peak Mountain Project route named "East Face Variation" credits "M. Preiss
+and D. Preiss" with winter 1995 instead — different partner initial, earlier year, possibly a
+different line entirely (Sperry has multiple documented East Face lines) rather than a conflict.
+
+Coordinate sanity: all 7 routes' summit waypoints sit within normal survey variance (<0.6 km) of
+their parent peak's stored coordinate.
+
+Next batch continues id-ascending from `wa_spider_mountain_north_face`.
+
+## 2026-12-17 — Pass 9, Batch 633
+
+Eight routes id-ascending from `wa_swiss_peak_standard_route` through `wa_the_brothers_traverse`:
+Swiss Peak (Standard Route), Switchback Mountain (Standard Scramble; West Ridge/West Face), Table
+Mountain (Standard Scramble), Tenpeak Mountain (North Couloir; Southeast Route/Standard), The
+Brothers (South Couloir; Brothers Traverse). No crag-area routes fell in this id range to skip.
+
+Supabase REST was reachable this run (unlike several recent batches); WebFetch to `fs.usda.gov`
+was still DNS-refused, so the live USFS alerts page could not be read directly — the closure
+finding below rests on the row's own stored dates against today's date, not a fetched page.
+
+**Confirmed errors, fixed (2) — stale "closed right now" claims:** `wa_tenpeak_mountain_north_couloir`
+and `wa_tenpeak_mountain_southeast` both stored an identical `access.closures` string opening
+"Closed right now: Okanogan-Wenatchee closure order 06-17-07-2026-40 (Little Giant Fire)... effective
+3 September 2026 through 31 October 2026." Today is 2026-12-17 — 47 days past that stated end date.
+Reworded both to past tense, current status marked unconfirmed (kept the fire name/order
+number/date range as historical record rather than inventing whether it was extended or lifted).
+
+**Clean (6):** `wa_swiss_peak_standard_route`'s 7,988 ft (stored on the parent peak) matches
+SummitPost/ListsOfJohn exactly (Wikipedia's 7,993 ft is the outlier). `wa_switchback_mountain_scramble`
+and `wa_switchback_mountain_west_ridge` share 8,321 ft, matching a cited 2024 survey (8,321.1 ft)
+exactly; their named waypoints (Foggy Dew Trailhead, Cooney Lake, Cooney Pass) are real Sawtooth
+Wilderness features. `wa_table_mountain_standard_scramble`'s trailhead waypoint (48.8468, -121.6926)
+is an exact match to WTA's own published coordinate; its 5,744 ft is 2 ft from Wikipedia's 5,742 ft,
+normal survey variance. `wa_the_brothers_south_couloir`'s FA (1912 six-person party naming the south
+peak "Mt. Edward"; north peak "Mt. Arthur" climbed 1908 by C. Hill/W. Hill) matches SummitPost's
+account exactly, roster included. The Brothers' stored 6,868 ft sits in a known source split
+(Wikipedia/SummitPost/PeakVisor/UW give 6,842 ft; WTA/Mountaineers give 6,866 ft) — 2 ft from the
+WTA camp, consistent with the cross-source elevation spread this audit keeps finding to be
+measurement variance, not a new error.
+
+**Flagged for human review, not fixed (1):** `wa_the_brothers_traverse` is named "Brothers Traverse
+(North Peak to South Peak)" but its three waypoints are a trailhead, a water source, and only the
+SOUTH peak summit — no North Peak waypoint at all. An internal completeness gap, not something to
+patch without researching the correct North Peak coordinate first.
+
+Next batch continues id-ascending from `wa_the_brothers_traverse`.
+
+## 2026-12-17 — Pass 9, Batch 634
+
+Eight routes id-ascending from `wa_the_cave_route` through `wa_the_horn_scramble`: Cave Route
+(Concord Tower), Northeast Ridge / Northwest Route / Southeast Face (The Chopping Block), The
+Devils Club (Southeast Mox Peak), Northeast Face (The Fin), The Hitchhiker (South Early Winters
+Spire), Southeast Route (The Horn). Skipped (area_type crag, not peak) in this id range:
+`wa_the_chalice` (Silver Horn, The) and `wa_the_exorcism_of_mark_hanna` (M&M Wall aka Supercave
+Wall).
+
+WebFetch still could not reach any external host this run (mountainproject.com and summitpost.org
+both DNS-refused) — same recurring constraint as several recent batches. Supabase REST worked
+fine; all outside verification below rests on WebSearch snippets, not a direct primary-source read.
+
+**Clean (8), no confirmed errors:** `wa_the_cave_route`'s FA (Ron Burgner & Don McPherson, 1968)
+matches both SummitPost and Mountain Project snippets exactly. `wa_the_chopping_block_northeast_ridge`,
+`wa_the_chopping_block_northwest_route` and `wa_the_chopping_block_south_route` all share 6,819 ft,
+matching Wikipedia/Mountaineers exactly for The Chopping Block (officially Pinnacle Peak); the
+northwest route's FA (Ed Cooper & Glen Denny, Sept 9 1961) is corroborated by a Mountain Project
+first-ascent list crediting the same two climbers with "Pinnacle Peak – West Ridge" in 1961.09 —
+a different route *name* for what the party/date and this row's own beta (ending via the west
+ridge after a northwest-face traverse) indicate is the same route, not a conflict. The northeast
+ridge's FA ("Firey party, 1970") couldn't be independently confirmed beyond a 2005 Cascade Climbers
+forum post recalling it from memory, but nothing contradicts it either. `wa_the_devils_club`'s
+8,504 ft high point is an exact match for Southeast Mox Peak / "Hard Mox" — not to be confused with
+the separate "Hardest Mox," first climbed in 2008 and since renamed Lemolo Peak, a different summit
+entirely (cross-checked via Alpinist/AAC). This row's own watch_out already correctly notes the FA
+"topped out the East Face but did not reach Southeast Mox's true summit," matching a Klipsun
+Magazine/Alpinist account of Layton & Wolfe's 2005 ascent stopping short of the top — an
+already-accurate nuance, not a new finding. `wa_the_fin_northeast_face`'s FA (Pinsch & Tate, 1966)
+could not be confirmed or denied; its 5,500 ft high point sits in a three-way spread with the area
+row's own 5,599 ft and a listsofjohn.com figure of 5,540 ft for the same peak — the same kind of
+sub-100 ft cross-source elevation scatter this audit keeps finding to be ordinary variance (e.g.
+The Brothers, batch 633), not a stored mistake. `wa_the_hitchhiker`'s FA/grade/pitches/length
+(Burdo & Johnston, 2007; 5.11-, 9 pitches, 900 ft) all match Mountain Project exactly; its
+watch_out column is a newline-separated string rather than a JSON array like sibling rows, which
+looked like a bug at first glance but turned out to be a documented, intentionally-handled shape
+(`toWarnArr` in lib/db.js/lib/hazards.js explicitly parses the ~79 string-shaped watch_out rows) —
+not an error. `wa_the_horn_scramble`'s FA (Carlow/Dooley/Henderson/Johnson, 1939) couldn't be
+confirmed or denied either, but its 5,536 ft matches its area row exactly. Coordinates for all 8
+routes fall in the correct named region (Washington Pass, Southern Pickets/Mox Peaks, Olympic NP
+Sawtooth Ridge) with no outliers.
+
+No SQL fixes and no human-review flags this batch — no genuine source conflicts turned up, only
+a few unconfirmable-but-uncontradicted FA claims, which this audit doesn't flag absent an actual
+conflict.
+
+Next batch continues id-ascending from `wa_the_horn_scramble`.
+
+## 2026-12-17 — Pass 9, Batch 635
+
+Eight routes id-ascending from `wa_the_incisor_scramble` through `wa_the_pleiades_scramble`:
+Knife-Edge Ridge (The Incisor), The Monk - Le Gibet / Ondine / Scarbo / West Cracks Left Crack /
+West Cracks Right Crack (all five routes on The Monk, Pasayten Wilderness), Neve Glacier
+Approach/Standard (The Needle), Glacier/Scramble Route (The Pleiades). Skipped (area_type crag,
+not peak) in this id range: `wa_the_l_h_route_free_variation` and `wa_the_tiger` (M&M Wall aka
+Supercave Wall), `wa_the_perfect_crime_with_variations` (Cutthroat Wall), `wa_the_tooth_fairy`
+(Summer-Fall rock).
+
+WebFetch could not reach any external host this run (listsofjohn.com, mountainproject.com,
+stevensong.com and en.wikipedia.org all DNS-refused) — same recurring constraint as several
+recent batches. Supabase REST worked fine; all outside verification below rests on WebSearch
+snippets, not a direct primary-source read.
+
+**Fixed (1 row family, 5 routes) — see `audits/sql/2026-12-17-batch-635.sql`:** all five Monk
+routes stored `high_point_ft = 8606`. That is Cathedral Peak's own summit elevation (Wikipedia
+8,606 ft NAVD88; Mountaineers.org 8,601 ft) — the large neighboring peak these routes' approach
+passes, not The Monk itself. ListsOfJohn carries The Monk as its own, independently-recognized
+summit (its own saddle at ~7,898–7,940 ft giving ~111 ft of prominence off Cathedral, which is
+listed as its parent) at 8,009 ft LiDAR / 8,020 ft map — about 600 ft below Cathedral, matching
+these routes' own overview text, which consistently places them on "The Monk's South Face," not
+Cathedral's. Corrected all five rows to 8,020 ft (the map figure; LiDAR's 8,009 ft is 11 ft off
+and not worth resolving further).
+
+**Flagged for human review, not fixed (3):** `wa_the_monk_le_gibet`, `wa_the_monk_odine` and
+`wa_the_monk_west_cracks_left_crack` all store `gain_ft = 6000` alongside `loss_ft = 1300` — a
+net gain of ~4,700 ft for a round trip that starts and ends at the same trailhead, which isn't
+physically possible. Their two siblings on the same peak, same trailhead, same descent gully
+(`wa_the_monk_scabo` and `wa_the_monk_west_cracks_right_crack`), store `loss_ft` of 5,450 and
+5,200 instead — much closer to the 6,000 ft gain, as an out-and-back should be. No guidebook or
+land-manager page gives mile-by-mile gain/loss specific to an individual Monk route, so there's
+no authoritative figure to write in rather than guess; flagging for a human to pick a number
+(likely ~5,200–6,000 ft, matching the two correct siblings) rather than fabricating one.
+
+**Clean (4):** `wa_the_incisor_scramble`'s FA (Kent Heathershaw & Bob McKee, 1958) could not be
+confirmed or denied by search. Its 7,440 ft high point is 90 ft off a Mountaineers.org Royal Basin
+page's figure of 7,350 ft for the same peak — a single, non-surveyed secondary source, and the
+kind of sub-100 ft cross-source scatter this audit has repeatedly found to be ordinary variance
+for remote peaks rather than a stored mistake, so left unchanged absent a stronger or second
+source. `wa_the_needle_neve_glacier`'s FA (Degenhardt & Strandberg, Aug 1 1931) is confirmed by
+multiple sources; its 8,079 ft high point and the area row's own coordinates (48.645875,
+-121.158395) both match ListsOfJohn almost exactly (8,081 ft LiDAR / 8,060 ft map; 48.64588,
+-121.15838). `wa_the_pleiades_scramble`'s 7,371 ft (Peak 3, the group's highest) sits within a
+range this row's own `data_quality.gaps` already documents as unresolved across sources
+(7,346–7,371 ft on file, 7,334 ft per SummitPost found this run) — a pre-existing, already-caveated
+spread, not a new finding. All four routes' coordinates/waypoints fall in the correct named region
+(Royal Basin/Needles, Pasayten/Cathedral Peak, Snowfield/Neve Glacier, Twin Lakes/Larrabee) with
+no outliers, and each area row's hierarchy placement (Olympic NP, Okanogan/Pasayten, North
+Cascades NP, Mount Baker Wilderness) is correct.
+
+Next batch continues id-ascending from `wa_the_pleiades_scramble`.
+
+## 2026-12-17 — Pass 9, Batch 636
+
+Nine routes id-ascending from `wa_the_pyramid_picket_east_ridge` through
+`wa_the_triad_traverse`: East Ridge and South Route on The Pyramid; Ridge Traverse Route
+on The Rake; The Roof on Unicorn Peak; The Scoop on Colchuck Balanced Rock; West Side
+(South Ridge) and West Face on The Temple; East Peak Standard Route and the
+West-to-East Ridge Traverse on The Triad. Skipped (area_type crag, not peak) in this id
+range: `wa_the_tiger` (M&M Wall aka Supercave Wall), `wa_the_tooth_fairy` /
+`wa_the_tooth_indentured_servant` / `wa_the_tooth_north_ridge` (Summer-Fall rock), and
+`wa_the_tooth_south_face` (The Tooth Routes — filed as a crag sub-area even though The
+Tooth is itself a mountaineering objective; out of this audit's area_type=peak scope per
+its own established rule, not re-litigated here).
+
+WebFetch again could not reach any external host this run (cascadeclimbers.com,
+mountainproject.com both DNS-refused) — the same recurring constraint as recent
+batches. Supabase REST worked fine; all outside verification rests on WebSearch
+snippets, not a direct primary-source read.
+
+**Fixed (1 route) — see `audits/sql/2026-12-17-batch-636.sql`:** `wa_the_scoop_2`'s `fa`
+and `overview` both stated the first ascent (Matt Clifton, Evan Cabodi, Stewart
+Matthiesen) happened "August 9, 2010." A contemporaneous Cascade Climbers trip report
+from one of the first ascensionists is titled and dated "...FA 8/9/2009," and other
+climbing-database summaries of the route's history agree on 2009 — nothing found
+supports 2010. The climbers and the month/day were already correct; corrected only the
+year in both fields (and normalized one internal semicolon in the `overview` string so
+`check:sql`'s statement splitter could parse it cleanly).
+
+**Clean (8):** The Pyramid's two routes (7,920 ft stored) and The Rake's (7,869 ft) both
+sit within ordinary sub-100 ft cross-source scatter of the one figure found for each
+(7,960 ft and ~7,840 ft respectively) — not flagged, consistent with this audit's
+established tolerance for remote, non-surveyed Pickets summits. The Rake's FA
+(Wallace/Haley/Bunker, July 26, 2003) and the Pyramid East Ridge's uncredited FA both
+match the well-attested 2003 Southern Pickets Enchainment. Unicorn Peak's The Roof:
+grade (5.6), length, and elevation (6,971 ft) all match Mountain Project/SummitPost
+exactly; the row's own `corrections` field claims no source names "The Roof" explicitly,
+which this run's search contradicts (both MP and SummitPost name and describe it as a
+distinct line), but that's a stale confidence note rather than a factual error in the
+route data, so left alone. Colchuck Balanced Rock's own `high_point_ft` (8,240 ft)
+matches Wikipedia/listsofjohn exactly. The Temple's stored 8,295 ft (West Side/South
+Ridge route) matches PeakVisor exactly; the row's own `corrections` field already flags
+the West Side vs. South Ridge naming ambiguity — pre-existing, not a new finding here.
+The Temple West Face's FA (Rankin/Prestrud/Herston, 1946) could not be confirmed or
+denied by search. The Triad's East Peak and Traverse both store 7,520 ft, matching
+Wikipedia's figure for the East Peak exactly and sitting inside the row's own documented
+7,510–7,560 ft uncertainty range — not a new finding. The Pyramid South Route's FA (Don
+Gordon, 1951) could not be confirmed or denied either, but that route's own
+`data_quality.gaps` already flags it as unverified. All nine routes' coordinates and area
+placement (Southern Pickets/North Cascades NP, Tatoosh Range/Mount Rainier NP, Stuart
+Range, North Cascades core) check out.
+
+Next batch continues id-ascending from `wa_the_triad_traverse`.
+
+## 2026-12-17 — Pass 9, Batch 637
+
+Nine routes id-ascending from `wa_the_west_face` through `wa_tooth_and_claw` (West
+Face on North Early Winters Spire; This, My Friend on Dragontail Peak; North Peak,
+Middle Peak South Face, and South Peak via Lookout on Three Fingers; Middle Peak
+South Face–South Chimney and West Peak West Ridge–West Face on Three Queens;
+Freezeout Ridge Trail on Tiffany Mountain; Tooth and Claw on Lexington Tower).
+Skipped (area_type crag, not peak) in this id range: `wa_thunder_mountain_north_face`
+(Thunder Mountain and Slippery Slab Tower), `wa_tooth_chair_traverse` (Summer-Fall
+rock), `wa_tower_arete` (North Face Tiffany Mountain), `wa_vanishing_point` (Dolomite
+Tower), `wa_waterfall_buttress` (Waterfall Basin).
+
+WebSearch snippets (Mountain Project, SummitPost, SuperTopo, WTA, AAC Publications,
+Wikipedia, TopoZone/TopoQuest, ListsOfJohn) were the only outside-source check used
+this run.
+
+**No SQL fixes this batch** — nothing cleared the bar for a confident UPDATE.
+
+**Flagged for human review (3):**
+- `wa_three_fingers_south_peak_lookout` stores `gain_ft`=4400 but `loss_ft`=5600 for a
+  there-and-back route returning to the same trailhead — those should be equal. The
+  gap looks like two vintages of approach data got merged: 4400 is close to WTA's
+  long-standing 4200 ft trailhead-to-summit figure, and 5600 is almost exactly that
+  4200 ft plus the ~1400 ft the Mountaineers attribute to the now-permanent Tupso Pass
+  Road washout (this row's own `road.walkGainFt` already states 1400). No single
+  source gives one authoritative combined total, so flagged rather than guessed.
+- `wa_tooth_and_claw` stores `pitches`=7, matching a 1990 AAC first-ascent write-up
+  (seven pitches, crux on the fifth), but Mountain Project and SuperTopo's modern
+  route pages both list 8 pitches for the same route — a genuine conflict between the
+  original FA account and current guidebook-site consensus, left unchanged.
+- `wa_three_queens_west_peak`'s `access.notes` states a Three Queens Fire closure
+  (Order 06-17-03-2026-44) "effective September 18 through October 31, 2026" with no
+  check-current-conditions hedge (unlike the sibling Middle Peak route's notes for the
+  same closure). That window has passed as of this audit (2026-12-17) and nothing
+  found confirms whether it was rescinded on schedule or extended — flagged for a
+  human to re-verify with Cle Elum Ranger District.
+
+**Clean (6):** `wa_the_west_face`'s FA (Beckey/Beckstad 1965) and FFA (Risse/Tower
+1985) match Mountain Project and SummitPost exactly. `wa_this_my_friend`'s FA
+(Wyatt/Potts, Aug 2020), grade, pitches and length match Mountain Project's own route
+page for this line exactly. `wa_three_fingers_r1` and `wa_three_fingers_r2` both store
+equal, internally-consistent round-trip gain/loss; no source gives a route-specific
+figure for continuing past the lookout to either true summit, so left as unconfirmed
+estimates, not flagged. `wa_three_queens_middle_peak`'s and `wa_three_queens_west_peak`'s
+stored `high_point_ft` (6600 and 6400) match a Three Queens reference exactly; neither
+route's FA could be confirmed or denied. `wa_tiffany_mountain_freezeout_ridge_trail`'s
+coordinates match TopoZone/Wikipedia almost to the decimal, its elevation matches the
+plurality of sources, and its `gain_ft` (1685) matches WTA's own page exactly.
+
+Next batch continues id-ascending from `wa_tooth_and_claw`.
+
+## Batch 638 (2026-12-17, pass 9)
+
+Eight routes id-ascending from `wa_tower_mountain_southwest_route` through
+`wa_union_peak_se_route`. Skipped (area_type crag, not peak) in this id range:
+`wa_tooth_chair_traverse` (Summer-Fall rock), `wa_tower_arete` (North Face Tiffany
+Mountain), `wa_vanishing_point` (Dolomite Tower). WebSearch was the only outside-source
+check available this run; WebFetch failed with DNS resolution errors on summitpost.org
+(same recurring pattern as recent batches), so no direct page loads were attempted.
+
+**No SQL fixes this batch** — nothing cleared the bar for a confident UPDATE.
+
+**Flagged for human review (2):**
+- `wa_ultramega_ok` (Burgundy Spire NE Buttress) stores `pitches`=8 with a full
+  pitch-by-pitch grade sequence (5.8/5.8/5.9/5.11a/5.9/5.9/5.9/5.8), matching current
+  Mountain Project's 8-pitch guidebook listing for the area. But the 2004 first-ascent
+  trip report (Mark Allen/Tom Smith's own CascadeClimbers account) describes only
+  seven pitches (5.8/5.9/5.8/5.11/5.9+/5.9/5.8) — a genuine conflict between the
+  original FA account and the current guidebook-site consensus, the same shape of
+  disagreement flagged for `wa_tooth_and_claw` last batch. Left unchanged.
+- `wa_traverse_of_mount_index`'s FA field states Schoening and Beckey completed the
+  August 1950 first traverse "in sneakers over two nights." The primary 1951 AAJ
+  account (the FA party's own report) confirms sneakers and an August 12 weekend
+  return in clear weather, but does not state a specific night count — "two nights"
+  traces only to a secondary modern route database. Not contradicted, but unconfirmed
+  against the primary source, so flagged rather than left asserted as fact.
+
+**Clean (6):** `wa_tower_mountain_southwest_route`'s FA (1913, peak survey party) and
+elevation (8,444 ft) match Wikipedia, SummitPost and WTA exactly.
+`wa_trapper_mountain_north_couloir`'s FA (Roper/Avreitt/Ferguson, 1970s climbed; first
+ski descent Stewart/Spoonde, 2012) matches a 2025 Turns All Year trip report's history
+account exactly, though it rests on that one secondary source. `wa_true_grit_2`'s FA
+(Darin Berdinka, 2015), grade (5.8), pitch count (5) and length (180m vs Mountain
+Project's 590ft/179m) all match Mountain Project's own route page. `wa_tupshin_peak_east_face`'s
+stored summit coordinates (48.29701, -120.750681) match Wikipedia/TopoZone almost to
+the decimal; its `high_point_ft` (8,348) sits one foot off the best-supported figure
+(8,347, Wikipedia/ListsOfJohn) but well within the ~110 ft spread across all sources
+found (8,235-8,347), so left unchanged as ordinary survey noise.
+`wa_tye_peak_e_route`'s elevation (5,476 ft) matches multiple Mountaineers club route
+listings and Wenatchee Outdoors exactly; its coordinates could not be independently
+verified (no source gives a summit lat/lng) but sit geographically consistent with the
+stored trailhead and approach distance/gain, so not flagged on that alone.
+`wa_union_peak_se_route`'s elevation (5,696 ft) matches WTA and SummitPost exactly.
+
+Next batch continues id-ascending from `wa_union_peak_se_route`.
+
+---
+
+## 2026-12-23 — Pass 9, Batch 639
+
+Eight routes id-ascending from `wa_up_in_arms` through `wa_west_craggy_peak_standard_route`
+(Concord Tower's Up In Arms; Mount Stuart's Upper North Ridge w/Great Gendarme; Ares Tower's
+Standard Route on Vasiliki Ridge; Vesper Peak's North Face; Wallaby Peak's Standard Route;
+Warrior Peak's Southeast Peak Standard; the Washington-Ellinor Traverse; West Craggy Peak's
+Standard Route). Skipped (area_type crag, not peak) in this id range: `wa_vanishing_point`
+(Dolomite Tower) and `wa_waterfall_buttress` (Waterfall Basin).
+
+**Two confirmed fixes, both self-contradictions inside the row itself:**
+- `wa_vasiliki_ridge_standard`'s `high_point_ft` was 8190, but its own `corrections` field
+  narrates that "the more precise 8,203 ft figure is used here as highPointFt" — it wasn't.
+  The row's own "Ares Tower summit" waypoint already carries `elev: 8203`, and the parent
+  area already carries `elevation_ft: 8203`. The top-level column alone was never updated to
+  match the row's own documented decision. Fixed to 8203.
+- `wa_vesper_peak_north_face`'s `high_point_ft` was null, but its own itinerary names "the
+  6,214 ft summit" twice, and the parent area already carries `elevation_ft: 6214`. Filled
+  from the row's own internal data (same pattern as batch 6's Kimchi Suicide Volcano grade
+  fill), not an external guess.
+
+**Flagged for human review (2):**
+- `wa_upper_north_ridge_w_great_gendarme` (Mount Stuart): the 1956 bypass-route FA partner is
+  disputed between sources even on the outside — the LA Mountaineers route listing credits
+  D. Claunch, an Alpine Institute article credits Don Gordon (matching our stored "Rupley &
+  Gordon") — and the 1964 Wickwire/Stanley date for the direct-over-the-Gendarme ascent could
+  not be independently confirmed this run (the climbers' names match a route-database entry
+  for this exact named route, but it carries no year). Left unchanged.
+- `wa_up_in_arms` (Concord Tower): Mountain Project and The Mountaineers both independently
+  list the tower's summit at 7,560 ft, while our area row carries 7,611 ft and the route's own
+  `high_point_ft` carries 7,569 ft — neither matches the two external listings, and they don't
+  match each other either. Not auto-fixed: both outside sources may ultimately derive from one
+  underlying measurement rather than two independent ones, so this needed a human call, not a
+  guess.
+
+**Clean (4):** `wa_wallaby_peak_standard`'s FA (Fred Beckey, Helmy Beckey, Walt Varney, June
+17 1942) and elevation (7,995 ft) both match Wikipedia and SummitPost exactly.
+`wa_warrior_peak_standard`'s elevation (7,320 ft) sits inside the ~7,300-7,340 ft spread
+reported across Wikipedia, ListsOfJohn and The Mountaineers, and its 32.99 km (20.5 mi)
+round-trip distance and 4,800 ft gain are consistent with Mountaineers/SummitPost approach
+accounts (9-10 mi one-way via Home Lake). `wa_washington_ellinor_traverse_ridge`'s elevation
+(6,260 ft) matches Wikipedia's infobox exactly, which cites the NGS data sheet.
+`wa_west_craggy_peak_standard_route`'s 8,366 ft vs 8,372 ft split was already correctly
+documented as an unresolved source conflict in a prior batch (SummitPost/WTA use 8,366;
+Wikipedia uses 8,372) — reconfirmed this run, no new information, left as is.
+
+Next batch continues id-ascending from `wa_west_craggy_peak_standard_route`.
+
+## 2026-12-23 — Pass 9, batch 640
+
+Seven routes id-ascending from `wa_west_face` through `wa_winchester_mountain_south_trail`:
+West Face on South Peak (Gunsight Range); West Face on North Peak (Gunsight Range); South
+Route on West Twin Needle (Southern Pickets); North Ridge on Whistler Mountain; White
+Mountain Scramble (Olympics); Northwest Shoulder on Whitehorse Mountain; South Trail /
+Lookout Route on Winchester Mountain. Skipped (area_type crag, not peak) in this id range:
+`wa_west_peak_southwest_ridge_mongo_ridge` (area West Peak, Mt. Fury), `wa_west_ridge_2`
+(Paisano Pinnacle), `wa_western_dihedral` (South Face, Squire Creek Walls),
+`wa_white_chuck_mountain_high_meadow_slab` and `wa_white_chuck_mountain_southwest_face`
+(area White Chuck Mountain is filed as a crag, not a peak), `wa_woden_immigrant_song`
+(Woden), `wa_wright_pond` (Cutthroat Creek Wall), `wa_zool_patch` (Juno Tower).
+
+**One confirmed fix, a self-contradiction inside the row itself:**
+- `wa_whistler_mountain_north_ridge`'s `high_point_ft` was 7792, but the route's own
+  "Whistler Mountain summit" waypoint already carries `elev: 7790`, the parent area
+  (`wa_whistler_mountain_okanogan`) already carries `elevation_ft: 7790`, and Wikipedia's
+  infobox independently agrees on 7790 ft. Fixed to 7790.
+
+**Checked, left unchanged:**
+- `wa_whitehorse_mountain_nw_shoulder`: `high_point_ft` 6852 vs. the parent area's 6851 — a
+  1 ft gap inside noise. Older sources (Wikipedia, SummitPost, TopoQuest, Mountain Forecast)
+  cluster around 6,840 ft (NGVD29), while ListsOfJohn gives 6,852 ft from LiDAR and 6,850 ft
+  from the map — a known datum/survey-method spread, not an internal error. Our two figures
+  sit inside the LiDAR/map spread; no confident single fix.
+- `wa_west_face` (South Peak) and `wa_west_face_2` (North Peak), Gunsight Range: stored
+  elevations (8,100 ft / 8,160 ft, matching the parent areas) could not be independently
+  confirmed this run — Mountain Project's North Peak/South Peak area pages carry no
+  elevation in what WebSearch surfaced, and no other source distinguishes these two
+  summits from the range's other named points. Left unverified rather than guessed.
+- `wa_west_twin_needle_south_route`'s FA line ("William Degenhardt, James Martin, and Herb
+  Strandberg, August 17, 1932 (first ascent of Twin Needles)") is already worded at the
+  level the sources support — Wikipedia confirms that trio and date for the Twin Needles
+  first ascent but does not say which of the two needles they reached, and our row doesn't
+  claim more than that either. Clean.
+- `wa_white_mountain_olympics_scramble`'s elevation (6,378 ft) and its 0.95 mi relation to
+  Mount La Crosse (6,417 ft) are internally consistent with the area row; no external
+  contradiction found.
+- `wa_winchester_mountain_south_trail`'s elevation (6,521 ft) matches the parent area and
+  the prior batch's correction of the area-level 1988 meters-into-feet entry error; still
+  correct, nothing new.
+- The Suiattle River Road (FR 26) closure both West Face routes describe (closed at
+  milepost 12) matches a real, ongoing USFS washout closure for that road, though the exact
+  November 5, 2026 start date could not be independently pinned down from what WebSearch
+  returned. Not flagged — the underlying closure is real.
+
+Next batch continues id-ascending from `wa_winchester_mountain_south_trail` (the four
+Witches Tower routes on Witches Tower, and Wolframite Mountain's scramble, are next).
+
+## 2026-12-23 — Batch 641 (pass 9)
+
+Five peak-scoped alpine/mountaineering routes audited, id-ascending from
+`wa_witches_tower_northwest_buttress` through `wa_wolframite_mountain_scramble`: all four
+Witches Tower routes (Northwest Buttress, South Face/Standard Route, Southwest Corner, West
+Buttress) and Wolframite Mountain's Standard Scramble. Skipped (area_type crag, not peak) in
+this id range: `wa_woden_immigrant_song` (Woden), `wa_wright_pond` (Cutthroat Creek
+Wall/Little Liberty Bell), `wa_zool_patch` (Juno Tower).
+
+**No confirmed errors this batch.** Checked, left unchanged:
+
+- Witches Tower's stored elevation (8,566 ft) matches Wikipedia/ListsOfJohn's LiDAR figure
+  and is used consistently across the peak's own area row and all four route rows — even
+  though SummitPost and the Mountaineers' route pages actually give 8,520 ft and Mountain
+  Project gives 8,514 ft. A genuine multi-source spread, not an internal contradiction, so
+  left as-is (same pattern as Whitehorse Mountain, logged earlier this pass). Side note: the
+  South Face row's own `corrections` field — non-rendered bookkeeping, per `RouteDetail.jsx` —
+  says the 8,566 figure was "cross-confirmed via SummitPost," which this run's sources don't
+  actually support. Not flagged for a fix: it never reaches a screen, and a single WebSearch
+  snippet (SummitPost itself was unreachable this run) isn't solid enough ground to rewrite it.
+- Southwest Corner's grade (5.5) and West Buttress's grade (5.4) both independently confirmed
+  (the Mountaineers' Southwest Corner page states a 5.5 step; SummitPost gives the West
+  Buttress as two pitches up to 5.4).
+- Northwest Buttress's and West Buttress's first-ascent credits (Givler/Barnard/McCarthy/Firey,
+  June 1975; Sink/Gerber, July 4 1971) could not be independently confirmed or contradicted
+  this run — left unverified rather than guessed. (SummitPost does give the Northwest Buttress
+  a 5.7 grade that our row doesn't store, but that's a gap, not a wrong fact, and outside this
+  audit's scope.)
+- Wolframite Mountain's elevation (8,136 ft) vs. the more commonly cited 8,137 ft is a 1 ft
+  spread inside normal survey noise — not flagged.
+- Wolframite's approach description (Thirtymile TH → Chewuch Trail #510, 8.8 mi → Tungsten
+  Creek Trail #534, 6.2 mi → Boundary Trail #533 junction at Tungsten Mine Camp ~6,750 ft →
+  1 mi west, then off-trail NE to the summit) matches WTA's own trail-by-trail account almost
+  exactly, including junction elevations and mileages.
+- The Tungsten Mine's stated operating dates (1908–1918) fall within the range of genuinely
+  conflicting sources (1906/1908/1916 start, 1918/1942 end per different references) and match
+  at least one authoritative account — left unchanged.
+
+No SQL file this batch (no confirmed fixes). Next batch continues id-ascending from
+`wa_zool_patch`.
+
+## 2026-12-23 — Batch 642 (pass 10 begins)
+
+Pass 9 finished completely (confirmed: no WA alpine/mountaineering peak routes remain past
+`wa_zool_patch` — the next id after it is Wyoming's `wy_01_diffs_and_biffs`). Pass 10 starts
+over from the top: seven routes audited, id-ascending from `wa_a_servant_to_liberty` through
+`wa_agnes_mountain_south_ridge`. All seven are area_type=peak; none skipped this batch.
+
+**One confirmed fix:** `wa_abernathy_peak_south_ridge` was stored as Class 2, but every source
+found — SummitPost, a Lemke Climbs trip report titled literally "Abernathy Peak - 8321' - South
+ridge class 3," and the route's own `watch_out` text ("The gendarme band on the upper south
+ridge involves real class 3 exposure, not just a walk-up") — agrees it's Class 3. Fixed grade
+and grade_num. See `audits/sql/2026-12-23-batch-642.sql`.
+
+Checked, left unchanged:
+
+- Abernathy's 8,321 ft summit elevation: confirmed exact (multiple sources agree).
+- Abercrombie Mountain: 7,310 ft elevation and 2,350 ft gain both match Wikipedia/WTA exactly.
+- Accendo Lunae (Colchuck Balanced Rock): FA party (Herrington/Bennett/Zimmerman, 2012), grade
+  (5.12-), pitch count (10) and length (1200 ft / 366 m) all confirmed via AAC and Mountain
+  Project.
+- Action Potential (Burgundy Spire): FA (Allen/Layton, July 18-20 2004), grade 5.10c, 8
+  pitches, ~800 ft all confirmed via Mountain Project and OpenBeta.
+- A Servant To Liberty (Liberty Bell): FA (Schaefer, with Lee belaying, Aug 6 2016), 11
+  pitches, 5.13- all confirmed via AAC/Mountain Project. The stored 450 m length vs. Mountain
+  Project's 424 m (1,400 ft) is a minor source-to-source spread, not a clear error — left
+  unchanged.
+- Accidental Discharge (South Peak, Gunsight Range): the approach via Chickamin Glacier paired
+  with a descent onto "the Blue Glacier" looked like it might name two unrelated glaciers, but
+  checks out — the Gunsight Range massif is literally "ringed by the Chickamin and Blue
+  glaciers." An independent trip report confirms the route name, II 5.10 grade, 3 pitches, and
+  a free-hanging rappel over a moat onto the Blue Glacier, matching the stored descent text
+  closely.
+
+Flagged for human verification (not fixed — couldn't confirm either way):
+
+- `wa_agnes_mountain_south_ridge`: stored grade is 5.8. A Wikipedia summary mentioned 5.6 for
+  what may be the same NE-Ridge-of-Asa-Peak/South-Ridge-of-Agnes combination, but it wasn't
+  clear that's the same route, and I couldn't reach Beckey's guide text directly to settle it.
+  The route's FA (1936, Frazier/O'Brien, via the West Fork of Agnes Creek — not this ridge) and
+  second ascent (1969) are both confirmed exactly.
+
+Next batch continues id-ascending from `wa_agnes_mountain_south_ridge`.
+
+## 2026-12-23 — Batch 643
+
+Seven routes audited, id-ascending from `wa_alpine_lookout_round_mountain_trail` through
+`wa_amphitheater_mountain_north_ridge`. All seven are area_type=peak; none skipped.
+
+**Two confirmed fixes**, both in the `fa` field, see `audits/sql/2026-12-23-batch-643.sql`:
+
+- `wa_american_border_peak_northeast_face` had a null `fa`. SummitPost's American Border
+  Peak page credits the Northeast Face's first ascent to Dwight Baker, Fred Beckey and John
+  Dudra on Sept 21, 1952, citing contemporary journal accounts (Mountaineer 1952, A.A.J.
+  1953); the row's own waypoints and overview (glacier approach, ~45-degree snow gully,
+  mixed class 3-4 to the summit) match that page's route description, so the citation and
+  the row are describing the same line.
+- `wa_amphitheater_mountain_finger_of_fatwa` gave 2012 for the Bennett/Herrington first
+  ascent. Two independent sources — the route's own OpenBeta guide listing and an
+  independent 2018 cascadeclimbers.com trip report — agree it was 2011.
+
+Checked, left unchanged:
+
+- Alpine Lookout (Round Mountain Trail): 6,237 ft summit and ~2,600 ft gain both confirmed
+  against SummitPost, Seattle Met and Wenatchee Outdoors (one source gives 6,235 ft — a 2 ft
+  spread, not flagged). The approach's Forest Road 6910 / Butcher Creek Road detail matches.
+- American Border Peak Southeast Face/South Ridge: gain (2,800 ft) confirmed exactly via The
+  Mountaineers. Elevation (7,998 ft, from Wikipedia) vs. SummitPost/Mountaineers' 7,994 ft is
+  a 4 ft spread inside normal survey noise — not flagged. The stored `fa` already hedges
+  itself as "(peak's first ascent)" rather than claiming it is this specific route's FA,
+  which is the right call: sources conflict on who first climbed this exact
+  southeast-side line (one SummitPost page attributes a "Southeast Route" to Serl/Jones/
+  Griffiths/Nichol, May 23 1982, but it isn't clear that page describes the same line as
+  this row) — left as already-appropriately-caveated, not re-flagged.
+- Amphitheater Mountain North Ridge: FA (Aug 29, 1973), grade (5.5) and pitch count (6, within
+  the sourced 5-7 range) all confirmed via an OpenBeta guide listing.
+- Amphitheater Mountain Middle Finger Buttress — Right Side: the stored "5.9 (with a short C1
+  aid section historically)" is corroborated by a 1987 American Alpine Club report noting the
+  author's party freed the buttress, implying an earlier aid ascent existed to free. FA date
+  (July 15, 1973) could not be independently confirmed or contradicted — left unverified
+  rather than guessed.
+- Amphitheater Mountain Middle Finger Buttress — Left Side: pitch count (4) and grade (5.10b)
+  match a Mountain Project listing. FA date (August 1971) could not be independently confirmed
+  or contradicted — left unverified rather than guessed.
+
+Flagged for human verification (not fixed):
+
+- `wa_american_border_peak_northeast_face`: `approach` and `descent_text` are generic,
+  non-route-specific placeholder sentences ("Use established local access…", "Use established
+  anchors or descent paths…") that don't match the row's own detailed, sourced overview text.
+  SummitPost has some real approach fragments for this line (via the standard route's high
+  pass, or via Canadian Border Peak's approach, onto the glacier below the face) but not
+  enough detail here for a confident full rewrite — needs a human with fuller SummitPost/
+  Beckey access to write real approach/descent prose through the route-prose process, rather
+  than an audit patch.
+
+Next batch continues id-ascending from `wa_amphitheater_mountain_north_ridge`.
+
+## 2026-12-23 — Batch 644
+
+Seven routes audited, id-ascending from `wa_amphitheater_mountain_pilgrimage_to_mecca`
+through `wa_around_the_cave_we_go`. All seven are area_type=peak; none skipped.
+
+**Five confirmed fixes**, see `audits/sql/2026-12-23-batch-644.sql`:
+
+- `wa_amphitheater_mountain_west_route`: `gain_ft` said 3,000 ft but contradicted the
+  route's own itinerary (day 1 gain 4,800 ft for the identical Andrews Creek approach),
+  the sibling route Pilgrimage to Mecca (same approach, already 4,800 ft), and SummitPost's
+  published ~4,800 ft figure for that approach — corrected to 4,800, along with the same
+  wrong number repeated in `partner_requirements.fitnessSpec.hiking`.
+- `wa_andersons_thumb_standard`: `rock` said "siltstone" while the row's own overview,
+  beta, approach, descent_text and approach_variants text all independently say
+  "sandstone" (six mentions) — an internal contradiction, not a sourcing dispute; fixed to
+  sandstone.
+- `wa_argonaut_peak_east_ridge`: `high_point_ft` and its own summit waypoint both gave
+  8,453 ft, disagreeing with the sibling Northeast Couloir route on the same peak, the
+  parent area row, and Wikipedia's infobox (NAVD88), all of which give 8,457 ft — the
+  8,453 ft figure only survives in the Wikipedia article's older body text. Fixed to 8,457
+  ft in both the column and the waypoint.
+- `wa_around_the_cave_we_go`: `high_point_ft` said 7,569 ft, contradicting its own
+  "Concord Tower summit" waypoint and the parent area row (both 7,611 ft). Fixed to 7,611 —
+  this only resolves the route's internal self-contradiction; see below for an unresolved
+  external elevation dispute.
+
+Checked, left unchanged:
+
+- Pilgrimage to Mecca: FA (Darin Berdinka/Owen Lunz, 2004), grade/length/pitches (5.9,
+  4 pitches, ~450 ft/137 m) and rock type (quartz monzonite, matching USGS mapping of the
+  Cathedral pluton) all confirmed via Mountain Project/OpenBeta and USGS.
+  West Route's approach stats (17 mi, 7,200 ft boot-path junction, 8,000 ft basin,
+  Class 3) and the $5 Andrews Creek trailhead fee confirmed via SummitPost/Mazamas/USFS.
+- Anderson's Thumb: the Dosewallips Road washout (closed to vehicles since Jan 2002, no
+  reopening found through 2026) and the ~6.5-mile road-walk distance match NPS's own trail
+  page; Olympic NP wilderness permit fees ($8/night + $6 reservation, $45 annual pass)
+  match the current NPS fee schedule. No published route description, grade or FA exists
+  anywhere for the Thumb itself — this just reconfirms the row's own pre-existing
+  disclaimer, no new beta invented.
+- Apex Buttress: grade (5.9), 7 pitches, and the route description ("buttress on the left
+  of Tungsten Lake") match Mountain Project's listing exactly; location matches SummitPost.
+- Northeast Couloir (Argonaut Peak) audited clean — nothing to fix or flag.
+- Around the Cave We Go: FA (Kyle Bodamer, 2022), length (24 m/80 ft, 1 pitch, Grade II),
+  and beta all match Mountain Project's listing for this specific Cave-Route variation on
+  Concord Tower, correctly distinct from neighboring Liberty Bell/Lexington Tower. Both
+  Argonaut routes' Enchantment Permit Area calls are correct (Teanaway/Beverly Creek side
+  outside the lottery boundary, Stuart Lake side inside it) — exactly the kind of mix-up
+  the catalog has gotten wrong elsewhere, right here.
+
+Flagged for human verification (not fixed):
+
+- Pilgrimage to Mecca: `what_to_bring` cites a "~20-mile backpack in" that doesn't match
+  the route's own 17-mile approach data; unclear if a loose round-trip estimate or a stray
+  reference to an unlisted Chewuch River alternative.
+- West Route: `loss_ft` is null; mirroring the sibling route's 4,800 ft would be inferring
+  a convention (the itinerary's own hike-out day loses 4,350 ft, not 4,800), not confirming
+  a fact.
+- Anderson's Thumb: `high_point_ft` (6,785, matching the parent area) disagrees by 85 ft
+  with the route's own summit waypoint (6,700). No authoritative elevation exists anywhere
+  for this unofficially-named feature to adjudicate between them.
+- Apex Buttress: `fa` ("July 1975") could not be corroborated in any reachable source
+  (Mountain Project's own history section is outside this session's allowed network hosts);
+  `permit`/`access` are both entirely null, a real data gap rather than a wrong value.
+- Argonaut Peak Southeast Ridge (`wa_argonaut_peak_east_ridge`, id slug now stale after a
+  2026-07-15 rename to "Southeast Ridge" — name field is already correct): `fa` ("Loomis,
+  Parks, Schnell and Seman, May 30 1977") could not be corroborated or contradicted by
+  SummitPost or Mountain Project. More pressing: its `access`/`road` fields claim a Labor
+  Mountain Fire closure of the Beverly Creek corridor "effective May 20 through December
+  31, 2026" — the actual 2025 Labor Mountain Fire closure order found only ran through
+  Dec 31, 2025, with 2026 repair work reported running May 5–June 1 and the closure
+  expected to be reduced or lifted after, not extended through year-end. Today is
+  2026-12-23, inside the row's claimed window — this is time-sensitive and needs a live
+  check against the current Okanogan-Wenatchee NF alerts page before it's corrected or
+  cleared, not a guess from search snippets.
+- Around the Cave We Go: Concord Tower's summit elevation is itself in dispute — this
+  catalog uses 7,611 ft (area row, and the waypoint the fix above now matches), but
+  Mountain Project's own page lists 7,560 ft, a ~50 ft gap with no LiDAR/USGS source found
+  to settle it. Separately, its beta text is a close paraphrase of Mountain Project's own
+  description of this variation — a prose-voice concern for whoever owns route-prose
+  compliance, not a database value to fix.
+
+Next batch continues id-ascending from `wa_around_the_cave_we_go`.
+
+## 2026-12-24 — Batch 645
+
+Seven routes audited, id-ascending from `wa_arrowhead_mountain_south_route` through
+`wa_baring_mountain_oatmeal_man`. All seven are area_type=peak; none skipped.
+
+**One confirmed fix**, see `audits/sql/2026-12-24-batch-645.sql`:
+
+- `wa_bacon_peak` (area row): `elevation_ft` gave 7,067 ft, a figure no external source
+  matches. The route under this area (Diobsud Creek Glacier) already stores
+  `high_point_ft` = 7,070, agreeing with Wikipedia's NAVD88 figure (7,070 ft) and
+  ListsOfJohn's LiDAR figure (~7,069 ft); SummitPost's older 7,061 ft map-based figure is
+  the outlier. Updated the area row to 7,070 to match its own route and the two
+  independent modern sources.
+
+Checked, left unchanged:
+
+- Arrowhead Mountain: elevation (6,030 ft), coordinates, and the South Route's Class 3
+  rating, roadside-pullout access (no official trailhead, Northwest Forest Pass at
+  developed lots) and winter/summer season window all confirmed via SummitPost,
+  ListsOfJohn and the Mountaineers.org route page.
+- Austera Peak and its Southwest Ridge / McAllister Glacier route: peak elevation
+  (8,339 ft) matches Wikipedia's NAVD88 figure; the FA (Joe & Joan Firey, John & Irene
+  Meulemans, Anthony Hovey, September 16, 1965) matches SummitPost exactly. North
+  Cascades NP backcountry permit fees ($10/person + $6 reservation) and the 2026
+  early-access lottery window (March 2-13) both confirmed against the current NPS fee
+  and reservations pages.
+- Baldy Standard Route: the Olympic NF / Buckhorn Wilderness permit, group-size and
+  Northwest Forest Pass fields, and the FR 2870 / Maynard Burn access road description,
+  all check out against SummitPost and the Olympic National Forest.
+- Bacon Peak Diobsud Creek Glacier: the headline FR-1107 (Anderson-Watson Road) washout
+  closure at milepost 3.8 is still posted, with no end date, on the Mt. Baker-Snoqualmie
+  NF's own alerts page — confirmed current, not stale.
+
+Flagged for human verification (not fixed):
+
+- Baldy: the area row's `elevation_ft` (6,808) and the Standard Route's own
+  `high_point_ft` (6,827) disagree by 19 ft, and neither is a clear outlier — SummitPost
+  independently gives 6,808 ft while WTA and PeakVisor independently give 6,827 ft, and
+  Mountaineers.org gives a third figure, 6,797 ft. No Peakbagger or LiDAR/USGS figure was
+  reachable to settle a three-way split; left both fields as stored rather than picking a
+  side.
+- `wa_baring_mountain_east_face` ("East Face", 5.10d) and `wa_baring_mountain_oatmeal_man`
+  ("Oatmeal Man", 5.11c, 14 pitches): neither route's existence, FA (Peter Doorish with
+  Laura Woods, October 1992; Peter Doorish with Paul Woodrum, September 1992), grade or
+  pitch count could be corroborated anywhere searched. More pointedly, Mountain Project's
+  own "Main Peak" area page for this exact summit lists only two routes total — Vanishing
+  Point (20 pitches) and South Scramble — neither matching these names, and our catalog
+  holds neither of those. This is a stronger signal than a normal sourcing gap: it needs a
+  human check against a guidebook (Beckey's Cascade Alpine Guide or Nelson/Potterfield)
+  before anything is corrected, since neither fixing nor removing these rows without a
+  source would be anything but a guess.
+- `wa_baring_mountain_r1` ("North Face"): `fa` reads "Don Gordon (Claunch) and Ed Cooper,
+  July 9-13, 1960," but the one account found of the actual successful ascent (SummitPost)
+  dates it July 13, 1961, by Gordon and Cooper alone; separately, AAJ-era sources describe
+  an unsuccessful summer-1960 attempt on this face by Beckey, Claunch and Cooper. The
+  stored text looks like it may conflate that 1960 attempt's roster with the 1961
+  completion date, but a user-generated SummitPost page is not strong enough to overwrite
+  a specific guidebook-sourced date on its own — needs a Beckey's Cascade Alpine Guide
+  check, not a guess between 1960 and 1961.
+- Bacon Peak Diobsud Creek Glacier: the route's `road` field also cites a separate
+  Electric Fire closure order (06-05-26-19) for FR-1060/NF-1064, stated as running
+  "September 2 through October 31, 2026." That window ended almost two months before
+  today (2026-12-24), so the text now reads as describing a live closure that has, by its
+  own stated dates, already expired — whether the road reopened, got re-closed, or is
+  under some other active order is unconfirmed; needs a live Mt. Baker-Snoqualmie NF
+  alerts check before the text is updated, the same treatment the Beverly Creek closure
+  got in batch 644.
+
+Next batch continues id-ascending from `wa_baring_mountain_oatmeal_man`.
+
+## 2026-12-24 — Batch 646
+
+Seven routes audited, id-ascending from `wa_baring_mountain_r1` through
+`wa_beckey_tate`. All seven are area_type=peak; none skipped.
+
+**No confirmed fixes this batch** — nothing turned up that a source could settle either
+way; `sql_file` is null.
+
+Checked, left unchanged (clean):
+
+- Bear Mountain (Chilliwack Range) North Buttress: FA (Fred Beckey & Mark Fielding,
+  July 14-15, 1967) matches the AAJ 1968 account exactly, and the area's `elevation_ft`
+  (7,931) matches Wikipedia's figure, itself cited to Peakbagger. The stored `pitches`
+  (7) first looked like it might be wrong against Mountain Project's 21-pitch listing
+  for the same wall, but stephabegg.com's own route page grades it "(IV, 5.10, 7p of
+  class 5, 2200′)" — our field counts technical 5th-class pitches only, which matches;
+  Mountain Project's 21 counts every pitch including the lower-angle glacier/scramble
+  sections. Not an error, just two different pitch-counting conventions.
+- Prusik Peak Beckey-Davis: FA (Fred Beckey and Dan Davis, 1962) matches SummitPost's
+  more precise June 29, 1962 date exactly — ours is just less specific, not wrong. The
+  area's `elevation_ft` (8,008) matches, and the stored grade (5.9) matches Mountain
+  Project.
+- Big Kangaroo Beckey-Tate: FA (Fred Beckey and Dan Tate, May 29, 1967) matches
+  stephabegg.com and Mountain Project's classics page exactly, down to the date. The
+  area's `elevation_ft` (8,326) matches, and the stored grade (5.9+) is within normal
+  guidebook-vs-MP variance of MP's 5.9.
+- Bears Breast Mountain Southwest Face: the area's `elevation_ft` (7,197) matches
+  Wikipedia and PeakVisor (TopoZone's 7,178 ft is the lone outlier). The FA credit
+  (Beckey, Barto, Swift, August 8, 1939, stated as the peak's own FA) is only half
+  corroborated — a 1939 Mountaineer annual does carry an article titled exactly "First
+  Ascent of Bear's Breast Mountain," consistent with the claim that this was the peak's
+  FA, but no source turned up naming Barto or Swift, or confirming Beckey specifically.
+  Left as an unverified gap, not a flag — nothing contradicts it, there's just nothing
+  independent to confirm the three names with.
+
+Flagged for human verification (not fixed):
+
+- `wa_baring_mountain_r1` (North Face): the FA date conflict already documented across
+  the last two passes (text reads "Don Gordon (Claunch) and Ed Cooper, July 9-13, 1960,"
+  vs. SummitPost's 1961 completion date for the actual ascent) carries forward unresolved
+  this batch — no new source changed the picture, so it still needs the Beckey's Cascade
+  Alpine Guide check already called for, not a fresh guess.
+- `wa_bears_breast_mountain_infinite_beauty` and `wa_bears_breast_mountain_timeless_treasure`
+  (same Salmon La Sac trailhead, so they share the identical `access.closures` string):
+  both cite Three Queens Fire closure order 06-17-03-2026-44, "effective 18 Sep 2026
+  through 31 Oct 2026," closing the Salmon La Sac Trailhead and Campground. Search results
+  show that order has since been superseded — first by a reduced order (-45) that appears
+  to exempt Salmon La Sac Campground/Trailhead specifically, then by a winter order (-47,
+  Nov 1 2026-Apr 30 2027) covering a still-different, reduced area. Whether the trailhead
+  is open, closed under the winter order, or something else as of today (2026-12-24)
+  couldn't be pinned down from search snippets alone — needs a live check of the
+  Okanogan-Wenatchee NF alerts page before the text is touched, the same treatment the
+  Bacon Peak and Beverly Creek closures got in the last two batches.
+
+Next batch continues id-ascending from `wa_beckey_tate`.
+
+## 2026-12-24 — Batch 647
+
+Seven routes audited, id-ascending from `wa_beyond_redlining` through
+`wa_big_kangaroo_kearney_thomas`. All seven are area_type=peak; none skipped.
+
+**No confirmed fixes this batch** — nothing turned up that a source could settle either
+way; `sql_file` is null.
+
+Checked, left unchanged (clean):
+
+- Beyond Redlining (Morning Star Peak, climbing Eros Tower aka "Vega North Tower"):
+  Mountain Project's own route and area pages confirm the FA (Rad Roberts and Kurt Hicks,
+  July 2020), the grade/length (5.10+, 11 pitches, Grade IV, 1,200 ft ≈ our stored 366 m),
+  and the area filing — MP groups this same tower under its Morning Star Peak area, same
+  as our catalog.
+- Big Craggy Peak Standard Scramble: the stored `elevation_ft` (8,478) is the *current*
+  LiDAR figure per listsofjohn.com and current Wikipedia, superseding the older 8,470 ft
+  USGS map figure that SummitPost/Mountaineers/WTA still repeat — not a stale value, the
+  newest one.
+- Big Four Mountain Northwest Ridge: the FA (Forest Farr and Art Winder, July 19, 1931 —
+  the mountain's own first ascent) matches Wikipedia exactly. The area's `elevation_ft`
+  (6,170) sits inside the normal 6,160-6,180 ft spread across Wikipedia/TopoZone/SummitPost/
+  Peakbagger — not an outlier, no single source to prefer.
+- Big Four Mountain Spindrift Couloir: FA (Bart Paull and Doug Littauer, March 1996)
+  matches the American Alpine Club's 1997 journal entry, and the stored ice grade/angle
+  (WI5, ~95°) matches the AAC's own "5.9 95°" rating for the line.
+
+Flagged for human verification (not fixed):
+
+- `wa_big_four_mountain_tower_route`: the stored FA ("Ben Guydelkon and Ron Miller, July 25,
+  1972") could not be corroborated anywhere searched — AAC, Mountain Project and SummitPost
+  all return *other* documented Big Four lines (the 1974 North Face by Carlstad/Folsom, a
+  1982 Central Rib, the Dry Creek route) but nothing matching this route name, these
+  climbers, or this date. Needs a Beckey's Cascade Alpine Guide check, not a guess.
+- `wa_big_kangaroo_going_down_under` (and its referenced variation "Skinny Start"): neither
+  name appears on Mountain Project's own Big Kangaroo area page, which lists only
+  Beckey-Tate, Kearney-Thomas and West Face. This looked like the same strong signal as the
+  Baring Mountain routes flagged in the last two batches, but it's weaker here: an AAC
+  journal article independently documents "Walkabout," another south-face Big Kangaroo
+  testpiece also absent from MP's area page, meaning MP's crowd-sourced index is simply
+  incomplete for this face's harder lines rather than contradicting ours. Existence is
+  plausible; the stored FA (Dave Elder, Mike Pond and Matt VanBein, 2012) is still
+  unconfirmed either way and needs a guidebook or AAC-database check.
+- `wa_big_kangaroo_kearney_thomas`: MP's own Big Kangaroo area table lists this route at
+  5.11a (matching ours), but its pitch count read as 8 against our stored 7 — flagged
+  rather than fixed because the scraped table itself came back garbled/hard to parse and
+  is not a confident enough source to change a stored number on.
+
+Also confirmed independently (bears on the above, no action): Big Kangaroo's own
+`elevation_ft` (8,326) is the better-supported current figure — a 2023 theodolite survey
+(countryhighpoints.com) and current Wikipedia both give 8,326 ft, against an older,
+"conservative" 8,280 ft figure some sources still carry.
+
+Next batch continues id-ascending from `wa_big_kangaroo_kearney_thomas`.
+
+## 2026-12-24 — Pass 10, Batch 648
+
+Seven routes across 3 peaks, continuing id-ascending from `wa_big_kangaroo_kearney_thomas`:
+Big Kangaroo (Skinny Start, Walkabout, West Face), Big Snagtooth (West Ridge), Big Snow
+Mountain (East Buttress, East Ridge/Hardscrabble, North Slope/Dingford).
+
+**Fixed (1):** `wa_big_snagtooth`'s area `elevation_ft` was stale at 8,379 ft — a 2023 ground
+survey (countryhighpoints.com, 8,374.3 ft ±0.1) and Wikipedia's Snagtooth Ridge article both
+give 8,374 ft, and our own route row (`wa_big_snagtooth_west_ridge.high_point_ft` and its
+summit waypoint's `elev` field) already carried that corrected figure — only the area row,
+plus a stale duplicate `elevFt` key inside that same waypoint object, still said 8,379.
+
+**Clean (2):** `wa_big_kangaroo_west_face`'s FA (Fred Beckey, Helmy Beckey, Walt Varney, June
+21 1942) confirmed via Mountain Project and a Beckey Waddington-trip account of the same
+week's first ascents on Kangaroo Ridge. `wa_big_snow_mountain_north_slope_dingford_route`'s
+gain_ft (5,280) matches SummitPost's figure exactly, and its dist_km (9.7, read as one-way)
+doubles to ~12 mi round trip, matching SummitPost's stated 12-13 mi RT; elevation (6,680)
+independently confirmed via Wikipedia/SummitPost.
+
+**Flagged for human review (4):**
+- `wa_big_kangaroo_walkabout`: the stored FA roster (Mark Allen, Mike Pond, Matt VanBein,
+  David Elder, Jon Schrock, Aug 2012) may conflate the AAJ report's byline with the actual
+  climbing party — the AAJ article "Big Kangaroo, south face, Walkabout" is credited to Mark
+  Allen, but describes the climbing team itself as just Pond/VanBein/Elder/Schrock (4, not
+  5). Could not fetch the full AAJ article text this run (its host isn't on this session's
+  network allowlist) to settle whether Allen climbed or only wrote it up. Everything else
+  about the route (9 pitches, 850 ft, Aug 2012 bivy, Beckey-Tate descent) matches the AAJ
+  summary exactly.
+- `wa_big_snagtooth_west_ridge`'s FA: the only primary source found (a 1948 AAJ note on the
+  Sept 29, 1946 Beckey/O'Neil/Welsh ascent) describes the line as a gully-and-rib system on
+  the peak's southwest face, not explicitly a west ridge — unclear whether that's the same
+  line as today's modern standard "West Ridge" route or a different one on the same peak;
+  needs a Beckey guidebook check, not a guess.
+- `wa_big_snow_mountain_east_buttress`'s FA (Jeff Dial, Don Williamson, May 11 1971, NCCS
+  III 5.7 A1) couldn't be corroborated anywhere searchable — consistent with the pattern on
+  other obscure 1970s Cascades first ascents in this catalog; left as an unverified gap, not
+  a contradiction.
+- `wa_big_snow_mountain_east_ridge_hardscrabble_route`'s round-trip distance disagrees across
+  three readings: Mountaineers.org's own route page states 16 mi RT; our stored dist_km
+  (20.1, read as one-way) doubles to ~25 mi, which matches our own `watch_out` text verbatim
+  ("roughly 25-mile round trip"); other sources (SummitPost, Peakery) give shorter figures
+  (8-9.7 mi) that look like a different, shorter approach variant. The spread plausibly
+  reflects the Dingford Creek gate closure adding mileage over time rather than a single
+  wrong number, but it's too unsettled to pick one without a current trip report.
+
+Next batch continues id-ascending from `wa_big_snow_mountain_north_slope_dingford_route`.
+
+## Batch 649 — 2026-12-24 (pass 10)
+
+Routes: wa_big_snow_mountain_sasquatch_s_breath, wa_big_snow_mountain_southwest_ridge, wa_black_peak_northeast_ridge, wa_blizzard_peak_standard, wa_blue_s_buttress, wa_bonanza_peak_cascadian_route, wa_bonanza_peak_mary_green_glacier
+
+**Fixed (1):** wa_poster_peak's area row had `elevation_ft` NULL. Filled with 7565, matching the AAC's 2003 Climbs & Expeditions summary ("Point 7,565'" on the Washington Pass quad) and already agreeing with its own route wa_blue_s_buttress's stored `high_point_ft`.
+
+**Clean (4):** wa_big_snow_mountain_southwest_ridge (already a hedged, low-confidence record — nothing to contradict); wa_black_peak_northeast_ridge (FA confirmed exactly: Jackson/Kennedy, 9/1/1973 via SummitPost + Mountain Project; elevation 8970 sits within the normal cross-source spread — SummitPost/MP/an older Wikipedia agree at 8970, current Wikipedia 8975, ListsOfJohn LiDAR 8990); wa_bonanza_peak_cascadian_route (FA confirmed via its own AAC journal report — Wehrly/Boyce, Aug 26 2023 — and 9320 ft sub-summit figure checks out); wa_bonanza_peak_mary_green_glacier (1937 FA party matches NPS's Bonanza Peak history almost exactly — same three Mazamas climbers — and the record's own hedge that this is "widely regarded" as the original line, not asserted outright, matches that no source ties the 1937 ascent to this specific glacier route by name).
+
+Also checked in passing: wa_blue_s_buttress's FA (Goldie/Bradley) confirmed via Mountain Project + OpenBeta; its existing `corrections` field already explains the stored 5.6 vs. the III 5.7/5.9 spread seen elsewhere, so nothing new there.
+
+**Flagged for human review (2):**
+- wa_big_snow_mountain_sasquatch_s_breath — FA "Carson Cummins, Aiden Roake, 2026" has zero footprint on Mountain Project, Mountaineers.org, SummitPost, or general search. Either an undocumented brand-new route or a fabricated/placeholder credit; cannot tell which without a primary source (e.g. a 2026 trip report or guidebook supplement).
+- wa_blizzard_peak_standard — stored elevation 7622 ft is unconfirmed anywhere found. TopoZone and TopoQuest (both reading the USGS Castle Peak quad) independently agree closely at ~7601-7602, with no source supporting 7622 and no LiDAR/Peakbagger figure reachable to settle it.
+
+SQL: `audits/sql/2026-12-24-batch-649.sql` (1 statement, passed `check-sql-targets.mjs --table areas`).
+
+## Batch 650 — 2026-12-24 (pass 10)
+
+Routes: wa_bonanza_peak_northeast_buttress, wa_bonanza_peak_oregonian_route, wa_booker_mountain_northeast_face, wa_boston_peak_southeast_face, wa_boving_christensen, wa_boving_roofs, wa_buckner_mountain_north_face
+
+**Fixed (1):** wa_boston_peak_southeast_face's `fa` column was NULL even though its own `overview` text confidently states the first ascent ("First climbed in 1938 by Calder Bressler, Ray Clough, Bill Cox, and Tom Myers") — confirmed via Wikipedia's Boston Peak article (same four names, same year) and filled in.
+
+**Clean (4):** wa_bonanza_peak_oregonian_route (FA Keena/Bonnett, early Sept 2013 / dated 9/4/2013, V 5.9+, 2,200 ft to the 9,320 ft SW summit — all confirmed exactly via its own AAC Publications report plus a Cascade Climbers FA trip report); wa_booker_mountain_northeast_face (FA Dan Davis/John Holland, Aug 22 1964, and elevation 8,284 both confirmed exactly via Wikipedia); wa_boving_roofs (FA Paul Boving/Steve Pollock, grade 5.10b, 3 pitches all confirmed via its own Mountain Project route page — a separate MP area-overview page lists 5.11a instead, but that's an inconsistency inside MP itself, not evidence against our route-page-sourced figure); wa_buckner_mountain_north_face (`fa` correctly left null — no source found names a first-ascent party for this line, matching the row's own `data_quality` gap note; elevation 9,114 matches the area row and the commonly-cited Mount Buckner figure).
+
+**Flagged for human review (2):**
+- wa_bonanza_peak_northeast_buttress — the stored FA (2004, Buchwald/Avolio/Volken — already hedged in the row's own `corrections` field as "earliest documented use of this line" rather than an unqualified FA) couldn't be independently corroborated this run. Mountain Project separately lists a longer "Complete Northeast Buttress" (2,000 ft, Grade IV) plus a Beckey-guide "1984 Variation" on what looks like the same buttress — unclear whether those are the same line under other names, an earlier FA our row omits, or a genuinely different route. Needs a guidebook check, not a guess.
+- wa_boving_christensen — grade/pitches/length (5.10, 4 pitches, ~450 ft) match an independent trip report exactly, but the stored 1977 FA year couldn't be independently confirmed, and a Cascade Climbers forum thread (discussing the neighboring Solid Gold route) suggests this stretch of Prusik's south face may be "a combination of two routes done previously" — unclear whether that applies to this route specifically. Needs a guidebook check.
+
+SQL: `audits/sql/2026-12-24-batch-650.sql` (1 statement, passed `check-sql-targets.mjs --table routes`).
+
+## Batch 651 — 2026-12-24 (pass 10)
+
+Routes: wa_buckner_mountain_southwest_face, wa_bulls_tooth_south_ridge, wa_burgundy_spire_corkscrew_route, wa_burgundy_spire_north_face, wa_burnt_boot_peak_north_ridge, wa_cardinal_peak_nw_couloir_north_ridge, wa_cardinal_peak_se_slopes
+
+**Clean (5):** wa_buckner_mountain_southwest_face (FA "Lewis Ryan, August 1, 1901" confirmed exactly via Wikipedia's Mount Buckner article and SummitPost, which agree with each other and with the overview's own framing of it as the peak's first ascent, not a route-specific one); wa_burgundy_spire_corkscrew_route (FA Carla First/Brad Fowler/Jemy Barnari/Jim McCarthy, 1973, matches Mountain Project's route page exactly — single-source but no conflicting account found); wa_burgundy_spire_north_face (FA "Fred Beckey party, 1953" and the row's specific "aid, fixed ropes, three days, later-discovered Burgundy Ledge tunnel enabling a 5.8 free line" story both line up closely with an independent climbing blog's account of the 1953 ascent, corroborated by SummitPost's note that Beckey's own write-up of it ran in the 1954 AAJ — Mountain Project separately lists this route's FA as "unknown," which is a gap in MP's own record, not a contradiction of ours; the already-documented 8,400 vs. 8,492 ft elevation-convention gap in this row's own `data_quality` is unchanged, not re-flagged); wa_burnt_boot_peak_north_ridge (FA "Don Williamson, Bill Bucher, and Tom Oas, 1971" matches independently — Wikipedia-derived sources give the fuller "June 1971, Williamson/Oas/Bucher" for this specific north-ridge line, distinct from the peak's own 1963 FA by Weiser/Stockwell, which this row correctly doesn't claim); wa_cardinal_peak_se_slopes (elevation 8,596 matches ListsOfJohn's LiDAR figure exactly; the overview's specific "June 2023 theodolite survey, south summit ~7 inches taller than the middle summit" claim is confirmed in detail via Country High Points' own survey writeup — an unusually checkable fact that held up).
+
+**Flagged for human review (2):**
+- wa_cardinal_peak_nw_couloir_north_ridge and wa_cardinal_peak_se_slopes both store the same `access.closures` text: "Closed: the Little Giant Fire closure (Okanogan-Wenatchee order 06-17-07-2026-40) ... through October 31, 2026 unless lifted sooner." That end date is now almost two months past (today is Dec 24, 2026), so the sentence reads as a live closure notice for a window that has already elapsed. A later USFS order (06-17-07-2026-48, executed Nov 1, 2026) continues some Little Giant Fire closures in the Entiat/Wenatchee River districts, but its text as found names specific campgrounds (Atkinson Flat, Cottonwood, Nineteenmile) rather than FR-5606 or Trail #1437/#1433 by name, and this run couldn't reach fs.usda.gov directly (host not on this session's network allowlist) to read the order in full. Not auto-fixed because we can't tell from here whether the correct replacement is "closure lifted," "closure continues under the new order," or something narrower — needs a human to read the current Okanogan-Wenatchee NF alerts page and either update or clear the field.
+
+No SQL this batch — the one finding above is a "needs human verification" case per the audit's own guardrails, not a confirmed fix.
+
+Next batch continues id-ascending from `wa_cardinal_peak_se_slopes`.
+
+## Batch 652 — 2026-12-24 (pass 10)
+
+Routes: wa_carne_mountain_trail_route, wa_cascade_peak_east_ridge, wa_cascade_peak_nw_chimney, wa_castle_in_the_sky, wa_castle_peak_pasayten_east_ridge, wa_castle_peak_pasayten_north_ridge, wa_castle_peak_pasayten_the_drawbridge
+
+**Fixed (0):** none this batch.
+
+**Clean (4):** wa_castle_peak_pasayten_the_drawbridge (FA Morgan Zentler/Jason Schilling, grade 5.10+/A1, 10 pitches, and the distinctive "finishes on moderate snow slopes ~400 ft below the summit" detail all independently confirmed via a June 2017 Cascade Climbers FA trip report — the trip report's own date, "6-24-2017," matches our stored "June 2017"); wa_castle_in_the_sky (FA Sam Boyce/Lani Chapko, August 2022, grade 5.10b, commitment IV — confirmed via an August 2022 Cascade Climbers trip report, and the linked theclimbingguides.com write-up's own URL slug ends "...-iv-5-10b-td," independently matching both the grade and the commitment grade we store; pitch count (12) and length (610 m) couldn't be confirmed from reachable sources, but nothing found contradicts them); wa_carne_mountain_trail_route (the 7,080–7,085 ft elevation spread already named in this row's own `data_quality` gap matches WTA's 7,085 ft and Peakbagger/Wikipedia's 7,080 ft exactly — a real but already-documented source spread, not a new finding); wa_castle_peak_pasayten_east_ridge (a sparse, explicitly hedged record — its own overview says itinerary and descent "are not recorded" — with nothing found to contradict it).
+
+**Flagged for human review (3):**
+- wa_castle_peak_pasayten_north_ridge — the `fa` column holds "John R", a bare fragment rather than a full name. No search turned up any first-ascent record for a Castle Peak (Pasayten) North Ridge naming a "John R" or "John Roper." This reads like a truncated or placeholder value rather than a researched credit. Not nulled or corrected here because there's no source to confirm what, if anything, belongs there — needs a human to check where this value came from.
+- wa_cascade_peak_east_ridge and wa_cascade_peak_nw_chimney (flagged together) — wa_cascade_peak_east_ridge's own `corrections` field states that a 2013 trip report shows the East Ridge and Northwest Chimney are "parts of the natural summit line, not separate climbing objectives" and were consolidated into this one combined route ("East Ridge and NW Chimney"). But wa_cascade_peak_nw_chimney still exists in the catalog as its own separate, independently-worded route, and wa_cascade_peak's `route_count` (2) agrees with there being two separate routes, not one. The stored correction and the live catalog structure contradict each other. This isn't a source dispute to resolve with an UPDATE — it's a decision about whether to merge or retire a catalog row, which is outside this audit's guardrails (no DDL, nothing deleted). Needs a human to decide whether NW Chimney should be retired/merged into the combined route, or whether the "not separate climbing objectives" correction is itself wrong.
+
+No SQL this batch — all findings are either confirmed-clean or need a human decision this audit isn't set up to make, per its own guardrails.
+
+Network notes: mountainproject.com, cascadeclimbers.com, and theclimbingguides.com were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
+
+Next batch continues id-ascending from `wa_castle_peak_pasayten_the_drawbridge`.
+
+## Batch 653 — 2026-12-24 (pass 10)
+
+Routes: wa_castle_peak_tatoosh_la_villa, wa_castle_peak_tatoosh_southeast_face, wa_cathedral_peak_last_rites, wa_cathedral_peak_pasayten_se_buttress, wa_cathedral_rock_northeast_buttress, wa_cathedral_rock_northeast_ridge_2003_variation, wa_cathedral_rock_southeast_face_chimney
+
+**Fixed (0):** none this batch.
+
+**Clean (3):** wa_castle_peak_tatoosh_la_villa and wa_castle_peak_tatoosh_southeast_face (The Castle's stored elevation, 6,440/6,460 ft, matches an independent peak-list source ("20. Castle, The, 6440'") exactly — not to be confused with neighboring Pinnacle Peak's 6,562 ft, which a sloppier search pass could misattribute to Castle; a Mountain Project area page for "The Castle" shows exactly 2 total climbs, agreeing with our catalog holding exactly these 2 routes at this peak, though the page itself couldn't be fetched directly to confirm the "La Villa" name specifically); wa_cathedral_peak_last_rites (grade 5.11+ and length 300m both confirmed exactly via the AAC's 2012 "Three New Routes" journal report on this trip, despite Blake Herrington's own trip blog spelling the route "Last Rights" — the AAC's spelling matches our stored "Last Rites"; FA Scott Bennett/Blake Herrington, August 2011 is consistent with all available evidence, including the blog's own account of Bennett leading the crux pitch).
+
+**Flagged for human review (4):**
+- wa_cathedral_peak_pasayten_se_buttress — `fa` reads "First ascent party unrecorded; route established July 1973." One Cascade Climbers trip-report-derived search snippet credits Pete Doorish and Glen Wilson with the 1973 FA, but Wikipedia, Mountain Project, and an AAJ Southwest Ridge report on the same peak all give no FA credit for this specific route, and "Doorish Route" elsewhere refers to a different line (possibly Sancta Civitas on the South Face, or the Ka'aba Buttress) — not clearly the Southeast Buttress. Evidence conflicts rather than confirms; left as "unrecorded" rather than guessing a party.
+- wa_cathedral_rock_northeast_buttress — FA party (Paul Bellamy, Gary Speer) and the III 5.7 grade are confirmed via the AAC's own 1985 journal report, and the 6,724 ft summit elevation is independently confirmed by two sources (Mountaineers.org, SummitPost). But the stored date, "September 17, 1984," may be off by a day: a search-engine paraphrase of the AAC report gives "September 16" (year inferred from the 1985 publication, not stated outright in what we could read). mountainproject.com, cascadeclimbers.com and publications.americanalpineclub.org were all unreachable by direct fetch this run (DNS blocked for this session), so this rests on a secondhand paraphrase of the primary source rather than its exact text — needs a human to read the AAJ 1985 entry directly rather than trust a 1-day correction from an indirect summary.
+- wa_cathedral_rock_northeast_ridge_2003_variation — only partial corroboration found. A Cascade Climbers forum post from user "mpreiss" (matching stored FA name Mike Preiss) describes a June 2003 climb of Cathedral Rock's NE buttress that "started at the same belay tree as the 1984 route, then went left" — consistent with our row's own description of this variation departing from the original route's first pitch. But no source found names "Mark Bunker" as the partner, or confirms the specific 2003 date, independently of our own stored record.
+- wa_cathedral_rock_southeast_face_chimney — FA "C. M. Holt, Randy Johnson and Terri Van Hollebeke, July 1, 1973" has zero search footprint found anywhere (AAC, Mountain Project, SummitPost, Cascade Climbers, guidebook excerpts) — neither confirming nor contradicting it. Grade (5.6) and the peak's shared elevation (6,724 ft, same summit as the other Cathedral Rock routes audited this batch) are plausible and uncontradicted. Left as an unverified gap, not a known error.
+
+No SQL this batch — the findings above are either confirmed-clean or unresolved source conflicts/gaps this audit isn't set up to guess at, per its own guardrails.
+
+Network notes: mountainproject.com, cascadeclimbers.com, blakeclimbs.blogspot.com, and publications.americanalpineclub.org were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
+
+Next batch continues id-ascending from `wa_cathedral_rock_southeast_face_chimney`.
+
+## Batch 654 — 2026-12-24 (pass 10)
+
+Routes: wa_chair_bryant_traverse, wa_chair_peak_east_face, wa_chair_peak_north_face, wa_chair_peak_northwest_ridge, wa_chair_peak_south_ridge, wa_chair_peak_southeast_face, wa_chair_peak_west_ridge (all 7 of Chair Peak's alpine/mountaineering-tagged routes; its 8th and 9th routes, Northeast Buttress and The Upper West Side, are discipline `mixed`/`ice` and stay out of this audit's scope per `scope_definition`).
+
+**Fixed (1):** wa_chair_peak_east_face's `fa` ("Don Blair and Art Winder, September 30, 1933") doesn't belong to this route. OpenBeta's own East Face entry for Chair Peak gives the FA as unknown, and nothing found ties a "Don Blair" to Chair Peak. The only matching "Art Winder" East Face FA anywhere is Mountain Project's Chimney Rock East Face (Forest Farr, Art Winder, Laurence Byington, 1930) — a different peak, party and year. Reads as cross-route contamination, same pattern as earlier batches' copy-paste fixes; nulled rather than guessed at.
+
+**Clean (4):** wa_chair_peak_north_face's FA (Kit Lewis, Charlie Hampson, Rob Harris, Greg Jacobson, Jan 1975) matches Mountain Project exactly, with an AAC journal piece independently naming Harris/Lewis for a related 1975 winter first on the same peak. wa_chair_peak_northwest_ridge's FA (Roger Jackson, Bonnie Krook, July 3 1965) matches SummitPost (single source, no contradiction). wa_chair_peak_west_ridge's FA (Martin Volken and party, reported July 25 2007) matches Volken's own Cascade Climbers trip report from that date. wa_chair_bryant_traverse is already correctly hedged — its own `corrections` field explains why no canonical source names a route by this exact name and leaves grade/pitch/FA fields null rather than borrowing from the similarly-named but distinct Tooth-Chair Traverse; nothing to add.
+
+**Flagged for human review (2):**
+- wa_chair_peak_south_ridge (grade "Class 2") and wa_chair_peak_southeast_face (grade "Steep Snow"), flagged together — both are otherwise near-empty rows. Every reachable source (SummitPost, Mountaineers.org trip reports) describes Chair Peak's standard scramble as ONE route — "Southeast Face" (SummitPost: class 3-4 from the Source Lake basin) / "South Shoulder" (Mountaineers: Technical 5, Strenuous 3) — not two routes at a Class 2 and a "Steep Snow" grade. Couldn't tell from here whether our two rows are genuinely distinct named variations (e.g. a summer scramble vs. a snow-climbing line) or a split/mis-graded version of the one documented route. Needs a human with guidebook access (Beckey's Cascade Alpine Guide has "several variations" per SummitPost) to settle it — not fixed since there's no source to pick a replacement grade from.
+
+Chair Peak's own elevation (6,238 ft) and prominence (878 ft) both confirmed via Wikipedia/listsofjohn.com, matching every route's `high_point_ft` in this batch; coordinates (47.4596, -121.4669) check out against independent sources. 1913 FA (Hec Abel, L.F. Curtis) on the area blurb also confirmed (SummitPost, Wikipedia) — not re-flagged, just checked in passing.
+
+Network notes: mountainproject.com and open-tacos (OpenBeta's own site) were unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+SQL: `audits/sql/2026-12-24-batch-654.sql` (1 statement, passed `check:sql -- --table routes`).
+
+Next batch continues id-ascending from `wa_chair_peak_west_ridge`.
+
+## Batch 655 — 2026-12-24 (pass 10)
+
+Routes: wa_chalangin_peak_little_giant_pass_luahna_col, wa_chelan_butte_chelan_butte_trail, wa_chianti_spire_east_face, wa_chianti_spire_lichen_bouquet, wa_chianti_spire_north_face, wa_chimney_peak_the_chimney, wa_chimney_rock_east_face_direct.
+
+**Fixed (3):** wa_chianti_spire_east_face, wa_chianti_spire_lichen_bouquet and wa_chianti_spire_north_face all stored `high_point_ft = 8459`, but the area row itself (wa_chianti_spire) already stores `elevation_ft = 8400`, and two independent outside sources — SummitPost's Chianti Spire page and Mountain Project — both give 8,400 ft (USGS-map resolution); no source found gives 8,459 ft for this peak. Updated all three routes to 8400 to match the area and both outside sources.
+
+**Clean (3):** wa_chianti_spire_north_face's `fa` (Joe Hieb and Art Maki, September 1952) and grade (II 5.6) both confirmed via a 1953 American Alpine Club report and SummitPost (SummitPost calls it the easiest reported line Beckey documented). wa_chimney_peak_the_chimney's `fa` (Mike Banner and Vern Johnson, 1970) and grade (5.3) match Wikipedia's Chimney Peak article exactly, and the peak's 6,917 ft elevation matches too. wa_chalangin_peak_little_giant_pass_luahna_col's 8,371 ft elevation matches a CountryHighPoints LiDAR/dGPS survey (8,370.7 ft) almost exactly; noted in passing but not treated as a data error — a WTA page reports the Chiwawa River Road (FR 6200) approach closed since mid-2026 for the Little Giant Fire, which is a transient access condition, not a stored fact to fix. wa_chelan_butte_chelan_butte_trail is already correctly hedged: its own `corrections` field already explains the elevation/gain spread across sources, and nothing found here changes that.
+
+**Flagged for human review (1):**
+- wa_chimney_rock_east_face_direct's stored `pitches = 9` conflicts with Mountain Project's area listing of 7 pitches for this same route (Mountaineers.org describes only the final 3 pitches from Key Ledge to the summit and gives no total; SummitPost gives no pitch count either). Left as stored rather than guessing which is right — needs a guidebook (Beckey's Cascade Alpine Guide) or AAJ check.
+- Also noted but not separately counted: wa_chianti_spire_lichen_bouquet's `fa` ("Alan Kearney, John Culberson, and Shaun Kelley") conflicts with the one source found that names a party for this specific route — SummitPost credits "A. Kearney and M. Houston" (1989). Date (1989) and grade (5.9) agree across both; only the second/third climber names differ. Left as stored.
+
+wa_chimney_rock_east_face_direct's FA ("Cornelius Molenaar, Elvis R. Johnson, 1954") could not be confirmed OR contradicted by any source found (Mountain Project, Mountaineers.org and SummitPost all describe the route without naming its first-ascent party) — left alone per the audit's own rule against flagging what can't be checked either way.
+
+SQL: `audits/sql/2026-12-24-batch-655.sql` (3 statements, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_chimney_rock_east_face_direct`.
+
+## Batch 656 — 2026-12-24 (pass 10)
+
+Routes: wa_chimney_rock_north_ridge, wa_chimney_rock_northeast_ridge, wa_chimney_rock_northwest_ridge, wa_chimney_rock_southeast_ridge, wa_chimney_rock_southeast_shoulder, wa_chimney_rock_west_face, wa_chiwawa_mountain_southwest.
+
+**Clean (2):** wa_chiwawa_mountain_southwest's FA (Lorenz A. Nelson and a Mountaineers party, 1921) is the most widely repeated credit — SummitPost, Wikipedia-derived pages, and a 1921 Mountaineers annual confirming Nelson led a club outing into the Chiwawa valley that year — though sources flag the ascent as not fully certain, the same soft historical hedge common to many early-Mountaineers climbs rather than a conflicting named party. Its elevation (8,459 ft), Glacier Peak Wilderness placement, the Trinity Trailhead approach via the Chiwawa River/Buck Creek Trails to the Fortress-Chiwawa col, and the Class 2-3 southwest-slopes grade all match trip reports and SummitPost; coordinates (48.1634, -120.9076) check out too. wa_chimney_rock_west_face ("South Peak via East Gully") confirmed clean beyond its own existing flag: its 7,440 ft south-peak elevation sits within the normal map-vs-LiDAR spread (7,440-7,480 ft across PeakVisor/SummitPost/listsofjohn), and the central/north/south elevation split in its own overview text (7,727/7,634/7,440) matches PeakVisor exactly. Its `corrections` field already flags that no source distinguishes a "West Face"/"South Summit" line from the documented East Face routes — nothing found here resolves that, so left as already-hedged.
+
+**Flagged for human review (1, grouped):**
+- wa_chimney_rock_north_ridge (5.7), wa_chimney_rock_northeast_ridge (Class 2), wa_chimney_rock_northwest_ridge (ungraded), wa_chimney_rock_southeast_ridge (Class 2) and wa_chimney_rock_southeast_shoulder (Class 3) are five near-empty stub rows on Chimney Rock — grade and a shared Pete Lake Trailhead waypoint pair only, every other field generic "not recorded"/"verify conditions" placeholder text. Mountain Project's Chimney Rock area page (read via search-result summary; direct fetch DNS-blocked) names East Face, East Face Direct and a 5-pitch "Chimney Route" (NW-face ramp) as its documented lines, plus only an unspecific mention of a North Face and "other exposed class 4 and 5 routes ... on the lower North Peak" — no source found names a North Ridge, Northeast Ridge, Northwest Ridge, Southeast Ridge or Southeast Shoulder by those exact names. Could be genuine obscure/unnamed variations the Mountain Project summary is gesturing at, or could be a mis-split/placeholder set, same shape as the Chair Peak South Ridge/Southeast Face pair flagged in batch 654. Left alone per the audit's rule against guessing from absence of a source; needs a human with guidebook access (Beckey's Cascade Alpine Guide) to settle whether these five are real, distinct lines.
+
+Network notes: mountainproject.com was unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading the page directly.
+
+No DB fixes this batch (0 statements) — see `wa-alpine-audit-progress.json` batch 656 for the full route list.
+
+Next batch continues id-ascending from `wa_chiwawa_mountain_southwest`.
+
+## Batch 657 — 2026-12-25 (pass 10)
+
+Routes: wa_chockstone_route (North Early Winters Spire), wa_clark_mountain_west_ridge (Clark Mountain), wa_classic_route_2 (Unicorn Peak), wa_colchuck_balanced_rock_east_route, wa_colchuck_balanced_rock_south_route, wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation, wa_colchuck_balanced_rock_west_face (all four Colchuck Balanced Rock).
+
+**Clean (5):** wa_chockstone_route's FA (Wesley Grande, Pete Schoening, Dick Widrig, May 28 1950) and elevation (7,760 ft) both match Wikipedia and SummitPost for North Early Winters Spire; the row's own hedge that this line is "historically also referenced as the Southwest Face Route" matches a genuine ambiguity in the sources themselves. wa_classic_route_2 (Unicorn Peak) confirmed clean: elevation 6,971 ft and grade 5.4 both match Mountain Project/SummitPost exactly, independently re-confirming a prior pass's own corrections note. wa_colchuck_balanced_rock_west_face confirmed clean: FA "Tom Boley, Jack Lewis (1980)" matches Mountain Project exactly — a Mark Twight/Mark Johnston ascent found in the 1984 AAJ (Grade IV, 5.10, A2) is a later, differently-graded second ascent of a related line, not a conflicting FA. Elevation 8,240 ft matches Wikipedia and ListsOfJohn (LiDAR) exactly, and the 9-pitch count matches Mountain Project. wa_colchuck_balanced_rock_east_route and wa_colchuck_balanced_rock_south_route are already-hedged stub rows (nearly every field reads "not recorded"/"verify conditions"); their one checkable fact, the shared 8,240 ft peak elevation, matches the confirmed figure above — nothing else to check.
+
+**Flagged for human review (2):**
+- wa_clark_mountain_west_ridge is the *only* route row Clark Mountain has in the database, but its id carries a "west_ridge" suffix while its name ("Walrus Glacier"), `face` field ("Walrus Glacier (east side)"), and entire overview/approach/waypoints describe the glacier route via Boulder Pass on the mountain's **east** side — no west-ridge content appears anywhere in the row, and no source found names a distinct "West Ridge" route on Clark Mountain (the closest match, a trip report's informal mention of descending scree down "the West 'Ridge'" in scare quotes, is a descent note, not a named route). Reads as an id/name mismatch rather than a stored-fact error, which is outside this audit's column-value-fix scope — flagged for a human to resolve via the route-identity procedure. (For the record, the row's elevation, 8,602 ft, is itself correct: confirmed by both Wikipedia and SummitPost against a lower, map-based 8,549 ft outlier from TopoQuest.)
+- wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation: its claimed distinct named pitch-3 variation ("The Foot of Faith"), separate from this database's own "West Face P3 1984 Variation" route, could not be confirmed or contradicted by any reachable source. Nothing to fix — left as stored.
+
+Network notes: mountainproject.com, stephabegg.com, and open-tacos's Vercel mirror were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_colchuck_balanced_rock_west_face`.
+
+## Batch 658 — 2026-12-25 (pass 10)
+
+Routes: wa_colchuck_balanced_rock_west_face_p3_1984_variation, wa_colchuck_peak_colchuck_glacier, wa_colchuck_peak_holsten_hilden, wa_colchuck_peak_north_buttress_couloir, wa_colchuck_peak_northeast_couloir, wa_colchuck_peak_northeast_gully, wa_colchuck_peak_south_face, wa_colchuck_peak_south_route.
+
+**Fixed (1):** wa_colchuck_peak_south_face's `fa` ("Ed Cooper and Ron Niccoli on August 7, 1958") doesn't belong to this route — no source found names a "South Face" on Colchuck Peak at all, let alone this party/date. The only confirmed Cooper+Niccoli first ascent anywhere is Squaretop Mountain's North Buttress (III 5.7, 1960, per Wikipedia's route list for that peak) — a different peak and a different year. Same cross-route/cross-peak contamination pattern as batch 654's Chair Peak East Face; nulled rather than guessed at.
+
+**Clean (4):** wa_colchuck_peak_colchuck_glacier's FA (Elvin & Norma Johnson, William & Kathy Long, August 11 1948) matches both SummitPost and Mountain Project exactly, and its 8,705 ft high point matches the area row and outside sources. wa_colchuck_peak_north_buttress_couloir's FA (Ray Lilleby and Jim Wickwire) matches SummitPost's exact date (July 15 1962) and Mountain Project's month/year; its "5.0 YDS" grade is consistent with the stored `rock_grade` ("Class 3-4 / low 5th exit") rather than an error. wa_colchuck_peak_holsten_hilden's FA (Jens Holsten, Dan Hilden, Jan 2011), AI3 ice grade, M6 mixed grade and III commitment all match Mountain Project and the AAC publications archive; the existing `corrections` field already correctly hedges the AAC full report's IV vs. the AAC annual summary's III. wa_colchuck_peak_northeast_couloir's FA (Edmunds, Gerhardt, Kregel, Markov, Jan 1975) is corroborated only by Mountain Project (single source, no independent confirmation found) — already correctly treated as such by the existing `corrections`/`data_quality` fields from a prior pass; nothing new to add.
+
+**Flagged for human review (2):**
+- wa_colchuck_peak_northeast_gully: no source found (Mountain Project, SummitPost, Mountaineers, AAC) names a "Northeast Gully" route on Colchuck Peak anywhere — the peak's documented lines are the Colchuck Glacier/East Route, North Buttress Couloir, Northeast Couloir, Northeast Buttress and West Route, none of which is called a "gully" distinct from the Northeast Couloir. The row itself is an otherwise-empty stub (every field beyond id/name/area_id/discipline is generic auto-generated placeholder text). Could be a duplicate/mis-split of the Northeast Couloir or an unconfirmed catalog entry — needs a human with guidebook access (Beckey's Cascade Alpine Guide) to settle via the route-identity procedure, not something this audit's column-value-fix scope resolves.
+- wa_colchuck_peak_south_face's identity, separately from its now-nulled `fa`: no source found names a "South Face" as a distinct documented route on Colchuck Peak at all (see above) — same open question as the Northeast Gully row, flagged for a human to resolve rather than assumed real or deleted here.
+
+wa_colchuck_peak_south_route's "Class 2" grade and its approach via Ingalls Creek to Porcupine Creek couldn't be confirmed verbatim (no source names a "South Route" by that name), but a SummitPost photo caption independently describes a route up from Ingalls Creek via Porcupine Creek as a viable, "probably technically the easiest" line to the Colchuck-Dragontail col area — consistent with, not contradicting, the stored approach and an easier grade than the peak's commonly-cited Class 3 standard (NE) route. Left as stored. wa_colchuck_balanced_rock_west_face_p3_1984_variation (FA year "1984" only) is an already-thin stub with nothing found to confirm or contradict it, same pattern as the "Foot of Faith" variation flagged in batch 657 — left alone.
+
+Network notes: mountainproject.com and summitpost.org were both unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+SQL: `audits/sql/2026-12-25-batch-658.sql` (1 statement, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_colchuck_peak_south_route`.
+
+## Batch 659 — 2026-12-25 (pass 10)
+
+Routes: wa_colchuck_peak_west_ridge, wa_colfax_peak_cosley_houston, wa_colfax_peak_kimchi_suicide_volcano, wa_colfax_peak_polish_route, wa_colonial_peak_west_ridge, wa_complete_south_buttress (Cutthroat Peak), wa_concord_tower_north_face, wa_copper_peak_south_route.
+
+**Clean (7):** wa_colfax_peak_cosley_houston's FA (Mark Houston & Kathy Cosley, April 1982) matches Mountain Project and climberkyle.com exactly, and the WI4 grade matches too. wa_colfax_peak_kimchi_suicide_volcano's FA (Colin Haley & Sarah Hart, April 9 2015) is confirmed via colinhaley.com, Alpinist and Gripped; the stored AI4+ grade is consistent with the fuller "M5 R AI4+" those sources give. wa_colfax_peak_polish_route's FA ("Rogoz and partner, 2000") plus the row's own "(attribution uncertain)" hedge matches Mountain Project's and Alpinist's identical "Rogoz-partner, 2000" listing, which likewise names no first name or partner; WI6 matches too. Colfax Peak's shared 9,440 ft elevation (checked once for all three Colfax routes above) falls within the normal map-vs-LiDAR spread for this peak (Wikipedia 9,445 ft/"at least 9,440 ft", ListsOfJohn 9,446 ft LiDAR, a SummitPost photo caption's outlying 9,355 ft) — consistent, not a fix. wa_colonial_peak_west_ridge's FA (William Degenhardt & Herbert Strandberg, July 31 1931) is confirmed via Wikipedia, PeakVisor and NPS, and its 7,771 ft elevation matches Wikipedia exactly. wa_complete_south_buttress (Cutthroat Peak): the row's null `fa` field is accurate, not a gap — Mountain Project's own page for this exact route names no first-ascent party or date either. wa_concord_tower_north_face's FA (Fred Beckey & John Parrott, June 12 1956) matches SummitPost and Mountain Project exactly; the stored 5.7 grade sits inside genuine source disagreement (Mountain Project's classic-routes list gives 5.7, SummitPost and Mountaineers.org give 5.6, and MP's own route-page comments call pitch 2 "one heck of a 5.6" with "possibly a 5.8 move") — not treated as a fix. wa_copper_peak_south_route's FA (Franklin Bennet, Edgar Courtwright, Toivo Hagman, August 1937) matches Wikipedia's "first ascent of the peak" wording exactly; its 8,965 ft elevation and stored coordinates match Wikipedia and the area row, and the stored Lake Chelan Boat Company ferry-to-Lucerne-then-Holden approach matches WTA's and the Mountaineers' documented approach via the Railroad Creek Trail.
+
+**Flagged for human review (1):**
+- wa_colchuck_peak_west_ridge: no source found (Mountain Project, SummitPost, Mountaineers, AAC) names a "West Ridge" route on Colchuck Peak at all, nor connects the stored FA ("Rick La Belle, Glen Sterr, and Pat Carney on July 18, 1971") to this or any other Colchuck route — a search on "La Belle" turns up nothing tying that name to Colchuck Peak. The peak's documented lines are the Colchuck Glacier/East Route, North Buttress, North Buttress Couloir, Northeast Couloir, Northeast Buttress, South Route, South Face (the last two already flagged as identity-uncertain in batches 657–658) and a SummitPost "West Route" — which may or may not be this row under a different name, the same open-identity pattern as batch 658's Northeast Gully. The row is an otherwise-empty stub beyond this one oddly-specific FA claim (grade, pitch count, approach and descent all read "not recorded"), which makes the claim's precision harder to trust rather than easier. Flagged for a human with guidebook access to resolve via the route-identity procedure, not fixed here.
+
+Network notes: mountainproject.com and summitpost.org were both unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_copper_peak_south_route`.
+
+## Batch 660 — 2026-12-25 (pass 10)
+
+Routes: wa_corteo_peak_southwest_ridge, wa_crater_mountain_appassionata_smothered_in_smoke, wa_crater_mountain_standard_route, wa_crooked_thumb_peak_east_face, wa_crooked_thumb_peak_south_route, wa_cutthroat_peak_cauthorn_wilson_couloir, wa_cutthroat_peak_northeast_face, wa_cutthroat_south_buttress.
+
+**Clean (4):** wa_corteo_peak_southwest_ridge's FA (John Lehmann and Hermann Ulrichs, July 1935) matches Wikipedia exactly, and the Rainy Pass trailhead waypoint checks out geographically for the approach. wa_crater_mountain_standard_route's approach/crux description (brushy lower Jackita Ridge trail, a Class 3-4 step near 7,600 ft with old painted-arrow markers, easy to go off-route without them) matches the Mountaineers.org route page, SummitPost and Gaia GPS/trip-report accounts of this exact line; the Canyon Creek Trailhead waypoint checks out geographically. wa_cutthroat_peak_cauthorn_wilson_couloir's FA party (Dan Cauthorn and Tim Wilson) and length/pitches (800 ft/7 pitches Grade III on Mountain Project vs. the DB's 244 m/7 pitches) match exactly; the specific "April 1984" date isn't independently confirmed by any source found, but nothing contradicts it either. wa_cutthroat_south_buttress's FA (Fred Beckey and Don Gordon, 1958) and length/pitches (850 ft/12 pitches Grade III on Mountain Project vs. the DB's 259 m/12 pitches) match exactly; its rappel_count_note/rappel_detail describing a West Ridge descent is not contamination -- it correctly documents the route's own standard descent, which goes down the easier West Ridge rather than reversing the buttress, and the note is explicit that it is a South Buttress party's own rappel count.
+
+**Flagged for human review (3):**
+- wa_cutthroat_peak_northeast_face: the row's own `name` field reads "East Face," not "Northeast Face" -- the id and name disagree. The stored FA (Dale Bard, Yvon Chouinard, John Cunningham, 1976) and pitches/grade (6 pitches, 5.10) do match an AAC-documented route simply called "East Face" on this peak, but AAC literature also references a separate "East Face of North Summit" line and a later, distinct "Swarm" route further left on the same face -- leaving open which of those (if any beyond the plain "East Face") this id is meant to distinguish. Flagged as an id/name identity question for a human via the route-identity procedure, not fixed -- the field values themselves match a real, documented route.
+- wa_crooked_thumb_peak_east_face and wa_crooked_thumb_peak_south_route: both carry FA credits to named Mountaineers parties dated the same day, July 31 1963 ("Jackson, Jensen, Marts, Schmechel" and "Ardussi, Magnusson, Mech, Swanson" respectively) -- plausible for a single club outing putting up two lines in a day, but a web search surfaced a weak, unresolved conflicting signal: a secondary source credits an "East Face" first ascent to Beckey & Reese in 1963 on a peak it spells "Crooks Peak" (possibly a mangled "Crooked Thumb," possibly an unrelated peak), and a separate Mountaineers 1964 annual reference to a different party led by C.E. Rusk completing "their first ascent of the East Face." mountainproject.com and summitpost.org are DNS-blocked from this session, so neither claim could be read at the source and weighed against the DB's own attribution. Flagged for a human with AAJ/Mountaineers-annual access to resolve, not fixed.
+- wa_crater_mountain_appassionata_smothered_in_smoke: FA "Leland Windham, 2025" (single pitch, 5.1 R) -- Windham is a real, currently active WA first-ascensionist (confirmed via several other 2020s Washington routes), but no source found names this specific route by title on Crater Mountain. Given the 2025 date this plausibly just predates indexing by the sources searched rather than being wrong; flagged as unconfirmed rather than treated as an error.
+
+Network notes: mountainproject.com and summitpost.org were both unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_cutthroat_south_buttress`.
+
+## Batch 661 — 2026-12-25 (pass 10)
+
+Routes: wa_cutthroat_the_swarm, wa_cutthroat_west_ridge, wa_dark_peak_dark_glacier_route, wa_dark_side_of_liberty, wa_davis_peak_nc_north_face, wa_davis_peak_nc_north_face_burdo_cairns, wa_der_dihedral, wa_diamond_in_the_rough.
+
+**Fixed (1):** wa_diamond_in_the_rough's stored grade ("5.11-") doesn't match its own first-ascent trip report (Rad Roberts, CascadeClimbers.com, 9/11/2011) — the row's own `corrections` field already admits this grade was never read directly (the FA report returned a blocked fetch) and was inferred from a secondary listing instead. That report, read now via search, consistently gives the route as plain "5.10" across independent queries (1,100 ft, 9 pitches, Grade III — all of which already match the stored row), and no source found anywhere gives 5.11- for this route. Corrected grade and rock_grade to "5.10" (grade_num 10).
+
+**Clean (7):** wa_cutthroat_the_swarm's FA (Justin Willis and Alex Perz, July 2023) and length/grade (850 ft/258 m, 8 pitches, 5.11c) match Mountain Project and Willis's own AAC write-up exactly. wa_cutthroat_west_ridge's FA (Kenneth Adam, Raffi Bedayn, W. Kenneth Davis, July 22 1937 — also Cutthroat Peak's overall FA) matches The Mountaineers' route page (only a minor "Adam"/"Adams" spelling variance). Cutthroat Peak's shared 8,066 ft elevation (checked once for both routes) is the LiDAR figure per PeakVisor and ListsOfJohn, against an older 8,050 ft USGS-map value — not a fix, the same map-vs-LiDAR spread seen in prior batches. wa_dark_peak_dark_glacier_route's 8,507 ft high point sits within SummitPost (8,504 ft), TopoQuest (8,500 ft) and WTA (8,513 ft); its Stehekin-shuttle/Agnes Creek Trail approach matches WTA and Mountaineers.org. wa_dark_side_of_liberty's FA (Mikey Schaefer and Shanjean Lee, August 2019) and grade/length (IV 5.13+, 1,100 ft/335 m) match the AAJ write-up — by Lee herself — exactly; a secondary blog's differing 11-pitch/350 m/5.13d figures don't outweigh the first-hand AAJ account. wa_davis_peak_nc_north_face (Northeast Face Couloir)'s FA (Dallas Kloke and Bryce Simon, July 1976) and first winter ascent (Stuart Taylor and Ade Miller, March 13 2005) both match ademiller.com exactly (name order only differs); its 7,054 ft high point is within normal variance of Wikipedia's 7,051 ft. wa_davis_peak_nc_north_face_burdo_cairns (North Face)'s FA (Bryan Burdo and Andy Cairns) and grade (IV, 5.10) both match the 1988 AAC Journal note exactly — a forum mention of an easier "Grade III, 5.6" Beckey-era North Face route on the same peak is a different, already-correctly-5.6-graded line (the Kloke-Simon couloir above), not this row. wa_der_dihedral's length/pitch count (700 ft/212 m vs. the DB's 213 m, 6 pitches, joining the 1972 NE Arete to finish) match Mountain Project's route listing exactly; its FA credit (Layton/Wolfe, 2006) couldn't be independently confirmed by any source found, but nothing contradicts it either — left as stored.
+
+Network notes: mountainproject.com, summitpost.org and cascadeclimbers.com were all unreachable by direct fetch from this session (DNS resolution blocked for all three hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+SQL: `audits/sql/2026-12-25-batch-661.sql` (1 statement, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_diamond_in_the_rough`.
+
+## Batch 662 — 2026-12-25 (pass 10)
+
+Routes: wa_direct_north_buttress (Bear Mountain), wa_direct_southwest_buttress (Dorado Needle), wa_direct_west_face (Pernod Spire), wa_dolphin_chimney (South Early Winters Spire), wa_dome_peak_dome_glacier, wa_dome_peak_indian_summer, wa_dorado_needle_east_ridge, wa_dot_mountain_scramble.
+
+**Clean (6):** wa_direct_north_buttress's FA (Alan Kearney and Bobby Knight, September 1980) matches the AAC's own report (dated Sept 9-11 1980) and Kearney's first-hand account of the 2.5-day ascent; its stored FFA (Bryan Burdo and Yann Merrand, 1985) matches OpenBeta's independent listing exactly. wa_direct_west_face's FA (Tony Bentley and Ross Peritore, July 2006) matches Mountain Project and Peritore's own Cascade Climbers trip report exactly, pitch-grade breakdown included. wa_dome_peak_dome_glacier's FA (George Freed and Eric Larson, August 1 1936) matches Wikipedia's account of the higher northeast summit exactly; its 8,920 ft high point is within normal variance of the area row's 8,926 ft and Wikipedia's "8,920+ ft" figure — not a fix. wa_dome_peak_indian_summer's FA ("approximately September 2, 2011... party included Nate Farr") matches both a Cascade Climbers trip report by Farr's partner and the AAC's Cascades annual summary exactly (III, 5.10, south face new line). wa_dorado_needle_east_ridge's FA (Joan and Joe Firey, Hans Hoesli, Dave Knudson, Peter Renz, July 4 1971) matches the American Alpine Institute's route profile, which quotes Beckey's Cascade Alpine Guide directly; the stored 5.7 grade matches current Mountain Project consensus and a 2016 reassessment, both sources noting the original guidebook's 5.5 reads easy by modern standards — not a fix. wa_dot_mountain_scramble carries no FA, appropriate for an unnamed walk-up/scramble; its 8,224 ft high point matches the area row exactly and is corroborated by a Pasayten Mini-Slam trip report's 8,220 ft, and its summit waypoint (48.85227, -120.5398) matches the area row's coordinates closely. A lower 8,139-8,140 ft figure found on TopoZone/TopoQuest for a "Dot Mountain" page could not be tied to this same Pasayten location with confidence (no coordinates given in the search results) against two independent sources agreeing near 8,220-8,224 ft, so left unflagged rather than treated as a contradiction — worth a coordinate-matched follow-up in a future pass.
+
+**No new flags.** wa_direct_southwest_buttress's FA (Mike Preiss and Mark Bunker, September 2006) on Dorado Needle remains unconfirmed — mountainproject.com is DNS-blocked from this session, and a web search found Mike Preiss's name linked to Dorado Needle's Southwest Buttress only via photo captions (no second-party name, no date); nothing contradicts the row, and this matches the existing LOW-confidence flag already on the row from a prior pass, so left as stored rather than re-flagged. wa_dolphin_chimney's FA (Fred Beckey and Jim Madsen, 1967) likewise remains single-sourced (OpenBeta only, per the existing data_quality note from a prior pass) — no new corroboration or contradiction found this pass.
+
+Network notes: mountainproject.com, publications.americanalpineclub.org and topozone.com were all unreachable by direct fetch from this session (DNS resolution blocked for all three hosts); corroboration above came from web search result snippets rather than reading those pages directly. The REST query combining `discipline IN (...)`, `id LIKE 'wa_%'` and `ORDER BY id` timed out (statement timeout) on the live `routes` table this run; worked around by fetching all ~866 WA alpine/mountaineering routes unordered (under PostgREST's 1000-row default cap) and sorting/filtering client-side instead — flagging in case a future pass hits the same timeout once the table grows past that cap.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_dot_mountain_scramble`.
+
+## Batch 663 — 2026-12-25 (pass 10)
+
+Routes (all on Dragontail Peak): wa_dragontail_peak_a_kidney_for_a_friend, wa_dragontail_peak_backbone_ridge, wa_dragontail_peak_boving_route, wa_dragontail_peak_colchuck_col_buttress, wa_dragontail_peak_complete_northeast_buttress, wa_dragontail_peak_dragon_s_jaw, wa_dragontail_peak_dragonfruit, wa_dragontail_peak_dragons_of_eden.
+
+**Fixed (1):** wa_dragontail_peak_complete_northeast_buttress's stored `pitches` is 1, but the row's own `overview` text describes "Six pitches of good cracks climb the steep lower section, then eight more [that] stay on or just right of the crest" (6 + 8 = 14) — an internal contradiction independent of any outside source. Mountain Project's page for this exact route (complete-northeast-buttress) confirms it as a real Grade IV, 2000 ft (606 m) line, consistent with the stored 610 m length and IV commitment grade (left as stored, no pitch count visible in the search snippet), so the fix is the row reconciling its own numbers. Set pitches to 14.
+
+**Clean (6):** wa_dragontail_peak_a_kidney_for_a_friend's length/pitches (1000 ft/303 m, 7 pitches on Mountain Project) match the stored 305 m/7 pitches almost exactly; MP places it on the NE Tower's east face, between "This, My Friend" and the 1972 NE Arête, consistent with the stored "Dragontail Peak" area placement. wa_dragontail_peak_backbone_ridge's FA (M. Weigelt and J. Bonneville, 1970) matches Mountain Project exactly, and the stored "Fin Direct variation 1975 — P. Cruver and K. Lewis" matches MP's own dating of the Fin's completion; a secondary Cascade Climbers trip report names a different, earlier "Fin Direct left-hand variation" (Anderson-Brugger, 1974), which may be a distinct line rather than a contradiction — not treated as a fix given MP's direct match. Length (2000 ft/606 m, 12 pitches on MP) matches the stored 610 m/12 pitches. wa_dragontail_peak_boving_route's FA (Paul Boving and Matt Christensen, 1977) is confirmed by a 2014 Cascade Climbers trip report describing "Paul and Matt (ages 20 and 17)" first-ascending the line in 1977 with hexes and stoppers; MP separately lists a different "Boving-Pollack" route by Boving with a different partner, which is NOT this row. wa_dragontail_peak_dragon_s_jaw's length/pitches (700 ft/212 m, 6 pitches on MP) match the stored 213 m/6 pitches; MP's own FA credit for this page (Kwok/Borg/Toumayan, 2024) does not match anything stored, but the row's `fa` field is simply null (a gap, not a conflict), left alone per this audit's column-value-fix scope. wa_dragontail_peak_dragonfruit is confirmed as a real 5.11 trad route on Dragontail Peak via Mountain Project's own area/classics listing, matching the stored grade exactly; no FA found either way (another null gap, not a conflict). wa_dragontail_peak_dragons_of_eden's length/pitches (2250 ft/686 m, 7 pitches on MP) match the stored 686 m/7 pitches exactly; MP's crux grade (5.12a) and commitment (IV) both match stored values; MP's own FA credit (Wayne Wallace & Bob McGown, free ascent by Jens Holsten & Sol Wertkin) isn't in the row (fa is null) — again a gap, not fixed here.
+
+**Flagged for human review (1):**
+- wa_dragontail_peak_colchuck_col_buttress: no source found (Mountain Project, SummitPost, Mountaineers) names a "Colchuck Col Buttress" on Dragontail Peak at all, nor connects the stored FA ("Steve Barnett and Keith Hansen, July 1974") to any route on this peak. SummitPost's Colchuck/Dragontail buttress pages name only the Beckey and Kearney routes on Colchuck Peak's own Northeast Buttress, a different peak's feature. Same open-identity pattern as prior Colchuck-area flags (batches 657–659); flagged for a human with Beckey's Cascade Alpine Guide to resolve via the route-identity procedure, not fixed here — the row's grade (5.6) and pitch count (5) aren't contradicted by anything, just uncorroborated.
+
+Process note: mountainproject.com, summitpost.org and cascadeclimbers.com remain DNS-blocked from this session for direct fetch; all corroboration above came from web search result snippets. More significantly, the client-side-sort workaround used since batch 662 (fetching all WA alpine/mountaineering routes via unordered OFFSET/LIMIT pagination) turns out to be unsafe: re-running it this batch produced 185 duplicate ids across ~790 rows (Postgres doesn't guarantee stable ordering across repeated unordered scans). That duplication didn't corrupt batch 662's output since it only affected progress-tracking, not the routes actually audited, but it could silently skip or repeat routes in a future batch picked off that list. Replaced it with `id=gt.'<last_processed_id>'&id=like.'wa_*'&discipline=in.(alpine,mountaineering)&order=id.asc&limit=N` — a range scan + order-by that Postgres can satisfy from the id index without a full sort, returns in well under a second, and gives a deterministic "next N after X" directly. Recommend future batches use this range-query form instead of the full unordered fetch.
+
+No DB fixes beyond the one statement above.
+
+SQL: `audits/sql/2026-12-25-batch-663.sql` (1 statement, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_dragontail_peak_dragons_of_eden`.
+
+## Batch 664 — 2026-12-25 (pass 10)
+
+Routes: wa_dragontail_peak_east_ridge_aasgard_pass, wa_dragontail_peak_new_dark_ages, wa_dragontail_peak_northwest_face, wa_dragontail_peak_r2 (Gerber-Sink), wa_dragontail_peak_r3 (Pandora's Box / W Couloir), wa_dragontail_peak_r4 (Triple Couloirs), wa_dragontail_peak_serpentine_arete, wa_e_se_face (Witches Tower, East Face).
+
+**Clean (6):** wa_dragontail_peak_east_ridge_aasgard_pass's 8,840 ft high point and Aasgard Pass approach/descent description match the standard, widely-documented route; the row's own `corrections` field already reconciles the approach-guide gain figure against trailhead elevation from a prior pass. wa_dragontail_peak_new_dark_ages's length/pitches (650 ft/197 m, 5 pitches per a Mountain Project search snippet) match the stored 198 m/5 pitches almost exactly. wa_dragontail_peak_r2 (Gerber-Sink)'s length/pitches/commitment (2000 ft/606 m, 10 pitches, Grade IV per Mountain Project) match the stored 610 m/10 pitches/IV; this row's own prior-pass `corrections` field already verified its rope length and season-split rack directly against Mountain Project and a trip report. wa_dragontail_peak_r3 (Pandora's Box)'s content was corrected in a 2026-07-15 pass (removed a fabricated M4-M5 mixed description) and independently re-confirmed since via a first-hand account; nothing new to flag this pass. wa_dragontail_peak_r4 (Triple Couloirs)'s grade and pitch count (WI3, 20 pitches) match a Mountain Project search snippet exactly; the stored FA (Bill Joiner, Leslie Nelson, Dave Seman, May 1974) could not be independently confirmed or contradicted — SummitPost and Mazamas route pages describe the line but name no first-ascent party, and the AAJ archive PDF that might cover it is an unreadable scanned image from this session. wa_dragontail_peak_serpentine_arete's FA (Tom Hargis and Jay Ossiander, 1973) is confirmed by both Mountain Project and OpenBeta; its length (2000 ft/606 m) matches the stored 610 m. wa_e_se_face (Witches Tower)'s grade, undocumented-FA status, and the guidebooks' own inconsistent pitch-count language were already resolved by a 2026-07-09 pass's `data_quality` note; nothing new found this pass.
+
+**Flagged for human review (2), neither fixed:**
+- wa_dragontail_peak_northwest_face: the stored FA ("Fred Beckey and Dan Davis on June 28, 1962") is only weakly supported. A 1963 AAJ search snippet describes a Beckey/Davis new route on Dragontail that same summer as being on the "north face," rated 4th class — not matching this row's Northwest Face, 5.9, 3-pitch/213 m profile. A separate 1984 AAJ note describes a distinct Northwest Face route climbed to the right of Serpentine Arête, which also doesn't obviously match. Mountain Project's own Northwest Face page (route 119552145, listed elsewhere as "Trad, Alpine, 898 ft/272 m, 6 pitches") may describe a different route of the same informal name with a different pitch count/length than this row — mountainproject.com, summitpost.org and the AAC publications site are all DNS-blocked from this session, so none of these could be read directly to resolve the conflict. Left as stored; a human with page access or Beckey's guide should confirm which "Northwest Face" line (and whose FA) this row actually documents.
+- wa_dragontail_peak_serpentine_arete: a Mountain Project search snippet lists this route's pitch count as 13, against the stored 14. Single-source and within the range guidebooks commonly disagree over for a 2000 ft line depending on link-ups, so not treated as a contradiction strong enough to fix — noted for a future pass with direct page access.
+
+Network notes: mountainproject.com, publications.americanalpineclub.org and summitpost.org remain DNS-blocked from this session for direct fetch; corroboration above came from web search result snippets only, except for one AAJ PDF that fetched but decoded as an unreadable scanned image. The `id=gt.'<id>'&discipline=in.(alpine,mountaineering)&order=id.asc&limit=N` range query (without an `id=like` clause) ran in well under a second with no timeout, confirming batch 663's diagnosis that the `id LIKE 'wa_*'` clause was the expensive part — area_type='peak' scoping was then applied client-side against a small areas lookup instead of in the route query.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_e_se_face`.
+
+## Batch 665 — 2026-12-25 (pass 10)
+
+Routes: wa_eagle_rock_scramble, wa_earl_peak_southwest_ridge, wa_earl_peak_standup_creek_route, wa_east_face (Middle Peak), wa_east_face_6 (Chimney Rock), wa_east_mcmillan_spire_northeast_buttress, wa_east_mcmillan_spire_west_ridge, wa_east_ridge_2 (Snowking Mountain).
+
+**Clean (8), no fixes needed.** wa_eagle_rock_scramble's elevation (5,614 ft) matches SummitPost's 5,615 ft (rounding only); its FR6517-roadside approach, counterclockwise talus traverse to the north side, and 600 ft Class 2/3 summit scramble all match a SummitPost trip report closely, including the short-rope handline note on the exposed far-left finish. wa_earl_peak_southwest_ridge's Class 2(-3) rating and ~3,400-3,600 ft gain via Bean Creek match the Mountaineers' scramble listing and Wenatchee Outdoors; wa_earl_peak_standup_creek_route's non-technical rating (summit block aside) matches two independent trip reports (yellowleaf.org 2005, a 2024 account) describing the same Standup Creek line. wa_east_face (Middle Peak, Gunsight Range)'s FA (Sol Wertkin and Mahting Putelis, 2006) and grade/length (5.10d, III, 7 pitches) match Mountain Project's listing and a 2006 AAJ second-ascent account exactly. wa_east_face_6 (Chimney Rock)'s FA (Forest Farr, Art Winder, Laurence Byington, August 27 1930) matches Mountain Project and Mountaineers.org history exactly; its 5.3/3-pitch rating also matches Mountain Project, though a search snippet listed MP's commitment grade as "Grade IV" against this row's stored "III" — single-source (mountainproject.com itself is DNS-blocked from this session, so only a search snippet could be checked) and within the range commitment grades are graded inconsistently across sources for a 3-pitch alpine rock route, so left as stored rather than treated as a contradiction; worth a direct-page check in a future pass. wa_east_mcmillan_spire_northeast_buttress ("Come Over to the Dark Side", FA Alan Kearney and Erik Johnson, Sept 2008) is referenced by name in a 2025 Cascade Climbers trip report on the adjacent North Buttress, consistent with but not independently confirming the stored FA party/date — a gap, not a contradiction. wa_east_mcmillan_spire_west_ridge's stored FA ("Fred Beckey and Helmy Beckey, 1940") describes a route reached via a col shared with West McMillan Spire; multiple sources (OpenBeta, Mountain Project, UKClimbing, Mountaineers.org) independently and consistently place the actual 1940 Beckey-party "West Ridge" first ascent on West McMillan Spire itself (via Terror Basin/Terror Glacier), not on this East-summit connecting ridge — but the row's own `data_quality.gaps` field already discloses this exact uncertainty ("Exact first ascent date/party specific to East McMillan Spire's summit... is not confirmed"), so this is a previously-flagged, already-caveated gap rather than a new finding; no action needed. wa_east_ridge_2 (Snowking Mountain)'s `access`/`land_manager` field correctly names Mount Baker-Snoqualmie NF (not NPS Boston-Basin boilerplate) and its overview/`glacier_travel` fields correctly describe staying off the Snowking Glacier — the NPS-copy-paste and glacier-contradiction issues flagged against this same route in an earlier pass (batch 9) have since been corrected; nothing new to flag. All six parent-area coordinates (Eagle Rock, Earl Peak, Middle Peak, Chimney Rock, East McMillan Spire, Snowking Mountain) fall within plausible bounding boxes for their named peaks and match the audited routes' own waypoints.
+
+Network notes: mountainproject.com and summitpost.org remain DNS-blocked from this session for direct fetch; corroboration above came from web search result snippets only.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_east_ridge_2`.
+
+## Batch 666 — 2026-12-25 (pass 10)
+
+Routes: wa_east_ridge_3 (Silver Star Mountain), wa_east_ridge_4 (Inspiration Peak), wa_east_ridge_8 (Pinnacle Peak, Tatoosh), wa_east_ridge_9 (Ingalls Peak), wa_east_slope (Primus Peak), wa_east_twin_needle_north_buttress (Thread of Gneiss), wa_east_twin_needle_south_route, wa_east_twin_needle_thread_of_ice.
+
+**Clean (8), no fixes needed.** wa_east_ridge_3 (Silver Star Mountain) FA (Geof Childs and Larry Goldie, Sept 14 2000) matches an OpenBeta/Mountain Project listing exactly by date; that source's base 5.8 IV grade (for a line that skirts sub-summits) plus its own note that staying on the crest "can easily become 5.9+ V or harder" is consistent with the stored 5.9+, matching the row's own overview of a full-ridge ascent — not a conflict. wa_east_ridge_4 (Inspiration Peak) FA (Fred Beckey, Dave Collins, Ed Cooper, 1958) and 5.9 grade confirmed by both SummitPost and Mountain Project; pitch count varies across sources (6-7 vs the stored 10), within the row's own overview range ("8-10 pitches") and normal variance for a partly-simul-climbed route — not fixed. wa_east_ridge_8 (Pinnacle Peak, Tatoosh) grade/pitches (5.5, 3) match Mountain Project exactly; no FA claimed by any source, consistent with the row's null `fa`. wa_east_ridge_9 (Ingalls Peak) FA (Don Jones and Barry Prather, 1957) and length/pitches/grade (900 ft/273 m, 6 pitches, 5.7) match Mountain Project exactly; a Dartmouth alumni-magazine piece independently names a real "Barry W. Prather" of Ellensburg, WA, corroborating the stored spelling against a Mountain Project search snippet that rendered the surname as "Prayer" (almost certainly an OCR/scrape artifact). wa_east_slope (Primus Peak) Class 3 rating and Thunder Creek-to-Lucky Pass-to-Borealis Glacier approach match Mountaineers.org and SummitPost's standard-route descriptions, including the icefall-avoidance hazard already in `watch_out`. wa_east_twin_needle_north_buttress FA (Eric Wehrly and Sam Boyce, July 31 2022), name ("Thread of Gneiss", coined by John Roper in 1981), grade (5.9), length (~2,000 ft) and pitch count (9) are all confirmed by Wehrly's own AAC report and a CascadeClimbers.com trip-report title encoding the same grade/length/date. wa_east_twin_needle_south_route correctly leaves `fa` null rather than crediting this East Twin Needle line with the well-documented Aug 17 1932 Degenhardt/Martin/Strandberg first ascent, which two independent sources (Wikipedia, a 1969 AAC report) place on West Twin Needle specifically, East Twin Needle's own FA coming later and separately — careful, not an error. wa_east_twin_needle_thread_of_ice FA (Steph Abegg and Wayne Wallace, June 27 2009) confirmed exactly by Abegg's own trip report and a CascadeClimbers.com thread title encoding the same date ("FA 6/27/2009"). Parent-area coordinates for all six peaks fall within plausible bounding boxes and match documented locations; elevation figures (8,876 / 7,891 / 6,562 / 7,662 / 8,508 / 7,868 ft) are each within normal map-vs-LiDAR/source variance of independently found figures (e.g. Inspiration Peak cited 7,880-7,940 ft and East Twin Needle 7,860-7,875 ft across sources) — same pattern as prior batches, not fixes.
+
+Network note: this run used WebSearch result snippets only; no direct page fetch was attempted.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_east_twin_needle_thread_of_ice`.
+
+## Batch 667 (2026-12-25) -- Eldorado Peak (5 routes), Elephant Butte, Elephant Head (2 routes)
+
+Checked: `wa_eldorado_peak_east_ridge`, `wa_eldorado_peak_eldorado_glacier_nw`, `wa_eldorado_peak_north_ridge`,
+`wa_eldorado_peak_northeast_face`, `wa_eldorado_peak_west_arete`, `wa_elephant_butte_standard_route`,
+`wa_elephant_head_lower_west_face`, `wa_elephant_head_variation_p1_west_face`.
+
+No DB fixes (0 SQL statements). 2 flagged for human review, not fixed:
+- **wa_eldorado_peak_east_ridge** `high_point_ft` (8,868) disagrees with the other four Eldorado/Main
+  Peak routes audited this batch (all 8,872), and independent sources themselves range 8,861-8,878 ft
+  with no clear authoritative figure -- flagged rather than guessed which value is right.
+- **wa_eldorado_peak_west_arete** FA date (Aug 24, 1969) is 5 days off the only dated source found
+  (Mountain Project: Aug 29, 1969, same two climbers) -- single source, flagged rather than overwritten.
+
+Clean, matched sources closely: `wa_eldorado_peak_north_ridge`, `wa_eldorado_peak_northeast_face`
+(FA party for the East Ridge route itself confirmed by Mountain Project), `wa_elephant_butte_standard_route`
+(elevation, Diablo trailhead, Sourdough/Stetattle Ridge approach all match Wikipedia/SummitPost/trip reports).
+
+`wa_elephant_head_lower_west_face` and `wa_elephant_head_variation_p1_west_face` are boilerplate rows
+(generic "verify access..." text, no route-specific detail). The peak itself and its general Dome
+Peak/Itswoot Ridge location check out against Listsofjohn and a SummitPost mention, but no source was
+found with pitch-level grade/length detail to confirm or refute the stored figures -- left as-is; this
+is an enrichment-depth gap, not an audit finding.
+
+Network note: `en.wikipedia.org` is outside this session's allowed hosts (WebFetch refused it);
+`mountainproject.com`/`summitpost.org` remain DNS-blocked as in prior batches. WebSearch snippets only.
+
+Next batch continues id-ascending from `wa_elephant_head_variation_p1_west_face`.
+
+## Batch 668 (2026-12-25) -- Energizer Bunny, Esmeralda Peaks, Fifth of July Mountain, Fire on the Mountain, Fish & Whistle, Flora Mountain, Flycatcher Buttress, Forbidden Peak (East Ledges)
+
+Checked: `wa_energizer_bunny`, `wa_esmeralda_peaks_scramble`, `wa_fifth_of_july_mountain_scramble`,
+`wa_fire_on_the_mountain`, `wa_fish_whistle`, `wa_flora_mountain_southwest_slope`, `wa_flycatcher_buttress`,
+`wa_forbidden_peak_east_ledges`.
+
+No DB fixes (0 SQL statements). 1 flagged for human review, not fixed:
+- **wa_fish_whistle** (Vesper Peak) stored FA (Darin Berdinka, Sept 11 2017) could not be confirmed.
+  Berdinka's documented Vesper north-face FAs found this run are Ragged Edge (2013, with Gene Pires)
+  and True Grit (2015), not Fish & Whistle, and no source ties him to this specific route.
+  `mountainproject.com`, which hosts a dedicated page for this route, is DNS-blocked from this
+  session, so the claim couldn't be checked directly either way.
+
+Clean, matched sources closely:
+- `wa_energizer_bunny` (Prusik Peak) -- FA/grade/length (5.10+ A0, ~450 ft/137 m) match Steph Abegg's
+  own AAC writeup and trip report; she herself marks the FA "FA(?)" (unconfirmed), the same
+  uncertainty the row carries.
+- `wa_esmeralda_peaks_scramble` -- elevation (6,765 ft) matches Wikipedia/SummitPost.
+- `wa_fifth_of_july_mountain_scramble` -- elevation (7,696 ft) and coordinates (48.048393, -120.741592)
+  match Wikipedia's figure and its DMS coordinates converted exactly.
+- `wa_fire_on_the_mountain` (Sloan Peak) -- FA (Herrington & Roberts, 2009) and pitch count (8)
+  confirmed by Steph Abegg/Cascade Climbers trip reports; the row's "5.10d" vs. sources' "5.10+" is
+  the same grade written two ways, not a conflict.
+- `wa_flora_mountain_southwest_slope` -- FA (Leuthold & Metzger, Sept 11 1940) confirmed exactly by
+  Wikipedia; elevation (8,323 ft) vs. sources' 8,320-8,325 ft is normal survey variance, not fixed.
+- `wa_flycatcher_buttress` (North Early Winters Spire) -- FA/FFA (Marts/McPherson/McPherson 1965,
+  Burdo 1990 onsight free solo) matches an OpenBeta-mirrored listing exactly; a single 2008 trip
+  report's 9-pitch/5.9 A0 count vs. the row's 10 pitches/5.10b is single-source, normal guidebook
+  variance between an aided and a free-graded line, not fixed.
+- `wa_forbidden_peak_east_ledges` -- elevation (8,815 ft) confirmed by Wikipedia/WTA/Mountain Project.
+
+Network note: WebSearch snippets only this run; `mountainproject.com` remains DNS-blocked (not tried
+via WebFetch directly this batch).
+
+Next batch continues id-ascending from `wa_forbidden_peak_east_ledges`.
+
+## Batch 669 (2026-12-26) -- Forbidden Peak (East Ridge Direct, North Ridge, Northeast Face, Northwest Face, West Ridge), Fortress Mountain (East Ridge, Northeast Face, Southwest Face)
+
+Checked: `wa_forbidden_peak_east_ridge`, `wa_forbidden_peak_north_ridge`, `wa_forbidden_peak_northeast_face`,
+`wa_forbidden_peak_northwest_face`, `wa_forbidden_peak_west_ridge`, `wa_fortress_mountain_east_ridge`,
+`wa_fortress_mountain_northeast_face`, `wa_fortress_mountain_southwest_face`.
+
+1 fix (0 factual-error SQL updates; 1 stale internal note corrected), 0 flagged, 7 clean:
+
+- **wa_forbidden_peak_east_ridge** -- its own `data_quality.gaps` claimed it was "very likely the
+  same route as wa_east_ridge_direct under a different record" and should be deduplicated. Checked
+  directly against the live catalog: no route id `wa_east_ridge_direct` exists anywhere. The only
+  other route named exactly "East Ridge Direct" is `co_east_ridge_direct`, on Mt. Bancroft,
+  Colorado -- an unrelated peak, not a duplicate. Corrected the stale claim in place so a future
+  route-identity pass doesn't go hunting a non-existent duplicate. SQL:
+  `audits/sql/2026-12-26-batch-669.sql`.
+
+Clean, matched sources closely:
+- `wa_forbidden_peak_north_ridge` -- FA (Beckey, Schwabland, Wilde, 1952) matches the one source
+  found naming it; single-source, not a conflict.
+- `wa_forbidden_peak_northeast_face` -- FA (Cooper/Ferguson, 1961) already confirmed in a prior
+  pass via the 1961 AAJ report; unchanged.
+- `wa_forbidden_peak_northwest_face` -- FA (Beckey & Cooper, July 15 1959), pitch count (7) and
+  length (366 m) all confirmed exactly against a Mountain Project listing (1200 ft/364 m/7
+  pitches/Grade III).
+- `wa_forbidden_peak_west_ridge` -- all three stored accident claims (Aug 2018 unroped fall/no
+  helmet near the upper bivy; 2013 rockfall death on descent; July 2017 crevasse fall off the end
+  of an unbacked rappel rope) independently confirmed against NPS news releases, AAC/AAJ accident
+  reports and The Mountaineers' safety-report archive -- details (cause, even the ~90-100 ft fall
+  distance) line up closely; not fixed.
+- `wa_fortress_mountain_east_ridge`, `_northeast_face`, `_southwest_face` -- shared
+  `high_point_ft` (8,679) matches Wikipedia/Peakbagger exactly (other sources range 8,671-8,780 ft,
+  normal survey/datum variance, not a conflict); route character (loose rock, early-season snow
+  crossing near the col, 4th-class summit scramble) matches several Cascade Climbers/Wenatchee
+  Outdoors trip reports. No FA stored for any of the three and none found to add.
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets only, which were enough to confirm or
+refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_fortress_mountain_southwest_face`.
+
+## Batch 670 (2026-12-26) -- Fortune Peak (2 routes), Four Brothers, Free Mojo, Frenzel Spitz, Full Tilt (Tempest Wall), Garfield Mountain (East Rib, Infinite Bliss)
+
+Checked: `wa_fortune_peak_east_slope`, `wa_fortune_peak_standard_route`, `wa_four_brothers_southwest_route`,
+`wa_free_mojo`, `wa_frenzel_spitz_south_route`, `wa_full_tilt_tempest_wall_free_version`,
+`wa_garfield_mountain_east_rib`, `wa_garfield_mountain_infinite_bliss`.
+
+0 fixes, 0 flagged, 8 clean:
+
+- **wa_fortune_peak_east_slope**, **wa_fortune_peak_standard_route** -- shared `high_point_ft`
+  (7,382) matches Wikipedia's figure for Fortune Peak exactly.
+- **wa_four_brothers_southwest_route** -- `high_point_ft` (6,485) matches Wikipedia/Komoot exactly
+  for the Four Brothers summit on Chikamin Ridge; a trip report's class-4-move note on the summit
+  block doesn't contradict the row's overall Class 2 grade or its "confusing summit cluster"
+  watch_out.
+- **wa_free_mojo** -- FA (Blake Herrington and Graham Zimmerman) and ~5.11 grade confirmed by
+  Herrington's own June 2013 blog post on the first free ascent of this direct start to Mojo Rising.
+- **wa_frenzel_spitz_south_route** -- FA (the full five-person party: Ed Cooper, Glen Denny, Joan
+  Firey, Joe Firey, George Whitmore) and exact date (September 10, 1961) confirmed word-for-word by
+  the AAC's 1962 AAJ article "First Ascents in the Southern Pickets."
+- **wa_full_tilt_tempest_wall_free_version** -- the nine-climber FA list matches Mountain Project's
+  listing for the route name and grade (Trad, III, 5 pitches, 364 m) exactly, name-for-name.
+- **wa_garfield_mountain_infinite_bliss** -- grade (5.10c), pitch count (23) and length (792 m /
+  2,600 ft) match Mountain Project and Steph Abegg's trip report closely; a single older/secondary
+  source (washingtonclimbers.org) gives 5.10b, normal single-source variance against two
+  independent sources agreeing on 5.10c -- not fixed.
+
+Not an audit finding: `wa_garfield_mountain_east_rib` is boilerplate/placeholder content (generic
+"verify current trail and road conditions" approach text, generic gear/watch_out fields) rather than
+route-specific research. A Mountain Project search snippet for a route called `Regular Route
+("East Rib")` could not be confirmed as the same Garfield Mountain, WA route -- no location given,
+and its 5.4/sport/400ft profile looks inconsistent with this row's 3-pitch serious alpine rib;
+mountainproject.com is DNS-blocked from this session for direct fetch. Nothing found contradicts or
+confirms the route-specific detail, so left as-is -- a content-depth gap for a future enrichment
+pass, same treatment as prior boilerplate rows (e.g. Elephant Head, batch 667).
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets plus blog/AAJ sources were enough to confirm
+or refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_garfield_mountain_infinite_bliss`.
+
+## Batch 671 (2026-12-26) -- Garfield Mountain (6 routes), Ghost Peak, Gilbert Peak (Conrad Glacier)
+
+Checked: `wa_garfield_mountain_leaning_spire_west_route`, `wa_garfield_mountain_north_route`,
+`wa_garfield_mountain_preiss_route`, `wa_garfield_mountain_south_route`,
+`wa_garfield_mountain_southeast_face`, `wa_garfield_mountain_southwest_ledges`,
+`wa_ghost_peak_south_route`, `wa_gilbert_peak_conrad_glacier`.
+
+0 fixes, 2 flagged, 6 clean:
+
+- **wa_garfield_mountain_leaning_spire_west_route** -- FLAGGED. Stored FA ("Fred Beckey, Lois
+  Graham & Walt Varney, November 9, 1941") is only partly corroborated: Mountain Project credits
+  the West Route to Beckey alone, with no date and no second/third climber. Varney's own documented
+  first ascents with Beckey are a June 1942 trip to Kangaroo Ridge (Washington Pass), not a
+  November 1941 climb at Garfield, and no source names a "Lois Graham" anywhere in Cascades
+  climbing history. SummitPost separately lists the Leaning Spire itself at 5,040+ ft (120 ft
+  prominence), ~130 ft under this row's own overview text ("a distinct 5,169 ft tower") --
+  single-source on its own, not fixed alone, but combined with the unconfirmed FA it tips this to a
+  human-review flag rather than a clean pass. Flagged via the route-identity procedure, not fixed
+  (no confirmed replacement value).
+- **wa_garfield_mountain_southeast_face** -- FLAGGED. This row (10 pitches, Grade V, 5.10, two-day
+  big-wall style, FA "Pete Doorish (solo) in September 1989") doesn't match the only sourced
+  Garfield "Southeast Face" route found: a Mountain Project-documented 1977 FA, 4 pitches, up an
+  obvious crack in the middle of the face to the ridge, then west to the summit. No source names
+  Doorish, 1989, or a 10-pitch/big-wall version of this face. Most of the row's other fields
+  (approach, gear, descent_text) are generic boilerplate, same pattern as other placeholder rows
+  this pass -- but the overview/FA text here is specific enough, and specific enough to conflict
+  with a real sourced route of the same name, to flag as a possible identity mismatch rather than
+  treat as an ordinary content-depth gap. Not fixed.
+- **wa_garfield_mountain_north_route** -- boilerplate/placeholder content throughout (generic
+  "verify current trail and road conditions" language); nothing found confirms or contradicts it --
+  a content-depth gap, same treatment as Garfield East Rib (batch 670), not an audit finding.
+- **wa_garfield_mountain_preiss_route** -- FA (Mike Preiss, solo, already stored as "exact date
+  within 7/20-22 1999 not settled") matches two independent sources exactly: Mountain Project gives
+  7/20/99, OpenBeta gives 7/21-22/1999. Pitch count (13) and length (518 m) are within normal
+  rounding of Mountain Project's 13 pitches / 515 m. Confirmed, not fixed.
+- **wa_garfield_mountain_south_route** -- FA party and month (Jim Crooks and Judson Nelson, August
+  1940) confirmed by SummitPost and a UW geology history page crediting Crooks's 1940 first
+  ascents; the stored exact day (August 27) is unconfirmed by any secondary source but not
+  contradicted either. The route's internal landmarks (Y Notch, #2 Gully, Key Ledge Traverse) are
+  self-consistent with the Leaning Spire route checked in this same batch, which references the
+  same features. Not fixed.
+- **wa_garfield_mountain_southwest_ledges** -- FA (Steve Martin & Leland Windham, September 2002, a
+  link-up of older lines) names the same two climbers independently confirmed as the FA party of
+  the adjacent Infinite Bliss route (AAC, March 2004 Rock and Ice report) on this same peak --
+  plausible and contextually consistent, though no source names "Southwest Ledges" directly as a
+  distinct route. Not flaggable (nothing contradicts it) and not fixable (nothing independently
+  confirms the name) -- a content-depth gap, not fixed.
+- **wa_ghost_peak_south_route** -- FA (Carla Firey, Joan Firey, David Knudson, Peter Renz, July 17,
+  1970) confirmed by independent sources: a Wikipedia-derived peak page naming the full party and
+  date, and the AAC's 1971 AAJ report on the "Carpetbaggers Traverse" naming three of the four and
+  describing Ghost as a first ascent made on that trip. The sourced "easiest route" is described as
+  the West Face, Class 4, consistent with this row's own beta describing a line up the south and
+  west sides (not a conflict). Not fixed.
+- **wa_gilbert_peak_conrad_glacier** -- summit elevation (8,184 ft) matches Wikipedia, SummitPost
+  and The Mountaineers exactly; older USFS/USGS-era sources give 8,201 ft, normal datum-era
+  variance, not a conflict. Confirmed, not fixed.
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets plus AAJ/blog sources were enough to confirm
+or refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_gilbert_peak_conrad_glacier`.
+
+---
+
+## 2026-12-26 — Pass 10, Batch 672
+
+Eight routes continuing id-ascending from `wa_gilbert_peak_conrad_glacier`: Gilbert Peak (Meade
+Glacier, West Route), Glacier Peak (Cool Glacier/Gerdine Ridge, Frostbite Ridge, Kennedy Glacier,
+Sitkum Glacier, South Tahoma Headwall, Tahoma Cleaver).
+
+5 clean, 3 flagged for human review (0 fixes -- nothing here was confirmed wrong against an
+authoritative source, only unconfirmed or internally inconsistent).
+
+Clean/confirmed (5): **wa_gilbert_peak_meade_glacier** and **wa_gilbert_peak_west_route** --
+shared summit elevation (8,184 ft) matches Wikipedia/WTA/Mountaineers (older USFS maps' 8,201 ft
+is the same normal datum-era variance noted for this peak in batch 671); Meade Glacier's dist_km
+(16.09 km / ~10 mi) doubles cleanly to match its own hazards text ("~20 miles round trip") under
+the one-way-distance convention, not a conflict. **wa_glacier_peak_cool_glacier_gerdine** and
+**wa_glacier_peak_sitkum_glacier** -- both give the Glacier Peak FA as the 1897 USGS survey party
+(Gerdine, Strom, Dubor, Bard); a historical first-ascents-of-Washington's-volcanoes source
+independently names the same four climbers in June 1897 (Wikipedia's "1898" is the outlier here,
+not the stored value). Glacier Peak's summit elevation (10,541 ft) matches USGS exactly.
+**wa_glacier_peak_kennedy_glacier** -- general route description, approach via White Chuck/North
+Fork Sauk, and the FR-23 closure note are consistent with current trip-report and Forest Service
+material; nothing found to confirm or refute at the pitch/measurement level, a content-depth gap
+rather than an error.
+
+Flagged for human review (3): **wa_glacier_peak_south_tahoma_headwall** and
+**wa_glacier_peak_tahoma_cleaver** -- both rows' `area_id` is `wa_mount_rainier`, but their `id`
+is prefixed `wa_glacier_peak_...`, an id/area mismatch (these are real Mount Rainier routes,
+correctly placed in the area hierarchy, just misnamed as IDs) -- flagged via the route-identity
+procedure rather than fixed here, since repointing a primary key is outside this audit's
+column-value-fix scope. Separately, **wa_glacier_peak_south_tahoma_headwall**'s stored FA ("Steve
+Marts and Fred Beckey, July 12, 1963") could not be confirmed by any source found this run; one
+source places Beckey and Marts together in 1963 on the Complete North Ridge of Mount Stuart
+instead, not this route -- not treated as a contradiction (both could be true in the same year)
+but unconfirmed, flagged for human verification. **wa_glacier_peak_frostbite_ridge**'s `dist_km`
+(51.5 km / ~32 mi) runs noticeably short of both its own `watch_out` text ("Total mileage 40+
+miles") and an independent Alpine Institute trip page (~45 mi round trip); given this project's
+own caveat that `dist_km` holds two conventions at once and a through-route's "one-way" distance
+doesn't double the way an out-and-back's does, this wasn't confident enough to fix, just flagged.
+Also noted but not flagged on its own: `wa_glacier_peak_frostbite_ridge` and
+`wa_glacier_peak_kennedy_glacier` share an identical `length_m` (1311) despite being different
+lines (AI2 ridge/ice vs Class 3 glacier) -- no source gives a precise meterage for either to
+confirm or refute, so left as a flagged oddity rather than a finding.
+
+Network note: `mountainproject.com` and `summitpost.org` continue to resist direct fetch from this
+session; WebSearch snippets (including AAC/AAJ obituaries and historical blogs) covered every
+claim checked this batch.
+
+Next batch continues id-ascending from `wa_glacier_peak_tahoma_cleaver`.
+
+## 2026-12-26 — Pass 10, Batch 673
+
+Eight routes continuing id-ascending from `wa_glacier_peak_tahoma_cleaver`: Goat Mountain (Eastern
+Route, South Ridge/Standard Scramble, Southeast Face, Southeast Route, Southwest Route), Golden
+Horn (East Face, North Face, Northeast Arête).
+
+6 clean, 2 flagged for human review, 0 fixes.
+
+Clean/confirmed (6): **wa_goat_mountain_eastern_route**, **wa_goat_mountain_southeast_route** and
+**wa_goat_mountain_southwest_route** are boilerplate/placeholder content (identical generic
+overview/approach/descent text, no grade/length/pitch recorded) — a content-depth gap like
+Garfield Mountain North Route (batch 671), not an error to flag or fix. **wa_golden_horn_east_face**
+— FA (Joe Sambataro and Jason Schilling, June 27, 2015, route "F*ck the Pain Away"), grade
+(5.10+ R), pitch count (11) and length (~1,000 ft / 305 m) are confirmed word-for-word by
+Alpinist's news item and the first-ascent party's own Cascade Climbers trip report.
+**wa_golden_horn_north_face** — FA (Fred Beckey and Roe "Duke" Watson, 1958) matches independent
+sources (a 1959 AAJ report, a forum quote of Beckey's guidebook, Alpinist) on both climbers and
+year; the row stores no exact date, so nothing finer to check. **wa_golden_horn_northeast_arete**
+— FA (Gordy Skoog and Jim Walseth, August 8, 1979), grade (5.8) and pitch count (5) are confirmed
+exactly by Alpinist, with Walseth himself confirming the same climb on a Cascade Climbers forum
+thread.
+
+Flagged for human review (2): **wa_goat_mountain_southeast_face** uses the same boilerplate
+template as the other three Goat Mountain routes above, but carries one specific, confidently
+dated claim embedded in it — an FA credited to "Pete Doorish and Ross Guffey, September 1985" —
+that no source found (AAJ, SummitPost/Mountain Project snippets, general search) corroborates;
+a specific claim sitting inside otherwise-admitted-unverified boilerplate is itself a red flag,
+so flagged rather than trusted or rewritten. **wa_goat_mountain_south_ridge**'s FA (Frank Calkins
+and George Otis Smith, 1904) is named by exactly one source (Wikipedia), with no second
+independent corroboration — noted, not fixed. Its stored `high_point_ft` (6,891) matches
+SummitPost's overall summit figure exactly, but conflicts with a separate source's East/West
+breakdown of this double-summited peak (West 6,725 ft / East 6,860 ft) and with Wikipedia's
+NAVD88 figure for the massif (6,844 ft) — a real, non-trivial spread (47–84 ft, not normal
+datum-era variance), and sources disagree on which number names which summit, so flagged for
+human verification rather than fixed.
+
+Network note: as in prior batches, `mountainproject.com` and `summitpost.org` resisted direct
+WebFetch from this session (DNS resolution failures against the session's network allowlist, not
+a site-side block) — this time `en.wikipedia.org` did too; WebSearch snippets covered every claim
+checked this batch.
+
+Next batch continues id-ascending from `wa_golden_horn_northeast_arete`.
+
+## 2026-12-26 — Pass 10, Batch 674
+
+Eight routes continuing id-ascending from `wa_golden_horn_northeast_arete`: Golden Horn (Southwest
+Route), Mount Goode (Megalodon Ridge, Northeast Face, Southwest Couloir), Mount Stuart (Gorillas
+Direct), Granite Mountain (Beargrass Rib, Winter Route First South Rib), Gray Wolf Ridge
+(Southeast Slopes / Standard Scramble).
+
+5 clean, 1 flagged for human review, 2 content-depth gaps, 0 fixes.
+
+Clean/confirmed (5): **wa_golden_horn_southwest_route** — FA (Fred Beckey, Keith Rankin, and
+Charles Welsh, September 18, 1946) and Golden Horn's 8,366 ft elevation are confirmed by
+Wikipedia and corroborated in timing by an AAC 1948 Cascades first-ascents report naming a
+September 1946 Washington Pass camp by the same party. **wa_goode_mountain_megalodon_ridge** —
+FA (Blake Herrington and Sol Wertkin, September 6, 2007) confirmed by Alpinist and an AAC 2008
+report written by Herrington himself; Mount Goode's 9,220 ft elevation matches Wikipedia and
+Mountain Project exactly. **wa_goode_mountain_southwest_couloir** — FA (Wolf Bauer, Philip
+Dickert, Joe Halwax, Jack Hossack, and George MacGowan, July 5, 1936) confirmed by Wikipedia and
+an AAC obituary crediting Bauer with the 1936 Goode first ascent alongside his 1935 Ptarmigan
+Ridge traverse. **wa_gorillas_direct** — FA (Sol Wertkin, Jens Holsten, and Mark Westman, 2011)
+matches Mountain Project and OpenBeta against a single first-person blog giving 2010; the stored
+value already matches the majority/most-cited sources, so not flagged. Its 8 pitches / 273 m /
+900 ft and Mount Stuart's 9,415 ft summit elevation are confirmed exactly by Mountain Project and
+Wikipedia. **wa_gray_wolf_ridge_se_slopes** — `high_point_ft` (7,218) matches Wikipedia's NGVD29
+figure exactly (LiDAR-based lists run a few feet higher, normal datum variance), and its FA
+(Leigh B. Lint, 1928) is corroborated by a Wikipedia mirror naming him explicitly for the summit.
+
+Content-depth gap, not flaggable (2): **wa_granite_mountain_beargrass_rib** and
+**wa_granite_mountain_winter_route_first_south_rib** are boilerplate/placeholder content
+(identical generic "confirm the individual line, current conditions, and descent before
+climbing" template, no specific grade/length/FA detail beyond a bare label) — the same gap as
+Garfield Mountain North Route (batch 671) and the Goat Mountain boilerplate trio (batch 673).
+
+Flagged for human review (1): **wa_goode_mountain_northeast_face**'s stored FA (Fred Beckey and
+John Parrott, 1954) could not be corroborated by any source found: Parrott does appear in an AAC
+report of a Goode ascent (via the northwest notch/north summit, with Fix, Henry, and Claunch) but
+with no date surfacing and not described as the northeast face, and Beckey's documented 1954
+season was in Alaska, not the Cascades. "Northeast Face" as a named line is itself ambiguous in
+the literature, overlapping with a 1978 Mendenhall–Ferrens variation on the lower Northeast
+Buttress — flagged rather than trusted or fixed.
+
+Network note: `mountainproject.com`, `summitpost.org`, and `en.wikipedia.org` resisted direct
+WebFetch from this session (DNS resolution failures against the session's network allowlist, not
+a site-side block), same signature as prior batches; WebSearch snippets covered every claim
+checked this batch.
+
+Next batch continues id-ascending from `wa_gray_wolf_ridge_se_slopes`.
+
+## Batch 675 (2026-12-26) -- Gunnshy Peak, Gunsight/Middle Peak (2 routes), Guye Peak (4 routes), Hadley Peak
+
+Checked: `wa_gunnshy_peak_standard_route`, `wa_gunrunner`, `wa_gunsight_peak_standard`,
+`wa_guye_peak_improbable_traverse`, `wa_guye_peak_r1`, `wa_guye_peak_r2`,
+`wa_guye_peak_southeast_gully`, `wa_hadley_peak_cougar_divide`.
+
+1 fix, 1 flagged, 6 clean:
+
+- **wa_guye_peak_improbable_traverse** -- FIXED. Stored `length_m` (366 m / ~1,200 ft) matched no
+  source found. Mountain Project's route page (800 ft / 242 m, 6 pitches, Grade III) and an
+  independent 2012 trip-report blog (~900 ft) both put the route at roughly 800-900 ft, not
+  ~1,200 ft. Updated to 242 m (Mountain Project's figure); see `audits/sql/2026-12-26-batch-675.sql`.
+- **wa_guye_peak_southeast_gully** -- FLAGGED. FA is credited on Mountain Project to Julien Bacon
+  and Lukas Speckhardt (a 2021 self-submitted listing with no date), but a 1973 AAJ accident report
+  describes an earlier, unrelated party climbing "a small gully on the southeast side" of Guye
+  Peak -- real doubt over whether the stored FA is actually first, flagged for human verification
+  rather than trusted.
+- **wa_gunnshy_peak_standard_route** -- confirmed. 6,218 ft (Peak 6218) and the Class 3 Barclay
+  Lake approach match SummitPost/WTA exactly. Not fixed.
+- **wa_gunrunner** -- confirmed. FA (Blake Herrington & Dan Hilden, July 9, 2007) matches
+  Herrington's own first-person AAJ account, which dates the Chickamin Glacier crossing itself to
+  July 9 (the account was published in the AAJ's 2008 annual, which is likely why Mountain
+  Project's bare "FA: 2007" first looked like it might conflict -- it doesn't). 8,200 ft summit
+  elevation and wa_gunsight_peak_standard's 8,198 ft both match Wikipedia's figure for the range's
+  main Gunsight summit (8,184 ft LiDAR is ordinary datum variance). Not fixed.
+- **wa_guye_peak_r1** (West Face) and **wa_guye_peak_r2** (North Route) -- confirmed. Guye Peak's
+  5,168-5,173 ft summit and the Alpine Lakes Wilderness permit (Wikipedia places Guye Peak inside
+  that wilderness) check out on both. wa_guye_peak_r2's FA (Hazlehurst, Abel, Dubuar, Hard, Oct 6
+  1912) could not be independently corroborated, but nothing contradicts it either -- noted, not
+  fixed, a single-source gap like Goat Mountain South Ridge's FA (batch 673).
+- **wa_hadley_peak_cougar_divide** -- confirmed. 7,515 ft matches The Mountaineers exactly (other
+  sources spread 7,415-7,516 ft, normal variance); Mount Baker Wilderness permit is correct for
+  Hadley Peak. Not fixed.
+
+Content-depth/currency gap, not flaggable (1): FS Road 33's Nov 1-Jul 7 wildlife gate dates and
+wa_gunrunner's Suiattle River Road (FR-26) milepost-12 closure date could not be confirmed or
+refuted from current Forest Service alert pages found -- both are already hedged in the stored
+text as check-before-you-go, so left as-is.
+
+Next batch continues id-ascending from `wa_hadley_peak_cougar_divide`.
+
+## Batch 676 (2026-12-26) -- Hadley Peak, Hagan Mountain (2 routes), Half Moon (2 routes), Helmet Butte, Hibox Mountain, Himmelhorn (3 routes)
+
+Checked: `wa_hadley_peak_skyline_divide`, `wa_hagan_mountain_north_slopes_blum_lakes`,
+`wa_hagan_mountain_south`, `wa_half_moon_southwest_slopes`, `wa_half_moon_uncle_wehrly_s_toupee`,
+`wa_helmet_butte_standard_route`, `wa_hibox_mountain_south_face`, `wa_himmelhorn_southeast_route`,
+`wa_himmelhorn_stonehenge`, `wa_himmelhorn_wild_hair_crack`.
+
+1 fix, 1 flagged, 7 clean:
+
+- **wa_half_moon_uncle_wehrly_s_toupee** -- FIXED. Stored `fa` named "Chris Mutzel, Jimmy Voorhis,
+  2017" but no source found mentions a Voorhis on this route. The AAC's own 2018 report (written
+  by Mutzel) and independent coverage both name the second climber as Eric Wehrly -- who the route
+  is literally named after ("Uncle Wehrly's Toupee," a joke about Wehrly's hair at 50). Pitch count
+  (5) and grade (III 5.10-) both already matched. Corrected `fa`; see
+  `audits/sql/2026-12-26-batch-676.sql`.
+- **wa_half_moon_southwest_slopes** -- FLAGGED, but as an identity oddity rather than a wrong fact:
+  the id's "southwest_slopes" slug doesn't match the stored `name` ("North Ridge"), and a real
+  Half Moon North Ridge route does exist (SummitPost has a dedicated page for it, approached from
+  the notch north of the peak, matching the stored approach text) -- so the *name* and route
+  details look correct, it's the *id* that doesn't match what the row now describes. Per
+  `docs/codebase/route-identity.md`, ids are stable identifiers and not to be renamed casually, so
+  left as-is for a human to decide whether the id should be corrected. The peak's 1942 Beckey-party
+  FA year is independently confirmed, but no source found ties that specific 1942 ascent to the
+  North Ridge line by name (vs. nearby Half Moon routes like Butter Face, Lunar Rubble or West
+  Face) -- not contradicted, just unconfirmed at that level of detail.
+- **wa_hadley_peak_skyline_divide** -- confirmed. High point (7,515 ft) matches the same Hadley
+  Peak figure already confirmed in batch 675. FS Road 37's closure at milepost 3.1 (2021 flood
+  washout, no repair date) is confirmed by the Forest Service's own Skyline Divide trailhead page;
+  the stored detail that the road is gated right at its start (mile 0.03) rather than drivable up
+  to the washout itself could not be independently confirmed, but nothing contradicts it. Not
+  fixed.
+- **wa_hagan_mountain_north_slopes_blum_lakes** and **wa_hagan_mountain_south** -- confirmed.
+  Hagan Mountain's 7,080 ft elevation matches Wikipedia/USGS GNIS exactly on both routes (a
+  Mountaineers.org page giving 7,680 ft looks like a mix-up with neighboring Mount Blum, not a
+  contradiction of the stored value). Not fixed.
+- **wa_helmet_butte_standard_route** -- confirmed. Stored 7,400 ft is the most commonly cited
+  figure across sources that otherwise spread 7,276-7,420 ft (ordinary variance). Not fixed.
+- **wa_himmelhorn_southeast_route** -- confirmed. FA (Ed Cooper, Glen Denny, Joan Firey, Joe
+  Firey, George Whitmore, September 8, 1961) and 7,880 ft elevation both match independent sources
+  exactly. Not fixed.
+- **wa_himmelhorn_stonehenge** -- confirmed exactly. FA (Jason Schilling, Tim Halder, July 6,
+  2015), 8 pitches, 5.10- all match the AAC report and a Cascade Climbers trip report from the FA
+  party itself. Not fixed.
+- **wa_himmelhorn_wild_hair_crack** -- confirmed. FA (Silas Wild, Russ Kroeker, John Roper, 1981)
+  matches an Alpinist account naming the same three climbers and year. Not fixed.
+
+Content-depth gap, not flaggable (1): **wa_hibox_mountain_south_face** is boilerplate/placeholder
+content (generic "verify established access" approach/descent text, no specific detail beyond a
+bare grade/length/pitch label) -- same category as the Garfield Mountain North Route and Granite
+Mountain boilerplate rows from batches 671-674.
+
+Next batch continues id-ascending from `wa_himmelhorn_wild_hair_crack`.
+
+## Batch 677 (2026-12-26) — Honeymoon Route, Hoodoo Peak (2 routes), Horseshoe Peak, Hourglass Gully, House Buttress
+
+Checked: `wa_honeymoon_route`, `wa_hoodoo_peak_sawtooth_raven_ridge_traverse`,
+`wa_hoodoo_peak_sawtooth_scramble`, `wa_horseshoe_peak_scramble`, `wa_hourglass_gully_winter`,
+`wa_house_buttress`.
+
+0 fixed, 0 flagged, 6 clean (2 with an unconfirmed-but-not-contradicted detail, noted below):
+
+- **wa_honeymoon_route** (Mount Deception) — confirmed. Approach figures (Upper Dungeness
+  Trailhead ~2,500 ft, ~7 mi/2,500 ft gain to Royal Lake, Upper Royal Basin ~5,600 ft) and the
+  pillow-basalt rockfall hazard match independent trip-report descriptions of the Royal Basin
+  approach. The stored `fa` ("1965 Arnie & Diane Bloomer") could not be confirmed or contradicted
+  by any source found — left as unverified, not fixed.
+- **wa_hoodoo_peak_sawtooth_raven_ridge_traverse** and **wa_hoodoo_peak_sawtooth_scramble** —
+  confirmed. Hoodoo Peak's 8,475 ft summit (stored in the traverse route's waypoints) matches
+  Wikipedia exactly; both routes' Libby Creek Trail #415 approach via the Lake Chelan-Sawtooth
+  Wilderness matches the Forest Service's own wilderness page. Not fixed.
+- **wa_horseshoe_peak_scramble** — confirmed. Stored summit elevation (8,481 ft, in waypoints)
+  matches TopoZone exactly and is within ListsOfJohn's LiDAR figure (8,491 ft); Cascade Pass
+  trailhead/pass elevations (3,660 ft trailhead, 5,400 ft pass) are consistent with Wikipedia's
+  Cascade Pass figure (5,392 ft). Not fixed.
+- **wa_hourglass_gully_winter** (Mount Index, Main Peak) — confirmed. Stored summit elevation
+  (~5,991 ft, in the approach text) matches Wikipedia exactly. The stored `fa` ("Jim Pritchard,
+  Stan Jensen & Cecil Bailey, 1963") could not be confirmed or contradicted — a Cascade Climbers
+  forum post mentions an unrelated 1963 winter ascent on the mountain but names no climbers and
+  doesn't tie it to this gully. Left as unverified, not fixed.
+- **wa_house_buttress** (Poster Peak) — confirmed. Stored grade (5.9) and `fa` ("Steve House, free
+  solo, ~45 minutes, summer 2003") both match the American Alpine Institute's own route-profile
+  body text and a separate AAI blog listing that gives the grade as "III 5.9" — the AAI page's own
+  *title* ("5.7 III") is an inconsistency on AAI's part, already surfaced and left unchanged in
+  this repo's PR #3245 ("House Buttress is 5.9 in the row and 5.7 in the AAI profile"); re-checked
+  independently this run, same conclusion. Row is correct, not fixed.
+
+No confirmed errors this batch. Two facts (the Honeymoon Route and Hourglass Gully first-ascent
+attributions) are unconfirmed but not contradicted, so left as-is per the audit's
+do-not-guess rule.
+
+Next batch continues id-ascending from `wa_house_buttress`, starting with the 5-route Hozomeen
+Mountain cluster.
+
+## Batch 678 (2026-12-26) — Hozomeen Mountain (5 routes), Huckleberry Mountain East Ridge, North Route, North Spur
+
+- **wa_hozomeen_mountain_south_peak_north_ridge**, **wa_hozomeen_mountain_south_peak_southeast_buttress**,
+  **wa_hozomeen_mountain_southwest_buttress**, **wa_hozomeen_mountain_west_face** — confirmed. The two
+  shared summit elevations (South Peak 8,003 ft, used by three routes; North Peak 8,071 ft, used by two)
+  both match Wikipedia exactly, including Wikipedia's own map-vs-LiDAR split for the South Peak.
+  `wa_hozomeen_mountain_south_peak_southeast_buttress`'s `fa` (Dave Adams, Don Goodman, Ken Johnson, John
+  Petroske, June 25-26 1988) and its approach's 6,200 ft saddle/six-hour-bivy figure match Kenneth Johnson's
+  own AAJ 1989 report almost word for word. `wa_hozomeen_mountain_west_face`'s `fa` (Rolf Larson and Eric
+  Wehrly, August 31-September 1 2013) and its "Zorro Face" name match an AAC note and contemporary Cascade
+  Climbers/Skisickness trip reports exactly. `wa_hozomeen_mountain_southwest_buttress`'s `fa` (Dick Culbert
+  and Alice Purdey, August 1968) is corroborated by a 2008 Cascade Climbers report citing Culbert's own 1969
+  Canadian Alpine Journal article — not independently read from the CAJ text itself, but not contradicted.
+  All four not fixed. Also re-verified independently this run: North Cascades NP's backcountry permit fee
+  structure stored on all three Hozomeen routes' `access.fees` ($10/person + $6 non-refundable reservation
+  fee) matches the park's current fee structure.
+- **wa_hozomeen_mountain_south_peak_southwest_route** — flagged. Stored `fa` names a six-person 1947
+  party (Fred Beckey, Melvin Marcus, Jerry O'Neil, Ken Prestrud, Herb Staley, Charles Welsh), but Beckey's
+  own AAJ 1948 account ("Hozomeen at Last") names a different six for the expedition (Beckey, Welsh, Staley,
+  C. Molenaar, Duke Watson, Jack Schwabland), with a separate passage describing Staley, Mel Marcus and
+  Beckey pushing the summit buttress. The stored party overlaps partially but Molenaar/Watson/Schwabland
+  are missing and O'Neil/Prestrud don't appear in what this run could read — may be a full-expedition-vs.
+  summit-push distinction rather than a real error, but only a partial excerpt was available. Flagged for a
+  human with full access to the AAJ article or Beckey's own guidebook, not guessed at. The date (May 30,
+  1947, Memorial Day weekend that year) is confirmed correct.
+- **wa_huckleberry_mountain_east_ridge** — flagged. Stored summit elevation (6,320 ft) sits in a genuine
+  3-way source conflict: SummitPost gives 6,230 ft, a listsofjohn.com-derived figure gives 6,340 ft, and
+  only a Wikipedia mirror supports something near the stored figure. Not resolved, not fixed. Its `fa`
+  (Charles Hazlehurst and Thomas Acheson, May 1915) is confirmed by multiple sources, and the row's own
+  hedge ("original line to the summit," not "East Ridge") is already appropriately cautious since no source
+  ties the 1915 ascent to today's named line specifically — no fix needed there. Access/permit text
+  (Northwest Forest Pass, free self-issued Alpine Lakes Wilderness permit, Snoqualmie Ranger District) is
+  correct.
+- **wa_huckleberry_mountain_north_route**, **wa_huckleberry_mountain_north_spur** — boilerplate/placeholder
+  content (identical generic template text, no grade/fa/length recorded) — not flaggable, not fixable, same
+  content-depth gap seen in recent batches.
+
+No confirmed errors this batch. Two facts (the Hozomeen Southwest Route first-ascent party and the
+Huckleberry Mountain elevation) are genuinely conflicting across sources, so left as-is per the audit's
+do-not-guess rule.
+
+Next batch continues id-ascending from `wa_huckleberry_mountain_north_spur`, starting with Huckleberry's
+remaining 3 routes (South Face, Southwest Slope, West Route) before Hurry Up Peak, Icy Peak and Indian
+Head/Indian Mountain.
