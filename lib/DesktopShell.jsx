@@ -23,7 +23,8 @@ import NotifWhen from "../src/components/NotifWhen.tsx";
    The top bar's two search boxes, the right rail's widgets and the site footer. */
 
 const SECTION = { fontSize: 11, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.label };
-const CARD = { background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "16px 16px 12px" };
+/* An open section, not a box (owner, 2026-12-25): a label, its rows and a thin rule, like the lists on the page beside it. */
+const CARD = { borderBottom: "1px solid " + C.borderLight, padding: "4px 0 16px" };
 const ROW = { width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "8px 12px", border: "none", borderRadius: 12, background: "transparent", color: C.text, cursor: "pointer", textAlign: "left" };
 
 /* The browser tab names the page ("Coleman-Deming – ClimbMatch"), as a website's tabs do. */
