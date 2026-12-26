@@ -203,8 +203,8 @@ try {
   await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
   // ---- THIRD PASS (2026-12-26): the pop-ups the second pass could not open. Their boxes were read from the source
   // (list-boxes-in-source.mjs); these steps photograph the ones sample data can reach.
-  // Tried and NOT reached on the 2026-12-26 run: the Create crew sheet, a shared list (?list=), the full tracks page (needs more
-  // rows than the Plan tab shows), Your places (needs two places) and the wall order sheet. Trip recap and Your side need a real crew.
+  // NOT reached: the wall order sheet (its button did not draw on the sample wall) and the full tracks page (needs more rows
+  // than the Plan tab shows; it draws the same rows). A shared list needs an all-hex id in ?list=.
   const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
   await pop("past-crews", mineCrews, /^Past crews/);
   await pop("all-crews", mineCrews, /All crews/);
@@ -212,7 +212,6 @@ try {
   await pop("shared-list", async () => { await go("?list=" + id("a9")); await until(/Climbing list/, 15000); });
   await pop("your-places", findTab, /^Change$|^Pick places$/);
   await pop("create-crew", findTab, /^Start a crew/);
-  await pop("wall-order", areaPg, /^Routes/, /Add the wall order|Suggest a different order/);
   await pop("trip-recap", mineCrews, /^Past crews/, /How did it go/);
   await pop("trip-reply", async () => { await go(""); await until(/Notifications/); await page.getByRole("button", { name: /Notifications/ }).first().click(); await page.waitForTimeout(1500); }, /Tell your side/);
   await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
