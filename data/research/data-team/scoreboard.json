@@ -1,13 +1,14 @@
 {
  "batches": [
-  "dt-2026-12-26-fill-001"
+  "dt-2026-12-26-fill-001",
+  "dt-2026-12-26-fill-002"
  ],
  "cells": {
   "mountainproject|elevation_ft|crag": {
-   "cited": 2,
-   "found": 2,
+   "cited": 4,
+   "found": 4,
    "unread": 0,
-   "confirmed": 2,
+   "confirmed": 4,
    "turned_down": 0
   },
   "sloperclimbing.com|approach_min|crag": {
@@ -39,45 +40,45 @@
    "turned_down": 0
   },
   "mountainproject|bolts|crag": {
-   "cited": 13,
-   "found": 13,
+   "cited": 26,
+   "found": 25,
    "unread": 0,
-   "confirmed": 11,
+   "confirmed": 23,
    "turned_down": 2
   },
   "mountainproject|anchor|crag": {
-   "cited": 13,
-   "found": 13,
+   "cited": 23,
+   "found": 23,
    "unread": 0,
-   "confirmed": 13,
+   "confirmed": 23,
    "turned_down": 0
   },
   "mountainproject|rope_length_m|crag": {
-   "cited": 14,
-   "found": 14,
+   "cited": 16,
+   "found": 16,
    "unread": 0,
-   "confirmed": 10,
+   "confirmed": 12,
    "turned_down": 4
   },
   "mountainproject|location|crag": {
-   "cited": 18,
-   "found": 18,
+   "cited": 29,
+   "found": 29,
    "unread": 0,
-   "confirmed": 18,
+   "confirmed": 29,
    "turned_down": 0
   },
   "mountainproject|overview|crag": {
-   "cited": 18,
-   "found": 18,
+   "cited": 39,
+   "found": 37,
    "unread": 0,
-   "confirmed": 18,
+   "confirmed": 37,
    "turned_down": 0
   },
   "mountainproject|beta|crag": {
-   "cited": 18,
-   "found": 18,
+   "cited": 44,
+   "found": 43,
    "unread": 0,
-   "confirmed": 17,
+   "confirmed": 42,
    "turned_down": 1
   },
   "summitpost|bolts|crag": {
@@ -130,35 +131,35 @@
    "turned_down": 0
   },
   "mountainproject|crux|crag": {
-   "cited": 14,
-   "found": 14,
+   "cited": 28,
+   "found": 27,
    "unread": 0,
-   "confirmed": 13,
+   "confirmed": 26,
    "turned_down": 1
   },
   "mountainproject|detailed_rack|crag": {
-   "cited": 12,
-   "found": 12,
+   "cited": 18,
+   "found": 16,
    "unread": 0,
-   "confirmed": 12,
-   "turned_down": 0
+   "confirmed": 15,
+   "turned_down": 1
   },
   "mountainproject|descent_text|crag": {
-   "cited": 7,
-   "found": 7,
+   "cited": 10,
+   "found": 10,
    "unread": 0,
-   "confirmed": 3,
-   "turned_down": 4
+   "confirmed": 5,
+   "turned_down": 5
   },
   "mountainproject|rappels|crag": {
-   "cited": 4,
-   "found": 4,
+   "cited": 6,
+   "found": 5,
    "unread": 0,
    "confirmed": 2,
-   "turned_down": 2
+   "turned_down": 3
   },
   "mountainproject|rappel_detail|crag": {
-   "cited": 4,
+   "cited": 5,
    "found": 4,
    "unread": 0,
    "confirmed": 2,
@@ -172,11 +173,11 @@
    "turned_down": 3
   },
   "mountainproject|hazards|crag": {
-   "cited": 8,
-   "found": 8,
+   "cited": 19,
+   "found": 14,
    "unread": 0,
-   "confirmed": 4,
-   "turned_down": 4
+   "confirmed": 8,
+   "turned_down": 6
   },
   "sloperclimbing.com|sun|crag": {
    "cited": 2,
@@ -186,10 +187,10 @@
    "turned_down": 0
   },
   "mountainproject|pitch_detail|crag": {
-   "cited": 4,
-   "found": 4,
+   "cited": 7,
+   "found": 7,
    "unread": 0,
-   "confirmed": 4,
+   "confirmed": 7,
    "turned_down": 0
   },
   "mountainproject|ffa|crag": {
@@ -263,10 +264,10 @@
    "turned_down": 0
   },
   "mountainproject|approach|crag": {
-   "cited": 1,
-   "found": 1,
+   "cited": 4,
+   "found": 4,
    "unread": 0,
-   "confirmed": 1,
+   "confirmed": 4,
    "turned_down": 0
   },
   "sloperclimbing.com|parking_note|crag": {
@@ -277,10 +278,10 @@
    "turned_down": 0
   },
   "mountainproject|parking_note|crag": {
-   "cited": 2,
-   "found": 2,
+   "cited": 5,
+   "found": 5,
    "unread": 0,
-   "confirmed": 2,
+   "confirmed": 5,
    "turned_down": 0
   },
   "rockclimberstrainingmanual.com|crux|crag": {
@@ -326,7 +327,7 @@
    "turned_down": 0
   },
   "mountainproject|pro_tips|crag": {
-   "cited": 2,
+   "cited": 3,
    "found": 2,
    "unread": 0,
    "confirmed": 2,
@@ -403,10 +404,10 @@
    "turned_down": 0
   },
   "mountainproject|sun|crag": {
-   "cited": 1,
-   "found": 1,
+   "cited": 2,
+   "found": 2,
    "unread": 0,
-   "confirmed": 1,
+   "confirmed": 2,
    "turned_down": 0
   },
   "climbing|crux|crag": {
@@ -443,265 +444,323 @@
    "unread": 0,
    "confirmed": 50,
    "turned_down": 20
+  },
+  "mountainproject|rock|crag": {
+   "cited": 10,
+   "found": 10,
+   "unread": 0,
+   "confirmed": 10,
+   "turned_down": 0
+  },
+  "spearheadadventure.com|rock|crag": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 0
+  },
+  "sendage.com|rock|crag": {
+   "cited": 20,
+   "found": 20,
+   "unread": 0,
+   "confirmed": 20,
+   "turned_down": 0
+  },
+  "spearheadadventure.com|season_months|crag": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 0
+  },
+  "mountainproject|season_months|crag": {
+   "cited": 2,
+   "found": 2,
+   "unread": 0,
+   "confirmed": 2,
+   "turned_down": 0
+  },
+  "bishopvisitor.com|season_months|crag": {
+   "cited": 1,
+   "found": 0,
+   "unread": 1,
+   "confirmed": 0,
+   "turned_down": 0
+  },
+  "bishopvisitor.com|rock|crag": {
+   "cited": 10,
+   "found": 0,
+   "unread": 10,
+   "confirmed": 0,
+   "turned_down": 0
+  },
+  "ladwpnews.com|access|crag": {
+   "cited": 80,
+   "found": 80,
+   "unread": 0,
+   "confirmed": 60,
+   "turned_down": 20
   }
  },
  "fields": {
   "bolts|crag": {
-   "wanted": 16,
-   "facts": 13,
-   "usable": 11,
-   "published": 10,
-   "dry": 4,
+   "wanted": 36,
+   "facts": 26,
+   "usable": 23,
+   "published": 22,
+   "dry": 11,
    "blank": 0,
-   "sampled": 1
+   "sampled": 2
   },
   "prot_rating|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 0,
    "usable": 0,
    "published": 0,
-   "dry": 20,
+   "dry": 40,
    "blank": 0
   },
   "ffa|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 11,
    "usable": 11,
    "published": 3,
-   "dry": 9,
+   "dry": 29,
    "blank": 0
   },
   "location|crag": {
-   "wanted": 18,
-   "facts": 18,
-   "usable": 17,
-   "published": 16,
-   "dry": 1,
+   "wanted": 31,
+   "facts": 29,
+   "usable": 28,
+   "published": 27,
+   "dry": 3,
    "blank": 1,
    "sampled": 3
   },
   "crux|crag": {
-   "wanted": 20,
-   "facts": 15,
-   "usable": 14,
-   "published": 12,
-   "dry": 5,
+   "wanted": 40,
+   "facts": 29,
+   "usable": 27,
+   "published": 22,
+   "dry": 14,
    "blank": 3,
-   "sampled": 3,
+   "sampled": 4,
    "sample_missed": 1
   },
   "rock|crag": {
-   "wanted": 10,
-   "facts": 10,
-   "usable": 0,
-   "published": 0,
+   "wanted": 30,
+   "facts": 30,
+   "usable": 20,
+   "published": 20,
    "dry": 0,
    "blank": 0
   },
   "anchor|crag": {
-   "wanted": 20,
-   "facts": 14,
-   "usable": 14,
-   "published": 14,
-   "dry": 6,
+   "wanted": 40,
+   "facts": 23,
+   "usable": 23,
+   "published": 23,
+   "dry": 17,
    "blank": 0,
-   "sampled": 1
+   "sampled": 2
   },
   "sun|crag": {
-   "wanted": 20,
-   "facts": 2,
-   "usable": 2,
-   "published": 2,
-   "dry": 18,
+   "wanted": 40,
+   "facts": 3,
+   "usable": 3,
+   "published": 3,
+   "dry": 37,
    "blank": 0
   },
   "wet|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 1,
    "usable": 1,
    "published": 1,
-   "dry": 19,
+   "dry": 39,
    "blank": 0
   },
   "rock_quality|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 0,
    "usable": 0,
    "published": 0,
-   "dry": 20,
+   "dry": 40,
    "blank": 0
   },
   "overview|crag": {
-   "wanted": 20,
-   "facts": 20,
-   "usable": 20,
-   "published": 10,
-   "dry": 0,
-   "blank": 10,
-   "sampled": 2
+   "wanted": 37,
+   "facts": 37,
+   "usable": 35,
+   "published": 22,
+   "dry": 1,
+   "blank": 13,
+   "sampled": 4
   },
   "beta|crag": {
-   "wanted": 20,
-   "facts": 19,
-   "usable": 18,
-   "published": 16,
-   "dry": 1,
-   "blank": 2,
-   "sampled": 3,
+   "wanted": 40,
+   "facts": 44,
+   "usable": 43,
+   "published": 33,
+   "dry": 3,
+   "blank": 3,
+   "sampled": 5,
    "sample_missed": 1
   },
   "detailed_rack|crag": {
-   "wanted": 20,
-   "facts": 12,
-   "usable": 12,
-   "published": 11,
-   "dry": 8,
+   "wanted": 39,
+   "facts": 18,
+   "usable": 15,
+   "published": 13,
+   "dry": 22,
    "blank": 1,
-   "sampled": 1
+   "sampled": 3,
+   "sample_missed": 1
   },
   "rope_length_m|crag": {
-   "wanted": 20,
-   "facts": 13,
-   "usable": 9,
-   "published": 9,
-   "dry": 7,
+   "wanted": 40,
+   "facts": 15,
+   "usable": 11,
+   "published": 11,
+   "dry": 25,
    "blank": 0
   },
   "rope_type|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 0,
    "usable": 0,
    "published": 0,
-   "dry": 20,
+   "dry": 40,
    "blank": 0
   },
   "rope_note|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 0,
    "usable": 0,
    "published": 0,
-   "dry": 20,
+   "dry": 40,
    "blank": 0
   },
   "access|crag": {
-   "wanted": 20,
-   "facts": 20,
-   "usable": 20,
-   "published": 20,
+   "wanted": 40,
+   "facts": 60,
+   "usable": 40,
+   "published": 40,
    "dry": 0,
    "blank": 0,
    "sampled": 2
   },
   "permit|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 70,
    "usable": 50,
    "published": 20,
-   "dry": 0,
+   "dry": 20,
    "blank": 0,
    "sampled": 8,
    "sample_missed": 4
   },
   "hazards|crag": {
-   "wanted": 20,
-   "facts": 10,
-   "usable": 5,
-   "published": 4,
-   "dry": 11,
+   "wanted": 40,
+   "facts": 21,
+   "usable": 9,
+   "published": 8,
+   "dry": 24,
    "blank": 2,
    "sampled": 1,
    "sample_missed": 1
   },
   "watch_out|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 3,
    "usable": 3,
    "published": 1,
-   "dry": 17,
+   "dry": 37,
    "blank": 2
   },
   "pro_tips|crag": {
-   "wanted": 20,
-   "facts": 2,
+   "wanted": 40,
+   "facts": 3,
    "usable": 2,
    "published": 2,
-   "dry": 18,
+   "dry": 37,
    "blank": 0,
    "sampled": 1
   },
   "crowds|crag": {
-   "wanted": 20,
+   "wanted": 40,
    "facts": 1,
    "usable": 1,
    "published": 1,
-   "dry": 19,
+   "dry": 39,
    "blank": 0
   },
   "length_m|crag": {
-   "wanted": 6,
+   "wanted": 11,
    "facts": 4,
    "usable": 4,
    "published": 4,
-   "dry": 2,
+   "dry": 7,
    "blank": 0,
    "sampled": 1
   },
   "pitch_detail|crag": {
-   "wanted": 2,
-   "facts": 4,
-   "usable": 4,
-   "published": 1,
+   "wanted": 3,
+   "facts": 7,
+   "usable": 7,
+   "published": 2,
    "dry": 0,
    "blank": 1,
    "sampled": 1
   },
   "descent_text|crag": {
-   "wanted": 8,
-   "facts": 7,
-   "usable": 2,
-   "published": 2,
+   "wanted": 10,
+   "facts": 10,
+   "usable": 4,
+   "published": 3,
    "dry": 3,
    "blank": 0
   },
   "rappel_detail|crag": {
-   "wanted": 7,
-   "facts": 4,
+   "wanted": 9,
+   "facts": 5,
    "usable": 2,
    "published": 1,
-   "dry": 4,
+   "dry": 5,
    "blank": 0
   },
   "rappels|crag": {
-   "wanted": 8,
-   "facts": 4,
+   "wanted": 10,
+   "facts": 6,
    "usable": 2,
    "published": 2,
    "dry": 4,
    "blank": 0
   },
   "rappel_count_note|crag": {
-   "wanted": 8,
+   "wanted": 10,
    "facts": 5,
    "usable": 2,
    "published": 2,
-   "dry": 3,
+   "dry": 5,
    "blank": 0
   },
   "season_months|crag": {
-   "wanted": 2,
-   "facts": 1,
-   "usable": 1,
-   "published": 0,
+   "wanted": 4,
+   "facts": 3,
+   "usable": 3,
+   "published": 2,
    "dry": 1,
    "blank": 0
   },
   "elevation_ft|crag": {
-   "wanted": 2,
-   "facts": 2,
-   "usable": 2,
-   "published": 2,
+   "wanted": 4,
+   "facts": 4,
+   "usable": 4,
+   "published": 4,
    "dry": 0,
-   "blank": 0
+   "blank": 0,
+   "sampled": 1
   },
   "parking_name|crag": {
    "wanted": 1,
@@ -712,27 +771,27 @@
    "blank": 0
   },
   "parking_note|crag": {
-   "wanted": 1,
-   "facts": 2,
-   "usable": 2,
-   "published": 1,
+   "wanted": 3,
+   "facts": 5,
+   "usable": 5,
+   "published": 3,
    "dry": 0,
    "blank": 0
   },
   "approach|crag": {
-   "wanted": 1,
-   "facts": 2,
-   "usable": 2,
-   "published": 0,
+   "wanted": 2,
+   "facts": 5,
+   "usable": 5,
+   "published": 1,
    "dry": 0,
    "blank": 1
   },
   "approach_min|crag": {
-   "wanted": 2,
+   "wanted": 3,
    "facts": 2,
    "usable": 0,
    "published": 0,
-   "dry": 1,
+   "dry": 2,
    "blank": 0
   }
  }
