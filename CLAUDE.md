@@ -147,6 +147,10 @@ Four functions do the real work; everything else is UI around them. The code is 
   `eslint-suppressions.json`, and lint fails if one reappears.
 - When adding a feature, follow the existing pattern: read and write through `lib/db.js`, add `useState` in `App`, and add a `tab===...`/sub-view branch in the render tree. Match the dense, inline-style formatting of surrounding code.
 - Styling is always inline `style={{...}}` referencing the `C` palette — do not introduce CSS files or a styling library.
+- A message pops up at the top (`showToast`, `save()`'s `done`) ONLY when the screen cannot tell the climber on
+  its own: a failure, a half-done save, something sent elsewhere, a copy or download, an unseen consequence, an
+  Undo. Never to repeat a switch, a button or a row that already shows the change (owner, 2026-12-26; the two
+  lists are in docs/features/app-shell-and-layout.md).
 - A list says which of its four states it is in (loading, could not load, nothing here, the list) through
   `src/components/ListState.tsx`; an on/off switch is `src/components/Switch.tsx`; a pop-up's full-screen layer is
   `src/components/PopupFrame.tsx`. Never write one out again.
