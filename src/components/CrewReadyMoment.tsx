@@ -5,6 +5,7 @@ import { TYPE } from "../../lib/scale.js";
 import { BTN_MAIN, BTN_QUIET } from "../../lib/buttonStyles.js";
 import { useProfilesByIds } from "../../lib/db";
 import { knotHead } from "../../lib/accents.js";
+import { nameMarks } from "../../lib/nameMarks.js";
 import PopupFrame from "./PopupFrame.tsx";
 
 interface Person { id?: string | number; name?: string | null; username?: string | null; showName?: boolean | null }
@@ -22,13 +23,6 @@ export interface CrewReadyMomentProps {
   onClose: () => void;
 }
 
-/* What a climber's mark on the rope says: two letters of the name they chose to show, else of their handle. */
-const marks = (p: Person | null | undefined): string => {
-  if (!p) return "";
-  if (p.showName && p.name) return p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-  const u = String(p.username || p.name || "").replace(/[^A-Za-z0-9]/g, "");
-  return u.slice(0, 2).toUpperCase();
-};
 const still = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const W = 358, TOP = 24, MOST = 5;
 
@@ -42,8 +36,8 @@ const W = 358, TOP = 24, MOST = 5;
 export default function CrewReadyMoment({ crewName, day, memberIds, onOpen, onClose }: CrewReadyMomentProps) {
   const q = useProfilesByIds(memberIds as Array<string | number>);
   const found: Person[] = (q && q.data) || [];
-  const others = memberIds.map(id => marks(found.find(p => String(p.id) === String(id))));
-  const all = [...others, marks(ME as Person) || "ME"];
+  const others = memberIds.map(id => nameMarks(found.find(p => String(p.id) === String(id))));
+  const all = [...others, nameMarks(ME as Person) || "ME"];
   const shown = all.length > MOST ? [...all.slice(0, MOST - 1), all[all.length - 1]] : all;
   const more = all.length - shown.length;
   /* The slack in the rope, in px at the middle of each span: 70 as it opens, 0 once pulled taut (a little past, then back). */
