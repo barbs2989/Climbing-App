@@ -211,6 +211,12 @@ async function readSurface(s) {
     }
     if (text.includes(HEAD)) break;
   }
+  // Since #4906 (2026-12-26) a row shows the first clause and a tap unfolds the rest, so tap it and read again.
+  if (text.includes(HEAD) && !text.includes(TAIL)) {
+    await page.getByText(HEAD).first().click({ timeout: 10000 }).catch(() => {});
+    await page.waitForFunction((t) => document.body.innerText.includes(t), TAIL, { timeout: 10000 }).catch(() => {});
+    text = await page.innerText("body").catch(() => text);
+  }
   return text;
 }
 for (const s of SURFACES) {

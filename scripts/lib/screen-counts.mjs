@@ -49,7 +49,7 @@ export const COUNT_GROUPS = [
     name: "friends",
     reads: [
       // The link reads "See all friends (N) →" since it moved into the Crew tab's headline box (#1881).
-      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i, zero: /^No friends yet — /m },
+      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i, zero: /^No friends yet\b/m },
       // THE ROWS UNDER IT, counted -- one "Message" button per friend row, between that link and
       // "Find more friends →". This used to be a "Friends badge" read, /Friends\s*\n?\s*(\d+)/,
       // written (#1227) when the box carried a count beside its title. #1881 removed that badge and
@@ -59,7 +59,7 @@ export const COUNT_GROUPS = [
       // the read finally found nothing. The list is the second statement of the count, so it is the
       // honest comparison -- the online chip is a different question.
       { screen: "Crew:Friends", label: "friend rows listed", section: [/See all (?:friends )?\(\d+\)/i, /Find more friends/i],
-        re: /^Message$/gm, count: true, zero: /^No friends yet — /m },
+        re: /^Message$/gm, count: true, zero: /^No friends yet\b/m },
     ],
     sameScreenPair: true,
     // The list draws the first FIVE friends (`.slice(0,5)` in ClimbMatch.jsx) and "See all" opens
