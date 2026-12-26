@@ -1,0 +1,168 @@
+{
+ "nc_mainline": {
+  "area": "nc_southeast_face",
+  "set": {
+   "rappels": "None. The climb finishes beside the loop trail's guard rail, so you leave the top on foot.",
+   "descent_text": "The last pitch pushes through brush and finishes by the guard rail of the main trail loop, where you can walk away from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120165093"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120165093": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_mainline.txt"
+   },
+   "changed": "Walk-off lines: the last pitch ends at the guard rail of the loop trail, so no rappel is involved. The text does not describe the walk back to the base, so none is given."
+  }
+ },
+ "nc_mainline_express": {
+  "area": "nc_sun_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120824117"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120824117": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_mainline_express.txt"
+   },
+   "changed": "Fixed two-rope sentence: the descent is described with two ropes and even that pair falls short of level ground on the last rappel. descent_text left out for the same reason."
+  }
+ },
+ "nc_toxic_masculinity": {
+  "area": "nc_north_side",
+  "set": {
+   "rappels": "None. From the top belay, head out left into the woods and hike off.",
+   "descent_text": "Leave the last belay by moving out left into the woods, then hike down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119125912"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119125912": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_toxic_masculinity.txt"
+   },
+   "changed": "Walk-off: after the last lone-bolt belay you go left into the woods and hike off. The alternative of rappelling another known line has no rope lengths and is left out."
+  }
+ },
+ "nh_a_bit_too_short": {
+  "area": "nh_4_main_slab",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111089477"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111089477": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_a_bit_too_short.txt"
+   },
+   "changed": "Fixed two-rope sentence: the descent from the top is given with doubled 60 m ropes and includes rappels well over 35 m. descent_text left out."
+  }
+ },
+ "nh_daniel_webster_highway": {
+  "area": "nh_2_far_left_slab_a_k_a_chinos_slab",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108328272"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108328272": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_daniel_webster_highway.txt"
+   },
+   "changed": "Fixed two-rope sentence: the text states two ropes are required to rappel the route. descent_text left out."
+  }
+ },
+ "nh_direct": {
+  "area": "nh_4_main_slab",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111089323"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111089323": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_direct.txt"
+   },
+   "changed": "Fixed two-rope sentence: the descent from the top is rappels on the neighbouring line with two ropes, and one 70 m rope would mean leaving gear or using trees and single bolts. descent_text left out."
+  }
+ },
+ "nh_dlm_memorial_route": {
+  "area": "nh_3_madigan_area",
+  "set": {
+   "rappels": "Rappel the route with a single 70 m rope, adding a short 30 ft rappel from the base of the upper slab to the anchor passed on pitch 4.",
+   "descent_text": "Rappel back down the line from the bolted block at the top. On a 70 m rope, use the 30 ft drop from below the upper slab to reach the anchor you went past on pitch 4."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112029153"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112029153": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_dlm_memorial_route.txt"
+   },
+   "changed": "Single 70 m rappel of the route with one extra short rappel, as described. The double-rope alternative is left out."
+  }
+ },
+ "nh_life_the_universe_and_everything": {
+  "area": "nh_mordor_wall_the",
+  "set": {
+   "rappels": "A single 70 m rope gets you down the whole route by rappel, but it only just reaches in 2 places.",
+   "descent_text": "Rappel the route itself. One 70 m rope works, though take care at the 2 spots where the ends come up nearly short."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115433150"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115433150": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_life_the_universe_and_everything.txt"
+   },
+   "changed": "Single 70 m rappel of the whole route, tight in two places."
+  }
+ },
+ "skip_reasons": {
+  "nc_liquid_anal_crowbar": "Only says the route can be rappelled on doubled ropes; not stated as required, no lengths.",
+  "nc_new_diversions": "Text ends on the upper face; no descent.",
+  "nc_new_perversions": "No descent described.",
+  "nc_orange_blossom_special": "No descent described.",
+  "nc_parental_guidance": "Ends at the top; no descent.",
+  "nc_rinky_dink": "Only a single-rope rappel after pitch 1 (part-way bail).",
+  "nc_the_great_ah_ha": "No descent described.",
+  "nc_the_limey": "Tops out beside a neighbouring line; no descent described.",
+  "nc_the_route_doctors": "Ends at the top; no descent.",
+  "nc_the_volunteer_wall": "No descent described.",
+  "nc_whiteside_girdle": "Ends by a fourth-class finish named for another route; no descent.",
+  "nh_alpine_experience_a_link_up_new_finish": "Single 70 m reaches only part of the way, then two ropes; walking to another line also needs two ropes.",
+  "nh_angel_s_freeway": "No descent described.",
+  "nh_beginners_easy_variation": "Only bail advice and tree rap rings; no descent from the top with lengths.",
+  "nh_captain_jameson": "Rap the route or walk off; no lengths, no walk-off described.",
+  "nh_cast_iron": "Ends at summit tree; no descent.",
+  "nh_el_camino_non_real": "No descent described.",
+  "nh_freeze_frame": "Ends on tree ledge; no descent.",
+  "nh_ingy_s_ice_cream": "Walk to another route's rappel anchor; no lengths or rope need.",
+  "nh_iron_man_2": "No descent described.",
+  "nh_king_crab_girdle_traverse_of_cathedral_ledge": "Rappels are mid-traverse; no descent from the top.",
+  "nh_not_for_coneheads": "No descent described.",
+  "nh_porno_poison_ivy": "No descent described.",
+  "nh_road_north_start_to_ingy_s_ice_cream_to_orgasmo_slab": "Single 70 m stations for part of the way, double ropes for the rest.",
+  "nh_stadtm_ller_griffin": "Rappel from below the last pitch with two ropes as used, not stated as needed; no lengths.",
+  "nh_the_bicycle_route": "Ends in the woods; no descent.",
+  "nh_the_dharma_initiative": "No descent described.",
+  "nh_the_dike_route_2": "Two-rope rappels are from a mid-route anchor; nothing from the top.",
+  "nh_the_green_mile": "Only per-pitch rappel notes for part of the line; no descent from the top.",
+  "nh_the_new_wave_traverse_l_to_r_girdle_of_whitehorse_ledge": "No descent described.",
+  "nh_total_recall": "Only pitch 1 described; no descent.",
+  "nh_waveland": "Says rappel off, with no rappel or rope lengths."
+ }
+}
