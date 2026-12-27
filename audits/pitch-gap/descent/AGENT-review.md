@@ -21,3 +21,5 @@ Cut these yourself, do not report them as judgement calls (they were cut every t
 - a way down you had to infer, one for a different finish than the stored route, or one that stops part-way;
 - a fixed rope or handline on the way that the note leaves out (say it is there; never say to trust it).
 Report as judgement calls only what these rules do not settle.
+Also cut: a rappel off a single nut, old slings, one tree of doubtful health or any anchor the text itself worries about;
+and a way down that is only "it is possible to" plus the name of a gully.
