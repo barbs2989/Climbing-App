@@ -1,0 +1,276 @@
+{
+ "wa_north_star": {
+  "area": "wa_north_fork_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Take either the easy hand crack and chimney on the left or the easy corner on the right. Both gain a small ledge with a belay that also serves as a rappel station."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Pass a small roof to a balancy lieback flake under a big roof, protected by TCUs and two bolts, then swing around the arete to a jug. A splitter finger crack and a jagged traverse to the left, the crux, lead into a long hand crack with a few wider pods and a thin face move in the 5.10 minus range right below the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118106460"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118106460": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_north_star.txt"
+   },
+   "changed": "Two-pitch table replacing placeholder, split at the two-bolt ledge. No rappel line: no rope length or drop given.",
+   "pitch_count_found": 2,
+   "unsure": "The belay on the small ledge is offered as optional; the second lead may also be linked from the ground."
+  }
+ },
+ "wy_spandex_aka_cardiac_arrest": {
+  "area": "wy_heartbreak_hotel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Start straight below the main line, or begin up Route #3 and cross to the right about halfway. Good jamming leads to the thin overhanging roof, where the belay is built on gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Place a string of thin wires or ball nuts and work out the insecure roof on thin fingers with very poor feet. Above the lip an easier groove runs to the top and a gear belay."
+   }
+  ],
+  "set": {
+   "descent_text": "Walk off toward the west."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120949056"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120949056": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_spandex_aka_cardiac_arrest.txt"
+   },
+   "changed": "Two-pitch table and walk-off line. No rappel line: rope length and station positions not given. Review: corrected the small gear to ball nuts.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_standard_route_3": {
+  "area": "wa_east_face_5",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin low on the right side of the east face and follow the obvious ramp up and left, starting left of Northern Aggression, over two sets of ledges. Bolts protect the slab sections and good holds are plentiful; a step around a corner reaches the belay station."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on around the corner to a small chimney, then up and over with some scrambling to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112371705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112371705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_standard_route_3.txt"
+   },
+   "changed": "Two-pitch table replacing placeholder. Text says nothing about descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_blueberry_hill_proxima_wall_blueberry_buttress": {
+  "area": "wa_blueberry_hill_proxima_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Above a big white snag, start in the obvious fist crack that runs to a cedar bush, then climb a left-facing corner toward the large right-facing corner on the crest of the buttress."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8+",
+    "notes": "Climb the right-facing corner, with slab on the right and an overhanging side on the left, past semi-wedged flakes and two bolts, watching for loose rock. An airy step left returns to the buttress; belay spots inside the corner are poor, so take it in one long lead."
+   },
+   {
+    "pitch": "4-7",
+    "notes": "Follow the broad buttress crest on clean cracks and blocks to Blueberry Terrace, a wide ledge. This stretch takes three or four leads, with many ledges and trees for building belays."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108703710"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108703710": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_blueberry_hill_proxima_wall_blueberry_buttress.txt"
+   },
+   "changed": "Grouped table replacing placeholder, ending at Blueberry Terrace; summit continuation left out. Two-rope sentence for the rappel descent. Review: two-rope sentence kept: the rappel descent from the Terrace, where the 7-pitch version ends, is stated to need two 60s.",
+   "pitch_count_found": 7,
+   "unsure": "The last group is given as three or four leads; labelled 4-7 to agree with the stated seven-pitch version."
+  }
+ },
+ "ut_sweetbread": {
+  "area": "ut_2nd_meat_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 9,
+    "anchor": "1 bolt",
+    "notes": "A slim crack up the loose pillar, on its right, takes trustworthy small gear. Push through bushes and sand to reach a ledge. The single belay bolt can be equalized with a small cam."
+   },
+   {
+    "pitch": "2",
+    "anchor": "chains",
+    "notes": "A wavy featured slab with very thin jams gives way to dark varnish and a tips-sized boulder problem at a roof. Change corners and follow a left-facing corner of sustained jamming, with some good rests, to chains with rings; bring many small cams."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116983188"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116983188": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_sweetbread.txt"
+   },
+   "changed": "Two-pitch table. No descent line: the way from the ledge to the ground is not clearly given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_golden_grief": {
+  "area": "wy_old_easy",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "notes": "Use underclings and high steps to surmount the lip onto easier rock, then traverse low and right from the first bolt to a mantel onto a chickenhead. Slab moves past two more bolts lead to a short hand crack that thins to a seam, with hard moves to a belay ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "From the left end of the ledge, get through a 5.8 fist crack bulge and follow an easy crack and flake left until able to go straight up on unprotected 5.4. A fist crack of about 5.6 finishes at the top belay. The two pitches can be linked with good use of slings."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107256432"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107256432": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_golden_grief.txt"
+   },
+   "changed": "Two-pitch table and descent lines. Review: removed both descent lines: single rope rappels with no rope length or drop.",
+   "pitch_count_found": 2
+  }
+ },
+ "tx_orange_peel_area_spice_islands": {
+  "area": "tx_orange_peel_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "From the top of the large block beyond the first small cave, make a committing boulder problem onto easier ground; the hard moves here are low, about 5.9, with bad landings. A #1-2 cam with a long sling about three quarters up the first boulder protects the follower, and a gear belay sits at the top of the second block."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb two more blocks without protection to a seated hip belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb one more block to another seated hip belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Go up the blank face about 20 ft right of the cave crack until the angle eases, then sit into a hip belay at a good stance."
+   }
+  ],
+  "set": {
+   "rappels": "None. Walk off from the top.",
+   "descent_text": "Walk off from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122080242"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122080242": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_orange_peel_area_spice_islands.txt"
+   },
+   "changed": "Four-pitch table, numbered in the order the leads are described, plus walk-off lines. Review: removed an unplaced runout remark from pitch 4; reworded follower protection. Numbering kept: each belay is named and the count matches.",
+   "pitch_count_found": 4,
+   "unsure": "Pitch numbers are inferred from the named belays in running prose."
+  }
+ },
+ "wy_juan_de_fuca": {
+  "area": "wy_5_el_nino_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 8,
+    "anchor": "chains",
+    "notes": "Easy slab climbing turns into small finger pockets, with a blank, tiny-pocket crux just under the anchor. Belay from a comfortable ledge at the lower chains."
+   },
+   {
+    "pitch": "2",
+    "bolts": 9,
+    "anchor": "chains",
+    "notes": "More pocket climbing with a similar blank crux just below the top chains."
+   }
+  ],
+  "set": {
+   "rappels": "Two rappels with a 60 m rope: first down to the lower set of chains, then from those off the route.",
+   "descent_text": "With a 60 m rope, make one rappel from the upper anchor down to the lower chains and a second one from there off the route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111152934"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111152934": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_juan_de_fuca.txt"
+   },
+   "changed": "Two-pitch table and descent lines.",
+   "pitch_count_found": 2,
+   "unsure": "The text gives 18 bolts for a single lead but 8 and 9 for the two halves."
+  }
+ },
+ "co_zanzibar_dihedral": {
+  "area": "co_weller_slab",
+  "set": {
+   "descent_text": "Walk off to the west on somewhat steep, loose ground. After a couple of hundred feet of descent, find a small trail leading up through broken rock on the left and cross a small shoulder back to the big pine at the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105978828"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105978828": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_zanzibar_dihedral.txt"
+   },
+   "changed": "Walk-off line only. No table: corner not divided into pitches. Review: trail goes up.",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "wa_witch_doctor_wall_sunday_cruise": "text adds up to seven roped pitches against a stored eight; no descent described",
+  "wy_livin_the_dream": "pitch 1 is only the start of another route; rappel has no rope length",
+  "wv_spinnaker": "no per-pitch text",
+  "qc_1_amphitheatre_le_toit_de_ben": "no per-pitch text",
+  "nc_north_side_invisible_airways": "belay positions not made clear",
+  "nh_huntington_ravine_winter_ice_pinnacle_gully": "no per-pitch text",
+  "ca_chicken_delight": "no per-pitch text",
+  "bc_yak_peak_clyde_and_isabelle": "no per-pitch text",
+  "ut_block_top": "no per-pitch text",
+  "ca_cucamonga_honey": "no per-pitch text",
+  "vt_02w_jeff_slide_area_aka_the_classroom_2_jefferson_slide": "no per-pitch text",
+  "on_bon_echo_birthday_ridge": "no per-pitch text",
+  "co_pow_wow_canal": "no per-pitch text",
+  "nc_storm_in_a_teacup": "no per-pitch text; rappel has no rope length",
+  "wa_creamsicle_buttress": "text says the route goes in a single lead above a 4th class approach; rappel is only an alternative to walking off",
+  "wa_sport_fishing": "two pitches against a stored three; rappel gives no count or stations and a 70 m rope barely covers the stored 33 m"
+ }
+}

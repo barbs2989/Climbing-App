@@ -1,0 +1,292 @@
+{
+  "wv_really_flaky": {
+    "area": "wv_north_peak_east_face",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start directly below the Rox Salt anchors. A finger crack and a corner that faces left, with a few old pitons along the way, lead up to those anchors for the belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Flake systems lead from the belay to the top. About 10 feet up there is a choice: stay straight, or trend right, where some rock near the top is loose."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106060135"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106060135": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_really_flaky.txt"
+      },
+      "changed": "Two-pitch table; no descent in text.",
+      "pitch_count_found": 2
+    }
+  },
+  "nm_crujida_puta": {
+    "area": "nm_castle_the",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Aim up and right for a piton about 20 feet off the ground, then stay in the crack farthest right for about 120 feet to a comfortable stance with two good pins, roughly level with a small pine. Freeing this lead has been put at about 5.10+."
+      },
+      {
+        "pitch": "2",
+        "notes": "Shift about 15 feet left into the crack that holds the pine tree and follow it to the top."
+      }
+    ],
+    "set": {
+      "descent_text": "Descend the El Tecolote and Castle gully all the way to its foot, then head north and up to get back to the base."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/114125654"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114125654": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_crujida_puta.txt"
+      },
+      "changed": "Two-pitch table and walking descent; the rappel option is left out because no rope reach is given. Review: removed lengthM (only \"about\", kept in notes); \"Walk down\" changed to \"Descend\".",
+      "pitch_count_found": 2,
+      "unsure": "Text gives pitch 1 as about 5.10+ free, above the route grade of 5.9, so no grade token was set.",
+      "other_findings": "Pitch 1 free grade of about 5.10+ is above the stored route grade 5.9 (first ascent used aid hooks)."
+    }
+  },
+  "co_skull_fracture": {
+    "area": "co_skull_rock",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A crack leads up to a sloping but roomy ledge for the belay. Protect it with a set of Friends up to #4.",
+        "grade": "5.10"
+      },
+      {
+        "pitch": "2",
+        "notes": "The hard climbing: a very steep crack exits the skull's right eye socket, with the nose used for feet, on powerful underclings and laybacks more than jams. Take small wires and TCUs; a couple of wires have been fixed in the crack."
+      }
+    ],
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105756658"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105756658": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_skull_fracture.txt"
+      },
+      "changed": "Two-pitch table; descent unclear.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_winter_ice_climbs_in_tumwater_the_pencil": {
+    "area": "wa_winter_ice_climbs_in_tumwater",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Vertical ice that is thin more often than not. Screws protect it, and avalanche danger on the route can be significant.",
+        "grade": "WI5"
+      },
+      {
+        "pitch": "2",
+        "notes": "Another thin pitch, which can at times turn mixed.",
+        "grade": "WI4"
+      },
+      {
+        "pitch": "3",
+        "notes": "The easiest lead, climbing a big curtain to where the angle relents.",
+        "grade": "WI4"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/200442137"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200442137": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_winter_ice_climbs_in_tumwater_the_pencil.txt"
+      },
+      "changed": "Three-pitch table replaces placeholder; no descent in text. Review: restored the hedge on avalanche danger.",
+      "pitch_count_found": 3
+    }
+  },
+  "wa_mark_it_eight_dude_with_the_smokey_extension": {
+    "area": "wa_2_dropzone_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Bold bouldery moves on thin protection reach a very wide crack that slants slightly right to a pair of bolts. Small gear fits inside the wide section, but bring the big piece if in doubt.",
+        "anchor": "2 bolts"
+      },
+      {
+        "pitch": "2",
+        "notes": "The Smokey extension: continue upward, turn right, pass a single bolt and follow the crack to the top.",
+        "grade": "5.10-"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106862703"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106862703": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_mark_it_eight_dude_with_the_smokey_extension.txt"
+      },
+      "changed": "Two-pitch table replaces placeholder; no descent in text.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_bitches_brew": {
+    "area": "wa_7_heaven_s_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin on Stairway to Heaven. At its second bolt, traverse right past one more bolt, then climb up to Cloud 9 ledge."
+      },
+      {
+        "pitch": "2",
+        "notes": "Take the left-hand slab on your own protection. Round the corner, extend the bolt with a long sling; this spot is awkward. Mount the big boulder, then continue over face, a roof and several ledges to the anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110365491"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110365491": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_bitches_brew.txt"
+      },
+      "changed": "Two-pitch table replaces placeholder; no descent in text.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_elephant_head_lower_west_face": {
+    "area": "wa_elephant_head",
+    "set": {
+      "rappels": "Five rappels of 80 feet each from fixed anchors."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/202157432"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/202157432": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_elephant_head_lower_west_face.txt"
+      },
+      "changed": "Rappel line only; the pitches are a bare list of grades and lengths."
+    }
+  },
+  "wa_field_of_dreams_keep_it_simple": {
+    "area": "wa_field_of_dreams",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "From a dirt ledge right of a fir tree, easier climbing leads to where two lines split at half height; follow the right-hand bolts. A stem into a mantle finishes the pitch. A 70 m rope is required on this route.",
+        "grade": "5.9",
+        "lengthM": 35
+      },
+      {
+        "pitch": "2",
+        "notes": "A couple of balance moves give way to easier ground up to the top of the pedestal. Then bear right up a groove and over a hard bulge.",
+        "grade": "5.10c",
+        "lengthM": 30
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123474870"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123474870": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_field_of_dreams_keep_it_simple.txt"
+      },
+      "changed": "Two-pitch table replaces placeholder; no descent stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_defense_against_the_dark_arts": {
+    "area": "wa_hogwarts",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "The awkward, often wet start is the crux and has a bolt; aid it at A0 if too wet. Crack climbing follows. A drier start farther left begins with 3 bolts and goes at 5.11 or A0.",
+        "crux": true
+      },
+      {
+        "pitch": "2",
+        "notes": "An easy but exposed layback ramp."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117334384"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117334384": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_defense_against_the_dark_arts.txt"
+      },
+      "changed": "Two-pitch table replaces placeholder; no descent in text. Review: removed praise.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_south_park_succubus": {
+    "area": "wa_south_park",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the arete or gully, then move onto the slab by the two bolts. Angle up and left to the roof, traverse left around it and finish on good holds.",
+        "bolts": 2,
+        "anchor": "chains"
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue up and to the right for 100 feet.",
+        "lengthM": 30
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/203320052"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203320052": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_park_succubus.txt"
+      },
+      "changed": "Two-pitch table replaces placeholder; no descent in text. Review: arete or gully; removed a hedge the text does not have.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_hello_kitty": {
+    "area": "wa_eight_mile_buttress_middle",
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108974911"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108974911": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_hello_kitty.txt"
+      },
+      "changed": "Rappel line only; pitches not described one by one."
+    }
+  },
+  "skip_reasons": {
+    "ca_hetch_hetchy_dome_the_ork": "no per-pitch text",
+    "ca_bearpaw_dome_the_umoc_connection": "no per-pitch text",
+    "wa_the_chalice": "no per-pitch text",
+    "ca_paradise_lost_2": "no per-pitch text",
+    "wv_fantasy": "no per-pitch text",
+    "ca_tulainyo_tower": "no per-pitch text",
+    "co_lower_south_east_gully": "no per-pitch text",
+    "ca_spine_line": "belay points and second pitch not described",
+    "wa_ryan_s_wall_cold_beer_in_the_river": "only pitch 1 of 3 described",
+    "wa_rumbly_in_my_tumbly": "no per-pitch text; rope note covers only part of the way down",
+    "ut_predecessor": "pitches barely described (second has protection only); two rappels stated with no rope reach",
+    "wv_dislocated_shoulder": "only one pitch described against 2 stored",
+    "co_praying_hands": "only the crux moves of pitch 1 described, against 2 stored",
+    "wa_vitamin_r": "only the start of pitch 1 described, against 2 stored"
+  }
+}
