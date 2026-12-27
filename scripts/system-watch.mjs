@@ -254,6 +254,15 @@ if (args.includes("--selftest")) {
   must(rootParts(["o_weather", "t_logs"], []).length === 2, "two unrelated faults are two roots");
   must(redact('invalid input syntax for type uuid: "3f2b8c1e-aaaa-4bbb-8ccc-1234567890ab" for sam@example.com, call 206 555 0100') === 'invalid input syntax for type uuid: "[id]" for [email], call [number]', "an email, an id and a phone number are taken out of what an agent reads");
   must(redact("Cannot read properties of undefined (reading 'dates')") === "Cannot read properties of undefined (reading 'dates')", "the name of the field that broke stays");
+  {
+    // a finding waits on its own part and colours nothing else; a measured problem on the same part still spreads
+    const tbl = MAP.parts.find((p) => p.col === "data" || /^t_/.test(p.id)), at = new Date().toISOString();
+    const users = Object.keys(reach(tbl.id, graphOf(MAP).users)).filter((id) => id !== tbl.id);
+    const f1 = healthOf(MAP, { incidents: [{ id: "f", part: tbl.id, fingerprint: "found:" + tbl.id + ":abc", state: "waiting_owner", opened_at: at }], checks: [], team: { heartbeat_at: at } }, Date.now());
+    const m1 = healthOf(MAP, { incidents: [{ id: "m", part: tbl.id, fingerprint: "check:x", state: "assigned", opened_at: at }], checks: [], team: { heartbeat_at: at } }, Date.now());
+    must(users.length > 0 && f1.status[tbl.id].state === "wait" && f1.hit.length === 0 && f1.working === f1.total, "a finding waits on its own part: nothing that needs the part is called affected, and every part still counts as working");
+    must(m1.hit.length === users.length && m1.working === m1.total - users.length - 1, "a measured problem on the same part still marks everything that needs it as affected");
+  }
   const roles = ["screens", "database", "jobs", "services", "release", "reviewer"];
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
   must(new Set(MAP.parts.map((p) => p.agent)).size === 5 && MAP.parts.every((p) => roles.includes(p.agent)), "every part of the map belongs to one of the five specialists");

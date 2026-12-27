@@ -14,7 +14,7 @@
 // A failed read never draws a healthy chart: with no health data the parts are drawn untested, and the page says so.
 import { useMemo, useState, useEffect } from "react";
 import { useSystemHealth, approveSystemIncident, takeBackSystemFix, setSystemTeamPaused } from "../lib/db";
-import { healthOf, errorsByPart, stepsOf, reach } from "../lib/system-health.mjs";
+import { healthOf, errorsByPart, stepsOf, reach, isFinding } from "../lib/system-health.mjs";
 import MAP from "virtual:system-map";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
@@ -113,8 +113,8 @@ function Incident({ inc, health, onPick }) {
     </div>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0", maxWidth: 900, overflowWrap: "anywhere" }}>{inc.detail}</p>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.text, margin: "6px 0 0", maxWidth: 900 }}>
-      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}, handed to the {AGENT[inc.agent] || inc.agent}.
-      {open ? (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "") : ""}
+      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{isFinding(inc) && inc.state === "waiting_owner" ? ". If you approve, it goes to the " + (AGENT[inc.agent] || inc.agent) + "." : <>, handed to the {AGENT[inc.agent] || inc.agent}.</>}
+      {!open ? "" : isFinding(inc) ? " Found by reading the code: no test is failing and no screen is measured broken." : (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "")}
     </p>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>{stepsOf(inc).map((s) => { const k = stepLook[s.state]; return (
       <div key={s.k} title={s.note || ""} style={{ flex: "1 1 120px", border: "1px solid " + k[1], background: k[2], borderRadius: 8, padding: "8px 10px" }}>

@@ -177,7 +177,9 @@ for ONE part of the map, in turn: it reads that part's code against its page, `d
 for faults no test and no phone has shown. It changes nothing. Each finding it can SHOW (file, line, the exact case,
 what the climber sees or loses) is filed with `system-incident.mjs found <part> "<title>" "<detail>"`: at most three
 a reading (counted per part over 20 hours, so findings filed on other parts never block a night), straight to
-`waiting_owner`. Approving one starts the part's specialist, and the fix goes through the
+`waiting_owner`. A finding measured nothing broken, so the chart draws its part as waiting for the owner and
+nothing else: the parts that need it are not called affected, and it still counts as a working part
+(`isFinding()` in `lib/system-health.mjs`, told by the `found:` fingerprint). Approving one starts the part's specialist, and the fix goes through the
 Reviewer like any other; one left alone for 30 days is closed. Its brief is `scripts/system-team/hunter.md`.
 `node scripts/build-system-map.mjs --part <id>` prints what the map knows about one part.
 
