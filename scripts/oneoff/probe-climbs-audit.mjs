@@ -17,7 +17,7 @@ const server = up ? { kill() {} } : spawn(NPX, [...NPX_PRE, "vite", "--host", "1
 const UID = "00000000-0000-4000-8000-0000000000ab", b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 86400;
 const user = { id: UID, aud: "authenticated", role: "authenticated", email: "probe@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
 const session = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, role: "authenticated", exp }) + ".x", refresh_token: "x", token_type: "bearer", expires_in: 86400, expires_at: exp, user };
-const mine = { id: UID, name: "Probe Climber", username: "probeclimber", show_name: true, location: "Seattle, WA", availability: [], avail_week: [], disciplines: ["trad"], terms_accepted_version: "2026-12-23", terms_accepted_at: "2026-12-23T00:00:00Z", photos: [], created_at: "2026-01-01T00:00:00Z" };
+const mine = { id: UID, name: "Probe Climber", username: "probeclimber", show_name: true, location: "Seattle, WA", availability: [], avail_week: [], disciplines: ["trad"], terms_accepted_version: "2026-12-27", terms_accepted_at: "2026-12-23T00:00:00Z", photos: [], created_at: "2026-01-01T00:00:00Z" };
 const area = (id, name, area_type, path, route_count) => ({ id, name, area_type, path, route_count, parent_id: path.split(".").slice(-2, -1)[0] || null, region: null, lat: 47, lng: -121 });
 const AREAS = [area("usa", "United States", "country", "usa", 5000), area("canada", "Canada", "country", "canada", 900), area("washington", "Washington", "state", "usa.washington", 3000), area("bc", "British Columbia", "state", "canada.bc", 900), area("nw", "Northwest Region", "region", "usa.washington.nw", 100), area("indexwall", "Index Town Walls", "crag", "usa.washington.nw.indexwall", 100), area("castle", "Castle Rock", "crag", "usa.washington.nw.castle", 40), area("castlewall", "Upper Castle", "wall", "usa.washington.nw.castle.castlewall", 40), area("squam", "Squamish", "region", "canada.bc.squam", 900)];
 const CLIMBS = Array.from({ length: 100 }, (_, i) => ({ id: "r" + i, name: "Crack " + String(i + 1).padStart(3, "0"), grade: "5.9", grade_num: 9, grade_system: "yds", discipline: "trad", area_id: "indexwall", sort_order: i + 1, stars: null, pitches: 1 }));
@@ -27,7 +27,7 @@ try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(+process.env.PROBE_TIMEOUT || 40000);
   page.on("pageerror", e => { bad++; log("pageerror", e.message.slice(0, 200)); });
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
   const sleep = ms => new Promise(z => setTimeout(z, ms));
@@ -59,7 +59,7 @@ try {
   const shot = n => page.screenshot({ path: `${DIR}/climbs-${n}.png` });
   const btn = (name, exact = true) => page.getByRole("button", { name, exact }).first();
   const tab = async n => { await page.locator('[aria-label="Primary"]').getByRole("button", { name: n }).click(); await page.waitForTimeout(500); };
-  const has = (re, ms = 40000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
+  const has = (re, ms = +process.env.PROBE_TIMEOUT || 40000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
   const open = async () => { await page.goto(base, { waitUntil: "load", timeout: 120000 }); await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 }); await page.evaluate(async () => { for (const d of await indexedDB.databases()) if (/query|cache/i.test(d.name)) indexedDB.deleteDatabase(d.name); }); await tab(/Climbs/); };
   const wa = async () => { await page.getByLabel("Select a state").selectOption("washington"); await has(/Search Washington/i); };
   const pass = async (name, fn) => { if (!run(name)) return; log("— " + name); try { await open(); await fn(); } catch (e) { bad++; log("ERROR", name, e.message.slice(0, 300)); await shot("error-" + name).catch(() => {}); } };

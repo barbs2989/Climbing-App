@@ -406,7 +406,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // (routes.stars, kept by 0294), best first. An area with neither shows nothing rather than "no ratings yet".
   const classicsEl = !isLeaf && chartable
     ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
-      : classicsUp.isLoading ? <LoadingRows C={C} label="Loading classic climbs…" rows={4} style={{ padding: "12px 16px" }} />
+      : classicsUp.isLoading ? <LoadingRows C={C} label="Loading classic climbs…" rows={7} style={{ padding: "12px 16px" }} />
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
   const summitEl = !faceIds || !Array.isArray(children) || !children.length ? null
