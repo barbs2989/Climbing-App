@@ -23,3 +23,4 @@ Cut these yourself, do not report them as judgement calls (they were cut every t
 Report as judgement calls only what these rules do not settle.
 Also cut: a rappel off a single nut, old slings, one tree of doubtful health or any anchor the text itself worries about;
 and a way down that is only "it is possible to" plus the name of a gully.
+Also cut any rope claim, one rope or two, that the text hedges ("pretty sure", "I think", "should").
