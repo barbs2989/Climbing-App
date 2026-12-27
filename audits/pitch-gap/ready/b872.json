@@ -1,0 +1,308 @@
+{
+  "wa_ultimatum": {
+    "area": "wa_main_wall_2",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "An arching flake leads up into an offwidth on a featured face. Bring protection as large as 5 inches for this lead.",
+        "grade": "5.9"
+      },
+      {
+        "pitch": "2",
+        "notes": "The second lead is a crack that takes hand jams.",
+        "grade": "5.8"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110142291"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110142291": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_ultimatum.txt"
+      },
+      "changed": "Two-pitch table. No descent given in the text.",
+      "other_findings": "",
+      "pitch_count_found": 2
+    }
+  },
+  "ca_4_goodrich_pinnacle_area_flakey_foont": {
+    "area": "ca_4_goodrich_pinnacle_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A lone bolt sits about 50 ft up. Once it is clipped, trend up and to the left to the little pillar where the opening lead of The Mouth ends. Build the belay from small to medium gear; a belayer able to move is advised.",
+        "bolts": 1
+      },
+      {
+        "pitch": "2",
+        "notes": "Climb up and rightward, clipping one bolt around half height, to a belay with two bolts.",
+        "bolts": 1,
+        "anchor": "2 bolts"
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/200298962"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200298962": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_4_goodrich_pinnacle_area_flakey_foont.txt"
+      },
+      "changed": "Two-pitch table. No rappel or descent line: the text says to rappel but gives no rope length. Review: removed the whole-climb advice placed on pitch 2.",
+      "other_findings": "",
+      "pitch_count_found": 2,
+      "unsure": "The advice to keep moving on the slab is given for the climb as a whole and placed on pitch 2."
+    }
+  },
+  "wa_bonsai_tree": {
+    "area": "wa_2_the_main_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start at the little saddle in back of the partly detached pillar. Follow a thin crack on the right side of the face to a belay stance on the big ledge, shared with Cliff Dweller. The route has fixed protection, though it can be led on gear."
+      },
+      {
+        "pitch": "2",
+        "notes": "The airy upper pitch is the same one Cliff Dweller takes, finishing at chains on the right side of the highest overhang."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108164120"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108164120": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_bonsai_tree.txt"
+      },
+      "changed": "Two-pitch table. No descent line: the text does not say how to get down. Review: protection remark reworded as route-wide.",
+      "other_findings": "",
+      "pitch_count_found": 2,
+      "unsure": "The wording about a mid-belay stance and the belay atop pitch 1 is taken to mean the same ledge."
+    }
+  },
+  "wa_the_goods_stegosaurus_butte_y": {
+    "area": "wa_the_goods",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Follow a flake that trends right (5.10b) and pass the first small roof on its left side. Easier ground past an old raptor nest leads below the second big roof, which is climbed by a well protected crack (5.11b). Belay above it at a bolted anchor with no rappel rings, or at a slung block.",
+        "grade": "5.11b"
+      },
+      {
+        "pitch": "2",
+        "notes": "Tackle the third roof with a three-dimensional boulder problem, the crux of the climb. Continue up and left along the outer edge of the overhanging chimney; at the left end of the roof, step right to a small sloping foothold and feel above for holds to reach the bolted anchor. This exposed finish takes very small cams.",
+        "grade": "5.11c",
+        "crux": true
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "2 single-rope rappels straight down from the top anchor reach the ground with a 70 m rope; for the second rappel, the anchor sits straight beneath the first, on the slab to the left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117522354"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117522354": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_goods_stegosaurus_butte_y.txt"
+      },
+      "changed": "Two-pitch table as first climbed, plus a rappel line. No rappel table: no station lengths.",
+      "other_findings": "The text says the route can be climbed in 1 to 3 pitches.",
+      "pitch_count_found": 2,
+      "unsure": "The rope note says a 70 m works and a 60 m only possibly, so the line states 70 m."
+    }
+  },
+  "wy_dire_pitch": {
+    "area": "wy_old_easy",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin at the back of the right-facing chimney and work up easy chimney ground with a few short bits of offwidth and hand crack. Stop at a rappel anchor right under a steep headwall fouled with bird droppings.",
+        "anchor": "rappel station"
+      },
+      {
+        "pitch": "2",
+        "notes": "Above the headwall, get past a chockstone on its left side, going by an old bolt, then continue on easy ground to a short hand crack of about 5.7 to 5.7+ at the top."
+      }
+    ],
+    "set": {
+      "descent_text": "Walk off toward the right and back to return to the base. Picking the easiest line takes some care, particularly near the top."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121069122"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121069122": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_dire_pitch.txt"
+      },
+      "changed": "Two-pitch table and walk-off descent text. No rappel line: rappels are only an alternative and no rope length is given. Review: removed the off-line headwall variation the writer backed off.",
+      "other_findings": "",
+      "pitch_count_found": 2,
+      "unsure": "The text places the chockstone above the headwall and also at the top of the direct headwall line, so the exact path on pitch 2 is loosely described."
+    }
+  },
+  "ny_lock_ness_irene_s_gift": {
+    "area": "ny_lock_ness",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A relatively steep starting pillar eases onto a slab; short screws are generally needed, and only stubbies will do on the slab when ice is thin. Belay after about 80 ft where trees off to the left give a place to stand.",
+        "lengthM": 24,
+        "anchor": "trees"
+      },
+      {
+        "pitch": "2",
+        "notes": "An easy second lead reaches the top. There is no fixed anchor at the top."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123562108"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123562108": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_lock_ness_irene_s_gift.txt"
+      },
+      "changed": "Two-pitch table. No descent line: the text reports the top anchor is missing and offers two ropes or an uncertain intermediate anchor. Review: reworded the missing-anchor warning.",
+      "other_findings": "The text mentions a top rappel anchor and then an update saying there is none.",
+      "pitch_count_found": 2
+    }
+  },
+  "nc_high_anxiety": {
+    "area": "nc_stone_mountain_north_face",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the right-facing corner between the two prominent water grooves, starting at the top of the arch in the treeline. The crux comes where the corner steepens into more of a roof and fades out. Double bolts past it allow a hanging belay, making this a short lead. Carry a light rack with some finger to hand sized cams.",
+        "anchor": "2 bolts",
+        "crux": true
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue into the bowl where water streaks run together, which leads to the top."
+      }
+    ],
+    "set": {
+      "descent_text": "Walk off to the west on the Loop trail and follow it back to the treeline."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107334781"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107334781": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_high_anxiety.txt"
+      },
+      "changed": "Two-pitch table and walk-off descent text. The rappel from rings on a neighbouring line is left out (no rope length).",
+      "other_findings": "",
+      "pitch_count_found": 2,
+      "unsure": "The belay at the double bolts is described as something that can be used, and pitch 2 is identified only by the bowl."
+    }
+  },
+  "co_global_gorilla": {
+    "area": "co_upper_animal_world",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start up a thin seam in a small corner, then move up and right onto the arete for delicate, tricky sequences. This 75 ft lead is often climbed on its own.",
+        "grade": "5.11b",
+        "lengthM": 23
+      },
+      {
+        "pitch": "2",
+        "notes": "Powerful climbing on an overhanging face, at about 5.12b/c."
+      },
+      {
+        "pitch": "3",
+        "notes": "The overhanging face stays powerful. All three pitches can be linked into one long lead.",
+        "grade": "5.12b"
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105749779"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105749779": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_global_gorilla.txt"
+      },
+      "changed": "Pitch 1 plus pitches 2-3 as one entry. No rappel or descent line: the two-rope remark is about the linked single pitch. Review: split the grouped 2-3 entry, each with its own stated grade.",
+      "other_findings": "The text says the route is often climbed as one 160 ft pitch with 24 bolts.",
+      "pitch_count_found": 3,
+      "unsure": "No rappel line although the text calls for two 60 m ropes after linking; descent from the pitched version is not described."
+    }
+  },
+  "wa_cockfight": {
+    "area": "wa_buzzbomb_area",
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/110576894"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110576894": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_cockfight.txt"
+      },
+      "changed": "Walk-off rappel line only. No table: the text covers three pitches (the first two as one) against a stored count of 2.",
+      "other_findings": "Text describes a third pitch up a wide crack; stored count is 2.",
+      "unsure": "The descent gully is named as being near the third-pitch belay, and the walk off is mentioned only briefly."
+    }
+  },
+  "wa_salami_slabs_ants_in_yer_pants": {
+    "area": "wa_salami_slabs",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/126684366"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126684366": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_salami_slabs_ants_in_yer_pants.txt"
+      },
+      "changed": "Two-rope rappel sentence only. No table: the belays between pitches are not located.",
+      "other_findings": "",
+      "unsure": "The text says to rappel the route with double 60s, read here as the descent needing two ropes."
+    }
+  },
+  "wv_ecstasy_junior_variation_vegetable_variation": {
+    "area": "wv_southwest_corner",
+    "set": {
+      "rappels": "None. From a belay on the slabs at the top of the corner, walk off to the climber's left.",
+      "descent_text": "If you finish by belaying in cracks on the slabs right of the big overhangs, walk off to the climber's left through the old Hemlock Grove and on into the Stairmaster."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/110601846"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110601846": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_ecstasy_junior_variation_vegetable_variation.txt"
+      },
+      "changed": "Walk-off lines only. No table: pitch 1 is the first pitch of Ecstasy Junior.",
+      "other_findings": "",
+      "unsure": "The walk-off is given only for the lower of two finishes; no way down is described from the tree at the very top."
+    }
+  },
+  "skip_reasons": {
+    "ca_the_way_of_the_dragon": "no per-pitch text; no rope length for the rappel approach",
+    "bc_underworld_wall_unquieted_stroll": "terse grade and bolt listing only",
+    "id_dike_of_gastonia": "belay points not clear enough to split the pitches",
+    "wa_goat_wall_claymore_aka_czech_gully": "middle pitches and count are vague; no rope reach for the descent",
+    "wa_west_face_7_heretic_s_highway": "link-up of separate climbs; no descent described",
+    "wa_porcupine_creek_wall_metal_mouth": "only pitch 1 of 6 described; no rope length",
+    "wa_edge_of_space": "finish numbered from part-way up the wall; no descent described",
+    "wy_strawberry_jam": "second belay is optional, default is one pitch; no descent rope reach",
+    "nm_windy_ridge": "no per-pitch text; descent already stored",
+    "wa_hot_rock_history_repeats_itself_full": "best as one pitch; descent options without rope reach",
+    "ca_the_stemwinder": "no per-pitch text; no clear walk or rappel statement",
+    "nc_whiteside_ice_starshine": "no per-pitch text; rappel described is the way in",
+    "wa_spouse_wall_first_date": "pitches 1-4 not described individually; no rope length",
+    "wa_ultra_basic": "30 m rappel only barely reaches on a 60 m rope; pitches not described"
+  }
+}

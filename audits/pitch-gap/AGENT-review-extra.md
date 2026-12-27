@@ -48,3 +48,4 @@ More, added after b796:
 - No note recommends soloing or climbing unroped, whatever the text says.
 - Where the text gives one rappel drop over 35 m (about 115 ft) and the draft has no rappels line and the row has none, add the fixed sentence: "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
 - A rope with no spare length over the stored route length does not support a rappel or lowering line.
+- Do the rope arithmetic, even where the text states the reach outright: a doubled rope reaches HALF its length (60 m: 30 m, 70 m: 35 m, 80 m: 40 m). If the pitches being rappelled add up to more than that per rappel, the line comes out and the mismatch is reported (`wa_relocated`: "one rappel on a 70 m", 43 m of pitches). Allow only for a traversing route whose text gives the drop itself.

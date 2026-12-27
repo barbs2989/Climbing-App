@@ -1,0 +1,568 @@
+{
+  "wa_heaven_s_rear_entry_vehicle_parked_out_back_tow_away_zo": {
+    "area": "wa_beach_the",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "crux": true,
+        "notes": "Brief and steep. Get going with the lieback flake that sits left of the chimney, so stay out of the chimney itself here. Awkward hand jams over a bulge are the hard part, around 5.10a. Belay just under the chimney, or link straight into the next pitch."
+      },
+      {
+        "pitch": "2",
+        "notes": "Travel right through the inside of the chimney, disappearing into it on the way. Above the exit, a crack taking hands to fists is another hard section and gains a shelf among corners."
+      },
+      {
+        "pitch": "3",
+        "notes": "Stay with the corner all the way to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107311121"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107311121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_heaven_s_rear_entry_vehicle_parked_out_back_tow_away_zo.txt"
+      },
+      "changed": "Pitch table written; no rappel line, the text gives no rope length.",
+      "pitch_count_found": 3,
+      "unsure": "Both the pitch 1 bulge and the pitch 2 crack are called crux; only pitch 1, which carries the route crux, is flagged."
+    }
+  },
+  "wa_scissim": {
+    "area": "wa_winter_block",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 17,
+        "anchor": "chains",
+        "notes": "From the bush and handline on the somewhat exposed starting ledge, a grubby corner gains a shelf, and scrambling continues to the mid-height chains. The lead can be cut into two very short ones."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10a",
+        "lengthM": 12,
+        "anchor": "chains",
+        "notes": "Move right off the anchor and follow the bulging system of flakes and cracks to a ledge just under the summit. Locks and friction are good; taping the fingers is strongly advised."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110875988"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110875988": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_scissim.txt"
+      },
+      "changed": "Pitch table and rappel line. Review: removed the rappel line; the text gives neither a rope length nor the drop of each rappel.",
+      "pitch_count_found": 2,
+      "other_findings": "The text allows 2 or 3 pitches, while describing two."
+    }
+  },
+  "wa_relocated": {
+    "area": "wa_gun_show",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 21,
+        "anchor": "bolts with chains",
+        "notes": "Climb the ramp and dihedral. Partway up, either break right at a crack or carry on up and to the climber's left. Ends at a chained bolt anchor."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 21,
+        "anchor": "bolts with chains",
+        "notes": "Cross the ledge to the right and start on blocky flakes. A somewhat runout 4th class slab, with gear available if you hunt, leads to the headwall; traverse right to the badly broken face, make a few moves, then take a very airy traverse back left and go straight up to the chains."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111021101"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111021101": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_relocated.txt"
+      },
+      "changed": "Pitch table and rappel line; both pitches share the route grade so none is set per pitch.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_lost_my_marbles": {
+    "area": "wa_lost_boys",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10b/c",
+        "lengthM": 14,
+        "bolts": 5,
+        "anchor": "chains",
+        "notes": "The hard moves come right away, pulling over a bulge onto slab at the first bolt, with real ground-fall potential before the second. The fourth bolt loads the top carabiner across an edge, so extend it with a runner hitched on the bolt. Higher up the climbing is dirty and wanders; belay at chains."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10c",
+        "lengthM": 17,
+        "bolts": 8,
+        "anchor": "chains",
+        "notes": "Continue up a slabby, somewhat dirty corner that turns fairly blank but offers good rests, finishing at a second chain anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105858455"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105858455": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_lost_my_marbles.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored length_m 30 is close to the sum of the two pitches in the text; stored grade 5.10b/c versus 5.10c on pitch 2."
+    }
+  },
+  "wa_baby_steps": {
+    "area": "wa_gun_show",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10b",
+        "lengthM": 24,
+        "notes": "Begin on the blocks left of the stairway and get onto the first slab. A moderate runout gains a ramp with the initial bolt; mantel past and step left to the next. Two face cruxes are split by a big jug that takes gear, and the block sticking out after the second is sound. Top out on the slab and go straight to the anchor; a #4 cam is useful on this lead."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8+",
+        "lengthM": 21,
+        "notes": "Enter the clear dihedral for solid finger locks and good gear to a big block with a bolt to clip; place nothing in the clean crack in back of it. Carry on up the corner to finish on another low-angled slab."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111021307"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111021307": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_baby_steps.txt"
+      },
+      "changed": "Pitch table; no rappel line, no rope length given.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_nightingale": {
+    "area": "wa_midnight_rock",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.11c",
+        "anchor": "2 bolts with slings",
+        "notes": "A thin crack goes through a roof to Volkswagen ledge, with the bolts of Yellowbird visible rightward at the point Yellowbird bypasses the overhang. Expect dirt, as the pitch sees little or no traffic. The two-bolt sling anchor is at the far left end of the ledge."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9",
+        "anchor": "trees",
+        "notes": "Wide cracks left of the bolted anchor lead to the top and a tree belay. This lead has been very dirty with at least one rotten block, and a #4 cam is worth bringing."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109803647"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109803647": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_nightingale.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_endless_bliss": {
+    "area": "wa_gun_show",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "lengthM": 27,
+        "bolts": 12,
+        "anchor": "chains",
+        "notes": "A flake heading up and rightward starts things off, followed by scattered edges on increasingly thin, hard slab. The difficulty is in relying on your feet and committing them off the edges with height; above the horizontal ledge it eases a lot."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7",
+        "lengthM": 12,
+        "bolts": 3,
+        "anchor": "mussy hooks",
+        "notes": "A short, fun and easy slab, bearing rightward above bolt one. It can be linked with the first pitch on a 60 or 70 m rope, but a 70 m rope will not get you from the top anchor to the ground."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105798597"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105798597": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_endless_bliss.txt"
+      },
+      "changed": "Pitch table; no descent line, the text only says what does not reach.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_elation_at_the_end_of_eternity": {
+    "area": "wa_gun_show",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9-",
+        "lengthM": 20,
+        "bolts": 9,
+        "anchor": "chains with lower-offs",
+        "notes": "Climb a steep blocky face to an anchor on the slab above. The holds are juggy but the sequence is tricky and not obvious."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.9+",
+        "lengthM": 20,
+        "bolts": 9,
+        "anchor": "chains",
+        "notes": "Go up the slab, which stays fairly sustained, to the upper anchor. Both pitches can be run together, at the cost of rope drag and difficulty hearing each other. Keep ropes clear of the tree on the way down."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105798604"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105798604": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_elation_at_the_end_of_eternity.txt"
+      },
+      "changed": "Pitch table; no rappel line.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_back_in_the_saddle_2": {
+    "area": "wa_6_shield_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on Rauch Factor, clip three bolts and turn the corner, where a small wired nut may help the nerves. Traverse upward past the first anchor and continue to the Chain Mail anchor."
+      },
+      {
+        "pitch": "2",
+        "notes": "Head up a grubby set of cracks, bearing right to one holding a fixed pin, then pass a small roof. A few feet above the piton the thin crack widens where a little wired nut seats nicely. Traverse right to finish at the Rauch Factor anchor. Expect this upper pitch to be very dirty."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110333074"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110333074": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_back_in_the_saddle_2.txt"
+      },
+      "changed": "Pitch table; no descent line, the text gives none. Review: reworded the dirt warning.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_straight_street": {
+    "area": "wa_off_duty_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "lengthM": 30,
+        "bolts": 10,
+        "notes": "Face climb between a blunt arete and the wide, bushy crack on its left. It gets harder after about 45 feet at an inside corner; follow the dihedral to a very smooth hard section, eased by a well-placed bolt, then easier ground to the anchor."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "lengthM": 24,
+        "notes": "Follow bolts along the airy arete; a slanting crack then gains a steep corner facing left. From its top, finish with an airy undercling leftward, protected by #0.5 to #1 Camalots; a fall could pendulum you cornerward."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106008012"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106008012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_straight_street.txt"
+      },
+      "changed": "Pitch table; the only rope statement covers the top of pitch 1, so no descent line. Review: cam sizes are Camalot numbers, not inches.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_potato_chip_flake": {
+    "area": "wa_warrior_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9",
+        "notes": "Includes a section of wide crack. An old rusty anchor and a rappel anchor sit at the top; the whole route is easily led as one pitch."
+      },
+      {
+        "pitch": "2",
+        "notes": "Take care with the namesake flake, whose right-hand end is very loose, so do not touch or stand on it. Protect below using fat finger cams, then undercling it on the way up, where a #4 cam helps on the leftward exit traverse. The grade is put at 5.9 or 5.10a. Good anchor shared with West Crack."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108390447"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108390447": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_potato_chip_flake.txt"
+      },
+      "changed": "Pitch table written from the text. Review: dropped unstated \"newer\". Flake kept on pitch 2: the text ties it to the top out.",
+      "pitch_count_found": 2,
+      "unsure": "The flake and top-out traverse are placed on pitch 2 from context."
+    }
+  },
+  "wa_pay_to_play": {
+    "area": "wa_fee_demo_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.10d",
+        "anchor": "chains",
+        "notes": "Fairly clean slab through smooth angles onto continuous friction, then up to a big flake and roof, with more slab to a chain anchor. There are about 8 to 10 bolts."
+      },
+      {
+        "pitch": "2",
+        "bolts": 7,
+        "anchor": "chains",
+        "notes": "Slight corners lead onto rock that gradually steepens and loses features, ending at chains below the huge roof. It is around 5.10c, with hard moves well above the bolts but nothing to hit. Expect rusted chains and nonstandard anchor hangers on this route."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107413808"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107413808": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_pay_to_play.txt"
+      },
+      "changed": "Pitch table written from the text. Review: reworded the hardware warning.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_another_man_s_car": {
+    "area": "wa_dana_s_arch_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "bolts",
+        "notes": "An unmistakable offwidth that overhangs, just leftward from Lamplighter, hardest at a wide slot near the top, and probably in the lower 5.11 range. It is all gear up to a #5 cam, ending at a bolted anchor on the hanging slab."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.11c",
+        "anchor": "bolts",
+        "notes": "The line is the overhead corner with bolts (ignore its left-hand neighbor). It begins on flakes trending a little rightward, needing a few medium pieces, and finishes on the first-installed anchor belonging to Lamplighter's second pitch."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112154170"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112154170": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_another_man_s_car.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_banana_split": {
+    "area": "wa_banana_split_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "2 bolts",
+        "notes": "Pull through thin cracks on the small prow at the base, then follow faint seams, some of them horizontal, up the featured slab to a two-bolt anchor with old hangers."
+      },
+      {
+        "pitch": "2",
+        "anchor": "3 bolts",
+        "notes": "Climb the clear crack, watching for poison ivy at its foot. Where it splits, take the steeper branch to the top; there is one crux at the split and another above. The flatter branch is an easier variation at about 5.6 with heavy rope drag."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107662196"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107662196": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_banana_split.txt"
+      },
+      "changed": "Pitch table; no rappel line, the first drop is given as at least 35 m.",
+      "pitch_count_found": 2,
+      "other_findings": "Text: first rappel at least 35 m, with two ropes or a 70 m."
+    }
+  },
+  "ca_unexpected_difficulties": {
+    "area": "ca_slab_city_left",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Follow the jagged crack, very steep and strenuous to protect at the start, with medium cams and nuts up to about 4 inches. Keep to the crack rather than the corner, pass the first roof, continue a short way and traverse below the smaller roof to a sling belay beside a small notch."
+      },
+      {
+        "pitch": "2",
+        "anchor": "chains",
+        "notes": "Follow small seams onto the slab, using very small gear up to 1.5 inches, and finish at chains."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105904591"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105904591": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_unexpected_difficulties.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2,
+      "unsure": "The traverse to the sling belay is read as the end of pitch 1."
+    }
+  },
+  "wa_perfect_harmony": {
+    "area": "wa_sunshine_vista_easy_street",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 6,
+        "anchor": "bolts with lowering carabiners and rappel chains",
+        "notes": "Easy slab; the easier entry is to the left of bolt one. The crux, such as it is, comes at a featureless patch a little below the anchor."
+      },
+      {
+        "pitch": "2",
+        "bolts": 6,
+        "anchor": "bolts with fixed draws",
+        "notes": "Surmount a little overhang and trace the bolts through the gap in the vegetation, keeping the rope from snagging in it. Hearing each other from the top anchor can be hard because of sight lines and freeway noise."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106521698"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106521698": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_perfect_harmony.txt"
+      },
+      "changed": "Pitch table; two rappels are mentioned without a rope length, so no rappel line.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_nettlesome": {
+    "area": "wa_clem_s_holler",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.9+",
+        "crux": true,
+        "anchor": "chains",
+        "notes": "Tricky moves leave the ground for a heady step up onto a lip halfway up the face, the hardest point of the climb. Swing right and back left through a steeper bit just under the chain anchor."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.8",
+        "anchor": "chains",
+        "notes": "A change of style: thin friction slab with adequately safe but attention-getting bolting, to a chain anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105794275"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105794275": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_nettlesome.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_mining_for_gold": {
+    "area": "wa_domestic_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 21,
+        "bolts": 2,
+        "anchor": "chains",
+        "notes": "A large, hollow-sounding flake leads to a little ledge with bolts. Slab moves then gain a crack slanting left and a further small stance, and thin cracks with edges continue to the chain anchor on the third ledge."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 12,
+        "anchor": "chains",
+        "notes": "Enjoyable face climbing gains a gently rising horizontal crack for hands and fingers. It thins to a slab finish at chains; gear runs from small to large."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115150072"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115150072": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_mining_for_gold.txt"
+      },
+      "changed": "Pitch table; both pitches share the route grade so none is set per pitch.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_chocolate_confusion": {
+    "area": "wa_central_forested_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start by scrambling on The Apron's right-hand side to reach a crack in easy-angled slab. Follow it to a brief step, return leftward to a bolt, and make a small traverse to a lieback flake. From the flake's top, either tiptoe right or climb flakes up and leftward, finishing by a ramp and a bolted face onto a very large ledge."
+      },
+      {
+        "pitch": "2",
+        "notes": "A boulder move starts the pitch, then a slabby ramp leads to a crack that runs up toward a chimney-like pod with a 2 to 3 inch crack. Carry long runners."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108474284"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108474284": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_chocolate_confusion.txt"
+      },
+      "changed": "Pitch table written from the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "nl_murray_s_peak_straight_up": "no per-pitch text (bolt counts and lengths only); descent fields already filled",
+    "wa_iron_wall_canyonlands": "no per-pitch text; descent fields already filled or placeholder",
+    "wa_jacob_s_ladder": "text describes 4 pitches, row has 2, and does not say how they link",
+    "ca_mental_bankruptcy": "no per-pitch text; no descent given",
+    "wa_purdie_shuffle": "pitches are counted from a ledge part-way up the wall, reached by another route; third lead barely described",
+    "wa_east_face_12": "first pitch is described by little beyond its bolt count and a thin crack start"
+  }
+}
