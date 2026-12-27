@@ -79,7 +79,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 1. A climber starts a crew at a climb or area. A trigger (an automatic database step) adds them as a confirmed member.
 2. The organizer invites someone, who gets an alert. Or a climber asks to join a crew that is not private, and the organizer gets an alert.
 3. The invitee accepts for themselves; the organizer accepts or declines requests.
-4. Invite by email holds a spot. When that verified address signs up, or signs in, the invite becomes a member row that names the organizer as inviter, so they can accept it. If the climber blocked the organizer or does not take their invites, it stays waiting.
+4. Invite by email holds a spot. When that verified address signs up, or signs in, the invite becomes a member row that names the organizer as inviter, so they can accept it. If either of the two blocked the other, or the climber does not take the organizer's invites, it stays waiting.
 
 **Picking a day**
 
