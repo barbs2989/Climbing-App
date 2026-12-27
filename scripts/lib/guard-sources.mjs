@@ -294,6 +294,8 @@ export const MOVED = {
     "lib/useGroupDiscover.js", // finding a group to join: the filters, Near you, the list, Recommended for you (2026-12-26)
     "lib/useCrewUpdates.js", // what a crew shares: size, meeting spot, dates, float plan, itinerary, gear (2026-12-26)
     "lib/useGroupMembership.js", // getting into a group and out of one, and the one button that does it (2026-12-26)
+    "lib/useChatSending.js", // sending a message, photo or video, to a climber or a crew (2026-12-26)
+    "lib/useCrewJoinRequest.js", // asking to join a crew, and taking it back (2026-12-26)
     "lib/useCrewMembers.js", // who is in a crew: invites, requests, the vote to remove, handing over, leaving (2026-12-26)
     "lib/useCrewDays.js", // how a crew settles on a day: the six handlers behind the days on a crew card (2026-12-26)
     "lib/useFriends.js", // friends and friend requests: the lists, the read that fills them, send / take back / accept / decline (2026-12-26)
