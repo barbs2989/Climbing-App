@@ -302,7 +302,7 @@ const edgeList = [...edges.entries()].map(([k, kind]) => [...k.split(">"), kind]
 const counts = { parts: parts.length, lines: edgeList.length, files: reachable.size, tables: schemaTables.length, functions: fnNames.length, schedules: crons.size, workflows: workflows.length, hosts: Object.keys(partOfHost).length };
 const map = { note: "Worked out by scripts/build-system-map.mjs from lib/system-map-parts.mjs and the code. Never stored.", counts, parts, edges: edgeList, queryKeys, screenKeys, fileOwners };
 // EVERY PART HAS A PAGE THAT SAYS HOW IT WORKS (docs/system/<id>.md; docs/system/README.md has the format). The chart
-// shows it, the team reads it before changing the part, and the night reader compares it with the code. A part with no
+// shows it, the team reads it before changing the part, and the reader compares it with the code. A part with no
 // page, a page missing a section, or a page that does not name something the part holds fails the build: a table added
 // to a part is not on the map until the part's page says what it is.
 const PAGE_HEADS = ["What it does", "Step by step", "States and edge cases", "Rules", "Reads and writes", "What else changes", "Limits and known gaps", "Where the code is"];

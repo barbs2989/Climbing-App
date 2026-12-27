@@ -27,7 +27,7 @@
 //   node scripts/oneoff/inject-connect-request-journey-cases.mjs write-gone # just one
 //   node scripts/oneoff/inject-connect-request-journey-cases.mjs --restore
 //
-// It EDITS ClimbMatch.jsx IN PLACE, so do not commit while it is running -- #1190 was committed
+// It EDITS lib/useFriends.js IN PLACE (friend requests left ClimbMatch.jsx for that hook on 2026-12-26), so do not commit while it is running -- #1190 was committed
 // mid-suite and shipped whichever revert happened to be live. Two runs of this must never overlap
 // either: both snapshot and restore the same file, so the second would capture the first's injected
 // text and write it back as though it were the original.
@@ -39,7 +39,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const APP = path.join(ROOT, "ClimbMatch.jsx");
+const APP = path.join(ROOT, "lib", "useFriends.js");
 const BAK = path.join(ROOT, `.connect-request-cases.${process.pid}.bak`);
 const LOCK = path.join(ROOT, ".connect-request-cases.lock");
 const sum = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 12);
@@ -52,8 +52,8 @@ const CASES = [
     name: "write-gone",
     // The request now carries the optional note (0257); `_note` keeps this unique against the
     // re-ask inside _resolvePairClash, which passes `note`.
-    find: `send:()=>sendConnectionRequest(uid,c.id,_note)`,
-    repl: `send:()=>Promise.resolve()`,
+    find: `send: () => sendConnectionRequest(uid, c.id, _note)`,
+    repl: `send: () => Promise.resolve()`,
     // The assertion this case must fire, matched against FAIL lines only. Matching the text an
     // assertion prints when it PASSES reports MISSED against a guard firing correctly, which this
     // repo has done twice.
@@ -63,8 +63,8 @@ const CASES = [
     name: "hydra-gone",
     // The hydration now REPLACES the uuid half of friendReqOut on every read (0257 PR) instead of
     // concatenating once, so dropping the outgoing half means concatenating nothing.
-    find: `.filter(function(x){return !_isUid(x);}).concat(outgoing))`,
-    repl: `.filter(function(x){return !_isUid(x);}).concat([]))`,
+    find: `.filter(function (x) { return !_isUid(x); }).concat(outgoing))`,
+    repl: `.filter(function (x) { return !_isUid(x); }).concat([]))`,
     expect: "the pending request did not survive",
   },
 ];
@@ -73,7 +73,7 @@ function restore(quiet) {
   if (!fs.existsSync(BAK)) { if (!quiet) console.log("nothing to restore (no backup for this pid)"); return; }
   fs.copyFileSync(BAK, APP);
   fs.unlinkSync(BAK);
-  if (!quiet) console.log("restored ClimbMatch.jsx");
+  if (!quiet) console.log("restored lib/useFriends.js");
 }
 
 if (process.argv.includes("--restore")) { restore(); process.exit(0); }
@@ -121,7 +121,7 @@ for (const c of run) {
     restore(true);
     const after = read();
     if (sum(after) !== sum(before)) {
-      console.error(`TREE NOT RESTORED: ${sum(before)} != ${sum(after)} — ClimbMatch.jsx is NOT byte-identical`);
+      console.error(`TREE NOT RESTORED: ${sum(before)} != ${sum(after)} — lib/useFriends.js is NOT byte-identical`);
       bad++;
     } else {
       console.log(`restored byte-identically (${sum(after)})`);

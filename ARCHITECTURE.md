@@ -59,6 +59,8 @@ back the values and handlers the screens use. No screen changes.
 | `lib/useMyItineraries.js` (2026-12-26) | the trip plans a climber saved for themselves, the read of the account's copy, save and delete; drops the plans when the account changes | `uid`, `wishlist`, `addToObjectives`, `showToast`, `save` | `myItineraries`, `itinsUnavailable`, `itinsLoading`, `saveMyItin`, `deleteMyItin` |
 | `lib/usePushPermission.js` (2026-12-26) | phone notifications on this device: its state, the asking card, on and off, and the notification that opened the app | `uid`, `sessionKnown`, `showToast` | `push`, `refreshPush`, `pushAsk`, `pushBusy`, `maybeAskPush`, `snoozePushAsk`, `turnOnPush`, `turnOffPush`, `pushOpen`, `setPushOpen` |
 | `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `policyH`, `setPolicyH` |
+| `lib/useFriends.js` (2026-12-26) | friends and friend requests: the four lists, the read of your rows and the effect that fills the lists from it, and send / take back / accept / decline | `uid`, `blocked`, `maybeAskPush`, `showToast`, `save` | `connections`, `friendReqIn`, `friendReqOut`, `reqNotes` and their setters, `myConnQ`, `connectionsUnavailable`, `_connRow`, `_friendExtra`, `friendState`, `acceptReq`, `declineReq`, `sendReq`, `withdrawReq` |
+| `lib/useGroupFeeds.js` (2026-12-26) | the READ half of groups: every group's posts and events as the screens read them (rows from the database laid over the local ones) | `uid`, `createdGroups`, `openGroupId`, `groupPosts`, `events` | `_dbGroupIds`, `groupFeedQ`, `openGroupFeedQ`, `groupEventsQ`, `groupPostsAll`, `eventsAll`, `_openFeedOn` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
@@ -68,6 +70,14 @@ clean slice. Measured 2026-12-26: push permission (6), the policy prompt (6), co
 (9), itineraries (3), ratings and hazard votes were clean, and all moved that day; friends (43), groups (37) and crews (69) are not, because their handlers each
 reach into three or four other domains. Those need their borders cut down first (a handler that touches crews, chat
 and notifications is three handlers), which is a decision per handler, not a mechanical move.
+
+**Two ways into a tangled area, both used on 2026-12-26.** (1) *Take the part that is closed.* Friends as a whole
+had a border of 43, but most of that is other code READING the friends list. The lists, the read that fills them
+and the four request handlers read only `blocked` and the push prompt, so they moved as `lib/useFriends.js`; what
+writes the lists from outside (blocking someone, signing out, the Friends sheet) is handed the setters. (2) *Take
+the read half.* Groups' handlers are still tangled, but turning the database rows into the posts and events the
+screens draw is pure: it moved as `lib/useGroupFeeds.js`, and the handlers in `App` are unchanged. A read-half hook
+returns no handlers and is handed the local state it lays the rows over.
 
 **The rules a move follows** (each was learned on the first one):
 
