@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check:private-data — CAN SOMEBODY SEE, CHANGE OR TAKE WHAT IS NOT THEIRS? Asked of the real migrations.
 //
-// Owner, 2026-12-27: an automatic test in which made-up climbers try to read and change each other's private data after
+// Owner, 2026-12-26: an automatic test in which made-up climbers try to read and change each other's private data after
 // every database change. It replays every migration into PGlite (as check:vouch-rules does: no Docker, no credential,
 // no network, nothing live is touched) and asks three kinds of question:
 //

@@ -1,6 +1,6 @@
 name: Private data stays private
 
-# Can somebody see, change or take what is not theirs? (`npm run check:private-data`, owner 2026-12-27.) Every
+# Can somebody see, change or take what is not theirs? (`npm run check:private-data`, owner 2026-12-26.) Every
 # migration is replayed into a throwaway database on this runner, and made-up climbers try to reach each other's data:
 # the journeys of a group, a crew, an email invite and a friendship, and every table as a stranger and as a guest.
 # It holds no secret and reaches no real database, so it runs on every pull request that can change who reaches what.
