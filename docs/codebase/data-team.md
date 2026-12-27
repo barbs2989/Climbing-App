@@ -9,7 +9,8 @@ Read this before you run a batch, change a role, or change what the team is allo
 
 ## What the team does, and what it never does
 
-- **It fills blanks and locks what it confirms.** A value already on a page is never changed by the team. When
+- **It fills blanks and locks what it confirms.** A FACT already on a page is never changed by the team; the
+  live editor may reword a badly written text, with the same facts in it (*Re-checking live data*). When
   publishers disagree with the page, or with each other, the item is listed for the owner (*Needs you*).
 - **Every field** of a climb and its area, for **every discipline**, in **every state and province**
   (`scripts/data-team/fields.mjs`: 72 fields). Three kinds are handled differently:
@@ -30,6 +31,7 @@ Read this before you run a batch, change a role, or change what the team is allo
 | `data-reviewer` | Reads the facts a script could not settle against their pages | web search and fetch only |
 | `data-writer` | Turns confirmed facts into our own wording. Never sees a source page | none it can read with |
 | `data-editor` | Reads every new text: is the wording ours, is it factual, does it read well? A gate, it never rewrites | none it can read with |
+| `data-live-editor` | Reads text **already on a page**, whoever wrote it, beside the climb's own figures | none it can read with |
 | `data-publisher` | The only role that makes a batch go live, through the guarded writers | commands and files, no web |
 | `data-auditor-rules` | Runs the next read-only audit of live data in rotation | commands and files, no web |
 
@@ -256,6 +258,20 @@ are not filled by the team. Four cells were written as sentences on 2026-12-26 a
   left out of the batch, because a script cannot say whether a stored paragraph and a fresh fact agree, and no
   writer or editor runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
   A first-ascent line or parking name that STARTS with what the publisher says (then a date, or more words) agrees.
+- **Wording** (`next --line proofread`, role `data-live-editor`, `scripts/data-team/proofread.mjs`; owner,
+  2026-12-26: "add an editor agent that reviews already written text"). It reads every written text on up to 20
+  climbs and their areas together, with each climb's stored figures beside them, and asks: does it read well, does
+  it agree with the rest of the page, is it ours?
+  - *Reads badly*: the writer words it again from the text itself, and the live editor compares the two. It is
+    written only when the facts are the same and it reads better; a script also refuses a changed figure or row.
+  - *Contradicts a figure or another text*, or *reads as lifted*: listed, never reworded. Nobody on this line can
+    know which side is right, and rewording a lifted text would only disguise it.
+  - It never blanks a live text, never adds a fact, and leaves alone a locked value and any climb or area a climber
+    has edited. `data/research/data-team/proofread.jsonl` keeps a fingerprint of each text read, so a text is read
+    again only after it changes.
+  - The whole line moves with `advance`: read, reword, preview, then apply.
+  - First batch (2026-12-26, Colorado): 73 texts read, 66 passed, 7 read badly, none contradicted the page. 4 were
+    reworded and 3 kept, because the new version lost a detail or was no better.
 - **Rules** (`npm run data-team -- audit`, role `data-auditor-rules`): the next of the repo's read-only `audit:`
   scripts in rotation, with the size of its output compared with the last run.
 
@@ -284,6 +300,7 @@ the database gate, so nothing is lost while the table or the database is unavail
   | reviewer | Opus | high | Few facts, and it decides the safety ones |
   | writer | Opus | medium | Small input; the wording is what a climber reads |
   | editor | Sonnet | medium | Applies written tests to three questions |
+  | live editor | Sonnet | medium | Applies written tests to a page; compares a rewording with the original |
   | publisher | Haiku | low | Runs one command and reads its result; the scripts hold the rules |
   | rules auditor | Sonnet | low | Runs an audit and summarises it |
   | manager | Sonnet | medium | Follows a runbook |

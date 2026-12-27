@@ -46,7 +46,10 @@ from its own input: to run `evidence` a second time, run `take <batch> research`
 
 ## A session
 
-- Rhythm: three fill batches, then one verify batch, then one rules audit (start the `data-auditor-rules` role).
+- Rhythm: three fill batches, then one verify batch, one proofread batch (`next --line proofread`: the live editor
+  reads text already on the pages), then one rules audit (start the `data-auditor-rules` role).
+- A proofread batch moves with `advance` only: start each run file it prints, then `advance` again with `--journal`.
+  Read its preview. The `data-publisher` role runs the last `advance`, which applies it.
 - One batch at a time. The workflow runs its agents two at a time on this machine.
 - Stop the session when: the database gate reports slow reads; a usage limit is reached; two batches in a row
   fail; or a publish was not clean. Say why you stopped.
@@ -57,7 +60,7 @@ After each batch, read what `take`, `evidence` and `record` printed. When the SA
 more (a publisher whose quotes are never found, a field whose texts keep failing the copy check, a unit mix-up),
 record it for the role it helps:
 
-`npm run data-team -- lesson <researcher|reviewer|writer|editor|manager> "<one plain sentence>" --basis "<batch id and the count>"`
+`npm run data-team -- lesson <researcher|reviewer|writer|editor|live-editor|manager> "<one plain sentence>" --basis "<batch id and the count>"`
 
 A lesson adds know-how. It never tells a role to skip, lower or loosen a check; the command refuses that, and
 changing a threshold is the owner's decision. Report anything that looks like it needs one.

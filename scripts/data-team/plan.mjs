@@ -25,9 +25,9 @@ import { newBatchId, stamp } from "./batch.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ROUTE_FIELDS = FIELDS.filter((f) => f.on === "route" && f.write !== "open-data");
 const AREA_FIELDS = FIELDS.filter((f) => f.on === "area");
-const NARROW = "id,name,area_id,discipline,grade,pitches,stars,guide_stars,classic,classic_score";
-const WIDE = [...new Set(["id", "name", "area_id", "discipline", "grade", "pitches", ...ROUTE_FIELDS.map((f) => f.key), ...ROUTE_FIELDS.flatMap((f) => f.blankWith || [])])].join(",");
-// (glacier_travel, snow_in_season and commitment are registry fields, so WIDE already reads what the app's rule needs.)
+export const NARROW = "id,name,area_id,discipline,grade,pitches,stars,guide_stars,classic,classic_score";
+export const ROUTE_COLS = [...new Set(["id", "name", "area_id", "discipline", "grade", "pitches", ...ROUTE_FIELDS.map((f) => f.key), ...ROUTE_FIELDS.flatMap((f) => f.blankWith || [])])].join(",");
+// (glacier_travel, snow_in_season and commitment are registry fields, so ROUTE_COLS already reads what the app's rule needs.)
 const AREA_COLS = [...new Set(["id", "name", "parent_id", "area_type", "is_grouping", "dominant_discipline", ...AREA_FIELDS.map((f) => f.key)])].join(",");
 const MOUNTAIN = ["alpine", "ice", "mixed", "mountaineering", "scrambling"];
 const WINDOW = 30;   // climbs of one crag read in full at a time while looking for open ones
@@ -104,7 +104,7 @@ export function openFields(kind, row, disc, line, ctx) {
   return { wanted, skipped, low };
 }
 
-async function ledgerLocks(routeIds, now) {
+export async function ledgerLocks(routeIds, now) {
   const locked = new Set(), key = requireServiceKey();
   for (let i = 0; i < routeIds.length; i += 10) {
     const ids = routeIds.slice(i, i + 10).map((v) => `"${v}"`).join(",");
@@ -118,8 +118,11 @@ async function ledgerLocks(routeIds, now) {
   return locked;
 }
 
+/** How much a climb is used, from what a narrow read of it holds. */
+export const useOf = (r) => usageWeight({ classic: r.classic, classic_score: r.classic_score, guide_stars: r.guide_stars, stars: r.stars, listed: false });
+
 /** Every area under the given ones (themselves included), walked down parent_id. */
-async function subtree(rootIds, key) {
+export async function subtree(rootIds, key) {
   const all = new Map(), first = await selectAllIn("areas", AREA_COLS, "id", rootIds, { key });
   first.forEach((a) => all.set(a.id, a));
   let frontier = first.map((a) => a.id);
@@ -144,11 +147,11 @@ export async function planBatch({ line = "fill", areas, routes: want = 20, state
   const stateName = state || (latestCoverage().find((p) => p.id.split("_")[0] === String(areas[0]).split("_")[0]) || {}).state || String(areas[0]).split("_")[0];
   const log = readLog(stateName), sb = readBoard(), low = lowYield(sb);
   // Most-used climbs first; a climb whose every field has already been looked at is passed over without a read.
-  const ranked = narrow.map((r) => ({ r, w: usageWeight({ classic: r.classic, classic_score: r.classic_score, guide_stars: r.guide_stars, stars: r.stars, listed: false }) })).sort((a, b) => b.w - a.w).map((x) => x.r)
+  const ranked = narrow.map((r) => ({ r, w: useOf(r) })).sort((a, b) => b.w - a.w).map((x) => x.r)
     .filter((r) => fieldsFor("route", r, r.discipline).some((f) => !alreadyLooked(log, r.id, f.key, now)));
   // CRAG BY CRAG: a batch takes up to PER_AREA climbs from one crag before it moves to the next, so a researcher
   // opens a crag's pages once for many climbs. Crags go in order of how much their best climbs are used.
-  const weightOf = new Map(narrow.map((r) => [r.id, usageWeight({ classic: r.classic, classic_score: r.classic_score, guide_stars: r.guide_stars, stars: r.stars, listed: false })]));
+  const weightOf = new Map(narrow.map((r) => [r.id, useOf(r)]));
   const byArea = new Map();
   for (const r of ranked) { if (!byArea.has(r.area_id)) byArea.set(r.area_id, []); byArea.get(r.area_id).push(r); }
   const areaOrder = [...byArea].map(([id, list]) => [id, list.slice(0, PER_AREA).reduce((s, r) => s + weightOf.get(r.id), 0)]).sort((x, y) => y[1] - x[1]).map(([id]) => id);
@@ -166,7 +169,7 @@ export async function planBatch({ line = "fill", areas, routes: want = 20, state
     const areaFull = () => (taken >= PER_AREA && areaFields >= PER_AREA * THIN) || taken >= PER_AREA * 2;
     for (let at = 0; at < inArea.length && !areaFull() && !batchFull(); at += WINDOW) {
       const ids = inArea.slice(at, at + WINDOW).map((r) => r.id);
-      const wide = new Map((await selectAllIn("routes", WIDE, "id", ids, { key, pageSize: 200 })).map((r) => [r.id, r]));
+      const wide = new Map((await selectAllIn("routes", ROUTE_COLS, "id", ids, { key, pageSize: 200 })).map((r) => [r.id, r]));
       const locked = await ledgerLocks(ids, now);
       for (const id of ids) {
         if (areaFull() || batchFull()) break;

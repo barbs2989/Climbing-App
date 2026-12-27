@@ -198,7 +198,7 @@ export function rankSources(sb, field, discipline, state, n = 6) {
 }
 
 // ── lessons ───────────────────────────────────────────────────────────────────────────────────────────────────
-export const ROLES = ["researcher", "reviewer", "writer", "editor", "manager"];
+export const ROLES = ["researcher", "reviewer", "writer", "editor", "live-editor", "manager"];
 const lessonFile = () => path.join(ensure(DATA_DIR), "lessons.md");
 const LOOSENS = /\b(skip|ignore|bypass|disable|turn off|lower|loosen|relax|stop|no need|not necessary|don't|do not)\b[^.]{0,60}\b(check|checks|review|reviewer|evidence|copy|lock|locks|sample|threshold|rule|rules|quote|gate)\b/i;
 /** Why a lesson may not be adopted. Empty = fine. A tripwire on wording, not a proof: the real guard is that no threshold is read from this file. */

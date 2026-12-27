@@ -23,6 +23,7 @@ const sources = await import("./sources.mjs");
 const batch = await import("./batch.mjs");
 const ev = await import("./evidence.mjs");
 const cc = await import("./copycheck.mjs");
+const pr = await import("./proofread.mjs");
 const learn = await import("./learn.mjs");
 const plan = await import("./plan.mjs");
 const pub = await import("./publish.mjs");
@@ -69,7 +70,7 @@ for (const r of ["data-researcher", "data-auditor-facts", "data-reviewer"]) {
   ok(x.name === r && x.tools.length > 0, `${r}: lists its tools (a role with no list inherits every tool)`);
   ok(x.tools.every((t) => WEB.includes(t)), `${r}: reads the web and holds nothing else (${x.tools.join(", ")})`);
 }
-for (const r of ["data-writer", "data-editor"]) {
+for (const r of ["data-writer", "data-editor", "data-live-editor"]) {
   const x = role(r);
   ok(x.tools.length > 0 && !x.tools.some((t) => [...WEB, ...HANDS, "Read", "Grep"].includes(t)), `${r}: cannot read a page, a file or run anything (${x.tools.join(", ")})`);
 }
@@ -80,7 +81,7 @@ for (const r of ["data-publisher", "data-auditor-rules"]) {
 // The model and effort each role runs at (owner, 2026-12-26: "use the correct model and effort per agent"). A role
 // with neither inherits the session's, which on the build session was the highest effort there is: bulk reading
 // at the price of deep reasoning. Changing a line here is a decision about cost and care, so it is made on purpose.
-const RUNS_AT = { "data-manager": "sonnet medium", "data-researcher": "sonnet medium", "data-auditor-facts": "sonnet medium", "data-reviewer": "opus high", "data-writer": "opus medium", "data-editor": "sonnet medium", "data-publisher": "haiku low", "data-auditor-rules": "sonnet low" };
+const RUNS_AT = { "data-manager": "sonnet medium", "data-researcher": "sonnet medium", "data-auditor-facts": "sonnet medium", "data-reviewer": "opus high", "data-writer": "opus medium", "data-editor": "sonnet medium", "data-live-editor": "sonnet medium", "data-publisher": "haiku low", "data-auditor-rules": "sonnet low" };
 for (const [r, at] of Object.entries(RUNS_AT)) { const x = role(r); ok(x.model + " " + x.effort === at, `${r}: runs on ${at} (file says ${x.model || "no model"} ${x.effort || "no effort"})`); }
 ok(fs.readdirSync(path.join(ROOT, ".claude", "agents")).filter((f) => /^data-.*\.md$/.test(f)).length === Object.keys(RUNS_AT).length, "every data-team role file has its model and effort pinned here");
 const manager = role("data-manager");
@@ -89,7 +90,7 @@ const appliers = fs.readdirSync(path.join(ROOT, ".claude", "agents")).filter((f)
 ok(appliers.length === 1 && appliers[0] === "data-publisher.md", `only the publisher is told how to apply a batch (${appliers.join(", ")})`);
 const wf = fs.readFileSync(path.join(ROOT, ".claude", "workflows", "data-team.js"), "utf8");
 ok(wf.includes("const RUN = args // RUN"), "the workflow file keeps the line `brief` fills in");
-ok(!/general-purpose/.test(wf) && (wf.match(/agentType:/g) || []).length === 1 && (wf.match(/\bas\((c\.role|'data-[a-z-]+'),/g) || []).length === 4 && !/[^.\w]agent\((?!RUN|prompt)/.test(wf), "every agent in the workflow runs as a data-team role");
+ok(!/general-purpose/.test(wf) && (wf.match(/agentType:/g) || []).length === 1 && (wf.match(/\bas\((c\.role|'data-[a-z-]+'),/g) || []).length === 7 && !/[^.\w]agent\((?!RUN|prompt)/.test(wf), "every agent in the workflow runs as a data-team role");
 
 // ── 4. evidence ───────────────────────────────────────────────────────────────────────────────────────────────
 const PAGE = "Godzilla is the classic of the Lower Town Wall. The route is 110 feet long and protected by gear to three inches. First climbed by Don Harder and Donn Heller in 1972. Rappel from the chains with a single 70 meter rope. " + "Filler words about the weather and the river. ".repeat(20);
@@ -201,6 +202,20 @@ b3.texts[0] = { ...b3.texts[0], value: "The route is 110 feet long and protected
 cc.checkBatch(b3, [PAGE]);
 ok(b3.texts[0].copy.status === "blank", "a text that fails its second writing is left blank, not written a third time");
 
+// ── 5b. the live editor's line ────────────────────────────────────────────────────────────────────────────────
+const LJ = (o) => ({ reads: "well", agrees: "yes", own: "yes", reason: "", ...o }), HZ = F("hazards"), OLD = ["Rock is loose above bolt 3, so it is loose there."];
+ok(pr.outcomeOf(LJ()) === "ok" && pr.outcomeOf(LJ({ reads: "poor" })) === "poor" && pr.outcomeOf(null) === "unanswered", "a live text passes only on a clear answer to all three questions");
+ok(pr.outcomeOf(LJ({ agrees: "no", reads: "poor" })) === "conflict" && pr.outcomeOf(LJ({ own: "lifted", reads: "poor" })) === "lifted", "a live text that contradicts the page, or reads as lifted, is listed and never reworded");
+ok(pr.polishErrors(HZ, OLD, ["Rock is loose above bolt 4."]).some((w) => /figures changed/.test(w)) && pr.polishErrors(HZ, OLD, ["Rock is loose."]).length > 0 && pr.polishErrors(HZ, OLD, ["Loose rock above bolt 3."]).length === 0, "a rewording may not change, lose or add a figure");
+const lb = () => ({ id: "x", targets: [{ kind: "route", id: "r1", name: "One", live: { hazards: OLD, overview: "Fine as it is.", crux: "The roof." } }], texts: [] });
+const poorOne = (cmp, value = ["Loose rock above bolt 3."]) => { const b = lb(); pr.takeRead(b, [{ target: "r1", field: "hazards", ...LJ({ reads: "poor", reason: "said twice" }) }, { target: "r1", field: "overview", ...LJ() }]); pr.takePolish(b, value ? [{ target: "r1", field: "hazards", value }] : [], cmp ? [{ target: "r1", field: "hazards", ...cmp }] : []); return b; };
+const good = poorOne({ same_facts: "yes", reads: "well", reason: "" }), planned = pr.proofPlan(good, "route");
+ok(planned.length === 1 && Object.keys(planned[0].set).join() === "hazards" && planned[0].expect.hazards === OLD, "only the reworded text is written, and only over the text that was read");
+ok([poorOne({ same_facts: "no", reads: "well", reason: "lost the place" }), poorOne({ same_facts: "yes", reads: "poor", reason: "" }), poorOne(null), poorOne(null, null)].every((b) => !pr.proofPlan(b, "route").length && b.texts[0].outcome === "kept"), "a rewording that is turned down, not compared or never written leaves the live text as it is: never blank");
+ok(good.texts.find((t) => t.field === "crux").outcome === "unanswered", "a text nobody answered for is not recorded as read");
+const row1 = { id: "r1", hazards: OLD, overview: "Fine.", crux: "" };
+ok(pr.openTexts("route", row1).join() === ["overview", "hazards"].sort((a, b) => (FIELDS.findIndex((f) => f.key === a) - FIELDS.findIndex((f) => f.key === b))).join() && !pr.openTexts("route", row1, { locked: new Set(["r1/hazards"]) }).includes("hazards") && !pr.openTexts("route", row1, { seen: new Map([["route:r1/hazards", pr.fingerprint(OLD)]]) }).includes("hazards") && pr.openTexts("route", row1, { seen: new Map([["route:r1/hazards", "old"]]) }).includes("hazards"), "a locked text is not read, nor one already read, until it changes");
+
 // ── 6. stamps and the publisher ───────────────────────────────────────────────────────────────────────────────
 const b4 = B();
 b4.facts = [
@@ -309,4 +324,4 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
 
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.error(`check:data-team: ${failed} of ${n} checks failed`); process.exit(1); }
-console.log(`check:data-team: ${n} checks passed (${FIELDS.length} fields, ${sources.REGISTRY.length} publishers, 8 roles)`);
+console.log(`check:data-team: ${n} checks passed (${FIELDS.length} fields, ${sources.REGISTRY.length} publishers, ${Object.keys(RUNS_AT).length} roles)`);

@@ -1,8 +1,8 @@
 export const meta = {
   name: 'data-team',
-  description: 'One stage of a data-team batch: the researchers, or the reviewer then the writers and editors',
+  description: 'One stage of a data-team batch: the researchers, or the reviewer then the writers and editors, or the live editor',
   whenToUse: 'Run by the data manager with the run file that `npm run data-team -- brief <batch> <stage>` writes. The data is already inside that file: never type a batch into args by hand.',
-  phases: [{ title: 'Research' }, { title: 'Review' }, { title: 'Write' }, { title: 'Edit' }],
+  phases: [{ title: 'Research' }, { title: 'Review' }, { title: 'Write' }, { title: 'Edit' }, { title: 'Proofread' }],
 }
 
 // THE DATA TEAM'S AGENT STAGES (docs/codebase/data-team.md).
@@ -27,6 +27,9 @@ const VERDICTS = S({ tag: STR, verdicts: LIST(S({ id: STR, decision: { type: 'st
 const TEXTS = S({ tag: STR, texts: LIST(S({ target: STR, field: STR, value: {}, facts_used: LIST(STR) }, ['target', 'field', 'value', 'facts_used'])) }, ['tag', 'texts'])
 const ONE = (...v) => ({ type: 'string', enum: v })
 const JUDGED = S({ tag: STR, judgements: LIST(S({ target: STR, field: STR, wording: ONE('ours', 'close'), factual: ONE('yes', 'no'), reads: ONE('well', 'poor'), reason: STR }, ['target', 'field', 'wording', 'factual', 'reads', 'reason'])) }, ['tag', 'judgements'])
+
+const READ = S({ tag: STR, judgements: LIST(S({ target: STR, field: STR, reads: ONE('well', 'poor'), agrees: ONE('yes', 'no'), own: ONE('yes', 'lifted'), reason: STR }, ['target', 'field', 'reads', 'agrees', 'own', 'reason'])) }, ['tag', 'judgements'])
+const COMPARED = S({ tag: STR, comparisons: LIST(S({ target: STR, field: STR, same_facts: ONE('yes', 'no'), reads: ONE('well', 'poor'), reason: STR }, ['target', 'field', 'same_facts', 'reads', 'reason'])) }, ['tag', 'comparisons'])
 
 // A session reads role files from the folder it STARTED in. One that entered a worktree afterwards (the build
 // session) cannot see that worktree's roles, so `brief --inline-roles` carries each role's instructions, model
@@ -95,6 +98,33 @@ if ((RUN.write || []).length) {
         { label: c.key.replace('write', 'edit'), phase: 'Edit', schema: JUDGED })
       if (!r) { out.failed.push(c.key + ' (editor)'); return null }
       out.judged += (r.judgements || []).length
+      return true
+    },
+  )
+}
+
+// The live editor's line (scripts/data-team/proofread.mjs): text already on a page is read, and what reads badly is
+// reworded from itself and compared with what it would replace.
+if ((RUN.proof || []).length) {
+  phase('Proofread')
+  const res = await parallel(RUN.proof.map((c) => () => as('data-live-editor', c.prompt, { label: c.key, phase: 'Proofread', schema: READ })))
+  res.forEach((r, i) => { if (!r) out.failed.push(RUN.proof[i].key); else out.judged += (r.judgements || []).length })
+}
+if ((RUN.polish || []).length) {
+  await pipeline(
+    RUN.polish,
+    async (c) => {
+      const r = await as('data-writer', c.head, { label: c.key, phase: 'Write', schema: TEXTS })
+      if (!r) { out.failed.push(c.key); return null }
+      out.texts += (r.texts || []).length
+      return r.texts || []
+    },
+    async (texts, c) => {
+      const pairs = c.before.map((x) => ({ ...x, after: ((texts || []).find((t) => t.target === x.target && t.field === x.field) || {}).value })).filter((x) => x.after != null)
+      if (!pairs.length) return null
+      const r = await as('data-live-editor', c.compareHead + '\n\nEntries:\n' + JSON.stringify(pairs, null, 1), { label: c.key.replace('polish', 'compare'), phase: 'Proofread', schema: COMPARED })
+      if (!r) { out.failed.push(c.key + ' (compare)'); return null }
+      out.judged += (r.comparisons || []).length
       return true
     },
   )
