@@ -161,6 +161,11 @@ Measured 2026-12-26: moving those 33 out took the main chunk from 1,822 KB to 1,
 compressed). It had grown from 1,555 KB in six weeks because a new sheet was added to `App` with a
 plain `import`, which puts it in the main chunk whether or not a first screen draws it.
 
+- **Text only a pop-up shows travels with the pop-up.** The 49 skill cards (`lib/skillGuides.js`, 78 KB) were in
+  the main chunk because the skill's name on a profile imported them to ask one thing, *does this skill have a
+  card?* That question now has its own few bytes (`lib/skillGuideKeys.js`, held equal to the cards by
+  `check:skill-guides`), and the cards arrive with `SkillGuideSheet`, the 34th pop-up on the list above. A new
+  table of prose follows the same split: the small answer the first screen needs, apart from the text.
 - **A pop-up, sheet or screen `App` opens on a tap goes in `lib/lazyScreens.js`**, not in a plain
   import at the top of `ClimbMatch.jsx`. Leave it eager only if `App` hands it a ref it uses in the
   same pass that opens it (the two chat screens: the scroll to the newest message), or reads a
