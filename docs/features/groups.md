@@ -308,9 +308,9 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 | `src/components/GroupPostCard.tsx` | `GroupPostCard`, one post in the Discussion: words, photo grid, counts, Like · Comment · Share, its comments |
 | `src/components/GroupPostMenu.tsx`, `src/components/GroupPostShareSheet.tsx` | a post's ⋯ menu; sending a post's link to a friend or a crew |
 | `src/components/GroupComments.tsx` | `GroupComments`, the comments under a post or an event: one wiring of the app's comment handlers for both |
-| `src/components/GroupEventPage.tsx` | `GroupEventPage`, one event (`openEvent`), with the host's series tools |
-| `src/components/GroupInviteSheet.tsx`, `src/components/GroupEventInvite.tsx` | inviting friends to a group and to an event; both draw `src/components/GroupFriendPicker.tsx` |
-| `src/components/GroupJoinAskSheet.tsx`, `src/components/GroupReportSheet.tsx`, `src/components/GroupMemberActionSheet.tsx` | the rules-and-questions sheet; reporting a group, post or comment; removing, banning or declining someone. What is typed in each lives in the sheet, not in `App` |
+| `src/components/GroupEventPage.tsx` | `GroupEventPage`, one event, with the host's series tools |
+| `src/components/GroupInviteSheet.tsx`, `src/components/GroupEventInvite.tsx` | inviting friends to a group and to an event; both draw GroupFriendPicker.tsx |
+| `src/components/GroupJoinAskSheet.tsx`, `src/components/GroupReportSheet.tsx`, `src/components/GroupMemberActionSheet.tsx` | the rules-and-questions sheet; reporting a group, post or comment; removing, banning or declining someone. What is typed in each lives in the sheet, not in App |
 | `src/components/GroupFormSheet.tsx`, `lib/useGroupFormActions.js`, `lib/groupDraft.js` | the *Create a group* / *Group settings* form; saving it, deleting the group and handing it over; what the typed form becomes on the group, or why it cannot be saved yet |
 | `lib/useGroupPageState.js` | `useGroupPageState`, what an open group remembers while another screen covers it: the draft per group, the post being edited, the sort. The drafts go when the account changes |
 | `lib/useGroupPostActions.js` | `useGroupPostActions`: edit, pin, react to, save and delete a post |

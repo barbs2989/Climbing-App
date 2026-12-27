@@ -124,7 +124,7 @@ export default function GroupFormSheet({draft,setGroupForm,group,memberProfiles,
         <GroupPhotoFields name={draft.name} avatarUrl={draft.avatarUrl||""} coverUrl={draft.coverUrl||""} uid={uid||null} showToast={showToast} onBusy={photoBusy=>change({photoBusy})} onChange={change}/>
 
         {H("Make it yours","Optional. A colour, a banner, a welcome note, links and what to call moderators.")}
-        <GroupCustomizeFields draft={draft} onChange={edit}/>
+        <GroupCustomizeFields draft={draft} onChange={patch=>edit({...patch})}/>
 
         {H("Disciplines","Pick any your group climbs — no single focus required.")}
         <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
