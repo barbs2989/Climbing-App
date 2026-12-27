@@ -18,7 +18,7 @@ One structured answer: `tag` (copied from the brief), `facts`, `dry`.
 A fact is `{ target, field, value, evidence, tried }`.
 
 - `target`: the id from the brief, exactly. A place marked `@...` in an official brief is a target too.
-- `field`: the field key. For an object field name the part: `access.landManager`, `road.status`, `emergency.county`.
+- `field`: the field key. For an object field name the part: `access.land_manager`, `road.status`, `emergency.county`.
 - `value`: what the field holds, in the field's own shape and unit.
   - number fields: a number. `length_m` is metres, `gain_ft` and elevations are feet, `dist_km` is kilometres.
     Convert when the page uses the other unit and say so in `fact`.
@@ -56,6 +56,18 @@ dry is not asked for again for months, so list it only after you really looked.
 6. When two publishers disagree, return BOTH as separate facts with their own evidence. Do not pick one.
 7. Stop when the listed publishers are exhausted. Do not search for a field nobody publishes for a single climb
    (how crowded one sport route gets) unless a page you already have open states it.
+
+## The quote has to show the value
+
+A script reads your quote and looks for the value in it. A figure must be IN the quoted words (in either unit),
+and so must every surname you give. A quote that does not show the value sends the fact to a reviewer, or holds
+it back.
+
+- `ffa` (first FREE ascent) only when the page says free: "FFA", "first free ascent", "freed". A line that reads
+  "FA: Name" on a sport climb is a first ascent; it is not reported as `ffa`. `fwa` only when the page says winter.
+- A figure you worked out (adding the pitches' bolts, converting a season from "good in winter") is not on the
+  page. Report what the page states, or report the field dry.
+- Copy a name as the page spells it.
 
 ## One field, one fact
 

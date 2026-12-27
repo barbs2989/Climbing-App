@@ -1,0 +1,445 @@
+{
+ "job": "dt-2026-12-27-fill-001-routes",
+ "table": "routes",
+ "at": "2026-12-27T00:15:05.543Z",
+ "rows": [
+  {
+   "id": "ny_chapel_pond_power_play",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Power Play wall",
+    "detailed_rack": "Bring rock gear as well as screws: nuts, plus cams up to #0.75. Save a small nut for the top belay. Carry more screws than usual if you plan to run the first two pitches together.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_power_play_direct",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Power Play wall",
+    "detailed_rack": "Screws cover most of it, but the lower section also takes cams, so add a few.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_big_brother",
+   "before": {
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Take some rock gear for the pillar. About halfway up, the left side has a few placements.",
+    "rope_note": "Many parties link the pitches.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_spike",
+   "before": {
+    "face": null,
+    "crux": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "wall right of Power Play / Lilith area",
+    "crux": "The rightward traverse to a ledge on the first pitch, just past the second tree",
+    "detailed_rack": "Pack for both rock and ice: your ice and mixed gear, plus rock protection up to 3 in.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_chouinard_s_gully",
+   "before": {
+    "access": null,
+    "permit": null,
+    "seasonal_guidance": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "seasonal_guidance": {
+     "optimalWindow": "shaded; forms early, lasts well into spring"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_pussyfootin_with_lilith",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "The crack wants a complete set of rock gear up to 2 in. Add several screws for the ice.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_patey_s_gully",
+   "before": {
+    "crux": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "High in the first-pitch corner, where you move right and up",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_chapel_pond_slabs",
+   "before": {
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "seasonal_guidance": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "anorthosite",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "seasonal_guidance": {
+     "optimalWindow": "ice forms early"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_crystal_ice_tower",
+   "before": {
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_evisceration",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Quickdraws and a couple of cams, nothing bigger than 1 in.",
+    "access": {
+     "land_manager": "New York State DEC, Giant Mountain Wilderness"
+    },
+    "permit": "No entry fee (2026); the climb is in the Giant Mountain Wilderness, state land that is open all year.",
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_the_cascade",
+   "before": {
+    "crux": null,
+    "what_to_bring": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Topping out the first waterfall",
+    "what_to_bring": [
+     "Skis or snowshoes for the walk up the drainage"
+    ],
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_sisters_right",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_cysty_ugler",
+   "before": {
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Carry a full set of rock gear up to 3 inches as well as ice screws.",
+    "rope_note": "A 60 m rope only just reaches when lowering; knot the end",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_cascade_ice_dance",
+   "before": {
+    "detailed_rack": null,
+    "rope_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Bring rock protection in addition to screws: the line passes a rock step as well as ice.",
+    "rope_type": "doubles",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_wetfoot",
+   "before": {
+    "detailed_rack": null,
+    "rope_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Pack stubby screws, since the ice is thin on both pitches.",
+    "rope_type": "doubles",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_feeding_frenzy",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_pitchoff_left",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "The ice takes good screws. For a top rope, bring what you need to rig a tree anchor; there are plenty of trees to choose from.",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_pitchoff_quarry",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "A static line is the thing to have for rigging top ropes. If you plan to lead, take plenty of slings and keep your screws to short and medium lengths.",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_biscotti",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Screws protect the pitch. A few pitons are an optional extra.",
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_boozer",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "New York State DEC, Sentinel Range and High Peaks Wilderness"
+    },
+    "emergency": {
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-697-7264 (1-833-NYS-RANGERS)",
+     "county": "Essex County",
+     "sheriffDispatch": "911; Essex County 24-hour non-emergency (518) 873-2116",
+     "notes": "cell service unreliable in the Adirondacks"
+    }
+   }
+  }
+ ]
+}

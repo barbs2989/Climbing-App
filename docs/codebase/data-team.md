@@ -62,6 +62,25 @@ Every command prints the next one. A batch is one file outside the repo (`~/dev/
 | Publish | the `data-publisher` role: `publish <batch>`, then `publish <batch> --apply` | Preview first. Writes go through `enrich:apply` and `runDataJob` only, one a second, re-read and compared, with an undo file |
 | Record | `record <batch>` | Research log, source scoreboard, activity for the desk |
 
+**One command per hand-off:** `npm run data-team -- advance <batch> [--journal <the last run's transcript folder>]`
+works out where the batch stands from its stamps and runs every script step up to the next round of agents: it
+reads the round in, checks the evidence, writes the next run file, runs the publish preview, and (called once
+more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
+failed step stops it. The table's commands still work one at a time.
+
+**Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
+keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
+when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
+from the next county). Run the preview again afterwards.
+
+**A thin batch takes more climbs.** When the climbs picked have little left to find (under about eight open
+fields a climb, as on a return visit to a crag), a crag gives up to twice as many climbs and the batch up to
+twice as many, and one researcher takes up to twenty of them: three researchers were once spent on 64 fields.
+
+**Two batches may overlap.** While one batch is with the reviewers, the next may be planned and researched: a
+plan never hands out a climb that a batch not yet recorded is working (`record` marks the batch; a batch older
+than three days no longer holds its climbs). Publish one batch at a time.
+
 Commands that touch the database wait for a place at the database gate (`~/dev/db-throttle`). A session that
 already holds one passes `--slot <its name>`.
 
@@ -175,7 +194,7 @@ Committed under `data/research/data-team/`, so every session on every machine st
   really showed the fact and how often the fact held up. It orders the publishers a researcher is told to try,
   keeps every third place for one that has hardly been tried, and puts a publisher that supplies more than half
   of all confirmed facts last.
-- **Fields nobody publishes**: a field confirmed less than 3% of the time over 200 asks, for one discipline group,
+- **Fields nobody publishes**: a field confirmed less than 3% of the time over 100 asks, for one discipline group,
   is no longer asked for. Every tenth batch asks for everything again.
 - **Lessons** (`lessons.md`): short notes each role is briefed with, added by the manager when the same cause
   shows three times: `npm run data-team -- lesson <role> "<text>" --basis "<batch and count>"`.
@@ -190,11 +209,39 @@ it still lacks divided by the turns it has had, so large states get more batches
 Every fourth batch goes to the mountain disciplines. Within an area the most-used climbs go first, and the area
 itself is a target beside them.
 
+## Which fields a climb has
+
+**The app's rule, not the team's.** `relevant()` in `scripts/data-team/fields.mjs` asks `lib/fieldScope.js`, the one
+rule the edit sheet and the route page share, so a field is researched exactly where the page draws it: a scramble
+and a walk-up have a descent and route sections but no rack, rope or rappels; a Class 1-3 walk-up has a rope only
+when `glacier_travel` is yes; bolts are asked on sport, trad and aid; a single sport pitch has no descent; waterfall
+ice takes the crag page and alpine ice the mountain plan; a boulder has a landing, pads and a start, and no anchor.
+A field the app has merged into another (`pro_tips` into beta, `best_season` into the season guidance,
+`rappel_count_note` into the rappel table) is re-checked where one is stored and never filled where none is.
+The registry kept its own gating until 2026-12-26; an audit that day found it wrong in fifteen places. The
+self-test pins the rule for every kind of climb.
+
+Each field's one line in the registry is what the researcher and the writer are told it holds, so that line says
+the value's form (a French alpine grade, a bare roman numeral, a window with no sentence), its limit, its row keys
+(`pitch_detail`, `rappel_detail`, `approach_variants`, `bivy`) and what belongs in another field.
+
+**Three columns are objects, never a sentence:** `timing`, `crowds` and `seasonal_hazards` (`lib/objKeys.js`).
+`crowds` is researched key by key; `timing` (a figure with one source, the planner) and `seasonal_hazards` (nested)
+are not filled by the team. Four cells were written as sentences on 2026-12-26 and set back to blank the same day
+(`records/undo/dt-2026-12-26-object-cells-back-to-blank-*.json`).
+
+**Not the team's:** coordinates, tracks and waypoints (the open-data pass), the trip plan (`itinerary`),
+`rack_items`, `partner_requirements`, and the classification columns, which are re-checked and never filled.
+
 ## Re-checking live data
 
 - **Facts** (`--line verify`, role `data-auditor-facts`): the same pipeline, except the researcher is not told the
   stored value. A script compares afterwards. A live value two publishers confirm is locked as it stands; one they
   contradict is listed for the owner. Nothing is written to a page.
+  A re-check compares VALUES only (a grade, a count, a length, an aspect, a name): written text and row lists are
+  left out of the batch, because a script cannot say whether a stored paragraph and a fresh fact agree, and no
+  writer or copy checker runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
+  A first-ascent line or parking name that STARTS with what the publisher says (then a date, or more words) agrees.
 - **Rules** (`npm run data-team -- audit`, role `data-auditor-rules`): the next of the repo's read-only `audit:`
   scripts in rotation, with the size of its output compared with the last run.
 
@@ -258,3 +305,22 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
   reads as "not on the page".
 - The copy check sees only pages the batch cited. Text that matches a page nobody cited is caught later by
   `audit:copied-prose`.
+
+## A text that could not be compared is not written (2026-12-27)
+
+The copy checker and `enrich:apply` both compare a text with its source page. When every fact behind a text rests on
+pages no script could read, neither had anything to compare, and the text used to go live on the reviewer's reading
+alone. `publish` now holds such a text back ("its source pages could not be read by a script"). 25 of 910 texts already
+live were in that state; an independent comparison with the pages passed 13 distinct texts and questioned 3 (one
+close in wording, two saying more than the page), and those 3 cells were set back to blank through `runDataJob`.
+
+More rules from the same day:
+
+- **A scramble is never roped.** A gear line (`what_to_bring`, `detailed_rack`, `pro_tips`, `rope_note`) on a
+  scramble or a Class 1-3 route that mentions a rope, rappel, belay or harness is held back at publish.
+- **`start_type` is `Sit` or `Stand`.** The app shows it as a short Start figure and the edit form offers those two.
+  The starting holds belong in `beta`. The first bouldering batch returned ten hold descriptions; all were held.
+- **Several small places share a researcher.** A place with fewer than 4 climbs in the batch is bundled with its
+  neighbours, up to 6 climbs a researcher (a batch of 20 peaks planned 19 researchers; it ran with 7).
+- **An operator's or county's own site is added to `sources.json` as official before the review round** when most
+  reviewer questions ask whether it is the land manager's page (Ouray: 261 questions became 144).

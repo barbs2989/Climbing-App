@@ -18,7 +18,7 @@ import { selectAllIn, SUPABASE_URL, headers, requireServiceKey } from "../lib/su
 import { isActiveLock } from "../lib/research-ledger.mjs";
 import { usageWeight } from "../lib/coverage.mjs";
 import { isFillerApproach, isFillerDescent } from "../../lib/fillerText.js";
-import { FIELDS, relevant, blank } from "./fields.mjs";
+import { FIELDS, relevant, blank, needsWriter } from "./fields.mjs";
 import { readLog, alreadyLooked, rankSources, readBoard, lessonsFor, lowYield, group3, DATA_DIR } from "./learn.mjs";
 import { newBatchId, stamp } from "./batch.mjs";
 
@@ -27,6 +27,7 @@ const ROUTE_FIELDS = FIELDS.filter((f) => f.on === "route" && f.write !== "open-
 const AREA_FIELDS = FIELDS.filter((f) => f.on === "area");
 const NARROW = "id,name,area_id,discipline,grade,pitches,stars,guide_stars,classic,classic_score";
 const WIDE = [...new Set(["id", "name", "area_id", "discipline", "grade", "pitches", ...ROUTE_FIELDS.map((f) => f.key), ...ROUTE_FIELDS.flatMap((f) => f.blankWith || [])])].join(",");
+// (glacier_travel, snow_in_season and commitment are registry fields, so WIDE already reads what the app's rule needs.)
 const AREA_COLS = [...new Set(["id", "name", "parent_id", "area_type", "is_grouping", "dominant_discipline", ...AREA_FIELDS.map((f) => f.key)])].join(",");
 const MOUNTAIN = ["alpine", "ice", "mixed", "mountaineering", "scrambling"];
 const WINDOW = 30;   // climbs of one crag read in full at a time while looking for open ones
@@ -79,7 +80,7 @@ export function isBlank(f, row) {
   if (f.key === "descent_text" && isFillerDescent(v)) return true;
   return blank(v) && (f.blankWith || []).every((k) => blank(row[k]));
 }
-const fieldsFor = (kind, row, disc) => (kind === "route" ? ROUTE_FIELDS : AREA_FIELDS).filter((f) => relevant(f, { discipline: disc, pitches: row.pitches }));
+const fieldsFor = (kind, row, disc) => (kind === "route" ? ROUTE_FIELDS : AREA_FIELDS).filter((f) => relevant(f, { ...row, discipline: disc }));
 
 /**
  * Pure: which fields of one climb (or area) are open for this line.
@@ -93,6 +94,9 @@ export function openFields(kind, row, disc, line, ctx) {
     const empty = isBlank(f, row);
     if (line === "fill" ? !empty : empty) continue;
     if (line === "fill" && f.write === "owner") continue; // a classification is never blank-filled by the team
+    // A RE-CHECK COMPARES VALUES, NOT PROSE. A script can say whether two figures agree; it cannot say whether a
+    // stored paragraph and a fresh fact do. The first re-check batch asked for 13 text fields and had them written.
+    if (line === "verify" && (needsWriter(f) || f.shape === "object")) continue;
     if (alreadyLooked(ctx.log, row.id, f.key, now)) { skipped.push(f.key); continue; }
     if (ctx.low && ctx.low.has(f.key + "|" + group3(disc))) { low.push(f.key); continue; }
     wanted.push(f.key);
@@ -131,12 +135,12 @@ async function subtree(rootIds, key) {
  * Build a batch. opts: { line, areas: [ids], routes: n, state, disciplines? }.
  * Returns the batch object (unsaved) and a short summary.
  */
-export async function planBatch({ line = "fill", areas, routes: want = 20, state = null, disciplines = null, now = new Date() }) {
+export async function planBatch({ line = "fill", areas, routes: want = 20, state = null, disciplines = null, now = new Date(), busy = new Set() }) {
   if (!areas || !areas.length) throw new Error("name at least one area (a crag, a peak or a region): --area <id>");
   const key = requireServiceKey();
   const tree = await subtree(areas, key);
   if (!tree.size) throw new Error(`no such area: ${areas.join(", ")}`);
-  const narrow = (await selectAllIn("routes", NARROW, "area_id", [...tree.keys()], { key })).filter((r) => !disciplines || disciplines.includes(r.discipline));
+  const narrow = (await selectAllIn("routes", NARROW, "area_id", [...tree.keys()], { key })).filter((r) => !disciplines || disciplines.includes(r.discipline)).filter((r) => !busy.has(r.id));
   const stateName = state || (latestCoverage().find((p) => p.id.split("_")[0] === String(areas[0]).split("_")[0]) || {}).state || String(areas[0]).split("_")[0];
   const log = readLog(stateName), sb = readBoard(), low = lowYield(sb);
   // Most-used climbs first; a climb whose every field has already been looked at is passed over without a read.
@@ -149,23 +153,30 @@ export async function planBatch({ line = "fill", areas, routes: want = 20, state
   for (const r of ranked) { if (!byArea.has(r.area_id)) byArea.set(r.area_id, []); byArea.get(r.area_id).push(r); }
   const areaOrder = [...byArea].map(([id, list]) => [id, list.slice(0, PER_AREA).reduce((s, r) => s + weightOf.get(r.id), 0)]).sort((x, y) => y[1] - x[1]).map(([id]) => id);
   const targets = [], count = { looked: 0, low: 0 };
+  // A THIN BATCH WASTES A TEAM (dt-2026-12-27-fill-005: three researchers, 224k tokens, for 64 open fields on a
+  // return visit). When the climbs taken have little left to find, a crag gives up to twice as many climbs and
+  // the batch up to twice as many, until there is about THIN fields a climb to research.
+  const THIN = 8;
+  let fields = 0;
+  const batchFull = () => (targets.length >= want && fields >= want * THIN) || targets.length >= want * 2;
   for (const areaId of areaOrder) {
-    if (targets.length >= want) break;
+    if (batchFull()) break;
     const inArea = byArea.get(areaId);
-    let taken = 0;
-    for (let at = 0; at < inArea.length && taken < PER_AREA && targets.length < want; at += WINDOW) {
+    let taken = 0, areaFields = 0;
+    const areaFull = () => (taken >= PER_AREA && areaFields >= PER_AREA * THIN) || taken >= PER_AREA * 2;
+    for (let at = 0; at < inArea.length && !areaFull() && !batchFull(); at += WINDOW) {
       const ids = inArea.slice(at, at + WINDOW).map((r) => r.id);
       const wide = new Map((await selectAllIn("routes", WIDE, "id", ids, { key, pageSize: 200 })).map((r) => [r.id, r]));
       const locked = await ledgerLocks(ids, now);
       for (const id of ids) {
-        if (taken >= PER_AREA || targets.length >= want) break;
+        if (areaFull() || batchFull()) break;
         const row = wide.get(id);
         if (!row) continue;
         const o = openFields("route", row, row.discipline, line, { locked, log, low, now });
         count.looked += o.skipped.length; count.low += o.low.length;
         if (!o.wanted.length) continue;
         const a = tree.get(row.area_id) || {};
-        taken++;
+        taken++; areaFields += o.wanted.length; fields += o.wanted.length;
         targets.push({ kind: "route", id: row.id, name: row.name, area_id: row.area_id, area_name: a.name || null, region: (tree.get(a.parent_id) || {}).name || null, state: stateName, discipline: row.discipline, grade: row.grade || null, pitches: row.pitches || null, wanted: o.wanted,
           // fill: the blank exactly as stored, so the write can prove nobody filled it in the meantime.
           // verify: the stored value, kept for the SCRIPT to compare. It is never shown to the researcher.

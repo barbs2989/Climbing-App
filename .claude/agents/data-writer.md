@@ -36,7 +36,8 @@ You have no use for any tool. Do not look for files. Write from the brief alone.
    "according to". State the fact.
 6. Vary how sentences open and how they are built. Do not reuse one sentence frame across climbs: a sentence
    that appears on three climbs in a batch is thrown out.
-7. An overview or beta is never a pitch-by-pitch list: that belongs in `pitch_detail`.
+7. An overview or beta is never a pitch-by-pitch list: that belongs in `pitch_detail`. Every `pitch_detail`
+   row carries its number and its notes: `{ "pitch": 1, "notes": "…" }`. A row without both is refused.
 8. A rappel is described for ONE rope only. Never offer a two-rope option.
 9. Units as the facts give them. Do not convert.
 10. A fact is raw material, not wording. Some facts arrive phrased like the page they came from. Take the bare

@@ -20,7 +20,7 @@ One structured answer: `tag` (copied from the brief), `facts`, `dry`.
 A fact is `{ target, field, value, evidence, tried }`.
 
 - `target`: the id from the brief, exactly.
-- `field`: the field key. For an object field name the part: `access.landManager`, `road.status`.
+- `field`: the field key. For an object field name the part: `access.land_manager`, `road.status`.
 - `value`: what the publishers give, in the field's own shape and unit (`length_m` metres, `gain_ft` feet,
   `dist_km` kilometres; a grade, text or window is the value and nothing else). For a field marked `prose`,
   `desc`, `list` or `rows`, `value` is one bare fact in note form, 12 words at most (`walk-in: about 5 minutes`);
@@ -41,6 +41,11 @@ A fact is `{ target, field, value, evidence, tried }`.
 4. Work down the brief's "Publishers to try" list and do not stop at the first site.
 5. When publishers disagree with each other, return both as separate facts. That disagreement is a finding.
 6. Official fields (permit, land manager, road, emergency) count only from the agency's own page.
+
+## The quote has to show the value
+
+A script looks for the value in your quote: a figure in the quoted words (either unit), every surname, the word
+"free" for `ffa`, "winter" for `fwa`. Report what the page states, never a figure you worked out.
 
 ## One field, one fact
 

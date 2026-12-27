@@ -1,0 +1,39 @@
+{
+ "job": "dt-2026-12-27-fill-003-areas",
+ "table": "areas",
+ "at": "2026-12-27T01:03:49.034Z",
+ "rows": [
+  {
+   "id": "wy_b_central_sector",
+   "before": {
+    "blurb": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "blurb": "Come to Central Sector for the longest multipitch climbing on Rock Springs Buttress. It sits at 8939 ft, next to West Sector on the east side, and gets sun from around midday into the evening. The granite is weathered and fractured with some loose rock, which gives the place an alpine feel. Guard your pack: the marmots are bold and chew gear.",
+    "elevation_ft": 8939,
+    "parking_name": "Teton Mountain Lodge upper lot",
+    "parking_note": "Use the ski area's upper lot, behind Teton Mountain Lodge.",
+    "approach": "Allow 90 minutes on foot. From the lot, follow the pavement of McCollister Road uphill in the direction of the Union Pass lift. Where the road ends, take a small trail to a service road, then a steep trail. Once you drop into Rock Springs Canyon, Central Sector is the second part of the cliff you come to, with a large, loose gully between it and West Sector on the left.\n\nYou can also ride the tram up and walk down, which takes about 1 hour.",
+    "approach_min": 90
+   }
+  },
+  {
+   "id": "wy_a_west_sector",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "elevation_ft": 8957,
+    "parking_name": "Teton Mountain Lodge upper lot",
+    "approach_min": 90
+   }
+  }
+ ]
+}

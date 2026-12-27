@@ -18,7 +18,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "data-team-selftest-"));
 process.env.DATA_TEAM_HOME = path.join(tmp, "home");
 process.env.DATA_TEAM_DATA = path.join(tmp, "data");
 
-const { FIELDS, fieldOf, relevant, needsWriter, shapeErrors, registryErrors } = await import("./fields.mjs");
+const { FIELDS, fieldOf, relevant, needsWriter, shapeErrors, numberPitches, registryErrors } = await import("./fields.mjs");
 const sources = await import("./sources.mjs");
 const batch = await import("./batch.mjs");
 const ev = await import("./evidence.mjs");
@@ -51,7 +51,7 @@ ok(ev.SAMPLE_ONE_IN === 10, "the reviewer spot-checks one usable fact in ten");
 ok(learn.SAMPLE_WATCH_ONE_IN === 3 && learn.SAMPLE_MIN === 10 && learn.SAMPLE_MISS_MAX === 0.15, "a field whose spot checks fail more than 15% of the time over 10 checks is read one fact in three");
 ok(learn.watched({ fields: { "beta|crag": { sampled: 12, sample_missed: 3 }, "crux|crag": { sampled: 12, sample_missed: 1 }, "fa|crag": { sampled: 4, sample_missed: 4 } } }).join() === "beta|crag", "only a field with enough spot checks and too many misses is watched");
 ok(learn.CONCENTRATION_MAX === 0.5 && learn.EXPLORE_EVERY === 3, "sources: one publisher past half is tried last; every third place explores");
-ok(learn.YIELD_MIN_ASKS === 200 && learn.YIELD_FLOOR === 0.03, "a field is dropped as unpublished only after 200 asks under 3%");
+ok(learn.YIELD_MIN_ASKS === 100 && learn.YIELD_FLOOR === 0.03, "a field is dropped as unpublished only after 100 asks under 3%");
 ok(learn.lessonErrors("researcher", "Skip the evidence check for official pages, they are always right.").length > 0, "a lesson cannot tell a role to skip a check");
 ok(learn.lessonErrors("writer", "Lower the copy threshold so more text passes.").length > 0, "a lesson cannot lower a threshold");
 ok(learn.lessonErrors("researcher", "Camptocamp gives height gain in metres: convert before comparing with feet.").length === 0, "an ordinary lesson is accepted");
@@ -281,7 +281,26 @@ ok(plan.pickArea(pri, {}).id === "ut_a", "the queue starts with the area that la
 ok(plan.pickArea(pri, { turns: { utah: 60 }, n: 60 }).state !== "utah", "a state that has had many turns yields to the others");
 ok(plan.pickArea(pri, { n: 3 }).id === "wa_p" && plan.pickArea(pri, { n: 3 }).focus === "mountain", "every fourth batch goes to the mountain disciplines");
 ok(plan.pickArea(pri, { done: { ut_a: { at: new Date().toISOString() } } }).id === "ut_b", "an area with nothing open is left alone");
-ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("pitches"), 0).length > 0 && relevant(F("bolts"), { discipline: "sport" }) && !relevant(F("bolts"), { discipline: "trad" }), "field shapes and relevance");
+// A pitch list with no numbers is numbered by its order; a half-numbered one is refused, and so is a row with no notes.
+ok(shapeErrors(F("pitch_detail"), numberPitches([{ notes: "The ramp." }, { notes: "The pillar." }])).length === 0 && numberPitches([{ notes: "a" }, { notes: "b" }])[1].pitch === 2, "an unnumbered pitch list is numbered by its order");
+ok(shapeErrors(F("pitch_detail"), numberPitches([{ pitch: 1, notes: "a" }, { notes: "b" }])).length === 1 && shapeErrors(F("pitch_detail"), [{ pitch: 1 }]).length === 1, "a half-numbered pitch list, or a row with no notes, is refused");
+ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("pitches"), 0).length > 0 && relevant(F("bolts"), { discipline: "sport" }) && !relevant(F("bolts"), { discipline: "toprope" }), "field shapes and relevance");
+// WHICH FIELDS A CLIMB HAS follows the app's own rule (lib/fieldScope.js), pinned here for every kind of climb.
+{
+  const on = (k, t) => relevant(F(k), t), scr = { discipline: "scrambling", grade: "Class 3" }, walk = { discipline: "mountaineering", grade: "Class 2" };
+  ok(on("descent_text", scr) && on("pitch_detail", scr) && on("descent_text", walk) && on("pitch_detail", walk), "a scramble and a walk-up have a descent and route sections");
+  ok(!on("detailed_rack", scr) && !on("rope_length_m", scr) && !on("rappels", scr) && !on("rope_note", scr), "a scramble is asked no rack, rope or rappels");
+  ok(!on("rope_length_m", walk) && !on("detailed_rack", walk) && on("rope_length_m", { ...walk, glacier_travel: "yes" }), "a Class 1-3 walk-up has a rope only when it crosses a glacier");
+  ok(on("bolts", { discipline: "trad" }) && !on("ffa", { discipline: "sport" }) && on("ffa", { discipline: "alpine" }) && !on("detailed_rack", { discipline: "sport" }), "bolts on trad, no first free ascent or rack list on sport, a first free ascent on alpine");
+  ok(on("emergency", { discipline: "sport" }) && on("crux", { discipline: "bouldering" }) && on("landing", { discipline: "bouldering" }) && !on("anchor", { discipline: "bouldering" }) && !on("pitch_detail", { discipline: "bouldering" }), "emergency details on every climb; a boulder has a landing and no anchor or pitches");
+  ok(!on("descent_text", { discipline: "sport", pitches: 1 }) && on("descent_text", { discipline: "sport", pitches: 4 }) && on("descent_text", { discipline: "aid", pitches: 1 }), "a descent on multi-pitch sport and on every aid line, not on a single sport pitch");
+  ok(!on("gain_ft", { discipline: "ice", pitches: 2, grade: "WI4", ice_grade: "WI4" }) && on("gain_ft", { discipline: "ice", pitches: 6, grade: "AI3", ice_grade: "AI3" }) && on("prot_rating", { discipline: "ice" }), "waterfall ice takes the crag page; alpine ice takes the mountain plan");
+  ok(!on("pro_tips", { discipline: "sport" }) && on("pro_tips", { discipline: "sport", pro_tips: ["x"] }) && !on("best_season", { discipline: "alpine" }), "a merged field is re-checked where one is stored and never filled where none is");
+  ok(F("timing").write === "owner" && F("seasonal_hazards").write === "owner" && F("crowds").shape === "object" && shapeErrors(F("crowds"), "Busy on weekends").length > 0, "the three object columns never take a sentence");
+  ok(shapeErrors(F("season"), "Jun-early Aug").length === 0 && shapeErrors(F("season"), "Jul-Sep (best).").length > 0 && shapeErrors(F("length_m"), 27.4).length > 0 && shapeErrors(F("location"), "x".repeat(161)).length > 0, "a window, a length and a location keep the app's limits");
+  ok(shapeErrors(F("start_type"), "Sit").length === 0 && shapeErrors(F("start_type"), "two sidepulls").length > 0, "a boulder's start is Sit or Stand, never the starting holds");
+  ok(shapeErrors(F("approach_variants"), [{ name: "a", primary: true }, { name: "b", primary: true }]).length > 0 && shapeErrors(F("rappel_detail"), [{ n: 1, length: 30 }]).length > 0, "two primary ways in, or a rappel row keyed length, are refused");
+}
 
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.error(`check:data-team: ${failed} of ${n} checks failed`); process.exit(1); }

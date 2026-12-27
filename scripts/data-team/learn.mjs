@@ -142,7 +142,9 @@ export function scoreBatch(sb, b) {
 // A field that almost no publisher states for a discipline is not asked for again: the sport fill (2026-12-17)
 // confirmed 10.6% of what it asked for, most of the waste on fields nobody publishes per climb. Measured, never
 // assumed: a field is dropped only after YIELD_MIN_ASKS asks, and every tenth batch asks for everything again.
-export const YIELD_MIN_ASKS = 200;
+// 100 asks, not 200 (2026-12-26): after six batches five sport fields stood at 1 or 2 finds in 100 asks each, a
+// fifth of every researcher's list; at 2 in 100 the true rate is under 7% with 95% confidence.
+export const YIELD_MIN_ASKS = 100;
 export const YIELD_FLOOR = 0.03;
 export function lowYield(sb) {
   const out = new Set();

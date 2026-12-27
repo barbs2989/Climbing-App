@@ -1,0 +1,54 @@
+{
+ "job": "dt-2026-12-27-fill-008-areas",
+ "table": "areas",
+ "at": "2026-12-27T01:51:30.665Z",
+ "rows": [
+  {
+   "id": "tn_fairway_boulders",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "elevation_ft": 1742,
+    "parking_name": "Montlake Golf Course clubhouse",
+    "parking_note": "Buy a day pass inside the Montlake Golf Course clubhouse before you climb. Climbers park in the signed spaces across the lot, which can be full on a busy weekend.",
+    "approach": "These boulders are off limits unless the golf course has given you special permission, so settle that before you walk in. From the clubhouse, look to its left for the start of the path. The walking is short and easy, with some steps."
+   }
+  },
+  {
+   "id": "tn_space_odyssey_shotgun_area",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "elevation_ft": 1809,
+    "parking_name": "Montlake golf course parking lot",
+    "approach": "Allow about 5 minutes on foot. Leave the car in the climbers' spaces across the Montlake golf course lot and walk through the Front Area. Where that group of boulders runs out, go left. You pass a few more blocs; take the trail on the right, which follows the cliff band at the rim. It brings you to an alcove where Space and Odyssey, a pair of blunt aretes that look much alike, stand together.",
+    "approach_min": 5
+   }
+  }
+ ]
+}

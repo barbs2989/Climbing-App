@@ -51,8 +51,9 @@ async function withSlot(fn) {
 
 // ── briefs: what each agent is told ───────────────────────────────────────────────────────────────────────────
 const CHUNK = 10;          // climbs one researcher takes: one crag's pages answer many climbs
-const WRITE_CHUNK = 8;     // climbs one writer takes
-const REVIEW_CHUNK = 30;   // facts one reviewer reads, sorted so each reviewer's facts share pages
+const WRITE_CHUNK = 10;    // climbs one writer takes: one crag's worth, so a batch of two crags is two writers
+const REWRITE_TEXTS = 40;  // texts one writer takes on the second writing, whatever climbs they belong to
+const REVIEW_CHUNK = 36;   // most facts one reviewer reads; the loads are evened out, so 68 is 34 and 34, not 30, 30 and 8
 const tagOf = (b, stage) => `${b.id}:${stage}:${(b.stages.plan || {}).sha || ""}`.slice(0, 60);
 const MOUNTAIN = ["alpine", "ice", "mixed", "mountaineering", "scrambling"];
 const chunks = (list, n) => { const o = []; for (let i = 0; i < list.length; i += n) o.push(list.slice(i, i + n)); return o; };
@@ -60,6 +61,20 @@ const holds = (kind, keys) => [...new Set(keys)].map((k) => { const f = fieldOf(
 const lessonBlock = (b, role) => { const l = (b.hints && b.hints.lessons && b.hints.lessons[role]) || []; return l.length ? `\nLearned on earlier batches:\n${l.map((x) => "  - " + x).join("\n")}\n` : ""; };
 const title = (s) => String(s || "").split("_").map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(" ");
 const place = (t, region) => [t.area_name, region || t.region, title(t.state)].filter(Boolean).join(", ");
+
+// One researcher's climbs at a crag: CHUNK of them, or up to twice that when they have little left to ask
+// (under THIN_ASKS in all), so a return visit to a crag is one researcher's work, not two.
+const THIN_ASKS = 80;
+function loads(list, asks) {
+  const out = [];
+  let cur = [], n = 0;
+  for (const t of list) {
+    if (cur.length >= CHUNK * 2 || (cur.length >= CHUNK && n >= THIN_ASKS)) { out.push(cur); cur = []; n = 0; }
+    cur.push(t); n += asks(t);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
 
 function researchBriefs(b) {
   const role = b.line === "verify" ? "data-auditor-facts" : "data-researcher", briefs = [];
@@ -69,26 +84,39 @@ function researchBriefs(b) {
   const byArea = new Map();
   for (const t of routes) { if (!byArea.has(t.area_id)) byArea.set(t.area_id, []); byArea.get(t.area_id).push(t); }
   const regionOf = (areaId) => (areas.find((a) => a.id === areaId) || {}).area_name || null; // a crag's name alone ("Creek Side") finds nothing
-  for (const [areaId, list] of byArea) {
-    const area = areas.find((a) => a.id === areaId);
-    chunks(list.filter((t) => split(t).own.length), CHUNK).forEach((part, i) => {
-      const focus = part.some((t) => MOUNTAIN.includes(t.discipline)) ? "mountain" : "crag", withArea = i === 0 && area && split(area).own.length ? area : null;
+  // ONE RESEARCHER TAKES SEVERAL SMALL PLACES. On a mountain batch each climb sits on its own peak, and a brief
+  // per peak gave 20 climbs 19 researchers (dt-2026-12-27-fill-007). A place with under SMALL climbs in the batch
+  // shares a researcher with its neighbours, up to BUNDLE climbs; a crag with a full load keeps its own.
+  const SMALL = 4, BUNDLE = 6, units = [];
+  for (const [areaId, list] of byArea) loads(list.filter((t) => split(t).own.length), (t) => split(t).own.length).forEach((part, i) => units.push({ areaId, part, i }));
+  const bundles = [];
+  let open = null;
+  for (const u of units) {
+    if (u.part.length >= SMALL) { bundles.push([u]); continue; }
+    if (!open || open.reduce((n, x) => n + x.part.length, 0) + u.part.length > BUNDLE) bundles.push(open = []);
+    open.push(u);
+  }
+  for (const bundle of bundles) {
+    {
+      const part = bundle.flatMap((u) => u.part), many = bundle.length > 1, areaId = bundle[0].areaId, i = bundle[0].i;
+      const withAreas = bundle.filter((u) => u.i === 0).map((u) => areas.find((a) => a.id === u.areaId)).filter((a) => a && split(a).own.length);
+      const focus = part.some((t) => MOUNTAIN.includes(t.discipline)) ? "mountain" : "crag";
       const keys = part.flatMap((t) => split(t).own);
       const main = (t) => split(t).own.filter((k) => !fieldOf("route", k).rare), rare = [...new Set(keys.filter((k) => fieldOf("route", k).rare))];
       const common = main(part[0]).filter((k) => part.every((t) => main(t).includes(k)));
-      briefs.push({ key: `${areaId}#${i + 1}`, role, focus, prompt: [
+      briefs.push({ key: `${areaId}#${i + 1}${many ? "+" + (bundle.length - 1) : ""}`, role, focus, prompt: [
         `Batch ${b.id}. ${b.line === "verify" ? "Re-check of live pages: you are NOT told what the app holds. Report what the publishers say." : "Research for blank fields."} Focus: ${focus}.`,
         `Return "tag": "${tagOf(b, "research")}".`,
-        `\nPlace: ${place(part[0], regionOf(areaId))}`,
+        many ? `\nPlaces (each climb below names its own): ${bundle.map((u) => place(u.part[0], regionOf(u.areaId))).join("; ")}` : `\nPlace: ${place(part[0], regionOf(areaId))}`,
         `\nEvery climb below wants: ${common.join(", ") || "(see each climb)"}`,
-        `\nClimbs (id | name | discipline | grade | also wants):\n${part.map((t) => `  ${t.id} | ${t.name} | ${t.discipline} | ${t.grade || "?"}${t.pitches ? " | " + t.pitches + "p" : ""} | ${main(t).filter((k) => !common.includes(k)).join(", ") || "-"}`).join("\n")}`,
+        `\nClimbs (id | name | ${many ? "place | " : ""}discipline | grade | also wants):\n${part.map((t) => `  ${t.id} | ${t.name} | ${many ? (t.area_name || "?") + " | " : ""}${t.discipline} | ${t.grade || "?"}${t.pitches ? " | " + t.pitches + "p" : ""} | ${main(t).filter((k) => !common.includes(k)).join(", ") || "-"}`).join("\n")}`,
         rare.length ? `\nTake these too, for any climb above, ONLY when a page you already have open states them. Never search for them and never list them as dry: ${rare.join(", ")}` : "",
-        withArea ? `\nThe area itself (facts stored once and shown on every climb there):\n  ${withArea.id} | ${withArea.name} | ${split(withArea).own.join(", ")}\n\nWhat each AREA field holds:\n${holds("area", split(withArea).own)}` : "",
+        withAreas.length ? `\nThe area${withAreas.length > 1 ? "s themselves" : " itself"} (facts stored once and shown on every climb there):\n${withAreas.map((a) => `  ${a.id} | ${a.name} | ${split(a).own.join(", ")}`).join("\n")}\n\nWhat each AREA field holds:\n${holds("area", withAreas.flatMap((a) => split(a).own))}` : "",
         `\nWhat each climb field holds:\n${holds("route", keys)}`,
-        hint([...keys, ...(withArea ? split(withArea).own : [])]),
+        hint([...keys, ...withAreas.flatMap((a) => split(a).own)]),
         lessonBlock(b, "researcher"),
       ].filter(Boolean).join("\n") });
-    });
+    }
   }
   // Official facts (land manager, permit, road, emergency) hold for a whole crag or peak: asked once per area.
   const groups = [];
@@ -114,6 +142,7 @@ function researchBriefs(b) {
 const factLine = (x) => ({ id: x.id, field: x.field, value: x.value });
 function writeBriefs(b, onlyRetry) {
   const briefs = [];
+  if (b.line === "verify") return briefs; // a re-check writes nothing, so nothing is written or copy-checked
   // A text whose facts hold for the whole crag (a permit) is written ONCE, for the first climb there, and `take`
   // gives the same text to the others. Twenty writers' worth of one sentence would also read as a template.
   const sharedOnly = (t, k) => { const fs_ = (b.facts || []).filter((x) => x.target === t.id && String(x.field).split(".")[0] === k && x.pre !== "no"); return fs_.length > 0 && fs_.every((x) => x.share); };
@@ -124,8 +153,14 @@ function writeBriefs(b, onlyRetry) {
     return keys.length ? { t, keys } : null;
   }).filter(Boolean);
   const reps = reviewReps(b);
-  chunks(withFacts, WRITE_CHUNK).forEach((part, i) => {
-    const facts = part.flatMap(({ t }) => (b.facts || []).filter((x) => x.target === t.id && x.pre !== "no"));
+  // THE SECOND WRITING IS SMALL, SO IT IS ONE LOAD. Starting an agent costs about 40,000 tokens before it reads
+  // a word: the first real batch spent 288,000 on 27 rewritten texts, because they were spread over the same
+  // three groups of climbs as the first writing and each writer was handed every fact for its climbs again.
+  const groups = [];
+  if (onlyRetry) { let cur = [], n = 0; for (const w of withFacts) { if (cur.length && n + w.keys.length > REWRITE_TEXTS) { groups.push(cur); cur = []; n = 0; } cur.push(w); n += w.keys.length; } if (cur.length) groups.push(cur); }
+  else groups.push(...chunks(withFacts, WRITE_CHUNK));
+  groups.forEach((part, i) => {
+    const facts = part.flatMap(({ t, keys }) => (b.facts || []).filter((x) => x.target === t.id && x.pre !== "no" && (!onlyRetry || keys.includes(String(x.field).split(".")[0]))));
     const passages = [], pid = new Map();
     const texts = part.flatMap(({ t, keys }) => keys.map((k) => ({ target: t.id, field: k })));
     for (const x of facts) for (const e of x.evidence || []) if (e.context && !pid.has(e.context)) { pid.set(e.context, passages.length + 1); passages.push(e.context); }
@@ -153,7 +188,7 @@ function brief(b, stage) {
     const errs = stampErrors(b, "evidence");
     if (errs.length) throw new Error(errs.join("; "));
     const items = reviewList(b).sort((x, y) => String((x.evidence[0] || {}).url).localeCompare(String((y.evidence[0] || {}).url)));
-    run.review = chunks(items, REVIEW_CHUNK).map((part, i) => ({ key: `review#${i + 1}`, prompt: [`Batch ${b.id}. Read each fact against the page it cites and answer for every id.`, `Return "tag": "${tagOf(b, "review")}".`, lessonBlock(b, "reviewer"), "\nFacts:\n" + JSON.stringify(part, null, 1)].filter(Boolean).join("\n") }));
+    run.review = chunks(items, Math.ceil(items.length / Math.max(1, Math.ceil(items.length / REVIEW_CHUNK))) || 1).map((part, i) => ({ key: `review#${i + 1}`, prompt: [`Batch ${b.id}. Read each fact against the page it cites and answer for every id.`, `Return "tag": "${tagOf(b, "review")}".`, lessonBlock(b, "reviewer"), "\nFacts:\n" + JSON.stringify(part, null, 1)].filter(Boolean).join("\n") }));
     run.write = writeBriefs(b, false);
     run.tags = { review: tagOf(b, "review"), write: tagOf(b, "write"), judge: tagOf(b, "judge") };
     if (!run.review.length && !run.write.length) return null;
@@ -233,7 +268,7 @@ function citedPages(b) {
   return urls.map((u) => pageFile(u)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8"));
 }
 function takeTexts(b, src, round) {
-  const texts = readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
+  const texts = b.line === "verify" ? [] : readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
   const judged = new Map(readAnswers(src, tagOf(b, round === 1 ? "judge" : "rejudge")).flatMap((a) => a.judgements || []).map((j) => [j.target + "|" + j.field, j]));
   const fresh = texts.filter((t) => t && targetOf(b, t.target) && t.field && t.value != null).map((t) => ({ target: t.target, field: String(t.field), value: t.value, facts_used: (t.facts_used || []).map(String), round,
     judge: judged.has(t.target + "|" + t.field) ? { verdict: judged.get(t.target + "|" + t.field).verdict === "ours" ? "ours" : "close", reason: String(judged.get(t.target + "|" + t.field).reason || "").slice(0, 200) } : null }));
@@ -263,6 +298,37 @@ function takeTexts(b, src, round) {
 // ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────
 const AUDITS = ["audit:rappel-one-rope", "audit:itinerary-shape", "audit:copied-prose", "audit:misplaced-prose", "audit:mountaineering-rule", "audit:rappel-claims", "audit:prose-length", "audit:shouted-prose", "audit:approach-scope", "audit:gear-fit", "audit:hazard-redundancy", "audit:expiring-closures"];
 
+// TWO BATCHES MAY OVERLAP (one researching while the other is reviewed), so a plan must not hand out a climb that
+// a batch still in flight is working: its fields are not in the research log until that batch is recorded.
+function inFlight() {
+  const busy = new Set(), cutoff = Date.now() - 3 * 86400000;
+  for (const f of fs.readdirSync(dir("batches")).filter((x) => x.endsWith(".json"))) {
+    const o = loadBatch(f.replace(/\.json$/, ""));
+    if (o.recorded || !(new Date(o.created).getTime() > cutoff)) continue;
+    for (const t of o.targets) busy.add(t.id);
+  }
+  return busy;
+}
+
+// ONE COMMAND PER HAND-OFF. `advance <batch> [--journal <dir>]` works out where the batch stands from its stamps
+// and does everything a script can do until the next round of agents (or the owner's eyes) is needed.
+function advance(b, journal) {
+  const self = fileURLToPath(import.meta.url), inline = b.inline_roles || has("--inline-roles") ? ["--inline-roles"] : [];
+  const run = (...a) => { const r = spawnSync(process.execPath, [self, ...a], { stdio: "inherit" }); if (r.status !== 0) throw new Error(`advance stopped at: ${a.join(" ")}`); };
+  const st = () => loadBatch(b.id).stages || {}, retry = () => (loadBatch(b.id).texts || []).some((t) => t.copy && t.copy.status === "retry");
+  const need = (what) => { if (!journal) throw new Error(`advance: the ${what} round has not been read in; pass --journal <its transcript folder>`); };
+  if (!st().research && !journal) { run("brief", b.id, "research", ...inline); return out("hand-off: start the research round (the run file above), then advance again with --journal"); }
+  if (!st().evidence) { if (!st().research) run("take", b.id, "research", "--journal", journal); run("evidence", b.id); run("brief", b.id, "review", ...inline); return out("hand-off: start the review round (the run file above), then advance again with --journal"); }
+  if (!st().review) { need("review"); run("take", b.id, "review", "--journal", journal); }
+  else if (retry() && journal) run("take", b.id, "rewrite", "--journal", journal);
+  if (retry()) { run("brief", b.id, "rewrite", ...inline); return out("hand-off: start the second writing (the run file above), then advance again with --journal"); }
+  const pub = () => loadBatch(b.id).published;
+  if (!pub() || !pub().ok) { run("publish", b.id); return out("hand-off: read the preview above; if it is clean, advance again to apply and record"); }
+  if (!pub().applied) run("publish", b.id, "--apply");
+  if (!loadBatch(b.id).recorded) run("record", b.id);
+  out("done: the batch is live and recorded");
+}
+
 async function main() {
   if (cmd === "plan" || cmd === "next") {
     const line = opt("--line", "fill"), routes = Number(opt("--routes", 20));
@@ -276,7 +342,7 @@ async function main() {
           areas = [entry.id]; state = entry.state;
           if (entry.focus === "mountain") disciplines = MOUNTAIN;
         }
-        const { batch, summary } = await planBatch({ line, areas, routes, state, disciplines });
+        const { batch, summary } = await planBatch({ line, areas, routes, state, disciplines, busy: inFlight() });
         if (!batch) { out(summary); if (cmd === "next") { markArea(entry, line, "nothing open"); continue; } return; }
         saveBatch(batch);
         if (cmd === "next") markArea(entry, line, batch.id);
@@ -313,6 +379,18 @@ async function main() {
   }
 
   const b = loadBatch(argv[1] || "");
+  if (cmd === "advance") return advance(b, opt("--journal"));
+  // hold <batch> <target id | @area id> <field or object.part> --why "<reason>": keep a doubted fact out of the write.
+  if (cmd === "hold") {
+    const who = argv[2] || "", field = argv[3] || "", why = opt("--why");
+    if (!who || !field || !why || why.length < 12) throw new Error('hold <batch> <target | @area> <field> --why "<the reason, in a sentence>"');
+    const ids = who.startsWith("@") ? b.targets.filter((t) => t.kind === "route" && t.area_id === who.slice(1)).map((t) => t.id) : [who];
+    if (!ids.length || ids.some((id) => !targetOf(b, id))) throw new Error("hold: no such target in this batch");
+    b.holds = (b.holds || []).filter((h) => !(ids.includes(h.target) && h.field === field)).concat(ids.map((target) => ({ target, field, why })));
+    if (b.published) delete b.published; // a preview made before the hold no longer describes the batch
+    saveBatch(b);
+    return out(`held ${field} on ${ids.length} target(s); run the publish preview again`);
+  }
   if (cmd === "brief") {
     const r = brief(b, argv[2]);
     if (!r) {
@@ -394,6 +472,7 @@ async function main() {
     await logActivity({ kind: "scoreboard", at: new Date().toISOString(), batch: b.id, line: b.line, stage: "record", status: "ok", state: b.state || null, discipline: null,
       counts: { publishers: div.publishers, confirmed: div.total, top_share: div.top ? Math.round(div.top.share * 100) : 0, ...Object.fromEntries(Object.entries(tot).map(([k, v]) => ["log_" + k, v])) },
       detail: { publishers: pubs, lessons: Object.entries(lessons).flatMap(([role, l]) => l.slice(-3).map((text) => ({ role, text }))).slice(-9) }, note: null }, { online: false });
+    b.recorded = new Date().toISOString(); saveBatch(b);
     const by = entries.reduce((m, e) => ((m[e.outcome] = (m[e.outcome] || 0) + 1), m), {});
     out(`research log: ${entries.length} fields recorded (${Object.entries(by).map(([k, v]) => `${v} ${k}`).join(", ")})`);
     return out(`sources: ${div.publishers} publishers have supplied confirmed facts${div.top ? `; the most used supplies ${Math.round(div.top.share * 100)}%` : ""}`);

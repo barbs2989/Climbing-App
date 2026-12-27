@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runDataJob } from "../lib/data-job.mjs";
 import { validateEntry, NEVER_LOCK } from "../lib/research-ledger.mjs";
-import { fieldOf, needsWriter, shapeErrors } from "./fields.mjs";
+import { fieldOf, needsWriter, shapeErrors, numberPitches } from "./fields.mjs";
 import { agree, pageFile, quoteDoubt } from "./evidence.mjs";
 import { stampErrors, stamp, dir } from "./batch.mjs";
 
@@ -61,14 +61,26 @@ export function buildPublish(b, { now = new Date() } = {}) {
   const enrichOf = (bag, t) => (bag[t.id] = bag[t.id] || { area: t.area_id, review: { sources: [], source_texts: {}, confidence: "data team " + b.id } });
   const cite = (e, facts) => { for (const ev of facts.flatMap((x) => x.evidence || [])) if (ev.found && !e.review.sources.includes(ev.url)) { e.review.sources.push(ev.url); if (fs.existsSync(pageFile(ev.url))) e.review.source_texts[ev.url] = pageFile(ev.url); } };
   for (const t of b.targets || []) for (const key of t.wanted) {
-    const f = fieldOf(t.kind, key), mine = usable.filter((x) => x.target === t.id && String(x.field).split(".")[0] === key);
+    // THE MANAGER'S HOLD (cli `hold`): a fact, or one part of an object, kept out of the write and listed for the owner.
+    const holds = (b.holds || []).filter((h) => h.target === t.id && String(h.field).split(".")[0] === key);
+    const f = fieldOf(t.kind, key), mine = usable.filter((x) => x.target === t.id && String(x.field).split(".")[0] === key && !holds.some((h) => h.field === key || h.field === x.field));
     const park = (why) => { out.parked.push({ target: t.id, field: key, why }); out.counts.needs_you++; };
+    for (const h of holds) out.parked.push({ target: t.id, field: h.field, why: "held back: " + h.why });
+    if (holds.length) out.counts.needs_you++;
+    if (holds.length && !mine.length) continue;
     const disputed = (b.facts || []).find((x) => x.target === t.id && String(x.field).split(".")[0] === key && x.level === "disputed");
     if (disputed) { park(disputed.why || "publishers disagree"); continue; }
     if (b.line === "verify") {
       if (!mine.length) continue;
       const stored = (t.stored || {})[key], x = mine[0];
-      if (!agree(f, x.value, stored)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
+      // A stored first-ascent line often carries the free ascent after it ("A. Climber, 1975. FFA: B. Other"):
+      // only the part before that is the first ascent, and only that is compared.
+      const held = key === "fa" && typeof stored === "string" ? stored.split(/[\s.,;(]*\bF[FW]A\b/i)[0] : stored;
+      if (needsWriter(f) || f.shape === "object") continue; // prose is not compared by a script
+      // A name the page holds with more after it (a date, "lot on Gorge Road") is the same name, not a difference.
+      const flat = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const within = (key === "fa" || key === "parking_name") && typeof held === "string" && typeof x.value === "string" && flat(x.value).length >= 8 && flat(held).startsWith(flat(x.value));
+      if (!within && !agree(f, x.value, held)) { park(`the page holds ${show(stored)}; ${new Set((x.evidence || []).filter((e) => e.found).map((e) => e.group)).size} publisher(s) say ${show(x.value)}`); continue; }
       out.counts.confirmed_live++;
       const le = t.kind === "route" && ledgerEntry(f, stored, [x], now);
       if (le && le.level !== "unconfirmed") { const e = enrichOf(out.ledgerOnly, t); (e.ledger = e.ledger || []).push(le); out.counts.locked++; out.fields.push(t.id + "/" + key); }
@@ -80,6 +92,13 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if (!text) continue;
       if (!text.copy || text.copy.status !== "pass") { out.counts.blank++; continue; }
       value = text.value; behind = (text.facts_used || []).map((id) => byId.get(id)).filter((x) => x && x.final && x.final.usable);
+      // EVERY WORD MUST BE OUR OWN, AND THAT MUST BE CHECKABLE. A text whose facts all rest on pages no script could
+      // read was never compared with its source: the copy checker had no passage and enrich:apply had no URL
+      // (dt-2026-12-27-fill-007, two climbs). It is held back, not written on trust.
+      if (!behind.some((x) => (x.evidence || []).some((e) => e.found))) { out.held.push({ target: t.id, field: key, why: "its source pages could not be read by a script, so the text was never compared with them" }); out.counts.held++; continue; }
+      // A SCRAMBLE IS NEVER ROPED, and a Class 1-3 route carries no rope (the mountaineering rule). A gear line that
+      // tells a scrambler to bring one is held back, whatever a source says.
+      if ((t.discipline === "scrambling" || /^class\s*[1-3]\b/i.test(String(t.grade || ""))) && ["what_to_bring", "detailed_rack", "pro_tips", "rope_note"].includes(key) && /\b(rope|rappel|belay|harness)/i.test(JSON.stringify(value))) { out.held.push({ target: t.id, field: key, why: "it tells a scrambler to bring a rope; a scramble is never roped" }); out.counts.held++; continue; }
     } else if (f.shape === "object") {
       value = {};
       for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k)) value[k] = x.value; }
@@ -97,6 +116,11 @@ export function buildPublish(b, { now = new Date() } = {}) {
       const shownBy = new Set((x.evidence || []).filter((e) => e.found && !quoteDoubt(f, x.value, e.quote)).map((e) => e.group)).size;
       if (x.final.method === "agree-2" && shownBy < 2) behind = [{ ...x, final: { ...x.final, level: "unconfirmed", method: "single-source" } }];
     }
+    if (key === "pitch_detail") value = numberPitches(value);
+    // A LINE OF NAMES CANNOT BE REWORDED. enrich:apply refuses any string that shares eight words in a row with its
+    // source, and four climbers' names are eight words: it refused a whole batch for one first-ascent line
+    // (dt-2026-12-27-fill-002). Such a line is parked for the owner here, so the rest of the batch still goes.
+    if (["fa", "ffa", "fwa"].includes(key) && typeof value === "string" && value.toLowerCase().replace(/[^a-z0-9.+'/]+/g, " ").trim().split(" ").length >= 8) { park("a line of eight or more name words is refused by the copied-text rule; it needs the owner to enter it"); continue; }
     const se = shapeErrors(f, value);
     if (se.length) { park(se[0]); continue; }
     const le = ledgerEntry(f, value, behind, now), was = (t.was || {})[key] ?? null;
@@ -135,7 +159,7 @@ export async function publishBatch(b, { apply = false, print = console.log, now 
   const plan = buildPublish(b, { now }), runs = dir("runs"), results = {};
   print(`${b.id}: ${plan.counts.written} field(s) to write, ${plan.counts.locked} to lock, ${plan.counts.confirmed_live} live value(s) confirmed, ${plan.counts.blank} left blank by the copy check, ${plan.counts.needs_you} for the owner${apply ? "" : "  [PREVIEW: nothing is written]"}`);
   plan.parked.forEach((p) => print(`  needs you  ${p.target}.${p.field}: ${p.why}`));
-  if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look: the quote behind each does not show it, and no reviewer read the page`);
+  if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look (each line says why)`);
   plan.held.forEach((p) => print(`  held back  ${p.target}.${p.field}: ${p.why}`));
   let ok = true;
   if (plan.routeJob.length) { results.routes = await runDataJob({ job: b.id + "-routes", plan: plan.routeJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.routes.refused.length && !results.routes.failed.length; }

@@ -1,0 +1,43 @@
+{
+ "job": "dt-2026-12-26-object-cells-back-to-blank",
+ "table": "routes",
+ "at": "2026-12-26T23:26:34.869Z",
+ "rows": [
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_kayaker_s_delight",
+   "before": {
+    "seasonal_hazards": "Before a cold spell arrives, the ice is a thin skin with water still flowing beneath it. Hold off until the cold has frozen it."
+   },
+   "wrote": {
+    "seasonal_hazards": null
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_lost_arrow",
+   "before": {
+    "timing": "About 45 minutes to ski in"
+   },
+   "wrote": {
+    "timing": null
+   }
+  },
+  {
+   "id": "co_playin_hooky",
+   "before": {
+    "crowds": "Often busy. Plan extra time for waits at the belay ledges."
+   },
+   "wrote": {
+    "crowds": null
+   }
+  },
+  {
+   "id": "ut_heat_searcher",
+   "before": {
+    "crowds": "Quieter than the other classics on this wall."
+   },
+   "wrote": {
+    "crowds": null
+   }
+  }
+ ]
+}
