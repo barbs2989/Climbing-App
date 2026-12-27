@@ -1,0 +1,247 @@
+{
+ "vt_08e_elephant_s_head_area_2_intelligence_bypass": {
+  "area": "vt_08e_elephant_s_head_area_2",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120304682"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120304682": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_08e_elephant_s_head_area_2_intelligence_bypass.txt"
+   },
+   "changed": "Fixed two-rope rappels line; no table (no split described). Review: kept the two-rope sentence: the text gives the descent as one rappel on two ropes and offers nothing else.",
+   "unsure": "The text says the descent is a single rappel on two ropes but does not use the word needs."
+  }
+ },
+ "vt_lower_west_bolton_commando": {
+  "area": "vt_lower_west_bolton",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Face climbing protected by bolts leads to the midway ledge, with holds that can be hard to read. Stick clip the first bolt. Belay at the rappel rings shared with Playing The Slots or sling a tree; cams are optional.",
+    "grade": "5.7",
+    "bolts": 5
+   },
+   {
+    "pitch": "2",
+    "notes": "From the midway ledge, climb the steep face with the help of a detached flake that has good jugs; face and layback moves together are easier than a pure layback. Above, a slab with a couple of bolts leads to a big tree or the bolts of Hush Momma Thrush. The flake has some flex and the rock here has had loose blocks."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201443189"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201443189": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_lower_west_bolton_commando.txt"
+   },
+   "changed": "Two-pitch table split at the midway ledge.",
+   "pitch_count_found": 2,
+   "other_findings": "Text gives about 45 m of climbing; stored length is 55 m."
+  }
+ },
+ "wy_abiathar_peak_ice_hydromonster": {
+  "area": "wy_abiathar_peak_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a short ice step to the bottom of the main waterfall and set the belay there.",
+    "grade": "WI3"
+   },
+   {
+    "pitch": "2",
+    "notes": "The main falls start out steep and gradually lay back into a long stretch of WI4. It takes a full 60 m rope, and a 70 m is better. Belay from trees at the top, where a rap ring for the slings is worth carrying."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111619684"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111619684": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_abiathar_peak_ice_hydromonster.txt"
+   },
+   "changed": "Two-pitch table split at the base of the main waterfall.",
+   "pitch_count_found": 2,
+   "unsure": "The first pitch is a short step leading to the main falls and could be read as an approach."
+  }
+ },
+ "wy_boy_scout_cirque_route_list_boy_scout_falls": {
+  "area": "wy_boy_scout_cirque_route_list",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The lower half is easier ice, roughly WI2 to WI3, and ends where you can build an anchor from screws."
+   },
+   {
+    "pitch": "2",
+    "notes": "The upper half is vertical ice. A good tree on the right at the top serves as the anchor and rappel point."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120500281"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120500281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_boy_scout_cirque_route_list_boy_scout_falls.txt"
+   },
+   "changed": "Two-pitch table split at the halfway screw anchor. Review: ranged pitch 1 grade moved into the notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_four_bear_towers_jelly_bear": {
+  "area": "wy_four_bear_towers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "An early crux on crumbly cobbles leads to a move right onto the arete. Follow the sharp arete to the anchor on the big ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the anchor, step back right to the arete and climb ground that gets steeper, ending with a mantle onto a large block of petrified wood on the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124518606"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124518606": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_four_bear_towers_jelly_bear.txt"
+   },
+   "changed": "Two-pitch table and descent text. Review: removed descent text; no rappel stations are named.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_great_arch": {
+  "area": "wy_spider_s_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the arch from the bottom to the belay in the obvious alcove at mid-height. Reaching the base depends on where water is running. A standard rack is enough."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue along the arch from the alcove to where it tops out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119411411"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119411411": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_great_arch.txt"
+   },
+   "changed": "Two-pitch table split at the alcove; no descent text (the rappel is on a neighbouring route with no rope length).",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_lower_vegas_wall_chocolate_soldiers": {
+  "area": "wy_lower_vegas_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb water-polished rock to the first bolt, then an easy, lengthy layback that brings you into a corner facing right, where the first anchor is."
+   },
+   {
+    "pitch": "2",
+    "notes": "A slab leads on up to the upper Vegas Wall and the harder routes above it.",
+    "grade": "5.6"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122344054"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122344054": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_lower_vegas_wall_chocolate_soldiers.txt"
+   },
+   "changed": "Two-pitch table, rappel line and descent text. Review: removed rappel line, descent text and the lower-off sentence; stations and rope length are not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_star_valley_ranch_entrance_exam": {
+  "area": "wy_star_valley_ranch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the featured slab on bolts to the first anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on through a slot much like a chimney to the next anchor. Long draws help keep rope drag down."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200950025"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200950025": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_star_valley_ranch_entrance_exam.txt"
+   },
+   "changed": "Two-pitch table split at the first anchor. Review: kept the table: the text names an anchor at the end of each part.",
+   "pitch_count_found": 2,
+   "unsure": "The writer says they have no information on this route, such as its name or grade."
+  }
+ },
+ "yt_white_range_monkey_tears": {
+  "area": "yt_white_range",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb ice to the obvious break at the foot of the pillar, roughly 12 m.",
+    "grade": "WI3"
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the steep pillar, roughly 15 m. The two pitches can also be climbed as one.",
+    "grade": "WI4"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202875121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202875121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/yt_white_range_monkey_tears.txt"
+   },
+   "changed": "Two-pitch table split at the base of the pillar. Review: noted that the two pitches can be linked; kept the split because the text describes each part.",
+   "pitch_count_found": 2,
+   "unsure": "The text says the two pitches can also be climbed as one."
+  }
+ },
+ "skip_reasons": {
+  "vt_08e_elephant_s_head_area_2_tall_tails": "no per-pitch text (belay placement is optional and undefined)",
+  "vt_08e_elephant_s_head_area_2_the_black_watch": "no belay stated, so pitches cannot be divided; no descent",
+  "vt_practice_slab_old_school_route": "second pitch not described; no descent",
+  "wv_chasin_the_wind": "first pitch is an optional approach to the ledge; rappel reach stated only from memory",
+  "wy_2_spooky_tooth_area_pyroclastic": "extension appears to be a longer lead from the ground, not a second pitch",
+  "wy_5_dental_floss_tryptich_pillars_spittin_bullets": "no belay point described; descent already stored",
+  "wy_boy_scout_cirque_route_list_where_s_bernie": "no belay point between the cracks; descent already stored",
+  "wy_aspen_grade_wall_over_yonder": "first pitch is another route or a scramble; no descent",
+  "wy_the_hatch_ice_climbing_the_hatch": "no per-pitch text",
+  "wy_the_snazette": "single-pitch variation; stored count is 2",
+  "yt_kathleen_lake_ice_climbs_kluane_np_choir_boy": "no per-pitch text",
+  "yt_kathleen_lake_ice_climbs_kluane_np_the_nuns_upper_pitches": "only grades and lengths, no description of the climbing",
+  "yt_left_of_crevice_aurora": "little beyond bolt counts",
+  "vt_black_mountain_north_golden_chalice": "lower-off is only called possible, its anchor sits below the top, and no spare rope is stated (route starts on a ledge); pitch 1 is another route",
+  "vt_practice_slab_find_your_groove": "70 m rope (35 m reach) has no spare over the stored 61 m and a 60 m rope falls short; no pitch split described",
+  "wv_frosted_flake": "belay above the bulge is only possible or optional, so the pitch division would be a guess; descent not described"
+ }
+}

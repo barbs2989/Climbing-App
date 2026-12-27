@@ -1,0 +1,206 @@
+{
+ "ca_bumping_heads": {
+  "area": "ca_h_west_face",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121750054"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121750054": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bumping_heads.txt"
+   },
+   "changed": "Two-rope sentence for rappels. No pitch table: no per-pitch text. Review: kept the two-rope sentence; the text says outright two ropes are needed to rappel.",
+   "other_findings": "Stored length 137 m looks large for a route a 70 m rope is said to get up."
+  }
+ },
+ "ca_canadian_driftwood_aka_the_man_who_shot_liberty_valance": {
+  "area": "ca_upper_dodge_city",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "On the wall's right-hand side, begin in broken cracks that lean right. Trend up and right along the clear crack line, passing a pillar and then a flake, to a small triangle-shaped ledge below a brown arch that faces left, and belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and around the corner, carry on for roughly 30 ft, then step out to the right and finish by passing two arches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105724303"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105724303": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_canadian_driftwood_aka_the_man_who_shot_liberty_valance.txt"
+   },
+   "changed": "Two-pitch table from the prose. No descent given. Review: dropped a praise word.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_castle_magic": {
+  "area": "ca_penstock_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "bolts": 3,
+    "anchor": "Chains",
+    "notes": "A recessed corner and crack system with three bolts, plus a section of easy blocky ground, leads to the chain anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "bolts": 12,
+    "notes": "The upper face. Above its crux the wall stays steep but eases, with sculpted natural pockets to climb on."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108540774"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108540774": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_castle_magic.txt"
+   },
+   "changed": "Two-pitch table with grades, bolt counts and the first anchor. Review: dropped a praise word.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_davy_jones_locker": {
+  "area": "ca_sorcerer_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Go up the right side of the large block that sits beneath the main crack, using some chimney technique."
+   },
+   {
+    "pitch": "2",
+    "anchor": "3 older bolts",
+    "notes": "A slanting hand to thin-hand splitter runs about 70 ft to a jamming undercling traverse under a roof, followed by a chicken-wing and stem rest. Reach right for small gear, then make powerful sequential edge moves up the headwall to big holds; the fall from here is large, so place the last pieces well. Easy ground leads to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106008922"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106008922": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_davy_jones_locker.txt"
+   },
+   "changed": "Two-pitch table: the 5.7 approach pitch and the main crack pitch. No descent line: a second or longer rope is advised for the rappel from the approach pitch. Review: kept pitch 1: the approach pitch is not called optional and makes up the stored 2.",
+   "other_findings": "Text gives a 60 m lower from the top with a little to spare, but advises two ropes or a 70 m for rappelling from the top of the approach pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_fear_of_flying_3": {
+  "area": "ca_upper_spire",
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 24,
+    "station": "Just below the lip on the climber's far right, toward the wall that leads to the true summit",
+    "notes": "An 80 ft rappel off the back side. The correct anchor is not the most obvious set of bolts."
+   }
+  ],
+  "set": {
+   "rappels": "One 80 ft rappel off the back side, from the anchor just below the lip on the climber's far right, not the more obvious bolts.",
+   "descent_text": "Make an 80 ft rappel off the back side. The rappel anchor sits just under the lip to the far right, toward the wall leading to the true summit, and is not the set of bolts that catches the eye first."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105858248"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105858248": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_fear_of_flying_3.txt"
+   },
+   "changed": "Rappel table and descent lines. No pitch table: no belay is named between the flake and the corner, and the climb is easily done in one.",
+   "other_findings": ""
+  }
+ },
+ "ca_gliosis": {
+  "area": "ca_diamond_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "Intermediate anchors",
+    "notes": "Scramble up an easy groove to a mid-height set of anchors."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the dihedral above and then a face that looks nearly featureless, finishing at anchors with Mussy hooks."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116361186"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116361186": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gliosis.txt"
+   },
+   "changed": "Two-pitch table split at the intermediate anchors, and descent lines. Review: removed rappels and descent lines; the text does not say which anchors the 70 m rope reaches from.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_hesitation": {
+  "area": "ca_sunshine_face_right_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "Belay bolts",
+    "notes": "Start up the lower part of Buttress Chimney, then work up and left on a ramp that often collects pine needles to the bolted belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Thin, exposed face climbing goes up and left, then returns right to end on Paisano Ledge. The upper anchor is built with gear, so save some pieces as large as 3 inches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105789992"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789992": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hesitation.txt"
+   },
+   "changed": "Two-pitch table. No descent given past the finishing ledge. Review: dropped a praise phrase.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "bc_bulletheads_south_xenolith_dance": "little beyond bolt counts",
+  "bc_carl_s_berg_wall_carl_s_berg": "one or two pitches by conditions; no per-pitch text",
+  "bc_grand_wall_base_area_merci_me": "little beyond bolt counts; descent involves double ropes and a doubtful 70 m reach",
+  "bc_jed_wall_medusa_s_werewolf": "only bolt counts and lengths",
+  "bc_upper_south_apron_boomstick_crack": "no place to split the two pitches; no descent",
+  "bc_yoho_valley_road_ice_field_of_dreams": "no per-pitch text",
+  "ca_bombay_on_the_rocks": "no per-pitch text",
+  "ca_desperado_roof_variation": "pitch 1 is only another route; rope only just reaches on the rappel",
+  "ca_inconceivable": "little beyond bolt counts; rope reach for descent unclear",
+  "ca_jugs_revisited": "no stated belay to split pitches; no descent",
+  "ca_lower_elbow_room_vapor_trail": "only one pitch of its own; first is another route",
+  "ca_ma_ana": "no per-pitch text",
+  "bc_east_wall_trail_smoked_salmon": "second rappel is 30 m with no rope named; three sections against a stored count of 2",
+  "bc_gobsmacking_wall_lycanthropy": "rappel is an alternative to walking off; first pitch is another route",
+  "bc_joint_wall_above_all_splendour": "description is quoted from a book",
+  "ca_columbine": "reads as a single lead; second pitch barely described",
+  "ca_gingerbread": "no per-pitch text; rappel anchor not stated"
+ }
+}

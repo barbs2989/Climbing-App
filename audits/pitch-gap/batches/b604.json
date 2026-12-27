@@ -1,0 +1,133 @@
+{
+ "bc_left_central_main_wall_entropy_slab_228": {
+  "area": "bc_left_central_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Solution pockets lead in a line up to a brief steep section of slab. Finish with a mantle to reach a two-bolt belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move up the slab and set the belay where a corner begins."
+   },
+   {
+    "pitch": "3",
+    "notes": "Take the corner all the way to the top of the route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118047799"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118047799": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_entropy_slab_228.txt"
+   },
+   "changed": "Three-pitch table; the text gives no per-pitch grades or lengths. Review: kept; two stated belays give three leads.",
+   "unsure": "The leads are not numbered and were divided at the two belays the text names.",
+   "pitch_count_found": 3
+  }
+ },
+ "bc_left_central_main_wall_flashback_224": {
+  "area": "bc_left_central_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "notes": "A bolted slab leads from the start on the ramp to the first belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and leftward into the groove on Brown Sugar, then continue along it to the belay at a tree on Sisyphus."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b",
+    "notes": "Above the tree, climb a slab protected by bolts, angling right to finish at the final belay stance of Sisyphus."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117943010"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117943010": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_flashback_224.txt"
+   },
+   "changed": "Three-pitch table from the belays named; lengths not stated. Review: kept; three belays stated, grades as given.",
+   "unsure": "The leads are not numbered and were divided at the belays the text names.",
+   "pitch_count_found": 3
+  }
+ },
+ "bc_left_central_main_wall_sans_souci_235": {
+  "area": "bc_left_central_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up a corner that faces left and stop to belay at a dead tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Work up the slab overhead along its left-hand edge to a ledge with trees, and belay there."
+   },
+   {
+    "pitch": "3",
+    "notes": "Go straight up the following slab, aiming for the little juniper at the middle of its top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118141294"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118141294": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_sans_souci_235.txt"
+   },
+   "changed": "Three-pitch table; no per-pitch grades or lengths stated. Review: kept; two stated belays give three leads.",
+   "unsure": "The leads are not numbered and the third ends at the juniper without a stated anchor.",
+   "pitch_count_found": 3
+  }
+ },
+ "bc_snooka_ice_climbs_desceptive": {
+  "area": "bc_snooka_ice_climbs",
+  "set": {
+   "descent_text": "Walk off by heading down through the forest on the east side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200477167"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200477167": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_snooka_ice_climbs_desceptive.txt"
+   },
+   "changed": "Descent line only; no table since pitches are given as grades without description. Review: kept descent line; first-hand walk-off.",
+   "unsure": "The walk-off is described as the option that works best at present, so conditions may change it.",
+   "other_findings": "Text gives three separate 70 m pitches (WI3, WI4, WI3+), about 210 m against a stored length of 183 m."
+  }
+ },
+ "skip_reasons": {
+  "az_yarnell_wall_languish": "text describes two leads (and suggests one) against a stored count of 3",
+  "bc_amo_ice_slabs_olsen_creek_slabs": "no per-pitch text",
+  "bc_copper_river_fsr_ice_crfsr_3_6km": "no per-pitch text",
+  "bc_glade_glade_falls": "no per-pitch text",
+  "bc_hail_mary_wall_urban_assault": "no per-pitch text",
+  "bc_icefall_brook_fossen_falls": "no per-pitch text",
+  "bc_icefall_brook_quarantine": "no per-pitch text",
+  "bc_jordan_river_walls_areta_fantastico": "no per-pitch text; rappels already stored, entry is by rappel from the rim",
+  "bc_khartoum_three_the_hard_way": "three separate single-pitch lines sharing an anchor, not a multi-pitch climb",
+  "bc_little_oliver_creek_ice_cold_feet": "no per-pitch text",
+  "bc_llama_peak_west_face": "no per-pitch text",
+  "bc_lynch_bluffs_bring_bring": "no per-pitch text",
+  "bc_mount_athelstan_des_roches_matwyuk": "no per-pitch text",
+  "bc_mount_lapworth_granite_of_the_apes": "first pitch belongs to another route and the rest is grades only",
+  "bc_mount_sheer_sheerly_beloved": "no per-pitch text; descent only points at the scrambling route",
+  "bc_nesakwatch_spires_north_nesakwatch_spire_nw_face_to_w_ridge": "no per-pitch text",
+  "bc_psyche_slab_day_pass": "no per-pitch text",
+  "bc_seton_weeps_wall_too_many_heroes": "no per-pitch text; rappel mentioned with no rope reach",
+  "bc_slesse_mountain_southwest_gully": "no per-pitch text",
+  "bc_the_old_settler_complete_northwest_ridge": "technical pitches given as grades only; descent fields already stored",
+  "bc_mount_arjuna_nw_ridge": "no pitch division; descent has 5th class climbing and rappels with no stated length or rope, so no descent line"
+ }
+}
