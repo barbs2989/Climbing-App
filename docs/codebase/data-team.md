@@ -29,7 +29,7 @@ Read this before you run a batch, change a role, or change what the team is allo
 | `data-auditor-facts` | Re-checks live values **without being told what the page says** | web search and fetch only |
 | `data-reviewer` | Reads the facts a script could not settle against their pages | web search and fetch only |
 | `data-writer` | Turns confirmed facts into our own wording. Never sees a source page | none it can read with |
-| `data-copy-checker` | Says whether a text's wording is ours. A gate, not an editor | none it can read with |
+| `data-editor` | Reads every new text: is the wording ours, is it factual, does it read well? A gate, it never rewrites | none it can read with |
 | `data-publisher` | The only role that makes a batch go live, through the guarded writers | commands and files, no web |
 | `data-auditor-rules` | Runs the next read-only audit of live data in rotation | commands and files, no web |
 
@@ -58,7 +58,7 @@ Every command prints the next one. A batch is one file outside the repo (`~/dev/
 | Plan | `npm run data-team -- next` | Picks the next area from the queue, reads its climbs, lists the open fields. `--line verify` re-checks live values; `plan --area <id>` names an area yourself |
 | Research | `brief <batch> research`, run the file with Workflow, `take <batch> research --journal <the run's transcript folder>` | Researchers return facts with quotes. `take` reads their answers out of the run's journal: the manager never retypes one |
 | Evidence | `evidence <batch>` | **A script, not an agent.** Opens every cited page, looks for every quote, names the publisher, compares figures, sets each fact's level |
-| Review, write, copy check | `brief <batch> review`, run, `take <batch> review --journal …` | The Reviewer reads only what the script could not settle, plus one usable fact in ten. Writers get the surviving facts and nothing else. The Copy checker reads each text beside the passages its facts came from |
+| Review, write, edit | `brief <batch> review`, run, `take <batch> review --journal …` | The Reviewer reads only what the script could not settle, plus one usable fact in ten. Writers get the surviving facts and nothing else. The Copy checker reads each text beside the passages its facts came from |
 | Rewrite (if asked) | `brief <batch> rewrite`, run, `take <batch> rewrite --journal …` | One second writing, from the facts, by a writer who is not shown the failed text. A second failure leaves the field blank |
 | Publish | the `data-publisher` role: `publish <batch>`, then `publish <batch> --apply` | Preview first. Writes go through `enrich:apply` and `runDataJob` only, one a second, re-read and compared, with an undo file |
 | Record | `record <batch>` | Research log, source scoreboard, activity for the desk |
@@ -158,10 +158,23 @@ A text fails when any of these is true:
 5. it names a publisher or talks about sources;
 6. an overview or beta holds a pitch-by-pitch list;
 7. it rests on a fact that was not confirmed;
-8. the Copy checker finds the source author's own WORDING in it: a shared run of six words, the author's phrase
-   for an opinion or an image, or a long sentence tracked clause for clause.
+8. the Editor finds the source author's own WORDING in it: a shared run of six words, the author's phrase
+   for an opinion or an image, or a long sentence tracked clause for clause;
+9. the Editor finds a statement that none of its facts or passages supports, or that says more than they do;
+10. the Editor finds it reads badly: unclear, stilted, empty, repetitive, or in the wrong field.
 
-The Copy checker does **not** fail a text for sharing facts, for following an order the ground fixes (a walk-in,
+**The Editor (owner, 2026-12-26: "make sure the writing sounds good, is factual, and no copy plagarisim").** It took
+over from the copy checker, which asked only question 8. It answers the three questions separately, so a batch says
+how many texts failed each (`take … review` prints it). It never rewrites: nobody would then check its own words.
+When a text fails only on 9 or 10, the second writer is told the reason (`copy.fix`); a copying failure is never
+explained, for the reason below.
+
+**Its trial (2026-12-26).** Two editors on Sonnet read 48 live texts picked at random, with 9 deliberately spoiled ones
+mixed in (3 copied, 3 with an invented statement, 3 badly written) and nothing said about it. All 9 were turned down
+for the fault planted. So were 16 live texts that the copy check had passed: 9 on fact, 7 on reading only, none on
+copying. The usual fault of fact was a joining word: two true notes linked by a "so" or a "then" nobody stated.
+
+The Editor does **not** fail a text for sharing facts, for following an order the ground fixes (a walk-in,
 a descent), or for stating one fact in the few ordinary ways it can be said. The first test batch (2026-12-26)
 set that line: under a vaguer definition it failed six texts out of six, including second writings by a writer
 who had only the facts. Under this one it failed three of the same six (two first writings that reused the
@@ -241,7 +254,7 @@ are not filled by the team. Four cells were written as sentences on 2026-12-26 a
   contradict is listed for the owner. Nothing is written to a page.
   A re-check compares VALUES only (a grade, a count, a length, an aspect, a name): written text and row lists are
   left out of the batch, because a script cannot say whether a stored paragraph and a fresh fact agree, and no
-  writer or copy checker runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
+  writer or editor runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
   A first-ascent line or parking name that STARTS with what the publisher says (then a date, or more words) agrees.
 - **Rules** (`npm run data-team -- audit`, role `data-auditor-rules`): the next of the repo's read-only `audit:`
   scripts in rotation, with the size of its output compared with the last run.
@@ -270,7 +283,7 @@ the database gate, so nothing is lost while the table or the database is unavail
   | researcher, facts auditor | Sonnet | medium | High volume reading (owner's rule for long data loops); a script checks every quote afterwards |
   | reviewer | Opus | high | Few facts, and it decides the safety ones |
   | writer | Opus | medium | Small input; the wording is what a climber reads |
-  | copy checker | Sonnet | medium | Applies three written tests |
+  | editor | Sonnet | medium | Applies written tests to three questions |
   | publisher | Haiku | low | Runs one command and reads its result; the scripts hold the rules |
   | rules auditor | Sonnet | low | Runs an audit and summarises it |
   | manager | Sonnet | medium | Follows a runbook |
@@ -288,7 +301,7 @@ themselves, 472 blank fields asked.
 |---|---|---|---|---|
 | Research | 3 | 261,000 | 7 min | 291 facts with 321 citations, 12 publishers; 242 fields reported dry |
 | Evidence (script) | 0 | 0 | 1 min | 313 of 321 quotes found on their pages; 4 facts disputed |
-| Review, write, copy check | 9 | 498,000 | 4 min | 68 questions: 41 confirmed, 26 lowered, 1 turned down; 110 texts |
+| Review, write, edit | 9 | 498,000 | 4 min | 68 questions: 41 confirmed, 26 lowered, 1 turned down; 110 texts |
 | Second writing | 6 | 288,000 | 1 min | 47 texts written again: 24 passed, 23 left blank |
 | Publish (script) | 0 | 0 | 3 min | **167 fields written, 26 locked**, 10 held back at the last look, 2 for the owner |
 
@@ -313,7 +326,7 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
 
 ## A text that could not be compared is not written (2026-12-27)
 
-The copy checker and `enrich:apply` both compare a text with its source page. When every fact behind a text rests on
+The Editor and `enrich:apply` both compare a text with its source page. When every fact behind a text rests on
 pages no script could read, neither had anything to compare, and the text used to go live on the reviewer's reading
 alone. `publish` now holds such a text back ("its source pages could not be read by a script"). 25 of 910 texts already
 live were in that state; an independent comparison with the pages passed 13 distinct texts and questioned 3 (one
@@ -329,3 +342,13 @@ More rules from the same day:
   neighbours, up to 6 climbs a researcher (a batch of 20 peaks planned 19 researchers; it ran with 7).
 - **An operator's or county's own site is added to `sources.json` as official before the review round** when most
   reviewer questions ask whether it is the land manager's page (Ouray: 261 questions became 144).
+
+## The safety texts that went live before the Editor (2026-12-26)
+
+The Editor re-read every live text the team had written about hazards, descents, rappels, gear and permits: 318
+distinct texts, 66 turned down (38 on fact, 28 on reading only, none copied). Each was written once more and read
+again. 49 took the new wording, 3 had only the faulty sentence cut, 5 went blank, and 9 stayed as they were: their
+facts were right, only the phrasing was clumsy, and **a true warning is not taken off a live page for its style**.
+In a new batch a second failure still means blank, because nothing is there to lose. Undo file:
+`records/undo/dt-editor-safety-texts-*.json`. The other texts from before the Editor (overviews, beta, cruxes,
+walk-ins) have not been re-read.

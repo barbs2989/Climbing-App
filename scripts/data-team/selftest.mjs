@@ -69,7 +69,7 @@ for (const r of ["data-researcher", "data-auditor-facts", "data-reviewer"]) {
   ok(x.name === r && x.tools.length > 0, `${r}: lists its tools (a role with no list inherits every tool)`);
   ok(x.tools.every((t) => WEB.includes(t)), `${r}: reads the web and holds nothing else (${x.tools.join(", ")})`);
 }
-for (const r of ["data-writer", "data-copy-checker"]) {
+for (const r of ["data-writer", "data-editor"]) {
   const x = role(r);
   ok(x.tools.length > 0 && !x.tools.some((t) => [...WEB, ...HANDS, "Read", "Grep"].includes(t)), `${r}: cannot read a page, a file or run anything (${x.tools.join(", ")})`);
 }
@@ -80,7 +80,7 @@ for (const r of ["data-publisher", "data-auditor-rules"]) {
 // The model and effort each role runs at (owner, 2026-12-26: "use the correct model and effort per agent"). A role
 // with neither inherits the session's, which on the build session was the highest effort there is: bulk reading
 // at the price of deep reasoning. Changing a line here is a decision about cost and care, so it is made on purpose.
-const RUNS_AT = { "data-manager": "sonnet medium", "data-researcher": "sonnet medium", "data-auditor-facts": "sonnet medium", "data-reviewer": "opus high", "data-writer": "opus medium", "data-copy-checker": "sonnet medium", "data-publisher": "haiku low", "data-auditor-rules": "sonnet low" };
+const RUNS_AT = { "data-manager": "sonnet medium", "data-researcher": "sonnet medium", "data-auditor-facts": "sonnet medium", "data-reviewer": "opus high", "data-writer": "opus medium", "data-editor": "sonnet medium", "data-publisher": "haiku low", "data-auditor-rules": "sonnet low" };
 for (const [r, at] of Object.entries(RUNS_AT)) { const x = role(r); ok(x.model + " " + x.effort === at, `${r}: runs on ${at} (file says ${x.model || "no model"} ${x.effort || "no effort"})`); }
 ok(fs.readdirSync(path.join(ROOT, ".claude", "agents")).filter((f) => /^data-.*\.md$/.test(f)).length === Object.keys(RUNS_AT).length, "every data-team role file has its model and effort pinned here");
 const manager = role("data-manager");
@@ -188,10 +188,15 @@ const b3 = B();
 b3.facts = [{ id: "f1", target: "r1", field: "overview", value: "110 ft long", evidence: [{ fact: "110 feet", found: "exact" }], final: { usable: true } }];
 b3.texts = [{ target: "r1", field: "overview", value: "A long single pitch at 110 feet.", facts_used: ["f1"], round: 1, judge: null }];
 cc.checkBatch(b3, [PAGE]);
-ok(b3.texts[0].copy.status === "retry", "a text the Copy checker has not read does not pass");
-b3.texts[0].judge = { verdict: "ours" };
+ok(b3.texts[0].copy.status === "retry", "a text the Editor has not read does not pass");
+const J = (o) => ({ wording: "ours", factual: "yes", reads: "well", reason: "", ...o });
+for (const [bad, fix] of [[{ factual: "no", reason: "'descend by rappel' is in no fact" }, true], [{ reads: "poor", reason: "read twice" }, true], [{ wording: "close", factual: "no", reason: "P3, test 2" }, false], [{ reads: undefined }, false]]) {
+  b3.texts[0].judge = J(bad); cc.checkBatch(b3, [PAGE]);
+  ok(b3.texts[0].copy.status === "retry" && !!b3.texts[0].copy.fix === fix, `the Editor's ${JSON.stringify(bad)} sends a text back${fix ? " with the reason" : ", and a copying failure is not explained"}`);
+}
+b3.texts[0].judge = J();
 cc.checkBatch(b3, [PAGE]);
-ok(b3.texts[0].copy.status === "pass", "a clean text the Copy checker calls ours passes");
+ok(b3.texts[0].copy.status === "pass", "a clean text the Editor passes on all three questions passes");
 b3.texts[0] = { ...b3.texts[0], value: "The route is 110 feet long and protected by gear to three inches.", round: 2 };
 cc.checkBatch(b3, [PAGE]);
 ok(b3.texts[0].copy.status === "blank", "a text that fails its second writing is left blank, not written a third time");

@@ -1,0 +1,41 @@
+{
+ "job": "dt-editor-safety-texts",
+ "table": "routes",
+ "at": "2026-12-27T05:53:42.321Z",
+ "rows": [
+  {
+   "id": "ut_organasm",
+   "before": {
+    "detailed_rack": "Double up on cams to 4 inches and add an extra .5, .75 and #2. Cam hooks are not needed."
+   },
+   "wrote": {
+    "detailed_rack": "Rack two sets of cams up to 4 in, plus an extra .5, .75 and #2. Do not use cam hooks here."
+   }
+  },
+  {
+   "id": "ut_wet_stone_wall",
+   "before": {
+    "hazards": [
+     "When it rains, a waterfall runs down the route.",
+     "The free chimneys are runout.",
+     "Loose rock on the route."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "When it rains, a waterfall runs down the route.",
+     "The free chimneys are runout."
+    ]
+   }
+  },
+  {
+   "id": "ut_lunar_ecstasy",
+   "before": {
+    "descent_text": "Walk off. From the tree, go up and right to the rim, then take the paved trail down to the Grotto."
+   },
+   "wrote": {
+    "descent_text": "Walk off. From the top of the climb, head up and right to the rim, then take the paved trail to the Grotto."
+   }
+  }
+ ]
+}

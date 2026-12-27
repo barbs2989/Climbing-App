@@ -19,8 +19,9 @@ A lesson adds know-how; it never loosens a check (scripts/data-team/learn.mjs).
 - Do not keep the source's sentence plan in a beta or overview: open with the climb's character or crux, regroup the moves into different sentences, and drop the author's judgement words. (2026-12-26; dt-2026-12-26-fill-009: 17 of 52 texts left blank, 11 of them beta, for following the source clause for clause)
 - Say only what the notes say. A note that anchors exist is not a descent; never add an action (dig, rappel, walk off) or a feature name the notes do not give. (2026-12-27; 2026-12-27 comparison of 16 live texts with their pages: 2 said more than the page)
 - Start from what the climber does or needs, not from the note's first word. Never list the note's clauses in the note's order; merge two notes or drop a clause. (2026-12-27; dt-2026-12-27-fill-009: 50 of 146 first texts and 33 after a second writing failed, most for tracking a source sentence )
+- State the fact and leave it there. Never join two facts with because, so or then unless a note gives that link, and never turn an amount or a position into a claim about use, ease or sight. (2026-12-27; editor trial 2026-12-26: 9 of 48 live texts said something their facts do not)
 
-## copy-checker
+## editor
 
 
 ## manager

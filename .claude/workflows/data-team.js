@@ -1,8 +1,8 @@
 export const meta = {
   name: 'data-team',
-  description: 'One stage of a data-team batch: the researchers, or the reviewer then the writers and copy checkers',
+  description: 'One stage of a data-team batch: the researchers, or the reviewer then the writers and editors',
   whenToUse: 'Run by the data manager with the run file that `npm run data-team -- brief <batch> <stage>` writes. The data is already inside that file: never type a batch into args by hand.',
-  phases: [{ title: 'Research' }, { title: 'Review' }, { title: 'Write' }, { title: 'Copy check' }],
+  phases: [{ title: 'Research' }, { title: 'Review' }, { title: 'Write' }, { title: 'Edit' }],
 }
 
 // THE DATA TEAM'S AGENT STAGES (docs/codebase/data-team.md).
@@ -25,7 +25,8 @@ const FACTS = S({
 }, ['tag', 'facts', 'dry'])
 const VERDICTS = S({ tag: STR, verdicts: LIST(S({ id: STR, decision: { type: 'string', enum: ['confirm', 'downgrade', 'reject'] }, page_shows: { type: 'boolean' }, reason: STR }, ['id', 'decision', 'page_shows', 'reason'])) }, ['tag', 'verdicts'])
 const TEXTS = S({ tag: STR, texts: LIST(S({ target: STR, field: STR, value: {}, facts_used: LIST(STR) }, ['target', 'field', 'value', 'facts_used'])) }, ['tag', 'texts'])
-const JUDGED = S({ tag: STR, judgements: LIST(S({ target: STR, field: STR, verdict: { type: 'string', enum: ['ours', 'close'] }, reason: STR }, ['target', 'field', 'verdict', 'reason'])) }, ['tag', 'judgements'])
+const ONE = (...v) => ({ type: 'string', enum: v })
+const JUDGED = S({ tag: STR, judgements: LIST(S({ target: STR, field: STR, wording: ONE('ours', 'close'), factual: ONE('yes', 'no'), reads: ONE('well', 'poor'), reason: STR }, ['target', 'field', 'wording', 'factual', 'reads', 'reason'])) }, ['tag', 'judgements'])
 
 // A session reads role files from the folder it STARTED in. One that entered a worktree afterwards (the build
 // session) cannot see that worktree's roles, so `brief --inline-roles` carries each role's instructions, model
@@ -86,12 +87,13 @@ if ((RUN.write || []).length) {
       const rows = texts.map((t) => {
         const ps = [...new Set((t.facts_used || []).flatMap((id) => (c.facts.find((f) => f.id === id) || { passages: [] }).passages))]
         ps.forEach((p) => used.add(p))
-        return { target: t.target, field: t.field, text: t.value, passages: ps }
+        const facts = (t.facts_used || []).map((id) => c.facts.find((f) => f.id === id)).filter(Boolean).map((f) => ({ field: f.field, value: f.value }))
+        return { target: t.target, field: t.field, text: t.value, facts, passages: ps }
       })
       const passages = [...used].sort((a, b) => a - b).map((p) => 'P' + p + ': ' + c.passages[p - 1]).join('\n\n')
-      const r = await as('data-copy-checker', c.judgeHead + '\n\nSource passages:\n\n' + (passages || '(none were saved)') + '\n\nTexts (each names the passages its facts came from):\n' + JSON.stringify(rows, null, 1),
-        { label: c.key.replace('write', 'copy check'), phase: 'Copy check', schema: JUDGED })
-      if (!r) { out.failed.push(c.key + ' (copy check)'); return null }
+      const r = await as('data-editor', c.judgeHead + '\n\nSource passages:\n\n' + (passages || '(none were saved)') + '\n\nTexts (each with the facts it was written from and the passages those came from):\n' + JSON.stringify(rows, null, 1),
+        { label: c.key.replace('write', 'edit'), phase: 'Edit', schema: JUDGED })
+      if (!r) { out.failed.push(c.key + ' (editor)'); return null }
       out.judged += (r.judgements || []).length
       return true
     },

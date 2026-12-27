@@ -93,7 +93,7 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if (!text.copy || text.copy.status !== "pass") { out.counts.blank++; continue; }
       value = text.value; behind = (text.facts_used || []).map((id) => byId.get(id)).filter((x) => x && x.final && x.final.usable);
       // EVERY WORD MUST BE OUR OWN, AND THAT MUST BE CHECKABLE. A text whose facts all rest on pages no script could
-      // read was never compared with its source: the copy checker had no passage and enrich:apply had no URL
+      // read was never compared with its source: the editor had no passage and enrich:apply had no URL
       // (dt-2026-12-27-fill-007, two climbs). It is held back, not written on trust.
       if (!behind.some((x) => (x.evidence || []).some((e) => e.found))) { out.held.push({ target: t.id, field: key, why: "its source pages could not be read by a script, so the text was never compared with them" }); out.counts.held++; continue; }
       // A SCRAMBLE IS NEVER ROPED, and a Class 1-3 route carries no rope (the mountaineering rule). A gear line that

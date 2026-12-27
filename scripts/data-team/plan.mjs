@@ -200,7 +200,7 @@ export async function planBatch({ line = "fill", areas, routes: want = 20, state
   const disc = (targets.find((t) => t.kind === "route") || targets[0]).discipline;
   const b = { id: newBatchId(line, now), line, created: now.toISOString(), state: stateName, areas, discipline: disc, targets, facts: [], dry: [], texts: [],
     hints: { sources: Object.fromEntries(fieldsWanted.map((f) => [f, rankSources(sb, f, disc, stateName).map((s) => s.name + (s.unreadable ? " (refuses scripts: only if nothing else has it)" : s.last ? " (already supplies most facts: try the others first)" : ""))])),
-      lessons: { researcher: lessonsFor("researcher"), reviewer: lessonsFor("reviewer"), writer: lessonsFor("writer"), "copy-checker": lessonsFor("copy-checker") } },
+      lessons: { researcher: lessonsFor("researcher"), reviewer: lessonsFor("reviewer"), writer: lessonsFor("writer"), editor: lessonsFor("editor") } },
     skipped_already_looked: count.looked, skipped_low_yield: count.low };
   stamp(b, "plan");
   const nRoutes = targets.filter((t) => t.kind === "route").length, nAreas = targets.length - nRoutes;

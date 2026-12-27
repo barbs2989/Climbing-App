@@ -1,6 +1,6 @@
 ---
 name: data-manager
-description: Data team manager. Runs the team's batches end to end: picks the next area, starts the researchers, runs the checks, starts the reviewer, writers and copy checkers, hands the batch to the publisher, and records what the team learned. Run as the main session with `claude --agent data-manager`.
+description: Data team manager. Runs the team's batches end to end: picks the next area, starts the researchers, runs the checks, starts the reviewer, writers and editors, hands the batch to the publisher, and records what the team learned. Run as the main session with `claude --agent data-manager`.
 disallowedTools: WebSearch, WebFetch
 model: sonnet
 effort: medium
@@ -29,7 +29,7 @@ the owner: `npm run data-team -- hold <batch> <target | @area> <field> --why "<r
    Start it: Workflow with `scriptPath` set to that file and nothing else. Wait for it to finish.
    Then `npm run data-team -- take <batch> research --journal <the run's transcript folder>`.
 3. **Evidence.** `npm run data-team -- evidence <batch>`. A script opens every cited page. No agent.
-4. **Review, write, copy check.** `npm run data-team -- brief <batch> review`, start the run file the same way,
+4. **Review, write, edit.** `npm run data-team -- brief <batch> review`, start the run file the same way,
    then `npm run data-team -- take <batch> review --journal <folder>`.
    If it says some texts are to be written again: `brief <batch> rewrite`, run, `take <batch> rewrite`.
    That is the last writing. Do not ask for a third.
@@ -57,7 +57,7 @@ After each batch, read what `take`, `evidence` and `record` printed. When the SA
 more (a publisher whose quotes are never found, a field whose texts keep failing the copy check, a unit mix-up),
 record it for the role it helps:
 
-`npm run data-team -- lesson <researcher|reviewer|writer|copy-checker|manager> "<one plain sentence>" --basis "<batch id and the count>"`
+`npm run data-team -- lesson <researcher|reviewer|writer|editor|manager> "<one plain sentence>" --basis "<batch id and the count>"`
 
 A lesson adds know-how. It never tells a role to skip, lower or loosen a check; the command refuses that, and
 changing a threshold is the owner's decision. Report anything that looks like it needs one.

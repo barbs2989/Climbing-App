@@ -1716,7 +1716,7 @@ How the team works: [data-team.md](../codebase/data-team.md). In build, offline,
 - **Why it exists.** The team is agents following role files plus scripts holding thresholds. Either can be
   loosened by a well-meant edit, and the team is told to learn from its own results. The owner's rule is that a
   lesson adds know-how and never loosens a check, so the things a lesson must not move are asserted here:
-  - a role that reads the open web lists web tools and nothing else; the writer and the copy checker can read
+  - a role that reads the open web lists web tools and nothing else; the writer and the editor can read
     neither a page nor a file; the publisher and the rules auditor never see the web; only the publisher's file
     tells a role how to apply a batch;
   - the numbers: an 8-word copied run (the same as `enrich:apply`), a 4-word whole sentence, a 3-climb template,

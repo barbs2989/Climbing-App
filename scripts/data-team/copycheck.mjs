@@ -9,10 +9,12 @@
 //   * a SHORT source sentence copied whole, which slips under an 8-word run (sport fill round 5, 2026-12-17);
 //   * the same sentence stamped on many climbs, which reads as a template;
 //   * a figure in the text that no confirmed fact supports, and text that names where it came from.
-// A close paraphrase is the one thing a script cannot see; the Copy checker agent reads for that.
+// A close paraphrase, a statement no fact supports and a sentence that reads badly are what a script cannot see; the
+// Editor agent (.claude/agents/data-editor.md) reads for those three.
 //
 // IT IS A GATE, NOT A COACH. A failed text is written again ONCE, from the facts, by a writer who is not shown the
-// failed text or the reason. A second failure leaves the field blank. Rewording text until a copy check passes was
+// failed text. A second failure leaves the field blank. Only when the wording was ours and the Editor found the text
+// unsupported or badly written is its reason passed on (`copy.fix`); a copying failure is never explained. Rewording text until a copy check passes was
 // stopped twice by the permission check in the sport fill ("revising text until a copy-checker passes"), and
 // rightly: text tuned to slip a detector is still the source's sentence.
 import { MIN_RUN, words, sourceIndex, copiedRuns } from "../lib/source-overlap.mjs";
@@ -95,10 +97,15 @@ export function sentenceRepeats(texts) {
   return new Map([...where].map(([k, v]) => [k, v.size]));
 }
 
+/** The Editor's three questions, and the ONE answer that passes each. Anything else, or no answer, fails. */
+export const EDITOR_PASS = { wording: "ours", factual: "yes", reads: "well" };
+const EDITOR_SAYS = { unread: "the Editor has not read it", wording: "the Editor read it as too close to a source", factual: "the Editor found a statement no fact supports", reads: "the Editor says it reads badly" };
+export const editorFails = (j) => (!j ? ["unread"] : Object.keys(EDITOR_PASS).filter((k) => j[k] !== EDITOR_PASS[k]));
+
 /**
  * Check every text of a batch. `pages` = the saved text of every page any fact in the batch cites.
  * Sets text.copy = { status: "pass" | "retry" | "blank", reasons, round }.
- *   pass   passed here AND the Copy checker agent called it ours (or has not read it yet: `judge` missing = not ours)
+ *   pass   passed here AND the Editor passed it on all three questions (`judge` missing = not read = not passed)
  *   retry  failed its first writing: written again from the facts
  *   blank  failed its second writing: the field stays empty
  */
@@ -108,11 +115,13 @@ export function checkBatch(b, pages) {
     const tg = targetOf(b, t.target), f = tg && fieldOf(tg.kind, t.field);
     const round = t.round || 1;
     let reasons = !f ? ["not a field of this climb"] : checkText(t, { field: f, src, facts, repeats, extraNumbers: nums([tg.grade, tg.name, tg.area_name].join(" ")) });
-    if (!reasons.length && !(t.judge && t.judge.verdict === "ours")) reasons = [t.judge ? "the Copy checker read it as too close to a source" + (t.judge.reason ? ": " + t.judge.reason : "") : "the Copy checker has not read it"];
+    const own = !reasons.length, ed = editorFails(t.judge);
+    if (own) reasons = ed.map((k) => EDITOR_SAYS[k] + (t.judge && t.judge.reason ? ": " + t.judge.reason : ""));
     t.copy = { status: !reasons.length ? "pass" : round >= MAX_ROUNDS ? "blank" : "retry", reasons, round };
+    if (own && ed.length && t.judge && !ed.includes("wording") && t.judge.reason) t.copy.fix = t.judge.reason;
   }
   return b;
 }
 
-/** The source passages the Copy checker agent reads beside a text: what stood around each fact it was written from. */
+/** The source passages the Editor reads beside a text: what stood around each fact it was written from. */
 export const passagesFor = (b, t) => [...new Set((t.facts_used || []).flatMap((id) => { const x = (b.facts || []).find((y) => y.id === id); return x ? (x.evidence || []).map((e) => e.context).filter(Boolean) : []; }))].slice(0, 8);

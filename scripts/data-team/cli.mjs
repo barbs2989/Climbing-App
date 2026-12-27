@@ -25,7 +25,7 @@ import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } fr
 import { fieldOf, needsWriter } from "./fields.mjs";
 import { planBatch, nextArea, markArea } from "./plan.mjs";
 import { checkBatch as checkEvidence, applyVerdicts, reviewList, reviewReps, pageFile, mergeAgreeing, refusal } from "./evidence.mjs";
-import { checkBatch as checkCopy, passagesFor, MAX_ROUNDS } from "./copycheck.mjs";
+import { checkBatch as checkCopy, passagesFor, MAX_ROUNDS, EDITOR_PASS } from "./copycheck.mjs";
 import { logEntries, appendLog, readBoard, writeBoard, scoreBatch, diversity, byPublisher, logTotals, readLessons, adoptLesson, lessonsFor, watched, group3, SAMPLE_WATCH_ONE_IN } from "./learn.mjs";
 import { publishBatch } from "./publish.mjs";
 import { logActivity, syncActivity, stageRow } from "./activity.mjs";
@@ -164,14 +164,18 @@ function writeBriefs(b, onlyRetry) {
     const passages = [], pid = new Map();
     const texts = part.flatMap(({ t, keys }) => keys.map((k) => ({ target: t.id, field: k })));
     for (const x of facts) for (const e of x.evidence || []) if (e.context && !pid.has(e.context)) { pid.set(e.context, passages.length + 1); passages.push(e.context); }
+    const about = `\nClimbs and areas:\n${part.map(({ t }) => `  ${t.id} | ${t.name} | ${t.kind === "area" ? "area" : t.discipline + " | " + (t.grade || "?")} | ${place(t)}`).join("\n")}\n\nWhat each field holds:\n${[holds("route", part.filter((p) => p.t.kind === "route").flatMap((p) => p.keys)), holds("area", part.filter((p) => p.t.kind === "area").flatMap((p) => p.keys))].filter(Boolean).join("\n")}`;
+    // What the Editor found wrong with the first writing, for the texts whose wording was already ours.
+    const fixes = onlyRetry ? texts.map((x) => ({ ...x, fix: (((b.texts || []).find((o) => o.target === x.target && o.field === x.field) || {}).copy || {}).fix })).filter((x) => x.fix) : [];
     briefs.push({ key: `write#${i + 1}`,
       facts: facts.map((x) => ({ ...factLine(x), target: x.target, pre: x.pre, ...(onlyRetry && x.final ? { final: !!x.final.usable } : {}), rep: ((reps.get(x.id) || {}).rep || {}).id, needs: !!x.needs_review && !x.sampled, safety: !!(fieldOf(targetOf(b, x.target).kind, x.field) || {}).safety, found: (x.evidence || []).some((e) => e.found), passages: [...new Set((x.evidence || []).map((e) => pid.get(e.context)).filter(Boolean))] })),
       passages, texts,
       head: [`Batch ${b.id}. Write the fields listed, from the facts given and nothing else.`, `Return "tag": "${tagOf(b, onlyRetry ? "rewrite" : "write")}".`,
         `\nClimbs and areas:\n${part.map(({ t, keys }) => `  ${t.id} | ${t.name} | ${t.kind === "area" ? "area" : t.discipline + " | " + (t.grade || "?")} | ${place(t)} | write: ${keys.join(", ")}`).join("\n")}`,
         `\nWhat each field holds:\n${holds("route", part.filter((p) => p.t.kind === "route").flatMap((p) => p.keys))}${part.some((p) => p.t.kind === "area") ? "\n" + holds("area", part.filter((p) => p.t.kind === "area").flatMap((p) => p.keys)) : ""}`,
+        fixes.length ? `\nAn earlier writing of these was turned down. Do not repeat the fault:\n${fixes.map((x) => `  ${x.target} / ${x.field}: ${x.fix}`).join("\n")}` : "",
         lessonBlock(b, "writer")].filter(Boolean).join("\n"),
-      judgeHead: [`Batch ${b.id}. Read each text beside the source passages its facts came from.`, `Return "tag": "${tagOf(b, onlyRetry ? "rejudge" : "judge")}".`, lessonBlock(b, "copy-checker")].filter(Boolean).join("\n") });
+      judgeHead: [`Batch ${b.id}. Judge each text on its wording, its facts and how it reads.`, `Return "tag": "${tagOf(b, onlyRetry ? "rejudge" : "judge")}".`, about, lessonBlock(b, "editor")].filter(Boolean).join("\n") });
   });
   return briefs;
 }
@@ -271,7 +275,7 @@ function takeTexts(b, src, round) {
   const texts = b.line === "verify" ? [] : readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
   const judged = new Map(readAnswers(src, tagOf(b, round === 1 ? "judge" : "rejudge")).flatMap((a) => a.judgements || []).map((j) => [j.target + "|" + j.field, j]));
   const fresh = texts.filter((t) => t && targetOf(b, t.target) && t.field && t.value != null).map((t) => ({ target: t.target, field: String(t.field), value: t.value, facts_used: (t.facts_used || []).map(String), round,
-    judge: judged.has(t.target + "|" + t.field) ? { verdict: judged.get(t.target + "|" + t.field).verdict === "ours" ? "ours" : "close", reason: String(judged.get(t.target + "|" + t.field).reason || "").slice(0, 200) } : null }));
+    judge: judged.has(t.target + "|" + t.field) ? (({ wording, factual, reads, reason }) => ({ wording, factual, reads, reason: String(reason || "").slice(0, 240) }))(judged.get(t.target + "|" + t.field)) : null }));
   // Give a crag-wide text to every other climb at the crag that holds the same shared facts.
   for (const t of [...fresh]) {
     const used = t.facts_used.map((id) => b.facts.find((x) => x.id === id)), tg = targetOf(b, t.target);
@@ -292,7 +296,8 @@ function takeTexts(b, src, round) {
   const n = (s) => b.texts.filter((t) => t.copy.status === s).length;
   const retry = n("retry");
   if (!retry) stamp(b, "copycheck", { round });
-  return { texts: b.texts.length, passed: n("pass"), retry, blank: n("blank") };
+  const no = (k) => b.texts.filter((t) => t.round === round && t.judge && t.judge[k] !== EDITOR_PASS[k]).length;
+  return { texts: b.texts.length, passed: n("pass"), retry, blank: n("blank"), editor: { close: no("wording"), unsupported: no("factual"), "reads badly": no("reads") } };
 }
 
 // ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -422,7 +427,7 @@ async function main() {
       await logActivity(stageRow(b, "review", "ok", rv), { online: false });
       await logActivity(stageRow(b, "copycheck", "ok", r), { online: false });
       out(`review: ${rv.answered} of ${rv.asked} read, ${rv.confirmed} confirmed, ${rv.turned_down} turned down; ${rv.usable} facts usable`);
-      out(`texts: ${r.texts} written, ${r.passed} passed the copy check, ${r.retry} to write again, ${r.blank} left blank`);
+      out(`texts: ${r.texts} written, ${r.passed} passed, ${r.retry} to write again, ${r.blank} left blank | the Editor turned down: ${Object.entries(r.editor).map(([k, n]) => n + " " + k).join(", ")}`);
       return out(r.retry ? `next: npm run data-team -- brief ${b.id} rewrite` : `next: npm run data-team -- publish ${b.id}`);
     }
     if (argv[2] === "rewrite") {
