@@ -83,4 +83,4 @@ until the part's page names it.
 part has no page; the first line is not the part's label; the eight headings are missing, renamed or out of
 order; a section is empty; the page is under 2,500 characters; the page does not name something the map says
 the part holds; or a file path in backticks does not exist. It cannot check that a sentence is TRUE: that is the
-reader's job (three parts a day, page against code) and the job of whoever changes the part.
+reader's job (one part a day, page against code) and the job of whoever changes the part.
