@@ -4,17 +4,17 @@
   "turns": {
    "colorado": 4,
    "california": 2,
-   "utah": 1,
+   "utah": 2,
    "alaska": 1,
    "arizona": 1,
    "new_york": 1,
    "montana": 1,
    "wyoming": 1
   },
-  "n": 12,
+  "n": 13,
   "last": {
-   "area": "co_uncompahgre_gorge_aka_ouray_ice_park",
-   "batch": "dt-2026-12-27-fill-006"
+   "area": "ut_indian_creek",
+   "batch": "dt-2026-12-27-fill-011"
   }
  },
  "verify": {
@@ -22,12 +22,13 @@
   "turns": {
    "colorado": 1,
    "california": 1,
-   "utah": 1
+   "utah": 1,
+   "alaska": 1
   },
-  "n": 3,
+  "n": 4,
   "last": {
-   "area": "ut_indian_creek",
-   "batch": "dt-2026-12-27-verify-004"
+   "area": "ak_valdez_2",
+   "batch": "dt-2026-12-27-verify-010"
   }
  }
 }
