@@ -254,7 +254,7 @@ if(!selRoute)setErrorScreen(tab); /* a crash report names the screen it happened
   /* The Profile screen's tab. Review exists for admins only, so anyone else asking for it gets Profile. */
   const meTabOn=meTab;
   // THE POLICY NOTICE: asks a signed-in climber to accept the current Terms and Privacy Policy (lib/usePolicyPrompt.js).
-  const {needsPolicy:_needsPolicy,acceptedVersion:_accepted,policyBusy,acceptPolicy,setPolicyH}=usePolicyPrompt({uid,save,setLegal});
+  const {needsPolicy:_needsPolicy,acceptedVersion:_accepted,policyBusy,acceptPolicy,policyH,setPolicyH}=usePolicyPrompt({uid,save,setLegal});
   /* PHONE NOTIFICATIONS (0562, owner 2026-12-02; docs/features/notifications-push.md). `push` is this device's state (lib/push.js usePush): on the rollout allow-list, a key to subscribe with, on or off here. maybeAskPush() is called right after something that expects a reply (a friend request, a crew started or asked to join, a message, a day proposed) and shows PushAskCard once, unless it is already on, the browser already answered, or "Not now" was tapped in the last 30 days. The card rides in _policyEl, which every screen App returns already draws, but never on top of the policy notice. */
   // PHONE NOTIFICATIONS on this device: the asking card, on and off, and the notification that opened the app (lib/usePushPermission.js).
   const {push,refreshPush,pushAsk,pushBusy,maybeAskPush,snoozePushAsk,turnOnPush,turnOffPush,pushOpen,setPushOpen}=usePushPermission({uid,sessionKnown:session!==undefined,showToast});

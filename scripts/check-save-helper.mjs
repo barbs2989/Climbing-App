@@ -81,12 +81,18 @@ for (const f of APP_HOOKS) {
   const t = fs.readFileSync(f, "utf8");
   traverse(parse(t, { sourceType: "module", plugins: ["jsx"] }), { CallExpression(p) {
     const c = p.node.callee;
+    // A MUST write that moved with its handler (saveItineraryRow, 2026-12-26) is held to the same rule in the hook.
+    if (c.type === "Identifier" && seen.has(c.name)) {
+      seen.set(c.name, seen.get(c.name) + 1);
+      const inSend = p.findParent((q) => (q.isObjectProperty() || q.isObjectMethod()) && q.node.key.name === "send" && q.parentPath.parentPath.isCallExpression() && q.parentPath.parentPath.node.callee.name === "save");
+      if (!inSend) fail(f + ":" + p.node.loc.start.line + " calls " + c.name + "() outside save({ send }) — a failure there is handled by hand again");
+    }
     if (c.type !== "MemberExpression" || (c.property.name !== "catch" && c.property.name !== "then")) return;
     const h = p.node.arguments[c.property.name === "catch" ? 0 : 1];
     if (h && /showToast\(/.test(t.slice(h.start, h.end))) byHand.push(f + ":" + p.node.loc.start.line);
   } });
 }
-for (const [n, k] of seen) if (!k) fail(n + "() is not called in ClimbMatch.jsx any more: take it off MUST, or follow it to where it went");
+for (const [n, k] of seen) if (!k) fail(n + "() is not called in ClimbMatch.jsx or a hook in APP_HOOKS any more: take it off MUST, or follow it to where it went");
 if (byHand.length > BY_HAND_MAX) fail(byHand.length + " failure messages are written by hand in ClimbMatch.jsx (at most " + BY_HAND_MAX + "). Use save({ send, undo, couldnt }) from lib/save.js. Lines: " + byHand.join(", "));
 if (saveEditSeen !== 1) fail("found " + saveEditSeen + " saveEdit in ClimbMatch.jsx, expected 1: if it moved, follow it");
 if (bad) process.exit(1);

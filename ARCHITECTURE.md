@@ -58,7 +58,7 @@ back the values and handlers the screens use. No screen changes.
 | `lib/useCommentThreads.js` (2026-12-26) | which comment threads the open screen reads (the open climb, group, event, area, trip report), the list the screens draw, the not-yet-saved like and reaction, and the seven comment handlers | `uid`, `sessionRestoring`, `selRoute`, `openGroupId`, `groupPostsAll`, `openEvent`, `eventsAll`, `dbAreaCtx`, `report`, `meLive`, `showToast`, `save` | `comments`, `threadAccess`, `commentsUnavailable`, `areaCommentTargets`, `cmRefetch`, `setLocalComments`, `addComment`, `replyComment`, `editComment`, `deleteComment`, `modRemoveComment`, `likeComment`, `reactComment` |
 | `lib/useMyItineraries.js` (2026-12-26) | the trip plans a climber saved for themselves, the read of the account's copy, save and delete; drops the plans when the account changes | `uid`, `wishlist`, `addToObjectives`, `showToast`, `save` | `myItineraries`, `itinsUnavailable`, `itinsLoading`, `saveMyItin`, `deleteMyItin` |
 | `lib/usePushPermission.js` (2026-12-26) | phone notifications on this device: its state, the asking card, on and off, and the notification that opened the app | `uid`, `sessionKnown`, `showToast` | `push`, `refreshPush`, `pushAsk`, `pushBusy`, `maybeAskPush`, `snoozePushAsk`, `turnOnPush`, `turnOffPush`, `pushOpen`, `setPushOpen` |
-| `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `setPolicyH` |
+| `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `policyH`, `setPolicyH` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
@@ -87,6 +87,11 @@ and notifications is three handlers), which is a decision per handler, not a mec
 - **Compare every text-reading guard before and after**, not only pass or fail: a guard that reads `ClimbMatch.jsx`
   raw keeps passing while it reads none of the moved code. Two did on the first move (`check:save-helper` counted
   two fewer hand-written failure messages; `check:offline-claims` matched a toast by its exact spacing).
+- **Run `npm run check:refs` after the move.** Lint does not flag a name that is no longer defined: `policyH` was
+  still read by the phone tab bar 1,500 lines below the code that moved, lint and the type-check both passed, and
+  the app would have blanked. `check:refs` caught it. Three more guards matched the moved code by its exact spacing
+  or by file (`check:bottom-panels`, `check:area-surfaces`, `check:save-helper`); the before-and-after comparison
+  above is what finds those.
 - **The hook file is written to be read**: one statement per line, a comment saying why, not the dense one-line
   style of the three app files. The strings a climber sees stay byte for byte the same.
 
