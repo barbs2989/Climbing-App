@@ -1478,7 +1478,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   the script and to the wrapper block at the bottom of `lib/db.js`.
 
 - **`check:save-helper`** (2026-12-24, in build) — one way to save, and one way to say a save failed. Since 2026-12-26 the hand-written
-  failure messages are counted in `App` AND in the hooks that left it (`APP_HOOKS`: `lib/useOfflineStates.js`, `lib/useRouteRatings.js`):
+  failure messages are counted in `App` AND in the hooks that left it (`APP_HOOKS`, today `lib/useOfflineStates.js`):
   the count fell from 17 to 15 when two download toasts moved, with nothing fixed. Add a hook there when one moves. It runs
   `saveChange()` (`lib/save.js`) through every way a write can fail (rejected, thrown before it was sent, a RETURNED
   `{ error }`, no signal, a refusal with a reason) and a write that landed; then reads `ClimbMatch.jsx` with the parser:

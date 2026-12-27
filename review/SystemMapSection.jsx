@@ -18,6 +18,7 @@ import { healthOf, errorsByPart, stepsOf, reach } from "../lib/system-health.mjs
 import MAP from "virtual:system-map";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
+import SystemPage from "./SystemPage.jsx";
 
 const NODE_W = 236, NODE_H = 34, PITCH = 40, HEAD = 54, GROUP_H = 30, GAP = 120;
 const COLS = [
@@ -181,6 +182,7 @@ function Panel({ part, health, errs, onPick }) {
       : <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "6px 0 0" }}>{part.col === "screen" || part.group === "App code" || part.id === "r_frame" ? "No test of its own. It is judged by what climbers’ devices report: crashes, and reads and saves that fail here." : "No test of its own yet. A fault here shows through the parts that need it."}</p>}
     {part.col === "screen" || part.group === "App code" || part.id === "r_frame" ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0" }}>
       <b style={{ color: C.text }}>Last 24 hours, from devices:</b> {e ? e.crashes + " crash" + (e.crashes === 1 ? "" : "es") + ", " + e.reads + " failed read" + (e.reads === 1 ? "" : "s") + ", " + e.saves + " failed save" + (e.saves === 1 ? "" : "s") + " (latest " + clock(e.last) + ")" : "nothing reported"}.</p> : null}
+    <SystemPage partId={part.id} label={part.label} />
   </div>;
 }
 // the broken parts a "hit" part depends on, nearest first

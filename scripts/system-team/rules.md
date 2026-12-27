@@ -34,6 +34,11 @@ WHAT YOU READ
   to the small details; `node scripts/build-system-map.mjs --part <part id>` prints what the map knows about it), then
   the feature document for the area (CURRENT_STATE.md lists them), before changing anything.
 - docs/codebase/system-map.md says how the chart, the tests and the team fit together.
+- A fix that changes HOW a part works changes that part's page in the same pull request (docs/system/README.md has
+  the format; the build fails on a page with a missing section or a file path that does not exist).
+- This repository is public. If the fault is a way to reach what is not yours (another climber's data, a private
+  group or crew, a way round moderation), the pull request's title, its description, the commit message and the
+  page say what the change DOES ("the invite rule also fixes the group"), never how the hole is used.
 
 HOW A FIX IS MADE
 0. LOOK FOR WORK ALREADY UNDER WAY. The owner runs other sessions beside the team, and one of them may be on this

@@ -21,7 +21,9 @@ The owner sees all three on the Review desk: `review.html#system` (`review/Syste
 | `lib/system-map-parts.mjs` | The PARTS, by hand: a screen, a piece of app code, a job, a group of tables, an outside service, a step from code to live. Each says which files, tables, functions, schedules, workflows and hosts belong to it, and which of the five specialists looks after it. |
 | `scripts/build-system-map.mjs` | `buildSystemMap()` reads the code and works out the LINES ("a needs b"): which screen imports which code, which code reads which table or calls which function, which job talks to which service. No database, no network, about half a second. |
 | `scripts/lib/vite-system-map.mjs` | Serves the result to the desk's build as `virtual:system-map`. |
-| `scripts/check-system-map.mjs` | `npm run check:system-map`, in the build. Fails when anything in the app is on no part. |
+| `scripts/check-system-map.mjs` | `npm run check:system-map`, in the build. Fails when anything in the app is on no part, or a part has no complete page. |
+| `docs/system/<part id>.md` | HOW EACH PART WORKS, one page a part, written from the code (format: `docs/system/README.md`). |
+| `lib/mini-markdown.mjs`, `review/SystemPage.jsx` | Read a page into plain data and draw it on the chart's side panel (*How it works*). |
 
 **Nothing is generated into the repo.** An earlier draft committed the map as a JSON file under lib/ and failed the build when
 it drifted; with twenty sessions adding files, every pull request would have had to regenerate it and they would
@@ -147,6 +149,26 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   writes any part of a fix. (The owner asked two finished sessions "are we done" and "so what now", and both began
   correcting the same pull request.)
 - **The chart says who has it.** Each open problem's card says who has it now and what happens next (`nextOf`).
+
+### The pages: how each part works
+
+Every part has a page, `docs/system/<part id>.md` (owner, 2026-12-26: "document on the chart how everything works,
+even the smallest details"): what it does control by control, the main things that happen step by step, its states
+and limits with their real numbers, who may do what, everything it reads and writes, what else changes because of
+it, what it does not do, and where its code is. Opening a part on the chart shows its page under *How it works*,
+one section at a time. The desk fetches a page only when its part is opened (one small file each, so the desk does
+not grow by 120,000 words), and draws it from plain data: nothing written in a page becomes markup or a link.
+
+**What keeps them from going stale.** (1) The build: `check:system-map` fails when a part has no page, a section is
+missing or empty, the page does not name something the map says the part holds, or a file path in it does not
+exist. So a new table cannot be put on a part without that part's page saying what it is. (2) The rule: a pull
+request that changes how a part works changes its page in the same pull request (CLAUDE.md, and the team's
+`rules.md`). (3) The night reader, below, which reads one part's code against its page each night. The build
+cannot tell whether a sentence is TRUE; only (2) and (3) can.
+
+**What a page never says.** This repository is public and the desk's files are served publicly. A fault that would
+let someone reach what is not theirs goes to the owner alone (`system-incident.mjs found`, a row only an admin
+reads), and is written on the page as an ordinary rule once it is fixed.
 
 ### The night reader
 

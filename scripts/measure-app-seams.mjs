@@ -5,11 +5,11 @@
 // characters long. Nobody can see by eye which of them belong together. This reads App with the parser and answers
 // two questions, so the next slice to move out is chosen by measurement and a reviewer can find their way around:
 //
-//   node scripts/measure-app-seams.mjs --where showToast,selRoute
+//   node scripts/measure-app-seams.mjs --where pinState,myPins
 //       where each name is declared (line:column) and every place it is read, marked RENDER (runs while App
 //       renders) or deferred (inside a handler or an effect, runs later).
 //
-//   node scripts/measure-app-seams.mjs --seed pushBusy,pushAsk [--shared showToast,save,uid]
+//   node scripts/measure-app-seams.mjs --seed downloadedStates,pinnedStates [--shared showToast,save,uid]
 //       the CLUSTER around those names: every declaration that reads only the cluster (and the
 //       --shared names, which any hook is simply handed); what the cluster needs from the rest of App (its inputs);
 //       which of its names the rest of App reads (its outputs; * = read by other logic, not just the screens); the

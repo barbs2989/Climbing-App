@@ -23,13 +23,13 @@ npm run check:drift# does the live site actually serve the current tip of main?
 npm run check:ci-cancel # can a guard running on main be cancelled by the next merge? (in build)
 npm run check:quiet-box-wiring # every BROWSER probe refuses an oversubscribed box BEFORE launching one (in build)
 npm run check:guard-wiring # every guard RUNS, is named here, and this file agrees about its CREDENTIAL (in build)
-npm run check:system-map # is EVERYTHING in the app on a part of the System map (tables, functions, schedules, workflows, hosts, tabs), and do the agent team's rules hold on made-up inputs? (in build)
+npm run check:system-map # is EVERYTHING in the app on a part of the System map (tables, functions, schedules, workflows, hosts, tabs), does every part have a complete How-it-works page (docs/system/), and do the agent team's rules hold on made-up inputs? (in build)
 npm run check:action-versions # no workflow pins an action below the version we moved to (in build)
 npm run check:portable-scripts # no script uses a spelling that breaks on WINDOWS: a URL's .pathname as a path, npx/npm spawned by name, import() of a bare path (in build)
 npm run check:types # every TypeScript file under src/ type-checks, strict — Vite strips types and checks nothing (in build)
 npm run type-check # the same as check:types, under the name the owner asked for
 npm run lint # ESLint, every rule an error: unused variables, `any`, rules-of-hooks + hook dependency arrays; ZERO findings, no baseline file, every disable names its rule and a reason (in build)
-npm run measure:app-seams -- --where showToast # where one of App's names is declared and read (line:column, render time or later); --seed pushBusy,pushAsk --shared showToast,save,uid measures how cleanly that state could leave App for a hook (ARCHITECTURE.md)
+npm run measure:app-seams -- --where pinState # where one of App's names is declared and read (line:column, render time or later); --seed hzVotes,myStars --shared showToast,save,uid measures how cleanly that state could leave App for a hook (ARCHITECTURE.md)
 npm run measure:guard-reach -- --out before.json # ...then --out after.json --compare before.json: did moving code make a guard go BLIND? (hand-run around every extraction)
 
 # ── Static code guards — notes: docs/guards/static-code.md ──

@@ -165,8 +165,7 @@ Part of the current-state docs. The Conditions tab has its own doc: [conditions.
 | `lib/areaInherit.js` | `upCragFacts`, `walkInOf`, `parkingOf`: a wall with no walk-in or parking of its own shows the nearest crag's above it |
 |---|---|
 | `RouteDetail.jsx` | The page: its state and queries, the sub-tab bar, and which sub-tab body to draw (each body is a component since PR60); `showPlan`, `cragOnly`, `photoLightbox` and `shareOpen` state, the crag Partners query (`usePartnersInArea`, `areaPartners`) |
-| `lib/useRouteRatings.js` | `useRouteRatings`, the hook `App` calls for the open climb's stars, difficulty breakdown and hazard votes: `myStars`, `diffRatings`, `hzVotes`, `rateRoute`, `rateDifficulty`, `voteHazard` (it left `App` on 2026-12-26, unchanged) |
-| `ClimbMatch.jsx` | `openRoute`, `selRoute`, route memo that merges `_contribFields`/`_pendingEdits`/`_contribAgreed` |
+| `ClimbMatch.jsx` | `openRoute`, `selRoute`, `myStars`/`myRateQ`, route memo that merges `_contribFields`/`_pendingEdits`/`_contribAgreed` |
 | `ClimbMatchCore.jsx` | `scarfHrs`, `techHrs`, `buildConsensus`, `catOf`, `wpPlaced`, `WP_STYLE` |
 | `lib/GpsSubmissionQueue.jsx` | `GpsSubmissionQueue` — the owner's queue for traced crag trails and recorded tracks (0397), a section of the Review desk (`review.html#trails`; a Menu tile until 2026-11-23) |
 | `lib/WalkInMap.jsx` | `WalkInMap` — read-only map of a crag's walk in over P and C (crag page, trail queue) |
