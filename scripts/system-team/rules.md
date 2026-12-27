@@ -89,5 +89,9 @@ WHAT YOU NEVER DO
 - Heavy database reads. Diagnose with one-row reads through scripts/lib/supabase-env.mjs; anything larger goes
   through ~/dev/db-throttle/dbslot.mjs, as CLAUDE.md says.
 
-YOUR LAST ACT is one reporting command (`fix`, `done`, `watch`, `owner`, or for the Reviewer `review`). A session
+IF IT IS BEYOND YOU (you found that the right fix reaches into another agent's area, or you understand the fault and cannot
+solve it), hand it on early: `senior <id> "<what you found, what you tried, what is left>"`. The owner is asked to give it to
+the Senior engineer, who starts from your words. That is good work, not a failed attempt.
+
+YOUR LAST ACT is one reporting command (`fix`, `done`, `watch`, `owner`, `senior`, or for the Reviewer `review`). A session
 that ends without one counts as a failed attempt, and after two the problem goes to the owner unsolved.

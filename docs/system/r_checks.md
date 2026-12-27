@@ -4,7 +4,7 @@ A workflow is a job GitHub runs automatically. These twelve check the code befor
 
 ## What it does
 
-The twelve workflows: `build-check.yml`, `render-guards.yml`, `zero-state.yml`, `silent-reverts.yml`, `area-count-drift.yml`, `rappel-length-drift.yml`, `state-snapshots.yml`, `trailhead-direction-shape.yml`, `ops-status.yml`, `live-site-check.yml`, `deploy-drift.yml`, `team-drill.yml`.
+The thirteen workflows: `build-check.yml`, `render-guards.yml`, `zero-state.yml`, `silent-reverts.yml`, `area-count-drift.yml`, `rappel-length-drift.yml`, `state-snapshots.yml`, `trailhead-direction-shape.yml`, `ops-status.yml`, `live-site-check.yml`, `deploy-drift.yml`, `team-drill.yml`, `private-data.yml`.
 
 Times below are UTC.
 
@@ -22,6 +22,7 @@ Times below are UTC.
 | `live-site-check.yml` | every 6 hours at :40 | walks the published site | the live app is broken |
 | `deploy-drift.yml` | every 30 minutes | the live site is the latest code | publishing has stalled or the site is down |
 | `team-drill.yml` | a change to the drill, or by hand | a small practice function | a drill is running, or the drill code is broken |
+| `private-data.yml` | a pull request or a merge that touches `supabase/`, and by hand | made-up climbers in a throwaway copy of the database try to read, change, delete or forge each other's data | someone can reach what is not theirs, or cannot finish a journey |
 
 ## Step by step
 

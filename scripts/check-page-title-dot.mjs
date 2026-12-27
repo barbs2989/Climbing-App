@@ -33,7 +33,7 @@ const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclud
 const fails = [];
 
 const need = [
-  ["ClimbMatch.jsx", /data-cm-page-head=""[^>]*knotHead\(C\.brand\)/, "the phone top bar's page name with knotHead(C.brand)"],
+  ["ClimbMatch.jsx", /data-cm-page-head=""[^>]*knotHead\(C\.brand(, ?\d+)?\)/, "the phone top bar's page name with knotHead(C.brand)"],
   ["ClimbMatch.jsx", /pageBack\.title/, "the top bar reading pageBack.title"],
   ["lib/pageBack.js", /export function findPageTitle\(/, "findPageTitle"],
   ["lib/ScreenHero.jsx", /<h1 data-cm-quiet-title="" data-cm-bar-title=/, "the quiet title's data-cm-bar-title"],

@@ -9,7 +9,7 @@ Three things, each small on its own:
 
 1. **The map**: every part of the app and what each part needs. Read off the code; never stored.
 2. **The health**: which parts are broken right now. Measured by the manager every 5 minutes, kept in three tables.
-3. **The team**: a manager (a plain script), five specialists and a Reviewer (background Claude sessions) that
+3. **The team**: a manager (a plain script), five specialists, a Senior engineer for what they are stuck on, and a Reviewer (background Claude sessions) that
    fix what they safely can and leave the rest for the owner's Approve.
 
 The owner sees all three on the Review desk: `review.html#system` (`review/SystemMapSection.jsx`).
@@ -95,6 +95,7 @@ inputs (it is half of `check:system-map`).
 | Jobs | Background functions, database schedules, the autopilot and the note runner | sonnet, medium | Reads a log, loads a job again or corrects a script. |
 | Outside services | Weather, snow, fire, map tiles, lookups | sonnet, medium | Decides whether someone else's service is down or changed; usually ends by watching. |
 | Release | Checks on main, the deploy, the live site | sonnet, high | Long logs, careful reading, then a small fix or a revert. |
+| Senior engineer | What the team is stuck on, or what crosses areas; only after the owner approves another try | fable, high | Every job it gets is one the specialists could not solve. |
 | Reviewer | Reads every fix before it can go live | fable, high | The last read before a fix reaches every climber. Never a weaker model than the agent it reads (the selftest holds this). |
 
 A second attempt at the same problem always runs on the most capable model. The table is
@@ -105,7 +106,7 @@ A second attempt at the same problem always runs on the most capable model. The 
 
 `noticed` → `assigned` → `cause_found` → `fix_written` → `in_review` → `checks` → `live` → `fixed`, with
 `waiting_owner` → `approved` wherever the owner has to say yes. Agents move a problem only with
-`scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `review`), which refuses a move the
+`scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `senior`, `review`), which refuses a move the
 present state does not allow.
 
 A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist,
@@ -143,8 +144,12 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
 - **An approved problem still waits for its specialist.** One problem at a time per specialist holds for approvals
   too. (Until 2026-12-27 it did not: eight approvals in a row started five sessions together and took the Mac's load
   to 500.)
-- **Approving a fix the Reviewer blocked twice gives its writer one more try**, continued with the Reviewer's reason
-  (`blockedAsIs`); the desk's button says so. Nothing is merged unless the Reviewer then agrees. If the pull request
+- **When the team is stuck, the Senior engineer takes over** (owner, 2026-12-26: "a senior engineer agent"). `toSenior` marks
+  the problem (`evidence.senior`) and asks the owner for another try; `workerOf` then sends it to the Senior engineer
+  instead of the agent that failed. A specialist hands on early with `senior <id>`. The problem keeps its area
+  (`agent`), so `waitsForOwner` holds the same things for the owner, and `busyFor` keeps it to one job at a time and
+  out of an area where a specialist is at work. (Until then an approved retry went back to the writer.)
+- **Approving a fix the Reviewer blocked twice gives it one more try**, with the Reviewer's reason (`blockedAsIs`). Nothing is merged unless the Reviewer then agrees. If the pull request
   has changed since the block, it is read again instead.
 - **A red check goes to whoever can fix what it tests.** `checkAgents` in `scripts/system-team/config.json` sends
   the walks of the screens to the Screens agent and the audits of what the catalog holds to the Database agent; the
@@ -170,7 +175,7 @@ not grow by 120,000 words), and draws it from plain data: nothing written in a p
 missing or empty, the page does not name something the map says the part holds, or a file path in it does not
 exist. So a new table cannot be put on a part without that part's page saying what it is. (2) The rule: a pull
 request that changes how a part works changes its page in the same pull request (CLAUDE.md, and the team's
-`rules.md`). (3) The reader, below, which reads one part's code against its page, three parts a day. The build
+`rules.md`). (3) The reader, below, which reads one part's code against its page, one part a day. The build
 cannot tell whether a sentence is TRUE; only (2) and (3) can.
 
 **What a page never says.** This repository is public and the desk's files are served publicly. A fault that would
@@ -179,12 +184,12 @@ reads), and is written on the page as an ordinary rule once it is fixed.
 
 ### The reader, and the second reader
 
-Up to three times a day (`hunter.perDay`, at least `hunter.gapHours` apart, from `hunter.hour`, when this Mac is
-not busy) the manager starts a session on `hunter.model` for ONE part of the map: it reads that part's code against
+Once a day (`hunter.perDay`, which was three for a few hours; from `hunter.hour`, when this Mac is not busy. When it
+is more than one, they are `hunter.gapHours` apart) the manager starts a session on `hunter.model` for ONE part of the map: it reads that part's code against
 its page, `docs/system/<part id>.md`, looking for faults no test and no phone has shown. It changes nothing.
 
 **Which part.** One that changed on main in the last three days goes first, the most changed one first, but never the
-same part twice within three days; its brief lists the files that changed. The day's last reading is always the part
+same part twice within three days; its brief lists the files that changed. Every third reading goes to the part
 that has gone unread the longest, so the parts nobody touches are read too (`nextReading`, `changedParts`: a file
 belongs to the part the map gives it, a migration to the parts whose tables it names).
 

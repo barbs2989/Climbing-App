@@ -23,7 +23,9 @@ import { readDbSource } from "./lib/guard-sources.mjs";
 // optional so this also works on pre-split checkouts.
 const readOpt = (u) => { try { return readFileSync(u, "utf8"); } catch { return ""; } };
 const SRC = readFileSync(new URL("../ClimbMatch.jsx", import.meta.url), "utf8") +
-  "\n" + readOpt(new URL("../ClimbMatchCore.jsx", import.meta.url));
+  "\n" + readOpt(new URL("../ClimbMatchCore.jsx", import.meta.url)) +
+  // the crew handlers that left App on 2026-12-26: without them a "nothing here still says X" check reads nothing
+  ["useCrewDays", "useCrewMembers", "useCrewUpdates"].map((h) => "\n" + readFileSync(new URL(`../lib/${h}.js`, import.meta.url), "utf8")).join("");
 
 function extractBraced(marker) {
   const i = SRC.indexOf(marker);
@@ -307,7 +309,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
     ["the Day sheet offers as many places as the days you can make (not two fixed chips)", /Array\.from\(\{length:myDayN\}/.test(card) && /dayRankLabel\(n\)/.test(card) && !/\[\[1,"1st choice"\],\[2,"Backup"\]\]/.test(card)],
     ["the card reads the order through dayRankPos, never crew.dayRanks raw", /dayRankPos\(crew\)/.test(card) && !/crew\.dayRanks/.test(card)],
     ["lib/db.js writes the order through crew_rank_day", /rpc\("crew_rank_day",\s*\{\s*p_crew:\s*crewId,\s*p_date:\s*day,\s*p_rank:\s*rank\s*\}\)/.test(db)],
-    ["App's meRankDate sends the order to the database and reverts a refused write", /const meRankDate=[^\n]*rankCrewDay\(_cc\._dbId,day,at\)[^\n]*undo:[^\n]*dayRanks:prev\.dayRanks/.test(SRC)],
+    ["App's meRankDate sends the order to the database and reverts a refused write", /const meRankDate = [\s\S]*?rankCrewDay\(_cc\._dbId, day, at\)[\s\S]*?undo: [^\n]*dayRanks: prev\.dayRanks/.test(SRC)],
   ];
   for (const [name, ok] of wired) {
     if (!ok) failures.push(`backup days: ${name}`);
@@ -380,7 +382,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   const db = readDbSource();
   const fn = readOpt(new URL("../supabase/functions/resolve-map-link/index.ts", import.meta.url));
   const wired = [
-    ["the pin is WRITTEN: updateCrew maps meetLat/meetLng to crews.meet_lat/meet_lng, as a pair, null included", /patch\.meetLat!==undefined\|\|patch\.meetLng!==undefined[^\n]*dbPatch\.meet_lat=_pin\?patch\.meetLat:null;dbPatch\.meet_lng=_pin\?patch\.meetLng:null/.test(SRC)],
+    ["the pin is WRITTEN: updateCrew maps meetLat/meetLng to crews.meet_lat/meet_lng, as a pair, null included", /patch\.meetLat !== undefined \|\| patch\.meetLng !== undefined[\s\S]{0,160}dbPatch\.meet_lat = _pin \? patch\.meetLat : null;\s*dbPatch\.meet_lng = _pin \? patch\.meetLng : null/.test(SRC)],
     ["no device-only pin is left: the card reads no meetCoords", !/meetCoords|coordsDraft/.test(card) && !/meetCoords/.test(SRC)],
     ["the card saves only what parseMeetPin read as a pin, and refuses the rest with a reason", /r\.kind==="pin"\)\{const patch=\{meetLat:r\.lat,meetLng:r\.lng\}/.test(card) && /* pinFail writes the reason under the box, and says it in a toast when the step is closing (2026-12-26) */ /const pinFail=m=>\{setPinErr\(m\);/.test(card) && /pinFail\(r&&r\.kind==="failed"\?/.test(card)],
     ["a short link goes through the resolver, and what comes back is parsed again, not trusted", /resolveMapLink\(r\.url\);r=parseMapsLink\(full\);if\(!r\|\|r\.kind!=="pin"\)r=\{kind:"unreadable"\}/.test(card) && /functions\.invoke\("resolve-map-link"/.test(db)],

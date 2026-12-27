@@ -61,6 +61,13 @@ back the values and handlers the screens use. No screen changes.
 | `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `policyH`, `setPolicyH` |
 | `lib/useFriends.js` (2026-12-26) | friends and friend requests: the four lists, the read of your rows and the effect that fills the lists from it, and send / take back / accept / decline | `uid`, `blocked`, `maybeAskPush`, `showToast`, `save` | `connections`, `friendReqIn`, `friendReqOut`, `reqNotes` and their setters, `myConnQ`, `connectionsUnavailable`, `_connRow`, `_friendExtra`, `friendState`, `acceptReq`, `declineReq`, `sendReq`, `withdrawReq` |
 | `lib/useGroupFeeds.js` (2026-12-26) | the READ half of groups: every group's posts and events as the screens read them (rows from the database laid over the local ones) | `uid`, `createdGroups`, `openGroupId`, `groupPosts`, `events` | `_dbGroupIds`, `groupFeedQ`, `openGroupFeedQ`, `groupEventsQ`, `groupPostsAll`, `eventsAll`, `_openFeedOn` |
+| `lib/useGroupDiscover.js` (2026-12-26) | finding a group to join: Discover's filters, Near you, the list it draws (from the database, or worked out here for a guest) and Recommended for you | `uid`, `tab`, `groupsTab`, `createdGroups`, `joinedGroups`, `groupVis`, `groupLastPost`, `groupMemberCount`, `myZipQ`, `myAreasQ`, `dbStatesQ` | the four filters and their setters, `groupNearYou`, `groupNearEff`, `groupNearMi`, `groupDiscoverQ`, `groupRecQ`, `groupDiscover`, `groupDiscoverUnavailable`, `groupRecommended`, and what the cards ask of them |
+| `lib/useCrewDays.js` (2026-12-26) | how a crew settles on a day. Handlers only, no state: the crews stay in `App` | `uid`, `crews`, `setCrews`, `updateCrew`, `maybeAskPush`, `showToast`, `save` | `meAgreeDates`, `meRankDate`, `crewSetDate`, `crewProposeDay`, `crewUnproposeDay`, `crewForceDate` |
+| `lib/useCrewMembers.js` (2026-12-26) | who is in a crew: invites, requests to join, the vote to remove, handing over, leaving, disbanding. Handlers only, no state | `uid`, `crews`, `setCrews`, `connections`, `dbJoinReqs`, `myCrewsQ`, `crewMeOrganizer`, `dropCrewNotifState`, `sendCrewMsg`, `showToast`, `save` | `crewAddMember`, `crewInviteMany`, `crewWithdrawInvite`, `acceptJoin`, `declineJoin`, `crewMakeOrganizer`, `crewRemoveMember`, `disbandCrew`, `leaveCrew`, `isRealUser` |
+| `lib/useCrewUpdates.js` (2026-12-26) | what a crew shares (size, meeting spot, dates, float plan, note, itinerary, gear), through one writer; the per-crew queue gear writes go through | `uid`, `crews`, `setCrews`, `myCrewsQ`, `gearInFlight`, `setCrewGearSync`, `sendCrewMsg`, `showToast`, `save` | `updateCrew`, `shareItinToCrew` |
+| `lib/useGroupMembership.js` (2026-12-26) | getting into a group and out of one, and the words on the one button that does it. Handlers only, no state | `uid`, `joinedGroups`, `pendingGroups`, their setters, `setGroupMembers`, `setGroupMods`, `groupVis`, `groupReqsAll`, `setJoinAsk`, `myGroupsQ`, `myGroupInvitesQ`, `showToast`, `save` | `groupJoinTap`, `groupJoinBtnLabel`, `sendGroupJoinRequest`, `withdrawGroupReq`, `joinGroupAgreeing`, `answerGroupInvite`, `acceptInviteAgreeing`, `declineGroupInvite` |
+| `lib/useCrewJoinRequest.js` (2026-12-26) | asking to join a crew, and taking it back | `uid`, `requestedCrewIds`, `setCrewJoinReqs`, `setCrews`, `setLoginOpen`, `maybeAskPush`, `showToast`, `save` | `reqJoin`, `withdrawJoin` |
+| `lib/useChatSending.js` (2026-12-26) | sending a message, photo or video, to a climber or a crew | `uid`, `crews`, `setMsgs`, `setCrewMsgs`, `maybeAskPush`, `save` | `sendMsg`, `sendCrewMsg` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
@@ -77,7 +84,17 @@ and the four request handlers read only `blocked` and the push prompt, so they m
 writes the lists from outside (blocking someone, signing out, the Friends sheet) is handed the setters. (2) *Take
 the read half.* Groups' handlers are still tangled, but turning the database rows into the posts and events the
 screens draw is pure: it moved as `lib/useGroupFeeds.js`, and the handlers in `App` are unchanged. A read-half hook
-returns no handlers and is handed the local state it lays the rows over.
+returns no handlers and is handed the local state it lays the rows over. (3) *Take one job's handlers and leave the
+state.* 67 things read or write `crews`, so the list stays in `App`, but the six handlers behind the days on a crew card
+share one subject and one shape: they are `lib/useCrewDays.js`, handed `crews` and `setCrews`. `lib/useCrewMembers.js`
+is the second, `lib/useCrewUpdates.js` (shared fields and gear) the third, and `lib/useGroupMembership.js` does the same
+for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the set. Left in `App`: starting a crew
+(`formCrew`), filling the crews, chats and groups from their reads, and a group's posts and events, whose handlers are
+written inside the group's and the event's pop-ups: those move with the pop-up, as a component.
+
+**Prove a move by comparing the parsed code**, not by eye: `npm run check:same-code -- <old ClimbMatch.jsx> <new file>
+<name,name>` prints *same* for each function whose code is identical once formatting and comments are ignored, and
+where it differs otherwise. Get the old file with `git show origin/main:ClimbMatch.jsx`.
 
 **The rules a move follows** (each was learned on the first one):
 

@@ -79,7 +79,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 1. A climber starts a crew at a climb or area. A trigger (an automatic database step) adds them as a confirmed member.
 2. The organizer invites someone, who gets an alert. Or a climber asks to join a crew that is not private, and the organizer gets an alert.
 3. The invitee accepts for themselves; the organizer accepts or declines requests.
-4. Invite by email holds a spot. When that verified address signs up, or signs in, the invite becomes a member row.
+4. Invite by email holds a spot. When that verified address signs up, or signs in, the invite becomes a member row that names the organizer as inviter, so they can accept it. If the climber blocked the organizer or does not take their invites, it stays waiting.
 
 **Picking a day**
 
@@ -119,7 +119,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 | `crew_members` | Anyone with a row in the crew, including a pending request, and the organizer | Organizer invites; a climber asks to join a non-private crew; you change your own row; organizer changes rows. Delete yourself; organizer deletes unanswered ones. |
 | `crew_day_acks` | Confirmed members, organizer | Your own, if confirmed |
 | `crew_departures`, `crew_trip_reports`, `crew_trip_replies` | No client; only functions | Only functions |
-| `crew_email_invites` | Inviter, anyone with a member row, the invited address | Organizer invites; inviter or organizer withdraws |
+| `crew_email_invites` | Inviter, confirmed members, the invited address | Organizer invites; inviter or organizer withdraws |
 | `crew_float_filings` | Owner, confirmed members | Own, if confirmed |
 | `crew_past_state` | Owner | Owner |
 | `crew_removal_votes` | Confirmed members except the person voted on | Only the vote functions |
@@ -149,7 +149,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 
 ## Limits and known gaps
 
-- Looks wrong: an email invite that gets claimed can never be accepted. `claim_my_crew_email_invites()` and `claim_crew_email_invites()` (`SUPABASE_FUNCTIONS.sql` lines 2909 to 2980) add the row without `invited_by`, so it becomes the invitee or empty, while the update rule in `SUPABASE_SCHEMA.sql` allows self-confirming only when `invited_by` is the organizer. Found by reading, not by running.
+- Someone who has not accepted yet cannot read the crew's email invites, so "room for N more" on their crew card does not count spots those hold. The database still does.
 - `route_id` has no link to the climbs table.
 - An area that still has crews cannot be deleted, because that link has no delete rule.
 

@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 410 functions, 154 triggers.
+-- Counts: 411 functions, 155 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -105,6 +105,7 @@ CREATE TRIGGER group_events_screen_floor BEFORE INSERT OR UPDATE ON public.group
 CREATE TRIGGER trg_group_event_cancelled_notice BEFORE DELETE ON public.group_events FOR EACH ROW EXECUTE FUNCTION group_event_cancelled_notice();
 CREATE TRIGGER trg_group_event_cap_raised AFTER UPDATE OF capacity ON public.group_events FOR EACH ROW WHEN ((new.capacity IS DISTINCT FROM old.capacity)) EXECUTE FUNCTION group_event_cap_raised();
 CREATE TRIGGER trg_group_event_update BEFORE UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION guard_group_event_update();
+CREATE TRIGGER group_members_lock_identity BEFORE UPDATE ON public.group_members FOR EACH ROW EXECUTE FUNCTION group_members_lock_identity();
 CREATE TRIGGER push_on_group_member AFTER INSERT OR UPDATE OF status ON public.group_members FOR EACH ROW EXECUTE FUNCTION push_on_group_member();
 CREATE TRIGGER trg_group_member_left_drop_rsvps AFTER DELETE ON public.group_members FOR EACH ROW EXECUTE FUNCTION group_member_left_drop_rsvps();
 CREATE TRIGGER trg_group_request_approved_notice AFTER UPDATE OF status ON public.group_members FOR EACH ROW WHEN (((old.status = 'pending'::text) AND (new.status = 'active'::text))) EXECUTE FUNCTION group_request_approved_notice();
@@ -2914,18 +2915,31 @@ CREATE OR REPLACE FUNCTION public.claim_crew_email_invites()
 AS $function$
 begin
   if new.email_confirmed_at is null then return new; end if;
-  insert into public.crew_members (crew_id, user_id, status, note)
-  select i.crew_id, new.id, 'invited', coalesce(i.note, '')
-  from public.crew_email_invites i
-  where lower(i.email) = lower(new.email) and i.claimed_by is null
+
+  -- As claim_my_crew_email_invites() (0697). An invite this account does not take is left unclaimed, never raised:
+  -- this runs inside creating the account.
+  insert into public.crew_members (crew_id, user_id, status, note, invited_by)
+  select i.crew_id, new.id, 'invited', coalesce(i.note, ''), c.created_by
+    from public.crew_email_invites i
+    join public.crews c on c.id = i.crew_id
+   where lower(i.email) = lower(new.email)
+     and i.claimed_by is null
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, new.id)
   on conflict (crew_id, user_id) do nothing;
 
-  update public.crew_email_invites
-  set claimed_by = new.id, claimed_at = now()
-  where lower(email) = lower(new.email) and claimed_by is null;
+  update public.crew_email_invites i
+     set claimed_by = new.id, claimed_at = now()
+    from public.crews c
+   where c.id = i.crew_id
+     and lower(i.email) = lower(new.email)
+     and i.claimed_by is null
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, new.id);
 
   return new;
-end; $function$;
+end;
+$function$;
 
 -- claim_my_crew_email_invites() · may call: anon, authenticated, service_role
 CREATE OR REPLACE FUNCTION public.claim_my_crew_email_invites()
@@ -2950,19 +2964,25 @@ begin
     return 0;
   end if;
 
-  insert into public.crew_members (crew_id, user_id, status, note)
-  select i.crew_id, v_uid, 'invited', coalesce(i.note, '')
+  -- The inviter is the crew's organizer (0697): the row can then be accepted, and the invite test is asked of them.
+  insert into public.crew_members (crew_id, user_id, status, note, invited_by)
+  select i.crew_id, v_uid, 'invited', coalesce(i.note, ''), c.created_by
     from public.crew_email_invites i
+    join public.crews c on c.id = i.crew_id
    where lower(i.email) = v_email
      and i.claimed_by is null
-     and private.crew_invite_allowed(i.invited_by, v_uid)
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, v_uid)
   on conflict (crew_id, user_id) do nothing;
 
   update public.crew_email_invites i
      set claimed_by = v_uid, claimed_at = now()
-   where lower(i.email) = v_email
+    from public.crews c
+   where c.id = i.crew_id
+     and lower(i.email) = v_email
      and i.claimed_by is null
-     and private.crew_invite_allowed(i.invited_by, v_uid);
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, v_uid);
 
   get diagnostics v_n = row_count;
   return v_n;
@@ -3084,6 +3104,16 @@ AS $function$
     when t like 'ge\_%' then exists (
       select 1 from group_events e
       where e.id::text = substr(t, 4) and can_read_group_event(e.id))
+    when t like 'tr\_%' then exists (
+      select 1 from climb_logs l
+      where l.id::text = substr(t, 4)
+        and (l.user_id = auth.uid()
+             or ((l.moderation = 'visible' or is_admin(auth.uid()))
+                 and (l.trip_report_visibility = 'public'
+                      or (l.trip_report_visibility = 'crew' and l.crew_id in (
+                            select cm.crew_id from crew_members cm
+                            where cm.user_id = auth.uid() and cm.status = 'confirmed'))
+                      or (l.trip_report_visibility = 'friends' and is_my_friend(l.user_id))))))
     else true
   end;
 $function$;
@@ -5209,6 +5239,22 @@ begin
        and not exists (select 1 from group_event_invites i where i.event_id = r.event_id and i.invitee = r.user_id);
   end if;
   return null;
+end $function$;
+
+-- group_members_lock_identity() · may call: anon, authenticated, public, service_role
+CREATE OR REPLACE FUNCTION public.group_members_lock_identity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if current_user in ('authenticated', 'anon')
+     and (new.group_id is distinct from old.group_id
+          or new.user_id is distinct from old.user_id
+          or new.invited_by is distinct from old.invited_by) then
+    raise exception 'that part of a group membership cannot be changed' using errcode = '42501';
+  end if;
+  return new;
 end $function$;
 
 -- group_request_approved_notice() · may call: service_role
