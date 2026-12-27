@@ -74,6 +74,10 @@ App code, excluding `scripts/`: 645 files, 8.1 MB.
    `readFileSync(path.join(ROOT, "lib/db.js"))` now see only the re-export list; the 24 that used that
    spelling were repointed, the ~20 others are finished runs and were left — use `readDbSource()` if one is rerun.
 
+   **Two limits every new read must respect**, each with one helper in `lib/db-shared.js`: the server answers 1,000
+   rows at most and does not say it cut the rest, whatever `.limit()` asks for (`allRows`, which needs an `.order()`
+   ending in the id), and it refuses a request whose id list is too long (`rowsByIds`, for a list with no upper bound).
+
 4. **`ClimbMatch.jsx` / `ClimbMatchCore.jsx` lines up to 40,000 characters.** The dense one-line-per-declaration
    style is a recorded convention (CLAUDE.md) and ~135 build guards match the source TEXT with regexes keyed to
    it; reformatting would blind or break them wholesale. **Decided: not reformatted.** What made long lines
