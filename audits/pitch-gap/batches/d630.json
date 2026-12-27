@@ -1,0 +1,320 @@
+{
+ "ut_adrenaline_circus": {
+  "area": "ut_podunk_mesa_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105888584"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105888584": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_adrenaline_circus.txt"
+   },
+   "changed": "Text states a 160 ft rappel. No descent_text for that reason."
+  }
+ },
+ "ut_all_about_volume": {
+  "area": "ut_hidden_heavenly_slab",
+  "set": {
+   "descent_text": "Rappel the route from its bolted anchors. A 70 m rope was enough."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113246006"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113246006": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_all_about_volume.txt"
+   },
+   "changed": "No rappel count, so no rappels line. The 60 m guess is hedged and left out."
+  }
+ },
+ "ut_ambidextral": {
+  "area": "ut_powerline_point",
+  "set": {
+   "descent_text": "With a single 70 m rope, descend the line by rappel, finishing in the Summer Breeze corner. The first pitch is a little over 35 m, so one extra short rappel is needed just above the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116725411"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116725411": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_ambidextral.txt"
+   },
+   "changed": "No rappel count, so no rappels line."
+  }
+ },
+ "ut_beauty": {
+  "area": "ut_bell_s_beast",
+  "set": {
+   "descent_text": "Leave the summit on foot, heading north to reach the descent gully on the west."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107199672"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107199672": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_beauty.txt"
+   },
+   "changed": "No None line because the text also allows rappelling the route."
+  }
+ },
+ "ut_clearlight": {
+  "area": "ut_big_bend_butte",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106060687"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106060687": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_clearlight.txt"
+   },
+   "changed": "Text requires two 60 m ropes."
+  }
+ },
+ "ut_crescendo": {
+  "area": "ut_jhcob_wall",
+  "set": {
+   "rappels": "None. Walk off from the top by a 2nd class trail. The bolted anchors are meant only for retreat.",
+   "descent_text": "Head directly west from the summit to pick up the Outside Corner trail, which drops to the shale layer above the parking area named Remnants of an Ancient Sea. Pass the steep 4th class way above the pullout and go on several hundred feet. The easy 2nd class way down, its start hard to see from above but marked by a small cairn, meets the road where it bridges the creek."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117067814"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117067814": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_crescendo.txt"
+   },
+   "changed": "Text says to walk off and not to rappel."
+  }
+ },
+ "ut_gratitude": {
+  "area": "ut_sand_dunes",
+  "set": {
+   "rappels": "Four single-rope rappels on a 60 m rope go down a gully, starting at bolts set between boulder and cliff. From the last ledge there is a 5.2 downclimb.",
+   "descent_text": "Look ahead and a little to climber's right for bolts between a boulder and the cliff. Rappel the gully in four rappels with a single 60 m rope, then downclimb 5.2 from the final ledge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718477"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718477": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_gratitude.txt"
+   },
+   "changed": "Count, rope length and start all stated."
+  }
+ },
+ "ut_great_white_icicle_area_the_great_white_icicle": {
+  "area": "ut_great_white_icicle_area",
+  "set": {
+   "descent_text": "Hike up the snow or creek bed about 100 ft to a level spot, take the beaten path across the creek to climber's right, and head across westward into the next gully. Go down well into the trees, leave the gully to skier's right, and continue down beside a slab to near the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105879630"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105879630": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_great_white_icicle_area_the_great_white_icicle.txt"
+   },
+   "changed": "Text says not to rappel because of parties below. No None line: snow gully."
+  }
+ },
+ "ut_infrared": {
+  "area": "ut_big_bend_butte",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718177"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718177": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_infrared.txt"
+   },
+   "changed": "Four double-rope rappels."
+  }
+ },
+ "ut_jinx": {
+  "area": "ut_buttress_two_bond_buttress",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110881980"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110881980": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jinx.txt"
+   },
+   "changed": "Text rappels with two 70 m ropes."
+  }
+ },
+ "ut_kor_route": {
+  "area": "ut_dolomite_spire",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718717"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718717": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_kor_route.txt"
+   },
+   "changed": "Two double-rope rappels."
+  }
+ },
+ "ut_kung_fu_fighter": {
+  "area": "ut_kung_fu_theater",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107170417"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107170417": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_kung_fu_fighter.txt"
+   },
+   "changed": "Text rappels with two 60 m ropes."
+  }
+ },
+ "ut_legends_never_die": {
+  "area": "ut_aftershock_wall",
+  "set": {
+   "descent_text": "A 70 m rope is enough to rappel this line. Extra rappel anchors sit 90 ft below the top of pitch three, so the traverse does not have to be reversed. Do not try to walk off the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108728214"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108728214": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_legends_never_die.txt"
+   },
+   "changed": "No rappel count, so no rappels line."
+  }
+ },
+ "ut_leopard_skin": {
+  "area": "ut_sand_dunes",
+  "set": {
+   "rappels": "Three rappels reach the ground with a 70 m rope, the first down the gully to the south of the top.",
+   "descent_text": "With a 70 m rope, rappel first down the gully south of the top. Make the second rappel from the hangers and chain above the chimney, and the third from the Stranger than Friction anchor to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105891653"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105891653": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_leopard_skin.txt"
+   },
+   "changed": "Count, rope and stations stated. The 60 m option is not recommended and left out."
+  }
+ },
+ "ut_magic_man": {
+  "area": "ut_2_6_miles_prayer_stick",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106665806"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106665806": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_magic_man.txt"
+   },
+   "changed": "Text rappels the route with two ropes."
+  }
+ },
+ "ut_nose_shadow": {
+  "area": "ut_shadow_buttress",
+  "set": {
+   "rappels": "None. Walk off to climber's right.",
+   "descent_text": "From the top, head off on foot toward climber's right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108069173"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108069173": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_nose_shadow.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "ut_path_of_the_argonian": {
+  "area": "ut_pawn_the",
+  "set": {
+   "rappels": "Two rappels with one 60 m rope: a short one off the north side of the top, then, after moving 200 ft east along the ridge, 95 ft from bolts down the east side.",
+   "descent_text": "Rappel off the north side, then scramble 200 ft eastward along the exposed ridge to where it ends. Rappel 95 ft east from bolts with a 60 m rope, scramble down and hike to the pass, and go down by the gully west of the Pawn slabs."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113790204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113790204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_path_of_the_argonian.txt"
+   },
+   "changed": "Stated drops fit one 60 m rope, which the text says is enough."
+  }
+ },
+ "ut_rigel_s_wall": {
+  "area": "ut_spring_creek",
+  "set": {
+   "rappels": "Four rappels with one 60 m rope: down pitch four, down pitch three, then two from the anchor atop pitch two to the ground.",
+   "descent_text": "Rappel pitches four and three, then walk over to the pitch two anchor. One rappel drops to a ledge with a large bush and a two-bolt station, and a last one reaches the ground. A single 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111191182"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111191182": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_rigel_s_wall.txt"
+   },
+   "changed": "Stated sequence and rope."
+  }
+ },
+ "skip_reasons": {
+  "ut_aftershock_2": "undirected walk-off; single-rope rappel only from pitch three",
+  "ut_be_there_or_be_talked_about": "rappel the route, no rope length",
+  "ut_black_sun": "rappels stored; no way down in text",
+  "ut_brave_new_world": "rappels stored; no rope length",
+  "ut_diagonal_dyslexia": "rappels stored; descent needs two ropes",
+  "ut_eagle_feather_a_k_a_south_face": "rappel the route, no rope length",
+  "ut_eleventh_hour": "tree rappels lack a rope length; 70 m tied to other anchors",
+  "ut_elysian_fields": "rope length only in gear",
+  "ut_fox_trot": "rappels with no rope length",
+  "ut_gordian_knot": "points at another route",
+  "ut_living_on_the_edge": "untested, hedged rope claims; undirected walk-off",
+  "ut_macabre_wall_i": "ungraded downclimb, unclear",
+  "ut_maverick": "rappels stored; two ropes",
+  "ut_minions_of_chaos": "stops at top of slab routes",
+  "ut_organasm": "descent stored; no rappel way down in text",
+  "ut_pale_fire": "rappels stored; two ropes",
+  "ut_parowan_canyon_ice_hidden_haven": "no rappel count or rope tied to descent",
+  "ut_patience": "rappels stored; two ropes",
+  "ut_petrified_feline": "no rope length; last rappel is long",
+  "ut_powders_of_persuasion": "mix of single and double rope rappels",
+  "ut_reids_peak_ice_the_one_who_knocks": "descent stored; snow descent, no None",
+  "ut_remnants_of_a_party": "two ropes only in gear"
+ }
+}

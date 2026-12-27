@@ -1,0 +1,256 @@
+{
+ "nc_sundial_crack": {
+  "area": "nc_nose_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105891892"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105891892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_sundial_crack.txt"
+   },
+   "changed": "The descent paragraph rappels with two 50 m ropes, three drops on a 130 m route. No descent_text because it needs two ropes."
+  }
+ },
+ "nh_go_west_young_man": {
+  "area": "nh_3_main_wall",
+  "set": {
+   "rappels": "From the end of pitch four, move left and rappel briefly off trees down to the Old Route anchors, then make four more rappels to the ground with a single 70 m rope.",
+   "descent_text": "After pitch four, move left to the trees and rappel a short way to reach Old Route. Four further rappels down its stations, on a single 70 m rope, finish the descent."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107821859"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107821859": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_go_west_young_man.txt"
+   },
+   "changed": "Stated rappel way down with rope length. The alternative of scrambling up through the woods has no described way down and is left out."
+  }
+ },
+ "nh_inferno": {
+  "area": "nh_inferno_atlantis_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105971326"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105971326": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_inferno.txt"
+   },
+   "changed": "Text rappels twice with two ropes; no walk-off."
+  }
+ },
+ "nh_intimidation": {
+  "area": "nh_the_central_wall",
+  "set": {
+   "rappels": "None. The way down is on foot, northward, to the right.",
+   "descent_text": "Leave the top on foot by going right, which is north."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105946991"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105946991": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_intimidation.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "nh_lost_souls": {
+  "area": "nh_inferno_atlantis_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105946066"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105946066": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_lost_souls.txt"
+   },
+   "changed": "Two rappels with 60 m ropes (plural) for four pitches. No descent_text because it needs two ropes."
+  }
+ },
+ "nh_puttin_in_time": {
+  "area": "nh_captain_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106171949"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106171949": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_puttin_in_time.txt"
+   },
+   "changed": "Three rappels with two ropes."
+  }
+ },
+ "nh_sea_of_holes": {
+  "area": "nh_7_the_slabs",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105970281"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105970281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_sea_of_holes.txt"
+   },
+   "changed": "Four two-rope rappels."
+  }
+ },
+ "nh_time_space_continuum": {
+  "area": "nh_03_main_slab",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109769531"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109769531": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_time_space_continuum.txt"
+   },
+   "changed": "Four rappels with double 60 m ropes. The 60 m plus 50 m variant is still two ropes."
+  }
+ },
+ "nm_halfbreed": {
+  "area": "nm_thumb_the",
+  "set": {
+   "descent_text": "From the top, follow the ridge south for about 150 ft, turn right and downclimb to a tree, then follow ledges that run a little under the south ridge, then keep scrambling down it until you reach the Thumb's southern col. At the col, drop onto its north side, then bear hard right above the talus and contour to the forested slopes lying skier's right of the boulders. A faint climbers path there returns you to La Luz."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106461713"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106461713": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_halfbreed.txt"
+   },
+   "changed": "Described descent. No None line because the downclimb has no grade."
+  }
+ },
+ "nm_heat_seeker": {
+  "area": "nm_sun_devil_wall",
+  "set": {
+   "descent_text": "With a 60 m rope, rappel this line using its belay ledges."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107514559"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107514559": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_heat_seeker.txt"
+   },
+   "changed": "No rappel count, so no rappels line. The 70 m shortcut from Cactus Ledge is left out because the pitch lengths put it past rope reach."
+  }
+ },
+ "nm_space_cowboy": {
+  "area": "nm_frontera",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121772603"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121772603": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_space_cowboy.txt"
+   },
+   "changed": "Both rappel lines take double 60 m ropes; no walk-off."
+  }
+ },
+ "nm_tooth_fairy_2": {
+  "area": "nm_tooth_the",
+  "set": {
+   "rappels": "Five rappels down the fixed anchors with a single 70 m rope. Use every anchor, as some of the drops look deceptively short."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106090313"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106090313": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_tooth_fairy_2.txt"
+   },
+   "changed": "Stated count and rope. No descent_text because the text gives no direction or landmark."
+  }
+ },
+ "nv_bighorn_buttress": {
+  "area": "nv_lost_creek_canyon",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732863"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732863": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_bighorn_buttress.txt"
+   },
+   "changed": "Text says two ropes are needed and a 70 m will not do."
+  }
+ },
+ "nv_crack_of_infernity": {
+  "area": "nv_lost_creek_canyon",
+  "set": {
+   "rappels": "None. Walk off toward the parking lot.",
+   "descent_text": "From the top, walk off in the direction of the parking lot."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105800843"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105800843": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_crack_of_infernity.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "skip_reasons": {
+  "nc_the_legendary_nuclear_bomb": "points at another route's rappels",
+  "nc_the_nose": "rappels stored; only another route named",
+  "nc_the_prow_2": "walk-down reads as the approach",
+  "nc_the_seal": "rappels stored; rappels are part-way",
+  "nc_the_sperm": "undirected walk-off or second rope",
+  "nh_across_the_universe": "rappels stored; descent needs two ropes",
+  "nh_atlantis": "rappels stored; no way down described",
+  "nh_children_s_crusade": "rappels stored; unclear if 60 m is rope or drop",
+  "nh_colonial_ambush": "two ropes or undirected walk-down",
+  "nh_repulsion": "no descent in text",
+  "nh_shine_your_helmet": "points at another route's rappels",
+  "nh_slabs_direct": "continues up another route, undirected hike off",
+  "nh_the_rgc_roger_gagne_classic": "rope length only in gear section",
+  "nh_trail_of_tears_memorial": "third rappel just reaches the ledge",
+  "nm_bad_fun": "no descent described",
+  "nm_big_t": "rappel is a rope stretcher",
+  "nm_dust_to_dust": "no descent described",
+  "nm_knight_s_move": "points at another route's rappels",
+  "nm_license_and_a_visa": "rappels are the approach; no way down from top",
+  "nm_red_dawn": "rappels are the approach; near rope ends",
+  "nm_the_full_repertoire": "two ropes only for one option",
+  "nm_yucca_flower_tower": "no way down from the top",
+  "nv_black_magic": "rappels stored; points at another route",
+  "nv_challenger": "rappel anchors carry suspect slings",
+  "nm_tooth_or_consequences": "two-rope text, but a sibling on the Tooth records 70 m stations"
+ }
+}

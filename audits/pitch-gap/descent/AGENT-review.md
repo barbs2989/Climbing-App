@@ -13,3 +13,14 @@ Remove a line with `node audits/pitch-gap/cut.mjs dNNN <id>:<field>`; fix wordin
 Finish with `npm run -s audit:copied-prose -- audits/pitch-gap/drafts/dNNN.json` (0 strings) and
 `node audits/pitch-gap/check-facts.mjs audits/pitch-gap/drafts/dNNN.json` (settle every flag).
 Reply in under 150 words: lines removed or changed, judgement calls kept, stored values the text contradicts.
+
+Cut these yourself, do not report them as judgement calls (they were cut every time at the last read, d600-d614):
+- any rappel, in either field, with no rope length the text ties to it and no stated drop of 30 m / 98 ft or less;
+- "one rope works" where the text adds stretch, "just", "barely", "watch the ends" or a 100 ft rappel on a 60 m rope;
+- the two-rope sentence when two ropes appear only in the gear list, or only a side trip or one option needs them;
+- a way down you had to infer, one for a different finish than the stored route, or one that stops part-way;
+- a fixed rope or handline on the way that the note leaves out (say it is there; never say to trust it).
+Report as judgement calls only what these rules do not settle.
+Also cut: a rappel off a single nut, old slings, one tree of doubtful health or any anchor the text itself worries about;
+and a way down that is only "it is possible to" plus the name of a gully.
+Also cut any rope claim, one rope or two, that the text hedges ("pretty sure", "I think", "should").

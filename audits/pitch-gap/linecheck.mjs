@@ -11,7 +11,7 @@ for (const [id, e] of Object.entries(d)) {
   for (const k in e.set || {}) console.log(`  ${k}: ${e.set[k]}`);
   if (e.rappel_detail) console.log("  TABLE", JSON.stringify(e.rappel_detail));
   for (const f of Object.values(e.review?.source_texts || {})) {
-    const s = fs.readFileSync(f, "utf8").split(/(?<=[.!?])\s+|\n+/).filter((l) => /\brap|rope|descen|walk|lower|hike|gully|scrambl|\bdown/i.test(l));
+    const s = fs.readFileSync(f, "utf8").split(/(?<=[.!?])\s+|\n+/).filter((l) => /\brap(s|p|\b)|abseil|descen|descent|walk[- ]?(off|down)|(two|2|double|single|one|\d\d ?m(eter)?) ropes?\b|\bget (off|down)/i.test(l));
     console.log("  SRC " + s.join(" / ").slice(0, 900));
   }
 }
