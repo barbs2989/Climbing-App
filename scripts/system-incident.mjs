@@ -9,6 +9,7 @@
 //   done <id> "<what was done>"          put right WITHOUT a code change (a job loaded again, an approved repair run)
 //   watch <id> "<why>"                   nothing of ours to change: it ends when the other side recovers
 //   owner <id> "<what the owner must decide, and what you recommend>"     it waits for the owner
+//   senior <id> "<why>"                  it is beyond this specialist, or it crosses areas: the owner is asked to hand it to the Senior engineer
 //   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only (up to 1,200 characters: the author corrects from these words)
 //   found <part id> "<title>" "<what is wrong, where, the case that shows it, what the fix would be>"     the reader's finding; a second reader checks it before the owner sees it
 //   confirm <id> yes|no <token> "<why>"  the second reader's answer about a finding; the token is in its brief only
@@ -31,7 +32,7 @@ import { PARTS } from "../lib/system-map-parts.mjs";
 
 const [cmd, id, ...rest] = process.argv.slice(2);
 const die = (m) => { console.error("system:incident — " + m); process.exit(1); };
-if (!cmd || !id) die("usage: node scripts/system-incident.mjs <show|cause|fix|done|watch|owner|review|found|confirm|taken-back|not-taken-back> <id> …  (see the top of the file)");
+if (!cmd || !id) die("usage: node scripts/system-incident.mjs <show|cause|fix|done|watch|owner|senior|review|found|confirm|taken-back|not-taken-back> <id> …  (see the top of the file)");
 const KEY = requireServiceKey();
 const H = () => headers(KEY, { "Content-Type": "application/json", Prefer: "return=representation" });
 const clean = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -82,7 +83,7 @@ async function write(patch) {
   const out = await call("?id=eq." + id + "&state=eq." + inc.state, { method: "PATCH", body: { ...patch, updated_at: new Date().toISOString() } });
   if (!Array.isArray(out) || out.length !== 1) die("nothing was written: the problem moved on while you worked. Run `show` and read where it stands.");
   console.log("recorded: " + cmd + " — the problem is now \"" + out[0].state + "\".");
-  if (["fix", "review", "owner", "done", "watch", "confirm"].includes(cmd)) kick();
+  if (["fix", "review", "owner", "senior", "done", "watch", "confirm"].includes(cmd)) kick();
 }
 
 if (cmd === "show") {
@@ -121,6 +122,10 @@ if (cmd === "show") {
     inc.evidence = { ...(inc.evidence || {}), review_token: token };
   }
   await write({ state: "waiting_owner", approved_at: null, review_verdict: null, evidence: inc.evidence || {}, owner_reason: need(rest[0], "what the owner must decide").slice(0, 600) });
+} else if (cmd === "senior") {
+  only("assigned", "cause_found");
+  if ((inc.evidence || {}).senior) die("the Senior engineer has this problem already; use `owner` for what the owner must decide");
+  await write({ state: "waiting_owner", approved_at: null, evidence: { ...(inc.evidence || {}), senior: new Date().toISOString(), handed: true }, owner_reason: need(rest[0], "why it needs the Senior engineer") + " Approving hands it to the Senior engineer. Nothing goes live unless the Reviewer agrees." });
 } else if (cmd === "review") {
   only("in_review");
   const [verdict, token, why] = rest;
