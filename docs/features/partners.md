@@ -103,7 +103,8 @@
 - **Skills for the discipline you pick** (owner, 2026-12-24, from a mockup): with a discipline chosen, each climber's card has a
   *Trad skills · self-reported* block (`src/components/DisciplineSkills.tsx`) showing up to three of the skills saved on their
   profile, and *+N more* opens the rest. Which skills belong to which discipline, and in what order, is `DISCIPLINE_SKILLS` in
-  `lib/disciplineSkills.js`. They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
+  `lib/disciplineSkills.js`. A skill the climber gave a *Last practiced* month for prints it beside the name (*· Mar 2026*, muted, never coloured:
+  `usePartnerSkillDates`, the same read). They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
   picked; unread draws nothing and a failed read says so, never *None listed yet*. It scores nothing. A climber the search
   found who does not list the discipline and has none of its skills gets no block.
 - **Filter by skill** (owner, 2026-12-24, from a mockup): under *Filters*, after Experience, the picked discipline's skills are buttons
