@@ -333,12 +333,10 @@ After b836 the leftover lists were tried. The four thin lists b686-b689 (`node a
 
 **Correction to the note above about b578-b627.** That note called the older single-keyword lists dry after one sample (b577). Two more samples say otherwise: b600 drafted 3 tables and b620 drafted 9. b577 is a list of long alpine classics whose pages summarise; it does not stand for the rest. b578-b627 are worked next as an eighth part.
 
-**Eighth part (same day): b578, b600, b620 written; b579-b590 reviewed and HELD.** The older single-keyword lists. Written: 18 routes, 11 pitch tables (27 pitch entries), 6 rappels lines, 7 descent notes, 0 refused. Then the database gate reported slow reads three times inside twenty minutes (1.6 s at 14:39, 2.0 s at 14:54, with healthy readings between), so writing stopped under the throttle rule and the slot was released.
+**Eighth part (same day): b578-b627.** The older single-keyword lists, 50 lists, all applied (`node audits/pitch-gap/tally.mjs b578 b627`): 331 routes written, 232 pitch tables (511 pitch entries), 1 rappel table, 75 rappels lines, 106 descent notes, 882 routes skipped, 0 refused. b579 held nothing to write. Yield is about 5 tables a list, higher on the crag lists and near zero on the long alpine lists, which give only descent notes.
 
-What is held, already drafted, checked by a second agent and read line by line, is in `audits/pitch-gap/ready/` (the `drafts/` folder is not kept by git): b580-b590 hold 71 pitch tables, 1 rappel table, 16 rappels lines and 23 descent notes; b579 holds nothing to write. Nothing in `ready/` has touched the database.
+The database gate reported slow reads (1.5 to 2.3 s) several times through the afternoon. Each time writing stopped, the slot was released, and the next attempt waited ten to thirty minutes; reviewed drafts were kept in a tracked `ready/` folder meanwhile (now empty and removed). Everything was written in two clean runs once the gate read 350 to 470 ms.
 
-To resume:
-1. Hold the database slot and see the gate healthy.
-2. `cp audits/pitch-gap/ready/*.json audits/pitch-gap/drafts/`
-3. For each list in order, `bash audits/pitch-gap/go.sh bNNN 2>&1 | tail -4`, expecting "refused: 0". A list that is applied leaves `drafts/` for `batches/` and gains a line in `applied.txt`; delete its copy from `ready/`.
-4. Then draft, review and apply b591-b599, b601-b619 and b621-b627 the same way (lists are in `lists/`). Yield so far in this tier: about 7 tables a list on the crag lists (b580-b587), none on the long alpine lists (b588-b590), which give only a few descent lines.
+Rules this part added, applied by hand after review: the fixed two-rope sentence also goes on a route whose text gives one rappel of 150 ft with no rope named; a pitch note never recommends soloing; a descent that opens with an ungraded downclimb keeps only its walking option; a table whose text calls its own line approximate comes out.
+
+**Round 5 is finished.** Every list in `lists/` (b501-b863) is applied. What is left is what section "Round 4" says: gap routes whose saved text does not go pitch by pitch, or that have no saved text at all, each needing its own research.
