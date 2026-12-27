@@ -33,7 +33,9 @@ The steps of a problem: noticed, assigned, cause found, fix written, in review, 
 5. With agreement and green checks, the manager merges (squash) exactly the reviewed commit.
 6. It waits for a successful deploy, then for the tests to stay passing.
 
-The specialists and models: Screens (opus, high), Database (fable, high), Jobs (sonnet, medium), Outside services (sonnet, medium), Release (sonnet, high), Reviewer (fable, high). A new session for a second attempt uses fable at high; a continued one keeps its model.
+The specialists and models: Screens (opus, high), Database (fable, high), Jobs (sonnet, medium), Outside services (sonnet, medium), Release (sonnet, high), Senior engineer (fable, high), Reviewer (fable, high). A new session for a second attempt uses fable at high; a continued one keeps its model.
+
+The Senior engineer takes what the team is stuck on, after the owner approves another try: a fix blocked twice, two attempts with no fix, a fix that went live and did not help, one that fails its checks or no longer fits with main. A specialist can also ask for it (`senior` in `scripts/system-incident.mjs`). It may work across areas. It does one job at a time and never runs otherwise. The Reviewer reads its fixes like any other, and what waits for the owner still waits.
 
 A red check on main goes to the agent for what it tests: the screen walks (`render-guards.yml`, `zero-state.yml`) to Screens; the catalog audits (area counts, rappel lengths, trailhead directions, state files) to Database; the rest to Release.
 
@@ -48,7 +50,7 @@ The second reader: once the first has ended, a fable session at medium effort tr
 
 A finding the owner does not approve in 30 days is closed. One that was settled is not filed again for 30 days.
 
-What Approve does: a finding, or a problem nobody has started on, goes to its specialist. A reviewed fix is merged. A fix the Reviewer blocked goes back to the session that wrote it for one more try. A fix that does not pass its checks goes back to be corrected.
+What Approve does: a finding, or a problem nobody has started on, goes to its specialist. A reviewed fix is merged. A fix the team is stuck on goes to the Senior engineer.
 
 The owner can have a live fix taken back: a Release agent opens and merges a revert. Database changes are not reverted this way.
 
@@ -73,7 +75,7 @@ Limits:
 | Processor load per core (not for the Reviewer or the second reader) | under 30 |
 | A specialist working | 3 hours, then the owner |
 | Checks on a fix | 3 hours, then the owner |
-| Attempts | 2, then the owner |
+| Attempts | 2, then the owner, who can hand it to the Senior engineer |
 | Reviewers with no verdict | 2, then the owner |
 
 - No agent starts while the team is paused. Testing continues.
