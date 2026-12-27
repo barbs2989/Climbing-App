@@ -40,6 +40,17 @@ if (cardKeys.length < 40) dead(`lib/skillGuides.js holds only ${cardKeys.length}
 for (const k of skillKeys) if (!skillGuide(k)) fail(`skill "${k}" has no card: its name on a profile opens nothing`);
 for (const k of cardKeys) if (!skillKeys.includes(k)) fail(`card "${k}" is keyed by a skill SKILLS does not have`);
 
+// THE SMALL KEY LIST (lib/skillGuideKeys.js) is what a profile asks, so the cards' text can load on the tap. It is
+// a hand copy of the cards' keys: one missing and that skill's name stops being a link, with nothing else to notice.
+const { GUIDE_KEYS, GUIDE_ALIAS, hasSkillGuide } = await import(pathToFileURL(path.join(ROOT, "lib", "skillGuideKeys.js")).href);
+for (const k of cardKeys) if (!GUIDE_KEYS.has(k)) fail(`card "${k}" is missing from GUIDE_KEYS (lib/skillGuideKeys.js): its name on a profile would open nothing`);
+for (const k of GUIDE_KEYS) if (!cardKeys.includes(k)) fail(`GUIDE_KEYS names "${k}", which has no card: its name would open an empty sheet`);
+for (const k of new Set([...skillKeys, ...cardKeys, ...Object.keys(GUIDE_ALIAS), "no-such-skill", ""])) if (hasSkillGuide(k) !== !!skillGuide(k)) fail(`hasSkillGuide("${k}") says ${hasSkillGuide(k)} and the cards say ${!!skillGuide(k)}`);
+// And the text must stay off the first screen: only the sheet may read the cards.
+for (const f of ["src/components/SkillGuideLink.tsx", "src/components/FullProfile.tsx", "src/components/PartnerRequirementsPanel.tsx"]) {
+  if (/from\s+"[^"]*\/skillGuides\.js"/.test(fs.readFileSync(path.join(ROOT, f), "utf8"))) fail(`${f} imports lib/skillGuides.js: that puts 78 KB of guide text back in the first download. Ask lib/skillGuideKeys.js`);
+}
+
 const BAD = /[\u2013\u2014]|\p{Extended_Pictographic}/u;
 const CLAIM = /\b(competent|certified|verified|qualified to)\b/i;
 const urls = new Map();

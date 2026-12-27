@@ -1825,6 +1825,11 @@ is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and 
   resolves through `skillGuide()` (the old `rappel` key opens the Rappelling card), each card has what / when / 3-5
   points / keeping it current / with a new partner / 2-3 links named "Publisher: Title" / a `COURSES` kind, and no
   card text has a dash, an emoji or a word calling a climber competent, certified or verified.
+- **The small key list (2026-12-26).** `lib/skillGuideKeys.js` is a hand copy of the cards' keys, so a profile can
+  ask *is there a card?* without the 78 KB of card text in the first download. The guard fails when the list and
+  the cards differ by one key, when `hasSkillGuide` and `skillGuide` disagree on any key, and when
+  `SkillGuideLink`, `FullProfile` or `PartnerRequirementsPanel` imports `lib/skillGuides.js` again. Proven by
+  removing `rappelling` from the list: three failures.
 - **What it cannot see.** Whether a sentence is true, or still true. That was settled by reading each source and a
   second one. A changed or new claim needs that reading again; a green run says nothing about it.
 - **`--live` is hand-run.** It fetches all 139 links. americanalpineclub.org, cdc.gov, animatedknots.com,
