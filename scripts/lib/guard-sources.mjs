@@ -322,6 +322,7 @@ export const MOVED = {
     "lib/useGroupMembership.js", // getting into a group and out of one, and the one button that does it (2026-12-26)
     "lib/useChatSending.js", // sending a message, photo or video, to a climber or a crew (2026-12-26)
     "lib/useCrewJoinRequest.js", // asking to join a crew, and taking it back (2026-12-26)
+    "lib/routeWithEdits.js", // the open climb with approved edits laid over it (2026-12-26)
     "lib/crewFromRow.js", // a stored crew into the crew the screens draw (2026-12-26)
     "lib/mergeStoredCrews.js", // a fresh read laid over the crews on screen (2026-12-26)
     "lib/useChatLoading.js", // chats read, paged, arriving live, and unread (2026-12-26)

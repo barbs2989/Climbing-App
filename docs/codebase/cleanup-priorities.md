@@ -126,13 +126,15 @@ components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEven
 **Then filling the screens from the reads:** chats (`lib/useChatLoading.js`) and crews (`lib/crewFromRow.js`,
 `lib/mergeStoredCrews.js`), same day; `ClimbMatch.jsx` is about 583 KB. Filling the groups is three short lines and stays.
 
-**What is next:** the large calculations still written inline in `App`, each of which can be a pure file: the open
-climb's record (`routeForDetail`, 18 KB), the notifications list (`_alerts`) and Home's next climb (`homeNextClimb`).
-What is left of friends (blocking, mutual friends) is small.
+**Then the open climb's record** (`lib/routeWithEdits.js`, `lib/routeEditFields.js`), same day, about 565 KB. Compared with
+the old code on 20,000 made-up routes and edits.
+
+**What is next:** two large calculations still written inline in `App`: the notifications list (`_alerts`) and Home's
+next climb (`homeNextClimb`). What is left of friends (blocking, mutual friends) is small.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the large calculations written inline in `App` (`routeForDetail`, then `_alerts`, then `homeNextClimb`) into pure files
-in `lib/`, by the rules in ARCHITECTURE.md, one pull request each; compare old and new on many made-up inputs before merging.
+**Note item:** Move the two large calculations written inline in `App` (`_alerts`, then `homeNextClimb`) into pure files in `lib/`, by the
+rules in ARCHITECTURE.md, one pull request each; compare old and new on many made-up inputs before merging.
 
 ### 19. The giant single-screen files
 

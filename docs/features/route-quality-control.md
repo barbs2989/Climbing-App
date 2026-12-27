@@ -640,7 +640,8 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 
 | File | What lives there |
 |---|---|
-| `ClimbMatch.jsx` | `onContribute` (submit + toast), the route memo's approved-only merge (`_contribFields`, `_pendingEdits`), `mergedNotifs` with notices |
+| `ClimbMatch.jsx` | `onContribute` (submit + toast), `mergedNotifs` with notices |
+| `lib/routeWithEdits.js` | the approved-only merge (`_contribFields`, `_pendingEdits`) |
 | `src/components/SuggestFix.tsx` | `SuggestFix`: the edit sheet, `FIELDS`, the "Awaiting review" line, the standing notice (moved out of RouteDetail.jsx, PR59) |
 | `RouteDetail.jsx` | `openFix`, which opens the edit sheet |
 | `review/SystemMapSection.jsx` | The desk's System map: the chart, the side panel, each problem's steps, Approve / Take back / Pause |

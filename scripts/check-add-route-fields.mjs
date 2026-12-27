@@ -23,6 +23,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { appSources, readAppFile } from "./lib/guard-sources.mjs";
 import { readCoreSource } from "./lib/guard-sources.mjs";
+import { MERGED_FIELDS } from "../lib/routeEditFields.js"; // the app's own tables, never a copy
 import { fieldScope, scopeCtx, CRAG as SCOPE_CRAG } from "../lib/fieldScope.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,27 +42,7 @@ const anchorLost = (what) => {
 };
 
 // ── the merge allow-list ────────────────────────────────────────────────────────────────
-const ssIdx = app.indexOf("var SS={");
-if (ssIdx < 0) anchorLost("`var SS={` in ClimbMatch.jsx");
-// Balance the braces over the whole file rather than slicing one line to the first "};".
-// SS's literal is not guaranteed to close on the line it opens on -- it does not today, and
-// a line-scoped slice silently yielded ZERO keys, which would have made every comparison
-// below pass vacuously. That is exactly the failure guard-sources.mjs exists to stop, so it
-// is a hard anchorLost rather than an empty set.
-const SS = (() => {
-  let depth = 0; const out = [];
-  for (let i = ssIdx + 7; i < app.length; i++) {
-    const c = app[i];
-    if (c === "{") depth++;
-    else if (c === "}") { if (--depth === 0) break; }
-    else if (c === '"' || c === "'") { const q = c; while (++i < app.length && app[i] !== q) if (app[i] === "\\") i++; }
-    else if (depth === 1 && c === ":") {
-      const m = /([A-Za-z0-9_]+)\s*$/.exec(app.slice(0, i));
-      if (m) out.push(m[1]);
-    }
-  }
-  return new Set(out);
-})();
+const SS = new Set(MERGED_FIELDS);
 if (SS.size < 20) anchorLost(`SS parsed to only ${SS.size} keys`);
 
 // ── the per-discipline field map ────────────────────────────────────────────────────────
