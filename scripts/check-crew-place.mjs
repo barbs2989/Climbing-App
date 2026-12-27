@@ -107,10 +107,15 @@ const ALLOW = {
 }
 
 // ── rule 3: hydration and merge carry the place ──
-(/areaId:row\.area_id\|\|null,discipline:row\.discipline\|\|null,meetTime:row\.meet_time\|\|""\};/.test(app) ? ok : fail)("my-crews hydration carries areaId + discipline (before the meetTime marker check:crew slices on)");
+const asData = async (rel) => (await import("data:text/javascript," + encodeURIComponent(fs.readFileSync(path.join(ROOT, rel), "utf8")))).default;
+const crewFromRow = await asData("lib/crewFromRow.js"), mergeStoredCrews = await asData("lib/mergeStoredCrews.js");
+const crewAt = (area_id, discipline) => crewFromRow({ id: "c1", route_id: null, area_id, discipline, crew_members: [] }, "me");
+const atCrag = crewAt("a1", "sport");
+(atCrag.areaId === "a1" && atCrag.discipline === "sport" ? ok : fail)("my-crews hydration carries areaId + discipline (lib/crewFromRow.js, run on a row)");
 (/areaId:r\.area_id\|\|null,discipline:r\.discipline\|\|null,_area:r\.area_id\?\(amap\[r\.area_id\]\|\|undefined\):undefined,_areaMissing:!!\(r\.area_id&&crewAreaCardsQ\.isSuccess&&!amap\[r\.area_id\]\)/.test(app) ? ok : fail)("open-crew rows carry areaId, discipline, _area and _areaMissing");
 (/_routeMissing:!!\(r\.route_id&&_openCrewRoutesQ\.isSuccess&&!rmap\[r\.route_id\]\)/.test(app) ? ok : fail)("an area crew is never _routeMissing (the route read is gated on having a route)");
-(/\(c\.areaId\|\|null\)===\(d\.areaId\|\|null\)&&\(c\.discipline\|\|null\)===\(d\.discipline\|\|null\)/.test(app) && /\{routeId:d\.routeId,areaId:d\.areaId,discipline:d\.discipline,/.test(app) ? ok : fail)("the refetch merge compares and copies areaId + discipline");
+const merged = (to) => mergeStoredCrews([atCrag], [to], { seen: new Set(["c1"]), gearSaving: () => false })[0];
+(merged(crewAt("a2", "sport")).areaId === "a2" && merged(crewAt("a1", "trad")).discipline === "trad" && merged(crewAt("a1", "sport")) === atCrag ? ok : fail)("the refetch merge compares and copies areaId + discipline (lib/mergeStoredCrews.js, run on two reads)");
 (/const _crewAreaIds=useMemo\(/.test(app) && /useAreaCardsByIds\(USE_DB\?_crewAreaIds:\[\]\)/.test(app) ? ok : fail)("App reads one area card per crew area (useAreaCardsByIds)");
 
 // ── rule 4: the card and the finder handle the two new states ──
