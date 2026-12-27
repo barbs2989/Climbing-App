@@ -1,0 +1,182 @@
+{
+ "ut_the_great_chasm": {
+  "area": "ut_great_chasm_the",
+  "set": {
+   "rappels": "Three rappels with a 60 m rope: summit anchors to the pod, then to a set on your right above a small shelf, then 30 m to the top of the fern and raspberry gully.",
+   "descent_text": "Rappel three times from the summit anchors with a 60 m rope. Look carefully for the second station, on your right above a small shelf, as it is easy to miss. The last rappel lands atop the gully, a short way from the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105914358"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105914358": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_great_chasm.txt"
+   },
+   "changed": "Count, stations and rope all given."
+  }
+ },
+ "ut_the_headache": {
+  "area": "ut_headache_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718186"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718186": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_headache.txt"
+   },
+   "changed": "Text states 60 m rappels needing two ropes."
+  }
+ },
+ "ut_the_ripping_wall": {
+  "area": "ut_east_gate_buttress",
+  "set": {
+   "descent_text": "Rappel the route; a single 70 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111307752"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111307752": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_ripping_wall.txt"
+   },
+   "changed": "No rappel count, so no rappels line."
+  }
+ },
+ "ut_tippin_the_bottle": {
+  "area": "ut_bottleneck_peak",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718294"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718294": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tippin_the_bottle.txt"
+   },
+   "changed": "Text says three double-rope rappels from the top of pitch 3."
+  }
+ },
+ "ut_whoa_dude": {
+  "area": "ut_dude_wall",
+  "set": {
+   "descent_text": "Rappel the route with a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114128903"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114128903": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_whoa_dude.txt"
+   },
+   "changed": "No rappel count, so no rappels line."
+  }
+ },
+ "vt_main_face_rain_delay": {
+  "area": "vt_main_face",
+  "set": {
+   "rappels": "Three rappels with a single 70 m rope, stopping at every anchor; skipping the anchors at the top of pitch 2 leaves the rope 10 ft short.",
+   "descent_text": "Rappel the route in three full stages with a single 70 m rope. Do not try to pass the anchors at the top of pitch 2 from the top, because the rope ends 10 ft short of the next set."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201715586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201715586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_face_rain_delay.txt"
+   },
+   "changed": "Left out the option down the neighboring line."
+  }
+ },
+ "vt_wine_and_cheese": {
+  "area": "vt_d_whine_and_cheese",
+  "set": {
+   "descent_text": "From the top, walk down by way of the summit trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112127821"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112127821": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_wine_and_cheese.txt"
+   },
+   "changed": "Rappel of another route left out; not a None line since a rappel is also offered."
+  }
+ },
+ "ab_hillside_area_heart_of_darkness_2nd_pitch_room_with_a_view": {
+  "area": "ab_hillside_area",
+  "set": {
+   "rappels": "Three rappels with a 60 m rope; one station is a ring on the fourth bolt from the bottom.",
+   "descent_text": "Rappel the route in three stages with a 60 m rope. The ring on the fourth bolt from the bottom serves as one of the stations."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117635414"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117635414": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_hillside_area_heart_of_darkness_2nd_pitch_room_with_a_view.txt"
+   },
+   "changed": "Left out the tight two-rappel 70 m option."
+  }
+ },
+ "ab_moonlight_snowline_area_2_low_4_zero": {
+  "area": "ab_moonlight_snowline_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107905104"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107905104": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_moonlight_snowline_area_2_low_4_zero.txt"
+   },
+   "changed": "Text gives a rappel of about 50 m down the neighboring line."
+  }
+ },
+ "skip_reasons": {
+  "ut_the_grecian_highway": "rope need conflicts",
+  "ut_the_infarction": "raps only just reach",
+  "ut_the_mayor": "no rope length",
+  "ut_the_weasel_formation_weasel_on_the_run": "descent vaguely remembered",
+  "ut_thieves_karma": "no rope length",
+  "ut_thousand_pints_of_lite": "no rope length",
+  "ut_tick_tick_boom": "last rappel barely reaches",
+  "ut_tunnel_of_love": "another route's rappels",
+  "ut_west_face_2": "rappels stored; needs two ropes",
+  "vt_08e_elephant_s_head_area_2_ragnarock": "two ropes only as an option",
+  "vt_elephants_head_crack": "confusing, tree anchors",
+  "vt_mount_pisgah_float_like_a_butterfly_land_like_a_tomato": "no rope length",
+  "vt_mount_pisgah_who_s_who_in_outer_space": "no rope length",
+  "vt_public_indecency": "raps near rope ends for stated height",
+  "ab_hillside_area_lumberjack": "silent on descent",
+  "ab_lake_louise_ice_dark_nature": "two ropes only in gear or extension",
+  "ab_moonlight_snowline_area_moonlight": "no rope length",
+  "ab_moonlight_snowline_area_snowline": "no rope length",
+  "ab_mount_wilson_ice_nine": "no rope length",
+  "ab_old_goat_crag_goat_s_head_soup": "silent on descent",
+  "ab_take_it_for_granite_take_it_for_granite": "retreat from pitch one only",
+  "ak_caribou_creek_2_kantellia_falls": "no rope length",
+  "ak_gateway": "no rope length",
+  "ak_god_s_country": "partial single-rope way, hedged",
+  "ak_keystone_canyon_2_flying_cloud": "descent stored; no rappel count",
+  "ak_keystone_canyon_2_glass_onion": "walk-off gully may hold snow",
+  "ak_offwide": "no rope length",
+  "ak_west_face": "no rappel count",
+  "ak_zig_zag_route": "no rope length",
+  "az_beginner": "walk off without direction; rope short",
+  "az_call_me_ishmael": "another route's rappel"
+ }
+}
