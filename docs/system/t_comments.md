@@ -49,7 +49,8 @@ These three database tables hold every comment thread in the app, the likes on c
 
 - A comment being sent shows "Sending…" until it is stored.
 - Threads update live while open.
-- Guests can read comments but not post, like or react.
+- Guests can read comments but not post, like or react. A guest reads a trip report's thread only when the report is public.
+- When a report's setting changes, its thread follows at once: comments already written stay stored, and are read only by whoever can read the report now.
 - A `held` or `removed` comment is seen only by its author and admins.
 - A suspended or banned account cannot post, edit, like or react.
 - The bell shows replies, mentions and new comments in your threads from the last 30 days, at most 30, re-checked every 5 minutes.
@@ -63,7 +64,7 @@ These three database tables hold every comment thread in the app, the likes on c
 | `comment_likes` | wherever the comment is readable | yourself; not on a comment by someone who blocked you | no policy | yourself |
 | `comment_reactions` | wherever the comment is readable | yourself | yourself | yourself |
 
-"Readable target": a group post thread needs group membership; a group event thread needs access to the event. **Every other target is readable by everyone.**
+"Readable target": a group post thread needs group membership; a group event thread needs access to the event; a trip report thread needs the report to be readable by you (0698). That is the report's own rule: its reporter always; anyone else only while the report is not held or removed (an admin still reads a held one that its setting already lets them read), and then by its setting: public, the confirmed members of its crew, or the reporter's friends. A report set to private has a thread only its reporter reads. A group post, group event or trip report thread whose post, event or report no longer exists is readable by nobody. **Every other target is readable by everyone.**
 
 The `likes` number cannot be set by a client. `moderation` changes only through ClimbMatch Safety.
 
