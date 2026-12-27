@@ -106,12 +106,13 @@ two guards read `App` as raw text and went quiet instead of red, found by compar
 output before and after; and a function handed back for an effect to call needs a stable identity.
 
 **What is next, in order** (borders measured 2026-12-26; a border is a handler that reads the slice and other state):
-ratings and hazard votes (6), push permission (6), the policy prompt (6), itineraries (3), comments (9). Then the
+push permission (6), the policy prompt (6), itineraries (3), comments (9). (Ratings and hazard votes, the
+second slice, moved on 2026-12-26: `lib/useRouteRatings.js`.) Then the
 three that are not clean yet: groups (37), friends (43), crews (69). For those the first job is to split the
 handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the next clean slice of `App`'s state into its own hook (ratings and hazard votes, then push
+**Note item:** Move the next clean slice of `App`'s state into its own hook (push
 permission, the policy prompt, itineraries, comments), by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files

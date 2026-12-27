@@ -286,6 +286,7 @@ export const MOVED = {
     // A HOOK, not a component: App's offline-states state and handlers (2026-12-26, the first slice of App's own
     // state to move out). Same contract: one `export default function`, every import on one line.
     "lib/useOfflineStates.js",
+    "lib/useRouteRatings.js", // the open climb's stars, difficulty breakdown and hazard votes (2026-12-26)
     "src/components/YearInClimbing.tsx",
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",
