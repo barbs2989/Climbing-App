@@ -1015,7 +1015,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     wording the corpus had never seen: a road called a Trail (*"Apache Trail, which is State Route
     88"*), a place called Moraine Lake, a ford on a gravel road, a shuttle's minutes, *"onto Mountain
     Rd."*, a fly-in to a glacier. Each has one narrow exception (`ROAD_WORDS`, `flyIn`, `locatesLot`,
-    `roadFords`, `walkFromParking`) and a corpus row. Measured before shipping: of 1,150 live values
+    `roadFords`) and a corpus row. **Tie an exception to the whole phrase it was written for, and give it a
+    WALK row too**: the first cut keyed on a word ("road" anywhere, any "it bends", any "Moraine Lake") and
+    review found seven walks it let through. Measured before shipping: of 1,150 live values
     the 30 are the only verdicts that changed, and the 2026-09-24 repair file's strings are refused
     exactly as before.
 - **`check:crew-gear` was REMOVED (2026-10-14) with the thing it guarded.** The crew card used to
