@@ -370,3 +370,6 @@ that hold the rest refuse scripted reads. What would change this is a readable g
 `descent/census.mjs` finds every multi-pitch route with a blank `rappels` or `descent_text`, a saved text that speaks of
 the way down, and no earlier reading for it, and writes `descent/lists/d600.txt` on. Drafter: `descent/AGENT-draft.md`;
 reviewer: `descent/AGENT-review.md`; then `linecheck.mjs` and the apply.
+
+**Round 6 pitch lists: applied and re-read (b864-b887, `w003`).** 250 routes, 215 pitch tables (547 pitch entries), 1
+rappel table, 44 `rappels` lines, 30 descent notes; 345 skips; 0 refused. b888 had nothing worth writing.

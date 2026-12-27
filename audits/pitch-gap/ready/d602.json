@@ -1,0 +1,375 @@
+{
+  "co_dance_of_chance": {
+    "area": "co_block_tower",
+    "set": {
+      "rappels": "None. Walk off northeast, then descend the slope to reach the base."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106629488"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106629488": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dance_of_chance.txt"
+      },
+      "changed": "Plain walk-off; descent_text already stored."
+    }
+  },
+  "ca_cuidado": {
+    "area": "ca_north_face_2",
+    "set": {
+      "descent_text": "At the top, follow the crest of Machete Ridge across to the other side of its little false summit, where hard-to-find bolts get you down the rear into a gully. Scramble down the loose gully, roping up wherever a slide looks possible, to a small ramp roughly 75 feet to the left of where the climb begins."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105735413"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105735413": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_cuidado.txt"
+      },
+      "changed": "Descent note only; no rappel count or lengths."
+    }
+  },
+  "ca_mental_block_2": {
+    "area": "ca_n_sentinel_creek_area",
+    "set": {
+      "descent_text": "Rappel the route; one 70 m rope works. With a 60 m rope, expect several feet of downclimbing on the pitch 3 rappel."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106066243"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106066243": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mental_block_2.txt"
+      },
+      "changed": "No rappel count, so no rappels line."
+    }
+  },
+  "ut_the_open_book": {
+    "area": "ut_summit_wall",
+    "set": {
+      "descent_text": "On Lone Peak's summit, head north on foot, staying close to the ridge, then go west back down to the cirque and pick up the hikers' trail. Do not rappel the Flying Buttress wall."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105741383"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105741383": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_open_book.txt"
+      },
+      "changed": "Walking way chosen; the south rappel option left out, and no rappels line because it exists."
+    }
+  },
+  "ca_cardinal_sin": {
+    "area": "ca_cardinal_pinnacle",
+    "set": {
+      "descent_text": "Rappel down The Prow. A single 70 m rope works; a 60 m rope will not reach."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106159842"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106159842": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_cardinal_sin.txt"
+      },
+      "changed": "No rappel count, so no rappels line."
+    }
+  },
+  "ca_demon_s_delight": {
+    "area": "ca_1_schultz_s_ridge",
+    "set": {
+      "rappels": "Two rappels with a 70 m rope: pitch 4 anchor to pitch 3 anchor, then to the ground, which the rope only just reaches.",
+      "descent_text": "Rappel from the top anchor to the pitch 3 anchor, then to the ground. Watch the rope ends, and check the cord at the last rappel."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105862904"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105862904": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_demon_s_delight.txt"
+      },
+      "changed": "Two stations described with a 70 m rope."
+    }
+  },
+  "ca_resurrection_wall": {
+    "area": "ca_resurrection_wall",
+    "set": {
+      "descent_text": "Head off the back down the third-class west face, angling right for a while to the easiest downclimbing at the northwest corner. Go around the formation to the base (south is quicker) and watch for poison oak."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120058109"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120058109": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_resurrection_wall.txt"
+      },
+      "changed": "Walk-off written; rappel alternative needs long rappels and was left out. No rappels line because it exists."
+    }
+  },
+  "ca_the_great_escape": {
+    "area": "ca_l_the_chapel_wall",
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105867142"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105867142": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_great_escape.txt"
+      },
+      "changed": "Rope length left out: a 60 m claim sits badly with the stored 137 m over four pitches. No rappel count."
+    }
+  },
+  "ca_west_country": {
+    "area": "ca_stately_pleasure_dome",
+    "set": {
+      "descent_text": "From the top, head up and to climber's left onto the low-angle ground above the headwall, then follow cairns down easy terrain with some third class."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105836047"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105836047": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_country.txt"
+      },
+      "changed": "Walk-off only; rappel option needs long ropes. No rappels line because it exists."
+    }
+  },
+  "ut_the_lateral_fin": {
+    "area": "ut_upper_fin",
+    "set": {
+      "descent_text": "From the top, traverse left about 30 feet (5.4) and go down to the rappel station used by Dorsal Fin and Fin Arete. The traverse is exposed but easy."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106303226"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106303226": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_lateral_fin.txt"
+      },
+      "changed": "No rappel count or lengths."
+    }
+  },
+  "ut_tingey_s_terror": {
+    "area": "ut_beckey_s_wall_area",
+    "set": {
+      "descent_text": "From the top, a long, brushy scramble leads across to the rappels at the Schoolroom."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105740441"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105740441": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tingey_s_terror.txt"
+      },
+      "changed": "Stored rappels line already present; option of climbing on left out."
+    }
+  },
+  "ca_el_condor": {
+    "area": "ca_west_face_17",
+    "set": {
+      "rappels": "None. Head up and to the right for the third-class walk-off.",
+      "descent_text": "From the top, go up and right to the usual third-class walk-off."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109355908"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109355908": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_el_condor.txt"
+      },
+      "changed": "Graded walk-off."
+    }
+  },
+  "ca_hair_raiser_buttress": {
+    "area": "ca_south_face_3",
+    "set": {
+      "descent_text": "Head left to walk down, or rappel."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105881551"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105881551": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hair_raiser_buttress.txt"
+      },
+      "changed": "Text gives both with no detail; no rappels line."
+    }
+  },
+  "ca_nimbus": {
+    "area": "ca_whitney_portal_buttress",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105931738"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105931738": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_nimbus.txt"
+      },
+      "changed": "Text gives the descent as rappelling with two 60 m ropes, with no walk-off or single-rope way."
+    }
+  },
+  "az_hanging_gardens": {
+    "area": "az_gardener_s_wall",
+    "set": {
+      "descent_text": "Walk off the back down an exposed third-class ramp and descend by the Tom's Thumb trail, or rappel from the bolts to climber's left of the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105879378"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105879378": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_hanging_gardens.txt"
+      },
+      "changed": "Single 70 m option used; the long-rope line left out."
+    }
+  },
+  "az_question_of_balance": {
+    "area": "az_faded_rock",
+    "set": {
+      "rappels": "None. Scramble along the top and down a couple of exposed fourth-class steps, then head north.",
+      "descent_text": "Scramble along the top and down a couple of exposed fourth-class steps, then head north."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106607505"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106607505": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_question_of_balance.txt"
+      },
+      "changed": "Graded scramble descent; unclear abbreviation in text left out."
+    }
+  },
+  "ca_welcome_to_joshua_tree": {
+    "area": "ca_mary_worth_buttress",
+    "set": {
+      "rappels": "Two rappels down the route from the bolted anchors, with a single 60 m rope or longer. Do not use a shorter rope.",
+      "descent_text": "Rappel the route from the top anchor by way of the first anchor, which is about 100 feet above the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105721999"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105721999": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_welcome_to_joshua_tree.txt"
+      },
+      "changed": "Two rappels with one 60 m rope stated."
+    }
+  },
+  "tx_all_the_nasties": {
+    "area": "tx_central_wall",
+    "set": {
+      "descent_text": "Leave the top on foot, heading north."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105850166"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105850166": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_all_the_nasties.txt"
+      },
+      "changed": "No rappels line: text also mentions another route's anchors."
+    }
+  },
+  "ut_bushwhack_crack": {
+    "area": "ut_schoolroom_area_2",
+    "set": {
+      "descent_text": "From the top, downclimb 10 to 15 feet to a chain station on the face, then rappel 100 feet to the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105740045"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105740045": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_bushwhack_crack.txt"
+      },
+      "changed": "Stored rappels line already present."
+    }
+  },
+  "ut_the_flakes": {
+    "area": "ut_east_gate_buttress",
+    "set": {
+      "descent_text": "To get back to the ground, use the series of rappel anchors lying east of The Flakes."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106263209"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106263209": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_flakes.txt"
+      },
+      "changed": "No rappel count or lengths for the way down."
+    }
+  },
+  "nc_groover_variation_fischesser_finish": {
+    "area": "nc_laurel_knob",
+    "set": {
+      "descent_text": "The walk-off trail starts above the pitch 7 anchors, roughly 8 feet back from a pine about 12 inches thick. Orange signs with black arrows, the first one uphill, mark the way. Only Carolina Climbers' Coalition members may use the trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105951265"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105951265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_groover_variation_fischesser_finish.txt"
+      },
+      "changed": "Walk-off written; long rappel line left out. No rappels line because a rappel is also offered."
+    }
+  },
+  "nc_seconds": {
+    "area": "nc_laurel_knob",
+    "set": {
+      "descent_text": "From the pitch 7 anchors, climb one more dirty pitch up the groove and out right to two bolts, then over 200 feet of low fifth class to a tree belay where you can unrope. Look right (east) for reflective markers and follow that path to the main approach trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105899475"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105899475": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_seconds.txt"
+      },
+      "changed": "Walk-off written; stored rappels line already present."
+    }
+  },
+  "skip_reasons": {
+    "nc_groover_gaskin_finish": "no descent described",
+    "az_dem_bones": "long-rope descent only",
+    "az_ten_years_after": "long-rope descent only",
+    "ca_regular_route_17": "long-rope descent only",
+    "az_odyssey": "only a retreat from pitch 2",
+    "ca_the_moratorium": "long-rope rappel only",
+    "ca_you_asked_for_it": "walk-off not described; rappel long-rope",
+    "az_hassayampa": "names a descent without describing it",
+    "az_swept_away": "from pitch 2, writer unsure",
+    "ca_cucumbers": "text's short rappel contradicts stored None line",
+    "ca_scorpion_3": "no descent from top",
+    "ca_steppin_out_2": "rope reach unsure",
+    "co_diagonal_2": "rope length conflicting",
+    "mn_johnny_tsunami": "no descent from top",
+    "tx_amplified_heat": "only a top-rope setup",
+    "co_savelli_express": "no direction or landmark",
+    "nc_fathom_direct": "no descent",
+    "nc_canyons_of_laurel": "no descent"
+  }
+}
