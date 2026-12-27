@@ -61,6 +61,8 @@ back the values and handlers the screens use. No screen changes.
 | `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `policyH`, `setPolicyH` |
 | `lib/useFriends.js` (2026-12-26) | friends and friend requests: the four lists, the read of your rows and the effect that fills the lists from it, and send / take back / accept / decline | `uid`, `blocked`, `maybeAskPush`, `showToast`, `save` | `connections`, `friendReqIn`, `friendReqOut`, `reqNotes` and their setters, `myConnQ`, `connectionsUnavailable`, `_connRow`, `_friendExtra`, `friendState`, `acceptReq`, `declineReq`, `sendReq`, `withdrawReq` |
 | `lib/useGroupFeeds.js` (2026-12-26) | the READ half of groups: every group's posts and events as the screens read them (rows from the database laid over the local ones) | `uid`, `createdGroups`, `openGroupId`, `groupPosts`, `events` | `_dbGroupIds`, `groupFeedQ`, `openGroupFeedQ`, `groupEventsQ`, `groupPostsAll`, `eventsAll`, `_openFeedOn` |
+| `lib/useGroupDiscover.js` (2026-12-26) | finding a group to join: Discover's filters, Near you, the list it draws (from the database, or worked out here for a guest) and Recommended for you | `uid`, `tab`, `groupsTab`, `createdGroups`, `joinedGroups`, `groupVis`, `groupLastPost`, `groupMemberCount`, `myZipQ`, `myAreasQ`, `dbStatesQ` | the four filters and their setters, `groupNearYou`, `groupNearEff`, `groupNearMi`, `groupDiscoverQ`, `groupRecQ`, `groupDiscover`, `groupDiscoverUnavailable`, `groupRecommended`, and what the cards ask of them |
+| `lib/useCrewDays.js` (2026-12-26) | how a crew settles on a day. Handlers only, no state: the crews stay in `App` | `uid`, `crews`, `setCrews`, `updateCrew`, `maybeAskPush`, `showToast`, `save` | `meAgreeDates`, `meRankDate`, `crewSetDate`, `crewProposeDay`, `crewUnproposeDay`, `crewForceDate` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
@@ -77,7 +79,10 @@ and the four request handlers read only `blocked` and the push prompt, so they m
 writes the lists from outside (blocking someone, signing out, the Friends sheet) is handed the setters. (2) *Take
 the read half.* Groups' handlers are still tangled, but turning the database rows into the posts and events the
 screens draw is pure: it moved as `lib/useGroupFeeds.js`, and the handlers in `App` are unchanged. A read-half hook
-returns no handlers and is handed the local state it lays the rows over.
+returns no handlers and is handed the local state it lays the rows over. (3) *Take one job's handlers and leave the
+state.* 67 things read or write `crews`, so the list stays in `App`, but the six handlers behind the days on a crew card
+share one subject and one shape: they are `lib/useCrewDays.js`, handed `crews` and `setCrews`. The rest of crews can
+go the same way: members (invite, remove, make organizer), joining (ask, accept, decline), then leaving and disbanding.
 
 **The rules a move follows** (each was learned on the first one):
 
