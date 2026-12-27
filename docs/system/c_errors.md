@@ -86,7 +86,7 @@ Ignored on purpose:
 
 ## What else changes
 
-- The Review desk's System map shows the last 24 hours of reports, up to 1,000, on the part of the app each belongs to.
+- The Review desk's System map shows the last 24 hours of reports, up to 1,000, on the part of the app each belongs to. Reports from a development build (`build` is `dev`: a local server or a test walk) are left out there, in the desk's count of app errors, and in what the agent team's manager reads.
 - `npm run errors:read` lists them for the team, through `scripts/read-app-errors.mjs`.
 - `app_errors` is not part of **Download my data**. That file's own list of what is left out says why.
 

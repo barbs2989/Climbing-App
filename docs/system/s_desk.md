@@ -4,7 +4,7 @@ The Review desk is a separate page, `review.html`, for the owner and reviewers. 
 
 ## What it does
 
-**The health strip** at the top has five figures: the oldest item waiting, the median time to decide over 30 days, when the AI check last ran, app errors in the last 24 hours, and whether the live site is serving the latest code. A figure that could not be read says "couldn't check".
+**The health strip** at the top has five figures: the oldest item waiting, the median time to decide over 30 days, when the AI check last ran, app errors in the last 24 hours (from climbers' devices only: reports from a development build, such as a test walk, are left out), and whether the live site is serving the latest code. A figure that could not be read says "couldn't check".
 
 **The sections**, each a tab with its count:
 

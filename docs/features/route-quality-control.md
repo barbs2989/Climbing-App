@@ -396,7 +396,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Contributor standing** moved off the Menu on 2026-11-24, to the bottom of the Review desk's *Climbers* section
   (`ContributorStandingQueue` in `lib/RouteQualityQueues.jsx`): reset, warn, restrict 90 days, ban, each with a reason.
 - **The Review desk's other sections (2026-11-24, `review/DeskSections.jsx`)**: a health strip (oldest waiting item,
-  median time to decide over 30 days, when the AI check last ran, app errors in the last 24 h, whether the live site
+  median time to decide over 30 days, when the AI check last ran, app errors in the last 24 h (climbers' devices only; a development build's reports are left out), whether the live site
   serves the newest `main` via GitHub's public API; a part that cannot be read says so, never zero). *History*: every
   `moderation_actions` row, filterable, with *Take back…* on an approval still live. *Climbers*: everyone who has
   sent an edit, flag, climb or area, with counts, approval rate and standing; a drawer lists everything one climber

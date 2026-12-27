@@ -761,7 +761,7 @@ const allChecks = checks.concat(prev.filter((c) => !ran.has(c.part + "|" + c.che
 const failing = allChecks.filter((c) => c.ok === false);
 if (!HANDOFF) log(`tests: ${checks.length} run, ${failing.length} failing${failing.length ? ": " + failing.map((c) => c.label).slice(0, 6).join("; ") : ""}`);
 
-const errors = HANDOFF ? [] : await mustRead("/rest/v1/app_errors?select=user_id,kind,message,screen,op,build,user_agent,created_at&created_at=gte." + iso(now() - CFG.errorWindowMin * 60000) + "&order=created_at.desc&limit=1000", "the device reports");
+const errors = HANDOFF ? [] : await mustRead("/rest/v1/app_errors?select=user_id,kind,message,screen,op,build,user_agent,created_at&build=neq.dev&created_at=gte." + iso(now() - CFG.errorWindowMin * 60000) + "&order=created_at.desc&limit=1000", "the device reports");   // a test walk's reports (build "dev") are never acted on, and must not fill the 1,000
 let incidents = await mustRead("/rest/v1/system_incidents?select=*&or=(resolved_at.is.null,resolved_at.gte." + iso(now() - 864e5) + ")&order=opened_at.asc&limit=300", "the incidents");
 const open = () => incidents.filter((i) => !i.resolved_at);
 const passingNow = (inc) => { const t = (inc.evidence || {}).tests; return Array.isArray(t) && t.length > 0 && !allChecks.some((c) => c.part === inc.part && t.includes(c.check_key) && c.ok === false); };
