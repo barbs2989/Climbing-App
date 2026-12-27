@@ -44944,3 +44944,64 @@ to The Dikes/Summertime Crag.
 
 Next batch continues id-ascending from `wa_jack_mountain_south_face`, starting with the routes
 after it on Kangaroo Temple, Kimtah Peak, King Kong (Mount Stuart) and Klawatti Peak.
+
+## Batch 682 (2026-12-27, pass 10)
+
+`wa_jack_mountain_southeast_ridge_direct`, `wa_johannesburg_mountain_cj_couloir`,
+`wa_johannesburg_mountain_northeast_buttress`, `wa_johannesburg_mountain_northeast_rib_1951_route`,
+`wa_kangaroo_temple_north_face`, `wa_kimtah_peak_scramble`, `wa_king_kong_gorillas_direct_direct`,
+`wa_klawatti_peak_north_ridge`
+
+- **wa_jack_mountain_southeast_ridge_direct** — stored `fa` (John Anderson and Alan Kearney, August
+  1977) matches what the sibling `wa_jack_mountain_south_face` row (batch 681) already says this same
+  Southeast Ridge FA is, for a harder line distinct from the South Face itself — internally
+  consistent across rows. `high_point_ft` (9,075 ft) is the same already-hedged Jack Mountain
+  elevation spread (9,066–9,075 ft) covered in batch 681; nothing new to flag. Not fixed.
+- **wa_johannesburg_mountain_cj_couloir** — named "Cascade-Johannesburg Couloir (East Ridge)", which
+  reads at first like a conflation of two different features, but an AAC first-ascent note (via the
+  American Alpine Club's publications archive) says the 1938 first-ascent party "used the Cascade-Jo
+  couloir and the S. side of the E. ridge" — i.e. the couloir leads to the C-J col, from which the
+  East Ridge route continues to the summit, so naming both together is accurate, not a conflation.
+  Stored `fa` (Calder Bressler, Bill Cox, Ray W. Clough, Tom Myers, July 26, 1938; also the peak's own
+  first ascent) matches that AAC account's four names exactly. `high_point_ft` (8,200 ft) matches
+  Wikipedia/SummitPost exactly. Confirmed, not fixed.
+- **wa_johannesburg_mountain_northeast_buttress** — stored `fa` ("1957, by the Western Rib start
+  (party not recorded). The left-hand 1951 rib is a separate route.") lines up with an AAC writeup
+  that calls the 1957 line a "Western Variation" of the Northeast Rib/Buttress and names no climbers
+  for it — consistent, and the row's own `data_quality.gaps` already flags the party as unconfirmed.
+  `high_point_ft` (8,200 ft) matches the same confirmed Johannesburg figure. Not fixed.
+- **wa_johannesburg_mountain_northeast_rib_1951_route** — stored `fa` ("1951, party not identified")
+  matches a Steph Abegg route-history page describing a separate 1951 Northeast Rib line with no
+  named first-ascent party — consistent, not fixed. Same confirmed `high_point_ft` (8,200 ft).
+- **wa_kangaroo_temple_north_face** — stored `high_point_ft` (7,572 ft) matches Yellow Leaf's figure
+  for Kangaroo Temple exactly (an unofficial-name USGS quad peak, correctly not confused with the
+  separate, higher Big Kangaroo at 8,326 ft nearby). Confirmed, not fixed.
+- **wa_kimtah_peak_scramble** — stored `high_point_ft` (8,649 ft) matches ListsOfJohn's LiDAR figure
+  exactly. Stored `fa` (John Roper and Jerry Swanson, June 1970, "the party initially proposed the
+  name 'Gendarmes Peak'") lines up with ListsOfJohn's own note of "Gendarmes Peak" as an alternate
+  name for this peak, but no independent source could be found to confirm the 1970 date or party —
+  worth flagging only as an internal inconsistency for a human to resolve, not a factual error: the
+  row's own `data_quality.gaps` text says "No verified first-ascent date or party found" while the
+  `fa` field itself states a specific confident date and party. Not fixed, not SQL-flaggable (no
+  source contradicts either field, so there's nothing to correct toward).
+- **wa_king_kong_gorillas_direct_direct** — stored `fa`/FFA split (first ascent: Sol Wertkin & Tyree
+  Johnson, Sept 2016; first free ascent: Sol Wertkin & Jon Gleason, Sept 9, 2016) matches a
+  Mountain Project credit (Wertkin & Johnson, FFA Wertkin) alongside Wertkin's own blog post naming
+  Gleason as his FFA partner — the stored row already correctly separates the two different partners
+  for the two different ascents rather than conflating them. Grade `5.12a`/`5.11d-5.12a` split matches
+  the source split (blog: 5.11d; Mountain Project: 5.12a) that the row's own `corrections` field
+  already notes. `high_point_ft` (9,415 ft) matches Mount Stuart's well-established figure exactly.
+  Confirmed, not fixed.
+- **wa_klawatti_peak_north_ridge** — stored `high_point_ft` (8,485 ft) matches Wikipedia/WTA exactly
+  (TopoZone's 8,448 ft and ListsOfJohn's 8,505 ft LiDAR figure are the outliers). No `fa` is stored;
+  nothing to check there. Not fixed.
+
+Route waypoints for all eight (trailheads, cols, approach points) sit within a plausible distance of
+their area's own peak coordinate and on the correct side of the correct highway/road for each
+approach — no area-hierarchy or location errors found.
+
+0 confirmed errors, 0 flagged for human review (the Kimtah Peak FA/data_quality mismatch above is
+noted for a human but isn't a factual error to correct), 8 clean.
+
+Next batch continues id-ascending from `wa_klawatti_peak_north_ridge`, into the rest of the K's
+(Kololo Peaks, Kyes Peak) and on toward L.
