@@ -116,15 +116,17 @@ measured apart from everything that only READS the friends list) and the read ha
 (`lib/useGroupFeeds.js`: rows into the posts and events the screens draw). Then finding a group to join
 (`lib/useGroupDiscover.js`, border 5 once its derived values were counted in) and the first job out of crews, settling on
 a day (`lib/useCrewDays.js`: handlers only, the crews list stays in `App`) who is in the crew (`lib/useCrewMembers.js`) and what it shares
-(`lib/useCrewUpdates.js`), and getting into and out of a group (`lib/useGroupMembership.js`).
+(`lib/useCrewUpdates.js`), getting into and out of a group (`lib/useGroupMembership.js`), asking
+to join a crew (`lib/useCrewJoinRequest.js`) and sending messages (`lib/useChatSending.js`).
 
 **What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
-rest of groups (posts, events and RSVPs) and of crews (starting one with `formCrew`, your own requests to join, the
-chat), one job at a time. What is left of friends (blocking, mutual friends) is small. For those the first job is to split the
+group page and the event pop-up, still written inline in `App`'s render with the handlers for posts, events and RSVPs
+inside them (each is a component of its own, with those handlers going along); then `formCrew`; then the effects that
+fill crews, chats and groups from their reads. What is left of friends (blocking, mutual friends) is small. For those the first job is to split the
 handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the next job out of `App` (a group's posts and events, then starting a crew) (split each handler that reaches
+**Note item:** Move the group page, then the event pop-up, out of `App`'s render into components of their own (split each handler that reaches
 across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
