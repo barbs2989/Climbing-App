@@ -457,9 +457,11 @@ jobs:
         run: node scripts/ci-db-inconclusive.mjs npm run check:challenge-rows
         env:
           # Same reasoning as the jobs above: without these USE_DB is off and the app
-          # under test is not the one that ships.
+          # under test is not the one that ships. A peak page lists its climbs only with the
+          # catalog, so without VITE_USE_DB the tap-through below cannot pass.
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_USE_DB: "true"
 
   outage:
     name: An outage never reads as an empty account

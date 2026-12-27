@@ -432,6 +432,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       judged on FAIL lines only; the harness refuses any expectation already present in the green
       run. Case 1 is the real caption restored **verbatim**. **Two must stay SILENT** — a different
       honest wording, and *"logged"* once the branch really is fed logs.
+- **`check:offline-claims` and the hook** (2026-12-26): the download handlers and their toasts live in
+  `lib/useOfflineStates.js`, which the guard reads as `ClimbMatch.jsx`'s text through `MOVED`. That file is not in
+  the dense one-line style, so the pattern for the state-download toast allows spaces around `+`; write any new
+  pattern over that file the same way.
 - **`check:offline-claims`** asserts that **an offline promise is backed by the mechanism that makes
   it true**. The offline feature is the **state download** (Home's Pinned states, Manage areas);
   the per-route trip pack removed in #2368 came back as the route page's **Save offline** (`lib/SaveMapOffline.jsx`), and since 2026-11-19 **§11** asserts what that one-climb save promises: a failed map never unpacks the page; the save writes the route's photos and topos (`savePackMedia`, `pack: true`) and removing the climb removes exactly those; climbers' tracks, the area row and the neighbouring climbs are written at save time AND read back through `useRouteTracks`, `useArea` / `fetchRouteArea` and `useAreaRoutes`, with a failed read left out of the save. §5 lets a Help sentence that names the button (*Save offline*) mention photos, topos and the map, because §11 now backs it; the state-download sentences are still required to say photos and map tiles are not saved. Static (Babel over `ClimbMatch.jsx`,
@@ -1806,3 +1810,19 @@ also now skips a `create function` inside a `--` comment and refuses a body whos
 summary row whose totals repeat `leaderboard()`'s counting per board and key. This guard still checks the per-LOG scoring
 rules in both functions; the summary's per-board aggregation (route best, distinct days, summits, the Onsight-on-All split)
 is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and live by `probe-ranks-live-0568.mjs`.
+
+## Every profile skill opens a whole card (2026-12-26, `check:skill-guides`)
+
+- **Why.** The owner asked for the skills to be researched, audited and given more information, with the
+  information right. The audit found 19 of 49 live skills with no card, two pairs sharing one card, five dead or off-topic
+  links, eight wrong claims and ten with no source. The guard holds the SHAPE that audit left: every `SKILLS` key
+  resolves through `skillGuide()` (the old `rappel` key opens the Rappelling card), each card has what / when / 3-5
+  points / keeping it current / with a new partner / 2-3 links named "Publisher: Title" / a `COURSES` kind, and no
+  card text has a dash, an emoji or a word calling a climber competent, certified or verified.
+- **What it cannot see.** Whether a sentence is true, or still true. That was settled by reading each source and a
+  second one. A changed or new claim needs that reading again; a green run says nothing about it.
+- **`--live` is hand-run.** It fetches all 139 links. americanalpineclub.org, cdc.gov, animatedknots.com,
+  avalanche.org and mountaineers.org answer a script with 403 and a browser with the page, so a 403 is printed, not
+  failed. Petzl and Climbing.com short addresses redirect to long ones; that is not a finding.
+- **Trap met.** `SKILLS` is read out of `ClimbMatchCore.jsx` by text (the file is JSX and cannot be imported by
+  node); the guard dies if it reads fewer than 40 keys, so a reformatted table cannot pass as "no skills".

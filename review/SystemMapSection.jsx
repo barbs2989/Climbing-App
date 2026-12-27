@@ -75,12 +75,30 @@ const AGENT = { screens: "Screens agent", database: "Database agent", jobs: "Job
 function Dot({ col }) { return <span aria-hidden="true" style={{ flexShrink: 0, width: 8, height: 8, borderRadius: 4, background: col, display: "inline-block" }} />; }
 
 // ── one problem ──────────────────────────────────────────────────────────────────────────────────────────────
+// WHO HAS AN OPEN PROBLEM NOW, AND WHAT HAPPENS NEXT: the handoff, in one line, so the owner never has to guess
+// whether a problem is being worked on, waiting its turn, or waiting for them.
+function nextOf(inc) {
+  const who = AGENT[inc.agent] || "team", back = !!inc.fix_url && (inc.steps || []).some((x) => x && x.step === "sent_back");
+  switch (inc.state) {
+    case "noticed": return back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day.";
+    case "assigned": case "cause_found": return "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
+    case "fix_written": return "Nothing for you to do. The fix is written. Next: the Reviewer reads it.";
+    case "in_review": return "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
+    case "approved": return "Approved. The team carries on from here on its next run.";
+    case "checks": return "Nothing for you to do. Reviewed. Next: the manager merges it once every check is green, then waits for the deploy.";
+    case "live": return "Nothing for you to do. The fix is live. Next: what failed is tested again to confirm it.";
+    default: return "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.";
+  }
+}
 function Incident({ inc, health, onPick }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const open = !inc.resolved_at, waiting = inc.state === "waiting_owner";
   const tone = !open ? (inc.state === "fixed" ? [C.green, C.greenBg, "Fixed by the team"] : [C.textSub, C.surface, "Closed"])
     : waiting ? [C.amber, C.amberBg, "Waiting for you"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
+  // The Reviewer blocked the fix and the manager sent it back: the verdict is cleared for the next reading, but what
+  // the Reviewer said stays on the row until a corrected fix is recorded, and the owner should be able to read it.
+  const sentBack = open && !inc.review_verdict && !!inc.review_note && !!inc.fix_url && ["noticed", "assigned", "cause_found"].includes(inc.state);
   const hitIds = open && health ? Object.keys(reach(inc.part, health.graph.users)).filter((id) => health.status[id] && health.status[id].state === "hit") : [];
   const screens = names(hitIds.filter((id) => health.graph.byId[id].col === "screen")), between = names(hitIds.filter((id) => health.graph.byId[id].col !== "screen"));
   const notBack = ((inc.steps || []).filter((x) => x && x.step === "take_back_failed").pop() || {}).note || "";
@@ -102,10 +120,10 @@ function Incident({ inc, health, onPick }) {
         <div style={{ fontSize: 12.5, fontWeight: 700, color: k[0] }}>{s.label}</div>
         <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{s.state === "done" ? clock(s.at) : s.state === "now" ? "Now" : s.state === "wait" ? "Waiting" : "Next"}</div>
       </div>); })}</div>
-    {inc.review_verdict ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
+    {inc.review_verdict || sentBack ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : sentBack ? "sent the fix back to be corrected" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
     <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
       <span style={{ flex: "1 1 320px", fontSize: 12.5, lineHeight: 1.5, color: C.textSub, overflowWrap: "anywhere" }}>
-        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? (inc.state === "noticed" ? "Nothing for you to do. An agent starts on this when its turn comes: one problem at a time per area, and at most 4 fixes a day." : "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.") : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
+        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? nextOf(inc) : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
       </span>
       {inc.fix_url ? <a className="rd-btn" href={safeHref(inc.fix_url)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Read the fix</a> : null}
       {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : "Approve and apply"}</button> : null}
@@ -184,7 +202,11 @@ export default function SystemMapSection() {
   const [tick, setTick] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setTick(Date.now()), 30000); return () => clearInterval(t); }, []);
   const d = q.error ? null : q.data || null;
-  const health = useMemo(() => (d ? healthOf(MAP, d, Math.max(d.at, tick)) : null), [d, tick]);
+  // While this page is refreshing (its last read is under three minutes old), the manager's silence is measured
+  // against the clock now. A tab left in the background stops refreshing, and then the clock would run on against
+  // an old reading and call a manager that is running "2 h quiet": there it is measured at the last read instead,
+  // and the page reads again the moment it is looked at.
+  const health = useMemo(() => (d ? healthOf(MAP, d, tick - d.at < 180000 ? Math.max(d.at, tick) : d.at) : null), [d, tick]);
   const errs = useMemo(() => (d ? errorsByPart(MAP, d.errors) : {}), [d]);
   const tested = !!health && health.stale !== "never";
   const stateOf = (id) => (tested ? health.status[id].state : "untested");

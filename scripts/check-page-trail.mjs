@@ -17,7 +17,7 @@
 
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { stepTrail } from "../lib/pageTrail.js";
+import { stepTrail, canReopenPage } from "../lib/pageTrail.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (f) => fs.readFileSync(ROOT + f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -62,8 +62,18 @@ eq("a refused page is skipped for the one before it", (() => { let blocked = fal
 eq("a page whose copy is out of date is not reopened", app().rev("report", "a").set({ report: 1 }).set({ report: null, log: 1 }).rev("report", "b").set({ log: null }).open, "nothing");
 eq("the same page is still reopened when nothing changed", app().rev("report", "a").set({ report: 1 }).set({ report: null, log: 1 }).set({ log: null }).open, "report:1");
 
+// The REAL reopen rule, with the page already closed (value null), as App has it when the question is asked. The stub
+// above keeps a closed page's rev; App cannot, and a rev read off the open page never matched (2026-12-26: a trip
+// report was not reopened after the profile opened from it was closed).
+{ const logsNow = ["log"], report = { _idx: 0 }, other = { id: "r9" };
+  const pages = (logs) => ({ report: { value: null, rev: (v) => (v._idx != null ? logs : null) } });
+  eq("a closed page is reopened by the real rule (your own report)", String(canReopenPage(pages(logsNow), { name: "report", value: report, rev: logsNow })), "true");
+  eq("a closed page is reopened by the real rule (someone else's report)", String(canReopenPage(pages(logsNow), { name: "report", value: other, rev: null })), "true");
+  eq("...and not once its copy is out of date", String(canReopenPage(pages(["log", "edited"]), { name: "report", value: report, rev: logsNow })), "false"); }
+
 const A = read("ClimbMatch.jsx");
 const need = (src, re, why) => { if (!re.test(src)) fail.push(why); };
+need(A, /report:\{value:report,set:setReport,rev:function\(v\)/, "the trip report's rev is no longer worked out from the stored report, so a closed report is never reopened");
 need(A, /pageTrail=usePageTrail\(\{where:\[/, "ClimbMatch.jsx no longer calls usePageTrail");
 for (const n of ["group", "event", "calendar", "friends", "pastCrews", "sharedList", "contributions", "manageAreas", "myAreas", "conditions", "about", "vouchesGiven", "notifications", "profile", "resume", "mutual", "report"])
   need(A, new RegExp(`[{,]${n}:\\{value:`), `usePageTrail no longer knows the "${n}" popup, so closing what it opens lands on the tab underneath`);

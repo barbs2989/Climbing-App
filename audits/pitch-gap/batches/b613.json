@@ -1,0 +1,256 @@
+{
+  "bc_joint_wall_above_all_slander": {
+    "area": "bc_joint_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin as for Splendour, then break left along the bolt line to a small pillar and belay at the far end of the ledge. Bring some nuts for the lower section."
+      },
+      {
+        "pitch": "2",
+        "notes": "Carry on up an odd but well protected face, mostly on bolts, and belay at the handline. The anchor is shared with Whitewater Rodeo."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119443160"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119443160": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_joint_wall_above_all_slander.txt"
+      },
+      "changed": "Two-pitch table; descent fields already filled.",
+      "pitch_count_found": 2,
+      "unsure": "Pitch 1 starts on a neighbouring route and its belay is read from the mention of the far end of the ledge."
+    }
+  },
+  "bc_left_central_main_wall_nasty_habits_223": {
+    "area": "bc_left_central_main_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the bolted slab to the left of the third pitch of Brown Sugar, up to a belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue from the belay to the top on easy fifth class that is run out.",
+        "grade": "5th class"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117920989"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117920989": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_nasty_habits_223.txt"
+      },
+      "changed": "Two-pitch table; no descent in the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "bc_left_central_main_wall_stiletto_227": {
+    "area": "bc_left_central_main_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "From the belay tree at the foot of the fourth pitch of Sisyphus, head rightward onto the slab, where there is an old bolt. Above it are a steep little wall, a corner facing left and an overhang. Belay by a juniper, reached by stepping right from the top of a flake."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow cracks up a steep wall to an overlap, then finish up the last slab."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117949050"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117949050": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_stiletto_227.txt"
+      },
+      "changed": "Two-pitch table; no descent in the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "bc_raptor_wall_captain_crunch": {
+    "area": "bc_raptor_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb an easy but dirty corner topped by a small roof, with a high first bolt on its left side. At the roof, exit up and right, traverse the next overhanging band, then cut back left to a ledge with rappel rings.",
+        "grade": "5.10d"
+      },
+      {
+        "pitch": "2",
+        "notes": "Go straight up the headwall on small finger edges. The crux comes fairly low, where a fall could hit the ledge; after a couple of bolts of thin moves it eases and big holds lead to the large roof. Traverse hard right to the anchors; continuing out the roof is Raptor Roof, 5.13a.",
+        "crux": true
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119530181"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119530181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_raptor_wall_captain_crunch.txt"
+      },
+      "changed": "Two-pitch table and descent_text; no rappels line because the text does not say whether you lower or rappel. Review: dropped the cleaning remark from descent_text; it is not part of the way down.",
+      "pitch_count_found": 2
+    }
+  },
+  "bc_shangri_low_dusk_wall_bat_ladder": {
+    "area": "bc_shangri_low_dusk_wall",
+    "set": {
+      "descent_text": "Walking off is an option, and the way down is the approach trail for Shangri-La, also called Tip of the Sword."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117069535"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117069535": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_low_dusk_wall_bat_ladder.txt"
+      },
+      "changed": "descent_text with the walk-off only; no pitch table as the belay between the two pitches is not identified; rappel option names other routes with no rope length.",
+      "unsure": "The walk-off is offered as an alternative to rappelling neighbouring routes."
+    }
+  },
+  "bc_snootli_amphitheatre_cat_burglar": {
+    "area": "bc_snootli_amphitheatre",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A few easy, sometimes wet metres lead past a bolt and some gear to another bolt at the low crux, where a hard layback gains a hanging slab. Traverse right along a thin, well protected crack at the top of the slab into the double-crack column, and work up it past wedged loose blocks and a bolt below a roof feature to a belay atop a detached pillar. Rated 5.11+ or 5.12-."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow the double cracks by jamming, laybacking and chimneying, with a powerful crux midway. Pass a small roof to easier ground, then pull over the final flake at a second hard section; save a yellow TCU and some strength for it.",
+        "grade": "5.12-"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/203877382"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203877382": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_snootli_amphitheatre_cat_burglar.txt"
+      },
+      "changed": "Two-pitch table and the two-rope rappels sentence.",
+      "pitch_count_found": 2,
+      "unsure": "The text calls for double ropes on a rappel of about 65 m yet also says a 70 m rope does it in one, and grades pitch 1 both 5.12- and 5.11+.",
+      "other_findings": "Pitch 1 grade is given as 12- in the summary line and 11+ at the belay."
+    }
+  },
+  "bc_sunset_slab_oversite": {
+    "area": "bc_sunset_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin by scrambling leftward over a small step and a corner, which puts you on a ledge below a face shaped like a V. A committing move to reach the third clip gets you established on the face, then climb straight up, solving a couple of tricky sections, to the first anchor.",
+        "grade": "5.8+",
+        "bolts": 8,
+        "anchor": "rappel ring anchor"
+      },
+      {
+        "pitch": "2",
+        "notes": "Easier ground, fourth class to low fifth, leads to the top.",
+        "bolts": 3,
+        "anchor": "rappel ring anchor"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123145176"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123145176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_sunset_slab_oversite.txt"
+      },
+      "changed": "Two-pitch table; no descent in the text. Review: removed pitch 2 length; the text gives 12 m and 30 ft, which disagree.",
+      "pitch_count_found": 2
+    }
+  },
+  "bc_the_corners_carnivore": {
+    "area": "bc_the_corners",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on the face right of The Big Corner and follow bolts to a belay station."
+      },
+      {
+        "pitch": "2",
+        "notes": "Climb the edge of the large flake, then cross The Big Corner onto the facing wall. The line wanders somewhat."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123395203"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123395203": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_corners_carnivore.txt"
+      },
+      "changed": "Two-pitch table; no descent in the text. Review: the abbreviation in the text is read as The Big Corner, named earlier in it.",
+      "pitch_count_found": 2
+    }
+  },
+  "bc_the_valhalla_wall_vpo": {
+    "area": "bc_the_valhalla_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A short bolted section leads to an intermediate anchor on Baker St ledge. It can be linked with the next pitch using a 70 m rope.",
+        "grade": "5.10a",
+        "bolts": 3
+      },
+      {
+        "pitch": "2",
+        "notes": "Head up the steep face to the top on big pulling holds mixed with some crimps.",
+        "bolts": 7,
+        "anchor": "rap rings"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120453123"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120453123": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_valhalla_wall_vpo.txt"
+      },
+      "changed": "Two-pitch table; no descent in the text. Can be run as one pitch with a 70 m rope.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "bc_kootenay_crag_just_do_it": "no per-pitch text",
+    "bc_little_oliver_creek_ice_popsicle_pete_s_pillar": "no per-pitch text; no rope reach for the descent",
+    "bc_main_wall_5_powerline_revised": "two pitches implied but the first belay is not located; no descent given",
+    "bc_mount_land_northwest_face": "no per-pitch text; snow slope plus a conditional rock pitch, no descent",
+    "bc_original_wall_asbestosis": "no per-pitch text",
+    "bc_progression_obsession_hooks_crooks_horizontal_cracks": "intermediate belay not located; descent only points at another route",
+    "bc_raven_s_wall_kal_crack": "approach pitch not described; no descent",
+    "bc_seal_cove_barknuckles": "pitch 1 is only the traverse of another route; rappel has no rope length",
+    "bc_sunset_slab_a_dream_of_wild_onions": "no per-pitch text; 60 m rope only reaches a ledge with care and 70 m is at the limit, so no descent line",
+    "bc_the_big_scoop_wall_tiramisu": "no per-pitch text (only two lengths given)",
+    "bc_the_prow_west_squamish_delight": "no per-pitch text",
+    "bc_the_ramparts_holy_guacamole": "no per-pitch text",
+    "bc_the_ramparts_ironclad": "no per-pitch text",
+    "bc_victor_lake_and_clanwilliam_lake_clanwilliam_falls": "no per-pitch text; no descent given",
+    "bc_ravens_crag_heat_wave": "no per-pitch text; 30 m rappel with no rope length named for the descent (70 m appears only as a linking note)",
+    "bc_the_chief_ice_u_wall_drool": "no per-pitch text; walk-off is only a second choice behind a hedged rappel with no rope length"
+  }
+}

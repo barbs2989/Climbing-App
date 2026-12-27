@@ -240,7 +240,7 @@ if (findings.length) {
 console.log("\n6. THE STATE DOWNLOAD still says it works with no signal:");
 const REAL = [
   ["the Manage areas promise", /on this device so it keeps working with no signal/],
-  ["the state-download toast", /showToast\("Saved for offline — "\+r\.routeCount/],
+  ["the state-download toast", /showToast\("Saved for offline — "\s*\+\s*r\.routeCount/],
 ];
 for (const [name, re] of REAL) {
   if (re.test(cm)) ok(name + " is intact");

@@ -105,6 +105,11 @@ export const TOP_PROBES = {
 // the payload, and it is FAIL-CLOSED: a dialog state that is neither listed here nor exempt
 // in NEEDS_EXTRA_STATE fails the run (assertKnownOverlays), so a modal added tomorrow cannot
 // quietly go unwalked. That is the property the name-shape discovery lost.
+// THE CLIMBER POP-UPS OPEN ABOUT A FRIEND (2026-12-26, owner: "Do any other buttons don't work?"). There is no made-up
+// climber to offer since the examples were removed, so these five were `null` and no walk ever opened a profile, the
+// connect sheet, the vouch form, mutual friends or Report a climber. They now take the signed-in account's first
+// friend: empty in the demo (still skipped, with the reason), a real climber in check:signed-in, which then reads the
+// pop-up and presses its way out.
 export const OVERLAY_PAYLOADS = {
   // ---- reachable only by building the screen they live inside ----
   //
@@ -181,15 +186,15 @@ export const OVERLAY_PAYLOADS = {
 
   // A climber object. There is no made-up climber to open these with (the sample people left the app
   // 2026-11-26, their code 2026-12-24), so a walk records them as having no payload.
-  connectModal: { expr: "null", needsData: "a real climber" },
-  giveVouchWith: { expr: "null", needsData: "a real climber" },
-  mutualModal: { expr: "null", needsData: "a real climber" },
-  profileModal: { expr: "null", needsData: "a real climber" },
+  connectModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  giveVouchWith: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  mutualModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  profileModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
   // The `?list=<uuid>` link viewer (0199). Its one setter passes the uuid read from the address bar.
   // No list has the nil uuid, so the walk sees the "private, or deleted" state — still the dialog,
   // its heading and its ✕, which is what the walks assert on.
   sharedListId: { expr: "'00000000-0000-0000-0000-000000000000'" },
-  reportUser: { expr: "null", needsData: "a real climber" },
+  reportUser: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
   // Resume is also opened on yourself (`setResumeFor(ME)`), and that is the branch that
   // matters — `logs={resumeFor.id===0?logs:[]}` and the seed-history gate both key on it.
   resumeFor: { expr: "ME" },

@@ -48,7 +48,7 @@ export default function FindViewSwitch({ view, onView, crewCount, climberCount =
         const on = view === h, n = h === "crews" ? crewCount : climberCount, more = h === "climbers" && climberMore ? "+" : "";
         return <button key={h} type="button" onClick={() => go(h)} aria-pressed={on} aria-label={n != null ? label + ", " + n + (more ? " or more" : "") : undefined} style={{ minHeight: 52, minWidth: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 12px", background: on ? "transparent" : "none", border: "none", boxShadow: on ? "inset 0 0 0 1.5px " + C.brand + ", inset 0 -4px 0 " + C.brand : "none", borderRadius: h === "crews" ? "11px 0 0 11px" : "0 11px 11px 0", color: on ? C.text : C.textSub, fontSize: 14, fontWeight: on ? 800 : 500, fontFamily: "inherit", cursor: "pointer", textAlign: "left" }}>
           <span style={{ display: "inline-flex", flexShrink: 0, opacity: on ? 1 : 0.6 }}>{h === "crews" ? <ActionIcon name="crews" size={18} color={C.brand} /> : <MatchBraid you={C.brand} them={C.text} rows={BRAID} width={26} height={12} />}</span>
-          <span style={{ flex: 1, minWidth: 0 }}>{label}</span>
+          <span style={{ flex: 1, minWidth: 0 }}>{label}</span>{" "}
           {n != null ? <span style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 600, flexShrink: 0 }}>{n + more}</span> : null}
         </button>;
       })}</div>

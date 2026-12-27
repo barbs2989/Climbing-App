@@ -10,7 +10,7 @@ client store for UI state (no Zustand; one app-wide React Context, for auth only
 | Home | What lives there | Who reads it | How a component gets it |
 |---|---|---|---|
 | **1. The react-query cache** (`QueryClientProvider` in `main.jsx`) | Everything the database holds: profile, crews, messages, logs, connections, groups, vouches, routes, areas, contributions, comments, trip reports, verification, trust counts | 112 `useQuery` call sites across `ClimbMatch.jsx`, `RouteDetail.jsx`, `ClimbMatchCore.jsx` and `lib/` | Calls the hook from `lib/db.js` **where it needs the data** — no props. A write calls `invalidateQueries` (11 sites) and every reader refreshes |
-| **2. `App`'s `useState`** (`ClimbMatch.jsx`, `export default function App`) | 248 hooks of session/UI state: which tab, which route, which modal is open, form drafts, optimistic local copies, settings | Mostly the screen branch that renders inside `App` itself | Inline JSX inside `App` closes over it directly; extracted components receive it as props |
+| **2. `App`'s `useState`** (`ClimbMatch.jsx`, `export default function App`) | about 300 hooks (248 when first measured) of session/UI state: which tab, which route, which modal is open, form drafts, optimistic local copies, settings | Mostly the screen branch that renders inside `App` itself | Inline JSX inside `App` closes over it directly; extracted components receive it as props |
 | **1b. `AuthContext`** (`AuthProvider` in `main.jsx`, `src/AuthContext.tsx`) | Who is signed in: the Supabase `session` (undefined until read, null signed out), `user`, `loading`, `login`/`logout` | `App`, the route page's topo and photo panels, the three guide screens | `useSession()` or `useAuth()`. ONE `onAuthStateChange` subscription for the whole app (each caller used to open its own) |
 | **3. Module globals in `ClimbMatchCore.jsx`** | `ME`, `UNITS`, `DLOCALE`, `RESPONSE_RATES`, `DB_UID`, toast/celebration timers | Any helper or component, without props | Read the import. `App` writes them through the `__set_*` shims (ESM bindings are read-only) |
 
@@ -30,19 +30,56 @@ group it belongs to, as a `useState` in `App`, per CLAUDE.md's "add a `useState`
 
 - **Navigation** — `tab`, `selRoute`, `routeFrom`, `routeStack`, `routeSubTab`, `pendingSubTab`, `routeView`, `selArea`, `dbAreaCtx`, `dbAreaJump`, `stateJumpReq`, `crewView`, `logbookTab`, `partnersMode`, `msgBack`, `chatFromInbox`
 - **Route browsing** — `filters`, `search`, `discSel`, `cragSort`, `cragFilter`, `areaTreeOpen`, `bookmarks`, `rankDisc`, `rankBoard`
-- **Route-page local copies of contributions** — `localComments`, `hzVotes`, `diffRatings`, `myStars`, `routeRev`, `contribs`, `routeEdits`, `startLocEdits`, `waypointEdits`, `topoAnnotations`, `sunReports`, `condReports`, `cmLikes`, `cmReacts`
+- **Route-page local copies of contributions** — `localComments`, `routeRev`, `contribs`, `routeEdits`, `startLocEdits`, `waypointEdits`, `topoAnnotations`, `sunReports`, `condReports`, `cmLikes`, `cmReacts`
 - **The climber** — `profile`, `editDraft`, `myAvail`, `mySpeedFtHr`, `verified`, `profileLoaded`, `profileReadFailed`, `profilePhotos`, `profilePhotoAlts`, `onboarded`, `authed`
 - **The climber's climbs** — `logs`, `myItineraries`, `userLists`, `objDates`, `catches`, `givenVouches`, `kudosGiven`, `relLedger`
 - **Social** — `connections`, `blocked`, `friendReqIn`, `friendReqOut`, `notifs`, `notifSeen`, `dismissedNotifs`
 - **Crews and messages** — `crews`, `openCrewId`, `crewMsgs`, `crewUnread`, `dmUnread`, `msgs`, `chatWith`, `chatCrew`, `crewJoinReqs`, `crewTyping`, `safetyCrew`, `floatFocus`, `msgPaging`, `crewMsgMore`, `dmMore`
 - **Groups and events** — `joinedGroups`, `createdGroups`, `openGroupId`, `groupPosts`, `groupMembers`, `groupMods`, `events`, `openEvent`, and their `group*` / `event*` drafts
 - **Settings and privacy** — `units`, `dateFmt`, `notifPrefs`, `profileVis`, `showOnRanks`, `showRealName`, `showOnline`, `locPrecise`, `mutualsVisible`, `visibleWhileBrowsing`, `msgFrom`, `crewInviteFrom`, `resumePublic`
-- **Offline packs** — `offline`, `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `dlBusy`, `dlTimes`, `packBusy`, `packProg`
+- **Offline states** — moved out of `App` on 2026-12-26: `lib/useOfflineStates.js` owns `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes` and their handlers (see "State that has left `App`" below)
 - **Overlays** (≈80 booleans and targets) — every `…Open`, `…Modal`, `…For`, `…Target`, `…Busy` flag: `menuOpen`, `settingsOpen`, `logModal`, `contribOpen`, `addRouteOpen`, `reportUser`, `appealTarget`, …
 - **Feedback** — `toast`, `celebrate`
 
 Most of these are read by exactly one screen. That is why they live in `App` and not in a store:
 a store would give each of them a second address without giving any of them a second reader.
+
+## State that has left `App` for a hook of its own
+
+`App` is one function of about 300 pieces of state and 270 handlers. A piece of it can move out when it is a
+**closed cluster**: state, the effects that keep it in step and the handlers that change it, which between them
+read almost nothing else of `App`'s. Such a cluster becomes one file, `lib/use<Thing>.js`, with one
+`export default function use<Thing>(o)`, called once in `App`, which hands it the few values it needs and takes
+back the values and handlers the screens use. No screen changes.
+
+| Hook | Owns | Handed | Returns |
+|---|---|---|---|
+| `lib/useOfflineStates.js` (2026-12-26) | the states on this device and the states pinned to the account, the one queue every write to the offline store goes through, the once-a-session refresh, the download of a state pinned on another device, the one-time seed | `uid`, `dbStateByName`, `regionWords`, `showToast`, `save` | `downloadedStates`, `pinnedStates`, `pinsFor`, `myPins`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes`, `downloadState`, `updateState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
+| `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
+
+**Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
+--shared showToast,save,uid` prints the cluster around those names: what it would be handed, what the rest of `App`
+reads from it, and its *border*, the handlers that read the cluster **and** other state. A border of a handful is a
+clean slice. Measured 2026-12-26: push permission (6), the policy prompt (6), comments
+(9) and itineraries (3) are clean (ratings and hazard votes were, and moved the same day); friends (43), groups (37) and crews (69) are not, because their handlers each
+reach into three or four other domains. Those need their borders cut down first (a handler that touches crews, chat
+and notifications is three handlers), which is a decision per handler, not a mechanical move.
+
+**The rules a move follows** (each was learned on the first one):
+
+- **Call the hook above the first line that reads its result while `App` renders**, and below everything it is
+  handed. A dependency list (`[uid, setAccountPins]`) is read at render time, so an effect far above the call
+  counts. The tool prints that line. `showToast` and `save` were moved up to line 262 for this: every hook is
+  handed them.
+- **A function the hook returns for an effect to call is wrapped in `useCallback`**, or lint (rightly) wants it in
+  the effect's dependency list and the effect then runs on every render.
+- **Register the file in `MOVED["ClimbMatch.jsx"]`** (`scripts/lib/guard-sources.mjs`): one `export default
+  function`, every import on one line. The guards then still read it as `App`'s text.
+- **Compare every text-reading guard before and after**, not only pass or fail: a guard that reads `ClimbMatch.jsx`
+  raw keeps passing while it reads none of the moved code. Two did on the first move (`check:save-helper` counted
+  two fewer hand-written failure messages; `check:offline-claims` matched a toast by its exact spacing).
+- **The hook file is written to be read**: one statement per line, a comment saying why, not the dense one-line
+  style of the three app files. The strings a climber sees stay byte for byte the same.
 
 ## Prop drilling: measured, and where it is
 
@@ -89,6 +126,33 @@ A new value for those panels goes into `ClimberCtx`; a new comment action goes i
 
 `usePasswordRecovery()` (`lib/auth.js`) keeps a listener of its own on purpose: it waits for the
 `PASSWORD_RECOVERY` event, which can fire before React mounts, and latches it at import time.
+
+## What a phone downloads first, and what waits for a tap
+
+The **main chunk** is the one file every climber downloads and parses before the first screen draws:
+`App` itself, `ClimbMatchCore.jsx`, the data layer and Home. Everything else is a chunk of its own,
+declared in ONE place, `lib/lazyScreens.js`:
+
+| What | How it loads |
+|---|---|
+| The route page, Find, Ranks, crew cards, the add and log forms, legal pages, the fire map | `lazy()` with a skeleton or scrim at the render site; downloaded on first open |
+| The tabs that are not Home (Logbook, Profile, Groups, Crews lists), Resume, Settings › Privacy | `suspended()`: its own empty `Suspense`; downloaded while the browser is idle after first paint |
+| 33 pop-ups and sheets that open only on a tap (the other Settings sheets, an open group's tabs, the log, vouch, report and invite sheets, another climber's profile) | `suspended()`; downloaded four at a time after the tabs, skipped when the browser asks to save data |
+
+Measured 2026-12-26: moving those 33 out took the main chunk from 1,822 KB to 1,468 KB (560 to 467 KB
+compressed). It had grown from 1,555 KB in six weeks because a new sheet was added to `App` with a
+plain `import`, which puts it in the main chunk whether or not a first screen draws it.
+
+- **A pop-up, sheet or screen `App` opens on a tap goes in `lib/lazyScreens.js`**, not in a plain
+  import at the top of `ClimbMatch.jsx`. Leave it eager only if `App` hands it a ref it uses in the
+  same pass that opens it (the two chat screens: the scroll to the newest message), or reads a
+  constant from its file.
+- **The build fails when the main chunk passes its budget** (`scripts/lib/vite-entry-budget.mjs`,
+  wired in `vite.config.js`), and prints the size on every build. Raise the number only for code the
+  first screen needs.
+- **A `suspended()` screen draws in the same pass as the tap once its chunk has arrived.** The
+  loader remembers the component, so there is no empty `Suspense` frame on first open; which path
+  a mount takes is fixed for that mount, so a screen is never remounted mid-use.
 
 ## Why there is no global client store
 

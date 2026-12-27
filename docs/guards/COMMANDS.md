@@ -29,6 +29,7 @@ npm run check:portable-scripts # no script uses a spelling that breaks on WINDOW
 npm run check:types # every TypeScript file under src/ type-checks, strict — Vite strips types and checks nothing (in build)
 npm run type-check # the same as check:types, under the name the owner asked for
 npm run lint # ESLint, every rule an error: unused variables, `any`, rules-of-hooks + hook dependency arrays; ZERO findings, no baseline file, every disable names its rule and a reason (in build)
+npm run measure:app-seams -- --where showToast # where one of App's names is declared and read (line:column, render time or later); --seed pushBusy,pushAsk --shared showToast,save,uid measures how cleanly that state could leave App for a hook (ARCHITECTURE.md)
 npm run measure:guard-reach -- --out before.json # ...then --out after.json --compare before.json: did moving code make a guard go BLIND? (hand-run around every extraction)
 
 # ── Static code guards — notes: docs/guards/static-code.md ──
@@ -150,6 +151,7 @@ npm run check:notifications-steady # the notification list does not come and go 
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
+npm run check:skill-guides # every profile skill opens a card, and each card is whole: what, when, 3-5 points, keeping it current, with a new partner, 2-3 links, a course kind (in build; `-- --live` also fetches every link)
 
 # ── The route page — notes: docs/guards/route-page.md ──
 npm run check:bare # renders a route with NO enrichment — the shape 99.5% of them have

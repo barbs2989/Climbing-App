@@ -117,6 +117,12 @@ extraction.** No guard reads this file; keeping it true is on the author.
 | PR4 | `DiscBadges` | `ClimbMatchCore.jsx` | consumers `lib/Calendar.jsx`, `lib/GiveVouch.jsx`; imports `DiscBadge` from its own folder; core does NOT use it, so no cycle this time |
 | PR3 | `DiscBadge` | `ClimbMatchCore.jsx` | consumers `ClimbMatch.jsx`, `lib/PartnerSearch.jsx` AND core itself (`DiscBadges`), so core imports it back; `DiscIcon` got its JSDoc seam; `readParentSource()` now drops a parent's own import of a moved file before stitching |
 
+## State out of `App` (hooks, since 2026-12-26)
+
+A different move from the component extraction above, with its own rules: `ARCHITECTURE.md`, "State that has left
+`App` for a hook of its own". Done: `lib/useOfflineStates.js` (the states kept offline), `lib/useRouteRatings.js` (the open climb's stars, difficulty breakdown and hazard votes). Pick the next with
+`npm run measure:app-seams`; the order is in `docs/codebase/cleanup-priorities.md`, item 18.
+
 ## Next
 
 Start with the small presentational components in `ClimbMatchCore.jsx` band 2 (badges, pills, icons):

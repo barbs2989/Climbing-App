@@ -48,5 +48,20 @@
     "why": "A first attempt failed or the Reviewer blocked it: the next one gets the most capable model."
   },
   "minFreeMemPct": 25,
-  "loadPerCoreMax": 25
+  "loadPerCoreMax": 30,
+  "checkAgents": {
+    "render-guards.yml": "screens",
+    "zero-state.yml": "screens",
+    "area-count-drift.yml": "database",
+    "rappel-length-drift.yml": "database",
+    "trailhead-direction-shape.yml": "database",
+    "state-snapshots.yml": "database"
+  },
+  "hunter": {
+    "enabled": true,
+    "hour": 1,
+    "model": "opus",
+    "effort": "high",
+    "maxFindings": 3
+  }
 }

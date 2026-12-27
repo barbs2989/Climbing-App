@@ -47,6 +47,7 @@ import net from "node:net";
 import fs from "node:fs";
 import { chromium } from "playwright-core";
 import { assertQuietBox } from "./lib/quiet-box.mjs";
+import { pressDismiss } from "./lib/press-dismiss.mjs";
 import { overlayStates, NEEDS_EXTRA_STATE, EXTRA_STATE_OPENERS, TOP_PROBES, assertKnownOverlays, buildRouteDetailOpener, routeDetailSource } from "./lib/overlay-scaffold.mjs";
 
 // Popups that open somewhere other than their top ON PURPOSE, by overlay name, each with its reason.
@@ -209,44 +210,10 @@ const scan = () => page.evaluate(async () => {
 // pointer at its centre, and the popup must answer: its layer is gone, another layer opened over it (a "Discard?"
 // sheet), or what it shows changed (a ← Back inside a stepped flow). A press that changes nothing is a dead control.
 // It is read twice (0.7 s, then 2.5 s more) because a close that waits on a save or an animation is slow, not dead.
-const pressDismiss = async () => {
-  const at = await page.evaluate(() => {
-    const isOverlayRoot = (el) => { const cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false; const r = el.getBoundingClientRect(); return r.width >= innerWidth * 0.5 && r.height >= innerHeight * 0.25; };
-    const isDismiss = (b) => { const a = (b.getAttribute("aria-label") || "").trim(), t = (b.textContent || "").trim(); if (/^(remove|delete|dismiss|clear)\b/i.test(a)) return false; return /^(close|back)\b/i.test(a) || t === "✕" || /^← ?Back\b/.test(t); };
-    const visible = (b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== "hidden"; };
-    const roots = [...document.querySelectorAll("div")].filter(isOverlayRoot);
-    const root = roots[roots.length - 1];
-    if (!root) return null;
-    const ctl = [...root.querySelectorAll("button")].filter(isDismiss).filter(visible)[0];
-    if (!ctl || ctl.disabled) return null;
-    ctl.scrollIntoView({ block: "nearest" });
-    const r = ctl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const hit = document.elementFromPoint(x, y);
-    if (!(hit && (hit === ctl || ctl.contains(hit)))) return null; // covered: the scan above already fails that
-    root.setAttribute("data-cm-walk-root", "");
-    window.__walkBefore = { layers: roots.length, text: (root.innerText || "").replace(/\d/g, ""), url: location.href };
-    return { x, y, ctl: (ctl.getAttribute("aria-label") || ctl.textContent || "").trim().slice(0, 30) };
-  });
-  if (!at) return null;
-  await page.mouse.click(at.x, at.y);
-  const read = () => page.evaluate(() => {
-    const isOverlayRoot = (el) => { const cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false; const r = el.getBoundingClientRect(); return r.width >= innerWidth * 0.5 && r.height >= innerHeight * 0.25; };
-    const root = document.querySelector("[data-cm-walk-root]"), b = window.__walkBefore;
-    if (!root || !isOverlayRoot(root)) return "closed";
-    if ([...document.querySelectorAll("div")].filter(isOverlayRoot).length > b.layers) return "asked";
-    if ((root.innerText || "").replace(/\d/g, "") !== b.text || location.href !== b.url) return "changed";
-    return "";
-  });
-  await page.waitForTimeout(700);
-  let did = await read();
-  if (!did) { await page.waitForTimeout(2500); did = await read(); }
-  await page.evaluate(() => { const r = document.querySelector("[data-cm-walk-root]"); if (r) r.removeAttribute("data-cm-walk-root"); });
-  return { ctl: at.ctl, did };
-};
 let pressed = 0;
 const pressAndJudge = async (name) => {
   const errsBefore = pageErrors.length;
-  const p = await pressDismiss();
+  const p = await pressDismiss(page);
   if (!p) return;
   pressed++;
   if (!p.did) fail(name, `pressing "${p.ctl}" did NOTHING: the popup is still open, showing the same thing, with nothing opened over it${pageErrors.length > errsBefore ? " (it threw: " + pageErrors[pageErrors.length - 1] + ")" : ""}. A way out that runs a save, a check or a hand-off first must still close when that step has nothing to do or fails.`);
@@ -285,11 +252,15 @@ for (const t of TABS) {
 // verified nothing. Injection-tested: breaking the anchor used to pass. Assert the app is
 // actually on screen before believing anything below.
 //
+//
+// Read on Home, not on whichever tab the baseline loop above ended on: that was Groups, whose empty
+// screen is under the 200-character floor since its header became figures (#4924, 2026-12-26).
 // NOTE ON WHY THE NAV IS NOT ENOUGH: index.html paints a boot placeholder that MIRRORS the
 // real nav (that is what check:boot exists to keep in sync), so `Climbs`/`Logbook` are on
 // screen before React mounts and stay there if it never does. During the injection test the
 // blank app reported `nav present: true` at 58 characters of text. The character count is
 // what actually separates the shell from the app; the nav check only rules out a 404.
+await load("?zt=today", 2200);
 const booted = await page.evaluate(() => {
   const t = document.body.innerText || "";
   return { chars: t.length, hasNav: /Climbs/.test(t) && /Logbook/.test(t) };

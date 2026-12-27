@@ -6,6 +6,10 @@
     "ClimbMatch.jsx :: \"Shared your plan with the crew\")",
     "ClimbMatch.jsx :: \"You run this group, so you can’t leave it — you can delete it from Gr",
     "ClimbMatch.jsx :: _org?\"You left — the crew is disbanded for everyone\":\"You left the cre",
-    "ClimbMatch.jsx :: to.name+\" now owns \"+ecl.name+\" — you’re a moderator\")"
+    "ClimbMatch.jsx :: to.name+\" now owns \"+ecl.name+\" — you’re a moderator\")",
+    "lib/useOfflineStates.js :: \"Saved for offline — \" + r.routeCount.toLocaleString() + \" climbs acro",
+    "lib/useOfflineStates.js :: \"Unpinned \" + id + \" — removed from this device\")",
+    "lib/useOfflineStates.js :: \"Updated \" + id + \" — \" + r.routeCount.toLocaleString() + \" climbs sav",
+    "lib/useOfflineStates.js :: \"You’re offline — your saved \" + regionWords.many + \" still open. Upda"
   ]
 }

@@ -1,0 +1,327 @@
+{
+ "on_rattle_snake_point_west_cliff_aka_climbers_left_of_stee_median": {
+  "area": "on_rattle_snake_point_west_cliff_aka_climbers_left_of_stee",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.0",
+    "anchor": "2 bolts",
+    "notes": "Follow the corner up to the ledge, where two bolts serve as the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "notes": "Step right off the ledge, pull over a small roof next to a large tree, then take the gully to the top. Bring gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113365576"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113365576": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_rattle_snake_point_west_cliff_aka_climbers_left_of_stee_median.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.0, but the text grades the second pitch 5.3."
+  }
+ },
+ "on_rattlesnake_point_east_cliff_after_you": {
+  "area": "on_rattlesnake_point_east_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin at the base of Noob Cocoon. Past the ledge, angle up and right to a cedar and belay there, without putting slings on the cedars. One or two bolts from Noob Cocoon protect the start, followed by good gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short lead to the top, finishing by either the crack through the roof or the face. Gear is good up to the top anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121455659"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121455659": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_rattlesnake_point_east_cliff_after_you.txt"
+   },
+   "changed": "Wrote both pitches; no per-pitch grades given.",
+   "pitch_count_found": 2
+  }
+ },
+ "or_main_area_windhover_ar_te": {
+  "area": "or_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 10,
+    "crux": true,
+    "notes": "The steeper, harder half of the arête: an awkward crux pull through a roof low down leads to good edges and fun moves. Ten bolts, with a bolted anchor above."
+   },
+   {
+    "pitch": "2",
+    "bolts": 8,
+    "notes": "Much easier climbing, somewhat mossy, up the rest of the arête on eight bolts to a bolted anchor. With enough quickdraws the two halves can be run together as one long pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125510433"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125510433": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_main_area_windhover_ar_te.txt"
+   },
+   "changed": "Wrote both pitches. No rappel line: no rope length for rappelling and the text suggests improving the anchor hardware.",
+   "pitch_count_found": 2,
+   "unsure": "The text treats one long pitch as possible and the middle belay as optional; crux flag rests on the roof being called the crux low on the route."
+  }
+ },
+ "or_north_sister_2_kids": {
+  "area": "or_north_sister",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the steep dagger of ice in the bowl low on the right side of the Thayer headwall. The core is water ice, often thickly coated with sun-baked alpine ice; screws are poor, and the chute above can load with wind slab and pour spindrift."
+   },
+   {
+    "pitch": "2",
+    "grade": "AI3",
+    "lengthM": 20,
+    "notes": "A ramp-like lead of easier ice gives access to the upper snowfield, where the line joins the regular Thayer headwall route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125051366"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125051366": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_north_sister_2_kids.txt"
+   },
+   "changed": "Wrote both pitches; the first has no grade of its own in the text. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_1_corners_wall_prickly_chippy": {
+  "area": "pa_1_corners_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Stem and jam up the dihedral to an arête, staying on the arête's right side, and belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue over ledges with trees and moss to the summit. The climb can also be done as one pitch, though rope drag is a nuisance."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123199119"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123199119": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_1_corners_wall_prickly_chippy.txt"
+   },
+   "changed": "Wrote both leads. Review: reworded a hedged preference for splitting.",
+   "pitch_count_found": 2,
+   "unsure": "The text allows running the two leads together."
+  }
+ },
+ "pa_b_intimidation_wall_lemonade": {
+  "area": "pa_b_intimidation_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start where a grassy slab leads to an outside corner with a protruding piton. Step left and up, bear left to regain the corner, pass a slung dead snag, and belay. There are three pitons on the climb, and the middle one was loose enough to pull with a light tug."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up the corner to some face climbing, return to the corner and climb out left to the finish of Drifting Arrows."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125187578"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125187578": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_b_intimidation_wall_lemonade.txt"
+   },
+   "changed": "Wrote both leads.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_h_high_wall_dragons_lair": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the inside corner and its crack toward a chimney. Either squeeze through the tight chimney or stem the broad inset to its left past a birch, then layback a crack to a ledge and build a belay from the trees."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse right past loose blocks to a small overhang just left of the prow. Pass it on the left to reach the corner, or go right and then back left to the corner. Finish at bolts, or at the ones farther right above the crux of Pleasure Feeds Addiction."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124757030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124757030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_h_high_wall_dragons_lair.txt"
+   },
+   "changed": "Wrote both leads.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_i_playground_area_meterorite": {
+  "area": "pa_i_playground_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start under the pine tree, left of the black hole, beside a left-facing corner. Climb toward the pine, trend right to a small overhang, and go up the corner to a belay under the white face left of the prow."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb up and then left beneath the roof on the corner. Finish either at a tree or by pushing through the vegetation to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124811729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124811729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_i_playground_area_meterorite.txt"
+   },
+   "changed": "Wrote both leads. No descent line: no rope reach given for the tree rappel. Review: removed the rappel mention; no rope reach given.",
+   "pitch_count_found": 2
+  }
+ },
+ "qc_a_chico_valse_beginners": {
+  "area": "qc_a_chico_valse",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the small dihedral of La première valse and head right to the first belay, roughly 8 m above the ground."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "notes": "Follow the slab upward and pass the small roof on its right. Protection on the route is run out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119285818"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119285818": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_chico_valse_beginners.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length 35 m against about 8 m plus 20 m in the text."
+  }
+ },
+ "qc_a_principal_tu_m_emb_tes": {
+  "area": "qc_a_principal",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the dihedral on gear to a ledge with a pine, where an optional belay can be made."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Continue past four bolts to the end of the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119628972"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119628972": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_principal_tu_m_emb_tes.txt"
+   },
+   "changed": "Wrote both leads.",
+   "pitch_count_found": 2,
+   "unsure": "The belay at the pine is optional, and it is not certain the pine itself is the anchor or that all four bolts are above it."
+  }
+ },
+ "qc_b_secteur_multi_pitch_le_huard_br_silien": {
+  "area": "qc_b_secteur_multi_pitch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start as for La crack du plombier but bear right, skipping that route's belay, into the shallow dihedral and past two bolts to a belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Chain anchor",
+    "notes": "Climb straight up the crack, which ranges from finger size to 4 inches, to a chain anchor. Doubles in finger to hand sizes are useful on the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113293504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113293504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_b_secteur_multi_pitch_le_huard_br_silien.txt"
+   },
+   "changed": "Wrote both pitches and both descent lines; no station-by-station rappel table. Review: removed both descent lines: the middle station is not named and two 30 m rappels fall short of the stored 76 m.",
+   "pitch_count_found": 2,
+   "unsure": "Two 30 m rappels total less than the stored 76 m length."
+  }
+ },
+ "qc_07a_vent_de_fra_cheur_pintade_disco": {
+  "area": "qc_07a_vent_de_fra_cheur",
+  "set": {
+   "descent_text": "An easy exit at the top, by the big trees, leads onto the trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110373204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110373204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_07a_vent_de_fra_cheur_pintade_disco.txt"
+   },
+   "changed": "Wrote only the walk-off exit; no per-pitch text, and no rappel line since no rope length is given.",
+   "unsure": "Rappel anchors also exist at both belays; only the trail exit is given here.",
+   "other_findings": "The text says the route needs re-brushing."
+  }
+ },
+ "skip_reasons": {
+  "or_a_picnic_lunch_wall_full_highway_97": "text describes only the upper pitch",
+  "or_gold_wall_gold": "no per-pitch text; no way down stated",
+  "or_main_wall_catharsis_e": "first pitch is only named as an approach pitch",
+  "pa_cave_the_2_loose_ends": "no per-pitch text; optional rappel with no rope reach",
+  "pa_garden_of_eden_eve": "pitch 1 is another route with nothing of its own described",
+  "pa_trail_valley_milt_s_roof": "no per-pitch text",
+  "qc_10_passion_tropicale_passion_tropicale": "belay point not stated; descent fields already filled",
+  "qc_22_tr_sors_caches_socrates_cie": "no per-pitch text",
+  "qc_5_profil_grec_wall_la_cage_aux_folles": "start is via other routes and the upper part an optional extension; too thin",
+  "qc_a_principal_j_ar_te_ou_pas": "second pitch is only an optional continuation on another route",
+  "qc_b_grandioso_droit_caporal": "text says the route is climbed as one pitch",
+  "or_south_side_devil_s_kitchen_headwall_dkh_right_variation": "belay at the fork is only suggested; no stated leads",
+  "pa_d_cat_wall_sex_kitten": "writer climbed the chimney rather than the described upper finish; upper lead in doubt"
+ }
+}
