@@ -1,0 +1,45 @@
+{
+ "job": "dt-2026-12-27-fill-002-areas",
+ "table": "areas",
+ "at": "2026-12-27T01:01:57.035Z",
+ "rows": [
+  {
+   "id": "mt_the_unnamed_wall",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "approach_min": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "season_months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "elevation_ft": 7390,
+    "approach_min": 45,
+    "avy_zone": "Northern Gallatin Range"
+   }
+  },
+  {
+   "id": "mt_genesis_area",
+   "before": {
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach_min": null,
+    "avy_zone": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "elevation_ft": 7188,
+    "parking_note": "Park at the Grotto Falls / Hyalite Peak trailhead, then head back east on foot and cross the road. On holiday weekends the lot can be full by 8am.",
+    "approach_min": 15,
+    "avy_zone": "Northern Gallatin Range",
+    "parent_peak": "Sleeping Giant Mountain"
+   }
+  }
+ ]
+}

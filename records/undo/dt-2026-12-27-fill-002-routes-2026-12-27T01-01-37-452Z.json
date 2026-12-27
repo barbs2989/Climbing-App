@@ -1,0 +1,505 @@
+{
+ "job": "dt-2026-12-27-fill-002-routes",
+ "table": "routes",
+ "at": "2026-12-27T01:01:37.452Z",
+ "rows": [
+  {
+   "id": "mt_the_unnamed_wall_the_thrill_is_gone",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "crux": "The move out of the chimney onto the upper ice, which gets harder when the route is dry",
+    "rock": "andesite",
+    "detailed_rack": "The rock protects well, so bring a rock rack along with your ice gear. Include small wires and micro-cams.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Do not count on a phone here: Hyalite has little or no cell service."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_bingo_world",
+   "before": {
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "obj_haz": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "andesite",
+    "detailed_rack": "This is an ice screw lead. Carry as many as you need to feel comfortable on a free-standing pillar.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "obj_haz": [
+     "The free-standing pillar beside Bingo cave can collapse."
+    ],
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Cell coverage in Hyalite runs from weak to none, so plan as if you cannot call out from the pillar."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_northwest_passage",
+   "before": {
+    "ffa": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "ffa": "Whit Magro",
+    "rock": "andesite",
+    "detailed_rack": "Most of the draws are normally left in place. Take 1-2 quickdraws of your own to cover the bottom and the top.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Expect a poor signal or no signal at all in Hyalite, Bingo cave included."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_the_elevator_shaft",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "crux": "The short pillar at the start",
+    "rock": "andesite",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Phones work badly or not at all in Hyalite. Leave your plans with someone before you drive in."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_the_good_lookin_one",
+   "before": {
+    "rock": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "andesite",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "You may find a trace of cell service in Hyalite, or nothing."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_panama_canal",
+   "before": {
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "andesite",
+    "detailed_rack": "Two quickdraws are enough. They go on the first 2 bolts, and every bolt after that has a fixed draw.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Treat this as a no-phone climb, since Hyalite's cell service is limited where it exists."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_straits_of_gibraltar",
+   "before": {
+    "rock": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "andesite",
+    "detailed_rack": "Bring 6 quickdraws. The overhang itself is equipped with permadraws.",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Reception is scarce to absent throughout Hyalite; a phone is not a dependable way to get help."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_sharp_dressed_man",
+   "before": {
+    "prot_rating": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "prot_rating": "R",
+    "rock": "andesite",
+    "detailed_rack": "Draws for 4 bolts and a fixed pin cover the rock. Add ice screws for the finish on The Thrill is Gone.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "With cell service in Hyalite patchy at best, sort out an emergency plan before you leave town."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_magically_delicious",
+   "before": {
+    "rock": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "andesite",
+    "detailed_rack": "Pack a couple of ice screws and a small selection of rock gear for the corner.",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "There is hardly any cell service in Hyalite, and in places none."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_mousetrap",
+   "before": {
+    "crux": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "crux": "The first couple of bolts, with another hard spot about two-thirds of the way up",
+    "detailed_rack": "All you need for protection is 13 quickdraws; the line is bolted and has no ice for screws.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "county": "Gallatin",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    },
+    "comms": "Make your calls before you head into Hyalite, where service is limited or missing altogether."
+   }
+  },
+  {
+   "id": "mt_genesis_area_through_four_more",
+   "before": {
+    "face": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_zack_attack",
+   "before": {
+    "face": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "what_to_bring": null,
+    "access": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "crux": "The thin ice on the second pitch",
+    "rock": "andesite",
+    "detailed_rack": "Carry rock protection up to a #3 Camalot along with around 6 ice screws. Make some of the screws stubbies for the thin ice.",
+    "what_to_bring": [
+     "Cord or webbing to leave or build anchors with"
+    ],
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "obj_haz": [
+     "Wind slabs can load the approach gully beneath the route."
+    ],
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_whiskey_dick",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "detailed_rack": "Draws for 10 bolts, plus 3 ice screws.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_bourbon_tan",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Hangover Wall",
+    "detailed_rack": "One set of cams up to a BD #1 is enough, and the BD 0.5 goes in the opening crack. Add a few screws, and long runners to sling the chockstones.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_blackalicious",
+   "before": {
+    "face": null,
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Genesis 1 drytool cliff",
+    "crux": "Pumpy moves low on the route",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_genesis_i",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "detailed_rack": "Ice screws cover the climbing. On the right-hand lines you anchor to trees, so bring something to sling them with.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_genesis_ii",
+   "before": {
+    "face": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "rock": "volcanic conglomerate",
+    "detailed_rack": "Take ice screws. Add slings if you plan to use the bolts out right at 90 ft.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_hang_over",
+   "before": {
+    "face": null,
+    "crux": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "crux": "The last curtain, above the snow that separates the two tiers",
+    "detailed_rack": "Around 6 ice screws will do.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_ketosis",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West side of Sleeping Giant Mountain",
+    "detailed_rack": "Besides screws, bring a bugaboo piton, which protects the ledge traverse.",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  },
+  {
+   "id": "mt_genesis_area_obama",
+   "before": {
+    "face": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Genesis 1 drytooling cliff",
+    "access": {
+     "land_manager": "Custer Gallatin National Forest, Bozeman Ranger District",
+     "closures": "Hyalite road closed to motor vehicles April 1 to May 16 yearly"
+    },
+    "emergency": {
+     "sheriffDispatch": "406-582-2100",
+     "rangerStation": "Bozeman Ranger District, 406-522-2520",
+     "nearestHospital": "Bozeman Health Deaconess Regional Medical Center, 915 Highland Blvd, Bozeman, 406-414-5000"
+    }
+   }
+  }
+ ]
+}

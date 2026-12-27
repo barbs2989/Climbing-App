@@ -105,6 +105,10 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if (x.final.method === "agree-2" && shownBy < 2) behind = [{ ...x, final: { ...x.final, level: "unconfirmed", method: "single-source" } }];
     }
     if (key === "pitch_detail") value = numberPitches(value);
+    // A LINE OF NAMES CANNOT BE REWORDED. enrich:apply refuses any string that shares eight words in a row with its
+    // source, and four climbers' names are eight words: it refused a whole batch for one first-ascent line
+    // (dt-2026-12-27-fill-002). Such a line is parked for the owner here, so the rest of the batch still goes.
+    if (["fa", "ffa", "fwa"].includes(key) && typeof value === "string" && value.toLowerCase().replace(/[^a-z0-9.+'/]+/g, " ").trim().split(" ").length >= 8) { park("a line of eight or more name words is refused by the copied-text rule; it needs the owner to enter it"); continue; }
     const se = shapeErrors(f, value);
     if (se.length) { park(se[0]); continue; }
     const le = ledgerEntry(f, value, behind, now), was = (t.was || {})[key] ?? null;
