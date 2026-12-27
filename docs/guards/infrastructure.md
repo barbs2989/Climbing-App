@@ -682,6 +682,13 @@ how a live section gets deleted while the check stays green.
   it belongs to (`npm run system:map` prints the map). **Cannot see:** whether a part's `about` text is
   still a fair description, whether a line is the RIGHT kind of dependency (an import is counted, used
   or not), and anything the team does at run time: no session is started and no database is read.
+  **(3) The pages (added the same day).** Every part has `docs/system/<part id>.md`, read through
+  `lib/mini-markdown.mjs` exactly as the desk reads it. It fails on: no page; a first line that is not the
+  part's label; the eight headings missing, renamed or out of order; an empty section; under 2,500
+  characters; a table, file, function, schedule, workflow or host of the part that the page never names;
+  a backticked file path that does not exist. It CANNOT see whether a sentence is true, nor a detail the
+  page leaves out that is not a member of the part: the night reader and the same-pull-request rule cover
+  that. Measured when added: 99 pages, about 122,000 words, 0 failures.
   **Traps met building it.** The first version committed the map as a JSON file under lib/ and failed on
   drift; every pull request that added a file would have had to regenerate it, so the map is now
   computed where it is read and nothing is stored. The build's runner drops a guard's arguments, so

@@ -34,7 +34,9 @@ WHAT YOU FILE: at most three findings a night, the most serious first (what lose
 about safety, conditions or a partner comes before what merely looks wrong). One command each:
   found <part id> "<title: what is wrong, in a few plain words>" "<where (file and line); the case that shows it; what the climber sees or loses; what the fix would be, in one sentence>"
 Plain words, no code beyond a file name and a function name: the owner reads it on the Review desk beside an Approve
-button. Nothing personal: no names, emails or ids of real people.
+button. Nothing personal: no names, emails or ids of real people. A way to reach what is not yours (another
+climber's data, a private group or crew, a way round moderation) is filed here and NOWHERE ELSE: this repository
+is public, so it is never put in a page, an issue, a pull request or a commit message before it is fixed.
 
 If you found nothing that meets that bar, file nothing. A night with no finding is a good result, not a failed one.
 Your last line says how much of the part you read and how many findings you filed.

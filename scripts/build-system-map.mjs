@@ -19,6 +19,7 @@
 //   * every table (SUPABASE_SCHEMA.sql, plus tables a migration creates that the generated schema has not caught up
 //     with), database schedule (cron.schedule in a migration), workflow, tab and route tab.
 // No database, no network. Notes: docs/guards/infrastructure.md (check:system-map), docs/codebase/system-map.md.
+import { pageOf } from "../lib/mini-markdown.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -300,6 +301,31 @@ const parts = PARTS.map((p) => {
 const edgeList = [...edges.entries()].map(([k, kind]) => [...k.split(">"), kind]).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]));
 const counts = { parts: parts.length, lines: edgeList.length, files: reachable.size, tables: schemaTables.length, functions: fnNames.length, schedules: crons.size, workflows: workflows.length, hosts: Object.keys(partOfHost).length };
 const map = { note: "Worked out by scripts/build-system-map.mjs from lib/system-map-parts.mjs and the code. Never stored.", counts, parts, edges: edgeList, queryKeys, screenKeys, fileOwners };
+// EVERY PART HAS A PAGE THAT SAYS HOW IT WORKS (docs/system/<id>.md; docs/system/README.md has the format). The chart
+// shows it, the team reads it before changing the part, and the night reader compares it with the code. A part with no
+// page, a page missing a section, or a page that does not name something the part holds fails the build: a table added
+// to a part is not on the map until the part's page says what it is.
+const PAGE_HEADS = ["What it does", "Step by step", "States and edge cases", "Rules", "Reads and writes", "What else changes", "Limits and known gaps", "Where the code is"];
+counts.pages = 0;
+for (const p of parts) {
+  const rel = "docs/system/" + p.id + ".md", file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) { err(`${p.label} (${p.id}) has no page saying how it works: write ${rel} (docs/system/README.md has the format)`); continue; }
+  const text = fs.readFileSync(file, "utf8"); counts.pages++;
+  if (text.split("\n")[0].trim() !== "# " + p.label) err(`${rel}: its first line must be "# ${p.label}", the part's label`);
+  const heads = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+  // read the way the desk reads it: a section the desk would draw empty is a section that says nothing
+  const drawn = pageOf(text);
+  for (const sec of drawn.sections) if (!sec.blocks.length) err(`${rel}: the section "${sec.head}" is empty (a section with nothing to say keeps one line saying why)`);
+  if (!drawn.intro.length) err(`${rel}: it needs a short paragraph under its title saying what ${p.label} is for`);
+  if (heads.join("|") !== PAGE_HEADS.join("|")) err(`${rel}: its sections must be exactly these, in this order: ${PAGE_HEADS.join(" / ")} (it has: ${heads.join(" / ") || "none"})`);
+  if (text.length < 2500) err(`${rel}: ${text.length} characters is too short to say how ${p.label} works down to the small details`);
+  const m = p.members || {}, named = [...(m.tables || []), ...(m.fileList || []), ...(m.functions || []), ...(m.crons || []), ...(m.workflows || []), ...(m.hosts || [])];
+  const missing = named.filter((n) => !text.includes(n));
+  if (missing.length) err(`${rel} does not name ${missing.length} thing${missing.length === 1 ? "" : "s"} the map says ${p.label} holds: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
+  for (const ref of new Set(text.match(/`(?:lib|src|scripts|supabase|review|docs|public|ios|\.github)\/[A-Za-z0-9_./-]+\.(?:mjs|jsx|tsx|ts|js|json|yml|yaml|sql|md|html|sh|plist|css)`/g) || [])) {
+    if (!fs.existsSync(path.join(ROOT, ref.slice(1, -1)))) err(`${rel} names a file that does not exist: ${ref.slice(1, -1)}`);
+  }
+}
 if (unresolvedDbNames.size) err(`names imported from lib/db that no lib/db-*.js file exports: ${[...unresolvedDbNames].sort().slice(0, 12).join(", ")}`);
 return { map, errors, info: { frameKit: frameKit.size, dead } };
 }
@@ -338,5 +364,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }
     console.log("");
   }
-  console.log(`check:system-map ok — ${counts.parts} parts, ${counts.lines} lines; every one of ${counts.tables} tables, ${counts.functions} background functions, ${counts.schedules} schedules, ${counts.workflows} workflows and ${counts.hosts} outside hosts is on the map (${counts.files} app files read, ${info.frameKit} shared components filed under the app frame, ${info.dead} unreachable files left out).`);
+  console.log(`check:system-map ok — ${counts.parts} parts, ${counts.pages} of them with a page saying how it works, ${counts.lines} lines; every one of ${counts.tables} tables, ${counts.functions} background functions, ${counts.schedules} schedules, ${counts.workflows} workflows and ${counts.hosts} outside hosts is on the map (${counts.files} app files read, ${info.frameKit} shared components filed under the app frame, ${info.dead} unreachable files left out).`);
 }

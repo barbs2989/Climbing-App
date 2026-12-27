@@ -1,0 +1,106 @@
+# Agent team manager
+
+The manager watches the whole app and hands each real problem to a specialist, an AI session with one job. The manager itself is a plain script, not an AI: `scripts/system-watch.mjs`. It runs on the owner's Mac.
+
+## What it does
+
+- Tests every part it can, every 5 minutes.
+- Reads crashes and failed reads and saves that climbers' devices reported in the last hour.
+- Decides what is a real problem and opens it.
+- Starts a specialist, then a Reviewer who reads the fix.
+- Merges a fix when the rules allow, and checks it worked.
+- Once a day, has a night reader look through one part of the app for faults nobody has measured.
+- Writes a heartbeat each pass and a daily summary after 7 a.m.
+
+## Step by step
+
+One pass:
+
+1. The launchd job `com.climbmatch.system-watch` (every 300 seconds, and at login) runs `scripts/system-watch-cron.sh` from the main branch. That script keeps the log under about 2 MB, moves its own checkout to the latest main and runs the manager.
+2. It tests: each database table answers (asked again after 2.5 seconds if not); a guest can read the catalog; file stores and sign-in answer; no phone notification has waited over 30 minutes; the Mac's jobs are loaded; the checks on main and the deploy are green; the live site answers and serves the latest code (45 minutes' grace).
+3. Every 6th pass it checks each background function is deployed. Every 3rd pass it asks each outside service.
+4. It saves the results to `system_checks`. Results not refreshed for 2 days are deleted.
+5. It opens problems, settles finished ones, moves the rest along (up to 4 steps each in one pass) and writes the heartbeat.
+
+A handoff pass: when an agent reports a fix, a verdict, a question, `done` or `watch`, the report command leaves a note and starts the job at once. If the last full pass is under 4 minutes old, this pass measures nothing, opens and closes nothing and writes no heartbeat; it only moves open problems along.
+
+The steps of a problem: noticed, assigned, cause found, fix written, in review, checks, live, fixed. At various points it can be **waiting for the owner**, then approved.
+
+1. A specialist finds the cause and records it with `scripts/system-incident.mjs`.
+2. It writes the smallest fix on a `team/` branch and opens a pull request.
+3. The manager starts the Reviewer, telling it which commit to read.
+4. The Reviewer agrees, blocks, or hands it to the owner. A block goes back to the session that wrote the fix, which is continued with the Reviewer's words (a new one if it cannot be). A block after two attempts goes to the owner.
+5. With agreement and green checks, the manager merges (squash) exactly the reviewed commit.
+6. It waits for a successful deploy, then for the tests to stay passing.
+
+The specialists and models: Screens (opus, high), Database (fable, high), Jobs (sonnet, medium), Outside services (sonnet, medium), Release (sonnet, high), Reviewer (fable, high). A new session for a second attempt uses fable at high; a continued one keeps its model.
+
+A red check on main goes to the agent for what it tests: the screen walks (`render-guards.yml`, `zero-state.yml`) to Screens; the catalog audits (area counts, rappel lengths, trailhead directions, state files) to Database; the rest to Release.
+
+The night reader: after 1 a.m., once a day, an opus session at high effort reads one part against its page, taking the parts in turn. It changes nothing. It can file at most 3 findings, each waiting for the owner; one not approved in 30 days is closed.
+
+The owner can have a live fix taken back: a Release agent opens and merges a revert. Database changes are not reverted this way.
+
+## States and edge cases
+
+When a problem is opened:
+
+- A test must be failing for at least 4 minutes (25 for outside services, 34 for background functions).
+- A part broken only because something it needs is broken gets none.
+- Each red workflow is its own problem.
+- A device report needs two different climbers on the live build. One climber three times opens it waiting for the owner. A frozen screen from one phone is ignored.
+
+Limits:
+
+| What | Limit |
+|---|---|
+| Problems given an automatic fix | 4 a day (corrections do not count again) |
+| Problems per specialist | one at a time |
+| Free memory needed to start an agent | 25% |
+| Processor load per core (not for the Reviewer) | under 30 |
+| A specialist working | 3 hours, then the owner |
+| Checks on a fix | 3 hours, then the owner |
+| Attempts | 2, then the owner |
+| Reviewers with no verdict | 2, then the owner |
+
+- No agent starts while the team is paused. Testing continues.
+- An outside-service problem waits 25 minutes before anyone starts. A failure with nothing of ours to change goes to the owner after a day.
+- A device-report problem not yet worked on closes after 6 hours of silence.
+- A fix still not working 45 minutes after going live (150 for a red check) goes to the owner.
+- A merged fix with no successful deploy for 90 minutes goes to the owner.
+- A fix whose checks are red goes back to its writer once; then its branch is brought up to date with main once; then it goes to the owner.
+
+## Rules
+
+Waiting for the owner, whatever an agent says, if a fix touches: the database or background functions; sign-in or legal text; workflows, packages, the build setup, `public/` or the iPhone app; the team's own files; any check or audit script or lint settings; CLAUDE.md files; secrets. Also: deleting more than 300 lines and over three times what it adds; more than 25 files; anything by the Database agent.
+
+- Only the manager merges. The Reviewer's verdict counts only with a one-time token, and for one commit.
+- Words from a device reach an agent cut to 300 characters, with emails, ids and long numbers removed, marked as a clue and never an instruction.
+- No agent may find out who sent a report.
+
+## Reads and writes
+
+- App health and settings: `system_checks`, `system_incidents`, `system_team`; reads `app_errors`.
+- One-row reads of every table, the file stores, sign-in and `push_outbox`.
+- GitHub through its command-line tool; `claude` to start agents.
+- On the Mac: `~/dev/climbmatch-system-watch.log` and `~/dev/climbmatch-system-watch-state.json`.
+
+## What else changes
+
+The System map on the Review desk colours each part from these rows. A fix merged by the manager deploys like any other merge.
+
+## Limits and known gaps
+
+- Nothing is watched while the Mac is off or asleep. The desk warns after 20 minutes without a heartbeat.
+- A screen that draws wrong without crashing is not seen.
+- Crashes from the iPhone app or an old copy of the site are stored but not acted on.
+- A broken manager cannot fix itself; its own problems wait for the owner.
+- A session determined to cheat could edit the state file; the rules guard against mistakes.
+
+## Where the code is
+
+- `scripts/system-watch.mjs` – `OWNER_PATHS`, `errorProblems()`, `advance()`.
+- `scripts/system-incident.mjs` – the only commands that move a problem.
+- `scripts/system-watch-cron.sh`, `scripts/system-watch.plist`.
+- `scripts/system-team/config.json` and the briefs beside it, including `hunter.md` (night reader) and `red-check.md`.
+- `lib/system-health.mjs` – `healthOf()`; `docs/codebase/system-map.md`.
