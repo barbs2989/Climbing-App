@@ -1,6 +1,6 @@
 import { C, renderProse } from "../../ClimbMatchCore.jsx";
 import EditIconButton from "./EditIconButton.tsx";
-import { walkInOf } from "../../lib/areaInherit.js";
+import { walkInOf, walkInMinOf } from "../../lib/areaInherit.js";
 
 /** The crag's own walk-in, as the area row stores it. */
 export interface CragWalkInArea {
@@ -34,7 +34,7 @@ export default function CragWalkIn({route,own,onEditOwn}: CragWalkInProps){const
   const mins=w.approachMin!=null?Math.round(w.approachMin):null;
   const fm=f&&f.approachMin!=null?Math.round(f.approachMin):null;
   /* The facts line gives the whole walk's minutes: both legs when both are known, one leg alone when it is the only one shown. */
-  const m=f?(mins!=null&&fm!=null?mins+fm:null):mins;
+  const m=walkInMinOf(route);
   const place=w.from||w.wall||(route&&route._dbArea&&route._dbArea.name)||"the crag";
   const P={fontSize:13,color:C.textSub,lineHeight:1.6};
   const leg=function(label: string,legMin: number | null){return <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:12,fontWeight:700,color:C.text,margin:"0 0 3px"}}><span>{label}</span>{legMin!=null?<span style={{fontWeight:400,color:C.textMuted}}>{"about "+legMin+" min"}</span>:null}</div>;};

@@ -7,5 +7,5 @@
 
 /** Whole days from one date to another (both "YYYY-MM-DD"): the 1st to the 8th is 7. */
 export function daysBetween(from, to) {
-  return Math.round((Date.parse(to) - Date.parse(from)) / 86400);
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 }

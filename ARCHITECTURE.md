@@ -90,6 +90,33 @@ A new value for those panels goes into `ClimberCtx`; a new comment action goes i
 `usePasswordRecovery()` (`lib/auth.js`) keeps a listener of its own on purpose: it waits for the
 `PASSWORD_RECOVERY` event, which can fire before React mounts, and latches it at import time.
 
+## What a phone downloads first, and what waits for a tap
+
+The **main chunk** is the one file every climber downloads and parses before the first screen draws:
+`App` itself, `ClimbMatchCore.jsx`, the data layer and Home. Everything else is a chunk of its own,
+declared in ONE place, `lib/lazyScreens.js`:
+
+| What | How it loads |
+|---|---|
+| The route page, Find, Ranks, crew cards, the add and log forms, legal pages, the fire map | `lazy()` with a skeleton or scrim at the render site; downloaded on first open |
+| The tabs that are not Home (Logbook, Profile, Groups, Crews lists), Resume, Settings › Privacy | `suspended()`: its own empty `Suspense`; downloaded while the browser is idle after first paint |
+| 33 pop-ups and sheets that open only on a tap (the other Settings sheets, an open group's tabs, the log, vouch, report and invite sheets, another climber's profile) | `suspended()`; downloaded four at a time after the tabs, skipped when the browser asks to save data |
+
+Measured 2026-12-26: moving those 33 out took the main chunk from 1,822 KB to 1,468 KB (560 to 467 KB
+compressed). It had grown from 1,555 KB in six weeks because a new sheet was added to `App` with a
+plain `import`, which puts it in the main chunk whether or not a first screen draws it.
+
+- **A pop-up, sheet or screen `App` opens on a tap goes in `lib/lazyScreens.js`**, not in a plain
+  import at the top of `ClimbMatch.jsx`. Leave it eager only if `App` hands it a ref it uses in the
+  same pass that opens it (the two chat screens: the scroll to the newest message), or reads a
+  constant from its file.
+- **The build fails when the main chunk passes its budget** (`scripts/lib/vite-entry-budget.mjs`,
+  wired in `vite.config.js`), and prints the size on every build. Raise the number only for code the
+  first screen needs.
+- **A `suspended()` screen draws in the same pass as the tap once its chunk has arrived.** The
+  loader remembers the component, so there is no empty `Suspense` frame on first open; which path
+  a mount takes is fixed for that mount, so a screen is never remounted mid-use.
+
 ## Why there is no global client store
 
 - **The shared data already has one.** Moving server state out of react-query into Context or
