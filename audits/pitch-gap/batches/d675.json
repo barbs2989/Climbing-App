@@ -1,0 +1,151 @@
+{
+ "ca_direct_action": {
+  "area": "ca_5_ribbon_falls_amphitheater",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118358521"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118358521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_direct_action.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "ca_hai_nanu": {
+  "area": "ca_laurel_mountain",
+  "set": {
+   "rappels": "None. From the summit, walk down easy slopes on the north side back to the lake.",
+   "descent_text": "From the summit, take the easy slopes that drop to the north and follow them back down to the lake."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109276526"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109276526": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hai_nanu.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "ca_mt_goode_the_goode_life": {
+  "area": "ca_mt_goode",
+  "set": {
+   "rappels": "None. Walk down southeast over blocky ground to sandy slopes, then contour east between Saddlerock and Bishop lakes to the Bishop Pass Trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126613828"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126613828": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mt_goode_the_goode_life.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "ca_mt_irvine_stone_meysan": {
+  "area": "ca_mt_irvine",
+  "set": {
+   "rappels": "None. Hike south on the Irvine-Mallory divide, then go down to Meysan Lake by the east slopes of Green Pass."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127363035"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127363035": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mt_irvine_stone_meysan.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "ca_peak_12_358_alexandra_s_arete": {
+  "area": "ca_peak_12_358",
+  "set": {
+   "rappels": "None. Walk and scramble off the summit; the way back toward Pete's Col has Class 3/4 ground.",
+   "descent_text": "For Pete's Col, follow the summit ridge east, go over the small peak past the sandy saddle and descend Class 3/4 and talus to the lakes below Cartridge Pass. For Marion Lakes, head west toward Marion Peak and go north down talus to Marion Lake from the saddle between the granite and the brown rock."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201494973"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201494973": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_peak_12_358_alexandra_s_arete.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "ca_tradfest": {
+  "area": "ca_shute_mills_area",
+  "set": {
+   "descent_text": "From the top of the last crag, follow the trail down the gullies on the east side of most of the crags to the base of The Far Side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108433306"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108433306": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tradfest.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "co_ptarmigan_towers_unoriginal_sin": {
+  "area": "co_ptarmigan_towers",
+  "set": {
+   "rappels": "None. Scramble down west from the summit on Class 4 terrain, then head back north to the trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201293278"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201293278": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_ptarmigan_towers_unoriginal_sin.txt"
+   },
+   "changed": "Wrote the way down from the saved text; no other field touched."
+  }
+ },
+ "skip_reasons": {
+  "bc_fluffy_kitten_wall_apex_predator": "60 m anchors but pitches up to 55 m",
+  "bc_mount_land_east_ridge": "no way down described",
+  "bc_north_apron_whirlwind": "ends at an undescribed standard descent",
+  "bc_salvus_dome_the_shaft": "rap the route, long pitches, no rope length for it",
+  "bc_south_apron_sparrow": "no way down described",
+  "bc_the_dihedrals_europa": "only a closure rappel from pitch 4",
+  "bc_the_dihedrals_planet_caravan": "writer stopped below top pitch, no count",
+  "bc_the_rampart_ne_buttress_ne_buttress_the_rampart": "descent stored; 5th class so no None",
+  "ca_december_s_children": "rappel without length, off a single left nut",
+  "ca_golden_trout_spire_dry_flyin": "descent stored; scramble ungraded",
+  "ca_hershey_s_kiss_vibe_vendetta": "descent stored; rappel also offered",
+  "ca_hershey_s_kiss_wonka_s_way": "only retreat rappels",
+  "ca_stonehenge": "65 m rappel off the party's own slung boulder",
+  "ca_stormy_petrel": "descent stored; downclimb or rappel, ungraded",
+  "ca_the_bastille_delusion_of_choice": "descent gully only named",
+  "ca_the_falcon_3": "slung-block rappels with no lengths, snow",
+  "ca_the_third_pillar_ship_of_fools": "no way down from the top",
+  "ca_the_third_pillar_third_pillar_of_dana_carvey": "walk back, no direction",
+  "co_coffee_achievers": "rappel is the approach only",
+  "co_endless_summer": "rappels stored; no rope length",
+  "co_firebird": "points at another route's rappels",
+  "co_grand_specimen_rock_directissima": "no rope length, old pitons",
+  "co_into_darkness": "walk-off too vague",
+  "co_mer_dascht_we_thirst": "rappels are the approach only",
+  "co_musical_partners": "walk off names only a side",
+  "co_pigeon_peak_12_pack_of_goats_west_ridge": "descent only named",
+  "co_seven_sins_sinners_on_sunday_to_high_variance": "rappels are the approach only",
+  "co_sunshine_peak_flows_2_hollow_point": "improvised one-party descent",
+  "co_sweet_catastrophe": "no way down from the summit",
+  "co_tava_buttress_tava_ridge": "descent stored; gully ungraded",
+  "co_the_route_that_kor_forgot": "no way down described",
+  "co_the_rusty_dagger": "no way down described",
+  "ca_direct_east_face_2": "summit block rappel on old bolts"
+ }
+}

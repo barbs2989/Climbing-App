@@ -1,0 +1,166 @@
+{
+ "nc_airlie_gardens": {
+  "area": "nc_main_tier",
+  "set": {
+   "rappels": "One rappel with a 70 m rope reaches the ground from the station under a block at the top, short of the Linn Cove anchors.",
+   "descent_text": "At the top, find the rappel station under a block, before you move right toward the Linn Cove anchors. One rappel from it with a 70 m rope puts you on the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106803462"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106803462": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_airlie_gardens.txt"
+   },
+   "changed": "Text states a single 70 m rappel from the new station."
+  }
+ },
+ "nc_cedar_pie": {
+  "area": "nc_cedar_rock_main_wall",
+  "set": {
+   "descent_text": "After the second pitch, walk off to the right."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106816981"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106816981": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_cedar_pie.txt"
+   },
+   "changed": "Walk-off stated; no rappels line because a longer rappel is also offered."
+  }
+ },
+ "nc_dinkus_dog": {
+  "area": "nc_south_side_2",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106045504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106045504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_dinkus_dog.txt"
+   },
+   "changed": "Top anchor rappel is described with two 60 m ropes."
+  }
+ },
+ "nc_instant_surreal": {
+  "area": "nc_cereal_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106076876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106076876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_instant_surreal.txt"
+   },
+   "changed": "Rap station stated as 195 feet above the ground."
+  }
+ },
+ "nc_panthertown_knobs": {
+  "area": "nc_big_green",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106728634"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106728634": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_panthertown_knobs.txt"
+   },
+   "changed": "Text says two ropes are required to get down."
+  }
+ },
+ "nc_safari_jive": {
+  "area": "nc_north_side",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106520367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106520367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_safari_jive.txt"
+   },
+   "changed": "Text says to take two ropes for the rappel."
+  }
+ },
+ "nc_star_trekin": {
+  "area": "nc_main_wall",
+  "set": {
+   "rappels": "None. Walk off to the left from above the last roof on a gravelly trail.",
+   "descent_text": "From the belay above the last roof, walk off to the left on a gravelly trail with two short, easy moves over rock. On the way down, a faint path branching left is the fastest return to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106820756"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106820756": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_star_trekin.txt"
+   },
+   "changed": "Walk-off described with direction."
+  }
+ },
+ "nc_whiteside_ice_scotch_on_the_rocks": {
+  "area": "nc_whiteside_ice",
+  "set": {
+   "descent_text": "You can walk off by the access trail that branches right from the main trail just before the start of the route, with no need to rappel."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110129406"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110129406": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_whiteside_ice_scotch_on_the_rocks.txt"
+   },
+   "changed": "Walk-off by the access trail."
+  }
+ },
+ "skip_reasons": {
+  "mt_white_line": "rappels with no rope length",
+  "nb_cheekbone_area_cheekbone_corner_direct": "rap the route, no rope length",
+  "nb_main_wall_2_the_crack_machine": "single rope, no length",
+  "nb_main_wall_2_the_nose": "100 ft rappel on a 60 m rope",
+  "nb_x_wall_magic_x": "no rope length or count",
+  "nc_fat_dog": "two ropes only for one finish option",
+  "nc_fruit_loops": "no rope length",
+  "nc_gemini_crack": "double-rope then single-rope stations",
+  "nc_gunboat_diplomacy": "no rope length",
+  "nc_hanging_chain_left_field_spring_training": "points at another route, no count",
+  "nc_hindu_kush": "points at another route's anchors",
+  "nc_just_another_pretty_face": "only the approach rappels",
+  "nc_kb_capers": "points at another route's anchors",
+  "nc_lakeview": "no single rope length",
+  "nc_main_tier_b_o_g_man": "rope length hedged",
+  "nc_paralleling": "no rope length",
+  "nc_riders_on_the_storm": "no way down from top",
+  "nc_second_coming": "no rope length",
+  "nc_shadowdance": "needs two ropes, already stored",
+  "nc_sibling_revelry": "no way down described",
+  "nc_southern_crescent": "hedged pointer to another rappel route",
+  "nc_the_broach": "points at another route, no length",
+  "nc_toads_r_us": "no way down",
+  "nc_walking_on_water": "needs two ropes, already stored",
+  "nc_welcome_to_moore_s": "no way down",
+  "nc_welcome_to_watauga": "descent named, not described",
+  "nc_white_lightning_2": "anchor hedged; stored length too long for one rappel",
+  "nc_wild_kingdom": "no way down from top",
+  "nc_windwalker": "rappel with no rope length",
+  "nc_zoo_view": "rappels with no rope length",
+  "nh_01_main_wall_canadian_pat_s_wild_ride": "lowering only; descent already stored",
+  "nc_carboman": "needs two ropes, but a walk-off exists higher up"
+ }
+}

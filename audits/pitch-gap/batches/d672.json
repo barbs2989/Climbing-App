@@ -1,0 +1,137 @@
+{
+ "bc_the_prow_wall_the_prow_wall": {
+  "area": "bc_the_prow_wall",
+  "set": {
+   "descent_text": "From the top of the wall, follow the hiking trail down; expect to thread past hikers and other climbers."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122523416"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122523416": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_prow_wall_the_prow_wall.txt"
+   },
+   "changed": "trail named; rappel option has no rope length, so no None line"
+  }
+ },
+ "bc_where_s_the_brown_hoot_wall_where_the_wild_things_are": {
+  "area": "bc_where_s_the_brown_hoot_wall",
+  "set": {
+   "rappels": "A 25 m rappel from a bolted two-ring anchor below the top tree belay, then five 30 m rappels to the ground. Use a 70 m rope; a 60 m makes it hard.",
+   "descent_text": "From the tree belay, go about 5 m left on the ledge, then make exposed moves down past a big tree to the two-ring anchor, preferably roped. Rappel 25 m, angling to climbers' left to a small lip above the steep wall, then make five 30 m rappels with a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122983747"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122983747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_where_s_the_brown_hoot_wall_where_the_wild_things_are.txt"
+   },
+   "changed": "stated rappel line; 70 m rope advised"
+  }
+ },
+ "ca_god_s_grace": {
+  "area": "ca_wells_peak_rabbit_ears",
+  "set": {
+   "rappels": "None. Scramble down the gully on climbers' left, which is 3rd class.",
+   "descent_text": "From the top, take the 3rd class gully on the climbers' left side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111206761"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111206761": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_god_s_grace.txt"
+   },
+   "changed": "graded gully stated as the descent"
+  }
+ },
+ "ca_grand_sentinel_invisible_nebulae": {
+  "area": "ca_grand_sentinel",
+  "set": {
+   "rappels": "None. Walk off to the right, then take the west face's Y Gully down.",
+   "descent_text": "From the big ledge at the top, walk off to the right and descend the formation's west side by the Y Gully."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203779472"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203779472": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grand_sentinel_invisible_nebulae.txt"
+   },
+   "changed": "walk-off with direction and gully"
+  }
+ },
+ "ca_mcgillicuddy": {
+  "area": "ca_mt_gilbert",
+  "set": {
+   "descent_text": "From the summit, go down the 2nd class Southeast Slope and across the bowl, reaching the notch at the head of the East Couloir. Downclimb the couloir (an ice axe is usually needed) and continue down the valley to the Treasure Lakes trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118090826"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118090826": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mcgillicuddy.txt"
+   },
+   "changed": "stated descent; rappel option has no lengths and is left to the stored line"
+  }
+ },
+ "ca_the_forge": {
+  "area": "ca_blacksmith_peak",
+  "set": {
+   "descent_text": "Descend behind the peak, trending climbers' right to a clear notch, then take the main gully alongside the face, on its right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113620552"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113620552": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_forge.txt"
+   },
+   "changed": "stated descent"
+  }
+ },
+ "skip_reasons": {
+  "ab_mount_lougheed_sparkling_papaya": "descent stored; scramble route ungraded",
+  "ab_the_scoop_tonka_the_gift": "walk off with no direction",
+  "ak_fogels_visscher": "descended the route, no detail",
+  "ak_happy_happy_handcrack": "only names descent routes",
+  "az_standard_route_2": "no descent in text",
+  "bc_crescent_towers_edwards_neufeld": "no descent in text",
+  "bc_crescent_towers_tiger_s_trail": "no descent in text",
+  "bc_drinnan_slabs_slabadabadoo": "descent stored; text silent",
+  "bc_echelon_wall_upper_echelon": "walk off with no direction",
+  "bc_howe_sound_redoubt_wall_this_fortress_built_by_nature": "no descent in text",
+  "bc_south_gully_trad_climbing_goof": "hedged two-rope rappel, other finish advised",
+  "bc_the_camels_south_tower": "descent stored; no grade",
+  "bc_the_dihedrals_sea_of_tranquility": "walk off with no direction",
+  "bc_the_old_settler_west_face_of_the_north_peak": "descent stored; no grade",
+  "ca_adam_s_rib": "rappels in gully with no lengths",
+  "ca_blue_crag_2_mafic_mistress": "descent stored; couloir, no grade",
+  "ca_east_buttress_super_grey_pinnacle": "rappels stored; descent needs two ropes",
+  "ca_humphrey_dumphrey": "points to another route",
+  "ca_merriam_peak_heart_of_darkness": "no descent in text",
+  "ca_monkeys_in_the_clouds": "text only goes on to summit",
+  "ca_north_dome_dolphin_dreams": "points to another route",
+  "ca_north_dome_roman_arch": "other route rappels, unknown anchors",
+  "ca_north_face_17_psychopomp": "descent stored; snow, no None line",
+  "ca_plumb_line": "no descent in text",
+  "ca_professor_handsome": "rappels stored; descent needs two ropes",
+  "ca_raptors_of_the_steep": "no descent in text",
+  "ca_red_baron_tower": "descent stored; gully ungraded, cliffs out",
+  "ca_safety_first": "no descent in text",
+  "ca_the_amphitheater_portal_to_insanity": "rappel with no rope length",
+  "ca_the_sphinx_cotton_mouth_khafra": "only the approach gully",
+  "ca_under_the_gun": "no descent in text",
+  "ca_upper_space_ramp_om_shanti": "rappels stored; no lengths",
+  "co_aretes_baroque_down_palace_free_gothic_pillar": "no descent from rim",
+  "ca_medicine_man": "two ropes only one of two ways down"
+ }
+}

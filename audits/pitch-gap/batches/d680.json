@@ -1,0 +1,164 @@
+{
+ "co_lever_action": {
+  "area": "co_cathedral_wall",
+  "set": {
+   "descent_text": "Either head west off the top and drop into The Gash, a long way round, or scramble north onto the fourth buttress and pick up a zigzag line, shared with the gully to its south, that goes down to the base at 3rd to 4th class."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112342891"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112342891": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_lever_action.txt"
+   },
+   "changed": "Two ways down as given. No None line since the gully may hold snow."
+  }
+ },
+ "id_north_face_2": {
+  "area": "id_grave_peak",
+  "set": {
+   "descent_text": "From the summit, go down the north ridge, which is 3rd and 4th class. Stop at the saddle notch to collect the rappel anchor left there."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117079939"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117079939": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_north_face_2.txt"
+   },
+   "changed": "Text's stated descent. No None line because a rappel anchor is involved on the ridge."
+  }
+ },
+ "me_02_north_basin_hanta_yo": {
+  "area": "me_02_north_basin",
+  "set": {
+   "rappels": "None. Scramble 3rd class ground to the top of Howe Peak, then walk the table lands to Hamlin Peak and go down the Hamlin Ridge trail.",
+   "descent_text": "Scramble the loose 3rd class arete and fight through dense krummholz to talus and the top of Howe Peak. The reliable way down crosses the table lands to Hamlin Peak and follows the Hamlin Ridge trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126815247"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126815247": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_02_north_basin_hanta_yo.txt"
+   },
+   "changed": "Walk-off by the trail; the trailless ridge alternative left out."
+  }
+ },
+ "me_buck_s_ledge_grand_traverse": {
+  "area": "me_buck_s_ledge",
+  "set": {
+   "descent_text": "From the top, head off to the right on foot until you meet the trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200459560"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200459560": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_buck_s_ledge_grand_traverse.txt"
+   },
+   "changed": "Walk-off. No None line because a two-rope rappel is also offered."
+  }
+ },
+ "mt_legacy": {
+  "area": "mt_leggat_spire",
+  "set": {
+   "descent_text": "Follow the ridge to where the spire joins the main mountain; careful route-finding keeps this at 4th class, though a rope may be welcome where it is exposed. Then take either gully down, the skier's left one being less steep but longer."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113579754"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113579754": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_legacy.txt"
+   },
+   "changed": "Text's descent. No None line since the gullies may hold snow."
+  }
+ },
+ "mt_the_twilight_tower_boner_jamz_extension": {
+  "area": "mt_eagle_s_head_buttress",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111622826"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111622826": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_the_twilight_tower_boner_jamz_extension.txt"
+   },
+   "changed": "Text directs rappelling the route on two ropes and gives no single-rope way."
+  }
+ },
+ "nm_narrow_escape": {
+  "area": "nm_tridents",
+  "set": {
+   "descent_text": "Walk east and scramble down easy ground among the trees to the upper talus field, then continue down to your packs and the La Luz trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107717615"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107717615": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_narrow_escape.txt"
+   },
+   "changed": "Walk-off from the location notes. No None line since the scramble has no grade."
+  }
+ },
+ "nv_burlap_buttress_dogland": {
+  "area": "nv_burlap_buttress",
+  "set": {
+   "descent_text": "From the summit, carefully follow a crack down the slab toward the notch below, which is guarded by steep downclimbing; a fixed handline there, which a cam can back up, leads to walking ground. Then drop into the canyon and keep sidehilling, coming out just up-canyon of Sick For Toys."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125112228"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125112228": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_burlap_buttress_dogland.txt"
+   },
+   "changed": "Includes the fixed handline without vouching for it."
+  }
+ },
+ "skip_reasons": {
+  "co_house_of_cards_2": "only names Stoneman Pass",
+  "co_loch_vale_uphill_sublime_vision": "party used two ropes; need not stated",
+  "co_lowest_tier_the_tour_of_italy": "walk off with no direction",
+  "co_mickey_mouse_wall_philanthropic": "80 m rope or two ropes; 40 m rappel",
+  "co_old_route": "unmeasured rappels; ends part-way",
+  "co_pair_of_jacks_aka_jacks_or_better_to_open": "only names Stoneman Pass",
+  "co_powell_peak_2_main_squeeze": "descent stored; gully may hold snow",
+  "co_royal_gorge_canon_city_defecation_gully_aka_poop_coop": "rappel with no lengths",
+  "co_serpentine_son_rise_aka_the_sunrise": "only names ridge and slopes",
+  "co_south_rim_routes_fade_to_black": "no way down described",
+  "co_the_reclusive_buttress": "descent gully only implied",
+  "co_wrong_peak": "rappel without rope length",
+  "id_pine_creek_chicken_sees_a_salad_what_do_you_call_a_chicken_looking": "35 m rappels use whole half rope",
+  "mt_anhedonia": "40 m first drop on 70 m rope",
+  "mt_go_left": "rappels without rope length",
+  "mt_nws": "rappel without rope length",
+  "mt_pulp_friction": "points at another route",
+  "mt_the_ez_route_lower_half": "improvised unmeasured rappels",
+  "mt_unknown_route_2": "rappel without rope length",
+  "nh_duet_area_etc_sextet": "no way down from top",
+  "nh_the_central_wall_forest_of_fangorn": "no way down described",
+  "nl_western_brook_gulch_grauple_fest": "V-threads from below top, no ropes",
+  "nm_challenger_chimney": "rappels without rope length",
+  "nm_competition_route": "rappels without rope length",
+  "nm_southeast_face": "points at main page",
+  "nt_ragged_range_mt_sidney_dobson_massif_twisting_couloir": "writer advises against way taken",
+  "nv_north_face_2_community_party_chimney": "points at another route",
+  "nv_seraphim_wall_quick_exit": "three rappels too few for stored length",
+  "nv_uptown_hustler": "rappel without rope length",
+  "co_south_buttress": "only says possible to descend a named gully",
+  "id_manning_crevice_bridge_area_wandering_dike": "29 m rappel on 60 m rope not clearly covered"
+ }
+}

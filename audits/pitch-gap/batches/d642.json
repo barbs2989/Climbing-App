@@ -1,0 +1,257 @@
+{
+ "or_south_face_2": {
+  "area": "or_santiam_pinnacle",
+  "set": {
+   "rappels": "Three rappels down the route with a single 60 m rope; every belay station has rap rings.",
+   "descent_text": "Rappel back down the route in three stages with a single 60 m rope, using the rings at the belay stations."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112125644"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112125644": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_south_face_2.txt"
+   },
+   "changed": "Text gives count, stations and rope; left out the longer two-rope option and the north-side alternative."
+  }
+ },
+ "or_taste_of_honey": {
+  "area": "or_forbidden_comb",
+  "set": {
+   "descent_text": "From the chains by the summit register, make three rappels straight down: a short one of 30 ft or more, then about 95 ft and 90 ft, without going down the overhang of the second pitch. Do not rappel from the overhanging pitch anchors."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114447913"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114447913": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_taste_of_honey.txt"
+   },
+   "changed": "Stored rappels kept; stated drops all under 30 m."
+  }
+ },
+ "or_voyage_of_the_cowdog": {
+  "area": "or_a_picnic_lunch_wall",
+  "set": {
+   "descent_text": "Walk off to the Misery Ridge trail. It is an adventurous way down, but it is preferred over rappelling this route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106673268"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106673268": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_voyage_of_the_cowdog.txt"
+   },
+   "changed": "Walk-off written; rappel needs a rope stretched to its ends, so no rappels line."
+  }
+ },
+ "sd_center_of_america_this_is_america": {
+  "area": "sd_center_of_america",
+  "set": {
+   "descent_text": "To walk off, top out, climb a little past the anchors and downclimb to climber's right to a flat area with a tree. Follow the formation from there to a 4th class gully and take it to the base, which is marked with cairns."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202989076"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202989076": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_center_of_america_this_is_america.txt"
+   },
+   "changed": "Walk-off written; rappel reach not stated for every pitch."
+  }
+ },
+ "sd_conn_route_5": {
+  "area": "sd_wicked_picket",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106037151"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106037151": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_conn_route_5.txt"
+   },
+   "changed": "Text says the top-out descent is a two-rope rappel."
+  }
+ },
+ "sd_east_face_2": {
+  "area": "sd_spire_two",
+  "set": {
+   "descent_text": "From the anchor on the true summit, make two rappels to the southeast with a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715022"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715022": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_east_face_2.txt"
+   },
+   "changed": "Stored rappels kept."
+  }
+ },
+ "sd_international_chimney": {
+  "area": "sd_spire_three",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105714770"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105714770": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_international_chimney.txt"
+   },
+   "changed": "Text says both rappels are double-rope."
+  }
+ },
+ "sd_kevizan": {
+  "area": "sd_bartizan_wall",
+  "set": {
+   "rappels": "None. Walk off from the high point on the east face, heading back west toward the hiking trail.",
+   "descent_text": "From the high point on the east face, walk off and pick your way back west toward the hiking trail, which is in view."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107711508"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107711508": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_kevizan.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "sd_male_pattern_boldness": {
+  "area": "sd_old_baldy",
+  "set": {
+   "rappels": "None. Walk off from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114546670"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114546670": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_male_pattern_boldness.txt"
+   },
+   "changed": "Text gives only a walk-off, no direction, so no descent note."
+  }
+ },
+ "sd_spire_four": {
+  "area": "sd_spire_four",
+  "set": {
+   "rappels": "Three rappels with a 60 m rope from the chain anchors take you down to the foot of the big pine.",
+   "descent_text": "Descend in three rappels with a 60 m rope, using the chain anchors, to the base of the big pine."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105714947"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105714947": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_spire_four.txt"
+   },
+   "changed": "Text gives count, rope and end point."
+  }
+ },
+ "sd_sultan_s_tower": {
+  "area": "sd_sultans_tower",
+  "set": {
+   "descent_text": "There are no anchors or fixed gear, so the way down is to downclimb the route, starting by reversing the awkward mantel move off the true summit."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108751788"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108751788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_sultan_s_tower.txt"
+   },
+   "changed": "Technical downclimb, so no None line."
+  }
+ },
+ "sd_west_buttress": {
+  "area": "sd_outer_outlet",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107517307"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107517307": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_west_buttress.txt"
+   },
+   "changed": "Text says one double-rope rappel off the southeast side."
+  }
+ },
+ "tn_main_face_frank_s_delight_honeybee_line": {
+  "area": "tn_main_face",
+  "set": {
+   "descent_text": "To walk down, take the trail on climber's left back to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125284071"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125284071": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_frank_s_delight_honeybee_line.txt"
+   },
+   "changed": "Stored rappels kept."
+  }
+ },
+ "tx_mark_of_the_beast": {
+  "area": "tx_devil_s_slide",
+  "set": {
+   "descent_text": "From the last anchors, scramble on up the easy slab, then walk off from the top of the dome."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105860218"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105860218": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_mark_of_the_beast.txt"
+   },
+   "changed": "Walk-off written; rappel needs two ropes and the rope claim elsewhere conflicts."
+  }
+ },
+ "skip_reasons": {
+  "or_sharing_is_caring": "rappels with no rope length",
+  "or_tammy_jo_memorial": "rappels are for the summit via another route",
+  "or_west_face_aid": "descent needs two ropes",
+  "pa_chickies_direct": "rap station only, no rope length",
+  "pa_high_falls": "stops at second rap station",
+  "pa_main_wall_8_main_flow": "two ropes, but also a walk over to another gully",
+  "qc_1_gauche_th_orie_des_cordes_aka_bicurieux": "rappels only just reach",
+  "qc_1_gauche_vol_de_nuit": "no way down from the anchor",
+  "qc_2_centre_crissagus_monumentalum": "points to another route",
+  "qc_b_secteur_multi_pitch_met_du_pep_dans_ta_grimpette": "drop hedged, no rope length",
+  "qc_b_secteur_st_phanatique_il_tait_temps": "rope reach hedged",
+  "qc_d_face_de_singe_la_tordue": "single-rope way unconfirmed",
+  "qc_f_black_white_club_sandwich_les_cordonniers": "no way down from the top",
+  "qc_i_les_toits_le_dromadaire": "rope reach doubtful against length",
+  "qc_les_dalles_2_la_poursuite_du_bonheur": "no rope length",
+  "qc_mont_barri_re_voyage_imaginaire": "tree anchors only, no rope length",
+  "qc_mont_pinacle_ice_le_gringalet": "way down from the trail would be inferred",
+  "qc_parois_des_murmures_mont_de_v_nus": "no rope length for single-rope option",
+  "sd_clintons_main_squeeze_aka_the_monica_lewinsky_crack": "silent on descent",
+  "sd_mark_and_tim_s_excellent_adventure": "last rappel needs two ropes",
+  "sd_retable_route": "other anchors, two-rope need not stated",
+  "sd_spire_one_east_chimney": "rappel barely reaches",
+  "sd_the_jingoist": "80 m rope option",
+  "tn_original_route_suicide_blonde": "stops at ledge; rope claim hedged",
+  "ut_absorption": "another route's rappels, care needed",
+  "ut_after_the_rain": "descent needs two ropes"
+ }
+}

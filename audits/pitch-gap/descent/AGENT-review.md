@@ -24,3 +24,14 @@ Report as judgement calls only what these rules do not settle.
 Also cut: a rappel off a single nut, old slings, one tree of doubtful health or any anchor the text itself worries about;
 and a way down that is only "it is possible to" plus the name of a gully.
 Also cut any rope claim, one rope or two, that the text hedges ("pretty sure", "I think", "should").
+
+More to cut yourself (added after d657):
+
+- A stated rope that is too short for a stated drop: half the rope must cover the drop (a 50 m rope covers 25 m, about 82 ft). Cut the line and report the route.
+- A 50 m rope with no pitch or rappel length to check it against.
+- "None." when the way down has any 5th class move. The descent note may stay if it states the grade.
+- A two-rope sentence that rests only on the gear or Protection list, with nothing there about rappelling.
+- A line that disagrees with a rappel line already stored on the same route. Cut ours and report it.
+- On a route of 6 pitches or more, a way down that only names a side, a feature to go round, or "walk off" with no landmark or direction to follow. On long routes it has to be enough to act on.
+- A one-party improvised anchor ("we slung a boulder"), or a rope claim taken from an old descent the text says has been replaced.
+- Rappels that use the whole half-rope (35 m on a 70 m rope) or whose stated total is longer than the rappels can cover.

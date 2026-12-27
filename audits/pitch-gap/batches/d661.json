@@ -1,0 +1,228 @@
+{
+  "ut_angel_s_fear": {
+    "area": "ut_lady_in_the_bathtub",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109725408"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109725408": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_angel_s_fear.txt"
+      },
+      "changed": "Text requires two ropes; the hedged 70 m remark for one rappel left out."
+    }
+  },
+  "ut_cynthia_s_hand_job": {
+    "area": "ut_cerberus_gendarme",
+    "set": {
+      "descent_text": "Rappel the route with a single 70 m rope; each pitch ends at a bolted rappel station, the lower one on the edge of a brushy terrace."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106972226"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106972226": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_cynthia_s_hand_job.txt"
+      },
+      "changed": "70 m option only; no rappel count stated, so no rappels line."
+    }
+  },
+  "ut_deadman_s_buttress_the_dark_passenger": {
+    "area": "ut_deadman_s_buttress",
+    "set": {
+      "rappels": "Two rappels with a single 70 m rope from the top of the route."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/125725766"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/125725766": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_deadman_s_buttress_the_dark_passenger.txt"
+      },
+      "changed": "Count and rope as stated; no landmark for a descent note."
+    }
+  },
+  "ut_eternal_flow": {
+    "area": "ut_lonely_challenge_area",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope: from the top anchor to the Broken Dreams anchor, then to the ground.",
+      "descent_text": "Rappel straight down from the top anchor with a 60 m rope to the chained Broken Dreams anchor, tucked under a roof. A second rappel reaches the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112039169"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112039169": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_eternal_flow.txt"
+      },
+      "changed": "Two-rappel line as stated; rappelling the route itself left out."
+    }
+  },
+  "ut_lower_bridel_veil_falls_bridal_veil_left": {
+    "area": "ut_lower_bridel_veil_falls",
+    "set": {
+      "rappels": "Two rappels with a single 70 m rope, using the first-pitch anchor; if ice buries it, screws or an ice thread must be left behind.",
+      "descent_text": "From the trees at the top, rappel the route in two stages with a 70 m rope, by way of the first-pitch anchor. If ice covers that anchor, build one with screws or an ice thread and leave it."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105882803"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105882803": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lower_bridel_veil_falls_bridal_veil_left.txt"
+      },
+      "changed": "Single 70 m option; two-rope option left out."
+    }
+  },
+  "ut_lower_bridel_veil_falls_bridal_veil_right": {
+    "area": "ut_lower_bridel_veil_falls",
+    "set": {
+      "rappels": "Two rappels with a 70 m rope from the bolted anchors, one at the top and one at the top of pitch one.",
+      "descent_text": "Using a 70 m rope, start at the top anchor, which is bolted and sits among trees to the left, and rappel again from the two-bolt anchor in the alcove below, also on the left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105882807"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105882807": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lower_bridel_veil_falls_bridal_veil_right.txt"
+      },
+      "changed": "70 m two-rappel option; doubles left out."
+    }
+  },
+  "ut_lower_bridel_veil_falls_white_nightmare": {
+    "area": "ut_lower_bridel_veil_falls",
+    "set": {
+      "rappels": "Two rappels with a 70 m rope from the bolted anchors, one at the top and one above the first-pitch curtain.",
+      "descent_text": "Rappel the route from the bolted anchors on the left at the top, then from the anchors out left above the first curtain, using a 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105882810"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105882810": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lower_bridel_veil_falls_white_nightmare.txt"
+      },
+      "changed": "70 m two-rappel option; doubles left out."
+    }
+  },
+  "ut_main_canyon_road_ice_running_man": {
+    "area": "ut_main_canyon_road_ice",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105882731"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105882731": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_main_canyon_road_ice_running_man.txt"
+      },
+      "changed": "Text gives a two-rope rappel from bolts as the way down."
+    }
+  },
+  "ut_million_dollar_baby": {
+    "area": "ut_million_dollar_draw",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107074462"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107074462": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_million_dollar_baby.txt"
+      },
+      "changed": "Two 60 m ropes stated beside the rappel from the top; second pitch is 160 ft."
+    }
+  },
+  "ut_northwest_passage_2": {
+    "area": "ut_glass_ocean_and_environs",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105833948"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105833948": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_northwest_passage_2.txt"
+      },
+      "changed": "Text says two ropes are required."
+    }
+  },
+  "ut_offwidths_are_beautiful": {
+    "area": "ut_offwidths_are_beautiful",
+    "set": {
+      "rappels": "Two rappels with a single 70 m rope from the top of the route."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111659148"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111659148": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_offwidths_are_beautiful.txt"
+      },
+      "changed": "Count and rope as stated; stations not tied to the rappels, so no descent note."
+    }
+  },
+  "ut_particle_man": {
+    "area": "ut_northgate_peaks",
+    "set": {
+      "descent_text": "Go down the south face until a major wall comes into view on your right, then follow that wall to the valley floor."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/119810933"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119810933": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_particle_man.txt"
+      },
+      "changed": "Descent on foot; ungraded, so no None line."
+    }
+  },
+  "skip_reasons": {
+    "sd_weather_or_not": "anchors only, no rope length",
+    "sd_west_gruesome": "rap anchors only",
+    "sd_wiggy": "no rope length or count",
+    "tn_lichen_or_not_2": "60 m only just reaches",
+    "tx_dome_driver": "walk-off has no direction",
+    "tx_stranger_than_friction": "no rope length",
+    "tx_texas_radio": "no rope length",
+    "tx_the_kracken": "points at another wall's anchors",
+    "ut_class_act": "no rope length",
+    "ut_el_segundo": "no rope length",
+    "ut_gargoyle": "60 m covers part of the way only",
+    "ut_generic_crack": "linking advice is hedged; intermediate anchors poor",
+    "ut_gimme_danger": "rope stretcher",
+    "ut_gothic_miller": "no count; pitches average over half a 60 m rope",
+    "ut_harbingers": "no rope length",
+    "ut_hell_raiser": "walk-off has no direction; rappel rope not given",
+    "ut_hypercrack_on_the_anchor_chain": "points at another route",
+    "ut_intensive_care": "pitch lengths do not fit the stated rappels",
+    "ut_knightmare": "lower from pitch one only",
+    "ut_last_shout": "no rope length",
+    "ut_longbow_chimney": "one-rope claim hedged; two-rope beta only",
+    "ut_low_spark": "single-rope part stations; poor top anchor",
+    "ut_mad_calf_disease": "text worries about the slings at the middle station",
+    "ut_oranguterror": "no descent described",
+    "ut_organasm_free": "single 70 hedged; walk-off option",
+    "sd_west_rib": "text says an 80 m rope works",
+    "ut_north_chimney_2": "a 38 m pitch is over half the stated 70 m rope",
+    "ut_organ_grinder_3": "way down only conditional on a missing anchor"
+  }
+}
