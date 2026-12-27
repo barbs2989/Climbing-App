@@ -2926,6 +2926,7 @@ begin
      and i.claimed_by is null
      and c.created_by is not null
      and private.crew_invite_allowed(c.created_by, new.id)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = new.id)
   on conflict (crew_id, user_id) do nothing;
 
   update public.crew_email_invites i
@@ -2935,7 +2936,8 @@ begin
      and lower(i.email) = lower(new.email)
      and i.claimed_by is null
      and c.created_by is not null
-     and private.crew_invite_allowed(c.created_by, new.id);
+     and private.crew_invite_allowed(c.created_by, new.id)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = new.id);
 
   return new;
 end;
@@ -2973,6 +2975,7 @@ begin
      and i.claimed_by is null
      and c.created_by is not null
      and private.crew_invite_allowed(c.created_by, v_uid)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = v_uid)
   on conflict (crew_id, user_id) do nothing;
 
   update public.crew_email_invites i
@@ -2982,7 +2985,8 @@ begin
      and lower(i.email) = v_email
      and i.claimed_by is null
      and c.created_by is not null
-     and private.crew_invite_allowed(c.created_by, v_uid);
+     and private.crew_invite_allowed(c.created_by, v_uid)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = v_uid);
 
   get diagnostics v_n = row_count;
   return v_n;
