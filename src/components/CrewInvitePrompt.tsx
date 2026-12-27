@@ -76,7 +76,7 @@ export default function CrewInvitePrompt({climber,route,crews,addToCrew,startCre
         {line()}
         {seat?null:<div style={{marginBottom:12}}>
           <div style={{fontSize:12,color:C.textMuted,fontWeight:600,marginBottom:4}}>Add a note (optional)</div>
-          <textarea aria-label="Add a note (optional)" value={note} onChange={e=>setNote(e.target.value)} placeholder={"Say hi to "+first+" — share timing or your experience on the grade"} rows={2} style={{width:"100%",resize:"none",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.card,color:C.text,fontSize:13,outline:"none",boxSizing:"border-box",fontFamily:"inherit"}}/>
+          <textarea aria-label="Add a note (optional)" value={note} onChange={e=>setNote(e.target.value)} placeholder={"Say hi to "+first+" — share timing or your experience on the grade"} rows={2} style={{width:"100%",resize:"none",padding:"8px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.card,color:C.text,fontSize:13,outline:"none",boxSizing:"border-box",fontFamily:"inherit"}}/>
         </div>}
         <div style={{display:"flex",gap:12}}>
           <button onClick={onClose} style={{flex:1,padding:"12px",background:C.card,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:14,fontWeight:700,cursor:"pointer"}}>Cancel</button>

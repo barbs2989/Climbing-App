@@ -29,7 +29,7 @@ export default function SendToFriends({friends,unavailable,emptyText,onSend}: Se
   const found=wanted?friends.filter(f=>(pubName(f)||"").toLowerCase().indexOf(wanted)>=0):friends;
   const more=found.length-SEND_FRIENDS_SHOWN;
   return <>
-    {friends.length>SEND_FRIENDS_NO_SEARCH?<input aria-label="Search your friends" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search your friends" style={{width:"100%",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.surface,color:C.text,fontSize:14,boxSizing:"border-box",outline:"none",marginBottom:4}}/>:null}
+    {friends.length>SEND_FRIENDS_NO_SEARCH?<input aria-label="Search your friends" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search your friends" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.surface,color:C.text,fontSize:14,boxSizing:"border-box",outline:"none",marginBottom:4}}/>:null}
     {found.slice(0,SEND_FRIENDS_SHOWN).map(f=><div key={f.id} style={{display:"flex",alignItems:"center",gap:12,padding:"8px 0"}}>
       <Av src={f.avatar} size={36}/>
       <div style={{flex:1,minWidth:0,fontSize:14,fontWeight:700,color:C.text,overflowWrap:"anywhere"}}>{pubName(f)}</div>

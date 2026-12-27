@@ -139,7 +139,7 @@ export default function GroupPostCard(p: GroupPostCardProps){
         {myOther?<span aria-hidden="true" style={{fontSize:18,lineHeight:1}}>{myOther.e}</span>:<ActionIcon name="like" size={18} color={myReaction?C.blue:C.textSub}/>}
         <span>{myOther?myOther.l:"Like"}</span>
       </button>
-      <button onClick={onToggleComments} aria-expanded={commentsOpen} style={{...GROUP_POST_ACTION,color:C.textSub}}>
+      <button onClick={onToggleComments} aria-expanded={commentsOpen} style={{...GROUP_POST_ACTION,minHeight:44,color:C.textSub}}>
         <ActionIcon name="chat" size={18} color={C.textSub}/>
         <span>Comment</span>
       </button>

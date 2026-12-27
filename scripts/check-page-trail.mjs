@@ -90,7 +90,7 @@ for (const [f, re] of [
 ]) if (re.test(read(f))) fail.push(`${f} closes the page before opening a sheet that draws over it, so ✕ on the sheet does not return to it`);
 
 // A Menu sign closes the Menu before it acts; one that opens no page must not, or you land on the tab underneath.
-need(A, /"Invite a climber",\(\)=>shareOrCopy\([^\]]*?,showToast\),0,true\]/, "Menu > Invite a climber no longer keeps the Menu open, so it lands on the tab underneath");
+need(read("src/components/AppMenu.tsx"), /"Invite a climber",open\.inviteClimber,0,true\]/, "Menu > Invite a climber no longer keeps the Menu open, so it lands on the tab underneath");
 need(read("src/components/MenuSignposts.tsx"), /onClick=\{t\[4\] \? t\[2\] : go\(t\[2\]\)\}/, "MenuSignposts no longer leaves the Menu open for a sign marked to stay");
 
 if (fail.length) { console.error("check:page-trail FAILED:\n" + fail.map((f) => "  - " + f).join("\n")); process.exit(1); }

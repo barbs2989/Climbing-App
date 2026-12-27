@@ -157,8 +157,9 @@ export default function GroupPage(p: GroupPageProps){
   const posts=p.groupPostsAll[cl.id]||[];
   const feed=groupFeedOrder({posts,comments:thread.comments as unknown[],isHidden:p.groupPostByBlocked,topic:p.groupTopicFilter,sort:pageState.groupFeedSort});
   const {updatePost,reactToPost,deletePost,toggleGroupSave}=useGroupPostActions({uid,cl,posts,groupFeedQ:p.groupFeedQ,myPostSavesQ:p.myPostSavesQ,groupSavedPosts:p.groupSavedPosts,setGroupSavedPosts:p.setGroupSavedPosts,setGroupPosts:p.setGroupPosts as Parameters<typeof useGroupPostActions>[0]["setGroupPosts"],setEditingGroupPostId:pageState.setEditingGroupPostId,setEditGroupPostDraft:pageState.setEditGroupPostDraft,save:p.save});
+  const groupsUnavailable=!!p.myGroupsQ.isError;
   /* your groups have been read, and this one is among them; until then an empty tab would be a guess */
-  const notReadYet=p.dbGroupIds.indexOf(cl.id)<0&&!p.myGroupsQ.isError;
+  const notReadYet=p.dbGroupIds.indexOf(cl.id)<0&&!groupsUnavailable;
 
   /* THE DRAFT BELONGS TO ITS GROUP: one shared draft followed you into the next group you opened, one tap from being
      posted there. The setters are bound to THIS group, so a post that fails after you have moved on goes back into
@@ -225,6 +226,13 @@ export default function GroupPage(p: GroupPageProps){
       onReport={p.onReport}
     />;
   };
+
+  /* The post whose ⋯ menu is open; nothing when it has gone from the feed since. */
+  const {postMenuFor,sharePostFor}=p;
+  const menuPost=postMenuFor?posts.find(x=>x.id===postMenuFor):undefined;
+  const mineToEdit=!!menuPost&&menuPost.authorId===0;
+  /* only a real account can be blocked: a "Former member" placeholder has nobody behind it */
+  const blockable=menuPost&&!mineToEdit&&cl._db&&_isUid(menuPost.authorId)?asMember(menuPost.authorId)||p.groupPerson(menuPost.authorId)||{id:menuPost.authorId as GroupPageId,name:"",avatar:""}:null;
 
   return <div style={{position:"fixed",inset:0,background:C.bg,zIndex:790,overflowY:"auto",overscrollBehavior:"contain",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}} ref={p.paneRef} role="dialog" aria-modal="true" aria-label={cl.name}><div style={{maxWidth:520,margin:"0 auto",minHeight:"100%"}}>
     <div style={{position:"sticky",top:0,zIndex:2,background:C.bg,borderBottom:"1px solid "+C.borderLight,padding:"12px 16px",display:"flex",alignItems:"center",gap:12}}>
@@ -328,10 +336,10 @@ export default function GroupPage(p: GroupPageProps){
 
       {/* The sheets over a post mount whichever tab is open. */}
       {p.reactPickerFor?<ReactionPicker anchor={p.reactPickerFor.el} hover={p.reactPickerFor.hover} current={p.reactPickerFor.my} onClose={()=>p.setReactPickerFor(null)} onPick={kind=>{if(p.reactPickerFor)reactToPost(p.reactPickerFor.id,kind);p.setReactPickerFor(null);}}/>:null}
-      {p.sharePostFor?<GroupPostShareSheet
+      {sharePostFor?<GroupPostShareSheet
         groupId={cl.id}
         groupName={cl.name}
-        postId={p.sharePostFor}
+        postId={sharePostFor}
         friends={p.friends}
         friendsUnavailable={p.friendsUnavailable}
         crews={p.crewsToShareWith}
@@ -341,33 +349,23 @@ export default function GroupPage(p: GroupPageProps){
         showToast={p.showToast}
         onClose={()=>p.setSharePostFor(null)}
       />:null}
-      {p.postMenuFor?postMenu():null}
+      {postMenuFor&&menuPost?<GroupPostMenu
+        mine={mineToEdit}
+        isMod={isMod}
+        saved={p.groupSavedPosts.indexOf(menuPost.id)>=0}
+        pinned={!!menuPost.pinned}
+        canReport={!!cl._db}
+        blockable={blockable}
+        onSave={()=>toggleGroupSave(menuPost,(on: boolean,stored: boolean)=>{if(!stored)p.showToast((on?"Post saved":"Removed from your saved posts")+" on this device");})}
+        onPin={()=>updatePost(menuPost.id,(was: GroupPostCardPost)=>({...was,pinned:!was.pinned,pinnedAt:!was.pinned?Date.now():was.pinnedAt}))}
+        onEdit={()=>{pageState.setEditingGroupPostId(menuPost.id);pageState.setEditGroupPostDraft(menuPost.text||"");}}
+        onDelete={()=>deletePost(menuPost.id,mineToEdit)}
+        onReport={()=>p.onReport({groupId:cl.id,postId:menuPost.id})}
+        onBlock={person=>thread.blockClimber&&thread.blockClimber(person)}
+        onClose={()=>p.setPostMenuFor(null)}
+      />:null}
     </div>
   </div></div>;
-
-  /* The ⋯ menu of the post it was opened on; nothing when that post has gone from the feed since. */
-  function postMenu(){
-    const post=posts.find(x=>x.id===p.postMenuFor);
-    if(!post)return null;
-    const mine=post.authorId===0;
-    /* only a real account can be blocked: a "Former member" placeholder has nobody behind it */
-    const blockable=!mine&&cl._db&&_isUid(post.authorId)?asMember(post.authorId)||p.groupPerson(post.authorId)||{id:post.authorId as GroupPageId,name:"",avatar:""}:null;
-    return <GroupPostMenu
-      mine={mine}
-      isMod={isMod}
-      saved={p.groupSavedPosts.indexOf(post.id)>=0}
-      pinned={!!post.pinned}
-      canReport={!!cl._db}
-      blockable={blockable}
-      onSave={()=>toggleGroupSave(post,(on: boolean,stored: boolean)=>{if(!stored)p.showToast((on?"Post saved":"Removed from your saved posts")+" on this device");})}
-      onPin={()=>updatePost(post.id,(was: GroupPostCardPost)=>({...was,pinned:!was.pinned,pinnedAt:!was.pinned?Date.now():was.pinnedAt}))}
-      onEdit={()=>{pageState.setEditingGroupPostId(post.id);pageState.setEditGroupPostDraft(post.text||"");}}
-      onDelete={()=>deletePost(post.id,mine)}
-      onReport={()=>p.onReport({groupId:cl.id,postId:post.id})}
-      onBlock={person=>thread.blockClimber&&thread.blockClimber(person)}
-      onClose={()=>p.setPostMenuFor(null)}
-    />;
-  }
 }
 
 interface GroupPageHeaderProps {

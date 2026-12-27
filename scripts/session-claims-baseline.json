@@ -1,7 +1,6 @@
 {
   "note": "Success messages beside a session-gated write that are intentional (local-only state that really did change). Shrink this list; never grow it without a reason in the PR.",
   "allowed": [
-    "ClimbMatch.jsx :: to.name+\" now owns \"+ecl.name+\" — you’re a moderator\")",
     "lib/useCrewUpdates.js :: \"Shared your plan with the crew\")",
     "lib/useGroupMembership.js :: \"Request sent to the organizer — you’re in once they approve it.\")",
     "lib/useGroupMembership.js :: \"Request sent — the organizer and moderators will review it.\")",
