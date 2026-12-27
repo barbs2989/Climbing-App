@@ -36,12 +36,12 @@ export interface AreaActionRowProps {
 export default function AreaActionRow({ C, routeCount, onFinder, inlineDiscs, myGrades, onFindInline, objectivesHere, onObjectives, onNear, first }: AreaActionRowProps) {
   const [inlineOpen, setInlineOpen] = useState(false);
   const inline = !!(inlineDiscs && inlineDiscs.length && onFindInline);
-  const chip = { boxSizing: "border-box" as const, flex: "1 1 0", minWidth: 0, minHeight: 48, display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap" as const, alignContent: "center", gap: "0 4px", padding: "4px 4px", borderRadius: 11, border: "1px solid " + C.blue, background: C.blueBg, color: C.text, fontSize: 14, fontWeight: 800, lineHeight: 1.2, textAlign: "center" as const, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.35)" };
+  const chip = { boxSizing: "border-box" as const, flex: "1 1 0", minWidth: 0, minHeight: 48, display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap" as const, alignContent: "center", gap: "0 4px", padding: "4px 2px", borderRadius: 11, border: "1px solid " + C.blue, background: C.blueBg, color: C.text, fontSize: 14, fontWeight: 800, lineHeight: 1.2, textAlign: "center" as const, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.35)" };
   const objLabel = objectivesHere == null ? "Objectives" : objectivesHere + " objective" + (objectivesHere !== 1 ? "s" : "") + " here";
   // THE COUNT IS PART OF THE BUTTON (owner, 2026-12-26: "It should also have a number on the number of objectives saved
   // on the box for that area and what's below that area"). It was a small badge on the corner, drawn only above zero. It
   // takes the star's place, so the label fits a phone's ~115px button; a known 0 is printed, an unknown count is the star.
-  return <div style={{ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border }}>
+  return <div style={{ padding: "12px 12px", borderTop: first ? "none" : "1px solid " + C.border }}>
     <div role="group" aria-label="Find climbs here" style={{ display: "flex", gap: 8 }}>
       {routeCount == null || routeCount > 0 ? <button onClick={() => (inline ? setInlineOpen(o => !o) : onFinder())} aria-expanded={inline ? inlineOpen : undefined} style={{ ...chip, minHeight: 48 }}>
         <span>{"Route finder"}</span>
