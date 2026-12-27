@@ -92,6 +92,10 @@ and notifications is three handlers), which is a decision per handler, not a mec
   the app would have blanked. `check:refs` caught it. Three more guards matched the moved code by its exact spacing
   or by file (`check:bottom-panels`, `check:area-surfaces`, `check:save-helper`); the before-and-after comparison
   above is what finds those.
+- **Run `npm run check:injection-anchors` too.** The planted-bug suites plant their bugs by exact text; a case whose
+  text moved proves nothing until it is repointed at the hook (`scripts/oneoff/inject-area-surface-cases.mjs` was).
+  `grep -rn "<a line of the moved code>" scripts/` finds a guard that asserts the old text outright
+  (`check:topo-outage-copy` did).
 - **The hook file is written to be read**: one statement per line, a comment saying why, not the dense one-line
   style of the three app files. The strings a climber sees stay byte for byte the same.
 

@@ -58,7 +58,8 @@ if (!DECL.test(app)) {
       if (app[i] === "(") d++;
       else if (app[i] === ")") { d--; if (d === 0) { end = i; break; } }
     }
-    const args = end > 0 ? app.slice(at + "useComments(".length, end) : "";
+    // on one line: the call is written over several in lib/useCommentThreads.js, and the message below is one sentence
+    const args = (end > 0 ? app.slice(at + "useComments(".length, end) : "").replace(/\s+/g, " ").trim();
     if (end < 0) {
       problems.push("could not balance the `useComments(...)` argument list — refusing to judge it.");
     } else if (!/areaCommentTargets/.test(args)) {
