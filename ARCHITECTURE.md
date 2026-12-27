@@ -69,6 +69,7 @@ back the values and handlers the screens use. No screen changes.
 | `lib/useGroupPageState.js` (2026-12-26) | what the open group's page remembers while another screen covers it: the post being written per group, the one being edited, open comments, the sort, closed notes | `uid` | one object, handed whole to `GroupPage` as `pageState` |
 | `lib/useCrewJoinRequest.js` (2026-12-26) | asking to join a crew, and taking it back | `uid`, `requestedCrewIds`, `setCrewJoinReqs`, `setCrews`, `setLoginOpen`, `maybeAskPush`, `showToast`, `save` | `reqJoin`, `withdrawJoin` |
 | `lib/useStartCrew.js` (2026-12-26) | starting a crew for a climb or a day at an area: the card, the stored crew, the invites, your *I can make it* | `uid`, `routeById`, `setCrews`, `isRealUser`, `maybeAskPush`, `showCrew`, `showToast`, `save` | `formCrew` |
+| `lib/useChatLoading.js` (2026-12-26) | the chats you have, the page of the one you open, earlier pages, new messages as they arrive, unread counts | `uid`, `crews`, the open chat (`chatWith`, `chatCrew`, `openCrewDbId`), `msgs`, `crewMsgs` and their setters, the unread setters, `clearedBefore`, `showToast` | `crewMsgMore`, `dmMore`, `msgPaging`, `loadMoreCrewMsgs`, `loadMoreDMs`, `dmThreadsLoaded`, `dmThreadsUnavailable`, `crewUnreadUnavailable` |
 | `lib/useChatSending.js` (2026-12-26) | sending a message, photo or video, to a climber or a crew | `uid`, `crews`, `setMsgs`, `setCrewMsgs`, `maybeAskPush`, `save` | `sendMsg`, `sendCrewMsg` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
@@ -91,8 +92,11 @@ state.* 67 things read or write `crews`, so the list stays in `App`, but the six
 share one subject and one shape: they are `lib/useCrewDays.js`, handed `crews` and `setCrews`. `lib/useCrewMembers.js`
 is the second, `lib/useCrewUpdates.js` (shared fields and gear) the third, and `lib/useGroupMembership.js` does the same
 for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the set. Starting a crew is
-`lib/useStartCrew.js`: which screens close around the new card stays in `App`, as its `showCrew`. Left in `App`: filling
-the crews, chats and groups from their reads.
+`lib/useStartCrew.js`: which screens close around the new card stays in `App`, as its `showCrew`. Filling the
+screens from the reads (same day): chats are `lib/useChatLoading.js`, whole; crews are two pure files, `lib/crewFromRow.js`
+(a stored row into a crew) and `lib/mergeStoredCrews.js` (a fresh read over the crews on screen), called from one short
+effect in `App`. Filling the groups stays in `App`: it is three
+short lines, one per list it sets.
 
 **The group page and the event page are components (2026-12-26)**, not hooks: `src/components/GroupPage.tsx` and
 `src/components/GroupEventPage.tsx`, with the sheets they open. Their handlers went along, as `lib/useGroupPostActions.js`

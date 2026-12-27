@@ -75,9 +75,10 @@ for (const rel of APP) {
 }
 
 // Fail closed: a traversal that found almost no toasts prints the same clean line as a clean app.
-if ((perFile["ClimbMatch.jsx"] || 0) < 150 || calls < 200)
+// 142 in ClimbMatch.jsx today (it was 150+ until its handlers began leaving for lib/use*.js, which are read too).
+if ((perFile["ClimbMatch.jsx"] || 0) < 100 || calls < 400)
   dead(`read only ${calls} toast call(s) (${perFile["ClimbMatch.jsx"] || 0} in ClimbMatch.jsx). The app ` +
-       `has ~290; either the toast function was renamed or the files could not be read.`);
+       `has ~460; either the toast function was renamed or the files could not be read.`);
 
 console.log(`check:preview-claims — ${calls} toast call(s) across ${APP.length} file(s)\n`);
 if (!failures) ok("no toast describes the app as a preview, a demo or a simulation");

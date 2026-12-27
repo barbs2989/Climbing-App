@@ -1,6 +1,6 @@
 # Live updates
 
-This is the code that makes a screen change while you look at it: a new comment appears, a group post arrives, a taken-down post goes away, and a climb's page says who else is there. It uses "channels": open lines to the database service that carry news as it happens. There are two files, `lib/live.js` for lists and `lib/presence.js` for who is on a climb's page. The chats open their own channels inside `ClimbMatch.jsx`.
+This is the code that makes a screen change while you look at it: a new comment appears, a group post arrives, a taken-down post goes away, and a climb's page says who else is there. It uses "channels": open lines to the database service that carry news as it happens. There are three files: `lib/live.js` for lists, `lib/presence.js` for who is on a climb's page, and `lib/useChatLoading.js` for new chat messages. The chats open their own channels inside `ClimbMatch.jsx`.
 
 ## What it does
 
@@ -19,13 +19,13 @@ Used by: comments (`lib/db-comments.js`), your crews (`lib/db-crews.js`), group 
 - `useRoutePresence(routeId, me)`: tells others you are on this climb's page, and returns who else is.
 - `presenceSplit(entries, myId)`: turns the raw list into two things: `others`, how many other people are there, and `viewers`, those who chose to show a name and picture. You are left out of both.
 
-**Opened by the app itself, in `ClimbMatch.jsx`**
+**`lib/useChatLoading.js`** opens the first three of these; `ClimbMatch.jsx` opens the typing ones.
 
 | Channel | Carries |
 |---|---|
 | `crews-messages:` + crew | New messages in the open crew chat |
 | `messages:` + you and them | New messages in the open direct chat |
-| `inbox:` + you | New direct messages while that chat is closed, for the badge |
+| `inbox:` + you | New messages in every chat that is not open, for the badge |
 | `dm-typing:` + the pair | Typing in a direct chat |
 | `crew-typing:` + crew | Typing in a crew chat, with a name |
 

@@ -4,7 +4,7 @@ import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import { execSync } from "child_process";
 
-const F = { app: "ClimbMatch.jsx", logbook: "src/components/LogbookTab.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs" };
+const F = { app: "ClimbMatch.jsx", logbook: "src/components/LogbookTab.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs", row: "lib/crewFromRow.js", merge: "lib/mergeStoredCrews.js" };
 const orig = Object.fromEntries(Object.entries(F).map(([k, f]) => [k, fs.readFileSync(f, "utf8")]));
 
 const CASES = [
@@ -12,10 +12,10 @@ const CASES = [
     edit: (s) => s.replace("unreadCrews.forEach(function(c){var rt=placeOf(c);", "unreadCrews.forEach(function(c){var rt=routeById(c.routeId);") },
   { name: "2. the Inbox thread resolves by hand again", file: "inbox", expect: "lib/Inbox.jsx does not resolve crews",
     edit: (s) => s.replace(/\bplaceOf\(/g, "noPlace(").replace(/\bcrewPlace\(/g, "noPlace(") },
-  { name: "3. the my-crews hydration drops discipline", file: "app", expect: "my-crews hydration carries areaId + discipline",
-    edit: (s) => s.replace("areaId:row.area_id||null,discipline:row.discipline||null,meetTime:row.meet_time", "areaId:row.area_id||null,meetTime:row.meet_time") },
-  { name: "4. the refetch merge stops comparing areaId", file: "app", expect: "the refetch merge compares and copies",
-    edit: (s) => s.replace("&&(c.areaId||null)===(d.areaId||null)&&", "&&") },
+  { name: "3. the my-crews hydration drops discipline", file: "row", expect: "my-crews hydration carries areaId + discipline",
+    edit: (s) => s.replace("    discipline: row.discipline || null,\n", "") },
+  { name: "4. the refetch merge stops comparing areaId", file: "merge", expect: "the refetch merge compares and copies",
+    edit: (s) => s.replace('"routeId", "areaId",', '"routeId",') },
   { name: "5. CrewCard renders nothing while the area card loads", file: "card", expect: "CrewCard renders a skeleton",
     edit: (s) => s.replace('if(place===null)return <div aria-busy="true"', 'if(place===null)return <div') },
   { name: "6. CrewFinder keeps an _areaMissing crew in the pool", file: "finder", expect: "CrewFinder drops an _areaMissing crew",

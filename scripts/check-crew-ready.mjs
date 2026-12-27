@@ -12,8 +12,8 @@
 // only its input was wrong, which is why a unit test on the function alone would
 // have missed it. This checks the hydration AND the calculation together.
 //
-// Both are extracted from the real ClimbMatch.jsx source rather than reimplemented,
-// so this fails if either is edited into a wrong shape.
+// Both are the app's own code (lib/crewFromRow.js, and datesAgreed lifted out of core) rather than
+// reimplemented, so this fails if either is edited into a wrong shape.
 import { readFileSync } from "node:fs";
 import * as MEETPIN from "../lib/meetPin.js";
 import { readDbSource } from "./lib/guard-sources.mjs";
@@ -38,25 +38,11 @@ function extractBraced(marker) {
   throw new Error(`unbalanced braces after ${marker}`);
 }
 
-// the crew-row -> app-crew mapping inside the useMyCrews effect
-// (the mapper no longer reads row.dismissed — archiving is per-user/local-only —
-// so the end marker is the meet_time field, the mapper's last)
-const H_END = 'meetTime:row.meet_time||""};';
-const hStart = SRC.indexOf("var mid=function(u)");
-const hEnd = SRC.indexOf(H_END, hStart);
-if (hStart < 0 || hEnd < 0) {
-  console.error("check:crew FAILED — could not locate the crew hydration block.");
-  console.error("If it was intentionally restructured, update this script's markers.");
-  process.exit(1);
-}
-const hydrationBody = SRC.slice(hStart, hEnd + H_END.length);
-
-const mod = new Function(
-  "row", "uid",
-  `${extractBraced("function datesAgreed(c)")}
-   const __c = (function(){ ${hydrationBody} })();
-   return { crew: __c, ready: datesAgreed(__c) };`
-);
+// The crew-row -> app-crew mapping is the app's own function, run here on fixture rows (it left App's effect for
+// lib/crewFromRow.js on 2026-12-26). Loaded as data: lib/ is written for Vite, and the file imports nothing.
+const crewFromRow = (await import("data:text/javascript," + encodeURIComponent(readFileSync(new URL("../lib/crewFromRow.js", import.meta.url), "utf8")))).default;
+const datesAgreedFn = new Function(`${extractBraced("function datesAgreed(c)")}\nreturn datesAgreed;`)();
+const mod = (row, uid) => { const crew = crewFromRow(row, uid); return { crew, ready: datesAgreedFn(crew) }; };
 
 const UID = "me-uuid-0000", PARTNER = "partner-uuid-1111";
 const base = {
@@ -107,9 +93,9 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
     crew_day_acks: ["2026-08-01", "2026-08-02"].flatMap((d) => [UID, PARTNER].map((u) => ({ user_id: u, date: d, rank: d === "2026-08-02" ? 1 : 2 }))) };
   let got, gotPick;
   try {
-    const f = new Function("row", "uid", `${extractBraced("function dayRankPos(c)")}\n${extractBraced("function rankAgreedDays(c,days,need)")}\n${extractBraced("function agreedDate(c)")}
-      const __c = (function(){ ${hydrationBody} })(); return { auto: __c.dateAuto, day: agreedDate(__c) };`);
-    got = f(two, UID); gotPick = f({ ...two, date_auto: false }, UID);
+    const f = new Function("row", "uid", "crewFromRow", `${extractBraced("function dayRankPos(c)")}\n${extractBraced("function rankAgreedDays(c,days,need)")}\n${extractBraced("function agreedDate(c)")}
+      const __c = crewFromRow(row, uid); return { auto: __c.dateAuto, day: agreedDate(__c) };`);
+    got = f(two, UID, crewFromRow); gotPick = f({ ...two, date_auto: false }, UID, crewFromRow);
   } catch (e) { failures.push(`0560 settled day — threw: ${e.message}`); }
   if (got) {
     const okS = got.auto === true && got.day === "2026-08-02" && gotPick.day === "2026-08-01";
