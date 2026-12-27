@@ -1,0 +1,272 @@
+{
+ "nv_edge_dressing": {
+  "area": "nv_dark_shadows_wall",
+  "set": {
+   "rappels": "Four rappels from the two-bolt anchor at the top reach the ground with a single 60 m rope.",
+   "descent_text": "Rappel from the two-bolt anchor at the top of the route. Four rappels on a 60 m rope take you to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106053521"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106053521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_edge_dressing.txt"
+   },
+   "changed": "Both lines from the stated count, anchor and rope length."
+  }
+ },
+ "nv_saddle_up": {
+  "area": "nv_jackrabbit_buttress",
+  "set": {
+   "rappels": "None. Walk off to the northwest, toward Brownstone Wall.",
+   "descent_text": "Unrope at the top and head northwest on foot toward Brownstone Wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108054319"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108054319": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_saddle_up.txt"
+   },
+   "changed": "Plain walk-off stated twice."
+  }
+ },
+ "nv_tuscarora": {
+  "area": "nv_black_orpheus_amphitheater",
+  "set": {
+   "descent_text": "Rappel the line of the climb; a single 70 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107469844"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107469844": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tuscarora.txt"
+   },
+   "changed": "Rope length tied to the rappel. No count stated, so no rappels line."
+  }
+ },
+ "nv_y2k": {
+  "area": "nv_east_face_3",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732287"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732287": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_y2k.txt"
+   },
+   "changed": "Text gives the descent as three double-rope rappels only."
+  }
+ },
+ "ny_a_touch_of_class": {
+  "area": "ny_moss_cliff",
+  "set": {
+   "descent_text": "A single 70 m rope is enough to rappel the route. For the last rappel, traverse to the top of Brass Balls and go from there to the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106073099"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106073099": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_a_touch_of_class.txt"
+   },
+   "changed": "No count stated, so no rappels line."
+  }
+ },
+ "ny_catharsis": {
+  "area": "ny_the_slab_2",
+  "set": {
+   "rappels": "None. Continue up through the bushes to the top and take the trail down to the campground.",
+   "descent_text": "Push through the bushes to the top, then take the trail that descends to the campground, bearing right at Hospital Rock, a big rock at a lookout. Allow about 30 minutes."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106887352"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106887352": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_catharsis.txt"
+   },
+   "changed": "Walk-off is the recommended way; the tree-sling rappels are left out."
+  }
+ },
+ "or_dod_route": {
+  "area": "or_turkey_monster_group",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121135948"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121135948": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_dod_route.txt"
+   },
+   "changed": "Both stated options take two ropes. The remark that the hike down is hard to find describes no walk-off."
+  }
+ },
+ "or_drillas_in_the_mist": {
+  "area": "or_misty_slab",
+  "set": {
+   "rappels": "Three rappels from the lower of the two top anchors with a single 60 m rope, swinging a little right on the second to reach the top of pitch 1.",
+   "descent_text": "From the lower top anchor, rappel about 90 feet over two small bulges to a set of anchors. Rappel about 90 feet again, swinging a little right to the anchors atop pitch 1, then make a last rappel to the start, all on a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121208736"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121208736": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_drillas_in_the_mist.txt"
+   },
+   "changed": "Current beta used; old beta left out."
+  }
+ },
+ "or_the_prize": {
+  "area": "or_old_man_spire",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111746750"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111746750": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_the_prize.txt"
+   },
+   "changed": "Standard descent off the spire is one double-rope rappel."
+  }
+ },
+ "or_west_face_route_5_10d_or_5_6_a3": {
+  "area": "or_steins_pillar_2",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106184088"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106184088": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_west_face_route_5_10d_or_5_6_a3.txt"
+   },
+   "changed": "Text says to use two ropes on the descent."
+  }
+ },
+ "or_wombat_the_wombat_wrastlin": {
+  "area": "or_wombat_the",
+  "set": {
+   "descent_text": "Four rappels on a single 70 m rope, starting atop pitch 4, go straight down, keeping a little left of the climb, to the base of the Wombat where The Mile Stone starts."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126670727"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126670727": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_wombat_the_wombat_wrastlin.txt"
+   },
+   "changed": "Walk-off by way of another route left out of this field."
+  }
+ },
+ "qc_a_grandioso_gauche_sumac_grimpant": {
+  "area": "qc_a_grandioso_gauche",
+  "set": {
+   "descent_text": "Use the bolted anchor off to the right and keep trending right to rappel down by way of Capteur sensoriel, with a 70 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112509630"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112509630": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_grandioso_gauche_sumac_grimpant.txt"
+   },
+   "changed": "Translated from French. No count stated."
+  }
+ },
+ "qc_e_serpentin_serpentin": {
+  "area": "qc_e_serpentin",
+  "set": {
+   "descent_text": "From the last anchor, exit to the right over about 100 m of class 2 ground, with plenty of trees to sling for protection. Then bushwhack to the l'Aigle trail, turn left and hike down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117667408"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117667408": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_e_serpentin_serpentin.txt"
+   },
+   "changed": "Walk exit used; the rappel into the neighbouring line is left out."
+  }
+ },
+ "qc_shanahan_tite_toile": {
+  "area": "qc_shanahan",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117773946"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117773946": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_shanahan_tite_toile.txt"
+   },
+   "changed": "Text says the rappel takes two ropes."
+  }
+ },
+ "sd_spire_1_reppy_variation": {
+  "area": "sd_spire_one",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715226"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715226": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_spire_1_reppy_variation.txt"
+   },
+   "changed": "Text gives two double-rope rappels."
+  }
+ },
+ "skip_reasons": {
+  "nv_dark_shadows": "only points to another route's anchor; stored two-rope line contradicts the single 60 m claim",
+  "nv_dark_shadows_wall_dream_safari": "no rappel detail; rope only in gear list",
+  "nv_enterprise": "2 or 3 rappels, no rope length",
+  "nv_jugs_on_drugs": "55 m rappel ambiguous, slung anchor",
+  "nv_lake_mead_buttress_killer_nano_robot_infection": "walk-off from top stops part-way",
+  "nv_pegasus": "no count; watch the rope ends",
+  "nv_refried_brains": "two ropes; rappels already stored",
+  "nv_risky_business": "two ropes; rappels already stored",
+  "nv_sick_for_toys": "long rappel with no length",
+  "nv_the_black_widow": "80 m or two ropes; other ways only named",
+  "ny_chapel_pond_chapel_pond_slabs": "snow gully descent; no single rappel line supportable",
+  "ny_kingdom_come": "rappels do not start from the top",
+  "ny_moss_cliff_creation_of_the_world": "rappels stored; no other descent described",
+  "ny_soul_confusion": "caution on 60 m rappels, no count",
+  "or_the_climb": "no rope length or walk-off direction",
+  "or_tt_new_world_buttress_remain_in_light": "70 m barely reaches on first rappel",
+  "or_west_face_2": "single-rope claim hedged",
+  "qc_02_fx_garneau_zeste_de_bleuet": "no descent described",
+  "qc_e_adagio_adagio": "two ropes; rappels already stored",
+  "qc_riviere_sainte_marguerite_la_whittom": "uncertain rope reach",
+  "ny_fistful_of_stoppers": "walk-off is only a possible alternative to 200 ft rappels",
+  "ny_little_finger_direct": "only one of two rappel options takes two ropes",
+  "or_elysian_fields": "30 m lower ends at the rope ends on 60 m; rappels already stored",
+  "or_jim_climbing": "35 m pitch puts a 70 m rappel at the rope ends"
+ }
+}
