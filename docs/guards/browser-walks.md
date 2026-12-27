@@ -1274,6 +1274,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     captures each modal a real account can open (a profile, a vouch, a crew invite, a recap: the 16 the demo
     skips for want of a payload), it presses that modal's ✕ / ← Back and fails a dead one. It is the only
     walk that reaches those, and it prints `ways out pressed: N`.
+    The five climber pop-ups (`connectModal`, `giveVouchWith`, `profileModal`, `mutualModal`, `reportUser`)
+    had a `null` payload and were never opened by any walk; `OVERLAY_PAYLOADS` now gives them the account's
+    first friend (empty in the demo, so still skipped there). Measured 2026-12-26: 51 pressed, none dead.
+    Still unopened by every walk: `crewInvite`, `invitePrompt`, `eventInvite`, `listShareFor`,
+    `sunCorrectFor`, `tripReplyId` (and `logModal` / `report`, which the `TOP_PROBES` and
+    `scripts/oneoff/probe-edit-report-closes.mjs` press instead).
   - **What it found before the fix:** 5 popups lost the ✕ with the demo's own content (Menu, Privacy,
     Log a climb at 3,124px of travel, Suggest a fix at 3,634px, the trip report), the sign-in sheet's ✕
     sat UNDER the app header, Settings › Your data's Back sat under a range-slider thumb (z 4 over a
