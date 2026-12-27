@@ -29,6 +29,7 @@
     "check:profile-privacy": "node scripts/check-profile-privacy.mjs",
     "check:trip-reports": "node scripts/check-trip-reports.mjs",
     "check:vouch-rules": "node scripts/check-vouch-rules.mjs",
+    "check:private-data": "node scripts/check-private-data.mjs",
     "check:crew-trip-day": "node scripts/check-crew-trip-day.mjs",
     "check:push-rules": "node scripts/check-push-rules.mjs",
     "check:push-crypto": "node scripts/check-push-crypto.mjs",
