@@ -105,15 +105,18 @@ handlers that each reach into other areas.
 two guards read `App` as raw text and went quiet instead of red, found by comparing every text-reading guard's
 output before and after; and a function handed back for an effect to call needs a stable identity.
 
-**What is next, in order** (borders measured 2026-12-26; a border is a handler that reads the slice and other state):
-push permission (6), the policy prompt (6), itineraries (3), comments (9). (Ratings and hazard votes, the
-second slice, moved on 2026-12-26: `lib/useRouteRatings.js`.) Then the
+**The clean slices are all out (2026-12-26):** offline states, ratings and hazard votes, comment threads
+(`lib/useCommentThreads.js`), saved trip plans (`lib/useMyItineraries.js`), push permission
+(`lib/usePushPermission.js`) and the policy notice (`lib/usePolicyPrompt.js`). Moving the trip plans turned up a
+bug: one account's plans stayed on screen after sign-out; they now go with the account.
+
+**What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
 three that are not clean yet: groups (37), friends (43), crews (69). For those the first job is to split the
 handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the next clean slice of `App`'s state into its own hook (push
-permission, the policy prompt, itineraries, comments), by the rules in ARCHITECTURE.md, one pull request each.
+**Note item:** Cut down the border of groups, then friends, then crews in `App` (split each handler that reaches
+across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
 

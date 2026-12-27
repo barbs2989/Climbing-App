@@ -35,7 +35,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
 - **An open app hears about it too** (2026-12-24): on every push `public/sw.js` posts `cm-push-arrived` to this app's windows, and App asks its notification reads again, so the row is in the in-app list when the climber looks.
 - **The ask** (decision 4): a browser shows its permission prompt once, so the app asks first in its own card,
   `PushAskCard` — *Get a buzz when someone replies?* — right after a climber sends a friend request, starts a crew,
-  asks to join one, sends a message or proposes a day (`maybeAskPush` in `ClimbMatch.jsx`). Only its **Turn on** calls
+  asks to join one, sends a message or proposes a day (`maybeAskPush` in `lib/usePushPermission.js`). Only its **Turn on** calls
   the browser. **Not now** hides it for 30 days. On an iPhone in a Safari tab the card explains Add to Home Screen.
 - **Settings › Notifications** has a **Phone notifications · On this device** switch above the category switches
   (or the Home Screen steps, or "Blocked in this browser" when the climber said no to the browser).
@@ -182,7 +182,8 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings or device read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
-| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
+| `lib/usePushPermission.js` | `usePushPermission`, the hook `App` calls: `maybeAskPush`, `snoozePushAsk`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push); it left `App` on 2026-12-26, unchanged |
+| `ClimbMatch.jsx` | `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
 | `supabase/migrations/0603_push_comment_after_screening_and_report_readers.sql` | `push_comment_pending`, `push_comment_flush` (the every-minute `push-comment-flush` job), `push_comment_readable_by` for trip reports |
 | `lib/db-comments.js` | `fetchCommentPlace` (where a pushed comment lives; `?push=comment&id=`), shared with the bell's `commentThreadOf` |
