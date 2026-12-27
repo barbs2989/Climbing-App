@@ -26,6 +26,7 @@ const NAME = "check:page-title-dot";
 const APP = /^(ClimbMatch\.jsx|ClimbMatchCore\.jsx|RouteDetail\.jsx|lib\/[^/]*\.(jsx?|tsx?)|src\/components\/[^/]*\.(jsx?|tsx?))$/;
 const NO_TITLE = {
   "src/components/CommentMenu.tsx": "a menu of actions on one comment; it has no title",
+  "src/components/GroupPostMenu.tsx": "a menu of actions on one group post; it has no title",
 };
 const read = (f) => { try { return readFileSync(ROOT + f, "utf8"); } catch { return null; } };
 const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })

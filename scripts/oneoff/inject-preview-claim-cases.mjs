@@ -23,6 +23,7 @@ const GUARD = path.join(ROOT, "scripts/check-preview-claims.mjs");
 // Since PR61 two of the strings live in Crew views lifted out of App; such a case names its file.
 const FRIENDS = path.join(ROOT, "src/components/CrewFriendsView.tsx"), REQUESTS = path.join(ROOT, "src/components/CrewRequestsView.tsx");
 const CHAT = path.join(ROOT, "lib/useChatSending.js"); // sending a message left App for this hook on 2026-12-26
+const REMOVE = path.join(ROOT, "src/components/GroupMemberActionSheet.tsx"), SHARE = path.join(ROOT, "src/components/GroupPostShareSheet.tsx"); // the group's sheets, out of App the same day
 const sum = (f = F) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
 
 // Real historical strings (as they stood before 2026-09-30), restored one at a time.
@@ -40,10 +41,10 @@ const CASES = [
     find: 'couldnt: "send that message", say: _msgFailed }); }\n  };\n\n  const sendMsg =',
     repl: 'couldnt: "send that message", say: _msgFailed }); } else if (uid) { showToast("Demo crew — messages here stay on this device and won’t be saved."); }\n  };\n\n  const sendMsg =',
     expect: /Demo crew/ },
-  { name: "fornow",
-    why: "the group member removal suffix '— on this device only for now' (the toast moved into the 0260 remove sheet, memberAction)",
-    find: 'if(!uid)showToast("Removed "+ma.name+" from the group on this device — sign in to keep it");',
-    repl: 'showToast("Removed "+ma.name+" from the group"+(ma.db?"":" — on this device only for now"));',
+  { name: "fornow", file: REMOVE,
+    why: "the group member removal suffix '— on this device only for now' (the toast is in the remove sheet)",
+    find: 'if(!signedIn)showToast("Removed "+name+" from the group on this device — sign in to keep it");',
+    repl: 'showToast("Removed "+name+" from the group"+(action.db?"":" — on this device only for now"));',
     expect: /only for now/ },
   { name: "simulated",
     why: "the résumé PDF button toasted '(simulated in this preview)' and exported nothing",
@@ -55,7 +56,7 @@ const CASES = [
     find: '"Climbers asking to join a group you moderate."',
     repl: '"Climbers asking to join a group you moderate — approving adds them."',
     expect: /promises an outcome of approving/ },
-  { name: "signedout", silent: true,
+  { name: "signedout", silent: true, file: SHARE,
     why: "the signed-out caveat is true in the finished app and must NOT be flagged",
     find: 'showToast("Link copied")',
     repl: 'showToast("Link copied on this device — sign in to keep it")' },

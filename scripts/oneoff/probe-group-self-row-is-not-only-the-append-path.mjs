@@ -24,29 +24,13 @@
 // `modIds.map(_asMember).filter(Boolean)` with NO fallback, so an unresolved read empties it.
 // One cause, four symptoms, correct row order.
 //
-// The expressions are LIFTED FROM SOURCE and executed, never re-typed: a copy would agree with
-// itself whatever the app does, which is the whole question. ANCHOR LOST if either moves.
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+// It runs the app's own file, lib/groupRoster.js (the roster left App on 2026-12-26), never a copy:
+// a copy would agree with itself whatever the app does, which is the whole question.
+import groupRoster from "../../lib/groupRoster.js";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const src = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
 const problems = [];
 const ok = (m) => console.log("  ok    " + m);
 const fail = (m) => { console.log("  FAIL  " + m); problems.push(m); };
-
-const start = src.indexOf("var _rosterIds=");
-if (start < 0) { console.error("ANCHOR LOST: `var _rosterIds=` is not in ClimbMatch.jsx — the group roster moved"); process.exit(1); }
-// The roster expression used to end where `var mods=` began; that Moderators strip is gone (members see
-// a count, managers the roster), so the lift now ends where the posts list begins.
-const modsAt = src.indexOf("var posts=groupPostsAll[", start);
-if (modsAt < 0) { console.error("ANCHOR LOST: could not bound the _roster expression"); process.exit(1); }
-let block = src.slice(start, modsAt).replace(/\/\*[\s\S]*?\*\//g, " ");
-if (!/_rosterIds/.test(block) || !/_asMember/.test(block)) { console.error("ANCHOR LOST: the lifted block is not the roster shape"); process.exit(1); }
-
-// The `mods` (Moderators strip) half of this probe is gone with the strip itself: it is no longer
-// rendered, so its absence on the unresolved path is no longer a symptom that can be asserted.
 
 const OWNER = "11111111-1111-4111-8111-111111111111";
 const MATE = "22222222-2222-4222-8222-222222222222";
@@ -55,14 +39,9 @@ const MATE = "22222222-2222-4222-8222-222222222222";
 // owner's own handle on a row whose id is wrong.
 const ME = { id: 0, name: "Quinn Fixture", username: "climbmatch-ci-owner" };
 
-function build({ mem, resolvable }) {
-  const _asMember = (id) => (resolvable.indexOf(id) >= 0
-    ? { id, name: "@" + id.slice(0, 4), avatar: "", username: id.slice(0, 4), showName: false, _profile: true }
-    : null);
-  const roster = new Function("mem", "isMod", "_meGid", "_asMember", "ME", block + " return _roster;")
-    (mem, true, OWNER, _asMember, ME);
-  return { roster };
-}
+const profile = (id) => ({ id, username: id.slice(0, 4), avatar: "" });
+const rosterOf = (mem, resolvable) => groupRoster({ cl: { _db: true }, memberIds: mem, isMod: true, meId: OWNER, profiles: resolvable.map(profile), me: ME, publicName: (p) => "@" + p.username }).roster;
+const build = ({ mem, resolvable }) => ({ roster: rosterOf(mem, resolvable) });
 
 // THE PATH THE DUMP SHOWS: `mem` HOLDS BOTH, and the profiles read has not resolved.
 const unresolved = build({ mem: [OWNER, MATE], resolvable: [] });

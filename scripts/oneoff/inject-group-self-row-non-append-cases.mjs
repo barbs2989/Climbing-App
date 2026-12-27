@@ -2,7 +2,7 @@
 // INJECTION SUITE for probe-group-self-row-is-not-only-the-append-path.mjs.
 //
 // The probe's healthy output is "everything passed", which is also what a probe asserting nothing
-// prints. These cases edit ClimbMatch.jsx IN PLACE, prove the edit landed BY CHECKSUM, run the
+// prints. These cases edit lib/groupRoster.js IN PLACE, prove the edit landed BY CHECKSUM, run the
 // probe, and restore the file byte-identically — so a case that reports MISSED is a claim about
 // the probe rather than about the tree.
 //
@@ -16,7 +16,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const FILE = path.join(ROOT, "ClimbMatch.jsx");
+const FILE = path.join(ROOT, "lib/groupRoster.js");
 const PROBE = path.join(ROOT, "scripts/oneoff/probe-group-self-row-is-not-only-the-append-path.mjs");
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 12);
 
@@ -29,14 +29,14 @@ const originalSha = sha(original);
 const CASES = [
   {
     name: "self-row-carries-ME-verbatim (the real pre-#1701 defect)",
-    find: 'var m=_asMember(id)||(id===_meGid?Object.assign({},ME,{id:_meGid}):',
-    repl: 'var m=_asMember(id)||(id===_meGid?ME:',
+    find: 'var m = asMember(id) || (id === meId ? Object.assign({}, me, { id: meId }) :',
+    repl: 'var m = asMember(id) || (id === meId ? me :',
     expect: "the roster offers + Mod on YOUR OWN row",
   },
   {
     name: "SILENT: the same fallback written longhand",
-    find: 'var m=_asMember(id)||(id===_meGid?Object.assign({},ME,{id:_meGid}):',
-    repl: 'var m=_asMember(id)||(id===_meGid?Object.assign({},ME,{id:_meGid,name:ME.name}):',
+    find: 'var m = asMember(id) || (id === meId ? Object.assign({}, me, { id: meId }) :',
+    repl: 'var m = asMember(id) || (id === meId ? Object.assign({}, me, { id: meId, name: me.name }) :',
     silent: true,
   },
 ];
