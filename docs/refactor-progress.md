@@ -120,7 +120,7 @@ extraction.** No guard reads this file; keeping it true is on the author.
 ## State out of `App` (hooks, since 2026-12-26)
 
 A different move from the component extraction above, with its own rules: `ARCHITECTURE.md`, "State that has left
-`App` for a hook of its own". Done: `lib/useOfflineStates.js` (the states kept offline), `lib/useRouteRatings.js` (the open climb's stars, difficulty breakdown and hazard votes), `lib/useCommentThreads.js` (comment threads), `lib/useMyItineraries.js` (saved trip plans), `lib/usePushPermission.js` (phone-notification permission), `lib/usePolicyPrompt.js` (the policy notice), `lib/useFriends.js` (friends and friend requests), `lib/useGroupFeeds.js` (the read half of groups), `lib/useGroupDiscover.js` (finding a group to join), `lib/useCrewDays.js` (settling on a day), `lib/useCrewMembers.js` (who is in a crew). Pick the next with
+`App` for a hook of its own". Done: `lib/useOfflineStates.js` (the states kept offline), `lib/useRouteRatings.js` (the open climb's stars, difficulty breakdown and hazard votes), `lib/useCommentThreads.js` (comment threads), `lib/useMyItineraries.js` (saved trip plans), `lib/usePushPermission.js` (phone-notification permission), `lib/usePolicyPrompt.js` (the policy notice), `lib/useFriends.js` (friends and friend requests), `lib/useGroupFeeds.js` (the read half of groups), `lib/useGroupDiscover.js` (finding a group to join), `lib/useCrewDays.js` (settling on a day), `lib/useCrewMembers.js` (who is in a crew), `lib/useCrewUpdates.js` (what a crew shares), `lib/useGroupMembership.js` (getting into and out of a group). Pick the next with
 `npm run measure:app-seams`; the order is in `docs/codebase/cleanup-priorities.md`, item 18.
 
 ## Next
