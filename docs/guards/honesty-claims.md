@@ -432,6 +432,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       judged on FAIL lines only; the harness refuses any expectation already present in the green
       run. Case 1 is the real caption restored **verbatim**. **Two must stay SILENT** — a different
       honest wording, and *"logged"* once the branch really is fed logs.
+- **`check:offline-claims` and the hook** (2026-12-26): the download handlers and their toasts live in
+  `lib/useOfflineStates.js`, which the guard reads as `ClimbMatch.jsx`'s text through `MOVED`. That file is not in
+  the dense one-line style, so the pattern for the state-download toast allows spaces around `+`; write any new
+  pattern over that file the same way.
 - **`check:offline-claims`** asserts that **an offline promise is backed by the mechanism that makes
   it true**. The offline feature is the **state download** (Home's Pinned states, Manage areas);
   the per-route trip pack removed in #2368 came back as the route page's **Save offline** (`lib/SaveMapOffline.jsx`), and since 2026-11-19 **§11** asserts what that one-climb save promises: a failed map never unpacks the page; the save writes the route's photos and topos (`savePackMedia`, `pack: true`) and removing the climb removes exactly those; climbers' tracks, the area row and the neighbouring climbs are written at save time AND read back through `useRouteTracks`, `useArea` / `fetchRouteArea` and `useAreaRoutes`, with a failed read left out of the save. §5 lets a Help sentence that names the button (*Save offline*) mention photos, topos and the map, because §11 now backs it; the state-download sentences are still required to say photos and map tiles are not saved. Static (Babel over `ClimbMatch.jsx`,

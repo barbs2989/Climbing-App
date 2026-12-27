@@ -44,7 +44,8 @@ const bail = (guard, msg) => {
 // must see BOTH, or a component in the new folder is invisible to it — the #547 shape again, one
 // directory over. So the list is built here, once, and every guard takes it from here.
 //
-//   componentFiles(root)             → every .jsx/.tsx under lib/ (flat) and src/components/ (recursive)
+//   componentFiles(root)             → every .jsx/.tsx under lib/ (flat) and src/components/ (recursive),
+//                                      plus each hook moved out of App (lib/use<Thing>.js in MOVED)
 //   componentFiles(root, { js: true }) → ...plus the .js/.ts modules beside them (db.js, auth.js, ...)
 //
 // Root-relative, sorted, so two guards agree on the order. lib/ missing or empty is a hard failure
@@ -68,6 +69,10 @@ export function componentFiles(root, { js = false, guard = "a guard" } = {}) {
   };
   const comp = path.join(root, "src/components");
   if (fs.existsSync(comp)) walk(comp);
+  // A HOOK moved out of App (lib/use<Thing>.js, registered in MOVED) is App's own code: it shows toasts and makes
+  // writes. It is a .js file, which the default list leaves out, so a guard that walks "the component files" beside
+  // a raw read of ClimbMatch.jsx would stop seeing it (check:preview-claims counted 11 fewer toasts, 2026-12-26).
+  for (const f of MOVED_ALL) if (/^lib\/use\w+\.js$/.test(f) && !out.includes(f) && fs.existsSync(path.join(root, f))) out.push(f);
   return out.sort();
 }
 
@@ -278,6 +283,9 @@ export const MOVED = {
     "src/components/PartnerRequirementsPanel.tsx",
   ],
   "ClimbMatch.jsx": [
+    // A HOOK, not a component: App's offline-states state and handlers (2026-12-26, the first slice of App's own
+    // state to move out). Same contract: one `export default function`, every import on one line.
+    "lib/useOfflineStates.js",
     "src/components/YearInClimbing.tsx",
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",
