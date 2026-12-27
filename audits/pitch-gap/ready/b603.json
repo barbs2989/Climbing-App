@@ -1,0 +1,134 @@
+{
+ "ak_sheep_creek_2_secret_journey": {
+  "area": "ak_sheep_creek_2",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Moderate ice up a snow chute for two pitches, ending below the vertical pillar."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "notes": "The crux: technical ice up the vertical pillar to the rim of the canyon, protected with screws."
+   }
+  ],
+  "set": {
+   "descent_text": "At the top, go left along the canyon rim to an avalanche chute and walk down it to the floor of the canyon."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108941659"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108941659": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_sheep_creek_2_secret_journey.txt"
+   },
+   "changed": "Grouped entry for the first two pitches plus the pillar; walk-off lines. Review: removed the None rappels line (the way down is a snow chute); descent note kept. Table kept: the text gives two pitches to the pillar and the stored count is three.",
+   "pitch_count_found": 3,
+   "other_findings": "",
+   "unsure": "The pillar is taken as the third pitch alone, which the text implies but does not number."
+  }
+ },
+ "az_hard_to_swallow": {
+  "area": "az_kor_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 40,
+    "notes": "A crack that steepens through the left side of a small roof leads to a ledge. Move right into a small ramping corner with a black streak, then work up and right to the next big ledge and belay under the main corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 37,
+    "bolts": 2,
+    "anchor": "1 bolt backed up with gear",
+    "notes": "Start up the corner and leave it rightward onto the face before the white corner begins. Two bolts lead to cracks passing the right ends of both roofs; the belay is just left of a small oak."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7+",
+    "lengthM": 30,
+    "bolts": 3,
+    "notes": "Go a short way up the corner, then step left onto the face by a pedestal that is sturdier than it appears. Pass two bolts up and left to a big slanting ledge with some loose dirt and rock, move carefully to its right end and finish past one more bolt."
+   }
+  ],
+  "set": {
+   "rappels": "None. Hike right from the top and go down the Hiker's Gully to your gear.",
+   "descent_text": "Walk off to the right and descend the Hiker's Gully back to your gear near the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107398144"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107398144": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_hard_to_swallow.txt"
+   },
+   "changed": "Three pitches with grades and lengths; walk-off lines.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "az_ranger_danger_wall_chinatown": {
+  "area": "az_ranger_danger_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 52,
+    "notes": "Follow the line of weakness up to a large tree, using nuts and doubled cams up to 4 inches; a 5 inch piece is optional."
+   },
+   {
+    "pitch": "2",
+    "grade": "4th class",
+    "lengthM": 18,
+    "notes": "Easy scrambling to move the belay up to the higher tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10 A0",
+    "lengthM": 34,
+    "notes": "About 21 m of 5.8, with two aid moves and a 5.10 move right at the end. Carry small nuts and cams up to 2 inches."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200463192"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200463192": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_ranger_danger_wall_chinatown.txt"
+   },
+   "changed": "Three pitches with grades and lengths from a terse list; descent fields already stored.",
+   "pitch_count_found": 3,
+   "other_findings": "Text also offers a walk-off as an alternative to the two-rope rappel; stored rappels and descent_text omit it.",
+   "unsure": "The source is a terse list and the third pitch splits its grade between 5.8 climbing, two aid moves and a final 5.10 move."
+  }
+ },
+ "skip_reasons": {
+  "ut_the_wonderette": "no per-pitch text",
+  "ut_triangle_wall_a_day_in_scotland": "no per-pitch text; descent fields already stored",
+  "wy_alpine_cow": "text describes unclimbed pitches; unfinished route",
+  "wy_desbandere": "no per-pitch text",
+  "wy_dietschy_ridge": "no per-pitch text; descent_text already stored",
+  "wy_free_spirit": "pitches not divided clearly (rope lengths and one belay only)",
+  "wy_northeast_chimney": "no per-pitch text",
+  "wy_school_route": "no per-pitch text",
+  "ab_armadillo_buttress_macaroon": "no per-pitch text; descent fields already stored",
+  "ab_corona_creek_swipe_right": "no per-pitch text; V-thread descent with no rope reach",
+  "ab_kid_goat_buttress_gaslight": "grades only, no per-pitch text",
+  "ab_mount_patterson_riptide": "no per-pitch text; descent fields already stored",
+  "ak_jack_river_jack_river": "no per-pitch text; only a 40 m rappel noted, over one-rope reach and no two-rope statement",
+  "ak_victor_creek_victor_creek_4": "no per-pitch text (no belays named)",
+  "az_acropolis_medusa": "no per-pitch text",
+  "az_closer": "grades only, and text says four pitches against three stored",
+  "az_good_zzzzzs": "no per-pitch text; writer unsure of pitch breaks",
+  "az_riverside_tower_salty_dog_direct": "no per-pitch text; rappel only barely reaches with stretch",
+  "az_seldom_seen_dome_s_come_on_back": "no per-pitch text; rappel reach for the descent not stated",
+  "ut_super_slab_super_slab_ice": "no per-pitch text; tree rappels with no rope reach, so no descent line",
+  "wy_therapy_direct": "running prose; the lower two belays are not stated, so the pitch breaks would be a reading",
+  "ab_wasootch_slabs_a21": "no per-pitch text; 30 m rope on a 30 m route with no rappel count or stations"
+ }
+}

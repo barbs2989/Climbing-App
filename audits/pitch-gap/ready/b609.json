@@ -1,0 +1,105 @@
+{
+ "wy_4_majo_ranch_n_facing_moonrise": {
+  "area": "wy_4_majo_ranch_n_facing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3+",
+    "lengthM": 50,
+    "notes": "Introductory ice leading up to the foot of the steep curtain, where the serious climbing starts."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5",
+    "lengthM": 40,
+    "notes": "A vertical curtain, WI5 when fat. In lean conditions it turns into scattered ice mushrooms on the steep wall, with unavoidable WI6 moves."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "lengthM": 40,
+    "notes": "Optional continuation over an ice bulge above the curtain."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105792068"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105792068": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_4_majo_ranch_n_facing_moonrise.txt"
+   },
+   "changed": "Three leads from running prose; stored descent fields kept. Review: took the rappel sentence out of the pitch 3 notes (no rope reach given).",
+   "pitch_count_found": 3,
+   "unsure": "Leads are not numbered in the text and the third is described as optional."
+  }
+ },
+ "yt_caribou_mountain_going_goating": {
+  "area": "yt_caribou_mountain",
+  "set": {
+   "rappels": "None. Hike down to skier's left of the face and back to the parking pullout."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124924623"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124924623": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/yt_caribou_mountain_going_goating.txt"
+   },
+   "changed": "Walk-off line only; no pitch-by-pitch text.",
+   "pitch_count_found": 0
+  }
+ },
+ "ab_0_west_col_crag_giddy_up_corner": {
+  "area": "ab_0_west_col_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Climb the crack in a right-facing feature, then move left into a loose corner and build a gear belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts without hangers",
+    "notes": "Continue over loose rock to the top. The bolted anchor there currently has no hangers, so it cannot be clipped as it stands."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122529364"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122529364": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_0_west_col_crag_giddy_up_corner.txt"
+   },
+   "changed": "Two leads from a very short description with one named belay; descent not described.",
+   "pitch_count_found": 2,
+   "unsure": "The source is a single line, so the table is thin."
+  }
+ },
+ "skip_reasons": {
+  "vt_mount_pisgah_stormy_monday": "no per-pitch text; rappel has no stated rope reach",
+  "wa_bears_breast_mountain_infinite_beauty": "stored table and descent already as good as the text allows; no rappel statement",
+  "wa_bears_breast_mountain_timeless_treasure": "stored table and descent already as good as the text allows; no rappel statement",
+  "wa_little_sister_southeast_ridge": "stored fields already filled; text adds nothing",
+  "wa_the_monk_odine": "stored table, rappels and descent already filled",
+  "wy_2_schoolhouse_creek_illogicicle_illogicicle": "only the first pitch is described; descent not given",
+  "wy_5_dental_floss_tryptich_pillars_dental_floss": "no per-pitch text",
+  "wy_8_hawkeye_ranch_area_one_arm_bandit": "lead breaks are unclear; descent already stored and no clear no-rappel statement",
+  "wy_lower_vegas_wall_the_fish_ladder": "link-up of other routes; no pitches of its own",
+  "wy_medicine_bow_peak_area_duncan_s_lieback": "no per-pitch text; only the start of another route is named",
+  "wy_medicine_bow_peak_area_guillotine": "pitches grouped without detail and total differs from stored count",
+  "wy_ne_face": "no per-pitch text; rappels on the descent have no stated rope reach",
+  "wy_taminah_arete_sunrise_ridge": "no per-pitch text; descent fields already filled",
+  "wy_the_big_guy": "separate lines on a boulder, not successive pitches; descent not clearly given",
+  "wy_the_old_log_dam_hippie": "text too unclear for pitches or a descent",
+  "wy_therapy_session": "lead breaks are not all marked; descent not given",
+  "wy_west_face": "no per-pitch text; descent fields already filled",
+  "yt_escarpment_mountain_solar_flare": "ice sections, not pitches; descent not given",
+  "yt_lower_swiss_wall_babounas": "no per-pitch text; descent not described",
+  "ab_bow_falls_area_gorby_falls": "no per-pitch text; descent fields already filled",
+  "ut_nagunt_mesa_west_ridge_proper": "no per-pitch text; descent from the top is left unclear",
+  "wy_sky_lounge": "no per-pitch text; rappels give no rope length or drop lengths"
+ }
+}

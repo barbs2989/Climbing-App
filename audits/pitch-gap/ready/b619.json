@@ -1,0 +1,264 @@
+{
+  "co_the_mist": {
+    "area": "co_waterfall_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin on El Sueño for three bolts, then break right onto the slab, taking care around a large, precarious loose block. A couple more bolts lead to a strange overhanging crack that trends left; above it, meander to a belay you rig yourself on the second ramp. Long slings and many quickdraws help against rope drag."
+      },
+      {
+        "pitch": "2",
+        "notes": "Edge upward past three bolts to a spot where another would be welcome and only a poor cam is to be had, then step into the upper headwall, where a good hold and cam placement await. Finish at the anchor shared with El Sueño."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108227584"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108227584": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_mist.txt"
+      },
+      "changed": "Two-lead table; no descent stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "co_third_buttress_kangaroof": {
+    "area": "co_third_buttress",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Scramble up from a start just right of the neighbouring line to a steep slab that goes at about 5.8 and leads to the large overhang, where a belay is optional. Trend left along a crack and shallow corner and pull over the lip, the crux, with good but very strenuous gear at the lip. Easier rock leads to a belay.",
+        "crux": true
+      },
+      {
+        "pitch": "2",
+        "notes": "Head up and to the right without difficulty, then climb a short dihedral to the top.",
+        "grade": "5.7"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/124663552"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124663552": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_third_buttress_kangaroof.txt"
+      },
+      "changed": "Two-lead table, taking the optional belay under the overhang as linked. No rappel line: rope reach not stated. Review: removed the capitalised route abbreviation.",
+      "pitch_count_found": 2,
+      "unsure": "The belay under the overhang is optional, so the split into two leads is read from the belay above the lip."
+    }
+  },
+  "co_ymca_right_variation_aka_tom_s_crack_attack": {
+    "area": "co_dome_the_4",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb a short, fairly wide crack to a ledge just under a triangular roof and belay. Carrying on past the ledge in one lead is likely possible."
+      },
+      {
+        "pitch": "2",
+        "notes": "A dihedral full of bushes goes up some 20 feet; then choose a way past the roof; the right side has hand jams and good gear. The exit crosses ledges and a brief wider part of the corner, with some exposure, bushes and loose rock. The crux takes a #4 Camalot nicely."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105761184"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105761184": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_ymca_right_variation_aka_tom_s_crack_attack.txt"
+      },
+      "changed": "Two-lead table, one-rope rappel line, descent text and single station. Review: removed rappel table, rappels line and descent text: no rope length or drop length stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "id_bath_rock_east_soap_direct": {
+    "area": "id_bath_rock_east",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on the rock just right of the layback crack that begins Soap on a Rope, then head straight up the face, giving Bath Time a wide berth on its left side. Belay at a horizontal crack beneath a steep section."
+      },
+      {
+        "pitch": "2",
+        "notes": "Carry on to the summit, staying about 10 feet or more left of the Bath Time bolts. The crux appears to be surmounting, from its left side, a 3 foot shield whose edges are fragile, just above the belay."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "Descend southeast from the true top of the summit block, which involves a couple of steps taken sitting down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/124725821"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124725821": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_bath_rock_east_soap_direct.txt"
+      },
+      "changed": "Two-lead table split at the optional horizontal-crack belay; walk-down lines. Review: removed crux flag (hedged in the text; note keeps it).",
+      "pitch_count_found": 2,
+      "unsure": "The belay is offered as optional, and the crux is only said to seem to be above it."
+    }
+  },
+  "id_cougar_face": {
+    "area": "id_parking_lot_rock_east",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Set off up broken rock far out to the left of the line Tow Away Zone. The runout face, a little gritty, leads to a sloping ramp below the cracky corner features. Belay there."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow cracks and features up gritty slab to the summit. Protection is sparse, so climb with care."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118066722"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118066722": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_cougar_face.txt"
+      },
+      "changed": "Two-lead table; no descent stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "id_north_face": {
+    "area": "id_castle_rock_north_spur",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "The start is a clumsy gully crack; protect it with gear before the first bolt (a stick clip may be an option), then pull onto the face and follow the bolts and left arete. Expect plenty of lichen.",
+        "bolts": 7,
+        "anchor": "chains"
+      },
+      {
+        "pitch": "2",
+        "notes": "Carry on up the left arete along the bolts.",
+        "bolts": 6,
+        "anchor": "chains"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107676670"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107676670": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_north_face.txt"
+      },
+      "changed": "Two-lead table with bolt counts and chain anchors; no descent stated.",
+      "pitch_count_found": 2,
+      "unsure": "The second lead has little description beyond the arete and its bolt count."
+    }
+  },
+  "id_scuffin_up": {
+    "area": "id_west_face_chimney_rock",
+    "set": {
+      "rappels": "None. Walk off to the right from the big ledge under Fun Roof.",
+      "descent_text": "From the large ledge under Fun Roof at the end of the climb, walk off to the right."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107223039"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107223039": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_scuffin_up.txt"
+      },
+      "changed": "No table (the text treats it as one lead). Walk-off lines. Review: removed the roof-pitch alternative from the descent text."
+    }
+  },
+  "id_upper_rabbit_creek_rock_west_face_baby_falcon": {
+    "area": "id_upper_rabbit_creek_rock_west_face",
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/203127870"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203127870": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_upper_rabbit_creek_rock_west_face_baby_falcon.txt"
+      },
+      "changed": "No table (no belay division given). Rappel line and descent text. Review: removed lowering on 80 m rope (no spare over 40 m); named the two stations."
+    }
+  },
+  "id_west_face_fugitive": {
+    "area": "id_west_face",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "An easy slab sits right under the corner; go up it and belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow the crack system up into a tight dihedral that finishes the route; expect dirty rock. A tree about 20 feet back from the top serves as an anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123675280"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123675280": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_west_face_fugitive.txt"
+      },
+      "changed": "Two-lead table; descent already stored.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored descent_text mentions a two-rope rappel."
+    }
+  },
+  "ky_3_up_rising_wall_bed_time_for_aj": {
+    "area": "ky_3_up_rising_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "A sharply angled corner leads to a ledge and bolt anchor. A standard rack covers this lead.",
+        "anchor": "bolt anchor"
+      },
+      {
+        "pitch": "2",
+        "notes": "Step left to begin the wide crack, which needs large cams in the 4 to 6 Black Diamond sizes.",
+        "grade": "5.6"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123241538"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123241538": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_3_up_rising_wall_bed_time_for_aj.txt"
+      },
+      "changed": "Two-lead table; no descent stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "co_the_nothing_wall_bastian_bux": "no stated split into the two leads; rappel reach and walk-off both uncertain",
+    "co_the_slabernacle_hail_mary": "no per-pitch text (described as one lead); no descent stated",
+    "co_the_slabernacle_o_brother_where_art_thou": "no per-pitch text (belay only optional); no descent stated",
+    "co_the_slabernacle_plastic_jesus": "no per-pitch text (described as one lead); no descent stated",
+    "co_the_unknown": "second lead not described (many top-out options); no descent stated",
+    "co_toby_crag_second_arete": "no per-pitch text",
+    "co_west_colfax": "no per-pitch text (two alternative anchors); no descent stated",
+    "co_west_slot": "no per-pitch text",
+    "ct_thunder_bolt_crack": "split given only for a start on another route; no descent stated",
+    "id_great_wall_yahoo": "no per-pitch text",
+    "id_se_slab": "upper lead not described; no descent stated",
+    "id_zig_zag_corner": "no per-pitch text (belay location not fixed); no descent stated",
+    "co_thunderdome_buttress_furiosa": "split into two leads not stated (anchor on a ledge, no belay said); descent already stored",
+    "co_twin_owls_2_arm_and_hammer": "upper part only points at Sky Route, with no description or lead count; no descent stated",
+    "ia_golden_bowl_red_rocks_south_face_unknown": "end of first lead not stated (no anchor there); no descent stated"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "ut_duchesne_river_ice_faders": {
+    "area": "ut_duchesne_river_ice",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "WI3",
+        "lengthM": 8,
+        "notes": "The first of two ice curtains. It usually forms thin and weakly bonded, and good screw placements are hard to find."
+      },
+      {
+        "pitch": "2",
+        "grade": "WI4",
+        "lengthM": 11,
+        "notes": "The second curtain is steeper than the first. Expect thin, poorly attached ice here too, with little reliable protection."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/200231531"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200231531": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_duchesne_river_ice_faders.txt"
+      },
+      "changed": "Two pitch entries, one per curtain. Review: kept the hedge on the screws and dropped the inferred word lower.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored length 21 m; the two curtain heights add to about 18 m."
+    }
+  },
+  "ut_gold_knob_slabs_nw_ridge_slabs_gold_knob": {
+    "area": "ut_gold_knob_slabs",
+    "set": {
+      "descent_text": "Carry on to the summit of Gold Knob, take its trail down to Warner Lake and follow the road back to your car."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/122647863"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122647863": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_gold_knob_slabs_nw_ridge_slabs_gold_knob.txt"
+      },
+      "changed": "No pitch table (open scramble). Added a descent line. Review: removed the None rappels line, since the climbing is 5th class and downclimbing is one of the ways off."
+    }
+  },
+  "ut_moon_rocks_area_chewbacca_s_tower": {
+    "area": "ut_moon_rocks_area",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "2 bolts",
+        "notes": "The route begins in a broad crack on the south face; climb it directly to a clear stance with a two-bolt anchor. The rock on this tower is very soft."
+      },
+      {
+        "pitch": "2",
+        "anchor": "2 bolts",
+        "notes": "Follow the thin crack for about 20 feet to a prominent horizontal, shift a few moves right, and take the wide crack above. Roughly 15 feet of free moves then gain the summit and its two bolts."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/200624431"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200624431": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_moon_rocks_area_chewbacca_s_tower.txt"
+      },
+      "changed": "Two pitches split at the mid anchor. No rappel line: no rope reach given. Review: kept the split: the text places a two-bolt anchor at a clear stance and continues from it.",
+      "pitch_count_found": 2,
+      "unsure": "Pitch numbers are inferred from the mid-route two-bolt anchor, and the text does not say outright to belay there."
+    }
+  },
+  "ut_the_middle_fork_ice_climbs_arch_falls": {
+    "area": "ut_the_middle_fork_ice_climbs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 21,
+        "anchor": "Fixed anchor",
+        "notes": "Climb the lower ramp, where the ice is usually thin. After about 70 feet find a fixed anchor in an alcove left of the free-hanging pillar."
+      },
+      {
+        "pitch": "2",
+        "anchor": "Tree",
+        "notes": "Take the steep free-standing pillar with care, as it can be creaky and insecure, to a lower-angle trough. Scratch up thin ice in the trough, passing a bolt, to an anchor on a tree."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/118682747"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118682747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_middle_fork_ice_climbs_arch_falls.txt"
+      },
+      "changed": "Two pitches split at the alcove anchor. No descent given. Review: kept the split at the stated fixed anchor, with the second lead ending at the tree anchor.",
+      "pitch_count_found": 2
+    }
+  },
+  "ut_the_white_wall_250_route": {
+    "area": "ut_the_white_wall",
+    "set": {
+      "rappels": "None. Walk off to the south down the Blowhard trail.",
+      "descent_text": "Walk off from the top, heading south down the Blowhard trail."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/203662168"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203662168": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_white_wall_250_route.txt"
+      },
+      "changed": "Descent lines only; no pitch division in the text."
+    }
+  },
+  "ut_tonka_tower": {
+    "area": "ut_tonka_tower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Fairly easy, reasonably well protected climbing leads to a chimney. Climb it and belay at the top; carrying on to the summit is possible but adds rope drag. Watch for loose rock."
+      },
+      {
+        "pitch": "2",
+        "notes": "A bolt ladder with fairly wide spacing finishes on the summit. Aid it, or free climb it at 5.11 with a somewhat heady feel above the bolts. Long slings help if aiding."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105717700"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105717700": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tonka_tower.txt"
+      },
+      "changed": "Two pitches: chimney belay then summit bolt ladder. Review: kept the chimney belay, which the text states, although it also allows linking to the summit.",
+      "pitch_count_found": 2,
+      "unsure": "The chimney belay is optional in the text, which allows continuing to the summit with more rope drag.",
+      "other_findings": "Stored grade 5.9; the text gives 5.8 A0 or 5.11."
+    }
+  },
+  "ut_valentine_crack": {
+    "area": "ut_dragon_arch",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8",
+        "anchor": "Slung flake",
+        "crux": true,
+        "notes": "Follow the main right-facing crack system. Fairly easy climbing reaches a hard 5.8 move that takes a number 2 Camalot well, followed by a long lieback. There are old pitons along the way; pass the group of three and belay higher at a slung flake."
+      },
+      {
+        "pitch": "2",
+        "notes": "A wide crack on the left and a bottomed seam on the right, with a gritty face between them. It is hard to protect without large gear."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105741464"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105741464": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_valentine_crack.txt"
+      },
+      "changed": "Two pitches split at the slung flake. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "ut_waterfall_canyon_malan_roof": {
+    "area": "ut_waterfall_canyon",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "Natural gear",
+        "notes": "Pull the blocky roof with an airy move at the lip; you can build a cluster of cams before committing. Continue up the slab on smooth varnished quartzite with hand-size gear and belay on a shelf."
+      },
+      {
+        "pitch": "2",
+        "notes": "Shift the belay up a shelf or two, then work through a tricky 5.9 section. Loose, suspect rock in the last few bands leads to the top of the tower."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/124054430"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124054430": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_waterfall_canyon_malan_roof.txt"
+      },
+      "changed": "Two pitches split at the shelf belay. No descent given. Review: removed the cam sizes from pitch 1; the text does not say where the crux is.",
+      "pitch_count_found": 2,
+      "unsure": "The text does not say which pitch holds the crux gear placements, so no pitch is flagged as crux."
+    }
+  },
+  "va_lower_ridge_trail_slabs_macchiato_machine": {
+    "area": "va_lower_ridge_trail_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "Gear",
+        "notes": "Jam the long hand crack up the nose of the slab until it ends, then pass through some trees to a small opening below the steep top wall and build a gear anchor. A 60 m rope reaches with some to spare."
+      },
+      {
+        "pitch": "2",
+        "notes": "Traverse right, then climb up through a notch to finish on the ridge trail."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/127333452"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/127333452": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_lower_ridge_trail_slabs_macchiato_machine.txt"
+      },
+      "changed": "Two pitches split at the gear anchor below the top wall.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "ut_diamond_the_haylie_s_direct": "no stated belay between the two pitches",
+    "ut_echo_to_henefer_ice_naked_in_tennies": "no per-pitch text",
+    "ut_echo_to_henefer_ice_tombstone_falls": "no per-pitch text",
+    "ut_empirical_route": "text has three pitches against a stored two; descent already filled",
+    "ut_hidden_wall_2_unknown": "not climbed by the writer; no per-pitch text",
+    "ut_lost_world_butte_unknown_5_10": "no per-pitch text; descent only points at another route and anchors are doubtful",
+    "ut_main_canyon_road_ice_pompeii": "no per-pitch text",
+    "ut_notch_mt_ibantik_lk_ice_mixed_scott_ish_scratchin": "no per-pitch text; descent already filled",
+    "ut_petrified_bear_s_dick": "no split point between pitches",
+    "ut_sabbath_slab_sabbath_slab": "no per-pitch text",
+    "ut_sand_dunes_battle_of_wills": "no per-pitch text",
+    "ut_the_box_canyon_ice_climbs_two_worms": "only the top pitch is described",
+    "ut_trick_or_treat_wall_relentless": "one pitch described against a stored two",
+    "ut_twin_drainages_the_midge": "no per-pitch text; no rope reach for the rappels",
+    "vt_05w_easy_gully_area_2_big_bruiser": "prose gives three leads against a stored two; rope wording unclear for descent",
+    "ut_intensive_care_slab_tenesmus": "single lead described against a stored two; one-rope descent gives no rope length"
+  }
+}
