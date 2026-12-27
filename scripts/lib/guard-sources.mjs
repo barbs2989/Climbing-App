@@ -288,6 +288,7 @@ export const MOVED = {
     "lib/useOfflineStates.js",
     "lib/useRouteRatings.js", // the open climb's stars, difficulty breakdown and hazard votes (2026-12-26)
     "lib/useCommentThreads.js", // which comment threads are read, and what a climber can do to a comment (2026-12-26)
+    "lib/useMyItineraries.js", // the trip plans a climber saved for themselves (2026-12-26)
     "src/components/YearInClimbing.tsx",
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",
