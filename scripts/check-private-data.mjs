@@ -138,6 +138,12 @@ await as(NEW, "select claim_my_crew_email_invites()");
 check((await one("select status from crew_members where crew_id = $1 and user_id = $2", [CREW, NEW])).status === "invited", "once it is confirmed, the invite is theirs");
 check((await chat(NEW)) === 0, "invited is not in: they cannot read the chat yet");
 await must(NEW, "update crew_members set status = 'confirmed' where crew_id = $1 and user_id = $2 returning crew_id", [CREW, NEW], "they accept the invite that came by email");
+// the organizer invites somebody by email, then blocks them: the invite must not let them in (0700)
+await db.query("insert into crew_email_invites (crew_id, email, invited_by) values ($1, 'zed@example.test', $2)", [CREW, ANA]);
+await db.query("insert into blocked_users (blocker, blocked) values ($1, $2)", [ANA, ZED]);
+await must(ZED, "select claim_my_crew_email_invites() as n", [], "somebody the organizer has blocked signs in without an error");
+check(!(await one("select 1 as x from crew_members where crew_id = $1 and user_id = $2", [CREW, ZED])).x, "and an invite sent to their email before the block does not put them in the crew");
+await db.exec(`delete from crew_email_invites where email = 'zed@example.test'; delete from blocked_users where blocked = '${ZED}'`);
 check((await chat(NEW)) === 1, "and read the chat");
 await must(NEW, "insert into crews_messages (crew_id, user_id, body) values ($1, $2, 'I am in') returning id", [CREW, NEW], "and write in it");
 const CREW2 = (await must(EVE, "insert into crews (route_id, created_by) values ('r2', $1) returning id", [EVE], "another climber has another crew")).id;

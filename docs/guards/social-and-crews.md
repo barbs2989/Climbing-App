@@ -75,7 +75,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     relative import by name. Mutation-tested on Node 20: swapping SHA-256 for SHA-1 in `hooksig.ts` fails 11 checks.
 
 - **`check:private-data` — CAN SOMEBODY REACH WHAT IS NOT THEIRS? (owner, 2026-12-26.)** Replays every migration into
-  PGlite and asks 851 questions. **(1) Journeys**, and at each step the people who are not there yet or no longer:
+  PGlite and asks 853 questions. **(1) Journeys**, and at each step the people who are not there yet or no longer:
   invited, asked to join, left, blocked, not a friend. **(2) Every table** as a climber with nothing to do with the
   row and as a guest: read it, change any one column, delete it, write one in the owner's name. The rows are made up
   from the schema (every column that references a climber is the owner; constraints dropped, triggers off while they
