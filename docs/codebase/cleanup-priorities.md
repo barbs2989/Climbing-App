@@ -64,9 +64,9 @@ What is left is the smaller tidy-ups, and the largest job, breaking up `App`, wh
   their own caching and retry (the forecast and conditions screens mostly).
 - **Timers:** 149 "wait N milliseconds, then…" calls with 37 different waits; they work until a slow phone
   makes the wait too short.
-- **Files that import each other in a circle:** 9 of the 18 database-access files do, and 14 files import the
-  core file that imports them back. That second shape took the live site down on 2026-10-23; a guard has
-  covered the dangerous form of it since.
+- **Files that import each other in a circle:** 14 files import the core file that imports them back. That shape
+  took the live site down on 2026-10-23; a guard has covered the dangerous form of it since. (The 9 database-access
+  files that did the same were untied on 2026-12-26, and `check:db-import-cycles` keeps them so.)
 - **Seven detail columns hold more than one data shape.** `watch_out` is an object on 9,962 climbs, a list on
   2,515 and a plain string on 2,131; `gear`, `what_to_bring` and `pitch_detail` come in two or three shapes
   each. The app copes in one place (`dbRouteToCamel`), which is right. Every audit and job script that reads

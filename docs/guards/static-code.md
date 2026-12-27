@@ -1489,6 +1489,21 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   component under `src/components/`, or whether `undo` really reverses `apply`. It also reads `saveEdit` (Edit profile): the
   editor closes on the tap, so its toasts must say it is saving, that it saved, and, signed out, that the edit stays on this device.
 
+- **`check:db-import-cycles`** (2026-12-26, in build) — no file of the data layer imports another one in a circle. Nine
+  of the 18 `lib/db-*.js` files did (one knot: profile, search, catalog-more, route-row, photo-files, moderation, photos,
+  logs, contributions), each ring closed by ONE small helper living in the wrong file. Five moves untied all of it, and
+  no function body changed: `isUnknownColumn` to `lib/db-shared.js`, `placeSpellings` to `lib/search.js`,
+  `ancestorSeason` to `lib/db-route-row.js`, `photoStorageKey` to `lib/db-photo-files.js`, and the two
+  area-latest-report hooks (they read climb logs) to `lib/db-logs.js`. The guard builds the graph from `import … from`
+  and `export … from` with comments blanked (every domain file's header comment says *Import from "./db.js"*, which a
+  plain grep counts as 19 imports of the barrel), and fails on any ring, naming each edge inside it.
+  - **Cannot see:** a ring that passes through a file outside the data layer (`lib/offline.js`, `lib/queryClientRef.js`);
+    measured 2026-12-26, none of those imports a `db-*.js` file back. A lazy `import()` is deliberately not an edge.
+  - **Fails closed** when it reads fewer than 15 files or finds fewer than 15 re-exports in `lib/db.js`.
+  - **Proved on the old code:** run against the commit before the moves it prints the nine-file ring and its 18 edges.
+    `--self-test` plants a two-file ring, a domain file importing the barrel and a multi-line re-export.
+  - **The fix is never a lazy import.** Move the helper to where it belongs.
+
 - **`check:one-home`** (2026-12-24, in build) — a rule that was written out in several files, with copies that had started
   to differ, now has one home, and a new copy fails. `RULES` in the script is the list: what the rule is, its home, and the
   pattern a copy shows (comments blanked first). First entry: the distance between two points, `lib/geo.js`, which had
