@@ -60,6 +60,8 @@ const CREWS = [
 const CONNS = [{ id: id("f1"), requester: REQ, addressee: UID, status: "pending", note: "We met at Index last month.", created_at: "2026-12-20T00:00:00Z", responded_at: null }, { id: id("f2"), requester: UID, addressee: MATE, status: "accepted", note: null, created_at: "2026-11-01T00:00:00Z", responded_at: "2026-11-02T00:00:00Z" }, { id: id("f3"), requester: OTHER, addressee: UID, status: "accepted", note: null, created_at: "2026-10-01T00:00:00Z", responded_at: "2026-10-02T00:00:00Z" }];
 const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: null, area_type: "country", route_count: 14620 }];
 const STATES = [{ id: "us_washington", name: "Washington", path: "usa.washington", parent_id: "usa", area_type: "state", route_count: 14620 }];
+// A region with areas under it, and a crag with walls: the two page orders the leaf crag "wa" does not draw.
+const TREE = [["skykomish", "Skykomish Valley", "usa.washington.skykomish", "region", "us_washington", 812], ["castle", "Castle Rock", "usa.washington.skykomish.castle", "crag", "skykomish", 240], ["baring", "Baring Wall", "usa.washington.skykomish.baring", "crag", "skykomish", 64], ["upper", "Upper Castle", "usa.washington.skykomish.castle.upper", "wall", "castle", 140], ["lower", "Lower Castle", "usa.washington.skykomish.castle.lower", "wall", "castle", 100]].map(([id, name, path, area_type, parent_id, route_count]) => ({ id, name, path, area_type, parent_id, route_count, lat: 47.8, lng: -121.5, blurb: "Granite walls above the river, from short sport climbs beside the road to long trad lines on the upper cliffs." }));
 let EXTRA = {}; try { EXTRA = (await import("./probe-pages-look-fixture.mjs")).default({ id, UID, MATE, OTHER, REQ, ymd, area, PEOPLE }); } catch (e) { console.log("no extra answers:", e.message); }
 // The look the owner chose for each screen (2026-12-25, "do all that you recommend but leave log a climb alone"): a = open rows, b = quiet cards.
 // Home, Climbs and Log a climb are protected: a source line that draws a box there is never changed for another screen.
@@ -95,8 +97,9 @@ try {
     if (/\/rest\/v1\/crews\?/.test(u)) return json(r, one ? CREWS[0] : CREWS);
     if (/profile_tracked_lists/.test(u)) return json(r, one ? { keys: ["fifty", "bulgers", "cascade"] } : [{ keys: ["fifty", "bulgers", "cascade"] }]);
     if (/\/rest\/v1\/climb_logs\?/.test(u)) return json(r, /select=id&|select=route_id&/.test(u) ? [] : LOGS);
+    if (/\/rest\/v1\/areas\?/.test(u) && /area-(region|crag)|wide-region/.test(screen)) { const hit = TREE.find(x => new RegExp("[?&]id=eq\\." + x.id + "(&|$)").test(u)); if (hit) return json(r, one ? hit : [hit]); const kids = (u.match(/parent_id=eq\.([a-z_]+)/) || [])[1]; if (kids) return json(r, TREE.filter(x => x.parent_id === kids)); }
     if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=(eq\.wa|in\.\(wa\))(&|$)/.test(u)) return json(r, []); if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
-    if (/\/rest\/v1\/routes\?/.test(u)) { if (/area_id=(eq|in)[.(]+wa/.test(u)) return json(r, one ? CRAG[0] : CRAG); const rows = ROUTES.filter(x => u.includes(x.id)); return json(r, one ? rows[0] || null : rows); }
+    if (/\/rest\/v1\/routes\?/.test(u)) { if (/area_id=(eq|in)[.(]+wa/.test(u)) return json(r, one ? CRAG[0] : CRAG); const rows = ROUTES.filter(x => u.includes(x.id)).map(x => /area-(region|crag)|wide-region/.test(screen) && x.area_id === "wa" ? { ...x, area_id: "upper", areas: TREE[3] } : x); return json(r, one ? rows[0] || null : rows); }
     (asked[screen] = asked[screen] || {})[what] = (u.split("?")[1] || "").slice(0, 400);
     return json(r, one ? null : []);
   });
@@ -135,6 +138,14 @@ try {
   await step("settings", async () => { await menu(/^Settings/); await page.waitForTimeout(1500); await shot("settings"); });
   await step("notifications", async () => { await go(""); await until(/Notifications/); const n = page.getByRole("button", { name: /Notifications/ }).first(); await n.click(); await page.waitForTimeout(1500); await shot("notifications"); });
   await step("climber", async () => { await menu(/^Friends/); await until(/River/); await page.getByText("River Walker").first().click(); await page.waitForTimeout(3000); await shot("climber"); });
+  for (const [name, aid, title] of [["area-region", "skykomish", /Skykomish Valley/], ["area-crag", "castle", /Castle Rock/]]) await step(name, async () => {
+    await go("?area=" + aid); want(await until(title), name + " drawn"); await until(/Classic climbs/i); await page.waitForTimeout(3000);
+    const top = await page.evaluate(() => { const y = re => { const n = [...document.querySelectorAll("button,h2,[role=heading],div")].filter(e => !e.children.length || e.tagName === "BUTTON" || e.tagName === "H2").find(e => re.test((e.innerText || "").trim())); return n ? Math.round(n.getBoundingClientRect().top) : null; }; return { finder: y(/^Route finder/), objectives: y(/^\d*\s*Objectives$/), classics: y(/^Classic climbs/i), suggested: y(/^Suggested climbs/), areas: y(/^(Areas|Walls)\b.*\d/i) }; });
+    log("order", name, JSON.stringify(top));
+    want(top.finder != null && top.finder < 700, "Route finder is on the first screen"); want(top.classics < top.suggested && top.suggested < top.areas, "classics, then suggestions, then the areas");
+    want(await page.locator("[data-objectives-here]").first().innerText() === "2", "the Objectives button counts climbs below the area");
+    await page.screenshot({ path: `${DIR}/${name}-first-screen.png` }); await shot(name);
+  });
   await step("area", async () => { await go("?area=wa"); await until(/Index Town Walls/); await page.waitForTimeout(4000); await shot("area"); });
   await step("route", async () => {
     await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), "route drawn"); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2500); await shot("route-overview");
@@ -219,6 +230,7 @@ try {
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.some(n => /^wide/.test(n))) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
+    await wide("region", async () => { await go("?area=skykomish"); await until(/Skykomish Valley/); await until(/Classic climbs/i); await page.waitForTimeout(3000); });
     await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
     await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Your profile/); }); await wide("ranks", async () => { await go(""); await tap(/^Ranks$/); await page.waitForTimeout(3000); }); await wide("groups", async () => { await go(""); await tap(/^Menu$/); await page.getByRole("button", { name: /^Groups/ }).first().click(); await page.waitForTimeout(2500); });
     /* At website width the page footer has its own Settings link, later in the page and under the open Menu: the Menu row is the FIRST match. */ const menuSettings = async () => { await go(""); await tap(/^Menu$/); await page.getByRole("button", { name: /^Settings/ }).first().click(); await page.waitForTimeout(1200); }; await wide("settings", menuSettings); await wide("settings-privacy", async () => { await menuSettings(); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/Manage areas/); });
