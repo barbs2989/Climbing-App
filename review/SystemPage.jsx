@@ -2,7 +2,7 @@
 // works, even the smallest details"). Each part has docs/system/<part id>.md, written from the code;
 // `check:system-map` fails the build when a part has none, when a section is missing, or when the page does not name
 // something the map says the part holds. The same pages are what the agent team reads before it changes a part and
-// what the night reader compares with the code.
+// what the team's reader compares with the code.
 //
 // A page is fetched only when its part is opened (one small file each), and drawn from plain data by
 // lib/mini-markdown.mjs: nothing written in a page becomes markup or a link.
