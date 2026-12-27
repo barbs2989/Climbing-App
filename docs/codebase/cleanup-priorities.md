@@ -110,12 +110,17 @@ output before and after; and a function handed back for an effect to call needs 
 (`lib/usePushPermission.js`) and the policy notice (`lib/usePolicyPrompt.js`). Moving the trip plans turned up a
 bug: one account's plans stayed on screen after sign-out; they now go with the account.
 
+**Then the first parts of the tangled areas (same day):** friends and friend requests
+(`lib/useFriends.js`: the lists, their read and the four request handlers, which turned out to be closed once
+measured apart from everything that only READS the friends list) and the read half of groups
+(`lib/useGroupFeeds.js`: rows into the posts and events the screens draw).
+
 **What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
-three that are not clean yet: groups (37), friends (43), crews (69). For those the first job is to split the
+handlers of groups (37) and all of crews (69), and what is left of friends (blocking, mutual friends). For those the first job is to split the
 handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Cut down the border of groups, then friends, then crews in `App` (split each handler that reaches
+**Note item:** Cut down the border of groups, then crews in `App` (split each handler that reaches
 across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
