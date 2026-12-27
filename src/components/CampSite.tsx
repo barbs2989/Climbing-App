@@ -86,7 +86,7 @@ export default function CampSite({b,i,calc,dayCount,slept,prev,hideWhy}: CampSit
   return <div style={{background:C.card,...glowCard(tone,C.card),borderRadius:12,marginBottom:ROUTE_GAP,overflow:"hidden"}}>
     <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} style={{minHeight:44,boxSizing:"border-box",padding:"12px 12px",cursor:more?"pointer":"default"}}>
       <div style={{display:"flex",alignItems:"flex-start",gap:12}}>
-        <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>{"☾"}</div>
+        <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone===C.blue?C.text:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>{"☾"}</div>
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}>
             <div style={{fontSize:14,fontWeight:700,color:C.text,minWidth:0,wordBreak:"break-word",lineHeight:1.3}}>{nm}</div>

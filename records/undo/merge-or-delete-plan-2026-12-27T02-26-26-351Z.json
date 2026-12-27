@@ -1,0 +1,993 @@
+{
+ "job": "merge-or-delete",
+ "plan": "audits/area-duplicates-2026-12-26/plan.json",
+ "steps": [
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "qc_le_dome",
+    "keepName": "Le Dôme",
+    "keepIn": "qc_parc_national_des_grands_jardins",
+    "drop": "qc_le_d_me",
+    "dropName": "Le Dôme",
+    "dropIn": "qc_03_charlevoix",
+    "climbs": 1,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "Same name and the same pin to the metre. The saved source page files Le Dôme under Charlevoix › Parc National des Grands-Jardins at that pin; the twin holds only the dome's one ice climb."
+   },
+   "before": {
+    "keep": {
+     "id": "qc_le_dome",
+     "name": "Le Dôme",
+     "parent_id": "qc_parc_national_des_grands_jardins",
+     "path": "canada.qc.qc_03_charlevoix.qc_parc_national_des_grands_jardins.qc_le_dome",
+     "area_type": "crag",
+     "region": "Quebec",
+     "lat": 47.6854,
+     "lng": -70.64055,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 45,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "trad",
+     "coords_approx": false,
+     "name_search": "le dome",
+     "disciplines": [
+      "sport",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "qc_le_d_me",
+     "name": "Le Dôme",
+     "parent_id": "qc_03_charlevoix",
+     "path": "canada.qc.qc_03_charlevoix.qc_le_d_me",
+     "area_type": "crag",
+     "region": "Quebec",
+     "lat": 47.6854,
+     "lng": -70.64054,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 1,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "ice",
+     "coords_approx": false,
+     "name_search": "le dome",
+     "disciplines": [
+      "ice"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": null,
+     "parking_lat": 47.6813996,
+     "parking_lng": -70.64138,
+     "parking_name": "Dome parking lot",
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "qc_le_d_me",
+     "pk": {
+      "id": "qc_le_d_me_le_d_me"
+     },
+     "tbl": "routes"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "nh_stonehouse_pond_2",
+    "keepName": "Stonehouse Pond",
+    "keepIn": "nh_southeast_seacoast",
+    "drop": "nh_stonehouse_pond_ice_climbs",
+    "dropName": "Stonehouse Pond",
+    "dropIn": "nh_coastal_southern_nh",
+    "climbs": 0,
+    "subAreas": 1,
+    "moveRefs": true,
+    "why": "Same name and identical pin. The keeper holds the pond's seven rock walls; the twin is the ice listing of the same cliff, one sub-area (Main Cliff Face, 2 climbs)."
+   },
+   "before": {
+    "keep": {
+     "id": "nh_stonehouse_pond_2",
+     "name": "Stonehouse Pond",
+     "parent_id": "nh_southeast_seacoast",
+     "path": "usa.new_hampshire.nh_southeast_seacoast.nh_stonehouse_pond_2",
+     "area_type": "crag",
+     "region": "New Hampshire",
+     "lat": 43.1998,
+     "lng": -71.0964,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "Stonehouse Pond is a granite cliff of roughly 150 feet above a quiet pond in Barrington, in the southeast corner of the state. The rock is coarse pegmatitic granite, and the walls turn in different directions, so there is usually a sunny or a shady option. Most of the climbing is bolted sport, with a smaller share of trad routes that want extra gear. Difficulty skews toward the 5.11 and 5.12 range, with a handful of moderates and a few harder lines above. Reaching some of the routes means using ledges and steep hillside, so it is not the easiest place to bring dogs, kids or a big group. Bring a bag for your trash and keep human waste well back from the water.",
+     "route_count": 38,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": null,
+     "coords_approx": false,
+     "name_search": "stonehouse pond",
+     "disciplines": [
+      "bouldering",
+      "sport",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "granite",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "nh_stonehouse_pond_ice_climbs",
+     "name": "Stonehouse Pond",
+     "parent_id": "nh_coastal_southern_nh",
+     "path": "usa.new_hampshire.nh_coastal_southern_nh.nh_stonehouse_pond_ice_climbs",
+     "area_type": "region",
+     "region": "New Hampshire",
+     "lat": 43.1998,
+     "lng": -71.0964,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 2,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": null,
+     "coords_approx": false,
+     "name_search": "stonehouse pond",
+     "disciplines": [],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "parent_id",
+     "id": "nh_stonehouse_pond_ice_climbs",
+     "pk": {
+      "id": "nh_main_cliff_face_2"
+     },
+     "tbl": "areas"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "mn_north_quarry_area",
+    "keepName": "North Quarry Area",
+    "keepIn": "mn_blue_mounds_state_park_luverne",
+    "drop": "mn_north_quarry_area_2",
+    "dropName": "North Quarry Area",
+    "dropIn": "mn_bouldering_blue_mounds",
+    "climbs": 0,
+    "subAreas": 3,
+    "moveRefs": true,
+    "why": "Same name, 170 m apart in Blue Mounds State Park. The keeper holds the quarry's twelve roped buttresses; the twin is the bouldering listing of the same quarry, three sub-areas, none sharing a name with the keeper's."
+   },
+   "before": {
+    "keep": {
+     "id": "mn_north_quarry_area",
+     "name": "North Quarry Area",
+     "parent_id": "mn_blue_mounds_state_park_luverne",
+     "path": "usa.minnesota.mn_blue_mounds_state_park_luverne.mn_north_quarry_area",
+     "area_type": "region",
+     "region": "Minnesota",
+     "lat": 43.69698,
+     "lng": -96.18544,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 71,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": null,
+     "coords_approx": false,
+     "name_search": "north quarry area",
+     "disciplines": [],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "mn_north_quarry_area_2",
+     "name": "North Quarry Area",
+     "parent_id": "mn_bouldering_blue_mounds",
+     "path": "usa.minnesota.mn_blue_mounds_state_park_luverne.mn_bouldering_blue_mounds.mn_north_quarry_area_2",
+     "area_type": "region",
+     "region": "Minnesota",
+     "lat": 43.6957595238095,
+     "lng": -96.1866171428571,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 37,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": null,
+     "coords_approx": false,
+     "name_search": "north quarry area",
+     "disciplines": [],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "parent_id",
+     "id": "mn_north_quarry_area_2",
+     "pk": {
+      "id": "mn_north_quarry_talus"
+     },
+     "tbl": "areas"
+    },
+    {
+     "col": "parent_id",
+     "id": "mn_north_quarry_area_2",
+     "pk": {
+      "id": "mn_kanaranzi_boulders"
+     },
+     "tbl": "areas"
+    },
+    {
+     "col": "parent_id",
+     "id": "mn_north_quarry_area_2",
+     "pk": {
+      "id": "mn_cube_the"
+     },
+     "tbl": "areas"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "ct_grey_matter_area_the",
+    "keepName": "Grey Matter Area, The",
+    "keepIn": "ct_eastern_coastal_slope",
+    "drop": "ct_grey_matter_area",
+    "dropName": "Grey Matter Area.",
+    "dropIn": "ct_killingworth",
+    "climbs": 5,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "One crag listed twice. The roped page corrects the bouldering page's own directions (Blue/Orange trail, 'not Blue/Red as mentioned elsewhere'), and the bouldering page names Grey Matter, a climb on the roped page, as its best. Source pages read 2026-12-26."
+   },
+   "before": {
+    "keep": {
+     "id": "ct_grey_matter_area_the",
+     "name": "Grey Matter Area, The",
+     "parent_id": "ct_eastern_coastal_slope",
+     "path": "usa.connecticut.ct_eastern_coastal_slope.ct_grey_matter_area_the",
+     "area_type": "crag",
+     "region": "Connecticut",
+     "lat": 41.35342,
+     "lng": -72.59526,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "The Grey Matter Area is a compact, steep crag tucked in the woods opposite Chatfield Hollow Main Wall on Connecticut's eastern coastal slope. It has six routes: five sport lines and one trad crack. Grades run from 5.9 to 5.13, with most of the routes around 5.11. The wall faces east. The base is reached by following the Blue trail and then the Blue and Orange trail.",
+     "route_count": 6,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "sport",
+     "coords_approx": false,
+     "name_search": "grey matter area the",
+     "disciplines": [
+      "sport",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "amphibolite",
+     "rock_basis": "mapped",
+     "aspect": "E",
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "ct_grey_matter_area",
+     "name": "Grey Matter Area.",
+     "parent_id": "ct_killingworth",
+     "path": "usa.connecticut.ct_eastern_coastal_slope.ct_killingworth.ct_grey_matter_area",
+     "area_type": "crag",
+     "region": "Connecticut",
+     "lat": 41.359,
+     "lng": -72.5868,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "Grey Matter Area is a small crag of boulder problems in Killingworth, one of the pockets of rock around Chatfield Hollow State Park off Route 80. There are five problems, all bouldering, from V2 to V4, three of them at V3. Starting from the dirt climbers' lot, the walk follows the road in and then the blue-and-red-dot alternate trail, which takes about 20 minutes to reach the base.",
+     "route_count": 5,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "bouldering",
+     "coords_approx": false,
+     "name_search": "grey matter area",
+     "disciplines": [
+      "bouldering"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "gneiss",
+     "rock_basis": "researched",
+     "aspect": "E",
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "ct_grey_matter_area",
+     "pk": {
+      "id": "ct_plum_picker"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "ct_grey_matter_area",
+     "pk": {
+      "id": "ct_dark_matter_stand"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "ct_grey_matter_area",
+     "pk": {
+      "id": "ct_unnamed_3"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "ct_grey_matter_area",
+     "pk": {
+      "id": "ct_proper_hygiene"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "ct_grey_matter_area",
+     "pk": {
+      "id": "ct_unnamed_2"
+     },
+     "tbl": "routes"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "co_daniels_park",
+    "keepName": "Daniels Park",
+    "keepIn": "co_denver_south",
+    "drop": "co_daniels_park_2",
+    "dropName": "Daniels Park",
+    "dropIn": "co_south_platte",
+    "climbs": 4,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "One park listed under two regions. The bouldering page is a park close to Denver with a view; its own pin (39.417,-105.469) is a region placeholder, which ours had already replaced. The keeper matches its source page and pin. Source pages read 2026-12-26."
+   },
+   "before": {
+    "keep": {
+     "id": "co_daniels_park",
+     "name": "Daniels Park",
+     "parent_id": "co_denver_south",
+     "path": "usa.colorado.co_denver_metropolitan_area_bouldering_and_buildering.co_denver_south.co_daniels_park",
+     "area_type": "crag",
+     "region": "Colorado",
+     "lat": 39.47206,
+     "lng": -104.92318,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 2,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "trad",
+     "coords_approx": false,
+     "name_search": "daniels park",
+     "disciplines": [
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "sandstone",
+     "rock_basis": "mapped",
+     "aspect": null,
+     "parking_lat": 39.472682,
+     "parking_lng": -104.915778,
+     "parking_name": "Daniels Gate Trailhead",
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "co_daniels_park_2",
+     "name": "Daniels Park",
+     "parent_id": "co_south_platte",
+     "path": "usa.colorado.co_south_platte.co_daniels_park_2",
+     "area_type": "crag",
+     "region": "Colorado",
+     "lat": 39.48107,
+     "lng": -104.92833,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "A small gneiss bouldering area at Daniels Park in the South Platte region. Four routes are recorded.",
+     "route_count": 4,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "bouldering",
+     "coords_approx": false,
+     "name_search": "daniels park",
+     "disciplines": [
+      "bouldering"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "gneiss",
+     "rock_basis": "mapped",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "co_daniels_park_2",
+     "pk": {
+      "id": "co_conspiracy"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_daniels_park_2",
+     "pk": {
+      "id": "co_blood_pebble"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_daniels_park_2",
+     "pk": {
+      "id": "co_ankle_breaker"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_daniels_park_2",
+     "pk": {
+      "id": "co_dynamic_crimp"
+     },
+     "tbl": "routes"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "co_alberta_falls_wall",
+    "keepName": "Alberta Falls Wall",
+    "keepIn": "co_rmnp_rock",
+    "drop": "co_alberta_falls_wall_2",
+    "dropName": "Alberta Falls Wall",
+    "dropIn": "co_glacier_gorge_trailhead_ice",
+    "climbs": 6,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "One wall, summer and winter: the winter source page links to the summer page and gives the same pin (40.3009,-105.6430). Our twin's pin, 1.5 km off, is wrong. Source pages read 2026-12-26."
+   },
+   "before": {
+    "keep": {
+     "id": "co_alberta_falls_wall",
+     "name": "Alberta Falls Wall",
+     "parent_id": "co_rmnp_rock",
+     "path": "usa.colorado.co_rmnp_rock.co_alberta_falls_wall",
+     "area_type": "crag",
+     "region": "Colorado",
+     "lat": 40.30078,
+     "lng": -105.64276,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 1,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "trad",
+     "coords_approx": false,
+     "name_search": "alberta falls wall",
+     "disciplines": [
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "metamorphic rock",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "co_alberta_falls_wall_2",
+     "name": "Alberta Falls Wall",
+     "parent_id": "co_glacier_gorge_trailhead_ice",
+     "path": "usa.colorado.co_rmnp_rock.co_glacier_gorge_trailhead_ice.co_alberta_falls_wall_2",
+     "area_type": "crag",
+     "region": "Colorado",
+     "lat": 40.29242,
+     "lng": -105.65711,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "Alberta Falls Wall is a cliff of about 400 feet that rises over the hiking path to Alberta Falls, roughly half an hour or a bit more on foot from the Glacier Gorge Trailhead. It tends to be out of the wind, which makes it a handy pick for a foul or short winter day. Six ice and mixed routes climb it, with two WI3 lines and mixed grades from M3 to M9. The easier climbing follows the large gully on the left, while the central buttress has stiffer, gear-protected mixed pitches. Expect some moss and loose rock.",
+     "route_count": 6,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "mixed",
+     "coords_approx": false,
+     "name_search": "alberta falls wall",
+     "disciplines": [
+      "ice",
+      "mixed"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": null,
+     "rock_basis": null,
+     "aspect": "E",
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_the_delorean"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_mawty_s_big_day"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_left_dihedral"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_alberta_falls_wall_in_winter"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_duncan_donuts"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "co_alberta_falls_wall_2",
+     "pk": {
+      "id": "co_alberta_falls_wall_2_big_buck_aka_cheese_ravioli"
+     },
+     "tbl": "routes"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "al_grotto",
+    "keepName": "Grotto",
+    "keepIn": "al_sand_rock",
+    "drop": "al_the_grotto_bouldering",
+    "dropName": "The Grotto (Bouldering)",
+    "dropIn": "al_sand_rock_bouldering",
+    "climbs": 7,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "The boulder problems of the same rock, pins 30 m apart, split off on 2026-12-25 (#4777). The owner's rule for a crag and its bouldering listing is one area (0221)."
+   },
+   "before": {
+    "keep": {
+     "id": "al_grotto",
+     "name": "Grotto",
+     "parent_id": "al_sand_rock",
+     "path": "usa.alabama.al_sand_rock.al_grotto",
+     "area_type": "crag",
+     "region": "Alabama",
+     "lat": 34.18027,
+     "lng": -85.81621,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "The Grotto is a compact sandstone section of Sand Rock, also known as Cherokee Rock Village, a county park near Leesburg above Weiss Lake. It offers a mix: mostly sport routes with a few trad lines. Roped grades stretch from the 5.8 range up into the 5.13s and one 5.14, so it works for intermediates and strong climbers alike. It is best known for a short, burly roof crack. As elsewhere in the park, the sandstone is gritty and should be left alone after rain.",
+     "route_count": 15,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "sport",
+     "coords_approx": false,
+     "name_search": "grotto",
+     "disciplines": [
+      "bouldering",
+      "sport",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "sandstone",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": "Drive up County Road 70 to the lot at the top of the ridge in the county park.",
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "al_the_grotto_bouldering",
+     "name": "The Grotto (Bouldering)",
+     "parent_id": "al_sand_rock_bouldering",
+     "path": "usa.alabama.al_sand_rock.al_sand_rock_bouldering.al_the_grotto_bouldering",
+     "area_type": "crag",
+     "region": "Alabama",
+     "lat": 34.1803,
+     "lng": -85.81654,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 7,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "bouldering",
+     "coords_approx": false,
+     "name_search": "the grotto bouldering",
+     "disciplines": [
+      "bouldering"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "sandstone",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_a_fin_problem"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_cormany_slab"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_squatter"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_that_one_bolt_boulder"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_aircraft_carrier"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_trump_hands"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "al_the_grotto_bouldering",
+     "pk": {
+      "id": "al_the_grotto_bouldering_switchback"
+     },
+     "tbl": "routes"
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "ca_tombstone",
+    "keepName": "Tombstone",
+    "keepIn": "ca_valley_of_the_moon",
+    "drop": "ca_tombstone_area_bouldering",
+    "dropName": "Tombstone Area Bouldering",
+    "dropIn": "ca_votm_bouldering",
+    "climbs": 2,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "The boulder problems of the same rock, pins 10 m apart, split off on 2026-12-25 (#4777). The owner's rule for a crag and its bouldering listing is one area (0221)."
+   },
+   "before": {
+    "keep": {
+     "id": "ca_tombstone",
+     "name": "Tombstone",
+     "parent_id": "ca_valley_of_the_moon",
+     "path": "usa.california.ca_san_diego_county.ca_south_san_diego_county.ca_valley_of_the_moon.ca_tombstone",
+     "area_type": "crag",
+     "region": "California",
+     "lat": 32.62636,
+     "lng": -116.08077,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "Tombstone is a small rock formation in the Valley of the Moon area, on the San Diego and Imperial county line. Its base is about 200 yards uphill to the east from where the dirt road ends. A crack starts low on the left, slants rightward and then becomes a wide crack heading straight up, which gives the formation its look. The rock is tonalite.",
+     "route_count": 3,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "trad",
+     "coords_approx": false,
+     "name_search": "tombstone",
+     "disciplines": [
+      "sport",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "tonalite",
+     "rock_basis": "mapped",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "ca_tombstone_area_bouldering",
+     "name": "Tombstone Area Bouldering",
+     "parent_id": "ca_votm_bouldering",
+     "path": "usa.california.ca_san_diego_county.ca_south_san_diego_county.ca_valley_of_the_moon.ca_votm_bouldering.ca_tombstone_area_bouldering",
+     "area_type": "crag",
+     "region": "California",
+     "lat": 32.62648,
+     "lng": -116.0807,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 2,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "bouldering",
+     "coords_approx": false,
+     "name_search": "tombstone area bouldering",
+     "disciplines": [
+      "bouldering",
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "tonalite",
+     "rock_basis": "mapped",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "ca_tombstone_area_bouldering",
+     "pk": {
+      "id": "ca_layback_crack_2"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "ca_tombstone_area_bouldering",
+     "pk": {
+      "id": "ca_roadside_slopers"
+     },
+     "tbl": "routes"
+    }
+   ]
+  }
+ ]
+}

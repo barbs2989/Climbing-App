@@ -47,6 +47,7 @@ import net from "node:net";
 import fs from "node:fs";
 import { chromium } from "playwright-core";
 import { assertQuietBox } from "./lib/quiet-box.mjs";
+import { pressDismiss } from "./lib/press-dismiss.mjs";
 import { overlayStates, NEEDS_EXTRA_STATE, EXTRA_STATE_OPENERS, TOP_PROBES, assertKnownOverlays, buildRouteDetailOpener, routeDetailSource } from "./lib/overlay-scaffold.mjs";
 
 // Popups that open somewhere other than their top ON PURPOSE, by overlay name, each with its reason.
@@ -204,6 +205,20 @@ const scan = () => page.evaluate(async () => {
   return { roots: roots.length, rows: out };
 });
 
+// DOES THE WAY OUT WORK? (owner, 2026-12-26: "X out button didn't work on edit trip report. Do any other buttons
+// don't work?") Being on screen and tappable is not closing. After the scan, the same control is PRESSED with a real
+// pointer at its centre, and the popup must answer: its layer is gone, another layer opened over it (a "Discard?"
+// sheet), or what it shows changed (a ← Back inside a stepped flow). A press that changes nothing is a dead control.
+// It is read twice (0.7 s, then 2.5 s more) because a close that waits on a save or an animation is slow, not dead.
+let pressed = 0;
+const pressAndJudge = async (name) => {
+  const errsBefore = pageErrors.length;
+  const p = await pressDismiss(page);
+  if (!p) return;
+  pressed++;
+  if (!p.did) fail(name, `pressing "${p.ctl}" did NOTHING: the popup is still open, showing the same thing, with nothing opened over it${pageErrors.length > errsBefore ? " (it threw: " + pageErrors[pageErrors.length - 1] + ")" : ""}. A way out that runs a save, a check or a hand-off first must still close when that step has nothing to do or fails.`);
+};
+
 const load = async (qs, settle) => {
   await page.goto(base + qs, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForTimeout(settle);
@@ -237,11 +252,15 @@ for (const t of TABS) {
 // verified nothing. Injection-tested: breaking the anchor used to pass. Assert the app is
 // actually on screen before believing anything below.
 //
+//
+// Read on Home, not on whichever tab the baseline loop above ended on: that was Groups, whose empty
+// screen is under the 200-character floor since its header became figures (#4924, 2026-12-26).
 // NOTE ON WHY THE NAV IS NOT ENOUGH: index.html paints a boot placeholder that MIRRORS the
 // real nav (that is what check:boot exists to keep in sync), so `Climbs`/`Logbook` are on
 // screen before React mounts and stay there if it never does. During the injection test the
 // blank app reported `nav present: true` at 58 characters of text. The character count is
 // what actually separates the shell from the app; the nav check only rules out a 404.
+await load("?zt=today", 2200);
 const booted = await page.evaluate(() => {
   const t = document.body.innerText || "";
   return { chars: t.length, hasNav: /Climbs/.test(t) && /Logbook/.test(t) };
@@ -305,6 +324,7 @@ for (const name of overlays) {
     continue;
   }
   judge(name, landed);
+  await pressAndJudge(name);
 }
 
 function judge(name, landed) {
@@ -338,6 +358,7 @@ for (const name of overlays.filter((n) => EXTRA_STATE_OPENERS[n])) {
   if (x.viewport) await page.setViewportSize({ width: 390, height: 844 });
   if (err || !r.roots) { fail(name, err ? `its opener threw: ${err}` : "its EXTRA_STATE_OPENERS entry opened nothing — the gate it builds has changed"); continue; }
   judge(name, { tab: "routes" + (x.viewport ? ` @${x.viewport.width}px` : ""), ...r });
+  if (!x.viewport) await pressAndJudge(name);
 }
 
 // Where the openings no flag alone builds land (TOP_PROBES): at the top, or — the control — on their field.
@@ -353,6 +374,7 @@ for (const [name, p] of Object.entries(TOP_PROBES)) {
   if (p.expect === "top" && down > 1) fail(name, `${p.what}: opens scrolled ${down}px down, not at its top`);
   else if (p.expect === "target" && down <= 1) fail(name, `${p.what}: opened at the top. Either the landing was removed, or this probe can no longer see a scrolled pane — in which case every "top" verdict above is unproven`);
   else log(`  ${name}`.padEnd(26) + `ok  (${p.expect === "top" ? "opens at its top" : `lands ${down}px down, on its field`}: ${p.what})`);
+  await pressAndJudge(name);
 }
 
 if (pageErrors.length) fail("page", `uncaught error(s): ${[...new Set(pageErrors)].join(" | ")}`);
@@ -382,10 +404,10 @@ if (notReached.length) {
 if (noControl.length) log(`\n  ${noControl.length} overlay(s) have no ✕ / ← Back at all (a menu, an alert, a stepped flow, a Cancel/Save bar), so nothing here was tested: ${noControl.join(", ")}`);
 
 if (!fails.length) {
-  log(`\ncheck:pinned-dismiss: ok — across ${checkedOverlays} overlay(s), ${pinned} ✕/Back stay on screen scrolled to the end, ${outside} sit outside the pane that scrolls; ${atTop} open at their top, and ${probed} asked-for opening(s) land where they should.\n`);
+  log(`\ncheck:pinned-dismiss: ok — across ${checkedOverlays} overlay(s), ${pinned} ✕/Back stay on screen scrolled to the end, ${outside} sit outside the pane that scrolls; ${atTop} open at their top, ${probed} asked-for opening(s) land where they should, and ${pressed} ✕/Back did something when pressed.\n`);
   process.exit(0);
 }
-console.error(`\ncheck:pinned-dismiss: ${fails.length} popup(s) whose way out leaves the screen or cannot be tapped, or that do not open where they should:\n`);
+console.error(`\ncheck:pinned-dismiss: ${fails.length} popup(s) whose way out leaves the screen, cannot be tapped or does nothing, or that do not open where they should:\n`);
 for (const f of fails) console.error("  " + f);
 console.error("");
 process.exit(1);

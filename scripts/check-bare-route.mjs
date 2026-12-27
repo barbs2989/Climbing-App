@@ -237,21 +237,29 @@ for (const d of [...CRAG, "alpine"]) {
   if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
   else ok("nearby fire: not on Reports");
   // REPORTS IS ITS OWN TAB (owner, 2026-12-16: on Conditions the reports sat too far down). The reports,
-  // "Been here lately?" and the tab bar's report COUNT belong to Reports (sub-tab `conditions`) and to
-  // nothing else: the first cut of the split left the count on Conditions ("Conditions 2", with no
-  // report on that tab), which every guard here passed because none of them looked.
+  // and "Been here lately?" belong to Reports (sub-tab `conditions`) and to nothing else.
+  // THE TAB BAR CARRIES NO NUMBER (owner note, 2026-12-26: "Remove reports number on scrolling bar").
+  // Until then Reports wore the report count ("Reports 2"), and the first cut of the split had left
+  // it on Conditions ("Conditions 2", with no report on that tab). Every tab is its word and nothing
+  // more; how many reports there are is said on the Reports tab itself. Read from the bar's own
+  // buttons, on the two tabs the count has sat on, so a number put back on ANY tab fails here.
+  const tabWords = (html) => { const at = html.indexOf("data-cm-route-tabs"); if (at < 0) return null; const bar = html.slice(at, html.indexOf("</div>", at)); return (bar.match(/<button[\s\S]*?<\/button>/g) || []).map((b) => text(b).trim()); };
   {
     const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     const ACT = [{ user: "Maya Chen", date: day(3), text: "Snow to the notch.", avatar: "", condTags: ["Dry"] },
                  { user: "Leo Park", date: day(9), text: "Dry and warm.", avatar: "", condTags: ["Dry"] }];
     for (const d of [...CRAG, ...ALPINE]) {
       const r = { ...bare(d, "5.9"), activity: ACT };
-      const rep = text(render(r, "conditions")), cond = text(render(r, "forecast"));
+      const repHtml = render(r, "conditions"), condHtml = render(r, "forecast");
+      const rep = text(repHtml), cond = text(condHtml);
+      const bars = [tabWords(repHtml), tabWords(condHtml)];
+      const numbered = bars.flatMap((b) => b || []).filter((w) => /\d/.test(w));
       const leaks = ["Been here lately?", "Maya Chen", "Trip Reports", "Send Reports"].filter((k) => cond.includes(k));
       if (!rep.includes("Been here lately?") || !rep.includes("Maya Chen") || !rep.includes("Leo Park")) fail(`${d}: the Reports tab does not list the route's reports`);
       else if (leaks.length) fail(`${d}: the Conditions tab still shows what climbers reported (${leaks.join(", ")})`);
-      else if (!/Reports\s+2\s+Safety/.test(rep) || /Conditions\s+2\s/.test(rep)) fail(`${d}: the tab bar's report count is not beside Reports`);
-      else ok(`${d}: reports and their count on Reports, none on Conditions`);
+      else if (bars.some((b) => !b || !b.some((w) => /^Reports\b/.test(w)) || !b.some((w) => /^Conditions\b/.test(w)))) fail(`${d}: could not read the route page's tab bar (no [data-cm-route-tabs] buttons named Conditions and Reports), so the no-number rule was not checked`);
+      else if (numbered.length) fail(`${d}: the tab bar prints a number on a tab (${[...new Set(numbered)].join(", ")}); a tab is its word only`);
+      else ok(`${d}: reports on Reports, none on Conditions, and no number on the tab bar`);
     }
   }
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and

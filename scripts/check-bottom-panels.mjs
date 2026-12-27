@@ -129,11 +129,14 @@ for (const d of DECLARED) {
   // notice covered the foot of every sheet (2026-11-23: the wall-order sheet's Send sat under "Read Terms").
   // The reservation for popups is two halves: App publishes the height, index.html ends every popup above it.
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const publishes = app.includes('setProperty("--cm-policy-h",policyH+"px")') && app.includes('setAttribute("data-policy-notice","")');
+  // The effect that publishes it left App for lib/usePolicyPrompt.js on 2026-12-26. That file is written one statement
+  // per line, so it is compared with its spaces taken out.
+  const policyHook = fs.readFileSync(path.join(ROOT, "lib", "usePolicyPrompt.js"), "utf8").replace(/\s+/g, "");
+  const publishes = policyHook.includes('setProperty("--cm-policy-h",policyH+"px")') && policyHook.includes('setAttribute("data-policy-notice","")');
   const rule = indexHtml.includes('html[data-policy-notice] [role="dialog"] { bottom: var(--cm-policy-h, 0px) !important; }');
   if ((!publishes || !rule) && !fails.some((f) => f.startsWith("PolicyUpdateNotice reserves no space inside POPUPS"))) {
     fails.push(
-      "PolicyUpdateNotice reserves no space inside POPUPS: " + (!publishes ? "ClimbMatch.jsx no longer writes --cm-policy-h / data-policy-notice to <html>" : "index.html no longer ends a [role=\"dialog\"] at var(--cm-policy-h)") + ".\n" +
+      "PolicyUpdateNotice reserves no space inside POPUPS: " + (!publishes ? "lib/usePolicyPrompt.js no longer writes --cm-policy-h / data-policy-notice to <html>" : "index.html no longer ends a [role=\"dialog\"] at var(--cm-policy-h)") + ".\n" +
       "      A popup is a fixed layer of its own, so the notice sits on its last rows -- its Send or Save --\n" +
       "      for as long as the notice is up. Both halves are required.");
   }

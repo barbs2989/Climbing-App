@@ -548,11 +548,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     3 km apart, same 0214 `catalog_key` — or that key with bouldering/boulders/mixed/problems also
     ignored when one name carries such a word. An ICE name never pairs with a BOULDERING name.
     Computed in JS from `areas` with the anon key; refuses a read under 40k rows.
-  - **100 pairs are LISTED as read** (`scripts/data/area-duplicates-baseline.json`), all different
+  - **168 pairs are LISTED as read** (2026-12-26; `scripts/data/area-duplicates-baseline.json`), all different
     places sharing a generic name: the West Face of Daff / Fairview / Cottage Domes, Warm-Up
     Boulders in several canyons, Kraft Boulders / Kraft Crags, Cathedral Boulders / Cathedral Peak.
     Do not re-read them. A pair NOT on the list is either one place twice (fold it; 0221's planner
     is `audits/area-pairs-2026-09-26/fold.mjs`) or a newly READ different place (`--write-baseline`).
+  - **A job that makes areas with `catalog.allow_duplicate` on must update this list in the same PR.** #4777 did not, and with
+    0667 and that night's pin fixes left the check red on 40 pairs for ten days. All 40 were read on 2026-12-26: 30 listed, 9 folded,
+    1 nested (`audits/area-duplicates-2026-12-26/`). A crag's boulders within 30 m are the same place; 300 m off, another.
   - **Proven to fail**: with Kraft Boulders / Kraft Crags removed from the list it exits 1 naming
     exactly that pair.
   - **BUCKET COPIES, third pass (0340, 2026-10-21)**: an area NAMED by a list of places — MP's

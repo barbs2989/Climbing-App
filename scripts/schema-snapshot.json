@@ -27,7 +27,9 @@
       "id",
       "kind",
       "message",
+      "op",
       "path",
+      "screen",
       "stack",
       "user_agent",
       "user_id"
@@ -1176,6 +1178,49 @@
     "screening_terms": [
       "category",
       "term"
+    ],
+    "system_checks": [
+      "check_key",
+      "checked_at",
+      "detail",
+      "label",
+      "ok",
+      "part",
+      "since"
+    ],
+    "system_incidents": [
+      "agent",
+      "approved_at",
+      "approved_by",
+      "attempts",
+      "detail",
+      "evidence",
+      "fingerprint",
+      "fix_url",
+      "id",
+      "opened_at",
+      "owner_reason",
+      "part",
+      "resolved_at",
+      "review_note",
+      "review_verdict",
+      "session_name",
+      "state",
+      "steps",
+      "take_back_at",
+      "take_back_by",
+      "taken_back_at",
+      "title",
+      "updated_at"
+    ],
+    "system_team": [
+      "heartbeat_at",
+      "id",
+      "paused",
+      "paused_at",
+      "paused_by",
+      "summary",
+      "summary_at"
     ],
     "topo_lines": [
       "created_at",

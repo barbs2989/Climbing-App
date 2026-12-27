@@ -42,7 +42,9 @@ if (files.length < 50) {
   process.exit(1);
 }
 
-const PATHISH = /\.(jsx?|tsx?|mjs|json|sql|md)$/;
+// html too: a case that edits index.html used to have the FILE read as its anchor, and "index.html" passed only
+// because a comment in ClimbMatch.jsx happened to hold those words (found 2026-12-26, when that comment moved).
+const PATHISH = /\.(jsx?|tsx?|mjs|json|sql|md|html)$/;
 const ANCHOR_KEYS = new Set(["find", "from"]);          // a literal anchor
 const EDIT_KEYS = new Set(["edit", "then", "also"]);     // an arrow doing the edit itself
 // Suites that plant nothing in a source file, so there is no anchor to rot. Each says what it feeds its guard

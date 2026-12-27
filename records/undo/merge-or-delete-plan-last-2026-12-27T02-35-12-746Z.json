@@ -1,0 +1,132 @@
+{
+ "job": "merge-or-delete",
+ "plan": "audits/area-duplicates-2026-12-26/plan-last.json",
+ "steps": [
+  {
+   "step": {
+    "op": "merge",
+    "kind": "area",
+    "keep": "nv_snake_eyes_wall",
+    "keepName": "Snake Eyes Wall",
+    "keepIn": "nv_lower_canyon",
+    "drop": "nv_snake_eyes_wall_bouldering",
+    "dropName": "Snake Eyes Wall Bouldering",
+    "dropIn": "nv_snake_eyes_corridor_bouldering",
+    "climbs": 4,
+    "subAreas": 0,
+    "moveRefs": true,
+    "why": "The boulder problems of the same rock, pins 20 m apart, split off on 2026-12-25 (#4777). The owner's rule for a crag and its bouldering listing is one area (0221)."
+   },
+   "before": {
+    "keep": {
+     "id": "nv_snake_eyes_wall",
+     "name": "Snake Eyes Wall",
+     "parent_id": "nv_lower_canyon",
+     "path": "usa.nevada.nv_southern_nevada.nv_keyhole_canyon.nv_lower_canyon.nv_snake_eyes_wall",
+     "area_type": "crag",
+     "region": "Nevada",
+     "lat": 35.71503,
+     "lng": -114.92544,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": "Snake Eyes Wall is a crag in Keyhole Canyon, between Boulder City and Searchlight. It has a few roped routes.",
+     "route_count": 3,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "trad",
+     "coords_approx": false,
+     "name_search": "snake eyes wall",
+     "disciplines": [
+      "trad"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "quartz monzonite",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    },
+    "drop": {
+     "id": "nv_snake_eyes_wall_bouldering",
+     "name": "Snake Eyes Wall Bouldering",
+     "parent_id": "nv_snake_eyes_corridor_bouldering",
+     "path": "usa.nevada.nv_southern_nevada.nv_keyhole_canyon.nv_lower_canyon.nv_snake_eyes_corridor_bouldering.nv_snake_eyes_wall_bouldering",
+     "area_type": "crag",
+     "region": "Nevada",
+     "lat": 35.71486,
+     "lng": -114.92557,
+     "elevation": null,
+     "avy_zone": null,
+     "blurb": null,
+     "route_count": 4,
+     "elevation_ft": null,
+     "prominence_ft": null,
+     "parent_peak": null,
+     "dominant_discipline": "bouldering",
+     "coords_approx": false,
+     "name_search": "snake eyes wall bouldering",
+     "disciplines": [
+      "bouldering"
+     ],
+     "approach": null,
+     "approach_min": null,
+     "rock": "quartz monzonite",
+     "rock_basis": "researched",
+     "aspect": null,
+     "parking_lat": null,
+     "parking_lng": null,
+     "parking_name": null,
+     "parking_note": null,
+     "season_months": null,
+     "walkin_gpx": null,
+     "walkin_kind": null,
+     "walkin_submission_id": null,
+     "is_grouping": false
+    }
+   },
+   "pointing": [
+    {
+     "col": "area_id",
+     "id": "nv_snake_eyes_wall_bouldering",
+     "pk": {
+      "id": "nv_constant_fight"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "nv_snake_eyes_wall_bouldering",
+     "pk": {
+      "id": "nv_the_ironcross"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "nv_snake_eyes_wall_bouldering",
+     "pk": {
+      "id": "nv_snake_eye"
+     },
+     "tbl": "routes"
+    },
+    {
+     "col": "area_id",
+     "id": "nv_snake_eyes_wall_bouldering",
+     "pk": {
+      "id": "nv_snake_eyes_wall_left"
+     },
+     "tbl": "routes"
+    }
+   ]
+  }
+ ]
+}

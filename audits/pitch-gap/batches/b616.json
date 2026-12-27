@@ -1,0 +1,292 @@
+{
+ "ca_the_notch_route": {
+  "area": "ca_ba_the_rostrum",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin from a comfortable ledge in the notch. Make a bold step right onto the rounded arete, very exposed, then jam up and left to the summit of the Rostrum. Protection is tiny gear up to 1.5 inches.",
+    "grade": "5.6"
+   },
+   {
+    "pitch": "2",
+    "notes": "Back in the notch, follow the easy corner that faces right up to the rim. Take a few pieces in the 2 to 3 inch range.",
+    "grade": "5.4"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106526396"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106526396": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_notch_route.txt"
+   },
+   "changed": "Two pitch entries and both descent lines; no rappel table since the second rappel can be replaced by a tyrolean. Review: removed both lines; the way off the top ends in climbing the corner (or a tyrolean), so the rappel covers only part of it. Table kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_top_secret": {
+  "area": "ca_upper_tier_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start just short of the end of the wall, where a ramp heads up toward Midnight Oil, and climb straight up. Aim for a high bolt, move left to the next one and follow the bolts to a ledge. Belay with gear at the same stance as Mommy's Little Monster.",
+    "anchor": "gear"
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the same ramp up and left to bolts, where the route ends.",
+    "anchor": "bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119406861"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119406861": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_top_secret.txt"
+   },
+   "changed": "Two leads taken from the prose, split at the ledge belay; no grades, lengths or descent given. Review: removed the easy corner from pitch 2 (its place is not stated); reworded the pitch 1 start. Ledge belay is stated in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_trilogy_rock_dogwood_arete": {
+  "area": "ca_trilogy_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the arete just left of a gully, to the right of Jam Time. Climb the face and broken cracks to a belay stance on the headwall."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on up the arete from the stance to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123445700"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123445700": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_trilogy_rock_dogwood_arete.txt"
+   },
+   "changed": "Two pitch entries; per-pitch grade omitted because both match the route grade. Review: removed route-wide rack from pitch 1.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_trilogy_rock_skyline_arete": {
+  "area": "ca_trilogy_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A bolted 80 foot rappel, anchored low in the descent gully on the west side, gets you to a pair of cracks under Trilojam. Climb the left-hand crack back up to the ledge beside the bolt anchor.",
+    "grade": "5.9+"
+   },
+   {
+    "pitch": "2",
+    "notes": "From the ledge left of the bolts, go up the middle of the broad arete. The face has no bolts and takes some care to protect with nuts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123445619"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123445619": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_trilogy_rock_skyline_arete.txt"
+   },
+   "changed": "Two leads: the left crack back to the ledge, then the arete. The 80 foot approach rappel is in the pitch 1 note only; no way down from the top is given. Review: kept the table; the text puts the climber back at the ledge before the arete.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.9; the text gives the left crack as 5.9+."
+  }
+ },
+ "ca_upper_poison_dome_west_face_only_slightly_deadly": {
+  "area": "ca_upper_poison_dome_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a crack of about 5.8 until it fades below a set of overlaps. Get past the first, traverse left beneath the second where protection is good, then take the crack that cuts the next two into a groove. Trend up and right to a delicate traverse with two bolts, the crux, and a fine hand crack to a ledge; continue about 25 feet more to a higher ledge with a bolted anchor.",
+    "grade": "5.9+",
+    "lengthM": 40,
+    "anchor": "2 bolts with cold shuts",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy fifth class climbs past small tiers and turns into scrambling to the summit.",
+    "grade": "Easy 5th",
+    "lengthM": 30
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201578730"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201578730": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_upper_poison_dome_west_face_only_slightly_deadly.txt"
+   },
+   "changed": "Two pitch entries split at the bolted ledge, plus descent_text; rappels already filled. Review: removed descent_text; it describes more 5th class climbing as the way off, beside a stored two-rope sentence.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length 61 m; the text gives about 130 feet then 100 feet more."
+  }
+ },
+ "co_alive_and_kicking": {
+  "area": "co_leftovers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble about 50 feet to a clean crack in a large dihedral that faces left. Climb it, pull the roof at the crux and angle up to the left, where a belay can be set. The crack takes excellent protection.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Easier climbing goes up and to the right to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, cut hard left and traverse to the finish of Mellow Yellow, then take the easy walk off heading north."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105763941"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105763941": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_alive_and_kicking.txt"
+   },
+   "changed": "Two leads split at the belay above the roof, plus walk-off lines. Review: removed the hedged grade. Belay above the roof is named in the text; walk-off lines kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_direct_to_top_of_second_pinnacle": {
+  "area": "co_amphitheater_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin as for Slot and climb until just short of the top of the west bench. Place a pink tricam at the bottom of the last finger crack and make a moderately hard traverse left to a ledge halfway up the second pinnacle. Set gear high in the dirty crack with a tree to protect the follower, then belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "A hand crack leads straight up to a level break; hand traverse rightward along it, with good protection, to nearly above the lower traverse. Finish straight up the exposed arete on small cams and nuts, where a fall could be nasty; a large eyebolt is on top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106417698"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106417698": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_direct_to_top_of_second_pinnacle.txt"
+   },
+   "changed": "Two pitch entries, rappel lines and a two-station rappel table without lengths or anchors. Review: removed rappel table and both lines; no rappel anchor is named and no drop length is given. Pitch table kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_down_valley_telluride_bilk_creek_falls": {
+  "area": "co_down_valley_telluride",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The lower falls give a short ice pitch, reached by leaving the trail at the first sharp switchback beside the creek and contouring in."
+   },
+   {
+    "pitch": "2",
+    "notes": "The upper falls are a broad pitch of ice."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114055038"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114055038": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_down_valley_telluride_bilk_creek_falls.txt"
+   },
+   "changed": "Lower and upper falls as two pitches, per-pitch grade omitted as both match; descent lines; no rappel table. Review: removed both lines and the station sentence; 35 m stations leave no spare on a 70 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_east_face_11": {
+  "area": "co_penguin_the",
+  "set": {
+   "descent_text": "Downclimb through a slot on the west side. It is easier for tall climbers and can be harder than the route itself for short ones."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107626766"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107626766": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_11.txt"
+   },
+   "changed": "No pitch table (may be one pitch, no fixed belays); descent lines only. Review: removed the None line (the downclimb can be harder than the 5.4 route) and the east ridge option, which the writer did not take."
+  }
+ },
+ "co_east_face_first_flatironette": {
+  "area": "co_first_flatironette",
+  "set": {
+   "rappels": "None. Scramble along the summit ridge until you can step or scramble off to the west.",
+   "descent_text": "Scramble the summit ridge to where you can get off to the west, then walk north past a gully and The Spy and continue north downhill to a well-used trail. Follow it east back to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105758539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105758539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_first_flatironette.txt"
+   },
+   "changed": "No per-pitch text; descent lines only. Review: removed the hedged time."
+  }
+ },
+ "co_east_face_hippo_head": {
+  "area": "co_fist_or_hippo_head_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at the saddle, the highest point along the east face. Work up past trees, ledges and bulges to the foot of the crack and belay at a tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the hand and fist crack past a small overhang to the ledge under the summit block. The last 30 feet to the summit are a scramble, one person at a time."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105754213"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105754213": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_hippo_head.txt"
+   },
+   "changed": "Two pitch entries split at the tree belay, rappel lines and a single-station table. Review: removed rappel table and both lines; the bolted rappel is a note relayed from another climber and the text gives an older, different anchor. Pitch table kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_the_irregular_route": "no per-pitch text (two roped sections somewhere in a long scramble); no way down given",
+  "ca_the_sphinx_north_buttress": "no per-pitch text; line itself uncertain; descent fields already filled",
+  "ca_tittely_winks": "no per-pitch text",
+  "ca_upper_cliff_all_things": "one-line text identical to Corner Loon, unsure it describes this line",
+  "ca_upper_cliff_corner_loon": "one-line text identical to All Things, too thin to tell which route it describes",
+  "ca_west_face_right_raging_waters": "no per-pitch text; holds reported broken",
+  "co_black_hole_2": "no per-pitch text",
+  "co_cataract_gulch_2_chockstone_gully": "no per-pitch text (one or two pitches, no split given)",
+  "co_central_chimney_direct": "no per-pitch text",
+  "co_corona_curve": "no per-pitch text",
+  "co_eagle_lake_ice_upper_eagle_lake_ice_eagles_wing": "no per-pitch text",
+  "co_east_face_of_the_hourglass": "no per-pitch text; indefinite line",
+  "co_east_face_green_mt_pinnacle": "no per-pitch text; rappel has no named anchor, and the other way down only points at another route"
+ }
+}

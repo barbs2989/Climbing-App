@@ -11,9 +11,10 @@ interface PageFiguresProps {
 }
 
 /**
- * THE LARGE FIGURES AT A PAGE'S TOP (owner picked them for the Logbook and Crews from the more-branding
- * mock-up, 2026-12-26): Home's display face over a small mono label, the first in the brand orange. They
- * stand where a sentence about the tab used to. Never write the row out again.
+ * THE LARGE FIGURES AT A PAGE'S TOP (owner picked them for the Logbook from the more-branding mock-up,
+ * 2026-12-26): Home's display face over a small mono label, the first in the brand orange. They stand
+ * where a sentence about the tab used to. Never write the row out again. NOT ON CREWS OR THE LOGBOOK:
+ * the owner had the row taken off both the day it shipped (Ranks, Groups and Profile keep theirs).
  */
 export default function PageFigures({ figures, mb = 12 }: PageFiguresProps) {
   return <div data-cm-page-figures="" style={{ display: "flex", gap: 32, alignItems: "flex-end", marginBottom: mb }}>{figures.map(function (t, i) {

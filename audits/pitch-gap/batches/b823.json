@@ -1,0 +1,158 @@
+{
+ "ut_double_bow_chimney": {
+  "area": "ut_sandy_s_toe_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Work up the chimney on the tower's right side, keeping the offwidth at your back for protection, then drop inside for steep, varied moves. Exit and wrap around the central block to reach the belay. A #3 cam is optional at the anchor if splitting the climb here."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Bolt-protected chimney and offwidth leads into an open chimney capped by a large roof. Escape rightward to the summit anchor. Bring six quickdraws, two #.75 Camalots and, if wanted, a #3."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108060249"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108060249": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_double_bow_chimney.txt"
+   },
+   "changed": "Wrote 2 pitches. No descent lines: the 70 m rappel only reaches with stretch and the shorter-rope option states no rope reach.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_east_ridge_2": {
+  "area": "ut_white_knight",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "bolted anchor",
+    "notes": "On the east face, climb the chimney that holds a flake, taking finger to small hand size gear. It ends on a ledge with a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "1 bolt",
+    "notes": "Head right up an easy slab face, which takes no gear, to the summit of the tower. The anchor on top is a single bolt."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105802323"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105802323": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_east_ridge_2.txt"
+   },
+   "changed": "Wrote 2 pitches. No descent lines: the single-rope option gives no rope length or drop.",
+   "pitch_count_found": 2,
+   "unsure": "Top anchor is a single bolt per the text, while the protection note mentions bolt anchors on each pitch."
+  }
+ },
+ "ut_finish_not": {
+  "area": "ut_a_crags",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 61,
+    "anchor": "double anchors",
+    "notes": "Get onto the ramp and go up the middle of the slab, staying left of the narrow slot, to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "double anchors",
+    "notes": "There are two choices. One follows the slab just right of its edge for 180 ft at 5.6. The other starts by moving 50 ft right along a good ledge, then takes a shallow groove on the slab's left side and easier slabs above."
+   }
+  ],
+  "set": {
+   "descent_text": "From the top, head right over 4th class ground and follow easy grooves down to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106177468"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106177468": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_finish_not.txt"
+   },
+   "changed": "Wrote 2 pitches with both second-pitch options in one entry. No rappels line: text says two 60 m ropes to rappel but also offers a 4th class way down. Review: removed the rappel mention from descent_text (no single-rope reach). Kept both second-pitch options; each ends at its own anchors.",
+   "pitch_count_found": 2,
+   "unsure": "The text gives two alternative second pitches, and the first may be a dead end that does not join the upper slab."
+  }
+ },
+ "ut_halcyon": {
+  "area": "ut_vector_madness_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 18,
+    "notes": "Balance up the blunt arete, clipping three bolts, to solid cam placements. Go higher until you can move right beneath the roof band and then over it on surprisingly good holds. Belay at the Vector Madness/Vertical Component anchors, minding the swing your second could take."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Move right from the belay and go up the headwall to the next anchor."
+   }
+  ],
+  "set": {
+   "rappels": "One rappel from the chain anchors gets you down with a 70 m rope.",
+   "descent_text": "Rappel from the chains; a 70 m rope reaches the ground in a single drop."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108278420"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108278420": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_halcyon.txt"
+   },
+   "changed": "Wrote 2 pitches and both descent lines. Review: kept the 70 m lines; the text states one 70 m rappel without hedging.",
+   "pitch_count_found": 2,
+   "unsure": "The two pitch lengths add to about 33 m, so the single rappel needs the full 70 m rope."
+  }
+ },
+ "ut_implorien": {
+  "area": "ut_mule_hollow_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Take the direct line on edges up the slightly less than vertical wall, solving thin moves on the way to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Carry on above the first anchor to the top of the wall, a flake of rock standing in front of the main face."
+   }
+  ],
+  "set": {
+   "rappels": "Two rappels from the top get you back to the start, and a single 60 m rope is enough.",
+   "descent_text": "Make two rappels down the face to the start of the climb using a single 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105957892"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105957892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_implorien.txt"
+   },
+   "changed": "Wrote 2 pitches and both descent lines. Left out the 5.8/9 and 50 m figures: unclear whether they cover pitch 1 or the whole climb. Review: kept the 60 m lines; the text states two rappels on one 60 m rope. The 50 m figure is read as not contradicting this.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is described only briefly, and with a stored length of 61 m two rappels on a 60 m rope could be tight.",
+   "other_findings": "Stored length 61 m; the text gives 50 m (apparently for the climb), and 61 m would be tight for two rappels on a 60 m rope."
+  }
+ },
+ "skip_reasons": {
+  "tn_spider_rain": "no per-pitch text (belay point is only optional); descent is a rappel with no rope reach stated",
+  "ut_brown_noser": "leads numbered 0.5 and 1; descent line reaches only the intermediate anchor",
+  "ut_bucket_of_chicken": "pitch boundaries unclear against stored count of 2; rappel has no rope reach and a loose bolt",
+  "ut_cheap_thrills": "no per-pitch text",
+  "ut_orange_is_the_new_crimp": "leads numbered 0.5 and 1; no descent given"
+ }
+}

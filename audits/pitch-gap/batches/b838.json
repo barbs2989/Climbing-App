@@ -1,0 +1,250 @@
+{
+  "ca_jericho_wall": {
+    "area": "ca_1_jericho_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109402880"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109402880": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_jericho_wall.txt"
+      },
+      "changed": "Wrote the single-rope warning line. No pitch table: no per-pitch text.",
+      "unsure": "The text gives two of the raps as single-rope ones but the summit rap and those below pitch 8 need doubles."
+    }
+  },
+  "az_rio_del_mundo": {
+    "area": "az_flatiron",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 26,
+        "anchor": "1 bolt, back up with gear",
+        "notes": "Two ways up, each about 85 feet. The more direct one takes the crack system right under the big ledge and its roof, with some dirt and runouts, at 5.7+ R. The other wanders up cracks beginning a little right of the ledge, past a yucca, trending left, loose and dirty at about 5.8. Belay on the large ledge below the roof."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10a",
+        "lengthM": 27,
+        "anchor": "2 pitons",
+        "notes": "Follow the crack that passes the roof on its right and pull over on excellent hand jams. Pass the anvil-shaped rock on its left, where the climbing eases and the stone gets softer, then either stem and face climb straight up at about 5.8 or make an exposed step left into a crack. Good protection; belay on the big ledge under the overhanging roof crack."
+      },
+      {
+        "pitch": "3",
+        "grade": "5.10+",
+        "lengthM": 46,
+        "anchor": "1 bolt, back up with gear",
+        "crux": true,
+        "notes": "The long crack pitch. Climb through the bulge on rattly fists and large jams, the crux, staying with the crack because the arete to the left is loose. A short, strenuous 5.10b chimney or offwidth comes higher, well protected, followed by hands, fingers and laybacks. A single bolt about 60 feet below the top allows a semi-hanging belay to split the lead; otherwise continue to the ledge with large rocks."
+      },
+      {
+        "pitch": "4",
+        "grade": "5.9",
+        "lengthM": 32,
+        "anchor": "2 bolts",
+        "notes": "Start up the 35-foot finger crack right above the single bolt, with some lichen and loose rock. Link the broken cracks above by following the best gear, drifting a bit right to a fun finish and the anchor above a ledge."
+      }
+    ],
+    "set": {
+      "rappels": "None. Walk down by the standard hiking trail.",
+      "descent_text": "From the top, hike down the standard trail used by hikers on the Flatiron."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/116383076"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/116383076": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_rio_del_mundo.txt"
+      },
+      "changed": "Four pitches and the walk-off. No single grade on pitch 1, which has two variations.",
+      "pitch_count_found": 4
+    }
+  },
+  "az_bloody_mary": {
+    "area": "az_little_england_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "lengthM": 30,
+        "anchor": "bolts",
+        "notes": "Start under the small roof in the alcove. Follow the bolt line over the roof and up the face, drifting slightly left to the anchor."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7+",
+        "lengthM": 18,
+        "anchor": "bolts",
+        "notes": "Carry on up the bolted face above the belay on fun holds with plenty of exposure. Watch for loose rock."
+      }
+    ],
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120495095"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120495095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_bloody_mary.txt"
+      },
+      "changed": "Two pitches split at the bolted anchors described in the text. No descent in the text.",
+      "pitch_count_found": 2
+    }
+  },
+  "az_marathon_match": {
+    "area": "az_1_pawn_chessapeak",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 3,
+        "notes": "A short bolted approach lead up to a comfortable ledge, where the main climbing begins."
+      },
+      {
+        "pitch": "2",
+        "notes": "A bolted pitch on rock overhanging about 8 feet, using finger locks, laybacks, underclings, a hand jam and even a hueco. It asks for technique and endurance and stays shaded for much of the day."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112833084"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112833084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_marathon_match.txt"
+      },
+      "changed": "Approach pitch and main pitch. No per-pitch grades or lengths given. Review: removed an unstated description word from pitch 2; approach lead kept as pitch 1 since the text counts it as part of the route.",
+      "pitch_count_found": 2,
+      "unsure": "The bolt line reads as 12 in total with 3 on the first pitch, so no count is given for pitch 2; the first pitch is described only as a short approach."
+    }
+  },
+  "co_heart_of_darkness_2": {
+    "area": "co_sunshine_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "About 100 feet to the right of French Curve, follow a partly vegetated crack and set a belay on slab rock beneath the roof."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.12",
+        "notes": "Head up slab climbing at 5.11 to reach the roof, surmount it, and work up the 5.12 face seam until it runs out; very small brass nuts protect it. Belay at a stance on the dike."
+      },
+      {
+        "pitch": "3",
+        "notes": "Meander up the face above, where bolts are few and far apart, with a runout finish to the top."
+      }
+    ],
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105942981"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105942981": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_heart_of_darkness_2.txt"
+      },
+      "changed": "Three leads split at the two belays named in the text. No descent in the text.",
+      "pitch_count_found": 3
+    }
+  },
+  "ut_left_of_center_route": {
+    "area": "ut_mule_hollow_wall",
+    "set": {
+      "descent_text": "Hike south to the walk-off, passing by the first gully, which is not the way down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105855624"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105855624": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_left_of_center_route.txt"
+      },
+      "changed": "Wrote the walk-off. No pitch table: no per-pitch text. No rappels line because a rappel on a neighbouring route is offered as the other option."
+    }
+  },
+  "ut_standard_ridge": {
+    "area": "ut_standard_ridge",
+    "set": {
+      "descent_text": "Leave the ridge at the gully that sits above Glass Ocean and head east down it. The upper part is loose and somewhat scary but improves lower down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105741497"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105741497": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_standard_ridge.txt"
+      },
+      "changed": "Wrote the descent gully. No pitch table: no per-pitch text. Review: kept the descent time marked as a guess."
+    }
+  },
+  "ca_punked_out_porpoise": {
+    "area": "ca_punk_rock_aka_beagle_rocks",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8+",
+        "anchor": "gear",
+        "notes": "Begin at a thin left-slanting crack behind a boulder, then hand traverse left on big holds to large hollow plates; small cams help on the crux and traverse. About 70 feet to a large ledge, with a belay from 2-inch cams or slung plates."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.7+",
+        "anchor": "gear",
+        "notes": "Climb steeply on huge holds to a good thin hands crack that reaches the summit. About 70 feet, with a belay from 2 to 3 inch cams."
+      }
+    ],
+    "set": {
+      "rappels": "None. Downclimb a brief 4th class step with exposure and scramble back to the start.",
+      "descent_text": "From the northeast corner of the top block, downclimb a brief, exposed step of 4th class, then scramble over 3rd class ground northwest toward Lenticular Dome and around to the start."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108517184"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108517184": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_punked_out_porpoise.txt"
+      },
+      "changed": "Two pitches and the downclimb. Approximate lengths kept in the notes only. Review: descent starts at the northeast corner, as stated.",
+      "pitch_count_found": 2
+    }
+  },
+  "co_talus_food_crack": {
+    "area": "co_sphinx_rock",
+    "set": {
+      "descent_text": "An easy walk-off goes to the left."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105762624"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105762624": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_talus_food_crack.txt"
+      },
+      "changed": "Wrote the walk-off. No pitch table: the belay spot is left open. No rappels line because a two-rope rappel is offered as the alternative."
+    }
+  },
+  "skip_reasons": {
+    "ca_the_southwest_face": "no per-pitch text",
+    "ca_north_america_wall": "no per-pitch text",
+    "ut_lowe_route_4": "no per-pitch text",
+    "ca_east_buttress_6": "no per-pitch text; descent fields already filled",
+    "ca_blond_ike": "no per-pitch text",
+    "ca_laughing_at_the_void": "no per-pitch text; rappels given as 200 ft with no outright statement about two ropes, so no line",
+    "ut_cracking_the_emerald": "no per-pitch text",
+    "az_beaver_cleaver": "text describes a single exit pitch, stored count is 2",
+    "az_the_hanging_judge": "first lead is a recommended approach to the start, not clearly a route pitch; no descent",
+    "ca_third_time_s_a_charm": "second pitch is only a pointer to another route",
+    "mn_pussyfoot": "first belay not clearly placed and finish is a pointer to another route",
+    "ca_my_beach_my_wave": "first lead is an approach pitch with an alternative; main crack barely described",
+    "ca_wandering_winnebago": "second pitch not described; rappel given with no rope reach",
+    "co_hurricane_gloria": "second lead barely described and its end not stated; descent is a pointer",
+    "co_evening_light": "first lead has no stated belay or end point; no descent in the text",
+    "ut_the_great_chimney": "no per-pitch text; rappels given with no rope length or starting anchor, so no descent lines"
+  }
+}

@@ -1,0 +1,223 @@
+{
+ "co_piece_easy": {
+  "area": "co_west_ridge_part_a_verschneidung_to_base",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Begin at a left-facing flake above the fifth class approach wall. Go up the flake onto textured rock where gear is thin, then follow further flakes to a twisted old tree and its bolted belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and left over a heavily pocketed face with little chance to place gear, then enter an extremely tight squeeze chimney where the rack may need to hang below you. A #4 Camalot can be placed on this lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109055582"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109055582": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_piece_easy.txt"
+   },
+   "changed": "Two pitches. No grades given per pitch. No descent line: the text only points at another route's rappels.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_reflections": {
+  "area": "co_sunshine_buttress_aka_wichita_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "1 bolt",
+    "notes": "Easy slab with no protection leads to a short overhanging wall, about 6 m tall, with three old bolts. Above, move up and left on lightly protected slab past a small pine to a lone bolt under a dedication plaque."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Starting under the plaque, trace a thin curving crack past two bolts, then climb the face on your own gear to a small ledge in an alcove behind little pines."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107748572"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107748572": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_reflections.txt"
+   },
+   "changed": "Two pitches. No per-pitch grades and no descent given. Review: plaque wording matched to the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_s_c_r_u_b": {
+  "area": "co_challenger",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 11,
+    "crux": true,
+    "notes": "From a broken ramp on the north face, a bouldery pull onto the face and crack is the crux, with a risk to ankles if you come off. The crack is wider than fists and bends right, where face features and good holds ease it; #4 size cams protect it. Pull the lip and belay on East Face."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "Follow East Face, on face climbing, for roughly 34 m to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106518061"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106518061": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_s_c_r_u_b.txt"
+   },
+   "changed": "Two pitches; the second is the upper part of East Face. Second pitch length is approximate, so it stays in the notes. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_stiffler_s_mom": {
+  "area": "co_northwest_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Climb easy slab with face and crack moves, then take the corner that faces right until a little shrubby ledge. The lead is roughly 38 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "crux": true,
+    "notes": "Continue up the right-facing corner to the obvious roof, the crux, which may still hold some lichen. Traverse out right, carry on up the corner and pull a small roof onto Cow Pie Ledge, about 27 m in all."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105753409"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105753409": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_stiffler_s_mom.txt"
+   },
+   "changed": "Two pitches. Approximate lengths kept in notes. Two-rope rappel, so only the fixed sentence is set and no descent text.",
+   "pitch_count_found": 2,
+   "unsure": "The text hints the line may have seen few ascents and needs cleaning at the crux."
+  }
+ },
+ "co_the_blood_on_satan_s_claw": {
+  "area": "co_great_googly_moogly_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Follow the water streak on six bolts, to the left of Hooper, and belay under the obvious offwidth."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "2 bolts",
+    "notes": "Bring the wide gear up and fight up the offwidth to the top of the cliff. Carry #2 and #3 Camalots for the start and two each of #5 and #6 cams, with a #4 optional."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114421681"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114421681": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_blood_on_satan_s_claw.txt"
+   },
+   "changed": "Two pitches. No rappel line: rope reach not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_the_emerald_orb": {
+  "area": "co_fortress_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "chains",
+    "crux": true,
+    "notes": "Start in the cave at the base of the big right-facing corner and climb the chimney, clipping a bolt as you leave it for a long stretch going from offwidth to hands. Pulling the roof, about 46 m up, is the crux; belay at chains to the right above it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Continue up the left-facing corner at hand-jam size to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Hike off from the top.",
+   "descent_text": "Hike off from the top of the climb."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120667746"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120667746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_emerald_orb.txt"
+   },
+   "changed": "Two pitches, plus walk-off lines. The 150 ft figure is kept in the notes. Review: reworded pitch 2.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_the_tortoise_and_the_hare": {
+  "area": "co_desdemona",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start as for Oasis Red, then break right after about 8 m and cross the big ledge to the foot of the left-facing dihedral, where you belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the dihedral and, near its top, move across beneath a big block to reach the Elanor anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107340505"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107340505": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_tortoise_and_the_hare.txt"
+   },
+   "changed": "Two pitches. No per-pitch grades. No descent line: rope reach not stated and the anchors belong to another route.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "co_ru_red_i": "writer unsure of belay and descent; no usable per-pitch text",
+  "co_schooner_ingenuity": "no per-pitch text",
+  "co_seaweed_anchor": "too thin to divide into pitches",
+  "co_shady_character_5": "no belay on the main line; descent only points to another route, no rope reach",
+  "co_something_about_the_simpsons": "no per-pitch text",
+  "co_southern_exposure": "no per-pitch text",
+  "co_southwest_prow": "second pitch not described; belay optional",
+  "co_stellar_drifter": "no per-pitch text",
+  "co_the_fixer_2": "only the first pitch described; rappels already stored",
+  "co_the_renaissance_man": "little beyond grades and bolt counts",
+  "co_to_the_sun": "belay placement is arbitrary; rappels on another route with no rope reach",
+  "co_twistoflex": "no clear pitch split",
+  "co_wench_s_dihedral": "only one pitch described; no rope reach",
+  "co_wind_song_dihedral_aka_original_route": "variable belays and finish; original finish not climbed",
+  "co_party_pooper": "no table; review removed descent lines: a 100 ft rappel with no rope length named",
+  "co_sweaty_betty_2": "text treats it as one lead, stored count is 2; rappel lines removed too, no rope length named",
+  "co_the_nose_6": "no stated belay: the stop above the roof is optional, the anchor uncertain, upper length a guess",
+  "co_the_zipper": "no stated belay or pitch split; the split would be read from an anchor below the cracks"
+ }
+}

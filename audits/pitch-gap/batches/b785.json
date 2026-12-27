@@ -1,0 +1,474 @@
+{
+ "nh_slabs_direct_2": {
+  "area": "nh_04_central_tongue",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6+",
+    "lengthM": 46,
+    "notes": "Two bolts protect the start up to a low-angle slab, which leads quickly to the foot of the headwall. Take the headwall on gear past a short hand crack toward a single bolt on the crest, then angle up and left to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.1",
+    "lengthM": 30,
+    "notes": "Easy scrambling leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107815580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107815580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_slabs_direct_2.txt"
+   },
+   "changed": "Two pitches written from the text.",
+   "pitch_count_found": 2,
+   "other_findings": "Text gives pitch 1 as 5.6+; stored grade is 5.6."
+  }
+ },
+ "nh_spacewalk": {
+  "area": "nh_thin_air_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "notes": "Begin just left of Thin Air and gain the right side of a horizontal break, then make 5.8 moves up the steep face to a ledge. Angling left past a fixed cord into The D'arcy Route keeps it 5.8, while linking rightward into Rapid Transit gives a bolder 5.10b finish; both end at the first Rapid Transit anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "A bold face lead: up and right to a bolt, step down, then climb left and up to a second and last bolt. A long runout follows leftward to the bushy ledge; ignore the bolts off to the right, which belong to Onion Head, and expect unprotected final moves."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121138095"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121138095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_spacewalk.txt"
+   },
+   "changed": "Two pitches written.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_squeeze_box_2": {
+  "area": "nh_northeastern_crags_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the chimney, placing gear in the granite rather than the basalt, to a flat chockstone. Step onto it, protect in the left crack or with large pieces in the right-hand offwidth, then layback and bearhug up the blocks with good jams on their right side to a two-bolt ring anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "More adventurous climbing that is harder to protect than the first pitch. Some loose rock remains on the route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109440980"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109440980": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_squeeze_box_2.txt"
+   },
+   "changed": "Pitch 2 has little detail in the text. No rappel line: no rope length or drop given. Review: kept: pitch 2 is thin but the text numbers it.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says the chimney's upper 'box' changed before October 2020; a note says the pitch 1 belay bolts from 2013 mix stainless and non-stainless parts and should be replaced.",
+   "unsure": "Pitch 2 is described only as adventurous and harder to protect."
+  }
+ },
+ "nh_standard_route_5_7_variation": {
+  "area": "nh_artist_s_bluff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Share Standard Route's opening lead: face climbing and a corner that faces right end on a roomy ledge. Pins in a vertical crack offer a belay, though that crack is where the next pitch goes."
+   },
+   {
+    "pitch": "2",
+    "notes": "From that stance, follow the crack directly overhead past an awkward though not hard bulge, then continue on easier-angled rock to the top. It can be run together with the first pitch using a 60 m rope; drag is modest, but traffic noise or wind can hamper communication."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106092946"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092946": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_standard_route_5_7_variation.txt"
+   },
+   "changed": "Two pitches written; no descent given.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 is shared with Standard Route and only briefly described."
+  }
+ },
+ "nh_standard_route_6": {
+  "area": "nh_artist_s_bluff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up the first face on the left into a moderate right-facing corner and continue to a large, comfortable ledge, where the anchor uses pins plus gear placed in an upright crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move right about 10 ft, then follow a line of jugs up and slightly right to easier-angled rock and a cracked corner leading to the top. Belay on gear or sling the large boulder."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk down on the good trail from the top, which leads back to the base of the cliff.",
+   "descent_text": "A good trail at the summit leads back around to the base of the cliff."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106029027"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106029027": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_standard_route_6.txt"
+   },
+   "changed": "Two pitches and walk-off written.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_stone_free": {
+  "area": "nh_5_the_main_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "crux": true,
+    "notes": "Climb the central dike to the ceiling and traverse left (west), mantel onto a spike at about 5.9, then take the crack above the roof, the crux at 5.11b. Traverse right onto the diagonal sidewalk ramp to belay; there may be three old fixed pins at the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "Follow the sidewalk until it ends, then face climb right and straight up to the summit. Other options are the alcove corner above the ramp (5.4), a direct line from the belay (5.8), or moving 10 ft farther left to a slanting crack and hard face moves (5.10d)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106497611"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106497611": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_stone_free.txt"
+   },
+   "changed": "Two pitches written; no descent given. Review: removed aid history and the first-ascent loose rock remark.",
+   "pitch_count_found": 2,
+   "unsure": "Kept: the narrative gives the belay (on the diagonal ramp) and the second pitch outright."
+  }
+ },
+ "nh_suicide_wall": {
+  "area": "nh_2_indigenous_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "Head for the underside of the overlap, then move rightward to gain a small right-facing corner. Follow a series of corners to a blank slab, step slightly left to a hidden flake, then angle up and right to a bolted anchor; the pitch is somewhat runout."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Climb the last headwall on gear to the top of the cliff and belay from a tree. Going straight up the face from the anchor is harder."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107652214"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107652214": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_suicide_wall.txt"
+   },
+   "changed": "Two pitches written; both match the route grade. Review: corner reworded to what the text states.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_summer_breeze": {
+  "area": "nh_2_height_of_land",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start below the nearly upside-down spruce or juniper growing from a ledge. Scramble over ledges and slabs thick with moss and lichen, finishing rightward at a clump of trees that includes a small oak."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue to the top over heavily lichened rock that needs a lot of brushing."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "From a tree on the right at the top, one 60 m rope (a 50 m is too short) reaches the two-bolt station on Road to Lhasa; rappel again from there to the ground.",
+   "descent_text": "Look for a rappel tree on the right at the top of pitch 2. With a single 60 m rope, rappel to the two-bolt station on Road to Lhasa and then on to the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109529916"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109529916": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_summer_breeze.txt"
+   },
+   "changed": "Two pitches and single-rope descent written.",
+   "pitch_count_found": 2,
+   "unsure": "The lower drop from the Road to Lhasa station is implied to reach on one rope from the pitch 1 option, not restated for the top."
+  }
+ },
+ "nh_super_slab": {
+  "area": "nh_4_the_perfect_wave_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Old piton and a bolt anchor",
+    "notes": "Thin moves gain a faint dike, followed (5.7+ to 5.8, runout) to an undercling flake with an old piton behind it; continue to a big ledge, then left to a flake and up twin seams that are very poorly protected. A rising leftward traverse of 50 to 60 ft across Bonsai on easier ground reaches a piton and bolt anchor by a curving flake; the pitch is 130 to 140 ft."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left, cross over the quartz intrusions and head up and slightly left to a line of shallow pockets and a ramp slanting up right (5.5 to 5.6). At a small solution hole move left along more pockets and a quartz dike, then go straight up to the top of the slab; about 140 ft, 5.6 to 5.7 and runout, and Tricams are essential."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "From the Cruise Control rap tree, rappel 50 ft to a station below and right, then 90 ft to the top of pitch 1; a 70 m rope (not a 60 m) then reaches the ground.",
+   "descent_text": "A single-rope line starts at the Cruise Control tree at the top of the slab and goes by way of a lower station and the pitch 1 belay. The last drop to the ground takes a 70 m rope; a 60 m will not reach."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109562207"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109562207": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_super_slab.txt"
+   },
+   "changed": "Two pitches and one single-rope descent written; other descent options left out. Review: kept descent: text states outright that a 70 m rope reaches the ground from the pitch 1 belay.",
+   "pitch_count_found": 2,
+   "other_findings": "Text gives pitch 1 as 5.7+ to 5.8 and seriously runout; stored grade is 5.7+.",
+   "unsure": "Several descent options are given; the one written is the alternate single-rope line using a 70 m rope for the last drop."
+  }
+ },
+ "nh_suzy_q_ascent_of_the_middle_rap_line_route": {
+  "area": "nh_middle_sugarloaf_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "notes": "Climb the slick crack on the right of a short slab past an old piton to a bolt, trend up and right to a flaring horizontal crack, then take the face above (5.6 to 5.7, possibly runout) or the orange crack to its left. A ledge, a second bolt and more face climbing past a third bolt lead to the belay. The pitch as a whole is about 5.7+ to 5.8-."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 30,
+    "notes": "Climb to a bolt by the face or the face and arete, move right to get over the overhang with a medium cam, and run it up to the upper anchors, which also serve as a rappel station."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111275780"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111275780": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_suzy_q_ascent_of_the_middle_rap_line_route.txt"
+   },
+   "changed": "Two pitches written. No descent line: none is stated for this route. Review: the face section is 5.6 to 5.7; 5.7+ to 5.8- is the whole pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_swimming_in_neon": {
+  "area": "nh_hidden_hollow",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 27,
+    "anchor": "Ring anchors",
+    "crux": true,
+    "notes": "A hard pull over a small alcove leads to a stepped face protected with Tricams in pockets. Clip a bolt, pull onto the steep slab past three bolts at the crux, then continue straight up past three more to a fine belay in a large dish."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 27,
+    "anchor": "Ring anchors",
+    "notes": "Climb a left-facing corner to pockets in the steepening headwall, clip a bolt before pulling onto easier slab, and pass three widely spaced bolts to the anchor. A poorly protected, unrecommended third pitch (5.9-) continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117785067"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117785067": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_swimming_in_neon.txt"
+   },
+   "changed": "Two pitches written; the optional third pitch is only mentioned.",
+   "pitch_count_found": 2,
+   "unsure": "The optional third pitch is left out of the table to match the two-pitch route."
+  }
+ },
+ "nh_table_talk": {
+  "area": "nh_table_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "From the top of the vegetated ramp, clip the bolt just above the dike and follow the pale strip of granite bordered by dark lichen, clipping three further bolts. Step left through a streak to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108342598"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108342598": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_table_talk.txt"
+   },
+   "changed": "Pitch 1 only; pitch 2 is just a pointer to Dick to the Rescue or an alternative.",
+   "pitch_count_found": 1,
+   "unsure": "Only one of two pitches is described."
+  }
+ },
+ "nh_the_artful_dodger": {
+  "area": "nh_painted_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Tricky climbing up a bolted corner, with poor rock around the first few bolts and much better stone higher up where the holds are subtle. A 0.5 cam protects the exit."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Traverse right along the ledge to reach a headwall with pockets, make a delicate traverse protected by bolts, then finish up the orange slab on delicate face holds. A 0.5 cam protects the start."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111810997"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111810997": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_artful_dodger.txt"
+   },
+   "changed": "Two pitches written. No rappel line: a 60 m rope is said to be a close fit.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_the_cracks_to_el_dorado": {
+  "area": "nh_main_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11+",
+    "anchor": "Bolted anchor",
+    "notes": "There are two starts, both with thin technical cruxes. The right one follows changing corners left to a ledge about 40 ft up, then bolts and a 20 ft crack traverse right to the anchor; the left one, 30 ft away, edges up a steep slab to a right-leaning crack, a bolted technical section, then a hand crack and a 20 ft traverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "anchor": "Bolt anchor and tree",
+    "notes": "Traverse right from the anchor over some suspect blocks and reach boldly into the bottomless crack above the roofs. Featured crack climbing goes up and left to a rest on a sloping ledge, then up and right through broken cracks and finally back left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114001066"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114001066": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_cracks_to_el_dorado.txt"
+   },
+   "changed": "Two pitches and descent written. Review: removed rappels and descent lines: text does not say which anchors the two rappels use.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_the_d_arcy_route": {
+  "area": "nh_thin_air_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start below a big ledge midway between Saigons and Thin Air. A few dirty moves reach a ledge, then good holds weave up the face left of the large vegetated ledge, with fun mantels, old pitons and horizontal cracks for cams, to the Rapid Transit belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Begin up the second pitch of Rapid Transit to the overlap, undercling left until it can be passed, then climb brown-streaked rock for 30 ft with long runouts. After a mantel, find thin gear, escape left to easy ground and follow a ramp right to the second Rapid Transit anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels down Rapid Transit with a single 70 m rope reach the base.",
+   "descent_text": "Go down the line of Rapid Transit in two rappels using a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121136759"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121136759": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_d_arcy_route.txt"
+   },
+   "changed": "Two pitches and descent written. Review: kept descent: route ends at the anchor the rappels use, with rope and count stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_the_first_wave": {
+  "area": "nh_4_the_perfect_wave_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Climb the darker lower slab to a small overlap with a little birch at its right end, step over it and move diagonally up and right to a ledge with a small maple. The pitch is 70 to 80 ft, about 5.3 to 5.4."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "Move left 15 to 20 ft and go directly over the overlap onto clean white rock, then up incuts and small ledges to the crux bolt. Continue past a second bolt and up easier slab to a third, where most head up and right to the Silver Surfer anchor; the original line goes straight up and left to a triple-trunked oak."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109535788"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109535788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_the_first_wave.txt"
+   },
+   "changed": "Two pitches written; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nh_slick": "Pitch 1 is another route's start (Big Easy or Toxic Gumbo); only the corner is this route's own.",
+  "nh_stained_glass_ceiling": "First pitch is Tour De Toad or White Toad with nothing of its own; no descent given.",
+  "nh_standard_route_5_10_variation": "Pitch 1 is only Standard Route's start; text also has three pitches against a stored two.",
+  "nh_the_browdog_indirect": "Link-up of pitches from two other climbs; no rope reach for the rappel.",
+  "nh_the_cormier_magness_indirect": "Variation numbered from part-way up, after five pitches of another route.",
+  "nh_standard_route_9": "Text does not say where the first pitch ends or where to belay.",
+  "nh_sun_and_games": "Pitch list is relayed from another climber's comments, not the writer's own account.",
+  "nh_sweet_success": "Pitch list is relayed from another climber's comments, not the writer's own account.",
+  "nh_the_big_easy": "Text describes three pitches against a stored two; no rope reach for the rappels."
+ }
+}

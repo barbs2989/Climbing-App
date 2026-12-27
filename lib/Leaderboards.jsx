@@ -5,7 +5,6 @@ import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { HOME_GLOW } from "./ScreenHero";
 import { VIEW_TAB } from "./buttonStyles.js";
-import PageFigures from "../src/components/PageFigures.tsx";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
 import { clickable } from "./clickable";
@@ -214,16 +213,14 @@ export default function Leaderboards({notice,meLive,onView,onClimb,logs,connecti
   const lbUnavailable=real&&(cur.routes?(topQ.isError&&!topQ.data):(lbQ.isError&&!lbQ.data)),lbRefreshUnavailable=real&&(cur.routes?(topQ.isError&&!!topQ.data):(lbQ.isError&&!!lbQ.data)),lbLoading=real&&!lbUnavailable&&(cur.routes?topQ.isPending:lbQ.isPending);
   const areaNameUnavailable=real&&areaPathQ.isError;
   /* THE PAGE TOP'S FIGURES (owner picked look B of the Ranks more-branding mock-up, 2026-12-26): your place, your number on this board, and how far the next place up is. They stand where the opening sentence and the "You’re #N of M" row used to. A board still loading or unread draws dashes; Top climbs, a hidden climber and an unranked one get none (the lines below say why). The gap is left out at #1, and past the top 100, where the rows on hand are not your neighbours. */
-  const fmtVal=v=>cur.id==="vert"||cur.id==="vertMo"?uElev(v):v.toLocaleString();
-  const nextUp=(()=>{if(meIdx<=0||(stdAt&&stdAt[0]!=null&&stdAt[0]!==rankAt(meIdx)))return null;const mv=cur.val(ranked[meIdx]);for(let j=meIdx-1;j>=0;j--){if(cur.val(ranked[j])>mv)return {gap:cur.val(ranked[j])-mv,rank:rankAt(j)};}return null;})();
-  const figs=cur.routes||!showOnRanks?[]:(lbLoading||lbUnavailable)?[{v:null,label:"your rank"},{v:null,label:cur.suffix}]:meIdx>=0?[{v:"#"+Number(myRank).toLocaleString(),label:"of "+boardN.toLocaleString()+(boardN===1?" climber":" climbers")},{v:disp(ranked[meIdx]),label:cur.suffix}].concat(nextUp?[{v:fmtVal(nextUp.gap),label:"to #"+nextUp.rank}]:[]):[];
+  /* NO FIGURES AT THE TOP (owner note, 2026-12-26: "remove the numbers at the top of ranks page ie #1"): the #N · of M climbers, your number and the gap to the next place stood here for a day. Your place is your own row in the table (tinted, pinned under the list when it is further down) and the ridge. */
   const areaPicker=<RankAreaPicker real={real} ranked={{id:areaId,name:aCur.name||(areaNameUnavailable?"Couldn’t load this area’s name":real&&areaPathQ.isPending?"Loading…":"")}} trail={aTrail} browseId={picking?pickId:null} onBrowse={setPickId} onRank={id=>{setAreaId(id);setPickId(null);}}/>;
   /* Choosing an area is a page of its own, in place of the board (as the Climbs tab’s Route finder replaces its area
      page): while it is open nothing else here is drawn. The picker keeps ONE slot in this tree either way, so it stays
      mounted across opening and closing and can move focus and the scroll itself. */
   return (<div>
     {picking?null:<>
-    {/* The band is Home's contour lines and glow, on a phone only; the four scopes are words with an orange underline, the Logbook's switch (four words, so the type follows the screen width and the row never scrolls). */}<div style={wide?undefined:{background:HOME_GLOW,margin:"-16px -16px 12px",padding:"16px 16px 0"}}>{figs.length?<PageFigures figures={figs}/>:null}<div role="group" aria-label="Ranked among" data-cm-rank-scopes="" style={{display:"flex",justifyContent:wide?"flex-start":"space-between",gap:wide?24:8,marginBottom:wide?12:0}}>{SCOPES.map(x=>{const on=scope===x[0];return <button key={x[0]} onClick={()=>setScope(x[0])} aria-current={on?"true":undefined} style={{...VIEW_TAB(C,on),fontSize:"clamp(13px,4.6vw,24px)",letterSpacing:"0.03em"}}>{x[1]}</button>;})}</div></div>
+    {/* The band is Home's contour lines and glow, on a phone only; the four scopes are words with an orange underline, the Logbook's switch (four words, so the type follows the screen width and the row never scrolls). */}<div style={wide?undefined:{background:HOME_GLOW,margin:"-16px -16px 12px",padding:"16px 16px 0"}}><div role="group" aria-label="Ranked among" data-cm-rank-scopes="" style={{display:"flex",justifyContent:wide?"flex-start":"space-between",gap:wide?24:8,marginBottom:wide?12:0}}>{SCOPES.map(x=>{const on=scope===x[0];return <button key={x[0]} onClick={()=>setScope(x[0])} aria-current={on?"true":undefined} style={{...VIEW_TAB(C,on),fontSize:"clamp(13px,4.6vw,24px)",letterSpacing:"0.03em"}}>{x[1]}</button>;})}</div></div>
     {notice||null}
     {/* Your OWN row is `{...ME,routesLogged:logs.length,vertYr,...}`, so a failed climb_logs read
         does not blank this board -- it silently reports you as having climbed nothing and drops

@@ -43,8 +43,10 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
     53 files draw on it, and the rest join as they are touched).
 16. Done 2026-12-24 (the tick-list rosters, the rescue county table and the offline store left the first download: 1,853 kB
     to 1,735 kB, 567 to 534 kB compressed). What is left in it is mostly `App` itself, item 18.
+    2026-12-26: 33 pop-ups that open only on a tap left it too (1,822 to 1,468 kB, 560 to 467 compressed), and the
+    build now fails when the main chunk passes its budget (`scripts/lib/vite-entry-budget.mjs`).
 
-What is left is the smaller tidy-ups, and the largest job, breaking up `App`, which needs your decision.
+What is left is the smaller tidy-ups, and the largest job, breaking up `App`, which started on 2026-12-26 (item 18).
 
 ---
 
@@ -78,7 +80,7 @@ What is left is the smaller tidy-ups, and the largest job, breaking up `App`, wh
 
 ---
 
-## Group 3: large, and needs your yes first
+## Group 3: large
 
 ### 18. Break up `App`
 
@@ -90,13 +92,36 @@ function, order matters: two blank-screen crashes came from reading something ab
 creates it (in November, 77,000 characters above), and the commit history shows at least eight more changes
 written around that trap. It also keeps growing: 625 KB when the component extraction finished in October, 781 KB now.
 
-**Why it needs your yes:** on 2026-11-25 this was recorded as "a different refactor, not asked for". It is
-the single biggest source of risk and of slow edits, and also the biggest job on this list.
-**Done looks like:** each area (crews, groups, messages, logbook, profile, route page) owns its state and
-handlers in its own file, and `App` wires them together. No screen changes. **Size:** large, done area by
-area over several pull requests. **Risk:** medium to high; the browser walks are the safety net.
-**Note item (only if you want it):** Move the crews state and handlers out of `App` into their own file as a
-first slice, with no change to any screen, and report how it went before doing a second area.
+**Started 2026-12-26** (the owner's note of that day asked for architecture improvements, and this was the one
+recommended here). The first slice is out: the states kept for offline use, their handlers and four effects
+(about 30 declarations spread over 450 lines of `App`) are `lib/useOfflineStates.js`, written to be read, with no
+change to any screen. It was chosen by measurement, not by name: `npm run measure:app-seams` showed it reads one
+thing of `App`'s besides the shared `showToast` and `save`, where crews, the slice first proposed here, has 69
+handlers that each reach into other areas.
+
+**How it went.** The move itself is small. The care is in three places, now written down in `ARCHITECTURE.md`
+("State that has left `App`"): the hook must be called above the first line that reads its result during a render
+(lint caught an effect's dependency list 400 lines above the first placement, which would have blanked the app);
+two guards read `App` as raw text and went quiet instead of red, found by comparing every text-reading guard's
+output before and after; and a function handed back for an effect to call needs a stable identity.
+
+**The clean slices are all out (2026-12-26):** offline states, ratings and hazard votes, comment threads
+(`lib/useCommentThreads.js`), saved trip plans (`lib/useMyItineraries.js`), push permission
+(`lib/usePushPermission.js`) and the policy notice (`lib/usePolicyPrompt.js`). Moving the trip plans turned up a
+bug: one account's plans stayed on screen after sign-out; they now go with the account.
+
+**Then the first parts of the tangled areas (same day):** friends and friend requests
+(`lib/useFriends.js`: the lists, their read and the four request handlers, which turned out to be closed once
+measured apart from everything that only READS the friends list) and the read half of groups
+(`lib/useGroupFeeds.js`: rows into the posts and events the screens draw).
+
+**What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
+handlers of groups (37) and all of crews (69), and what is left of friends (blocking, mutual friends). For those the first job is to split the
+handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
+**Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
+screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
+**Note item:** Cut down the border of groups, then crews in `App` (split each handler that reaches
+across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
 

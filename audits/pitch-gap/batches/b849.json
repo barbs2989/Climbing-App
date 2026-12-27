@@ -1,0 +1,253 @@
+{
+ "ca_delectable_pinnacle_right": {
+  "area": "ca_slack_to_west_buttress_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106836238"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106836238": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_delectable_pinnacle_right.txt"
+   },
+   "changed": "Two-pitch table and the two-rope rappel sentence; descent_text left out. Review: table removed, the text never says where pitch 1 ends; two-rope sentence kept because the text says two ropes are needed."
+  }
+ },
+ "ca_directissima": {
+  "area": "ca_sunday_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the foot of Sunday Slab, head up, clipping three bolts, and reach an anchor with two bolts around the middle of the slab.",
+    "lengthM": 30,
+    "bolts": 3,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue past two bolts, then pull over a roof that takes a cam and belay at the top of the slab.",
+    "bolts": 2
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105735170"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105735170": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_directissima.txt"
+   },
+   "changed": "Two-pitch table; no descent from the top is given. Review: removed the mid-anchor rappel sentence (no rope length, anchor gear may be missing).",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_eye_for_an_eye": {
+  "area": "ca_lost_eye_to_the_moon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The start is a few feet right of the route Riders of the Purple Sage. Clip five bolts, then move right across Lone Ranger to the first anchor.",
+    "grade": "5.6",
+    "bolts": 5
+   },
+   {
+    "pitch": "2",
+    "notes": "Face climbing with seven more bolts leads to the second anchor.",
+    "grade": "5.7",
+    "bolts": 7
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106810685"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106810685": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_eye_for_an_eye.txt"
+   },
+   "changed": "Two-pitch table; 115 ft figure left out as ambiguous. Review: start distance worded as the text has it; 115 ft stays out.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_feeling_mary": {
+  "area": "ca_upper_dodge_city",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow cracks up the right side of the leaning pillar to an alcove under a roof. Leave it by the left side or straight over the roof, 5.8 either way, then make a somewhat unlikely traverse right on thin horizontal cracks and belay on a ledge that slopes, where a dead Joshua tree is jammed in the crack on the right."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go straight up the crack on the right. Higher, layback and stem a thin crack past one bolt, about 5.10-, and carry on to the top.",
+    "bolts": 1
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105724807"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105724807": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_feeling_mary.txt"
+   },
+   "changed": "Two-pitch table from running prose.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_fender_bender": {
+  "area": "ca_mislaid_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Twenty feet left of Tribal Line, follow a crescent ramp up and right into a wide section and belay above it; expect heavy rope drag if you do not. The belay takes 0.5 to 0.75 pieces and medium nuts.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left to a traversing ledge and follow it as it climbs leftward across the flank of the rock, and finish up a hand crack to a ledge about 10 by 15 feet. Bring large gear for this belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105950293"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105950293": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_fender_bender.txt"
+   },
+   "changed": "Two-pitch table; descent lines left out because no rope length or drop is given for the one rappel.",
+   "pitch_count_found": 2,
+   "unsure": "The descent has one rappel from slings with no stated length, so no line was written."
+  }
+ },
+ "ca_flake_out_2": {
+  "area": "ca_u_northeast_buttress",
+  "set": {
+   "rappels": "None. Walk off to the right from the top of the rock.",
+   "descent_text": "Once on the summit of the formation, head off to the right on foot."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105790391"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105790391": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_flake_out_2.txt"
+   },
+   "changed": "Walk-off lines only; a table would cover just pitch 1 of 2."
+  }
+ },
+ "ca_flying_circus_4": {
+  "area": "ca_south_face_left_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start about 30 feet right of Green Arch with a layback. Difficult aid follows, using hooks, very thin pitons and a pair of aid bolts; free face moves with two more bolts then reach a two-bolt belay.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "This is the Muir Trail pitch. An unprotected 5.10d move comes almost 20 feet above the belay, before the next bolt."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121209200"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121209200": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_flying_circus_4.txt"
+   },
+   "changed": "Two-pitch table; no descent given. Review: removed the all-caps gear name; table kept, the text numbers pitch 2 and gives its defining move, though not the rest of it.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_gold_finger": {
+  "area": "ca_gold_finger_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a left-leaning, right-facing corner on the right side of the cliff to a ledge.",
+    "grade": "5.10b"
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk right along the ledge to a second corner and follow it to the top.",
+    "grade": "5.9"
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105867156"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105867156": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gold_finger.txt"
+   },
+   "changed": "Two-pitch table; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_graham_crackers": {
+  "area": "ca_v_north_face",
+  "set": {
+   "rappels": "None. Walk off from the top.",
+   "descent_text": "Walk off from the top of the climb."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105791196"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105791196": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_graham_crackers.txt"
+   },
+   "changed": "Walk-off lines only; no pitch division."
+  }
+ },
+ "ca_grape_nuts_2": {
+  "area": "ca_east_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin around the centre of the tower, just left of a corner that faces right. Face climb past bolts to a crack and follow it to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "More face climbing, passing horizontal cracks, leads to the top."
+   }
+  ],
+  "set": {
+   "descent_text": "From the top you can walk off to the right."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105886359"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105886359": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grape_nuts_2.txt"
+   },
+   "changed": "Two-pitch table and walk-off descent_text; the long optional rappel is left out.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_direct_north_face": "too thin: only says vertical face to an anchor then technical face",
+  "ca_doctor_doctor_doctor": "no per-pitch text",
+  "ca_dr_fun_time": "no per-pitch text",
+  "ca_drive_by_2": "only a second pitch above another route",
+  "ca_explosive_diahrrea": "no per-pitch text",
+  "ca_god_loves_nurses": "unclear which features belong to which pitch",
+  "ca_grace_slick": "no per-pitch text; rappel has no rope length",
+  "ca_grandpa_joe_s_direct": "optional start variation and optional middle anchor; pitches ambiguous",
+  "ca_grubstake_days": "no stated split between pitches",
+  "ca_gunning_for_buddha": "first pitch is another route; rappel has no rope length",
+  "ca_half_ascent": "second pitch not described; only rappel mentioned uses two ropes from the midway tree",
+  "ca_here_s_my_number": "describes one lead, stored count is 2",
+  "ca_eagle_s_nest": "text reads as one crux lead with an optional approach; stored count is 2",
+  "ca_harmonic_balance": "unclear whether the ledge ends pitch 2 or another pitch follows"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "ut_jagged_edge_2": {
+  "area": "ut_jump_off_canyon_2",
+  "set": {
+   "rappels": "None. Go down a drainage on the north side, with some fourth class downclimbing.",
+   "descent_text": "Head north and go down the drainage on that side. Expect a bit of fourth class downclimbing along the way."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106524599"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106524599": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jagged_edge_2.txt"
+   },
+   "changed": "Wrote descent lines; no table, leads are not divided. Review: checked against the text, kept.",
+   "pitch_count_found": 0
+  }
+ },
+ "az_regular_route": {
+  "area": "az_crying_dinosaur",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110935640"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110935640": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_regular_route.txt"
+   },
+   "changed": "Wrote the two-rope sentence; no table, pitches are not described. Review: checked against the text, kept.",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "nh_h_he_hinterland": "no per-pitch text: history narrative without clear belays",
+  "nv_freaker_s_ball": "no per-pitch text; descent only points at another route",
+  "nv_great_wide_way": "no per-pitch text; rappel reach not stated",
+  "ny_pay_as_you_go": "only grades for two pitches; descent only points at another route",
+  "ut_angel_arch": "closed to climbing",
+  "ut_expecting": "no per-pitch text",
+  "ut_hey_this_isn_t_kamp_s_ridge": "no per-pitch text; rappels are only an optional retreat, location uncertain",
+  "ut_hook_canyon": "no per-pitch text; canyon descent with no rappel or rope information",
+  "ut_robbins_route_2": "no per-pitch text",
+  "wi_kolbig_s_stampede": "link-up of separate climbs",
+  "wy_high_plains_saga": "no per-pitch text",
+  "wy_wind_walker": "no per-pitch text",
+  "az_can_i_borrow_some_draws": "no per-pitch text",
+  "az_totgoblin": "starts on another route's pitches; no descent",
+  "az_ya_why_not": "no per-pitch text",
+  "ca_conquistadors_of_the_useless": "no per-pitch text",
+  "ca_cool_cliff_170": "no per-pitch text",
+  "ca_crazy_daze": "pitch 1 is another route's start and later belays are not given; rappel reach not stated",
+  "ca_crystal_2": "no per-pitch text",
+  "ca_divorce_quartz": "no per-pitch text",
+  "ca_jungle": "little beyond bolt counts, and 4 pitches against 3 stored",
+  "ut_walking_with_giants": "no per-pitch text; rappel start and stations only implied, so no descent lines (review)",
+  "wv_gunsight_to_north_peak": "pitches 3 and 4 not described separately and belays are flexible (2 to 4 pitches), so no table; no descent (review)"
+ }
+}

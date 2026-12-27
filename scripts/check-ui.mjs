@@ -93,7 +93,10 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // "Groups:Your groups" and "Groups:Your activity" are gone: Your groups is the landing capture, "Groups".
 const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
   "Groups:Discover": 200, "Groups:Events": 185,
-  "Crew:Friends": 170, "Profile:Skills": 160 };
+  "Crew:Friends": 170, "Profile:Skills": 160,
+  // 2026-12-26: Requests with nothing waiting is its title, one line and two short empty boxes, 286 characters.
+  // It sat under the 400 default and failed a working screen; the landmark below still proves which screen it is.
+  "Crew:Requests": 200 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
