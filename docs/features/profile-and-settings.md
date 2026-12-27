@@ -54,9 +54,6 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   since 2026-12-26, the skill chips on your card in Find and on a route's Find tab (*Crevasse rescue · Mar 2026*, `DisciplineSkills`' `practiced`,
   read with the skills by `usePartnerSkillDates`), which is where a partner weighs the skill. A vouch with skills ticked can also say
   *We practiced these together* on a date (`practicedOn` in the vouch's JSON, no column): a practice record, never a rating.
-  **What the date does, in full (checked 2026-12-26):** it is words on a profile and nothing else. It is not in the match
-  score (`compat`), not a search filter or a sort, not on a partner card, in no notification, and a vouch's *practiced
-  together* date does not fill it in. Its readers are `lib/EditProfileScreen.jsx` and `src/components/FullProfile.tsx` only.
   **No preview card** (owner, 2026-12-02): the *How climbers will see you* card at the foot of the editor (2026-11-23) is gone — your Profile tab is the page others see; a second hand-built rendering had already drifted once.
   **Years climbing on the profile header** (2026-11-23): `FullProfile`'s header line reads *home · Nyr exp · gender ·
   distance*, from `climbing_since` (`yearsSince`), as the Profile tab's own header, the résumé and the partner card do.
