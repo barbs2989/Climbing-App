@@ -126,7 +126,7 @@ const READERS = [
   ["app", "the crew-tab quick list denominator",
     'const otherMem=crewInCrew(cr).filter((m: CrewListViewMember)=>m.climberId!==0);'], // CrewListView.tsx since PR61, typed
   ["app", "“Invite X to one of your crews” counts the crew",
-    'count:crewSize(cr),max:placeCap(_p)'],
+    'count:crewSize(cr),max:cr.cap||0'],
   ["app", "the invite prompt's size",
     '+crewSize(crew)+"/"+most+'],
   ["app", "...and its sentence distinguishes a request from a membership",
@@ -154,13 +154,13 @@ const DELIBERATE = [
   ["core", "the crew card's member LIST still shows the requester",
     'const mem=crew.members.filter(m=>m.climberId!==0).map('],
   ["core", "the invite sheet still refuses to offer somebody who has already asked",
-    'const inCrew=id=>crew.members.some(m=>m.climberId===id);'],
+    'const isIn=id=>(DB_UID!=null&&String(id)===String(DB_UID))||crew.members.some(m=>m.climberId===id);'],
   ["core", "...and so does the connections pool beside it",
-    '(connections||[]).filter(c=>!inCrew(c.id)).map(c=>realProfileId('],
+    '(connections||[]).filter(c=>!crew.members.some(m=>m.climberId===c.id))'],
   ["app", "the crew's own profile lookups still resolve every roster row",
     '(c.members||[]).forEach(function(m){var id=m&&m.climberId;'],
   ["app", "a join request still surfaces to the organiser",
-    'if(m.status==="pending"&&m.climberId!==0)out.push('],
+    'if(m.status==="pending"&&m.climberId!==0&&!_bl.has(String(m.climberId)))out.push('],
 ];
 for (const [file, what, needle] of DELIBERATE) {
   const src = file === "core" ? core : app;

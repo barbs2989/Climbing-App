@@ -165,6 +165,19 @@ if (!RENDER_SITES.length) {
   process.exit(1);
 }
 
+/* AN OVERLAY BUILT AS `const _vHelp = helpOpen ? <Help/> : null;` ENDS AT ITS OWN SEMICOLON. The next render site can be
+   a long way below, and whatever stands between was credited to it: on 2026-12-26 the notifications list under _vHelp got
+   short enough for `notifStateUnavailable` to fall in the window, and the Help FAQ read as gated. */
+const statementEnd = (at) => {
+  if (!/const _v\w+\s*=\s*$/.test(app.slice(Math.max(0, at - 40), at))) return Infinity;
+  for (let j = at, depth = 0; j < at + 3000 && j < app.length; j++) {
+    if ("([{".includes(app[j])) depth++;
+    else if (")]}".includes(app[j])) depth--;
+    else if (app[j] === ";" && depth === 0) return j;
+  }
+  return Infinity;
+};
+
 const rows = [];
 for (const st of states) {
   const n = st.name.replace(/[$]/g, "\\$");
@@ -196,7 +209,7 @@ for (const st of states) {
   };
   const nb = RENDER_SITES.find((b) => b.at > m.index && b.name !== st.name);
   const wide = gather(m.index + 3000);
-  const own = gather(Math.min(m.index + 3000, nb ? nb.at : Infinity));
+  const own = gather(Math.min(m.index + 3000, nb ? nb.at : Infinity, statementEnd(m.index)));
 
   const claims = [...new Set((wide.text.match(CLAIMS) || []).map((s) => s.trim()))];
   if (!claims.length) continue;

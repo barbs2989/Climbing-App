@@ -4,12 +4,12 @@ import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import { execSync } from "child_process";
 
-const F = { app: "ClimbMatch.jsx", logbook: "src/components/LogbookTab.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs", row: "lib/crewFromRow.js", merge: "lib/mergeStoredCrews.js" };
+const F = { app: "ClimbMatch.jsx", logbook: "src/components/LogbookTab.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs", row: "lib/crewFromRow.js", merge: "lib/mergeStoredCrews.js", alerts: "lib/alertsList.js" };
 const orig = Object.fromEntries(Object.entries(F).map(([k, f]) => [k, fs.readFileSync(f, "utf8")]));
 
 const CASES = [
-  { name: "1. a Home row goes back to routeById(c.routeId)", file: "app", expect: "hand-resolves a crew's route",
-    edit: (s) => s.replace("unreadCrews.forEach(function(c){var rt=placeOf(c);", "unreadCrews.forEach(function(c){var rt=routeById(c.routeId);") },
+  { name: "1. a Home row goes back to routeById(c.routeId)", file: "alerts", expect: "hand-resolves a crew's route",
+    edit: (s) => s.replace("const place = o.placeOf(c), n =", "const place = routeById(c.routeId), n =") },
   { name: "2. the Inbox thread resolves by hand again", file: "inbox", expect: "lib/Inbox.jsx does not resolve crews",
     edit: (s) => s.replace(/\bplaceOf\(/g, "noPlace(").replace(/\bcrewPlace\(/g, "noPlace(") },
   { name: "3. the my-crews hydration drops discipline", file: "row", expect: "my-crews hydration carries areaId + discipline",

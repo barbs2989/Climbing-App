@@ -30,6 +30,7 @@ From top to bottom. A section with nothing to say is left out, unless noted.
 3. For each other crew it takes the day everyone confirmed, or else the day the organizer locked, if that day is still ahead; otherwise the soonest proposed day still ahead. A crew whose days have all passed is skipped.
 4. The soonest wins; a crew with no day comes last. It reads "Locked in" when the day is agreed and the crew has company, or the organizer locked it.
 5. With no crew left, the soonest target day ahead on an unfinished objective is used, unless you already have a crew for that climb or that crag.
+6. With no day to name, it says "No climb planned yet" only when your objectives and target days were read. If either read failed, or a target day is ahead but the climb's details or the list of finished objectives could not be read, it says they could not be loaded.
 
 **Giving kudos.**
 1. Tap *Kudos*. The button changes at once and a row is written to `kudos` with the climb's name (cut at 200 characters).
@@ -50,7 +51,7 @@ From top to bottom. A section with nothing to say is left out, unless noted.
 
 - **Name.** For a signed-in climber the greeting line stays invisible until the profile is read, then shows once with the right name. A name remembered on the device is used meanwhile.
 - **Loading.** Finish setting up waits for the profile, verification, zip, groups, logbook and downloads. First pitches waits for partners, objectives and logs. Get started waits for partners, objectives and crews.
-- **Could not load.** Your next climb says "Couldn't load your crews. Check your connection and try again." The *My objectives* and *My crews* tiles add "couldn't load". Climbing lists says your progress is safe because it comes from your logs. First pitches hides itself. A read that failed never counts as "you have none".
+- **Could not load.** Your next climb says "Couldn't load your crews. Check your connection and try again." or, with no crew to show, "Couldn't load your objectives and target days. Check your connection and try again." The *My objectives* and *My crews* tiles add "couldn't load". Climbing lists says your progress is safe because it comes from your logs. First pitches hides itself. A read that failed never counts as "you have none".
 - **Guest.** No name, no next climb, no First pitches, no lists. Notifications says "Sign in to get notifications" with a *Sign in* button. Pinned states explains that downloads live in this browser.
 - **Offline.** Saved states still open.
 - **A section crashes.** Only that section is replaced, with "Something went wrong loading this section" and *Try Again*. The crash is reported.
@@ -96,5 +97,6 @@ Home itself asks the database only which friends you may vouch for; the rest is 
 - `src/components/TrackedLists.tsx`: Climbing lists. `src/components/FirstFew.tsx`: "Show all N". `src/components/SwipeRow.tsx`: swiping.
 - `lib/SectionErrorBoundary.jsx` and `lib/chunkReload.js`: one section failing without taking the screen down, and reloading after an update.
 - `lib/homeDismiss.js`: closed cards. `lib/feedVerb.js`: the words of the friend feed.
-- `ClimbMatch.jsx`: `homeNextClimb`, `homeCrewState`, `homeFriendState`, `_alerts`, `giveKudos()`, `updateAllStates()`, `accountNeedsOnboarding`.
+- `lib/nextClimb.js`: Your next climb. `lib/crewAsk.js`, `lib/partnerAsk.js`: what Get started asks. `lib/alertsList.js`: the notifications list and its count.
+- `ClimbMatch.jsx`: `giveKudos()`, `updateAllStates()`, `accountNeedsOnboarding`.
 - `lib/db-crews.js`, `lib/db-logs.js`, `lib/db-social.js`, `lib/db-profile.js`, `lib/db-contributions.js`: the reads and writes.
