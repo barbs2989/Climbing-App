@@ -8,8 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchArea, useArea, fetchAreaBreadcrumb } from "./db";
 import { POP_BACK } from "./popupChrome.js";
-import { ScreenHero, HERO_BG, HERO_SHEEN } from "./ScreenHero";
-import { useWideScreen } from "./wideLayout.js";
+import { ScreenHero, HeroPathBar } from "./ScreenHero";
 import { nearbyPeaksLive, nearbyPeaksBounds, nearbyPeaksRows } from "./nearbyPeaks.js";
 import { ClimberCtx } from "./climberCtx.js";
 import { getClimbsAreaPos, setClimbsAreaPos, climbsHandledJumps, getClimbsPendingJump, setClimbsPendingJump, scrollAppToTop, setFinderMemory } from "./climbsReturn.js";
@@ -52,7 +51,6 @@ export default function DbAreaBrowser({ headerUnder, areaDiscussion, jumpToFinde
   // Start where the Climbs tab stood when you last left it (lib/climbsReturn.js): picking another tab
   // unmounts this component, and the owner wants Climbs to reopen on the page you were looking at.
   const saved = useRef(getClimbsAreaPos()).current;
-  const wide = useWideScreen();
   const [stateNode, setStateNode] = useState(saved ? saved.stateNode : null);
   const [stack, setStack] = useState(saved ? saved.stack : []); // drill path within the state; last entry is "current"
   const [screen, setScreen] = useState(saved ? saved.screen : "areas"); // "areas" | "finder" | "near" | "objectives"
@@ -296,12 +294,11 @@ export default function DbAreaBrowser({ headerUnder, areaDiscussion, jumpToFinde
           the top section"): the page's own header card carries the name, the path under it and the Back (areaNav,
           below), so the place is named once. Route finder, Map and Objectives keep the bar. */}
       {crumbs.length && !onAreaPage ? (
-        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, margin: wide ? "0 0 2px" : (headerUnder ? "0" : "-16px") + " -16px 2px" }}>
+        <HeroPathBar C={C} under={headerUnder}>
           {/* THE PATH SITS AT THE TOP OF THE HEADER BOX, wrapping, like the area page's card (owner, 2026-12-17: the Route
               finder's path was "chopping" down the left side beside the Area tree button; "make it look like the areas page").
               Same hero backdrop, same 13.5px links; Back and Area tree are the foot row under it.
               On a phone it runs edge to edge from the top bar's line, as the area page's header does (owner, 2026-12-26). */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, padding: "12px 16px", ...(wide ? { boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12 } : { borderBottom: "1px solid " + C.border }) }}>
             {(() => {
               const path = screen === "areas" ? [null, ...crumbs.slice(0, -1)] : [null, ...crumbs];
               const here = screen === "areas" && current ? current : null;
@@ -328,8 +325,7 @@ export default function DbAreaBrowser({ headerUnder, areaDiscussion, jumpToFinde
               <button data-cm-step-back="true" onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} aria-label={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>
               {treeBtn}
             </div>
-          </div>
-        </div>
+        </HeroPathBar>
       ) : null}
       {screen === "near" ? (
         <><ScreenHero C={C} title={"Map" + (current ? " · " + current.name : "")} /><NearMePanel key={current ? current.id : "root"} uDistMi={uDistMi} autoLocate={!current && nearLocate ? nearLocate : null} name={current ? current.name : null} center0={current && current.lat != null ? { lat: current.lat, lng: current.lng } : null} areaType={current && current.area_type} focus={current || null} onBack={() => setScreen("areas")} onOpenArea={jumpToArea} onOpenRoute={onOpenRoute} C={C} /></>

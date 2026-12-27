@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { FONT_DISPLAY } from "./fonts.js";
+import { useWideScreen } from "./wideLayout.js";
 // THE HEADLINE BOX at the top of a screen. Every main tab used to hand-inline its own copy, each
 // titled for the TAB ("Logbook") while the sub-view under it changed -- so Logbook › Completed drew
 // a SECOND box ("✓ My Ascents") mid-screen, and Climbs › Florida stacked Florida's box under a
@@ -100,6 +101,19 @@ export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = fa
       </div>
       {sub ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{sub}</div> : null}
       {children || null}
+    </div>
+  );
+}
+
+// THE PATH HEADER over an area's Route finder, Objectives and Map (DbAreaBrowser): a boxed card on the website, and on a
+// phone a band from the top bar's line to both edges, as the area page's own header is (owner, 2026-12-26). It owns the
+// LOOK only: what is inside, the Back above all, is drawn at every width (check:back-button).
+/** @param {{ C: Record<string, string>, under?: boolean, children?: import("react").ReactNode }} props */
+export function HeroPathBar({ C, under = false, children }) {
+  const wide = useWideScreen();
+  return (
+    <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, margin: wide ? "0 0 2px" : (under ? "0" : "-16px") + " -16px 2px" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, padding: "12px 16px", ...(wide ? { boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12 } : { borderBottom: "1px solid " + C.border }) }}>{children}</div>
     </div>
   );
 }

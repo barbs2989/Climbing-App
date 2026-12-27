@@ -2,6 +2,8 @@
 // on the website; also the path header over Route finder, Objectives and Map. Reads only; needs a DB slot.
 //   npx vite --port 5791 --strictPort &   then   node scripts/oneoff/probe-area-band-top.mjs [shotDir]
 import { chromium } from "playwright-core";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-area-band-top.mjs");
 const OUT = process.argv[2], base = "http://localhost:5791/Climbing-App/";
 let fail = 0;
 const ok = (c, m) => { console.log((c ? "  ok  " : "FAIL  ") + m); if (!c) fail++; };
@@ -29,9 +31,9 @@ async function run(wide) {
     ok(wide ? m.gap >= 0 && m.radius !== "0px" : m.gap === 0 && m.left === 0 && m.right === 0 && m.over <= 0, (wide ? "website " : "phone ") + s);
   });
   await p.waitForTimeout(1500); await measure("area");
-  for (const [tag, re] of [["finder", /^Route finder/], ["objectives", /^Objectives/], ["map", /^Map/]]) {
+  for (const [tag, re] of [["finder", /^Route finder/], ["objectives", /Objectives/], ["map", /^Map/]]) {
     const b = p.locator("#appscroll").getByRole("button", { name: re }).first();
-    if (!(await b.isVisible().catch(() => false))) { console.log("  --  " + tag + ": no button here"); continue; }
+    if (!(await b.waitFor({ timeout: 15000 }).then(() => true, () => false))) { console.log("  --  " + tag + ": no button here"); continue; }
     await b.click(); await p.waitForTimeout(1500); await measure(tag);
     await p.evaluate(() => document.querySelector("#appscroll [data-cm-step-back]").click()); await p.waitForTimeout(800);
   }
