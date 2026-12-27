@@ -297,6 +297,7 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 ## 3. Files
 | File | Key symbols |
 |---|---|
+| `lib/useGroupFeeds.js` | `useGroupFeeds`, the hook `App` calls for the READ half of groups: `groupPostsAll` and `eventsAll` (every group's posts and events as the screens read them, a real group's rows laid over the local ones, your own id as 0), and the reads behind them `groupFeedQ`, `openGroupFeedQ`, `groupEventsQ` (it left `App` on 2026-12-26, unchanged). Posting, joining and RSVPs are still handlers in `App` |
 | `ClimbMatch.jsx` | `groupDiscover`, `groupDiscoverUnavailable`, `groupRecommended`, `groupsKnown`, `discoverGroupList` (guests), `groupDiscoverCard`, `groupHomeRegion`, `groupClimbRegions`, `groupRegionRank`, `groupPlace`, `groupNear`, `groupNearPt`, `groupNearMi`, `openGroupsNear`, `groupsTab`, `openGroupId` |
 | `src/components/GroupPlaceFields.tsx` | `GroupPlaceFields`, the form's *Where it climbs* (a catalog area, or a typed place and its state) and *Based in* (0516) |
 | `src/components/GroupPlaceSearch.tsx` | `GroupPlaceSearch`, the catalog search behind *Near a place* and the form's *Where it climbs* |

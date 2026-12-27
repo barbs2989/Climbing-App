@@ -432,6 +432,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       judged on FAIL lines only; the harness refuses any expectation already present in the green
       run. Case 1 is the real caption restored **verbatim**. **Two must stay SILENT** — a different
       honest wording, and *"logged"* once the branch really is fed logs.
+- **`check:claims` and a hook body** (2026-12-26): the guard blames a success toast on an `if(uid)` in the SAME
+  function, and skips `App` because it holds every handler (the 60,000-character limit). A hook that left `App`
+  (`useFriends`, `useOfflineStates`) also holds every handler of its area but is far under that limit, so a toast in
+  one handler was blamed on a gate in another: `_resolvePairClash`'s *You've already sent … a request* failed the
+  build when friends moved, and four offline toasts had been accepted into the baseline the same way. A function
+  named `use…` is now skipped like `App`; its handlers are still read one by one. The accepted list went 10 → 6.
 - **`check:offline-claims` and the hook** (2026-12-26): the download handlers and their toasts live in
   `lib/useOfflineStates.js`, which the guard reads as `ClimbMatch.jsx`'s text through `MOVED`. That file is not in
   the dense one-line style, so the pattern for the state-download toast allows spaces around `+`; write any new
