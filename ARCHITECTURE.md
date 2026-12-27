@@ -56,7 +56,7 @@ back the values and handlers the screens use. No screen changes.
 |---|---|---|---|
 | `lib/useOfflineStates.js` (2026-12-26) | the states on this device and the states pinned to the account, the one queue every write to the offline store goes through, the once-a-session refresh, the download of a state pinned on another device, the one-time seed | `uid`, `dbStateByName`, `regionWords`, `showToast`, `save` | `downloadedStates`, `pinnedStates`, `pinsFor`, `myPins`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes`, `downloadState`, `updateState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
 
-**Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed '<regex of state names>'
+**Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
 --shared showToast,save,uid` prints the cluster around those names: what it would be handed, what the rest of `App`
 reads from it, and its *border*, the handlers that read the cluster **and** other state. A border of a handful is a
 clean slice. Measured 2026-12-26: ratings and hazard votes (6), push permission (6), the policy prompt (6), comments

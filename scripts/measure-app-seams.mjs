@@ -9,8 +9,8 @@
 //       where each name is declared (line:column) and every place it is read, marked RENDER (runs while App
 //       renders) or deferred (inside a handler or an effect, runs later).
 //
-//   node scripts/measure-app-seams.mjs --seed '^(downloadedStates|pinnedStates)$' [--shared showToast,save,uid]
-//       the CLUSTER around the names the pattern matches: every declaration that reads only the cluster (and the
+//   node scripts/measure-app-seams.mjs --seed downloadedStates,pinnedStates [--shared showToast,save,uid]
+//       the CLUSTER around those names: every declaration that reads only the cluster (and the
 //       --shared names, which any hook is simply handed); what the cluster needs from the rest of App (its inputs);
 //       which of its names the rest of App reads (its outputs; * = read by other logic, not just the screens); the
 //       declarations on the border (they read the cluster AND other things: each one is a decision); and the
@@ -35,7 +35,7 @@ const parser = require("@babel/parser");
 const traverse = require("@babel/traverse").default;
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const WHERE = arg("--where"), SEED = arg("--seed"), SHARED = new Set((arg("--shared") || "").split(",").filter(Boolean));
-if (!WHERE && !SEED) { console.error("usage: measure-app-seams.mjs --where name[,name]  |  --seed '<regex>' [--shared a,b]"); process.exit(2); }
+if (!WHERE && !SEED) { console.error("usage: measure-app-seams.mjs --where name[,name]  |  --seed name[,name] [--shared a,b]"); process.exit(2); }
 
 const src = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
 const ast = parser.parse(src, { sourceType: "module", plugins: ["jsx"] });
@@ -95,8 +95,8 @@ units.forEach((p, i) => {
   });
 });
 
-const seed = new RegExp(SEED), inC = new Set(U.filter((u) => u.decl.some((d) => seed.test(d))).map((u) => u.i));
-if (!inC.size) { console.error("the pattern matches none of App's names"); process.exit(1); }
+const seed = new Set(SEED.split(",").filter(Boolean)), inC = new Set(U.filter((u) => u.decl.some((d) => seed.has(d))).map((u) => u.i));
+if (!inC.size) { console.error("none of those is one of App's names"); process.exit(1); }
 const clusterNames = () => { const s = new Set(); for (const u of U) if (inC.has(u.i)) u.decl.forEach((d) => s.add(d)); return s; };
 for (let grew = true; grew;) {
   grew = false;
