@@ -44881,3 +44881,66 @@ No confirmed errors this batch.
 
 Next batch continues id-ascending from `wa_inner_constance_seans_route`, starting with
 `wa_inner_constance_standard` and Inspiration Peak/Traverse.
+
+## Batch 681 (2026-12-27, pass 10)
+
+`wa_inner_constance_standard`, `wa_inspiration_peak_west_ridge`, `wa_inspiration_traverse`,
+`wa_iron_peak_teanaway_scramble`, `wa_jack_mountain_east_ridge`,
+`wa_jack_mountain_nohokomeen_headwall`, `wa_jack_mountain_northeast_glacier`,
+`wa_jack_mountain_south_face`
+
+Skipped `wa_itswoot_crag_endless_beauty`, `wa_itswoot_crag_summerland_crack`, `wa_j_tnar`
+(Jötunheim) and `wa_jabberwocky_tower_song_of_the_summer` between these: their parent areas are
+`area_type = 'crag'`, out of this audit's peak-only scope, matching the exclusion already applied
+to The Dikes/Summertime Crag.
+
+- **wa_inner_constance_standard** — stored `high_point_ft` (7,672 ft, "by LiDAR" per the overview
+  text) is 2 ft off the 7,670 ft that Wikipedia/Peakbagger give and that this audit already accepted
+  for the two other Inner Constance routes (Northwest Buttress, Sean's Route, batch 680). Two
+  different LiDAR/survey passes commonly differ by a couple of feet, and no source gives 7,672 ft
+  itself to confirm or contradict it — not enough to call it wrong, just the same low-single-digit
+  elevation noise seen throughout this peak and this audit generally. Not fixed. `fa` ("Unknown; first
+  ascent of peak 1939 by David Harrah party") could not be confirmed or contradicted by any source
+  found for the peak's first ascent.
+- **wa_inspiration_peak_west_ridge** — stored `fa` (Fred Beckey and Helmy Beckey, August 29, 1940)
+  matches Mountain Project's route page exactly, corroborated by the Mountaineers' own tribute to
+  Helmy Beckey listing Inspiration Peak among his 1940 first ascents. `high_point_ft` (7,891 ft)
+  is this audit's only source for Inspiration Peak's elevation — no independent second figure was
+  found to check it against, so left as an unconfirmed gap, not flagged. Confirmed FA, not fixed.
+- **wa_inspiration_traverse** — stored `high_point_ft` (8,868 ft, the Eldorado Peak summit this
+  traverse tops out on) matches Wikipedia's commonly cited figure exactly (a newer Wikipedia revision
+  gives 8,872.9 ft and a gazetteer entry gives 8,878 ft by LiDAR — normal multi-source elevation
+  spread, not a contradiction of the stored value). The five-peak lineup (Eldorado, Dorado Needle,
+  Klawatti, Austera, Primus) and the glacier-traverse structure match the Mountaineers' and
+  FastestKnownTime's route descriptions for this traverse. Not fixed.
+- **wa_iron_peak_teanaway_scramble** — stored `high_point_ft` (6,510 ft) matches both the
+  Mountaineers and Yellowleaf exactly (TopoQuest's 6,443 ft and a Best Hikes BC figure of 6,444 ft are
+  outliers, and the row's own `data_quality.gaps` already notes the mileage/gain spread across
+  sources). Confirmed, not fixed.
+- **wa_jack_mountain_east_ridge** — stored `fa` (Carl Skoog and Gordon Skoog, July 16, 1984, with a
+  variation on September 23, 1984) matches the Jack Mountain route-list entry for the East Ridge
+  exactly, corroborated by a firsthand Cascade Climbers forum post from Lowell Skoog naming his
+  brothers as the first-ascent party. `high_point_ft` (9,075 ft) matches Wikipedia's figure exactly;
+  SummitPost (9,066 ft), TopoQuest (9,032 ft) and ListsOfJohn (9,066–9,070 ft) give lower figures, but
+  the row's own `data_quality.gaps` text already hedges this same 9,066–9,075 ft spread, so there's
+  nothing new to flag. Confirmed, not fixed.
+- **wa_jack_mountain_nohokomeen_headwall** — no `fa` is stored for this route, so nothing to check
+  there. `high_point_ft` (9,075 ft) matches the same Jack Mountain elevation sources and the same
+  already-hedged spread as above. The glacier/headwall beta (Nohokomeen Glacier, north cirque, May
+  window) is consistent with the Mountaineers' own route page title and description. Not fixed.
+- **wa_jack_mountain_northeast_glacier** — stored `fa` (Fred Beckey, Dallas Kloke and Reed Tindall,
+  July 19, 1978) matches the Jack Mountain route-list entry exactly, but only one source was found for
+  it (no independent second source to corroborate the date or party) — uncontradicted, not
+  independently confirmed, so left as-is rather than treated as verified. `high_point_ft` (9,075 ft)
+  matches the same already-hedged elevation spread as the other Jack Mountain routes. Not fixed.
+- **wa_jack_mountain_south_face** — `high_point_ft` (9,075 ft) matches the same sources/spread as the
+  other Jack Mountain routes above, and the row's own `data_quality.gaps` text already separately
+  notes this 9,066–9,075 ft spread for this route too. No `fa` is stored for this route (the row notes
+  a separate Southeast Ridge FA by John Anderson and Alan Kearney, August 1977, applies to a different,
+  harder line on the peak, not this one — consistent with the row's text distinguishing the two).
+  Not fixed.
+
+0 confirmed errors, 0 flagged for human review, 8 clean.
+
+Next batch continues id-ascending from `wa_jack_mountain_south_face`, starting with the routes
+after it on Kangaroo Temple, Kimtah Peak, King Kong (Mount Stuart) and Klawatti Peak.
