@@ -38,3 +38,13 @@ More, added after b796:
 - A two-rope sentence needs the text to say two ropes or give a rappel drop over 35 m. A long pitch is not a rappel drop.
 - "None." is for a plain walk-off or an easy scramble. A descent with 5th class downclimbing keeps its descent note and gets no "None." line.
 - No guessed times or distances in any line.
+
+## More, added after b627 (round 6)
+
+- `row.pitch_detail` may be an OBJECT with a note such as "not recorded" (Washington routes). It is a placeholder: treat it as no stored table. It is not a source, and its length or count is not evidence.
+- "None." also comes out for an ungraded downclimb or a slide or gully that may hold snow. The descent note may stay.
+- A descent note comes out when it goes up another formation, only names another route, lowers off with no station named, or is vague.
+- A table whose own text calls the line approximate or guessed comes out.
+- No note recommends soloing or climbing unroped, whatever the text says.
+- Where the text gives one rappel drop over 35 m (about 115 ft) and the draft has no rappels line and the row has none, add the fixed sentence: "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+- A rope with no spare length over the stored route length does not support a rappel or lowering line.

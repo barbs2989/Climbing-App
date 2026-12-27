@@ -23,7 +23,9 @@ for (let i = 0; i < want.length; i += 100) {
   const got = new Map((await res.json()).map((r) => [r.id, r]));
   for (const w of want.slice(i, i + 100)) {
     const row = got.get(w.id); if (!row) continue;
-    if (!(row.pitches > (row.pitch_detail || []).length)) continue; // filled since the census
+    // ~466 Washington rows hold a placeholder OBJECT ({ note: "... not recorded", pitches }) here, which the app reads as
+    // no list. Its .length is undefined, so a bare length test dropped every one of them in rounds 1-5 without a word.
+    if (!(row.pitches > (Array.isArray(row.pitch_detail) ? row.pitch_detail.length : 0))) continue; // filled since the census
     const t = texts[row.id], txtPath = path.join(DIR, `${row.id}.txt`);
     fs.writeFileSync(txtPath, ["Description", "Protection", "Location"].filter((k) => t[k]).map((k) => `${k}:\n${t[k]}`).join("\n\n"));
     fs.writeFileSync(path.join(DIR, "ctx", `${row.id}.json`), JSON.stringify({ row, source_url: t.mp ? `https://www.mountainproject.com/route/${t.mp}` : `local:${row.id}`, source_text_path: txtPath }, null, 1));
