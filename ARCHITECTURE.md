@@ -66,6 +66,8 @@ back the values and handlers the screens use. No screen changes.
 | `lib/useCrewMembers.js` (2026-12-26) | who is in a crew: invites, requests to join, the vote to remove, handing over, leaving, disbanding. Handlers only, no state | `uid`, `crews`, `setCrews`, `connections`, `dbJoinReqs`, `myCrewsQ`, `crewMeOrganizer`, `dropCrewNotifState`, `sendCrewMsg`, `showToast`, `save` | `crewAddMember`, `crewInviteMany`, `crewWithdrawInvite`, `acceptJoin`, `declineJoin`, `crewMakeOrganizer`, `crewRemoveMember`, `disbandCrew`, `leaveCrew`, `isRealUser` |
 | `lib/useCrewUpdates.js` (2026-12-26) | what a crew shares (size, meeting spot, dates, float plan, note, itinerary, gear), through one writer; the per-crew queue gear writes go through | `uid`, `crews`, `setCrews`, `myCrewsQ`, `gearInFlight`, `setCrewGearSync`, `sendCrewMsg`, `showToast`, `save` | `updateCrew`, `shareItinToCrew` |
 | `lib/useGroupMembership.js` (2026-12-26) | getting into a group and out of one, and the words on the one button that does it. Handlers only, no state | `uid`, `joinedGroups`, `pendingGroups`, their setters, `setGroupMembers`, `setGroupMods`, `groupVis`, `groupReqsAll`, `setJoinAsk`, `myGroupsQ`, `myGroupInvitesQ`, `showToast`, `save` | `groupJoinTap`, `groupJoinBtnLabel`, `sendGroupJoinRequest`, `withdrawGroupReq`, `joinGroupAgreeing`, `answerGroupInvite`, `acceptInviteAgreeing`, `declineGroupInvite` |
+| `lib/useCrewJoinRequest.js` (2026-12-26) | asking to join a crew, and taking it back | `uid`, `requestedCrewIds`, `setCrewJoinReqs`, `setCrews`, `setLoginOpen`, `maybeAskPush`, `showToast`, `save` | `reqJoin`, `withdrawJoin` |
+| `lib/useChatSending.js` (2026-12-26) | sending a message, photo or video, to a climber or a crew | `uid`, `crews`, `setMsgs`, `setCrewMsgs`, `maybeAskPush`, `save` | `sendMsg`, `sendCrewMsg` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
@@ -86,8 +88,9 @@ returns no handlers and is handed the local state it lays the rows over. (3) *Ta
 state.* 67 things read or write `crews`, so the list stays in `App`, but the six handlers behind the days on a crew card
 share one subject and one shape: they are `lib/useCrewDays.js`, handed `crews` and `setCrews`. `lib/useCrewMembers.js`
 is the second, `lib/useCrewUpdates.js` (shared fields and gear) the third, and `lib/useGroupMembership.js` does the same
-for groups. Left in `App`: starting a crew (`formCrew`), the chat, your own requests to join a crew, and a group's
-posts and events.
+for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the set. Left in `App`: starting a crew
+(`formCrew`), filling the crews, chats and groups from their reads, and a group's posts and events, whose handlers are
+written inside the group's and the event's pop-ups: those move with the pop-up, as a component.
 
 **Prove a move by comparing the parsed code**, not by eye: `npm run check:same-code -- <old ClimbMatch.jsx> <new file>
 <name,name>` prints *same* for each function whose code is identical once formatting and comments are ignored, and

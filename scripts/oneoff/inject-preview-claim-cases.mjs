@@ -22,6 +22,7 @@ const F = path.join(ROOT, "ClimbMatch.jsx");
 const GUARD = path.join(ROOT, "scripts/check-preview-claims.mjs");
 // Since PR61 two of the strings live in Crew views lifted out of App; such a case names its file.
 const FRIENDS = path.join(ROOT, "src/components/CrewFriendsView.tsx"), REQUESTS = path.join(ROOT, "src/components/CrewRequestsView.tsx");
+const CHAT = path.join(ROOT, "lib/useChatSending.js"); // sending a message left App for this hook on 2026-12-26
 const sum = (f = F) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
 
 // Real historical strings (as they stood before 2026-09-30), restored one at a time.
@@ -35,8 +36,9 @@ const CASES = [
     expect: /this preview/ },
   { name: "democrew",
     why: "a signed-in climber messaging a seed crew was told 'Demo crew'",
-    find: 'couldnt:"send that message",say:_msgFailed});}\n  };\n  const sendMsg=',
-    repl: 'couldnt:"send that message",say:_msgFailed});}else if(uid){showToast("Demo crew — messages here stay on this device and won’t be saved.");}\n  };\n  const sendMsg=',
+    file: CHAT,
+    find: 'couldnt: "send that message", say: _msgFailed }); }\n  };\n\n  const sendMsg =',
+    repl: 'couldnt: "send that message", say: _msgFailed }); } else if (uid) { showToast("Demo crew — messages here stay on this device and won’t be saved."); }\n  };\n\n  const sendMsg =',
     expect: /Demo crew/ },
   { name: "fornow",
     why: "the group member removal suffix '— on this device only for now' (the toast moved into the 0260 remove sheet, memberAction)",
@@ -76,8 +78,8 @@ for (const c of CASES) {
 }
 
 let bad = 0;
-const origOf = Object.fromEntries([F, FRIENDS, REQUESTS].map((f) => [f, fs.readFileSync(f, "utf8")]));
-const beforeOf = Object.fromEntries([F, FRIENDS, REQUESTS].map((f) => [f, sum(f)]));
+const origOf = Object.fromEntries([F, FRIENDS, REQUESTS, CHAT].map((f) => [f, fs.readFileSync(f, "utf8")]));
+const beforeOf = Object.fromEntries([F, FRIENDS, REQUESTS, CHAT].map((f) => [f, sum(f)]));
 for (const c of CASES) {
   const T = c.file || F, orig = origOf[T];
   let next;
@@ -106,6 +108,6 @@ for (const c of CASES) {
   console.log(`   ${c.why}\n`);
 }
 
-if (sum() !== before || sum(FRIENDS) !== beforeOf[FRIENDS] || sum(REQUESTS) !== beforeOf[REQUESTS]) { console.error("ClimbMatch.jsx or a Crew view was NOT restored"); process.exit(2); }
+if (sum() !== before || sum(FRIENDS) !== beforeOf[FRIENDS] || sum(REQUESTS) !== beforeOf[REQUESTS] || sum(CHAT) !== beforeOf[CHAT]) { console.error("ClimbMatch.jsx or a Crew view was NOT restored"); process.exit(2); }
 console.log(bad ? `FAILED — ${bad} case(s) wrong` : `ok — ${CASES.length}/${CASES.length}`);
 process.exit(bad ? 1 : 0);
