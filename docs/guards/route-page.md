@@ -1522,7 +1522,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   PARTIAL when the read was cut. TOPOS (2026-12-16): a photo prints under the wall holding most of its drawn climbs, numbered to
   that wall's rows; a one-point line, a non-https photo and a photo of no listed climb are left out; URL, alt and caption
   escaped; a failed topo read SAID. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
-  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts.
+  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts. *Done* is ticked through
+  `isCompletedTick` (2026-12-26: it had ticked attempts, projects and conditions-only reports).
   - **What it cannot see.** Whether the printed page LOOKS right on paper (print one by hand), whether the live
     read stays inside the caps on a real crag, and whether a photo has LOADED before the climber prints (the page draws
     it straight from storage; a slow image prints blank until it arrives).

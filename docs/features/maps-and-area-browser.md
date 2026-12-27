@@ -442,7 +442,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/DbAreaBrowser.jsx` | `DbAreaBrowser`, the browser shell (its components moved to `src/components/` in PR65 and PR66, below) |
 | `lib/climbsReturn.js` | `getClimbsAreaPos` / `setClimbsAreaPos` (the browser's position across tab switches), `readAppScroll`, `restoreAppScroll` |
 | `src/components/AreaPage.tsx` | `AreaPage`, an area's page; `PARTNER_CARD_TYPES` |
-| `lib/cragGuide.js` | `cragGuideHtml`, `guideSections`, `bestAtEachGrade`, `wallOrder`, `gradeBand`, `topoPlacements`: the printable crag guide's page |
+| `lib/cragGuide.js` | `cragGuideHtml`, `guideSections`, `bestAtEachGrade`, `wallOrder`, `gradeBand`, `topoPlacements`: the printable crag guide's page. Its *Done* column ticks finished climbs only (the one rule in lib/ticks.js), never an attempt or a project |
 | `lib/db-catalog-more.js` | `fetchCragGuide`, `CRAG_GUIDE_MAX_ROUTES`: the guide's one read, on the tap |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
 | `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; lists nobody: the climber count, two buttons into Crews › Find set to this area (*Find crews here · N open*, *Find partners here*), List me here and the groups link (owner 2026-12-17) |
