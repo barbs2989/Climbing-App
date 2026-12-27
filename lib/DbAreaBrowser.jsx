@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchArea, useArea, fetchAreaBreadcrumb } from "./db";
 import { POP_BACK } from "./popupChrome.js";
 import { ScreenHero, HERO_BG, HERO_SHEEN } from "./ScreenHero";
+import { useWideScreen } from "./wideLayout.js";
 import { nearbyPeaksLive, nearbyPeaksBounds, nearbyPeaksRows } from "./nearbyPeaks.js";
 import { ClimberCtx } from "./climberCtx.js";
 import { getClimbsAreaPos, setClimbsAreaPos, climbsHandledJumps, getClimbsPendingJump, setClimbsPendingJump, scrollAppToTop, setFinderMemory } from "./climbsReturn.js";
@@ -47,10 +48,11 @@ function AreaDocTitle({ name }) {
   return null;
 }
 
-export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onGroupsHere, openCrewCountAt, onToggleWish, userLists, wishlistState }) {
+export default function DbAreaBrowser({ headerUnder, areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onGroupsHere, openCrewCountAt, onToggleWish, userLists, wishlistState }) {
   // Start where the Climbs tab stood when you last left it (lib/climbsReturn.js): picking another tab
   // unmounts this component, and the owner wants Climbs to reopen on the page you were looking at.
   const saved = useRef(getClimbsAreaPos()).current;
+  const wide = useWideScreen();
   const [stateNode, setStateNode] = useState(saved ? saved.stateNode : null);
   const [stack, setStack] = useState(saved ? saved.stack : []); // drill path within the state; last entry is "current"
   const [screen, setScreen] = useState(saved ? saved.screen : "areas"); // "areas" | "finder" | "near" | "objectives"
@@ -294,11 +296,12 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
           the top section"): the page's own header card carries the name, the path under it and the Back (areaNav,
           below), so the place is named once. Route finder, Map and Objectives keep the bar. */}
       {crumbs.length && !onAreaPage ? (
-        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, marginBottom: 2 }}>
+        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, margin: wide ? "0 0 2px" : (headerUnder ? "0" : "-16px") + " -16px 2px" }}>
           {/* THE PATH SITS AT THE TOP OF THE HEADER BOX, wrapping, like the area page's card (owner, 2026-12-17: the Route
               finder's path was "chopping" down the left side beside the Area tree button; "make it look like the areas page").
-              Same hero backdrop, same 13.5px links; Back and Area tree are the foot row under it. */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px" }}>
+              Same hero backdrop, same 13.5px links; Back and Area tree are the foot row under it.
+              On a phone it runs edge to edge from the top bar's line, as the area page's header does (owner, 2026-12-26). */}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, padding: "12px 16px", ...(wide ? { boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12 } : { borderBottom: "1px solid " + C.border }) }}>
             {(() => {
               const path = screen === "areas" ? [null, ...crumbs.slice(0, -1)] : [null, ...crumbs];
               const here = screen === "areas" && current ? current : null;
@@ -340,7 +343,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
         // `areaDiscussion` (App's area comment thread) is drawn HERE, in the area-page branch only:
         // never under the Map, the Route finder or Objectives (owner 2026-11-11, "Remove discussion
         // from area maps"). Placed by this component, so it switches in the same render as the screen.
-        <><AreaPage key={current.id} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewContributor={onViewProfile} notify={notify} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ setFinderMemory(null); if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
+        <><AreaPage key={current.id} headerUnder={headerUnder} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewContributor={onViewProfile} notify={notify} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ setFinderMemory(null); if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
       )}
       {treeOpen && stateNode ? (
         <DbAreaTree stateRoot={stateNode} current={current} ancestorIds={stack.map(a => a.id)} onNavigate={jumpToArea} onClose={() => setTreeOpen(false)} C={C} />
