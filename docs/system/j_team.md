@@ -48,6 +48,7 @@ When a problem is opened:
 - A test must be failing for at least 4 minutes (25 for outside services, 34 for background functions).
 - A part broken only because something it needs is broken gets none.
 - Each red workflow is its own problem.
+- Everything the Database agent writes waits for the owner. The card says what approving does: a pull request with a migration changes the live database when it merges; one with no file under `supabase/` changes files only, and the card says that.
 - A device report needs two different climbers on the live build. One climber three times opens it waiting for the owner. A frozen screen from one phone is ignored.
 
 Limits:

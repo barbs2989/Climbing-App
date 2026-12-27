@@ -100,9 +100,17 @@ export function mayMergeAsReviewed(inc, pr, st, reviewerOn) {
   if (byReviewer && !inc.review_verdict && byOwner) return true;                               // the Reviewer said "this is the owner's call", and the owner approved
   return ["no_verdict", "bad_verdict"].includes((st.asks || {})[inc.id]) && byOwner;           // the MANAGER asked the owner to read it themselves, and they approved
 }
-/** Does it wait for the owner? Yes for an owner-only path or a database change, unless they approved this very commit. */
+// EVERYTHING THE DATABASE AGENT WRITES WAITS FOR THE OWNER, and the reason given must be TRUE. A pull request that
+// touches supabase/ is caught by ownerGate and named there. One that does not (a check's list of rows already read,
+// a script) changes no row and no rule, and the card says so: "it changes the live database" on a one-file change to a
+// list was the first thing the Database agent's first real fix showed the owner (2026-12-27).
+export const DB_LIVE = "It changes the live database.";
+export const DB_FILES = "The Database agent wrote it, and everything that agent writes waits for you. This one changes files only: no row and no rule in the database.";
+/** Does merging this pull request change the live database? Only a migration does (they are applied on merge). */
+export const appliesLive = (pr) => !!pr && (pr.files || []).some((x) => /^supabase\/migrations\//.test(x.path || ""));
+/** Does it wait for the owner? Yes for an owner-only path or anything the Database agent wrote, unless they approved this very commit. */
 export function waitsForOwner(inc, pr, st) {
-  const gate = ownerGate(pr.files) || (inc.agent === "database" ? "It changes the live database." : null);
+  const gate = ownerGate(pr.files) || (inc.agent === "database" ? DB_FILES : null);
   return gate && !(inc.approved_at && !!pr.head && (st.approved || {})[inc.id] === pr.head) ? gate : null;
 }
 // WHICH MODEL DOES WHICH JOB (owner, 2026-12-26: "use the correct models and effort per agent"). Each role's model
@@ -263,6 +271,10 @@ if (args.includes("--selftest")) {
     must(users.length > 0 && f1.status[tbl.id].state === "wait" && f1.hit.length === 0 && f1.working === f1.total, "a finding waits on its own part: nothing that needs the part is called affected, and every part still counts as working");
     must(m1.hit.length === users.length && m1.working === m1.total - users.length - 1, "a measured problem on the same part still marks everything that needs it as affected");
   }
+  must(waitsForOwner({ id: "d1", agent: "database" }, { head: "c", files: [{ path: "scripts/data/area-duplicates-baseline.json" }] }, {}) === DB_FILES && !appliesLive({ files: [{ path: "scripts/data/area-duplicates-baseline.json" }] }),
+    "a Database agent fix that changes files only waits for the owner, and is not said to change the live database");
+  must(/supabase/.test(waitsForOwner({ id: "d2", agent: "database" }, { head: "c", files: [{ path: "supabase/migrations/0700_x.sql" }] }, {}) || "") && appliesLive({ files: [{ path: "supabase/migrations/0700_x.sql" }] }),
+    "a migration waits for the owner by name, and merging it is said to change the live database");
   const roles = ["screens", "database", "jobs", "services", "release", "reviewer"];
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
   must(new Set(MAP.parts.map((p) => p.agent)).size === 5 && MAP.parts.every((p) => roles.includes(p.agent)), "every part of the map belongs to one of the five specialists");
@@ -606,8 +618,8 @@ async function advance(inc, paused, open) {
           log("  the pull request changed while it was being reviewed; it is reviewed again:", inc.title);
           return patchIncident(inc, { state: "fix_written", review_verdict: null, evidence: { ...ev, rereviews: (ev.rereviews || 0) + 1 } });
         }
-        const gate = pr ? needsOwner(inc, pr) : inc.agent === "database" ? "It changes the live database." : null;
-        if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " The Reviewer agreed with the fix. Approving merges it" + (inc.agent === "database" ? ", which applies it to the live database." : ".") }, "reviewed", inc.review_note);
+        const gate = pr ? needsOwner(inc, pr) : inc.agent === "database" ? DB_LIVE : null;
+        if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " The Reviewer agreed with the fix. " + (!pr ? "Approving applies it to the live database." : "Approving merges it" + (appliesLive(pr) ? ", which applies it to the live database." : ".")) }, "reviewed", inc.review_note);
         return patchIncident(inc, { state: "checks" }, "reviewed", inc.review_note);
       }
       if (inc.review_verdict === "block") {
@@ -761,7 +773,7 @@ const allChecks = checks.concat(prev.filter((c) => !ran.has(c.part + "|" + c.che
 const failing = allChecks.filter((c) => c.ok === false);
 if (!HANDOFF) log(`tests: ${checks.length} run, ${failing.length} failing${failing.length ? ": " + failing.map((c) => c.label).slice(0, 6).join("; ") : ""}`);
 
-const errors = HANDOFF ? [] : await mustRead("/rest/v1/app_errors?select=user_id,kind,message,screen,op,build,user_agent,created_at&created_at=gte." + iso(now() - CFG.errorWindowMin * 60000) + "&order=created_at.desc&limit=1000", "the device reports");
+const errors = HANDOFF ? [] : await mustRead("/rest/v1/app_errors?select=user_id,kind,message,screen,op,build,user_agent,created_at&build=neq.dev&created_at=gte." + iso(now() - CFG.errorWindowMin * 60000) + "&order=created_at.desc&limit=1000", "the device reports");   // a test walk's reports (build "dev") are never acted on, and must not fill the 1,000
 let incidents = await mustRead("/rest/v1/system_incidents?select=*&or=(resolved_at.is.null,resolved_at.gte." + iso(now() - 864e5) + ")&order=opened_at.asc&limit=300", "the incidents");
 const open = () => incidents.filter((i) => !i.resolved_at);
 const passingNow = (inc) => { const t = (inc.evidence || {}).tests; return Array.isArray(t) && t.length > 0 && !allChecks.some((c) => c.part === inc.part && t.includes(c.check_key) && c.ok === false); };

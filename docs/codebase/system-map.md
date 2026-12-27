@@ -205,6 +205,9 @@ Reviewer like any other; one left alone for 30 days is closed. Its brief is `scr
   TypeScript's rules, the team's own files and what the manager itself runs, or any `CLAUDE.md` waits for the
   owner whatever anyone wrote. A file MOVED out of one of those places counts as a change to it. So does a large
   deletion, anything by the Database agent, a second attempt, and a problem only one climber's device has reported.
+  The reason on the card is what the pull request really changes: a migration is said to change the live database
+  when merged (migrations are applied on merge); a Database agent fix with no file under `supabase/` is said to
+  change files only (`DB_FILES`, `appliesLive()`).
 - **A device report is believed when two different climbers send it** on the build that is live now. One
   climber three times opens the problem waiting for the owner. This stops noise, not a determined liar: what
   stops a planted report from changing the app is the Reviewer, `OWNER_PATHS`, and that the text is never an
