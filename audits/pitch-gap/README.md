@@ -358,3 +358,15 @@ the lists being finished.
 
 `linecheck.mjs bNNN` prints each rappels and descent line beside the source sentences about the way down. `cut.mjs`
 takes a field out of a draft. A list that is reviewed but not yet written waits in `ready/`.
+
+**Web research, tried again and dry.** Lists `w003`-`w005`: 24 more classics from three parts of the ranking (short
+classics, big walls, 4-5 pitch routes), one agent per 8. No table could be used, and one route gained its descent lines
+(`ut_triple_overhangs`). With `w001`/`w002` that is 40 routes for 1 table and 2 descents. Two big walls did have a page
+that numbers every pitch, but not to our stored count (Lost Arrow Spire Direct 13 of 16, North America Wall 27 of 28);
+they are left out by the count rule, and their corrected tables are in `_pitchweb/w004.held-tables.json`. The pages
+that hold the rest refuse scripted reads. What would change this is a readable guidebook, not more searching.
+
+**The way down in lists b001-b454.** Rounds 1 and 2 read their texts for pitches only; the descent pass started at b455.
+`descent/census.mjs` finds every multi-pitch route with a blank `rappels` or `descent_text`, a saved text that speaks of
+the way down, and no earlier reading for it, and writes `descent/lists/d600.txt` on. Drafter: `descent/AGENT-draft.md`;
+reviewer: `descent/AGENT-review.md`; then `linecheck.mjs` and the apply.
