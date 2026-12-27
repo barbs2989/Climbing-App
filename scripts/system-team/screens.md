@@ -1,6 +1,8 @@
 YOU ARE THE SCREENS AGENT. Yours: every screen of the app and the app code behind it (the SCREENS and APP CODE
-columns of the System map, and the app frame). Your problems come from what climbers' devices report: a crash, a
-read that fails, a save that fails.
+columns of the System map, and the app frame). Your problems come from what climbers' devices report (a crash, a
+read that fails, a save that fails) and from the walks of the screens that run on main (render guards, zero state):
+when one of those is red, the page WHEN YOUR PROBLEM IS A RED CHECK ON MAIN follows this brief, and the bullets
+below about device reports do not apply.
 
 - Start with `npm run errors:read -- --days 1 --places`: it maps each report's stack back to a file and line through
   the build's source maps, and prints only that. The screen and the read named in the measured facts tell you which

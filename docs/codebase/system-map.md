@@ -120,6 +120,44 @@ to the owner). The chart keeps the Reviewer's reason on the card until the corre
 A table that does not answer is asked once more, 2.5 seconds later, before the manager records it as failing: one
 slow read on a busy Mac is not an outage, and the chart would otherwise show every part that reads it as hit.
 
+### Handoffs: who has a problem, and how it passes on
+
+What the first real run (2026-12-26) showed was slow or lossy, and what the manager does about each:
+
+- **A report starts the next step at once.** `fix`, `review`, `owner`, `done` and `watch` leave a note beside the
+  manager's state file and start its scheduled job (`launchctl kickstart`), so the Reviewer starts within a minute of
+  a fix being recorded. Such a **handoff pass** measures nothing: it uses the last answers, opens and settles no
+  problem, writes no heartbeat, and is taken only while the last full pass is under four minutes old.
+- **Several steps in one pass.** A problem whose step is done moves straight to the next (reviewed, its checks read,
+  merged): up to four moves, stopping as soon as nothing moved.
+- **A correction goes back to the session that wrote the fix.** When the Reviewer sends a fix back, or its checks
+  are red, the manager CONTINUES the writer's own session (`claude --bg --resume`) with the Reviewer's words in
+  full (up to 1,200 characters), and does not start a cold one. If that session is already at it (the owner wrote to
+  it), the problem is simply put in its hands. If it cannot be continued, a fresh session is started as before.
+- **Finishing beats starting.** A fix that was sent back goes before any problem nobody has started on
+  (`launchOrder`), and the limit of four a day counts problems, not sessions (`fixesStarted`): a correction is the
+  same fix.
+- **A red check goes to whoever can fix what it tests.** `checkAgents` in `scripts/system-team/config.json` sends
+  the walks of the screens to the Screens agent and the audits of what the catalog holds to the Database agent; the
+  rest stay with the Release agent. `scripts/system-team/red-check.md` is added to that agent's brief.
+- **Lighter agents.** A specialist links `node_modules` instead of installing, runs lint, type-check and the checks
+  over what it changed, and lets the pull request run the full build; it waits for those checks and hands the
+  Reviewer a green pull request, saying what it could NOT check. The Reviewer starts from that list.
+- **A session that is written to after its last act answers in words and changes nothing**, and the Reviewer never
+  writes any part of a fix. (The owner asked two finished sessions "are we done" and "so what now", and both began
+  correcting the same pull request.)
+- **The chart says who has it.** Each open problem's card says who has it now and what happens next (`nextOf`).
+
+### The night reader
+
+Once a day (after `hunter.hour`, when this Mac is not busy) the manager starts one more session, on `hunter.model`,
+for ONE part of the map, in turn: it reads that part's code against its page, `docs/system/<part id>.md`, looking
+for faults no test and no phone has shown. It changes nothing. Each finding it can SHOW (file, line, the exact case,
+what the climber sees or loses) is filed with `system-incident.mjs found <part> "<title>" "<detail>"`: at most three
+a reading, straight to `waiting_owner`. Approving one starts the part's specialist, and the fix goes through the
+Reviewer like any other; one left alone for 30 days is closed. Its brief is `scripts/system-team/hunter.md`.
+`node scripts/build-system-map.mjs --part <id>` prints what the map knows about one part.
+
 ### What is decided in code, not by any agent
 
 - **Only the manager merges**, and only when the Reviewer agreed AND every check on the pull request is green.
