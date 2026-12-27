@@ -210,12 +210,14 @@ export interface AreaPageProps {
   openCrewCountAt?: PartnersHereCardProps["openCrewCountAt"];
   /** The area browser's Back and the path above this area, drawn in this page's header card (DbAreaBrowser
    *  areaNav); `names` are the areas on that path, so the facts line does not print one of them again. */
+  /** Something is drawn above the page (the Get started card), so the header does not pull up to the top bar. */
+  headerUnder?: boolean;
   headerNav?: { back: ReactNode; path: ReactNode; names: string[] } | null;
 }
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
 const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4, height: 34, minWidth: 0, padding: "0 8px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
-export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav}: AreaPageProps) {
+export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav, headerUnder}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
   const [warnOpen, setWarnOpen] = useState(false);
@@ -556,7 +558,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           on the left, Save area, Area tree and Fire map on the right. SAVE lives in the foot row, left of Area tree
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
-      <ScreenHero C={C} title={area.name} bleed={!wide}>
+      <ScreenHero C={C} title={area.name} bleed={!wide} under={headerUnder}>
         {headerNav ? <div style={{ marginTop: 8 }}>{headerNav.path}</div> : null}
         <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
