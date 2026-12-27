@@ -45005,3 +45005,44 @@ noted for a human but isn't a factual error to correct), 8 clean.
 
 Next batch continues id-ascending from `wa_klawatti_peak_north_ridge`, into the rest of the K's
 (Kololo Peaks, Kyes Peak) and on toward L.
+
+## 2026-12-27 — Pass 10, Batch 683
+
+Ten routes continuing id-ascending from `wa_klawatti_peak_north_ridge`: Klawatti Peak (Southeast
+Face/Klawatti Glacier, SW Buttress), Kangaroo Temple (Koala Krack), Kololo Peaks (Standard Route),
+Kyes Peak (Glaciated Scramble, Northeast Ridge), North Early Winters Spire (Labor Pains), Lake
+Mountain/Pasayten (Standard Scramble), Lane Peak (The Zipper, The Fly).
+
+- **wa_lake_mountain_pasayten_scramble** — found and fixed: the `approach` text's opening parenthetical
+  gives the peak's elevation as "8,377'", but the row's own `high_point_ft` column stores 8,371 — a
+  6 ft mismatch between two fields in the same row describing one fact. External sources themselves
+  split on the true figure (SummitPost: 8,371 ft; TopoZone/TopoQuest: 8,284 ft), so this fix doesn't
+  settle which external number is right; it only makes the row agree with itself, bringing the prose
+  in line with the already-stored `high_point_ft` (which matches the SummitPost figure, the closer of
+  the two external values). SQL in `audits/sql/2026-12-27-batch-683.sql`.
+- **wa_klawatti_peak_southeast_face** / **wa_klawatti_peak_sw_buttress** — both share Klawatti Peak's
+  `high_point_ft` (8,485 ft), already confirmed against Wikipedia/WTA in batch 682. `corrections`
+  already flags the Southeast Face route's name as a possible mismatch with sources calling it "South
+  Face" — pre-existing note, not a new finding.
+- **wa_koala_krack** — `high_point_ft` (7,572 ft) matches Kangaroo Temple's figure confirmed in batch
+  682. `corrections` already flags the grade as unverified against a guidebook — pre-existing, not new.
+- **wa_kololo_peaks_standard** — `high_point_ft` (8,240 ft) falls within the normal spread of external
+  figures for Kololo Peaks (Wikipedia/map: 8,200 ft; Yellowleaf map: 8,220 ft; ListsOfJohn LiDAR: 8,243
+  ft) — consistent with the kind of source spread already accepted elsewhere in this audit, not a flag.
+- **wa_kyes_peak_glaciated_scramble** / **wa_kyes_peak_northeast_ridge** — `high_point_ft` (7,280 ft)
+  matches Wikipedia/PeakVisor for Kyes Peak exactly. The Northeast Ridge's `fa` (Mike Heath, Sept 14,
+  1968) matches a 1968 American Alpine Journal report crediting Heath with this route.
+- **wa_labor_pains** — `fa` (Steve Risse and Donna McBain, Sept 1988) and its `corrections` field's
+  claim that the route sits between the West Face and Southwest Face routes both match SummitPost
+  exactly. `high_point_ft` (7,760 ft) matches the standard figure for North Early Winters Spire
+  (Summitpost/Wikipedia) exactly.
+- **wa_lane_peak_r1** / **wa_lane_peak_r2** — `high_point_ft` (6,012 ft) matches Lane Peak's figure
+  (Wikipedia) exactly.
+
+Route waypoints for all ten (trailheads, cols, summits) sit within a plausible distance of their
+area's own peak coordinate and on the correct side of the correct road/trail for each approach — no
+area-hierarchy or location errors found.
+
+1 confirmed error fixed, 0 flagged for human review, 9 clean.
+
+Next batch continues id-ascending from `wa_lane_peak_r2`, into the rest of the L's.
