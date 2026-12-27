@@ -46,7 +46,7 @@ const MUST = ["createCrew", "dbAddCrewMember", "removeCrewMember", "updateCrewMe
 const EDIT_SAYS = { "Saving your profile…": "nothing says the profile is saving", "Profile saved": "a profile that saved says nothing", "Profile updated on this device — sign in to keep it": "a signed-out edit does not say it stays on this device" };
 let saveEditSeen = 0;
 const BY_HAND_MAX = 17;
-const APP_HOOKS = ["lib/useOfflineStates.js", "lib/useRouteRatings.js", "lib/useCommentThreads.js", "lib/useMyItineraries.js", "lib/usePushPermission.js", "lib/usePolicyPrompt.js", "lib/useFriends.js"];
+const APP_HOOKS = ["lib/useOfflineStates.js", "lib/useRouteRatings.js", "lib/useCommentThreads.js", "lib/useMyItineraries.js", "lib/usePushPermission.js", "lib/usePolicyPrompt.js", "lib/useFriends.js", "lib/useCrewDays.js", "lib/useCrewMembers.js"];
 const src = fs.readFileSync("ClimbMatch.jsx", "utf8");
 const seen = new Map(MUST.map((n) => [n, 0]));
 const byHand = [];
