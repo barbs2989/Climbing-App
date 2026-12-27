@@ -1,0 +1,164 @@
+{
+ "ut_haagenschlong": {
+  "area": "ut_haagenschlong_tower",
+  "set": {
+   "rappels": "Three rappels from the summit with one 70 m rope: to the base of the bolt ladder, then to chains in a corner, then to the ground.",
+   "descent_text": "Rappel three times using a single 70 m rope. The first ends at the foot of the bolt ladder; the second drops over the overhang toward the road and drifts slightly left on the slab to chains in a corner; the third reaches the ground."
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Summit",
+    "notes": "Rappel from the top down to where the bolt ladder begins. The three rappels are set up for one 70 m rope."
+   },
+   {
+    "n": 2,
+    "station": "Base of the bolt ladder",
+    "notes": "Go over the overhanging section on the side facing the road, land on the slab and angle a bit left into the corner."
+   },
+   {
+    "n": 3,
+    "station": "Small stance in the corner",
+    "anchor": "chains",
+    "notes": "This last drop ends on the ground."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106053834"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106053834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_haagenschlong.txt"
+   },
+   "changed": "Wrote rappel table, rappels and descent line; no per-pitch text. Review: dropped per-rappel rope claims; roof reworded to overhang.",
+   "unsure": "Drop lengths are not given, only that one 70 m rope serves the whole descent."
+  }
+ },
+ "wv_h_h": {
+  "area": "wv_southeast_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Start up the unprotected face to a ledge, heading for a little tree on the left, then sling trees while following the corner, with long gaps between them. Place good gear under a small overhang and pull it on big holds, the first hard spot. Belay on gear at the stance below the Kauffman-Cardon Ledge if it is busy, or carry on to the two bolts on the ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Take the wide crack left of Bee Sting Corner up to the roof with old pins, and pull it on unusual flakes, the second hard spot, moving up and left. Where the original line keeps trending left into very loose, dangerous rock, instead place solid gear and go straight up the face to the Bee Sting Corner anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108397218"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108397218": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_h_h.txt"
+   },
+   "changed": "Wrote two pitches; no descent line since no rope length is stated. Review: removed pitch 1 grade (given for the opening face only); said the face is unprotected.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_jewel_in_the_rough": {
+  "area": "nm_fin_the_2",
+  "set": {
+   "rappels": "None. Walk off to the north.",
+   "descent_text": "From the top, walk off northward."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118072348"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118072348": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_jewel_in_the_rough.txt"
+   },
+   "changed": "Added walk-off lines; pitch table left out because no belay is named."
+  }
+ },
+ "wa_blueberry_hill_proxima_wall_westward_ho": {
+  "area": "wa_blueberry_hill_proxima_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110454382"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110454382": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_blueberry_hill_proxima_wall_westward_ho.txt"
+   },
+   "changed": "Added two-rope sentence; pitches are only a grade list, so no table.",
+   "unsure": "The text says to descend by double-rope rappels without saying outright that one rope cannot reach."
+  }
+ },
+ "wa_jacobs_ladder_5_10b_a_1_or_5_11b": {
+  "area": "wa_blueberry_hill_proxima_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106006715"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106006715": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_jacobs_ladder_5_10b_a_1_or_5_11b.txt"
+   },
+   "changed": "Added two-rope sentence; no per-pitch text."
+  }
+ },
+ "wa_just_a_gigolo": {
+  "area": "wa_careno_crag",
+  "replace_pitch_detail": true,
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "anchor": "bolted anchor",
+    "notes": "Layback a secondary crack up to the obvious roof, where hands and feet turn up as required. Get past it and follow easier cracks to the anchor. Some blocks wedged in the crack under the roof are loose; keep a number 3 or 4 cam for the left side of the roof traverse."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "anchor": "bolted anchor",
+    "notes": "This lead is optional. A hard opening move gives way to easier ground and another bolted belay."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108991365"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108991365": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_just_a_gigolo.txt"
+   },
+   "changed": "Wrote two pitches over the placeholder; no descent line since the way down from the top is not given.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_my_favorite_things": "no per-pitch text; rappel information covers only part of the way down",
+  "me_a_m_c_route": "writer has not climbed the route; no per-pitch text",
+  "nm_northwest_ridge": "no per-pitch text",
+  "ca_mule_train": "first pitch text breaks off at the start; no descent given",
+  "co_divination_direct": "direct start note with only a bolt count",
+  "ny_sole_fusion": "no per-pitch text; descent needs two ropes and rappels already stored",
+  "mt_nemesis": "no per-pitch text",
+  "nc_air_show": "no per-pitch text; descent only points to another feature",
+  "az_end_pinnacle_all_s_well_that_ends_well": "no per-pitch text",
+  "nm_easy_vicar": "pitch 1 is only the start of another route",
+  "co_school_room_cafeteria_aka_lunch_counter": "no per-pitch text",
+  "tx_bitchin_chimney": "no clear pitch division; no descent given",
+  "ut_west_face_of_tucapit": "no per-pitch text; rappel reach not stated",
+  "az_neptune_ways": "writer did not climb all of it; no per-pitch text",
+  "or_chimney_of_karma": "pitches not divided; rappel reach not stated",
+  "ca_bee_line": "no per-pitch text; unclear whether the descent needs two ropes (mid stations and a 4th-class gully)",
+  "ca_mount_whitney_our_own_devices": "no per-pitch text; descent already stored",
+  "nm_good_clean_fun": "one 70 m rope reaches 35 m, stored length 67 m and rappel count not given; rappels line already stored",
+  "nh_ground_zero": "text reads as a single lead while 3 pitches are stored; no rappels line"
+ }
+}

@@ -239,7 +239,7 @@ disagreement is in that route's `review.other_findings` in the batch file. Worth
 (pitch 2 is given 5.13b, the route is stored 5.12a), and `ab_golf_course_wall_house_mountain_lower`, which may be the
 same climb as `ab_northwest_low_wall_house_mountain` under a different grade (not written, not merged).
 
-**What is left.** The saved text is now used up: every route whose saved page describes its pitches one by one has
+**What is left.** (WRONG, corrected in round 6 below: 618 routes with usable text had never been listed.) The saved text is now used up: every route whose saved page describes its pitches one by one has
 been through a list. About 5,000 gap routes have saved text that never divides the climb into pitches, and about
 6,900 have no saved text. Each of those needs its own research (a guidebook or a published page per route), which is
 the `route-research` job and not this pipeline.
@@ -340,3 +340,36 @@ The database gate reported slow reads (1.5 to 2.3 s) several times through the a
 Rules this part added, applied by hand after review: the fixed two-rope sentence also goes on a route whose text gives one rappel of 150 ft with no rope named; a pitch note never recommends soloing; a descent that opens with an ungraded downclimb keeps only its walking option; a table whose text calls its own line approximate comes out.
 
 **Round 5 is finished.** Every list in `lists/` (b501-b863) is applied. What is left is what section "Round 4" says: gap routes whose saved text does not go pitch by pitch, or that have no saved text at all, each needing its own research.
+
+### Round 6: the routes no list had ever held (2026-12-26)
+
+Rounds 4 and 5 both said the saved text was used up. It was not. A fresh census found 2,958 gap routes that no list had
+ever held, 2,242 of them with saved text. Of those, 618 say something about pitches or belays; they are lists b864-b888,
+ranked so the texts with numbered pitches come first.
+
+**Why part of them was missed.** About 466 Washington multi-pitch rows hold an OBJECT in `pitch_detail`, not a list: a
+placeholder such as `{ note: "...not recorded", pitches, grade }`. The app reads it as no pitch list. `build-list-ctx.mjs`
+compared the stored count with the object's `.length`, which is undefined, so the test was false and the row was dropped
+without a word. It now counts anything that is not an array as 0. A draft for such a row carries
+`"replace_pitch_detail": true`, and the rollback file keeps the old object.
+
+**Before saying the text is used up again,** run `census.mjs` and subtract every id in `lists/`. Do not infer it from
+the lists being finished.
+
+`linecheck.mjs bNNN` prints each rappels and descent line beside the source sentences about the way down. `cut.mjs`
+takes a field out of a draft. A list that is reviewed but not yet written waits in `ready/`.
+
+**Web research, tried again and dry.** Lists `w003`-`w005`: 24 more classics from three parts of the ranking (short
+classics, big walls, 4-5 pitch routes), one agent per 8. No table could be used, and one route gained its descent lines
+(`ut_triple_overhangs`). With `w001`/`w002` that is 40 routes for 1 table and 2 descents. Two big walls did have a page
+that numbers every pitch, but not to our stored count (Lost Arrow Spire Direct 13 of 16, North America Wall 27 of 28);
+they are left out by the count rule, and their corrected tables are in `_pitchweb/w004.held-tables.json`. The pages
+that hold the rest refuse scripted reads. What would change this is a readable guidebook, not more searching.
+
+**The way down in lists b001-b454.** Rounds 1 and 2 read their texts for pitches only; the descent pass started at b455.
+`descent/census.mjs` finds every multi-pitch route with a blank `rappels` or `descent_text`, a saved text that speaks of
+the way down, and no earlier reading for it, and writes `descent/lists/d600.txt` on. Drafter: `descent/AGENT-draft.md`;
+reviewer: `descent/AGENT-review.md`; then `linecheck.mjs` and the apply.
+
+**Round 6 pitch lists: applied and re-read (b864-b887, `w003`).** 250 routes, 215 pitch tables (547 pitch entries), 1
+rappel table, 44 `rappels` lines, 30 descent notes; 345 skips; 0 refused. b888 had nothing worth writing.

@@ -3,6 +3,7 @@
 //   $PITCH_WEB_DIR/ctx/<id>.json  { row, area_path, mp_url, mp_text_path }   (outside the repo: licensed text paths)
 //   audits/pitch-gap/lists/wNNN.txt   PER routes each, from wFROM
 // Usage (DB slot held): node audits/pitch-gap/build-web-worklist.mjs <ranked-remainder.json> <fromList> <count> [PER=8]
+// ALLOW_LISTED=1 keeps routes a saved-text list already read and skipped (round 6: that is where the classics are).
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -15,7 +16,7 @@ const PER = +per, L = new URL("./lists/", import.meta.url);
 const listed = new Set();
 for (const f of fs.readdirSync(L)) for (const l of fs.readFileSync(new URL(f, L), "utf8").split("\n")) if (l.trim()) listed.add(l.trim().split(/\s/)[0]);
 const texts = JSON.parse(fs.readFileSync(path.join(MPT, "mptext.json"), "utf8"));
-const want = JSON.parse(fs.readFileSync(file, "utf8")).filter((r) => !listed.has(r.id)).slice(0, +count * PER);
+const want = JSON.parse(fs.readFileSync(file, "utf8")).filter((r) => process.env.ALLOW_LISTED || !listed.has(r.id)).slice(0, +count * PER);
 const key = requireServiceKey(), H = headers(key);
 const get = async (q) => { const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: H }); if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 200)}`); return r.json(); };
 const SEL = "id,name,area_id,discipline,grade,pitches,length_m,pitch_detail,rappel_detail,rappels,descent_text,fa";

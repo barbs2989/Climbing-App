@@ -1,0 +1,57 @@
+{
+ "wa_field_of_dreams_finding_your_roots": {
+  "area": "wa_field_of_dreams",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 25,
+    "notes": "Bolts protect a thin crack that leads to the first anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "Take the left-hand bolt line above the anchor. Keep following bolts past two anchor sets and belay at the third."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123378283"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123378283": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_field_of_dreams_finding_your_roots.txt"
+   },
+   "changed": "Two-pitch table from running prose; no per-pitch grades; no descent information. Review: kept; pitch ends are stated anchors, and 25 m plus 35 m agrees with the stored 61 m.",
+   "pitch_count_found": 2,
+   "other_findings": "",
+   "unsure": "The 35 m figure is read as pitch 2's length, and the crux (first 30 feet) is left out because it could belong to either pitch."
+  },
+  "replace_pitch_detail": true
+ },
+ "skip_reasons": {
+  "wa_voyeuristic": "no per-pitch text",
+  "ca_crocodile_wrestling_aka_crocodile_scales": "no per-pitch text",
+  "co_captain_joel": "no per-pitch text",
+  "wa_goat_wall_the_standard": "no per-pitch text",
+  "ut_main_fork_indian_canyon_ice_redemption": "no per-pitch text; rappel mentioned without rope reach",
+  "wa_the_tao_of_pooh": "no per-pitch text",
+  "ca_tooled": "no per-pitch text",
+  "pa_highway_29_gully_s_eshback_gully": "no per-pitch text",
+  "ut_charming_the_choss": "no per-pitch text",
+  "co_have_a_blast": "no per-pitch text",
+  "co_dolphin_dancing": "no per-pitch text",
+  "az_sundog_wall_room_with_a_view": "pitch 1 is another route with nothing of its own described",
+  "wa_c_east_quartz_camp_holistic_reconnection_while_immersed_in_soil_black": "no per-pitch text; rappels mentioned without rope reach",
+  "bc_marble_canyon_ice_pavillion_rope_swing": "no per-pitch text",
+  "tx_sixth_happiness": "no per-pitch text",
+  "ny_deep_notch_the_long_dong": "no per-pitch text",
+  "ca_west_face_right_circus_circus": "no per-pitch text",
+  "ns_arch_brook_area_ice_maritime_hospitality": "no per-pitch text",
+  "bc_cankers_closed_electric_relaxation": "no per-pitch text",
+  "tx_amazing_gravy": "no per-pitch text",
+  "ab_the_scoop_field_of_dreams": "no per-pitch text",
+  "tx_walter_funkite": "review: only pitch 1 described of 2 stored; optional second pitch has no description",
+  "bc_rambles_centre_rambles_center": "review: prose states no belay; the terrace as belay is a guess",
+  "nb_eye_of_the_needle_area_gin_and_tonic": "review: prose states no belay; the bench as belay is a guess"
+ }
+}
