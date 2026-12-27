@@ -132,5 +132,6 @@ The bell's list: everything that waits on your answer or that happened around yo
 - `src/components/NotifMore.tsx`: an unfolded row. `src/components/NotifWhen.tsx`: "3h". `src/components/PushAskCard.tsx`: the phone card.
 - `lib/LogTagConfirmations.jsx`: climb tags. `src/components/ListPage.tsx`: the Archived page.
 - `lib/push.js`: `usePush()`, `enablePush()`, `disablePush()`, `snoozeAsk()`.
-- `ClimbMatch.jsx`: `_alerts`, `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
+- `lib/alertsList.js`: what waits on you and the rest, for Home and the website's side panel, and the count.
+- `ClimbMatch.jsx`: `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
 - `lib/db-moderation.js`, `lib/db-profile.js`, `lib/db-comments.js`, `lib/db-groups.js`, `lib/db-crews.js`, `lib/db-social.js`, `lib/db-logs.js`, `lib/db-contributions.js`: the reads and writes.

@@ -129,12 +129,15 @@ components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEven
 **Then the open climb's record** (`lib/routeWithEdits.js`, `lib/routeEditFields.js`), same day, about 565 KB. Compared with
 the old code on 20,000 made-up routes and edits.
 
-**What is next:** two large calculations still written inline in `App`: the notifications list (`_alerts`) and Home's
-next climb (`homeNextClimb`). What is left of friends (blocking, mutual friends) is small.
+**Then the last two large calculations** (same day), about 550 KB: the notifications list (`lib/alertsList.js`) and Home's next
+climb (`lib/nextClimb.js`), with what Get started asks (`lib/crewAsk.js`, `lib/partnerAsk.js`). Old and new gave the same answer on
+60,000 made-up accounts, apart from the bugs fixed on the way.
+
+**What is next:** nothing large is left to lift out whole. What remains in `App` is wiring, many short handlers, and the
+builders of the bell's rows (`_kudosNotifs`, `_groupReqNotifs`, `_tripNotifs`…), about fifteen small lists that each read one
+query. Move one when a change to it is wanted.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the two large calculations written inline in `App` (`_alerts`, then `homeNextClimb`) into pure files in `lib/`, by the
-rules in ARCHITECTURE.md, one pull request each; compare old and new on many made-up inputs before merging.
 
 ### 19. The giant single-screen files
 

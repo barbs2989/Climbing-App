@@ -177,7 +177,7 @@ room for side-panel ads later. The phone app keeps its own look.
     collapsed from 2026-10-23, and a bare *ALERTS ›* header on every page read as empty) under its header
     (*Alerts · N new*; an amber dot when something waits on you, blue when only notifications are unread), with
     *See all alerts · N more ›*; the header still folds it. It is the **same list as
-    Home's Alerts button** (`_alerts` in `ClimbMatch.jsx`, built once for both): what waits on you first (requests,
+    Home's Alerts button** (`lib/alertsList.js`, called once in `App` as `_alerts` for both): what waits on you first (requests,
     invites, unread chats, a day or a climb to confirm, amber; *Confirm a day* asks only while one of the
     crew's proposed days is still ahead, `crewsNeedingMyDay`), then unread notifications not already one
     of those, and the SAME count. No row has a dot beside it (owner 2026-11-25); only the header keeps its dot. Every row is the SAME 55px card in the same `SwipeRow` (owner 2026-11-18):
