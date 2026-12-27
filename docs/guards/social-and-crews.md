@@ -74,6 +74,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     project's TypeScript into a temp `.mjs`. It handles a self-contained module only and refuses one with a
     relative import by name. Mutation-tested on Node 20: swapping SHA-256 for SHA-1 in `hooksig.ts` fails 11 checks.
 
+- **`check:private-data` — CAN SOMEBODY REACH WHAT IS NOT THEIRS? (owner, 2026-12-27.)** Replays every migration into
+  PGlite and asks 851 questions. **(1) Journeys**, and at each step the people who are not there yet or no longer:
+  invited, asked to join, left, blocked, not a friend. **(2) Every table** as a climber with nothing to do with the
+  row and as a guest: read it, change any one column, delete it, write one in the owner's name. The rows are made up
+  from the schema (every column that references a climber is the owner; constraints dropped, triggers off while they
+  are written and on again for the questions), so a NEW table is tested without being listed; one that everybody may
+  read goes in `OPEN` with the reason. **Shown to work:** run on the schema of 2026-12-27 before its three fixes, it
+  failed 11 questions and passed the other 840; with them, all 851. Runs in `private-data.yml` on every pull request
+  that touches `supabase/`. `--with <folder>` replays extra migrations as well; `--verbose` prints every question.
+  **What it cannot see:** what a security-definer or edge function gives away, files in storage, a grant made by hand
+  on the live database (`check:rls`, `gen:schema -- --check`), and a state no journey here reaches. **Traps met
+  building it:** `insert … returning` also asks the READ policy, which a creator or a requester does not pass yet;
+  the app does not ask for the row back there, so the test must not. `profiles.resume_public` is true by default.
 - **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0640, owner 2026-12-09).** Replays every migration into
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
   who would try to break it: 60 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in

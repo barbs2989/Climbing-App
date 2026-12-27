@@ -1,0 +1,42 @@
+name: Private data stays private
+
+# Can somebody see, change or take what is not theirs? (`npm run check:private-data`, owner 2026-12-27.) Every
+# migration is replayed into a throwaway database on this runner, and made-up climbers try to reach each other's data:
+# the journeys of a group, a crew, an email invite and a friendship, and every table as a stranger and as a guest.
+# It holds no secret and reaches no real database, so it runs on every pull request that can change who reaches what.
+
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "scripts/check-private-data.mjs"
+      - "scripts/check-migration-*.mjs"   # the replay it borrows its setup from
+      - ".github/workflows/private-data.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - "scripts/check-private-data.mjs"
+  workflow_dispatch:
+
+concurrency:
+  # On main, one group per commit, so no run is cancelled while it waits; on a pull request, only the newest matters.
+  group: private-data-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  private-data:
+    name: Made-up climbers cannot reach each other's data
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:private-data
