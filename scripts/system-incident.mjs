@@ -51,8 +51,10 @@ if (cmd === "found") {
   const fingerprint = "found:" + part.id + ":" + createHash("sha1").update(title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()).digest("hex").slice(0, 16);
   const get = async (q) => { const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents" + q, { headers: H() }); if (!r.ok) die("the database refused (" + r.status + ")"); return r.json(); };
   if ((await get("?select=id&fingerprint=eq." + encodeURIComponent(fingerprint) + "&resolved_at=is.null")).length) { console.log("already filed and still open: nothing written."); process.exit(0); }
-  const today = await get("?select=id&fingerprint=like.found:*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
-  if (today.length >= 3) die("three findings are already filed for this reading; keep the rest for the next one, most serious first");
+  // THREE A READING, and a reading is of ONE part: the count is of this part's findings, so three filed on other
+  // parts (by an earlier night, or by hand) never leave a whole night's reading unable to file.
+  const today = await get("?select=id&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
+  if (today.length >= 3) die("three findings are already filed for " + part.label + " in the last 20 hours; keep the rest for its next reading, most serious first");
   const row = { fingerprint, part: part.id, agent: part.agent, title: ("Found by reading: " + title).slice(0, 160), detail, evidence: { found: true }, state: "waiting_owner",
     owner_reason: ("The night reader found this by reading the code. No test measured it and no phone reported it, so the team has not started. Approving has the " + ({ screens: "Screens", database: "Database", jobs: "Jobs", services: "Outside services", release: "Release" })[part.agent] + " agent fix it; the Reviewer reads the fix as usual.").slice(0, 600),
     steps: [{ step: "noticed", at: new Date().toISOString(), note: "Found by the night reader." }] };
