@@ -265,8 +265,11 @@ else fail("pitch comments: the flag suppressed a comment that had already loaded
    check:dead-props covers "a call site passes a prop nothing destructures" and the exact opposite --
    a prop destructured and referenced that no call site passes -- is covered by neither direction. */
 const CHAIN = [
-  ["ClimbMatch.jsx", "const commentsUnavailable=!!(USE_DB&&dbComments&&dbComments.isError);",
+  // computed in the hook App calls for comment threads since 2026-12-26, and handed back to App
+  ["lib/useCommentThreads.js", "const commentsUnavailable = !!(USE_DB && dbComments && dbComments.isError);",
    "App no longer computes the flag from the comments query"],
+  ["ClimbMatch.jsx", "const {comments,threadAccess,commentsUnavailable,",
+   "App no longer takes the flag back from the comment-threads hook"],
   ["ClimbMatch.jsx", "commentsUnavailable={commentsUnavailable}",
    "App no longer hands the flag to RouteDetail"],
   ["RouteDetail.jsx", "comments,commentsUnavailable,commentApi={},",

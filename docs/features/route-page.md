@@ -166,6 +166,7 @@ Part of the current-state docs. The Conditions tab has its own doc: [conditions.
 |---|---|
 | `RouteDetail.jsx` | The page: its state and queries, the sub-tab bar, and which sub-tab body to draw (each body is a component since PR60); `showPlan`, `cragOnly`, `photoLightbox` and `shareOpen` state, the crag Partners query (`usePartnersInArea`, `areaPartners`) |
 | `lib/useRouteRatings.js` | `useRouteRatings`, the hook `App` calls for the open climb's stars, difficulty breakdown and hazard votes: `myStars`, `diffRatings`, `hzVotes`, `rateRoute`, `rateDifficulty`, `voteHazard` (it left `App` on 2026-12-26, unchanged) |
+| `lib/useCommentThreads.js` | `useCommentThreads`, the hook `App` calls for every comment thread on screen (the climb, each pitch and photo, a group post, an event, an area, a trip report): `comments`, `threadAccess`, `addComment`, `replyComment`, `editComment`, `deleteComment`, `likeComment`, `reactComment` (it left `App` on 2026-12-26, unchanged). A new kind of thread adds its ids to the read there, or its comments never load |
 | `ClimbMatch.jsx` | `openRoute`, `selRoute`, route memo that merges `_contribFields`/`_pendingEdits`/`_contribAgreed` |
 | `ClimbMatchCore.jsx` | `scarfHrs`, `techHrs`, `buildConsensus`, `catOf`, `wpPlaced`, `WP_STYLE` |
 | `lib/GpsSubmissionQueue.jsx` | `GpsSubmissionQueue` — the owner's queue for traced crag trails and recorded tracks (0397), a section of the Review desk (`review.html#trails`; a Menu tile until 2026-11-23) |

@@ -28,12 +28,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const APP = path.join(ROOT, "ClimbMatch.jsx");
 const BROWSER = path.join(ROOT, "lib/DbAreaBrowser.jsx");
+// Which threads are read moved out of App into this hook on 2026-12-26; check:area-surfaces reads it as App's text.
+const THREADS = path.join(ROOT, "lib/useCommentThreads.js");
 const sum = (p) => crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 12);
 
 const CASES = [
-  { name: "fetch: drop areaCommentTargets from useComments", file: APP, expect: "fail",
+  { name: "fetch: drop areaCommentTargets from useComments", file: THREADS, expect: "fail",
     find: ".concat(areaCommentTargets)", repl: "",
     says: /no longer includes areaCommentTargets/,
     why: "the section would render an empty box for ever — with `comments` at 0 rows that is indistinguishable from a feature nobody has used" },
@@ -41,8 +42,8 @@ const CASES = [
     find: "areaCommentTargets.length?<div style={{marginTop:4}}><Comments", repl: "0?<div style={{marginTop:4}}><Comments",
     says: /no longer gated on `areaCommentTargets\.length`/,
     why: "the section disappears while the fetch keeps running" },
-  { name: "scope: let world/country/state be discussed", file: APP, expect: "fail",
-    find: '!["world","country","state"].includes(dbAreaCtx.areaType)', repl: "true",
+  { name: "scope: let world/country/state be discussed", file: THREADS, expect: "fail",
+    find: '!["world", "country", "state"].includes(dbAreaCtx.areaType)', repl: "true",
     says: /no longer exclude world\/country\/state/,
     why: "a continent is not a conversation" },
   { name: "scope: show the Discussion under the Map again", file: BROWSER, expect: "fail",
@@ -71,7 +72,7 @@ const CASES = [
     why: "an approximate coordinate offered as a navigable destination with no warning" },
   // MUST PASS: reordering the concat is not a regression. A guard that demanded one spelling would
   // tell an author to rewrite working code, which is how a guard earns being ignored.
-  { name: "reorder the concat (must PASS)", file: APP, expect: "pass",
+  { name: "reorder the concat (must PASS)", file: THREADS, expect: "pass",
     find: "commentTargets.concat(gpCommentTargets).concat(areaCommentTargets)",
     repl: "areaCommentTargets.concat(commentTargets).concat(gpCommentTargets)",
     why: "order does not change which ids are fetched" },

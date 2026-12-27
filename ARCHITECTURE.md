@@ -55,13 +55,17 @@ back the values and handlers the screens use. No screen changes.
 | Hook | Owns | Handed | Returns |
 |---|---|---|---|
 | `lib/useOfflineStates.js` (2026-12-26) | the states on this device and the states pinned to the account, the one queue every write to the offline store goes through, the once-a-session refresh, the download of a state pinned on another device, the one-time seed | `uid`, `dbStateByName`, `regionWords`, `showToast`, `save` | `downloadedStates`, `pinnedStates`, `pinsFor`, `myPins`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes`, `downloadState`, `updateState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
+| `lib/useCommentThreads.js` (2026-12-26) | which comment threads the open screen reads (the open climb, group, event, area, trip report), the list the screens draw, the not-yet-saved like and reaction, and the seven comment handlers | `uid`, `sessionRestoring`, `selRoute`, `openGroupId`, `groupPostsAll`, `openEvent`, `eventsAll`, `dbAreaCtx`, `report`, `meLive`, `showToast`, `save` | `comments`, `threadAccess`, `commentsUnavailable`, `areaCommentTargets`, `cmRefetch`, `setLocalComments`, `addComment`, `replyComment`, `editComment`, `deleteComment`, `modRemoveComment`, `likeComment`, `reactComment` |
+| `lib/useMyItineraries.js` (2026-12-26) | the trip plans a climber saved for themselves, the read of the account's copy, save and delete; drops the plans when the account changes | `uid`, `wishlist`, `addToObjectives`, `showToast`, `save` | `myItineraries`, `itinsUnavailable`, `itinsLoading`, `saveMyItin`, `deleteMyItin` |
+| `lib/usePushPermission.js` (2026-12-26) | phone notifications on this device: its state, the asking card, on and off, and the notification that opened the app | `uid`, `sessionKnown`, `showToast` | `push`, `refreshPush`, `pushAsk`, `pushBusy`, `maybeAskPush`, `snoozePushAsk`, `turnOnPush`, `turnOffPush`, `pushOpen`, `setPushOpen` |
+| `lib/usePolicyPrompt.js` (2026-12-26) | the notice asking an account to accept the current Terms and Privacy Policy: the read, whether it shows, accepting, and the height it reserves at the foot of every screen | `uid`, `save`, `setLegal` | `needsPolicy`, `acceptedVersion`, `policyBusy`, `acceptPolicy`, `policyH`, `setPolicyH` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
 --shared showToast,save,uid` prints the cluster around those names: what it would be handed, what the rest of `App`
 reads from it, and its *border*, the handlers that read the cluster **and** other state. A border of a handful is a
 clean slice. Measured 2026-12-26: push permission (6), the policy prompt (6), comments
-(9) and itineraries (3) are clean (ratings and hazard votes were, and moved the same day); friends (43), groups (37) and crews (69) are not, because their handlers each
+(9), itineraries (3), ratings and hazard votes were clean, and all moved that day; friends (43), groups (37) and crews (69) are not, because their handlers each
 reach into three or four other domains. Those need their borders cut down first (a handler that touches crews, chat
 and notifications is three handlers), which is a decision per handler, not a mechanical move.
 
@@ -69,8 +73,13 @@ and notifications is three handlers), which is a decision per handler, not a mec
 
 - **Call the hook above the first line that reads its result while `App` renders**, and below everything it is
   handed. A dependency list (`[uid, setAccountPins]`) is read at render time, so an effect far above the call
-  counts. The tool prints that line. `showToast` and `save` were moved up to line 262 for this: every hook is
-  handed them.
+  counts. The tool prints that line. `session`, `uid`, `showToast` and `save` are declared together near the top of
+  `App` for this (above `dbOnlyRouteIds`, the first reader of a hook's result): every hook is handed them.
+- **A handler declared far below the call is handed in wrapped**, not moved: `addToObjectives:function(rid){toggleWish(rid);}`.
+  The wrapper only runs on a tap, long after `App` has finished the render that declares `toggleWish`.
+- **A setter the hook returns goes in the dependency list of any `App` effect that calls it** (`setLocalComments`,
+  `setPushOpen`). It is the same function every render, so the effect does not run more often; lint cannot know that
+  across a file.
 - **A function the hook returns for an effect to call is wrapped in `useCallback`**, or lint (rightly) wants it in
   the effect's dependency list and the effect then runs on every render.
 - **Register the file in `MOVED["ClimbMatch.jsx"]`** (`scripts/lib/guard-sources.mjs`): one `export default
@@ -78,6 +87,15 @@ and notifications is three handlers), which is a decision per handler, not a mec
 - **Compare every text-reading guard before and after**, not only pass or fail: a guard that reads `ClimbMatch.jsx`
   raw keeps passing while it reads none of the moved code. Two did on the first move (`check:save-helper` counted
   two fewer hand-written failure messages; `check:offline-claims` matched a toast by its exact spacing).
+- **Run `npm run check:refs` after the move.** Lint does not flag a name that is no longer defined: `policyH` was
+  still read by the phone tab bar 1,500 lines below the code that moved, lint and the type-check both passed, and
+  the app would have blanked. `check:refs` caught it. Three more guards matched the moved code by its exact spacing
+  or by file (`check:bottom-panels`, `check:area-surfaces`, `check:save-helper`); the before-and-after comparison
+  above is what finds those.
+- **Run `npm run check:injection-anchors` too.** The planted-bug suites plant their bugs by exact text; a case whose
+  text moved proves nothing until it is repointed at the hook (`scripts/oneoff/inject-area-surface-cases.mjs` was).
+  `grep -rn "<a line of the moved code>" scripts/` finds a guard that asserts the old text outright
+  (`check:topo-outage-copy` did).
 - **The hook file is written to be read**: one statement per line, a comment saying why, not the dense one-line
   style of the three app files. The strings a climber sees stay byte for byte the same.
 
