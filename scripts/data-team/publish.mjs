@@ -92,6 +92,13 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if (!text) continue;
       if (!text.copy || text.copy.status !== "pass") { out.counts.blank++; continue; }
       value = text.value; behind = (text.facts_used || []).map((id) => byId.get(id)).filter((x) => x && x.final && x.final.usable);
+      // EVERY WORD MUST BE OUR OWN, AND THAT MUST BE CHECKABLE. A text whose facts all rest on pages no script could
+      // read was never compared with its source: the copy checker had no passage and enrich:apply had no URL
+      // (dt-2026-12-27-fill-007, two climbs). It is held back, not written on trust.
+      if (!behind.some((x) => (x.evidence || []).some((e) => e.found))) { out.held.push({ target: t.id, field: key, why: "its source pages could not be read by a script, so the text was never compared with them" }); out.counts.held++; continue; }
+      // A SCRAMBLE IS NEVER ROPED, and a Class 1-3 route carries no rope (the mountaineering rule). A gear line that
+      // tells a scrambler to bring one is held back, whatever a source says.
+      if ((t.discipline === "scrambling" || /^class\s*[1-3]\b/i.test(String(t.grade || ""))) && ["what_to_bring", "detailed_rack", "pro_tips", "rope_note"].includes(key) && /\b(rope|rappel|belay|harness)/i.test(JSON.stringify(value))) { out.held.push({ target: t.id, field: key, why: "it tells a scrambler to bring a rope; a scramble is never roped" }); out.counts.held++; continue; }
     } else if (f.shape === "object") {
       value = {};
       for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k)) value[k] = x.value; }
@@ -152,7 +159,7 @@ export async function publishBatch(b, { apply = false, print = console.log, now 
   const plan = buildPublish(b, { now }), runs = dir("runs"), results = {};
   print(`${b.id}: ${plan.counts.written} field(s) to write, ${plan.counts.locked} to lock, ${plan.counts.confirmed_live} live value(s) confirmed, ${plan.counts.blank} left blank by the copy check, ${plan.counts.needs_you} for the owner${apply ? "" : "  [PREVIEW: nothing is written]"}`);
   plan.parked.forEach((p) => print(`  needs you  ${p.target}.${p.field}: ${p.why}`));
-  if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look: the quote behind each does not show it, and no reviewer read the page`);
+  if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look (each line says why)`);
   plan.held.forEach((p) => print(`  held back  ${p.target}.${p.field}: ${p.why}`));
   let ok = true;
   if (plan.routeJob.length) { results.routes = await runDataJob({ job: b.id + "-routes", plan: plan.routeJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.routes.refused.length && !results.routes.failed.length; }

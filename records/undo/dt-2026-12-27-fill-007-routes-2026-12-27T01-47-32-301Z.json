@@ -1,0 +1,414 @@
+{
+ "job": "dt-2026-12-27-fill-007-routes",
+ "table": "routes",
+ "at": "2026-12-27T01:47:32.301Z",
+ "rows": [
+  {
+   "id": "ca_z_ski_mountaineering_mt_whitney_ski_the_mountaineers_gully",
+   "before": {
+    "face": null,
+    "rock": null,
+    "detailed_rack": null,
+    "what_to_bring": null,
+    "access": null,
+    "permit": null,
+    "seasonal_guidance": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "East Face",
+    "rock": "Granite",
+    "detailed_rack": "Carry ski crampons for the skinning. Above the gully you will probably change to boot crampons and an ice axe.",
+    "what_to_bring": [
+     "Wilderness permit, which you need in every month of the year.",
+     "A kit for packing out your human waste."
+    ],
+    "access": {
+     "permitZone": "Whitney Zone"
+    },
+    "permit": "Wilderness permit required all year; the Whitney Zone fee is $15 per person (2026).",
+    "seasonal_guidance": {
+     "optimalWindow": "March and April"
+    },
+    "obj_haz": [
+     "The gully itself carries a substantial avalanche hazard.",
+     "On sunny afternoons, snow slides off the slopes above and runs into the creek."
+    ],
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_z_ski_mountaineering_mt_whitney_ski_trail_crest",
+   "before": {
+    "face": null,
+    "rock": null,
+    "max_angle": null,
+    "high_point_ft": null,
+    "detailed_rack": null,
+    "what_to_bring": null,
+    "access": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "East side, northeast-facing",
+    "rock": "Granite",
+    "max_angle": 40,
+    "high_point_ft": 13600,
+    "detailed_rack": "Pack ski crampons and keep them handy from the start, because the lower approach can call for them too.",
+    "what_to_bring": [
+     "Your wilderness permit; winter and spring trips are not exempt.",
+     "Bags or another kit to carry out human waste."
+    ],
+    "access": {
+     "permitZone": "Whitney Zone"
+    },
+    "obj_haz": [
+     "Wind slab or other slab can build on the last slope under Trail Crest."
+    ],
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_z_ski_mountaineering_mt_whitney_ski_nnw_face",
+   "before": {
+    "face": null,
+    "rock": null,
+    "max_angle": null,
+    "high_point_ft": null,
+    "what_to_bring": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "NNW Face",
+    "rock": "Granite",
+    "max_angle": 40,
+    "high_point_ft": 14505,
+    "what_to_bring": [
+     "Beacon, shovel and probe for everyone; an airbag is optional.",
+     "A wilderness permit, whatever the season.",
+     "Something to pack out your human waste in."
+    ],
+    "access": {
+     "permitZone": "Whitney Zone"
+    },
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_z_ski_mountaineering_schneider_crest_ski",
+   "before": {
+    "face": null,
+    "max_angle": null,
+    "detailed_rack": null,
+    "what_to_bring": null,
+    "access": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Northeast face",
+    "max_angle": 40,
+    "detailed_rack": "Ski crampons are worth having all day, the lower approach included.",
+    "what_to_bring": [
+     "Avalanche beacon, shovel and probe, plus an airbag if you like to ski with one."
+    ],
+    "access": {
+     "permitZone": "Whitney Zone"
+    },
+    "obj_haz": [
+     "Check for slab on the last slope below Whitney Pass, where it can build up."
+    ],
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_leconte_east_slope",
+   "before": {
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "permit": "A permit is needed to stay overnight in the John Muir Wilderness, in any season.",
+    "emergency": {
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_leconte_northwest_chute",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 91,
+    "crux": "The Waterfall Pitch, about 80 ft up from the bottom of the chute.",
+    "rock": "granite",
+    "permit": "A permit is needed to stay overnight in the John Muir Wilderness, in any season.",
+    "emergency": {
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_cartago_peak_standard_route",
+   "before": {
+    "high_point_ft": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 10539,
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_joe_devel_peak_standard_route",
+   "before": {
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "permit": "Any overnight trip in Sequoia and Kings Canyon takes a wilderness permit: $15 per permit plus $5 per person in the 2027 quota season.",
+    "emergency": {
+     "rangerStation": "Sequoia and Kings Canyon Park Dispatch (559) 565-3195",
+     "notes": "little to no cell reception in most of the park"
+    }
+   }
+  },
+  {
+   "id": "ca_kern_peak_kern_peak_trail_east_face",
+   "before": {
+    "high_point_ft": null,
+    "permit": null
+   },
+   "wrote": {
+    "high_point_ft": 11510,
+    "permit": "Camping overnight in the Golden Trout Wilderness requires a permit at any time of year."
+   }
+  },
+  {
+   "id": "ca_lone_pine_peak_standard_route",
+   "before": {
+    "what_to_bring": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Gaiters: the chute above Grass Lake is sandy scree.",
+     "A pair of light gloves."
+    ],
+    "permit": "If you plan to spend a night out, get a John Muir Wilderness permit; the rule applies all year.",
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "nearestHospital": "Southern Inyo Hospital, 501 East Locust Street, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_corcoran_standard_route",
+   "before": {
+    "high_point_ft": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 13701,
+    "permit": "Any overnight trip needs a wilderness permit, whatever the month; expect a reservation fee and a charge for each person.",
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "notes": "do not count on cell service"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_guyot_guyot_pass_route",
+   "before": {
+    "face": null,
+    "high_point_ft": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Northeast Slope",
+    "high_point_ft": 12283,
+    "permit": "Wilderness permit for every overnight stay, all year. Entering from the west side of Sequoia costs $15 plus $5 per person in the 2027 quota season; Inyo entries also carry a reservation fee and a per-person fee.",
+    "emergency": {
+     "notes": "Sequoia-Kings Park Dispatch: (559) 565-3195"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_hale_standard_route",
+   "before": {
+    "face": null,
+    "high_point_ft": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "South Slope",
+    "high_point_ft": 13494,
+    "permit": "Sleeping out requires a wilderness permit in every season. Inyo entries pay one reservation fee per permit, and entering through the Whitney Zone is charged by the person.",
+    "emergency": {
+     "notes": "Sequoia-Kings Park Dispatch: (559) 565-3195"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_mallory_east_slopes_from_meysan_lake",
+   "before": {
+    "face": null,
+    "high_point_ft": null,
+    "permit": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "East Slopes",
+    "high_point_ft": 13851,
+    "permit": "To camp, carry a wilderness permit at any time of year; a reservation fee and a per-person fee apply.",
+    "obj_haz": [
+     "The lower part of the chute above Meysan Lake is loose rock and sand."
+    ],
+    "emergency": {
+     "sheriffDispatch": "760-878-0383",
+     "notes": "do not count on cell service"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_mcadie_via_arc_pass",
+   "before": {
+    "high_point_ft": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 13805,
+    "permit": "Overnight parties need a wilderness permit year-round; one for a west-side Sequoia start is $15 plus $5 per person in the 2027 quota season.",
+    "emergency": {
+     "notes": "Sequoia-Kings Park Dispatch: (559) 565-3195"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_newcomb_southwest_slope",
+   "before": {
+    "face": null,
+    "high_point_ft": null,
+    "permit": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Southwest Slope",
+    "high_point_ft": 13422,
+    "permit": "A wilderness permit is mandatory for overnight trips, twelve months a year.",
+    "obj_haz": [
+     "After a low-snow winter, Perrin Creek can be dry by the middle of June, so do not rely on it for water."
+    ],
+    "emergency": {
+     "notes": "little to no cell reception in the park"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_pickering_standard_route",
+   "before": {
+    "high_point_ft": null,
+    "permit": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 13474,
+    "permit": "Overnight from the east side (Golden Trout) takes a wilderness permit all year: $6 to reserve plus $5 a person through Inyo (2026). The agency where you start issues one permit for the whole trip.",
+    "obj_haz": [
+     "Loose gravel, along with patches of late snow, lies on the climb to the summit."
+    ],
+    "emergency": {
+     "notes": "little to no cell reception in most of the parks",
+     "nearestHospital": "Southern Inyo Hospital, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mount_young_standard_route",
+   "before": {
+    "face": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "South slope",
+    "permit": "You need a permit to enter the Mt. Whitney zone, even for a day hike. Overnight trips from other Inyo trailheads cost $6 to reserve plus $5 a person (2026).",
+    "emergency": {
+     "notes": "little to no cell reception in most of the parks",
+     "nearestHospital": "Southern Inyo Hospital, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mt_chamberlin_standard_route",
+   "before": {
+    "face": null,
+    "rock": null,
+    "high_point_ft": null,
+    "what_to_bring": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "South and West Slopes",
+    "rock": "granite",
+    "high_point_ft": 13169,
+    "what_to_bring": [
+     "Have your backcountry permit with you if you are staying overnight."
+    ],
+    "permit": "Crossing into the Mt. Whitney zone takes a permit, day hikers included: $15 a person plus a $6 reservation (2026). For overnights from other Inyo starts it is $5 a person plus the $6 reservation (2026).",
+    "emergency": {
+     "notes": "little to no cell reception in most of the parks",
+     "nearestHospital": "Southern Inyo Hospital, Lone Pine"
+    }
+   }
+  },
+  {
+   "id": "ca_mt_hitchcock_standard_route",
+   "before": {
+    "high_point_ft": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 13186,
+    "permit": "Day hikers and campers alike must hold a permit for the Mt. Whitney zone, at $6 per reservation and $15 a person (2026). Camping trips that start elsewhere in Inyo pay $6 and $5 a person (2026).",
+    "emergency": {
+     "notes": "little to no cell reception in most of the parks",
+     "nearestHospital": "Southern Inyo Hospital, Lone Pine"
+    }
+   }
+  }
+ ]
+}

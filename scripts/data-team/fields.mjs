@@ -59,7 +59,7 @@ export const FIELDS = [
   F("rock_quality", "route", "header", "desc", "never", "job", "crag", "crag", "The rock on this line as a fact, when two sources say it.", { max: 120 }),
   F("landing", "route", "header", "desc", "never", "job", "crag", "boulder", "The landing as it is (flat dirt; sloping, rocks to the left).", { max: 120, safety: true }),
   F("pads", "route", "header", "int", "fact", "job", "crag", "boulder", "How many pads the problem is usually climbed with.", { tol: "same", min: 1, max: 12 }),
-  F("start_type", "route", "header", "text", "fact", "job", "crag", "boulder", "Sit or stand start, and the starting holds if stated.", { tol: "same", max: 80 }),
+  F("start_type", "route", "header", "text", "fact", "job", "crag", "boulder", "ONE word: Sit or Stand, and only when a page says so. It shows as a short Start figure and the edit form offers those two. The starting HOLDS are not this field: they belong in beta.", { tol: "same", max: 5, oneOf: ["Sit", "Stand"] }),
   F("max_angle", "route", "header", "int", "fact", "job", "mountain", "mountain", "Steepest slope in degrees.", { tol: "same", min: 0, max: 95 }),
   F("high_point_ft", "route", "header", "int", "fact", "job", "mountain", "mountain", "The high point in FEET: the published official figure.", { tol: "ft20", min: 0, max: 20400 }),
   F("gain_ft", "route", "header", "int", "fact", "enrich", "mountain", "mountain", "PUBLISHED total climb in FEET, car to top. Never computed by us.", { tol: "pct10", min: 0, max: 16000 }),
@@ -207,6 +207,7 @@ export function numberPitches(v) {
 export function shapeErrors(f, v) {
   const e = [], at = f.key;
   const str = (s, max) => { if (typeof s !== "string" || !s.trim()) e.push(`${at}: needs text`); else if (max && s.length > max) e.push(`${at}: ${s.length} characters, at most ${max}`); };
+  if (f.oneOf && !f.oneOf.includes(v)) { e.push(`${at}: one of ${f.oneOf.join(", ")}, got ${JSON.stringify(v)}`); return e; }
   switch (f.shape) {
     case "int": case "num":
       if (typeof v !== "number" || !Number.isFinite(v)) e.push(`${at}: needs a number, got ${JSON.stringify(v)}`);

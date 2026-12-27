@@ -310,3 +310,22 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
   reads as "not on the page".
 - The copy check sees only pages the batch cited. Text that matches a page nobody cited is caught later by
   `audit:copied-prose`.
+
+## A text that could not be compared is not written (2026-12-27)
+
+The copy checker and `enrich:apply` both compare a text with its source page. When every fact behind a text rests on
+pages no script could read, neither had anything to compare, and the text used to go live on the reviewer's reading
+alone. `publish` now holds such a text back ("its source pages could not be read by a script"). 25 of 910 texts already
+live were in that state; an independent comparison with the pages passed 13 distinct texts and questioned 3 (one
+close in wording, two saying more than the page), and those 3 cells were set back to blank through `runDataJob`.
+
+More rules from the same day:
+
+- **A scramble is never roped.** A gear line (`what_to_bring`, `detailed_rack`, `pro_tips`, `rope_note`) on a
+  scramble or a Class 1-3 route that mentions a rope, rappel, belay or harness is held back at publish.
+- **`start_type` is `Sit` or `Stand`.** The app shows it as a short Start figure and the edit form offers those two.
+  The starting holds belong in `beta`. The first bouldering batch returned ten hold descriptions; all were held.
+- **Several small places share a researcher.** A place with fewer than 4 climbs in the batch is bundled with its
+  neighbours, up to 6 climbs a researcher (a batch of 20 peaks planned 19 researchers; it ran with 7).
+- **An operator's or county's own site is added to `sources.json` as official before the review round** when most
+  reviewer questions ask whether it is the land manager's page (Ouray: 261 questions became 144).

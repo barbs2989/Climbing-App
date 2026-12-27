@@ -1,0 +1,223 @@
+{
+ "job": "dt-2026-12-27-fill-007-areas",
+ "table": "areas",
+ "at": "2026-12-27T01:47:51.796Z",
+ "rows": [
+  {
+   "id": "ca_z_ski_mountaineering",
+   "before": {
+    "blurb": null,
+    "rock": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "blurb": "Come here for ski tours and descents on the granite peaks around Mount Whitney. In spring you can camp down in the main valley, below the trailheads at Whitney Portal.",
+    "rock": "Granite",
+    "parking_name": "Whitney Portal",
+    "parking_note": "In spring you can often drive to within a mile of the trailheads; look out for rocks that have come down on the road.",
+    "approach": "For tours from the Meysan trailhead, turn off the south side of the access road and go through the summer campground."
+   }
+  },
+  {
+   "id": "ca_mount_leconte",
+   "before": {
+    "season_months": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "season_months": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Meysan Lake trailhead"
+   }
+  },
+  {
+   "id": "ca_cartago_peak",
+   "before": {
+    "season_months": null
+   },
+   "wrote": {
+    "season_months": [
+     5,
+     6,
+     10
+    ]
+   }
+  },
+  {
+   "id": "ca_kern_peak",
+   "before": {
+    "season_months": null
+   },
+   "wrote": {
+    "season_months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "ca_lone_pine_peak",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Meysan Lake trailhead"
+   }
+  },
+  {
+   "id": "ca_mount_corcoran",
+   "before": {
+    "blurb": null,
+    "season_months": null
+   },
+   "wrote": {
+    "blurb": "South of Mount LeConte the ridge breaks into four bumps, and Mount Corcoran is the tallest of them.",
+    "season_months": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "ca_mount_guyot",
+   "before": {
+    "blurb": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "blurb": "Mount Guyot stands right at the rim of the Kern River canyon. From the top you can pick out the Kaweahs, the Great Western Divide and the peaks around Whitney.",
+    "parking_name": "Horseshoe Meadows trailhead"
+   }
+  },
+  {
+   "id": "ca_mount_hale",
+   "before": {
+    "season_months": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "season_months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Whitney Portal"
+   }
+  },
+  {
+   "id": "ca_mount_mallory",
+   "before": {
+    "season_months": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "season_months": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Meysan Lake trailhead"
+   }
+  },
+  {
+   "id": "ca_mount_mcadie",
+   "before": {
+    "blurb": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "blurb": "You will find Mount McAdie 2.1 miles south of Whitney. It has three summits, so aim for the north one if you want the high point.",
+    "parking_name": "Whitney Portal"
+   }
+  },
+  {
+   "id": "ca_mount_newcomb",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Horseshoe Meadow"
+   }
+  },
+  {
+   "id": "ca_mount_pickering",
+   "before": {
+    "blurb": null,
+    "parking_name": null,
+    "parking_note": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "blurb": "Sky Blue Lake sits below Mount Pickering, with roughly 2,000 ft between the water and the summit. The peak is in Tulare County, a short way west of the Sierra crest, and its parent peak is Mount McAdie. Park at the Cottonwood Lakes Trailhead.",
+    "parking_name": "Cottonwood Lakes Trailhead",
+    "parking_note": "The Cottonwood Lakes Trailhead has bear lockers.",
+    "parent_peak": "Mount McAdie"
+   }
+  },
+  {
+   "id": "ca_mount_young",
+   "before": {
+    "blurb": null,
+    "season_months": null,
+    "parking_name": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "blurb": "West of the Sierra crest, Mount Young has Mount Hale as its parent peak. The season runs from May through October, and the parking is at Whitney Portal.",
+    "season_months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Whitney Portal",
+    "parent_peak": "Mount Hale"
+   }
+  },
+  {
+   "id": "ca_mt_chamberlin",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "elevation_ft": 13169,
+    "parking_name": "Cottonwood Pass Trailhead",
+    "parent_peak": "Mount Newcomb"
+   }
+  },
+  {
+   "id": "ca_mt_hitchcock",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "elevation_ft": 13186,
+    "parking_name": "Whitney Portal",
+    "parent_peak": "Mount Muir"
+   }
+  }
+ ]
+}

@@ -9,6 +9,7 @@ A lesson adds know-how; it never loosens a check (scripts/data-team/learn.mjs).
 - Quote the words that show the figure or the names themselves; a quote that does not show the value is held back. (2026-12-26; dt-2026-12-26-fill-001: 10 values held back at the last look)
 - For beta and overview, return the moves as separate short notes in your own shorthand (feature, direction, difficulty), never as a sentence shaped like the page's. (2026-12-26; dt-2026-12-26-fill-009: 11 beta texts left blank for tracking the source clause for clause)
 - Quote one unbroken run of the page's words. Never join two lines or two table cells into one quote: the script looks for the quote as written and drops the fact when it is stitched. (2026-12-27; dt-2026-12-27-verify-004: 13 of 20 quotes not found, each a Type line joined to an FA line)
+- start_type is one word, Sit or Stand, and only when the page says which. The starting holds go in a beta note, never in start_type. (2026-12-27; dt-2026-12-27-fill-008: 10 of 10 start_type values named holds)
 
 ## reviewer
 
@@ -16,6 +17,7 @@ A lesson adds know-how; it never loosens a check (scripts/data-team/learn.mjs).
 ## writer
 
 - Do not keep the source's sentence plan in a beta or overview: open with the climb's character or crux, regroup the moves into different sentences, and drop the author's judgement words. (2026-12-26; dt-2026-12-26-fill-009: 17 of 52 texts left blank, 11 of them beta, for following the source clause for clause)
+- Say only what the notes say. A note that anchors exist is not a descent; never add an action (dig, rappel, walk off) or a feature name the notes do not give. (2026-12-27; 2026-12-27 comparison of 16 live texts with their pages: 2 said more than the page)
 
 ## copy-checker
 

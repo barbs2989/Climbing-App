@@ -298,6 +298,7 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
   ok(!on("pro_tips", { discipline: "sport" }) && on("pro_tips", { discipline: "sport", pro_tips: ["x"] }) && !on("best_season", { discipline: "alpine" }), "a merged field is re-checked where one is stored and never filled where none is");
   ok(F("timing").write === "owner" && F("seasonal_hazards").write === "owner" && F("crowds").shape === "object" && shapeErrors(F("crowds"), "Busy on weekends").length > 0, "the three object columns never take a sentence");
   ok(shapeErrors(F("season"), "Jun-early Aug").length === 0 && shapeErrors(F("season"), "Jul-Sep (best).").length > 0 && shapeErrors(F("length_m"), 27.4).length > 0 && shapeErrors(F("location"), "x".repeat(161)).length > 0, "a window, a length and a location keep the app's limits");
+  ok(shapeErrors(F("start_type"), "Sit").length === 0 && shapeErrors(F("start_type"), "two sidepulls").length > 0, "a boulder's start is Sit or Stand, never the starting holds");
   ok(shapeErrors(F("approach_variants"), [{ name: "a", primary: true }, { name: "b", primary: true }]).length > 0 && shapeErrors(F("rappel_detail"), [{ n: 1, length: 30 }]).length > 0, "two primary ways in, or a rappel row keyed length, are refused");
 }
 
