@@ -9,7 +9,7 @@ The manager watches the whole app and hands each real problem to a specialist, a
 - Decides what is a real problem and opens it.
 - Starts a specialist, then a Reviewer who reads the fix.
 - Merges a fix when the rules allow, and checks it worked.
-- Once a day, has a night reader look through one part of the app for faults nobody has measured.
+- Up to three times a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
 - Writes a heartbeat each pass and a daily summary after 7 a.m.
 
 ## Step by step
@@ -37,7 +37,18 @@ The specialists and models: Screens (opus, high), Database (fable, high), Jobs (
 
 A red check on main goes to the agent for what it tests: the screen walks (`render-guards.yml`, `zero-state.yml`) to Screens; the catalog audits (area counts, rappel lengths, trailhead directions, state files) to Database; the rest to Release.
 
-The night reader: after 1 a.m., once a day, an opus session at high effort reads one part against its page, taking the parts in turn. It changes nothing. It can file at most 3 findings, each waiting for the owner; one not approved in 30 days is closed.
+The reader: from 1 a.m., up to 3 times a day and at least 6 hours apart, an opus session at high effort reads one part against its page. The first two readings of a day go to parts that changed in the last 3 days (the most changed first, never the same part within 3 days); the last goes to the part unread the longest. It changes nothing and files at most 3 findings a reading.
+
+The second reader: once the first has ended, a fable session at medium effort traces each of its findings through the code.
+
+1. It answers yes or no for each one, with a token only it was given (`confirm` in `scripts/system-incident.mjs`).
+2. Yes: the finding waits for the owner, with what the second reader saw.
+3. No: it is closed with the reason, which stays on the chart for a day.
+4. No answer from two sessions: it goes to the owner, and the card says nobody has confirmed it.
+
+A finding the owner does not approve in 30 days is closed. One that was settled is not filed again for 30 days.
+
+What Approve does: a finding, or a problem nobody has started on, goes to its specialist. A reviewed fix is merged. A fix the Reviewer blocked goes back to the session that wrote it for one more try. A fix that does not pass its checks goes back to be corrected.
 
 The owner can have a live fix taken back: a Release agent opens and merges a revert. Database changes are not reverted this way.
 
@@ -55,10 +66,11 @@ Limits:
 
 | What | Limit |
 |---|---|
-| Problems given an automatic fix | 4 a day (corrections do not count again) |
-| Problems per specialist | one at a time |
+| Problems the team takes up by itself | 4 a day (corrections do not count again; what the owner approved does not count at all) |
+| Problems per specialist | one at a time, approved ones too |
+| Readings | 3 a day, 6 hours apart, 3 findings each |
 | Free memory needed to start an agent | 25% |
-| Processor load per core (not for the Reviewer) | under 30 |
+| Processor load per core (not for the Reviewer or the second reader) | under 30 |
 | A specialist working | 3 hours, then the owner |
 | Checks on a fix | 3 hours, then the owner |
 | Attempts | 2, then the owner |
@@ -103,5 +115,5 @@ The System map on the Review desk colours each part from these rows. A fix merge
 - `scripts/system-watch.mjs` – `OWNER_PATHS`, `errorProblems()`, `advance()`.
 - `scripts/system-incident.mjs` – the only commands that move a problem.
 - `scripts/system-watch-cron.sh`, `scripts/system-watch.plist`.
-- `scripts/system-team/config.json` and the briefs beside it, including `hunter.md` (night reader) and `red-check.md`.
+- `scripts/system-team/config.json` and the briefs beside it, including `hunter.md` (reader), `confirm.md` (second reader) and `red-check.md`.
 - `lib/system-health.mjs` – `healthOf()`; `docs/codebase/system-map.md`.

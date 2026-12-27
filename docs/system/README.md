@@ -2,7 +2,7 @@
 
 Every part of the Review desk's System map has a page here, `docs/system/<part id>.md`, that says how that part
 works down to the small details. The chart shows the page when the part is opened ("How it works"), the team's
-agents read it before they change the part, and the nightly reader compares it with the code. `check:system-map`
+agents read it before they change the part, and the team's reader compares it with the code. `check:system-map`
 fails when a part has no page, when a page lacks a section, or when a page does not name something the map says
 the part holds (a table, a file, a background function, an outside address, a workflow).
 
@@ -83,4 +83,4 @@ until the part's page names it.
 part has no page; the first line is not the part's label; the eight headings are missing, renamed or out of
 order; a section is empty; the page is under 2,500 characters; the page does not name something the map says
 the part holds; or a file path in backticks does not exist. It cannot check that a sentence is TRUE: that is the
-night reader's job (one part a night, page against code) and the job of whoever changes the part.
+reader's job (three parts a day, page against code) and the job of whoever changes the part.

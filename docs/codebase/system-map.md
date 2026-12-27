@@ -137,8 +137,15 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   full (up to 1,200 characters), and does not start a cold one. If that session is already at it (the owner wrote to
   it), the problem is simply put in its hands. If it cannot be continued, a fresh session is started as before.
 - **Finishing beats starting.** A fix that was sent back goes before any problem nobody has started on
-  (`launchOrder`), and the limit of four a day counts problems, not sessions (`fixesStarted`): a correction is the
-  same fix.
+  (`launchOrder`), and the limit of four a day counts problems the team took up BY ITSELF, not sessions
+  (`fixesStarted`, `limitReached`): a correction is the same fix, and what the owner approved neither waits for the
+  limit nor uses it.
+- **An approved problem still waits for its specialist.** One problem at a time per specialist holds for approvals
+  too. (Until 2026-12-27 it did not: eight approvals in a row started five sessions together and took the Mac's load
+  to 500.)
+- **Approving a fix the Reviewer blocked twice gives its writer one more try**, continued with the Reviewer's reason
+  (`blockedAsIs`); the desk's button says so. Nothing is merged unless the Reviewer then agrees. If the pull request
+  has changed since the block, it is read again instead.
 - **A red check goes to whoever can fix what it tests.** `checkAgents` in `scripts/system-team/config.json` sends
   the walks of the screens to the Screens agent and the audits of what the catalog holds to the Database agent; the
   rest stay with the Release agent. `scripts/system-team/red-check.md` is added to that agent's brief.
@@ -163,24 +170,41 @@ not grow by 120,000 words), and draws it from plain data: nothing written in a p
 missing or empty, the page does not name something the map says the part holds, or a file path in it does not
 exist. So a new table cannot be put on a part without that part's page saying what it is. (2) The rule: a pull
 request that changes how a part works changes its page in the same pull request (CLAUDE.md, and the team's
-`rules.md`). (3) The night reader, below, which reads one part's code against its page each night. The build
+`rules.md`). (3) The reader, below, which reads one part's code against its page, three parts a day. The build
 cannot tell whether a sentence is TRUE; only (2) and (3) can.
 
 **What a page never says.** This repository is public and the desk's files are served publicly. A fault that would
 let someone reach what is not theirs goes to the owner alone (`system-incident.mjs found`, a row only an admin
 reads), and is written on the page as an ordinary rule once it is fixed.
 
-### The night reader
+### The reader, and the second reader
 
-Once a day (after `hunter.hour`, when this Mac is not busy) the manager starts one more session, on `hunter.model`,
-for ONE part of the map, in turn: it reads that part's code against its page, `docs/system/<part id>.md`, looking
-for faults no test and no phone has shown. It changes nothing. Each finding it can SHOW (file, line, the exact case,
-what the climber sees or loses) is filed with `system-incident.mjs found <part> "<title>" "<detail>"`: at most three
-a reading (counted per part over 20 hours, so findings filed on other parts never block a night), straight to
-`waiting_owner`. A finding measured nothing broken, so the chart draws its part as waiting for the owner and
-nothing else: the parts that need it are not called affected, and it still counts as a working part
-(`isFinding()` in `lib/system-health.mjs`, told by the `found:` fingerprint). Approving one starts the part's specialist, and the fix goes through the
-Reviewer like any other; one left alone for 30 days is closed. Its brief is `scripts/system-team/hunter.md`.
+Up to three times a day (`hunter.perDay`, at least `hunter.gapHours` apart, from `hunter.hour`, when this Mac is
+not busy) the manager starts a session on `hunter.model` for ONE part of the map: it reads that part's code against
+its page, `docs/system/<part id>.md`, looking for faults no test and no phone has shown. It changes nothing.
+
+**Which part.** One that changed on main in the last three days goes first, the most changed one first, but never the
+same part twice within three days; its brief lists the files that changed. The day's last reading is always the part
+that has gone unread the longest, so the parts nobody touches are read too (`nextReading`, `changedParts`: a file
+belongs to the part the map gives it, a migration to the parts whose tables it names).
+
+**What it files.** Each finding it can SHOW (file, line, the exact case, what the climber sees or loses) is filed with
+`system-incident.mjs found <part> "<title>" "<detail>"`: at most three a reading (counted per part over 20 hours, so
+findings on other parts never block it), and never one that is open or was settled in the last 30 days. Its brief
+lists what was filed on the part before.
+
+**One reader's word is not enough** (owner, 2026-12-27: "is this the best process?"). A finding is filed as `noticed`,
+and a second session, on another and never weaker model (`confirmer` in `scripts/system-team/config.json`), traces
+each claim through the code itself. All the findings of one reading go to one session, once the first reader has
+ended. It answers `confirm <id> yes|no <token> "<why>"`, which counts only with the token the manager gave it.
+Yes: the finding waits for the owner, with what the second reader saw. No: it is closed with the reason, which stays
+on the chart for a day. No answer from two sessions: it goes to the owner and says nobody confirmed it.
+
+**On the chart** a finding measured nothing broken. One that waits for the owner is drawn on its own part and nothing
+else: the parts that need it are not called affected, and it still counts as a working part (`isFinding()`). One
+nobody has checked yet marks no part and is not counted as a problem (`unconfirmed()`); its card says *Being checked*.
+Approving a finding starts the part's specialist, and the fix goes through the Reviewer like any other; one left
+alone for 30 days is closed. The briefs are `scripts/system-team/hunter.md` and `scripts/system-team/confirm.md`.
 `node scripts/build-system-map.mjs --part <id>` prints what the map knows about one part.
 
 ### What is decided in code, not by any agent
@@ -218,7 +242,7 @@ Reviewer like any other; one left alone for 30 days is closed. Its brief is `scr
   (a read the code declares; for a save, one verb from a fixed list). The Screens agent reads the reports through
   `npm run errors:read -- --places`, which prints the file and line each one points at and none of its words.
   No agent is given, or may look up, who sent a report.
-- **Limits**: one problem at a time per specialist, 4 automatic fixes a day, nothing started while the owner has
+- **Limits**: one problem at a time per specialist, 4 fixes a day the owner did not ask for, nothing started while the owner has
   paused the team (the manager still measures, and the chart still updates).
 - **A job somebody unloaded is not loaded again without the owner.** Jobs do not unload themselves.
 - **A part that is broken only because something it needs is broken gets no problem of its own.**

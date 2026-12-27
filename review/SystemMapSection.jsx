@@ -14,7 +14,7 @@
 // A failed read never draws a healthy chart: with no health data the parts are drawn untested, and the page says so.
 import { useMemo, useState, useEffect } from "react";
 import { useSystemHealth, approveSystemIncident, takeBackSystemFix, setSystemTeamPaused } from "../lib/db";
-import { healthOf, errorsByPart, stepsOf, reach, isFinding } from "../lib/system-health.mjs";
+import { healthOf, errorsByPart, stepsOf, reach, isFinding, unconfirmed } from "../lib/system-health.mjs";
 import MAP from "virtual:system-map";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
@@ -81,11 +81,11 @@ function Dot({ col }) { return <span aria-hidden="true" style={{ flexShrink: 0, 
 function nextOf(inc) {
   const who = AGENT[inc.agent] || "team", back = !!inc.fix_url && (inc.steps || []).some((x) => x && x.step === "sent_back");
   switch (inc.state) {
-    case "noticed": return back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day.";
+    case "noticed": return unconfirmed(inc) ? "Nothing for you to do yet. One reader claims this. A second reader checks it in the code next, and it comes to you only if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day that you did not ask for.";
     case "assigned": case "cause_found": return "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
     case "fix_written": return "Nothing for you to do. The fix is written. Next: the Reviewer reads it.";
     case "in_review": return "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
-    case "approved": return "Approved. The team carries on from here on its next run.";
+    case "approved": return "Approved. The team takes it up on its next run, or as soon as the " + who + " is done with the problem it is on.";
     case "checks": return "Nothing for you to do. Reviewed. Next: the manager merges it once every check is green, then waits for the deploy.";
     case "live": return "Nothing for you to do. The fix is live. Next: what failed is tested again to confirm it.";
     default: return "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.";
@@ -96,12 +96,15 @@ function Incident({ inc, health, onPick }) {
   const [err, setErr] = useState(null);
   const open = !inc.resolved_at, waiting = inc.state === "waiting_owner";
   const tone = !open ? (inc.state === "fixed" ? [C.green, C.greenBg, "Fixed by the team"] : [C.textSub, C.surface, "Closed"])
-    : waiting ? [C.amber, C.amberBg, "Waiting for you"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
+    : waiting ? [C.amber, C.amberBg, "Waiting for you"] : unconfirmed(inc) ? [C.blue, C.blueBg, "Being checked"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
   // The Reviewer blocked the fix and the manager sent it back: the verdict is cleared for the next reading, but what
   // the Reviewer said stays on the row until a corrected fix is recorded, and the owner should be able to read it.
   const sentBack = open && !inc.review_verdict && !!inc.review_note && !!inc.fix_url && ["noticed", "assigned", "cause_found"].includes(inc.state);
   const hitIds = open && health ? Object.keys(reach(inc.part, health.graph.users)).filter((id) => health.status[id] && health.status[id].state === "hit") : [];
   const screens = names(hitIds.filter((id) => health.graph.byId[id].col === "screen")), between = names(hitIds.filter((id) => health.graph.byId[id].col !== "screen"));
+  const rejected = ((inc.steps || []).filter((x) => x && x.step === "rejected").pop() || {}).note || "";
+  // what the button does: a fix that is written is applied; a finding has no fix yet; a fix the Reviewer blocked is not applied
+  const approve = !inc.fix_url ? "Approve: have it fixed" : inc.review_verdict === "block" ? "Give it another try" : "Approve and apply";
   const notBack = ((inc.steps || []).filter((x) => x && x.step === "take_back_failed").pop() || {}).note || "";
   const act = async (fn) => { setBusy(true); setErr(null); try { await fn(inc.id); } catch (e) { setErr(e.message || String(e)); } setBusy(false); };
   const stepLook = { done: [C.green, C.greenDim, C.greenBg], now: [C.blue, C.blue, C.blueBg], wait: [C.amber, C.amber, C.amberBg], todo: [C.textMuted, C.borderLight, "transparent"] };
@@ -113,7 +116,7 @@ function Incident({ inc, health, onPick }) {
     </div>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0", maxWidth: 900, overflowWrap: "anywhere" }}>{inc.detail}</p>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.text, margin: "6px 0 0", maxWidth: 900 }}>
-      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{isFinding(inc) && inc.state === "waiting_owner" ? ". If you approve, it goes to the " + (AGENT[inc.agent] || inc.agent) + "." : <>, handed to the {AGENT[inc.agent] || inc.agent}.</>}
+      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{unconfirmed(inc) || rejected ? "." : isFinding(inc) && inc.state === "waiting_owner" ? ". If you approve, it goes to the " + (AGENT[inc.agent] || inc.agent) + "." : <>, handed to the {AGENT[inc.agent] || inc.agent}.</>}
       {!open ? "" : isFinding(inc) ? " Found by reading the code: no test is failing and no screen is measured broken." : (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "")}
     </p>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>{stepsOf(inc).map((s) => { const k = stepLook[s.state]; return (
@@ -124,10 +127,10 @@ function Incident({ inc, health, onPick }) {
     {inc.review_verdict || sentBack ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : sentBack ? "sent the fix back to be corrected" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
     <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
       <span style={{ flex: "1 1 320px", fontSize: 12.5, lineHeight: 1.5, color: C.textSub, overflowWrap: "anywhere" }}>
-        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? nextOf(inc) : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
+        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? nextOf(inc) : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (rejected ? " A second reader checked it and it does not hold: " + rejected : "") + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
       </span>
       {inc.fix_url ? <a className="rd-btn" href={safeHref(inc.fix_url)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Read the fix</a> : null}
-      {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : "Approve and apply"}</button> : null}
+      {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : approve}</button> : null}
       {!open && inc.fix_url && !inc.take_back_at && inc.state === "fixed" && inc.agent !== "database" ? <button className="rd-btn" disabled={busy} onClick={() => act(takeBackSystemFix)}>{busy ? "Asking…" : "Take back"}</button> : null}
     </div>
     {err ? <div role="alert" style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>That did not go through — {err}</div> : null}
@@ -241,7 +244,8 @@ export default function SystemMapSection() {
   }, [health, focus, chain, tested]); // eslint-disable-line react-hooks/exhaustive-deps -- stateOf, inUp and inDown are rebuilt from health, focus and chain, which are listed
 
   const open = d ? d.incidents.filter((i) => !i.resolved_at) : [];
-  const waiting = open.filter((i) => i.state === "waiting_owner"), working = open.filter((i) => i.state !== "waiting_owner"), queued = working.filter((i) => i.state === "noticed");   // noticed: no agent has started on it yet
+  const waiting = open.filter((i) => i.state === "waiting_owner"), working = open.filter((i) => i.state !== "waiting_owner"), checking = working.filter(unconfirmed), queued = working.filter((i) => i.state === "noticed" && !unconfirmed(i));   // checking: a claim nobody has confirmed, so not a problem yet; queued: no agent has started on it yet
+  const problems = open.length - checking.length, fixing = working.length - queued.length - checking.length;
   const settled = d ? d.incidents.filter((i) => i.resolved_at && Date.now() - Date.parse(i.resolved_at) < 864e5) : [];
   const untracked = tested ? health.roots.filter((id) => health.status[id].state === "bad") : [];
   const team = d ? d.team : null;
@@ -265,8 +269,8 @@ export default function SystemMapSection() {
 
     {d ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
       {cell("PARTS WORKING", tested ? health.working + " of " + health.total : "not tested yet")}
-      {cell("PROBLEMS NOW", tested ? (open.length + untracked.length ? String(open.length + untracked.length) : "None") : "unknown", open.length + untracked.length ? C.red : null, open.length + untracked.length ? C.red : null)}
-      {cell("THE TEAM", team && team.paused ? "Paused" : waiting.length ? "Waiting for you on " + waiting.length : working.length ? (queued.length === working.length ? queued.length + " waiting for an agent" : "Fixing " + (working.length - queued.length) + (queued.length ? ", " + queued.length + " queued" : "")) : "Watching", team && team.paused ? C.amber : waiting.length ? C.amber : working.length ? C.blue : null)}
+      {cell("PROBLEMS NOW", tested ? (problems + untracked.length ? String(problems + untracked.length) : "None") : "unknown", problems + untracked.length ? C.red : null, problems + untracked.length ? C.red : null)}
+      {cell("THE TEAM", team && team.paused ? "Paused" : waiting.length ? "Waiting for you on " + waiting.length : fixing ? "Fixing " + fixing + (queued.length ? ", " + queued.length + " queued" : "") : queued.length ? queued.length + " waiting for an agent" : checking.length ? "Checking " + checking.length + " finding" + (checking.length === 1 ? "" : "s") : "Watching", team && team.paused ? C.amber : waiting.length ? C.amber : working.length ? C.blue : null)}
       {cell("LAST CHECKED", ago(health.beat))}
     </div> : null}
 
@@ -279,7 +283,7 @@ export default function SystemMapSection() {
       {pauseErr ? <span role="alert" style={{ color: C.red, fontSize: 12.5 }}>That did not go through — {pauseErr}</span> : null}
     </div> : null}
 
-    {tested && !open.length && !untracked.length ? <div role="status" style={{ border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, borderRadius: 12, padding: "14px 16px", fontSize: 14, fontWeight: 700, marginBottom: 12 }}>Nothing is wrong. Every test passed on the manager’s last run.</div> : null}
+    {tested && !problems && !untracked.length ? <div role="status" style={{ border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, borderRadius: 12, padding: "14px 16px", fontSize: 14, fontWeight: 700, marginBottom: 12 }}>Nothing is wrong. Every test passed on the manager’s last run.</div> : null}
     {waiting.concat(working).map((i) => <Incident key={i.id} inc={i} health={health} onPick={pick} />)}
     {untracked.length ? <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "0 0 12px" }}><b style={{ color: C.red }}>A test is failing and no problem is open for it yet:</b> {untracked.map((id, i) => <span key={id}>{i ? ", " : ""}<button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => pick(id)}>{(MAP.parts.find((p) => p.id === id) || {}).label}</button></span>)}. The manager opens one after a second failure in a row.</p> : null}
     {settled.length ? <details style={{ marginBottom: 12 }}><summary style={{ cursor: "pointer", fontSize: 13, fontWeight: 700, color: C.textSub }}>Settled in the last day ({settled.length})</summary><div style={{ marginTop: 10 }}>{settled.map((i) => <Incident key={i.id} inc={i} health={health} onPick={pick} />)}</div></details> : null}
