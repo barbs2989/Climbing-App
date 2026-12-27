@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-26-fill-009-areas",
+ "table": "areas",
+ "at": "2026-12-26T23:17:45.582Z",
+ "rows": [
+  {
+   "id": "az_the_right_wall",
+   "before": {
+    "elevation_ft": null
+   },
+   "wrote": {
+    "elevation_ft": 5396
+   }
+  },
+  {
+   "id": "az_2_the_main_amphitheater_fall_wall",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "elevation_ft": 5423,
+    "parking_name": "Encinoso Day Use Area",
+    "parking_note": "Park at the Encinoso Day Use Area, where anglers, tourists and people visiting the creek use the same lot. Guardrails now close off the old pullout beside the road.",
+    "approach": "Allow about 45 minutes from the Encinoso Day Use Area. Step over the highway rail and go down to the creek through a notch in the cliff band. Boulders get you across the water. In early spring especially, high flow can make this crossing hard.\n\nOn the east side, walk upstream a short way until the wall ends. Look there for paths through the brush, and use the roots to get into the drainage. Climb the basalt boulders; a sandstone bench comes after 4-5 minutes. Keep to the drainage from there.",
+    "approach_min": 45
+   }
+  }
+ ]
+}

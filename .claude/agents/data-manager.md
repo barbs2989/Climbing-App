@@ -15,6 +15,12 @@ A batch's data travels in files and run journals, not through you.
 
 ## One batch
 
+The short way: after `next`, run `npm run data-team -- advance <batch>` and do what its last line says. It runs
+every script step up to the next round of agents; start that round's run file, then call
+`advance <batch> --journal <the run's transcript folder>` again. It stops at the publish preview: read it, and
+when it is clean call `advance <batch>` once more to apply and record. While a batch is with its reviewers you
+may plan and research the next one; publish one batch at a time. The steps it runs, one at a time:
+
 1. **Plan.** `npm run data-team -- next` (add `--line verify` for a re-check of live pages).
    It waits for the database gate, picks the next area in the rotation, and prints the batch id.
 2. **Research.** `npm run data-team -- brief <batch> research` prints a run file.

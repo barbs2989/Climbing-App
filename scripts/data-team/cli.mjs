@@ -271,6 +271,37 @@ function takeTexts(b, src, round) {
 // ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────
 const AUDITS = ["audit:rappel-one-rope", "audit:itinerary-shape", "audit:copied-prose", "audit:misplaced-prose", "audit:mountaineering-rule", "audit:rappel-claims", "audit:prose-length", "audit:shouted-prose", "audit:approach-scope", "audit:gear-fit", "audit:hazard-redundancy", "audit:expiring-closures"];
 
+// TWO BATCHES MAY OVERLAP (one researching while the other is reviewed), so a plan must not hand out a climb that
+// a batch still in flight is working: its fields are not in the research log until that batch is recorded.
+function inFlight() {
+  const busy = new Set(), cutoff = Date.now() - 3 * 86400000;
+  for (const f of fs.readdirSync(dir("batches")).filter((x) => x.endsWith(".json"))) {
+    const o = loadBatch(f.replace(/\.json$/, ""));
+    if (o.recorded || !(new Date(o.created).getTime() > cutoff)) continue;
+    for (const t of o.targets) busy.add(t.id);
+  }
+  return busy;
+}
+
+// ONE COMMAND PER HAND-OFF. `advance <batch> [--journal <dir>]` works out where the batch stands from its stamps
+// and does everything a script can do until the next round of agents (or the owner's eyes) is needed.
+function advance(b, journal) {
+  const self = fileURLToPath(import.meta.url), inline = b.inline_roles || has("--inline-roles") ? ["--inline-roles"] : [];
+  const run = (...a) => { const r = spawnSync(process.execPath, [self, ...a], { stdio: "inherit" }); if (r.status !== 0) throw new Error(`advance stopped at: ${a.join(" ")}`); };
+  const st = () => loadBatch(b.id).stages || {}, retry = () => (loadBatch(b.id).texts || []).some((t) => t.copy && t.copy.status === "retry");
+  const need = (what) => { if (!journal) throw new Error(`advance: the ${what} round has not been read in; pass --journal <its transcript folder>`); };
+  if (!st().research && !journal) { run("brief", b.id, "research", ...inline); return out("hand-off: start the research round (the run file above), then advance again with --journal"); }
+  if (!st().evidence) { if (!st().research) run("take", b.id, "research", "--journal", journal); run("evidence", b.id); run("brief", b.id, "review", ...inline); return out("hand-off: start the review round (the run file above), then advance again with --journal"); }
+  if (!st().review) { need("review"); run("take", b.id, "review", "--journal", journal); }
+  else if (retry() && journal) run("take", b.id, "rewrite", "--journal", journal);
+  if (retry()) { run("brief", b.id, "rewrite", ...inline); return out("hand-off: start the second writing (the run file above), then advance again with --journal"); }
+  const pub = () => loadBatch(b.id).published;
+  if (!pub() || !pub().ok) { run("publish", b.id); return out("hand-off: read the preview above; if it is clean, advance again to apply and record"); }
+  if (!pub().applied) run("publish", b.id, "--apply");
+  if (!loadBatch(b.id).recorded) run("record", b.id);
+  out("done: the batch is live and recorded");
+}
+
 async function main() {
   if (cmd === "plan" || cmd === "next") {
     const line = opt("--line", "fill"), routes = Number(opt("--routes", 20));
@@ -284,7 +315,7 @@ async function main() {
           areas = [entry.id]; state = entry.state;
           if (entry.focus === "mountain") disciplines = MOUNTAIN;
         }
-        const { batch, summary } = await planBatch({ line, areas, routes, state, disciplines });
+        const { batch, summary } = await planBatch({ line, areas, routes, state, disciplines, busy: inFlight() });
         if (!batch) { out(summary); if (cmd === "next") { markArea(entry, line, "nothing open"); continue; } return; }
         saveBatch(batch);
         if (cmd === "next") markArea(entry, line, batch.id);
@@ -321,6 +352,7 @@ async function main() {
   }
 
   const b = loadBatch(argv[1] || "");
+  if (cmd === "advance") return advance(b, opt("--journal"));
   if (cmd === "brief") {
     const r = brief(b, argv[2]);
     if (!r) {
@@ -402,6 +434,7 @@ async function main() {
     await logActivity({ kind: "scoreboard", at: new Date().toISOString(), batch: b.id, line: b.line, stage: "record", status: "ok", state: b.state || null, discipline: null,
       counts: { publishers: div.publishers, confirmed: div.total, top_share: div.top ? Math.round(div.top.share * 100) : 0, ...Object.fromEntries(Object.entries(tot).map(([k, v]) => ["log_" + k, v])) },
       detail: { publishers: pubs, lessons: Object.entries(lessons).flatMap(([role, l]) => l.slice(-3).map((text) => ({ role, text }))).slice(-9) }, note: null }, { online: false });
+    b.recorded = new Date().toISOString(); saveBatch(b);
     const by = entries.reduce((m, e) => ((m[e.outcome] = (m[e.outcome] || 0) + 1), m), {});
     out(`research log: ${entries.length} fields recorded (${Object.entries(by).map(([k, v]) => `${v} ${k}`).join(", ")})`);
     return out(`sources: ${div.publishers} publishers have supplied confirmed facts${div.top ? `; the most used supplies ${Math.round(div.top.share * 100)}%` : ""}`);

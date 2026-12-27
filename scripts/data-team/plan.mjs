@@ -27,6 +27,7 @@ const ROUTE_FIELDS = FIELDS.filter((f) => f.on === "route" && f.write !== "open-
 const AREA_FIELDS = FIELDS.filter((f) => f.on === "area");
 const NARROW = "id,name,area_id,discipline,grade,pitches,stars,guide_stars,classic,classic_score";
 const WIDE = [...new Set(["id", "name", "area_id", "discipline", "grade", "pitches", ...ROUTE_FIELDS.map((f) => f.key), ...ROUTE_FIELDS.flatMap((f) => f.blankWith || [])])].join(",");
+// (glacier_travel, snow_in_season and commitment are registry fields, so WIDE already reads what the app's rule needs.)
 const AREA_COLS = [...new Set(["id", "name", "parent_id", "area_type", "is_grouping", "dominant_discipline", ...AREA_FIELDS.map((f) => f.key)])].join(",");
 const MOUNTAIN = ["alpine", "ice", "mixed", "mountaineering", "scrambling"];
 const WINDOW = 30;   // climbs of one crag read in full at a time while looking for open ones
@@ -79,7 +80,7 @@ export function isBlank(f, row) {
   if (f.key === "descent_text" && isFillerDescent(v)) return true;
   return blank(v) && (f.blankWith || []).every((k) => blank(row[k]));
 }
-const fieldsFor = (kind, row, disc) => (kind === "route" ? ROUTE_FIELDS : AREA_FIELDS).filter((f) => relevant(f, { discipline: disc, pitches: row.pitches }));
+const fieldsFor = (kind, row, disc) => (kind === "route" ? ROUTE_FIELDS : AREA_FIELDS).filter((f) => relevant(f, { ...row, discipline: disc }));
 
 /**
  * Pure: which fields of one climb (or area) are open for this line.
@@ -134,12 +135,12 @@ async function subtree(rootIds, key) {
  * Build a batch. opts: { line, areas: [ids], routes: n, state, disciplines? }.
  * Returns the batch object (unsaved) and a short summary.
  */
-export async function planBatch({ line = "fill", areas, routes: want = 20, state = null, disciplines = null, now = new Date() }) {
+export async function planBatch({ line = "fill", areas, routes: want = 20, state = null, disciplines = null, now = new Date(), busy = new Set() }) {
   if (!areas || !areas.length) throw new Error("name at least one area (a crag, a peak or a region): --area <id>");
   const key = requireServiceKey();
   const tree = await subtree(areas, key);
   if (!tree.size) throw new Error(`no such area: ${areas.join(", ")}`);
-  const narrow = (await selectAllIn("routes", NARROW, "area_id", [...tree.keys()], { key })).filter((r) => !disciplines || disciplines.includes(r.discipline));
+  const narrow = (await selectAllIn("routes", NARROW, "area_id", [...tree.keys()], { key })).filter((r) => !disciplines || disciplines.includes(r.discipline)).filter((r) => !busy.has(r.id));
   const stateName = state || (latestCoverage().find((p) => p.id.split("_")[0] === String(areas[0]).split("_")[0]) || {}).state || String(areas[0]).split("_")[0];
   const log = readLog(stateName), sb = readBoard(), low = lowYield(sb);
   // Most-used climbs first; a climb whose every field has already been looked at is passed over without a read.

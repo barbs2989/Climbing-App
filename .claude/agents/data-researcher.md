@@ -18,7 +18,7 @@ One structured answer: `tag` (copied from the brief), `facts`, `dry`.
 A fact is `{ target, field, value, evidence, tried }`.
 
 - `target`: the id from the brief, exactly. A place marked `@...` in an official brief is a target too.
-- `field`: the field key. For an object field name the part: `access.landManager`, `road.status`, `emergency.county`.
+- `field`: the field key. For an object field name the part: `access.land_manager`, `road.status`, `emergency.county`.
 - `value`: what the field holds, in the field's own shape and unit.
   - number fields: a number. `length_m` is metres, `gain_ft` and elevations are feet, `dist_km` is kilometres.
     Convert when the page uses the other unit and say so in `fact`.

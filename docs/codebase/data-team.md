@@ -63,6 +63,16 @@ Every command prints the next one. A batch is one file outside the repo (`~/dev/
 | Publish | the `data-publisher` role: `publish <batch>`, then `publish <batch> --apply` | Preview first. Writes go through `enrich:apply` and `runDataJob` only, one a second, re-read and compared, with an undo file |
 | Record | `record <batch>` | Research log, source scoreboard, activity for the desk |
 
+**One command per hand-off:** `npm run data-team -- advance <batch> [--journal <the last run's transcript folder>]`
+works out where the batch stands from its stamps and runs every script step up to the next round of agents: it
+reads the round in, checks the evidence, writes the next run file, runs the publish preview, and (called once
+more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
+failed step stops it. The table's commands still work one at a time.
+
+**Two batches may overlap.** While one batch is with the reviewers, the next may be planned and researched: a
+plan never hands out a climb that a batch not yet recorded is working (`record` marks the batch; a batch older
+than three days no longer holds its climbs). Publish one batch at a time.
+
 Commands that touch the database wait for a place at the database gate (`~/dev/db-throttle`). A session that
 already holds one passes `--slot <its name>`.
 
@@ -176,7 +186,7 @@ Committed under `data/research/data-team/`, so every session on every machine st
   really showed the fact and how often the fact held up. It orders the publishers a researcher is told to try,
   keeps every third place for one that has hardly been tried, and puts a publisher that supplies more than half
   of all confirmed facts last.
-- **Fields nobody publishes**: a field confirmed less than 3% of the time over 200 asks, for one discipline group,
+- **Fields nobody publishes**: a field confirmed less than 3% of the time over 100 asks, for one discipline group,
   is no longer asked for. Every tenth batch asks for everything again.
 - **Lessons** (`lessons.md`): short notes each role is briefed with, added by the manager when the same cause
   shows three times: `npm run data-team -- lesson <role> "<text>" --basis "<batch and count>"`.
@@ -190,6 +200,30 @@ and crags ranked by how much is missing on the climbs people use most. A state's
 it still lacks divided by the turns it has had, so large states get more batches and no province is left out.
 Every fourth batch goes to the mountain disciplines. Within an area the most-used climbs go first, and the area
 itself is a target beside them.
+
+## Which fields a climb has
+
+**The app's rule, not the team's.** `relevant()` in `scripts/data-team/fields.mjs` asks `lib/fieldScope.js`, the one
+rule the edit sheet and the route page share, so a field is researched exactly where the page draws it: a scramble
+and a walk-up have a descent and route sections but no rack, rope or rappels; a Class 1-3 walk-up has a rope only
+when `glacier_travel` is yes; bolts are asked on sport, trad and aid; a single sport pitch has no descent; waterfall
+ice takes the crag page and alpine ice the mountain plan; a boulder has a landing, pads and a start, and no anchor.
+A field the app has merged into another (`pro_tips` into beta, `best_season` into the season guidance,
+`rappel_count_note` into the rappel table) is re-checked where one is stored and never filled where none is.
+The registry kept its own gating until 2026-12-26; an audit that day found it wrong in fifteen places. The
+self-test pins the rule for every kind of climb.
+
+Each field's one line in the registry is what the researcher and the writer are told it holds, so that line says
+the value's form (a French alpine grade, a bare roman numeral, a window with no sentence), its limit, its row keys
+(`pitch_detail`, `rappel_detail`, `approach_variants`, `bivy`) and what belongs in another field.
+
+**Three columns are objects, never a sentence:** `timing`, `crowds` and `seasonal_hazards` (`lib/objKeys.js`).
+`crowds` is researched key by key; `timing` (a figure with one source, the planner) and `seasonal_hazards` (nested)
+are not filled by the team. Four cells were written as sentences on 2026-12-26 and set back to blank the same day
+(`records/undo/dt-2026-12-26-object-cells-back-to-blank-*.json`).
+
+**Not the team's:** coordinates, tracks and waypoints (the open-data pass), the trip plan (`itinerary`),
+`rack_items`, `partner_requirements`, and the classification columns, which are re-checked and never filled.
 
 ## Re-checking live data
 
