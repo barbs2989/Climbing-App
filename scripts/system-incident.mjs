@@ -9,21 +9,61 @@
 //   done <id> "<what was done>"          put right WITHOUT a code change (a job loaded again, an approved repair run)
 //   watch <id> "<why>"                   nothing of ours to change: it ends when the other side recovers
 //   owner <id> "<what the owner must decide, and what you recommend>"     it waits for the owner
-//   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only
+//   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only (up to 1,200 characters: the author corrects from these words)
+//   found <part id> "<title>" "<what is wrong, where, the case that shows it, what the fix would be>"     the night reader's finding; it waits for the owner
 //   taken-back <id> "<the revert's pull request>"    a fix the owner asked to take back is reverted and live
 //   not-taken-back <id> "<why>"          it could not be reverted cleanly; the owner is told why
 //
-// Every note is cut to 400 characters and is shown to the owner on the Review desk: plain words, no code.
+// Every note is cut to 400 characters (a fix's to 700, the Reviewer's to 1,200) and is shown to the owner on the
+// Review desk: plain words, no code.
+//
+// A report that hands the problem to someone else (fix, review, owner, done, watch) also asks the manager to run now:
+// it leaves a note beside the manager's state file and starts its scheduled job, so the next step begins within a
+// minute and not at the next five-minute tick. If that cannot be done, nothing is lost: the next tick picks it up.
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createHash } from "node:crypto";
 import { SUPABASE_URL, requireServiceKey, headers } from "./lib/supabase-env.mjs";
+import { PARTS } from "../lib/system-map-parts.mjs";
 
 const [cmd, id, ...rest] = process.argv.slice(2);
 const die = (m) => { console.error("system:incident — " + m); process.exit(1); };
-if (!cmd || !id) die("usage: node scripts/system-incident.mjs <show|cause|fix|done|watch|owner|review|taken-back|not-taken-back> <id> …  (see the top of the file)");
-if (!/^[0-9a-f-]{36}$/.test(id)) die("that is not an incident id: " + id);
+if (!cmd || !id) die("usage: node scripts/system-incident.mjs <show|cause|fix|done|watch|owner|review|found|taken-back|not-taken-back> <id> …  (see the top of the file)");
 const KEY = requireServiceKey();
+const H = () => headers(KEY, { "Content-Type": "application/json", Prefer: "return=representation" });
+const clean = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
+function kick() {
+  try {
+    const stateFile = process.env.SYSTEM_WATCH_STATE || path.join(os.homedir(), "dev", "climbmatch-system-watch-state.json");
+    fs.writeFileSync(stateFile.replace(/\.json$/, "") + "-kick", cmd + " " + id + " " + new Date().toISOString());
+    execFileSync("launchctl", ["kickstart", "gui/" + process.getuid() + "/com.climbmatch.system-watch"], { stdio: "ignore", timeout: 10000 });
+  } catch { /* not installed here, or already running: the manager's next pass picks it up */ }
+}
+// THE NIGHT READER'S FINDING. Nobody measured it and no phone reported it, so it starts nothing: it is filed in front
+// of the owner, who approves it or leaves it. `id` is a PART id here, not a problem's.
+if (cmd === "found") {
+  const part = PARTS.find((p) => p.id === id);
+  if (!part) die("found needs a part id of the System map (node scripts/build-system-map.mjs --part <id>): " + id);
+  const title = clean(rest[0], 150), detail = clean(rest[1], 1100);
+  if (title.length < 12 || detail.length < 60) die("found needs a title and a detail: what is wrong, where (file and line), the case that shows it, and what the fix would be");
+  const fingerprint = "found:" + part.id + ":" + createHash("sha1").update(title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()).digest("hex").slice(0, 16);
+  const get = async (q) => { const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents" + q, { headers: H() }); if (!r.ok) die("the database refused (" + r.status + ")"); return r.json(); };
+  if ((await get("?select=id&fingerprint=eq." + encodeURIComponent(fingerprint) + "&resolved_at=is.null")).length) { console.log("already filed and still open: nothing written."); process.exit(0); }
+  const today = await get("?select=id&fingerprint=like.found:*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
+  if (today.length >= 3) die("three findings are already filed for this reading; keep the rest for the next one, most serious first");
+  const row = { fingerprint, part: part.id, agent: part.agent, title: ("Found by reading: " + title).slice(0, 160), detail, evidence: { found: true }, state: "waiting_owner",
+    owner_reason: ("The night reader found this by reading the code. No test measured it and no phone reported it, so the team has not started. Approving has the " + ({ screens: "Screens", database: "Database", jobs: "Jobs", services: "Outside services", release: "Release" })[part.agent] + " agent fix it; the Reviewer reads the fix as usual.").slice(0, 600),
+    steps: [{ step: "noticed", at: new Date().toISOString(), note: "Found by the night reader." }] };
+  const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents", { method: "POST", headers: H(), body: JSON.stringify(row) });
+  if (!r.ok) die("the database refused (" + r.status + "): " + (await r.text()).slice(0, 300));
+  console.log("filed for the owner: " + row.title);
+  process.exit(0);
+}
+if (!/^[0-9a-f-]{36}$/.test(id)) die("that is not an incident id: " + id);
 const call = async (q, o = {}) => {
-  const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents" + q, { method: o.method || "GET", headers: headers(KEY, { "Content-Type": "application/json", Prefer: "return=representation" }), body: o.body ? JSON.stringify(o.body) : undefined });
+  const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents" + q, { method: o.method || "GET", headers: headers(KEY, { "Content-Type": "application/json", Prefer: "return=representation" }), body: o.body ? JSON.stringify(o.body) : undefined, signal: AbortSignal.timeout(45000) }).catch((e) => die("the database did not answer (" + ((e && e.name) || "error") + "); nothing was written. Try the same command again."));
   const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* not json */ }
   if (!r.ok) die("the database refused (" + r.status + "): " + t.slice(0, 300));
   return j;
@@ -39,6 +79,7 @@ async function write(patch) {
   const out = await call("?id=eq." + id + "&state=eq." + inc.state, { method: "PATCH", body: { ...patch, updated_at: new Date().toISOString() } });
   if (!Array.isArray(out) || out.length !== 1) die("nothing was written: the problem moved on while you worked. Run `show` and read where it stands.");
   console.log("recorded: " + cmd + " — the problem is now \"" + out[0].state + "\".");
+  if (["fix", "review", "owner", "done", "watch"].includes(cmd)) kick();
 }
 
 if (cmd === "show") {
@@ -59,7 +100,7 @@ if (cmd === "show") {
   if (pr.state !== "OPEN") die("that pull request is " + String(pr.state).toLowerCase() + "; a fix is an OPEN pull request the Reviewer has not read yet");
   if (pr.isCrossRepository || pr.baseRefName !== "main" || !/^team\//.test(pr.headRefName || "")) die("the fix must be a pull request from a branch named team/<a-few-words> of this repository, against main. This one is from \"" + pr.headRefName + "\" against \"" + pr.baseRefName + "\". Push your commits to a team/ branch (git push origin HEAD:team/<a-few-words>), open the pull request from it, close this one, and run fix again.");
   const s = (inc.steps || []).some((x) => x.step === "cause_found") ? inc.steps : step("cause_found", "See the fix.");
-  await write({ state: "fix_written", fix_url: url, review_verdict: null, review_note: null, steps: s.concat([{ step: "fix_written", at: new Date().toISOString(), note: need(rest[1], "what the fix changes") }]) });
+  await write({ state: "fix_written", fix_url: url, review_verdict: null, review_note: null, steps: s.concat([{ step: "fix_written", at: new Date().toISOString(), note: (need(rest[1], "what the fix changes"), clean(rest[1], 700)) }]) });
 } else if (cmd === "done") {
   only("assigned", "cause_found");
   if (inc.fix_url) die("this problem has a code fix (" + inc.fix_url + "); it goes through the Reviewer, not `done`.");
@@ -82,7 +123,7 @@ if (cmd === "show") {
   const [verdict, token, why] = rest;
   if (!["agree", "block"].includes(verdict)) die("review needs agree or block");
   if (!/^[0-9a-f]{24}$/.test(token || "")) die("review needs the token from the Reviewer's brief");
-  await write({ review_verdict: verdict, review_note: need(why, "the reason"), evidence: { ...(inc.evidence || {}), review_token: token } });   // the manager holds this token's hash, and nothing else matches it
+  await write({ review_verdict: verdict, review_note: (need(why, "the reason"), clean(why, 1200)), evidence: { ...(inc.evidence || {}), review_token: token } });   // the manager holds this token's hash, and nothing else matches it
 } else if (cmd === "taken-back") {
   if (!inc.take_back_at) die("the owner has not asked for this fix to be taken back");
   const out = await call("?id=eq." + id, { method: "PATCH", body: { taken_back_at: new Date().toISOString(), updated_at: new Date().toISOString(), steps: step("taken_back", need(rest[0], "the revert's pull request")) } });

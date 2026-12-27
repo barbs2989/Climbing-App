@@ -309,6 +309,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const { map, errors, info } = buildSystemMap();
   const { counts } = map;
   if (process.argv.includes("--json")) { console.log(JSON.stringify(map, null, 1)); process.exit(errors.length ? 1 : 0); }
+  // --part <id>: everything the map knows about ONE part (what it holds, its files, what it needs and what needs it).
+  // The writers of docs/system/<id>.md and the team's agents start from this.
+  const pi = process.argv.indexOf("--part");
+  if (pi > 0) {
+    const p = map.parts.find((x) => x.id === process.argv[pi + 1]);
+    if (!p) { console.error("no part has the id " + process.argv[pi + 1] + ". The ids: " + map.parts.map((x) => x.id).join(" ")); process.exit(1); }
+    const name = (id) => { const x = map.parts.find((y) => y.id === id); return x ? x.id + " (" + x.label + ")" : id; };
+    const line = (e, other) => name(other) + (e[2] ? " — " + e[2] : "");
+    console.log(JSON.stringify({ ...p, files: Object.keys(map.fileOwners || {}).filter((k) => map.fileOwners[k] === p.id).sort(),
+      needs: map.edges.filter((e) => e[0] === p.id).map((e) => line(e, e[1])), needed_by: map.edges.filter((e) => e[1] === p.id).map((e) => line(e, e[0])),
+      page: "docs/system/" + p.id + ".md" }, null, 1));
+    process.exit(0);
+  }
   if (errors.length) {
     console.error(`check:system-map — ${errors.length} thing${errors.length === 1 ? "" : "s"} in the app ${errors.length === 1 ? "is" : "are"} not right on the System map:\n`);
     for (const e of errors) console.error("  - " + e);
