@@ -45089,3 +45089,48 @@ parent area in the hierarchy — no area-hierarchy or location errors found.
 0 confirmed errors fixed, 0 flagged for human review, 10 clean.
 
 Next batch continues id-ascending from `wa_liberty_bell_freedom_or_death`.
+
+## 2026-12-27 — Pass 10, batch (Liberty Bell east/west face routes)
+
+Checked 10 routes, all on **wa_liberty_bell** (Washington Pass): `wa_liberty_bell_freedom_rider`,
+`wa_liberty_bell_girl_next_door`, `wa_liberty_bell_independence_route`, `wa_liberty_bell_nw_face`,
+`wa_liberty_bell_overexposure`, `wa_liberty_bell_serpentine_crack`, `wa_liberty_bell_sidewinder`,
+`wa_liberty_bell_the_barber_pole`, `wa_liberty_bell_thin_red_line`, `wa_liberty_crack`.
+
+- **wa_liberty_bell_girl_next_door** — `fa` (Goldie & Butler, 2011) matches Mountain Project/OpenBeta
+  exactly.
+- **wa_liberty_bell_nw_face** — `fa` (Hans Kraus & John Rupley, 1956) and `Free FA` (Sandy Bill, Ron
+  Burgner, Ian Martin & Frank Tarver, 1966) both match OpenBeta's record exactly (month differs —
+  August vs unspecified — not a conflict).
+- **wa_liberty_bell_overexposure** — `fa` (Ron Burgner & Don McPherson, 1966) matches Mountain
+  Project/OpenBeta exactly.
+- **wa_liberty_crack** — `fa` (Steve Marts, Don McPherson & Fred Stanley, July 1965) and the "#24 in
+  Roper & Steck's Fifty Classic Climbs" claim both check out against Wikipedia.
+- **wa_liberty_bell_thin_red_line** — `fa` (Jim Madsen & Kim Schmitz, 1967, aid A3) and FFA (Kate
+  Rutherford & Mikey Schaefer, Sept 2008, 5.12c) both check out online.
+- **wa_liberty_bell_independence_route** — `fa` (Bertulis & McPherson, 1966, wall-style aid; FFA Risse
+  & Hertel, 1991) is consistent with what's documented for Liberty Bell's three historic East Face aid
+  lines; nothing found that contradicts it.
+- **wa_liberty_bell_freedom_rider** — `fa` (Brian Burdo & Steve Risse, 1988) could not be confirmed or
+  contradicted by any source found online; left as-is per the "don't fix what you can't verify" rule.
+- **wa_liberty_bell_sidewinder** — `fa` (Pete Doorish & Leigh Nason, 1969; variation by Bryan Burdo,
+  1991) likewise unconfirmed either way. Noted: this row spells the name "Bryan Burdo" while
+  `wa_liberty_bell_freedom_rider` spells it "Brian Burdo" — but sources in the wild are themselves
+  split on the spelling (even an AAC report spells it "Brian"), so this isn't a confident fix; flagging
+  here for awareness only, not worth a SQL change on conflicting secondary sources.
+- **wa_liberty_bell_serpentine_crack** — no `fa` stored and none found online either; an honest,
+  pre-existing gap, not an error.
+- **wa_liberty_bell_the_barber_pole** — `fa` (Sandy Bill, Cindy Wade, Ron Burgner, Frank Tarver, 1966)
+  not independently confirmed, but not contradicted. Noted: this row's `approach` field is a generic
+  placeholder ("Use established local access... verify current trail and road conditions") unlike its
+  ten siblings on the same peak, which all have turn-by-turn approach text — a completeness gap for
+  the enrichment pipeline, not a factual error this audit can "fix" with a SQL statement.
+- **wa_liberty_bell_independence_route** waypoints and the Freedom Rider/Liberty Crack/Thin Red Line
+  waypoints checked (summit at 48.515435, -120.658365 and the East Face pullout at 48.51454,
+  -120.64332) both sit in plausible positions for Liberty Bell and the Washington Pass highway
+  pullout, consistent with the route's text and the peak's known location.
+
+0 confirmed errors fixed, 0 flagged for human review (two FA attributions and one approach-text gap
+noted above as unconfirmed/incomplete rather than wrong), 10 clean.
+
+Next batch continues id-ascending from `wa_liberty_crack`.
