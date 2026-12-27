@@ -687,7 +687,7 @@ how a live section gets deleted while the check stays green.
   part's label; the eight headings missing, renamed or out of order; an empty section; under 2,500
   characters; a table, file, function, schedule, workflow or host of the part that the page never names;
   a backticked file path that does not exist. It CANNOT see whether a sentence is true, nor a detail the
-  page leaves out that is not a member of the part: the night reader and the same-pull-request rule cover
+  page leaves out that is not a member of the part: the team's reader and the same-pull-request rule cover
   that. Measured when added: 99 pages, about 122,000 words, 0 failures.
   **Traps met building it.** The first version committed the map as a JSON file under lib/ and failed on
   drift; every pull request that added a file would have had to regenerate it, so the map is now

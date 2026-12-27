@@ -14,18 +14,19 @@
 
 import base from "../vite.config.js";
 
-const GATE = "const _needsPolicy=!!uid&&!policyQ.isLoading&&!policyQ.error&&_accepted!==POLICY_VERSION;";
+// The gate left App for lib/usePolicyPrompt.js on 2026-12-26.
+const GATE = "const needsPolicy = !!uid && !policyQ.isLoading && !policyQ.error && acceptedVersion !== POLICY_VERSION && policyDoneV !== POLICY_VERSION;";
 
 function policyNoticeScaffold() {
   return {
     name: "policy-notice-scaffold",
     enforce: "pre", // before @vitejs/plugin-react compiles the JSX away
     transform(code, id) {
-      if (!id.endsWith("/ClimbMatch.jsx")) return null;
+      if (!id.endsWith("/lib/usePolicyPrompt.js")) return null;
       const n = code.split(GATE).length - 1;
       if (n !== 1) {
         throw new Error(
-          "ANCHOR LOST in ClimbMatch.jsx: expected exactly 1 occurrence of\n  " + GATE +
+          "ANCHOR LOST in lib/usePolicyPrompt.js: expected exactly 1 occurrence of\n  " + GATE +
           "\nbut found " + n + ". Without it the notice never mounts, and the probe would measure " +
           "screens with no panel on them and report NO OVERLAP -- a clean result about nothing. " +
           "Update the anchor in scripts/policy-notice.config.mjs."
@@ -34,7 +35,7 @@ function policyNoticeScaffold() {
       // Forced true, and deliberately NOT by stubbing the query underneath it: the notice still
       // has to be built by the app's own `_policyEl` expression, so a change to how it is
       // rendered or portalled still reaches this probe.
-      return code.replace(GATE, "const _needsPolicy=true;");
+      return code.replace(GATE, "const needsPolicy = true;");
     },
   };
 }

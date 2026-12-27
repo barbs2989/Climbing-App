@@ -60,8 +60,15 @@
   "hunter": {
     "enabled": true,
     "hour": 1,
+    "perDay": 1,
+    "gapHours": 6,
     "model": "opus",
     "effort": "high",
     "maxFindings": 3
+  },
+  "confirmer": {
+    "model": "fable",
+    "effort": "medium",
+    "why": "Tests a claim that already names its file and case, so the work is bounded; another model than the reader's, because the same model tends to agree with itself. It decides what reaches the owner."
   }
 }

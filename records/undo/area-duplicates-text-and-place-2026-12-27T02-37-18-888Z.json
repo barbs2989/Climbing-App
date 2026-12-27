@@ -1,0 +1,54 @@
+{
+ "job": "area-duplicates-text-and-place",
+ "table": "areas",
+ "at": "2026-12-27T02:37:18.911Z",
+ "rows": [
+  {
+   "id": "co_daniels_park",
+   "before": {
+    "blurb": "A small gneiss bouldering area at Daniels Park in the South Platte region. Four routes are recorded."
+   },
+   "wrote": {
+    "blurb": "Daniels Park is a small climbing spot close to Denver, in a park people also visit for the view. It has two trad climbs, 5.7+ and 5.10, and four boulder problems up to V4. The rock is coarse near the top and gets better farther down the hill."
+   }
+  },
+  {
+   "id": "ct_grey_matter_area_the",
+   "before": {
+    "blurb": "The Grey Matter Area is a compact, steep crag tucked in the woods opposite Chatfield Hollow Main Wall on Connecticut's eastern coastal slope. It has six routes: five sport lines and one trad crack. Grades run from 5.9 to 5.13, with most of the routes around 5.11. The wall faces east. The base is reached by following the Blue trail and then the Blue and Orange trail."
+   },
+   "wrote": {
+    "blurb": "The Grey Matter Area is a compact, steep crag tucked in the woods opposite Chatfield Hollow Main Wall on Connecticut's eastern coastal slope. It has six routes, five sport lines and one trad crack, and five boulder problems up to V4. Route grades run from 5.9 to 5.13, with most of the routes around 5.11. The wall faces east. The base is reached by following the Blue trail and then the Blue and Orange trail."
+   }
+  },
+  {
+   "id": "co_alberta_falls_wall",
+   "before": {
+    "blurb": "Alberta Falls Wall is a cliff of about 400 feet that rises over the hiking path to Alberta Falls, roughly half an hour or a bit more on foot from the Glacier Gorge Trailhead. It tends to be out of the wind, which makes it a handy pick for a foul or short winter day. Six ice and mixed routes climb it, with two WI3 lines and mixed grades from M3 to M9. The easier climbing follows the large gully on the left, while the central buttress has stiffer, gear-protected mixed pitches. Expect some moss and loose rock."
+   },
+   "wrote": {
+    "blurb": "Alberta Falls Wall is a cliff of about 400 feet that rises over the hiking path to Alberta Falls, roughly half an hour or a bit more on foot from the Glacier Gorge Trailhead. It tends to be out of the wind, which makes it a handy pick for a foul or short winter day. In summer it has one 5.11 trad route. In winter six ice and mixed routes climb it, with two WI3 lines and mixed grades from M3 to M9. The easier climbing follows the large gully on the left, while the central buttress has stiffer, gear-protected mixed pitches. Expect some moss and loose rock."
+   }
+  },
+  {
+   "id": "ca_uphill_boulder_3",
+   "before": {
+    "blurb": null
+   },
+   "wrote": {
+    "blurb": "Uphill Boulder is a pair of sandstone boulders in the Muffins group at Castle Rock State Park. They sit about a hundred feet above the Middle Muffin, trending slightly left. One V4 problem is on file."
+   }
+  },
+  {
+   "id": "nh_oliverian_notch",
+   "before": {
+    "name": "Oliverian Notch",
+    "parent_id": "nh_western_nh"
+   },
+   "wrote": {
+    "name": "Oliverian Notch Ice Climbs",
+    "parent_id": "nh_wm_oliverian_notch"
+   }
+  }
+ ]
+}

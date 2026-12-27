@@ -160,7 +160,7 @@ const cases = [
   {
     name: "SILENT: a comment naming the old wording",
     file: REAL_ROW,
-    edits: [['export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){', '/* this used to read "New profile — …score a match yet" */\nexport default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){']],
+    edits: [['export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed,skillPracticed}: RealClimberRowProps){', '/* this used to read "New profile — …score a match yet" */\nexport default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed,skillPracticed}: RealClimberRowProps){']],
     expect: null,
   },
   {

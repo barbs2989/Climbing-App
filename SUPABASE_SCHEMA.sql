@@ -619,7 +619,7 @@ CREATE POLICY "comments read where the target is readable" ON public.comments AS
 CREATE POLICY "delete own comment" ON public.comments AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "edit own comment" ON public.comments AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "moderation hides taken-down content" ON public.comments AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
-CREATE POLICY "restricted accounts cannot edit" ON public.comments AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot edit" ON public.comments AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK ((is_active_user(auth.uid()) OR (deleted AND (text = ''::text))));
 CREATE POLICY "restricted accounts cannot post" ON public.comments AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.connection_events (

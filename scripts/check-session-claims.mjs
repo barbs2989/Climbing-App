@@ -98,6 +98,10 @@ function scan() {
         // Profile tab blamed on an `if(uid)` in some other handler. Its handlers are still visited.
         const name = p.node.id?.name || (p.parent?.type === "VariableDeclarator" && p.parent.id?.name) || "";
         if (/^[A-Z]/.test(name) && jsxReturn(only[only.length - 1])) return;
+        // ...and so is a HOOK BODY (`useFriends`, `useOfflineStates`: state that left App for a file of its own,
+        // 2026-12-26). It holds every handler of its area, as App does, and is under the size limit above, so a
+        // toast in one handler was blamed on an `if(uid)` in another. Its handlers are still visited.
+        if (/^use[A-Z]/.test(name)) return;
         const viaHelper = [...gated].find(h => new RegExp(`\\b${h}\\s*\\(`).test(src));
         const viaInline = /if\s*\(\s*uid\s*[&)]/.test(src);
         if (!viaHelper && !viaInline) return;

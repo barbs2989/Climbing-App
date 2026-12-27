@@ -27,7 +27,7 @@ From top to bottom. A section with nothing to say is left out, unless noted.
 **Choosing "Your next climb".**
 1. Home waits for your crews, and shows nothing here until they answer.
 2. Crews you only asked to join are not plans and are set aside.
-3. For each other crew it takes the agreed day if it is still ahead, else the soonest proposed day still ahead. A crew whose days have all passed is skipped.
+3. For each other crew it takes the day everyone confirmed, or else the day the organizer locked, if that day is still ahead; otherwise the soonest proposed day still ahead. A crew whose days have all passed is skipped.
 4. The soonest wins; a crew with no day comes last. It reads "Locked in" when the day is agreed and the crew has company, or the organizer locked it.
 5. With no crew left, the soonest target day ahead on an unfinished objective is used, unless you already have a crew for that climb or that crag.
 
