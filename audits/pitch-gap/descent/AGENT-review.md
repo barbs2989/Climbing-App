@@ -32,3 +32,6 @@ More to cut yourself (added after d657):
 - "None." when the way down has any 5th class move. The descent note may stay if it states the grade.
 - A two-rope sentence that rests only on the gear or Protection list, with nothing there about rappelling.
 - A line that disagrees with a rappel line already stored on the same route. Cut ours and report it.
+- On a route of 6 pitches or more, a way down that only names a side, a feature to go round, or "walk off" with no landmark or direction to follow. On long routes it has to be enough to act on.
+- A one-party improvised anchor ("we slung a boulder"), or a rope claim taken from an old descent the text says has been replaced.
+- Rappels that use the whole half-rope (35 m on a 70 m rope) or whose stated total is longer than the rappels can cover.
