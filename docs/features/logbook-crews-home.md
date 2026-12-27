@@ -645,7 +645,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 | `lib/lists.js` | `LIST_ALIASES`, `routeInList`, `listPeaks`, `peakClimbed`, `loadRosters`, `rostersState` (Challenges) |
 | `lib/rosters.js` | `PEAK_ROSTERS`, `FIFTY_CLASSICS`: the lists' peaks and climbs. Loads after the first screen; until it lands a screen says loading, never 0 |
 | `lib/CrewCard.jsx`, `lib/CrewGearList.jsx` | Crew card, gear list |
-| `lib/ics.js` | `buildIcs`, `downloadIcs` — the agreed day as a calendar file |
+| `lib/ics.js` | `buildIcs`, `downloadIcs` — the agreed day, or the one the organizer locked, as a calendar file |
 | `src/components/ListMeSwitch.tsx` | `ListMeSwitch`, the List me switch on each saved area and peak in Logbook › Saved |
 | `src/components/SavedPlaceAdd.tsx` | `SavedPlaceAdd`, the *+ Add an area* / *+ Add a peak* search and drill-down at the foot of each Saved box |
 | `lib/placeWhere.ts` | `placeWhere`, `seedTrail`: where a saved place is, ending with its state or province |
