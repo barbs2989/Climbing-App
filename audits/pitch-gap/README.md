@@ -373,3 +373,8 @@ reviewer: `descent/AGENT-review.md`; then `linecheck.mjs` and the apply.
 
 **Round 6 pitch lists: applied and re-read (b864-b887, `w003`).** 250 routes, 215 pitch tables (547 pitch entries), 1
 rappel table, 44 `rappels` lines, 30 descent notes; 345 skips; 0 refused. b888 had nothing worth writing.
+
+**Feet stored as metres, 11 routes (corrected 2026-12-26).** Lists b178-b181 (Red Rocks) copied the text's feet into
+`lengthM` on 37 pitches, so a 100 ft pitch showed as 100 m. `feet-as-metres.mjs` checks all 14,055 tables this job has
+written against their texts; 13 were suspect, two of those right. `fix-feet-as-metres.mjs` corrected the 11
+(undo in `records/undo/`). Run the scan after any new pitch lists.
