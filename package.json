@@ -181,6 +181,7 @@
     "lint": "node scripts/check-lint.mjs",
     "measure:guard-reach": "node scripts/measure-guard-reach.mjs",
     "measure:app-seams": "node scripts/measure-app-seams.mjs",
+    "docs:archive-changes": "node scripts/archive-recent-changes.mjs",
     "check:planted-bugs": "node scripts/check-planted-bugs.mjs",
     "check:injection-anchors": "node scripts/check-injection-anchors.mjs",
     "check:quiet-box-wiring": "node scripts/check-quiet-box-wiring.mjs",
