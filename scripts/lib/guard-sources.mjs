@@ -293,9 +293,40 @@ export const MOVED = {
     "lib/useGroupFeeds.js", // every group's posts and events as the screens read them: the read half of groups (2026-12-26)
     "lib/useGroupDiscover.js", // finding a group to join: the filters, Near you, the list, Recommended for you (2026-12-26)
     "lib/useCrewUpdates.js", // what a crew shares: size, meeting spot, dates, float plan, itinerary, gear (2026-12-26)
+    "lib/useGroupPageState.js", // what the open group's page remembers: drafts, the post being edited, the sort (2026-12-26)
+    "lib/useGroupPostActions.js", // editing, pinning, reacting to, saving and deleting a post in a group (2026-12-26)
+    "lib/groupFeedOrder.js", // which of a group's posts show, and in what order (2026-12-26)
+    "lib/groupRoster.js", // who is in the open group: the one list the count and the rows read (2026-12-26)
+    "lib/useGroupEventActions.js", // RSVP, invite, cancel, and a host's repeating series (2026-12-26)
+    "src/components/GroupPage.tsx",
+    "src/components/GroupEventPage.tsx",
+    "src/components/GroupEventInvite.tsx",
+    "src/components/GroupFriendPicker.tsx",
+    "src/components/GroupInviteSheet.tsx",
+    "src/components/GroupFormSheet.tsx",
+    "src/components/AppMenu.tsx",
+    "src/components/CrewInvitePrompt.tsx",
+    "src/components/ListShareSheet.tsx",
+    "src/components/SendToFriends.tsx",
+    "src/components/SendButton.tsx",
+    "src/components/MutualFriendsSheet.tsx",
+    "lib/useGroupFormActions.js", // creating, saving, handing over and deleting a group (2026-12-26)
+    "lib/groupDraft.js", // the group form's draft into the fields it is saved with, or what still has to be fixed (2026-12-26)
+    "src/components/GroupJoinAskSheet.tsx",
+    "src/components/GroupReportSheet.tsx",
+    "src/components/GroupMemberActionSheet.tsx",
+    "src/components/GroupPostCard.tsx",
+    "src/components/GroupPostMenu.tsx",
+    "src/components/GroupPostShareSheet.tsx",
+    "src/components/GroupComments.tsx",
     "lib/useGroupMembership.js", // getting into a group and out of one, and the one button that does it (2026-12-26)
     "lib/useChatSending.js", // sending a message, photo or video, to a climber or a crew (2026-12-26)
     "lib/useCrewJoinRequest.js", // asking to join a crew, and taking it back (2026-12-26)
+    "lib/routeWithEdits.js", // the open climb with approved edits laid over it (2026-12-26)
+    "lib/crewFromRow.js", // a stored crew into the crew the screens draw (2026-12-26)
+    "lib/mergeStoredCrews.js", // a fresh read laid over the crews on screen (2026-12-26)
+    "lib/useChatLoading.js", // chats read, paged, arriving live, and unread (2026-12-26)
+    "lib/useStartCrew.js", // starting a crew: the card, the row, the invites, the day (2026-12-26)
     "lib/useCrewMembers.js", // who is in a crew: invites, requests, the vote to remove, handing over, leaving (2026-12-26)
     "lib/useCrewDays.js", // how a crew settles on a day: the six handlers behind the days on a crew card (2026-12-26)
     "lib/useFriends.js", // friends and friend requests: the lists, the read that fills them, send / take back / accept / decline (2026-12-26)

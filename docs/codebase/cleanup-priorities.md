@@ -64,9 +64,9 @@ What is left is the smaller tidy-ups, and the largest job, breaking up `App`, wh
   their own caching and retry (the forecast and conditions screens mostly).
 - **Timers:** 149 "wait N milliseconds, then…" calls with 37 different waits; they work until a slow phone
   makes the wait too short.
-- **Files that import each other in a circle:** 9 of the 18 database-access files do, and 14 files import the
-  core file that imports them back. That second shape took the live site down on 2026-10-23; a guard has
-  covered the dangerous form of it since.
+- **Files that import each other in a circle:** 14 files import the core file that imports them back. That shape
+  took the live site down on 2026-10-23; a guard has covered the dangerous form of it since. (The 9 database-access
+  files that did the same were untied on 2026-12-26, and `check:db-import-cycles` keeps them so.)
 - **Seven detail columns hold more than one data shape.** `watch_out` is an object on 9,962 climbs, a list on
   2,515 and a plain string on 2,131; `gear`, `what_to_bring` and `pitch_detail` come in two or three shapes
   each. The app copes in one place (`dbRouteToCamel`), which is right. Every audit and job script that reads
@@ -119,15 +119,22 @@ a day (`lib/useCrewDays.js`: handlers only, the crews list stays in `App`) who i
 (`lib/useCrewUpdates.js`), getting into and out of a group (`lib/useGroupMembership.js`), asking
 to join a crew (`lib/useCrewJoinRequest.js`) and sending messages (`lib/useChatSending.js`).
 
-**What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
-group page and the event pop-up, still written inline in `App`'s render with the handlers for posts, events and RSVPs
-inside them (each is a component of its own, with those handlers going along); then `formCrew`; then the effects that
-fill crews, chats and groups from their reads. What is left of friends (blocking, mutual friends) is small. For those the first job is to split the
-handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
+**Then the group page, the event page, the group form, the Menu, the crew invite prompt and sending a list** became
+components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEventActions.js`,
+`lib/useGroupFormActions.js`), and starting a crew became `lib/useStartCrew.js` (same day; `ClimbMatch.jsx` 725 KB to 604 KB).
+
+**Then filling the screens from the reads:** chats (`lib/useChatLoading.js`) and crews (`lib/crewFromRow.js`,
+`lib/mergeStoredCrews.js`), same day; `ClimbMatch.jsx` is about 583 KB. Filling the groups is three short lines and stays.
+
+**Then the open climb's record** (`lib/routeWithEdits.js`, `lib/routeEditFields.js`), same day, about 565 KB. Compared with
+the old code on 20,000 made-up routes and edits.
+
+**What is next:** two large calculations still written inline in `App`: the notifications list (`_alerts`) and Home's
+next climb (`homeNextClimb`). What is left of friends (blocking, mutual friends) is small.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the group page, then the event pop-up, out of `App`'s render into components of their own (split each handler that reaches
-across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
+**Note item:** Move the two large calculations written inline in `App` (`_alerts`, then `homeNextClimb`) into pure files in `lib/`, by the
+rules in ARCHITECTURE.md, one pull request each; compare old and new on many made-up inputs before merging.
 
 ### 19. The giant single-screen files
 

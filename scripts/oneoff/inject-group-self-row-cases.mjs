@@ -9,7 +9,7 @@
 // TWO CASES MUST STAY SILENT. Spreading a different object is fine as long as the id survives, and
 // so is reordering the append — a suite that pinned either would forbid ordinary work.
 //
-// IT EDITS ClimbMatch.jsx IN PLACE. Do not commit, and do not build, while it runs.
+// IT EDITS lib/groupRoster.js IN PLACE. Do not commit, and do not build, while it runs.
 import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
@@ -18,29 +18,29 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const abs = path.join(ROOT, "ClimbMatch.jsx");
+const abs = path.join(ROOT, "lib/groupRoster.js");
 const sum = () => crypto.createHash("sha1").update(fs.readFileSync(abs)).digest("hex");
 
-const SELF = 'id===_meGid?Object.assign({},ME,{id:_meGid})';
+const SELF = 'id === meId ? Object.assign({}, me, { id: meId })';
 
 const CASES = [
   // THE REAL DEFECT: bare ME, whose id is 0 in a group keyed by uuid.
-  { name: "bare-ME-fallback", expect: "fail", find: SELF, repl: "id===_meGid?ME",
+  { name: "bare-ME-fallback", expect: "fail", find: SELF, repl: "id === meId ? me",
     says: /carries id 0|labelled "Member"|\+ Mod button on YOUR OWN row/ },
   // The id is the load-bearing part: keep the spread, break only the id.
-  { name: "id-left-as-zero", expect: "fail", find: SELF, repl: "id===_meGid?Object.assign({},ME,{id:0})",
+  { name: "id-left-as-zero", expect: "fail", find: SELF, repl: "id === meId ? Object.assign({}, me, { id: 0 })",
     says: /carries id 0|labelled "Member"/ },
   // A fallback that carries the id but loses _profile fails DIFFERENTLY — the "undefined · 0"
   // shape check:real-profile-rows exists for — so the subtitle assertion must catch it.
   { name: "profile-flag-dropped", expect: "fail",
-    find: "return (id===_meGid&&m&&!m._profile)?Object.assign({},m,{_profile:true}):m;",
+    find: "return id === meId && m && !m._profile ? Object.assign({}, m, { _profile: true }) : m;",
     repl: "return m;", says: /labelled "climberLine"/ },
   // MUST STAY SILENT: a different object is fine while the id survives.
   { name: "spread-meLive-shape", expect: "pass", find: SELF,
-    repl: "id===_meGid?Object.assign({},ME,{id:_meGid,avatar:ME.avatar||\"\"})", says: null },
+    repl: "id === meId ? Object.assign({}, me, { id: meId, avatar: me.avatar || \"\" })", says: null },
   // MUST STAY SILENT: appending you FIRST is a layout choice, not a correctness one.
   { name: "self-row-first", expect: "pass",
-    find: "?mem.concat([_meGid]):mem", repl: "?[_meGid].concat(mem):mem", says: null },
+    find: "? memberIds.concat([meId]) : memberIds", repl: "? [meId].concat(memberIds) : memberIds", says: null },
 ];
 
 let bad = 0;

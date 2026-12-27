@@ -30,7 +30,7 @@ function runGuard() {
 const CASES = [
   {
     name: "uncap",
-    file: "ClimbMatch.jsx",
+    file: "src/components/GroupPage.tsx", // the open group, out of App since 2026-12-26
     why: "a full-screen view loses its cap — the real historical state of all 21",
     edit: (s) => s.replace(',maxWidth:520,margin:"0 auto",boxSizing:"border-box"', ""),
     expect: "fail",
@@ -80,7 +80,7 @@ const CASES = [
   },
   {
     name: "brokenscan-firstdraft",
-    file: "ClimbMatch.jsx",
+    file: "src/components/GroupPage.tsx", // its one hand-written view, enough to go under the floor
     why: "the FIRST version of the case above renamed C.bg in one file and MISSED: it removed only " +
          "6 of 23 views, clearing a floor of 15. Kept as a case because it pins the floor at a " +
          "level that catches a single-file loss. (It is also not a silent failure in the real app " +
@@ -91,11 +91,11 @@ const CASES = [
   },
   {
     name: "scrim",
-    file: "ClimbMatch.jsx",
+    file: "src/components/CrewInvitePrompt.tsx",
     why: "MUST STAY SILENT — a backdrop scrim is MEANT to cover the whole window, and its inner " +
          "panel carries its own maxWidth. Flagging it would tell authors to break correct code.",
-    edit: (s) => s.replace('position:"fixed",inset:0,background:C.scrim',
-                           'position:"fixed",inset:0,background:"rgba(0,0,0,0.61)"'),
+    edit: (s) => s.replace('position:"fixed",inset:0,background:C.scrimStrong,',
+                           'position:"fixed",inset:0,background:"rgba(0,0,0,0.61)",'),
     expect: "pass",
   },
   {

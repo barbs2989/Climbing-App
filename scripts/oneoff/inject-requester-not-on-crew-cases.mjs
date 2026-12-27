@@ -26,6 +26,7 @@ const FILES = {
   core: path.join(ROOT, "ClimbMatchCore.jsx"),
   app: path.join(ROOT, "ClimbMatch.jsx"),
   crews: path.join(ROOT, "src/components/CrewListView.tsx"), // the crew tab's list, lifted out of App in PR61
+  prompt: path.join(ROOT, "src/components/CrewInvitePrompt.tsx"), // "add X to your crew", out of App on 2026-12-26
   ps: path.join(ROOT, "lib/PartnerSearch.jsx"),
   CrewCard: path.join(ROOT, "lib/CrewCard.jsx"),
 };
@@ -73,9 +74,9 @@ const CASES = [
     find: 'function crewAllConfirmed(c){var inC=crewInCrew(c);',
     repl: 'function crewAllConfirmed(c){var inC=((c&&c.members)||[]);' },
 
-  { name: "invite-prompt-size", file: "app", expect: "the invite prompt's size",
-    find: 'const roster=ex?crewSize(ex):0;',
-    repl: 'const roster=ex?ex.members.length+1:0;' },
+  { name: "invite-prompt-size", file: "prompt", expect: "the invite prompt's size",
+    find: '+crewSize(crew)+"/"+most+',
+    repl: '+(crew.members.length+1)+"/"+most+' },
 
   { name: "quick-list-denominator", file: "crews", expect: "the crew-tab quick list denominator",
     find: 'const otherMem=crewInCrew(cr).filter((m: CrewListViewMember)=>m.climberId!==0);',
@@ -97,9 +98,9 @@ const CASES = [
     repl: '/* the pre-fix reader was ex.members.some(m=>m.climberId===c.id) */function crewInCrew(c){' },
 
   // SILENT: an unrelated edit beside a reader is ordinary work.
-  { name: "SILENT-unrelated-edit-beside-a-reader", file: "app", silent: true,
-    find: 'const roster=ex?crewSize(ex):0;',
-    repl: 'const roster=ex?crewSize(ex):0;/* size of your crew for this climb */' },
+  { name: "SILENT-unrelated-edit-beside-a-reader", file: "prompt", silent: true,
+    find: 'const most=crewMax(route);',
+    repl: 'const most=crewMax(route);/* the most climbers a crew for this climb takes */' },
 ];
 
 let pass = 0;

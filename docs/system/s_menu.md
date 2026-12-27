@@ -119,7 +119,7 @@ On the phone a rope up the side gains a knot for each step done.
 
 ## Where the code is
 
-- `ClimbMatch.jsx`: the Menu itself (`menuOpen`), `accountNeedsOnboarding`, `saveFirstObjective()`, `acceptPolicy()`.
+- `src/components/AppMenu.tsx`: the Menu itself; `ClimbMatch.jsx`: what opens it (`menuOpen`), `accountNeedsOnboarding`, `saveFirstObjective()`, `acceptPolicy()`.
 - `src/components/MenuSignposts.tsx`: the signposts.
 - `lib/Help.jsx`: Help & FAQ. Its tour text is `HELP_FEATS` in `ClimbMatchCore.jsx`. `lib/contact.js`: the contact address.
 - `lib/AppFeedback.jsx`: `FeedbackForm()`, `RateForm()`, and the desk's `AppFeedbackQueue()`. `src/components/AboutSheet.tsx`: About us.

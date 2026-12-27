@@ -45,6 +45,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources } from "./lib/guard-sources.mjs";
 import { readCoreSource, readAppFile } from "./lib/guard-sources.mjs";
+import { MERGED_FIELDS, PROPERTY_OF, TO_STORED } from "../lib/routeEditFields.js"; // the app's own tables, never a copy
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GUARD = "check:contrib-shapes";
@@ -103,11 +104,7 @@ function block(src, start, what, open = "{") {
   die(`unbalanced ${open}${close} reading ${what}`);
 }
 
-const SS = [...block(APP, "var SS={", "the SS allow-list").matchAll(/([a-zA-Z_]+):1/g)].map((m) => m[1]);
-const CONV = [...block(APP, "var CONV={", "the CONV converters").matchAll(/([a-zA-Z_]+):function/g)].map((m) => m[1]);
-const M = Object.fromEntries(
-  [...block(APP, "var M={", "the M rename map").matchAll(/([a-zA-Z_]+):"([a-zA-Z_]+)"/g)].map((m) => [m[1], m[2]])
-);
+const SS = MERGED_FIELDS, CONV = Object.keys(TO_STORED), M = PROPERTY_OF;
 const FIELDS = [...block(RD, "const FIELDS=[{k:", "the SuggestFix FIELDS list", "[").matchAll(/\{k:"([a-zA-Z_]+)",label:"[^"]*",type:"([a-zA-Z]+)"/g)]
   .map((m) => ({ k: m[1], type: m[2] }));
 
@@ -303,7 +300,7 @@ if (!nrChecked) die("checked 0 array-only fields on AddRoute's local path. `beta
 
 if (fails) {
   console.error(`\n${GUARD} FAILED — ${fails} field(s) submit a value their own reader throws away.`);
-  console.error("Add a CONV entry that produces the shape the reader expects, next to whatToBring/watchOut in ClimbMatch.jsx.\n");
+  console.error("Add a CONV entry that produces the shape the reader expects, in TO_STORED, lib/routeEditFields.js.\n");
   console.error("For a _nr.* failure there is no CONV to add — build the right shape inline, as the seed routes do.\n");
   process.exit(1);
 }
@@ -312,8 +309,8 @@ console.log(`${GUARD}: ok — all ${rows.length} array-only readers are fed a co
 // Injection-tested, 5 cases (+3 for the requiredSkills section, 2026-11-26: drop "list" from
 // PARTNER_KEYS, drop the list branch from SuggestFix, destructure requiredSkills raw -- each FAILS):
 //   1. delete the `beta` CONV entry          -> FAILS naming beta (the shipped defect)
-//   2. rename `var CONV={`                   -> ANCHOR LOST, never a pass
-//   3. rename `var SS={`                     -> ANCHOR LOST
+//   2. empty TO_STORED                       -> "parsed 0 converters"
+//   3. empty MERGED_FIELDS                   -> "parsed 0 keys"
 //   4. neuter both reader patterns           -> FAILS "found 0 array-only readers"
 //   5. change beta's FIELDS type to a builder -> FAILS on MUST_COVER.
 //

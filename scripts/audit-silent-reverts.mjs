@@ -120,6 +120,11 @@ const GATE = [];
    escape above fires by itself, with no bookkeeping at all. */
 const REVIEWED_SEEN = new Set();
 const REVIEWED = new Map([
+  ["3bf28639c104747a5e2de5b3357e92d8e22b7428",
+    "#4998 moved the group page out of App (2026-12-26). Its message does not name the two outage flags that " +
+    "went with it, grpProfilesUnavailable and feedUnavailable. Deliberate, nothing lost: both are worked out in " +
+    "src/components/GroupPage.tsx from the same reads and handed to GroupMembersTab and GroupDiscussionTab as " +
+    "props of the same names. Verified 2026-12-26."],
   ["d4f0938d9fadaf4a6e1a707dd79fd1641c57a807",
     "#4632 renamed the Lidar map overlay to Relief (owner note, 2026-12-23: the ground is lidar only where it " +
     "was flown). Its message says so but does not name the three exports it replaced, lidarLayer, " +

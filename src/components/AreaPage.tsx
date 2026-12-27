@@ -388,11 +388,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // It opens on the chip's own discipline when the finder can filter that discipline on that scale; else on every discipline the scale grades.
   const onGrade = (sys: string, b: number, disc?: string) => { const fl = gradeFinderFilters(sys, b, stats.data, disc && discOptions.includes(disc) && (DISC_GRADE_SCALES[disc] || []).includes(sys) ? disc : undefined); if (fl) onFinder(fl); else onFinder(); };
 
-  // THE PAGE, top to bottom (owner, 2026-11-11, area page redesign): the header; then the grade spread (Climbs here
-  // by type behind a dropdown), the description, the Route finder · objectives · Map row, the sub-areas (phone), the
-  // classic climbs, the photo strip, Getting there -- and under them everything else in its old order. A CRAG OR WALL
-  // reads climb first instead (owner, 2026-11-18): Route finder row, the climbs, description, grade spread, classics. On the website the sub-areas are a column to the left of all of it, as Mountain Project
-  // lays out its area pages, so you never scroll past the page to reach the areas below.
+  // THE PAGE, top to bottom: the header; the Route finder · Objectives · Map row (owner, 2026-12-26: first, on every
+  // area page); then the grade spread (Climbs here by type behind a dropdown), the search (phone), the description and
+  // facts, the classic and suggested climbs right above the sub-areas, the photo strip, Getting there -- and under them
+  // everything else. A CRAG OR WALL reads climb first instead (owner, 2026-11-18). On the wide website the sub-areas are
+  // a column to the left of all of it, as Mountain Project lays out its area pages.
   const showAbout = formation || !!(area.blurb && String(area.blurb).trim());
   const childRows = !loading && children && children.length > 0 ? children : null;
   const mapPin = area.lat != null && area.lng != null && isFinite(Number(area.lat)) && isFinite(Number(area.lng)) ? { lat: Number(area.lat), lng: Number(area.lng), zoom: MAP_ZOOM[area.area_type] || 10, name: area.name, pin: area.area_type === "crag" || area.area_type === "wall" } : null;
@@ -631,6 +631,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
           so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
       <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
+      {/* THE ROUTE FINDER · OBJECTIVES · MAP ROW IS THE FIRST THING UNDER THE HEADER, on every area page (owner note,
+          2026-12-26: "way higher on area pages so they don't have to scroll to find it"). Above a crag it sat under the
+          grade spread, the search, the description and the facts. Only a warning in force is read before it. */}
+      {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
       {/* Every report from this area, one tap from the top; red when climbers reported hazards lately. It opens the whole
           list in Latest from this area (owner, 2026-12-24). */}
       {latestEl ? <AreaReportsLine area={area} onJump={jumpToLatest} C={C} /> : null}
@@ -641,13 +645,12 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           with spacing"): the grade spread, the search, the description, the Route finder row, the
           classics, the sub-areas, the photos and Getting there were one bordered sheet split by hairlines. Each is drawn by
           section(), which clips the 1px top rule a section draws to divide itself inside a shared sheet. */}
-      {/* A CRAG, PEAK OR WALL reads climb first (owner, 2026-11-18: "the list of actual climbs is too far down"): the
-          Route finder · Objectives · Map row (no Map on a peak), the climbs (or its search, the classics, Suggested climbs
+      {/* A CRAG, PEAK OR WALL reads climb first (owner, 2026-11-18: "the list of actual climbs is too far down"):
+          the climbs (or its search, the classics, Suggested climbs
           and its walls), the description, Climbs here by
           type, the classics. The chart is
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
         {summitEl ? section(summitEl) : null}
         {childRows ? <>
           {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
@@ -661,15 +664,14 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {/* Not while the page is still finding out whether it has walls: they would load here, then jump above that list. */}
         {childRows || loading ? null : picksEl}
       </> : <>
+        {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
+            2026-11-14). The phone draws it under the grade spread. */}
+        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {summitEl ? section(summitEl) : null}
         {chartable ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
         {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
-        {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
-            2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
-        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {picksEl}
         {!leftEl && childRows ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
         {/* The list's own loading and failed lines, where the list goes: they sat at the foot of the page (audit, 2026-12-25). */}

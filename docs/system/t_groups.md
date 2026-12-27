@@ -27,7 +27,7 @@ One row is one group.
 
 ### `group_members`
 
-One row per group and climber: `role` (`member`, `moderator`, `owner`), `status` (`pending`, `invited`, `active`), `joined_at`, `invited_by`, `rules_agreed_at`, `id`.
+One row per group and climber: `role` (`member`, `moderator`, `owner`), `status` (`pending`, `invited`, `active`), `joined_at`, `invited_by`, `rules_agreed_at`, `id`. Once the row exists, its group, its climber and who invited them never change (`group_members_lock_identity()`, 0699); accepting, approving and changing a role change only the rest.
 
 ### `group_member_prefs`
 

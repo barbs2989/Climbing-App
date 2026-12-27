@@ -839,7 +839,7 @@ CREATE TABLE public.crew_email_invites (
 ALTER TABLE public.crew_email_invites ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "crew or invitee can read email invites" ON public.crew_email_invites AS PERMISSIVE FOR SELECT TO public USING (((invited_by = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
    FROM crew_members m
-  WHERE ((m.crew_id = crew_email_invites.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))) OR (lower(email) = lower(COALESCE((( SELECT auth.jwt() AS jwt) ->> 'email'::text), ''::text)))));
+  WHERE ((m.crew_id = crew_email_invites.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'confirmed'::text)))) OR (lower(email) = lower(COALESCE((( SELECT auth.jwt() AS jwt) ->> 'email'::text), ''::text)))));
 CREATE POLICY "inviter or organizer can withdraw" ON public.crew_email_invites AS PERMISSIVE FOR DELETE TO public USING (((invited_by = ( SELECT auth.uid() AS uid)) OR (( SELECT auth.uid() AS uid) = ( SELECT crews.created_by
    FROM crews
   WHERE (crews.id = crew_email_invites.crew_id)))));

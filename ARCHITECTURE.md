@@ -66,7 +66,10 @@ back the values and handlers the screens use. No screen changes.
 | `lib/useCrewMembers.js` (2026-12-26) | who is in a crew: invites, requests to join, the vote to remove, handing over, leaving, disbanding. Handlers only, no state | `uid`, `crews`, `setCrews`, `connections`, `dbJoinReqs`, `myCrewsQ`, `crewMeOrganizer`, `dropCrewNotifState`, `sendCrewMsg`, `showToast`, `save` | `crewAddMember`, `crewInviteMany`, `crewWithdrawInvite`, `acceptJoin`, `declineJoin`, `crewMakeOrganizer`, `crewRemoveMember`, `disbandCrew`, `leaveCrew`, `isRealUser` |
 | `lib/useCrewUpdates.js` (2026-12-26) | what a crew shares (size, meeting spot, dates, float plan, note, itinerary, gear), through one writer; the per-crew queue gear writes go through | `uid`, `crews`, `setCrews`, `myCrewsQ`, `gearInFlight`, `setCrewGearSync`, `sendCrewMsg`, `showToast`, `save` | `updateCrew`, `shareItinToCrew` |
 | `lib/useGroupMembership.js` (2026-12-26) | getting into a group and out of one, and the words on the one button that does it. Handlers only, no state | `uid`, `joinedGroups`, `pendingGroups`, their setters, `setGroupMembers`, `setGroupMods`, `groupVis`, `groupReqsAll`, `setJoinAsk`, `myGroupsQ`, `myGroupInvitesQ`, `showToast`, `save` | `groupJoinTap`, `groupJoinBtnLabel`, `sendGroupJoinRequest`, `withdrawGroupReq`, `joinGroupAgreeing`, `answerGroupInvite`, `acceptInviteAgreeing`, `declineGroupInvite` |
+| `lib/useGroupPageState.js` (2026-12-26) | what the open group's page remembers while another screen covers it: the post being written per group, the one being edited, open comments, the sort, closed notes | `uid` | one object, handed whole to `GroupPage` as `pageState` |
 | `lib/useCrewJoinRequest.js` (2026-12-26) | asking to join a crew, and taking it back | `uid`, `requestedCrewIds`, `setCrewJoinReqs`, `setCrews`, `setLoginOpen`, `maybeAskPush`, `showToast`, `save` | `reqJoin`, `withdrawJoin` |
+| `lib/useStartCrew.js` (2026-12-26) | starting a crew for a climb or a day at an area: the card, the stored crew, the invites, your *I can make it* | `uid`, `routeById`, `setCrews`, `isRealUser`, `maybeAskPush`, `showCrew`, `showToast`, `save` | `formCrew` |
+| `lib/useChatLoading.js` (2026-12-26) | the chats you have, the page of the one you open, earlier pages, new messages as they arrive, unread counts | `uid`, `crews`, the open chat (`chatWith`, `chatCrew`, `openCrewDbId`), `msgs`, `crewMsgs` and their setters, the unread setters, `clearedBefore`, `showToast` | `crewMsgMore`, `dmMore`, `msgPaging`, `loadMoreCrewMsgs`, `loadMoreDMs`, `dmThreadsLoaded`, `dmThreadsUnavailable`, `crewUnreadUnavailable` |
 | `lib/useChatSending.js` (2026-12-26) | sending a message, photo or video, to a climber or a crew | `uid`, `crews`, `setMsgs`, `setCrewMsgs`, `maybeAskPush`, `save` | `sendMsg`, `sendCrewMsg` |
 | `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
@@ -88,9 +91,29 @@ returns no handlers and is handed the local state it lays the rows over. (3) *Ta
 state.* 67 things read or write `crews`, so the list stays in `App`, but the six handlers behind the days on a crew card
 share one subject and one shape: they are `lib/useCrewDays.js`, handed `crews` and `setCrews`. `lib/useCrewMembers.js`
 is the second, `lib/useCrewUpdates.js` (shared fields and gear) the third, and `lib/useGroupMembership.js` does the same
-for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the set. Left in `App`: starting a crew
-(`formCrew`), filling the crews, chats and groups from their reads, and a group's posts and events, whose handlers are
-written inside the group's and the event's pop-ups: those move with the pop-up, as a component.
+for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the set. Starting a crew is
+`lib/useStartCrew.js`: which screens close around the new card stays in `App`, as its `showCrew`. Filling the
+screens from the reads (same day): chats are `lib/useChatLoading.js`, whole; crews are two pure files, `lib/crewFromRow.js`
+(a stored row into a crew) and `lib/mergeStoredCrews.js` (a fresh read over the crews on screen), called from one short
+effect in `App`. The open climb with climbers' approved edits laid over it is `lib/routeWithEdits.js`, pure; which fields an
+edit may change, and what each becomes, is `lib/routeEditFields.js`, three tables the guards import rather than parse. Filling the groups stays in `App`: it is three
+short lines, one per list it sets.
+
+**The group page and the event page are components (2026-12-26)**, not hooks: `src/components/GroupPage.tsx` and
+`src/components/GroupEventPage.tsx`, with the sheets they open. Their handlers went along, as `lib/useGroupPostActions.js`
+and `lib/useGroupEventActions.js`, which the page calls, not `App`. Four things that move decided:
+
+- **What must survive the page being covered is a hook in `App`** (`lib/useGroupPageState.js`): a group closes when a chat or a
+  profile opens over it, and a half-written post has to be there on the way back. What may be forgotten (the search box
+  of a share sheet, the answers typed into a join request) is `useState` inside the sheet.
+- **The flag that opens a sheet stays in `App`** (`postMenuFor`, `sharePostFor`, `joinAsk`): Back closes it from there, and
+  `scripts/lib/overlay-scaffold.mjs` finds every pop-up by its `useState` in `ClimbMatch.jsx`.
+- **`App` looks the record up, the component draws it.** `{openEvent&&(()=>{…return ev?<GroupEventPage ev={ev} …/>:null;})()}`: no
+  component returns null because an id matched nothing.
+- **Handlers used together travel together**: the eight comment handlers are one prop, `thread` (`groupThread` in `App`).
+
+The Create a group form (`GroupFormSheet.tsx`), the Menu (`AppMenu.tsx`), the prompt after saving a climb
+(`CrewInvitePrompt.tsx`) and sending a list to friends (`ListShareSheet.tsx`) left the same day by the same four rules.
 
 **Prove a move by comparing the parsed code**, not by eye: `npm run check:same-code -- <old ClimbMatch.jsx> <new file>
 <name,name>` prints *same* for each function whose code is identical once formatting and comments are ignored, and
