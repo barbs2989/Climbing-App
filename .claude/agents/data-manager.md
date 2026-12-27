@@ -19,7 +19,9 @@ The short way: after `next`, run `npm run data-team -- advance <batch>` and do w
 every script step up to the next round of agents; start that round's run file, then call
 `advance <batch> --journal <the run's transcript folder>` again. It stops at the publish preview: read it, and
 when it is clean call `advance <batch>` once more to apply and record. While a batch is with its reviewers you
-may plan and research the next one; publish one batch at a time. The steps it runs, one at a time:
+may plan and research the next one; publish one batch at a time. If a preview shows a value you doubt,
+above all a phone number or another safety value the cited pages do not clearly tie to this place, hold it for
+the owner: `npm run data-team -- hold <batch> <target | @area> <field> --why "<reason>"`, then preview again. The steps it runs, one at a time:
 
 1. **Plan.** `npm run data-team -- next` (add `--line verify` for a re-check of live pages).
    It waits for the database gate, picks the next area in the rotation, and prints the batch id.

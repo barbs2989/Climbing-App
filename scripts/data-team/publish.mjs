@@ -61,8 +61,13 @@ export function buildPublish(b, { now = new Date() } = {}) {
   const enrichOf = (bag, t) => (bag[t.id] = bag[t.id] || { area: t.area_id, review: { sources: [], source_texts: {}, confidence: "data team " + b.id } });
   const cite = (e, facts) => { for (const ev of facts.flatMap((x) => x.evidence || [])) if (ev.found && !e.review.sources.includes(ev.url)) { e.review.sources.push(ev.url); if (fs.existsSync(pageFile(ev.url))) e.review.source_texts[ev.url] = pageFile(ev.url); } };
   for (const t of b.targets || []) for (const key of t.wanted) {
-    const f = fieldOf(t.kind, key), mine = usable.filter((x) => x.target === t.id && String(x.field).split(".")[0] === key);
+    // THE MANAGER'S HOLD (cli `hold`): a fact, or one part of an object, kept out of the write and listed for the owner.
+    const holds = (b.holds || []).filter((h) => h.target === t.id && String(h.field).split(".")[0] === key);
+    const f = fieldOf(t.kind, key), mine = usable.filter((x) => x.target === t.id && String(x.field).split(".")[0] === key && !holds.some((h) => h.field === key || h.field === x.field));
     const park = (why) => { out.parked.push({ target: t.id, field: key, why }); out.counts.needs_you++; };
+    for (const h of holds) out.parked.push({ target: t.id, field: h.field, why: "held back: " + h.why });
+    if (holds.length) out.counts.needs_you++;
+    if (holds.length && !mine.length) continue;
     const disputed = (b.facts || []).find((x) => x.target === t.id && String(x.field).split(".")[0] === key && x.level === "disputed");
     if (disputed) { park(disputed.why || "publishers disagree"); continue; }
     if (b.line === "verify") {

@@ -69,6 +69,15 @@ reads the round in, checks the evidence, writes the next run file, runs the publ
 more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
 failed step stops it. The table's commands still work one at a time.
 
+**Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
+keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
+when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
+from the next county). Run the preview again afterwards.
+
+**A thin batch takes more climbs.** When the climbs picked have little left to find (under about eight open
+fields a climb, as on a return visit to a crag), a crag gives up to twice as many climbs and the batch up to
+twice as many, and one researcher takes up to twenty of them: three researchers were once spent on 64 fields.
+
 **Two batches may overlap.** While one batch is with the reviewers, the next may be planned and researched: a
 plan never hands out a climb that a batch not yet recorded is working (`record` marks the batch; a batch older
 than three days no longer holds its climbs). Publish one batch at a time.

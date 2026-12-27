@@ -62,6 +62,20 @@ const lessonBlock = (b, role) => { const l = (b.hints && b.hints.lessons && b.hi
 const title = (s) => String(s || "").split("_").map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(" ");
 const place = (t, region) => [t.area_name, region || t.region, title(t.state)].filter(Boolean).join(", ");
 
+// One researcher's climbs at a crag: CHUNK of them, or up to twice that when they have little left to ask
+// (under THIN_ASKS in all), so a return visit to a crag is one researcher's work, not two.
+const THIN_ASKS = 80;
+function loads(list, asks) {
+  const out = [];
+  let cur = [], n = 0;
+  for (const t of list) {
+    if (cur.length >= CHUNK * 2 || (cur.length >= CHUNK && n >= THIN_ASKS)) { out.push(cur); cur = []; n = 0; }
+    cur.push(t); n += asks(t);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
 function researchBriefs(b) {
   const role = b.line === "verify" ? "data-auditor-facts" : "data-researcher", briefs = [];
   const routes = b.targets.filter((t) => t.kind === "route"), areas = b.targets.filter((t) => t.kind === "area");
@@ -70,26 +84,39 @@ function researchBriefs(b) {
   const byArea = new Map();
   for (const t of routes) { if (!byArea.has(t.area_id)) byArea.set(t.area_id, []); byArea.get(t.area_id).push(t); }
   const regionOf = (areaId) => (areas.find((a) => a.id === areaId) || {}).area_name || null; // a crag's name alone ("Creek Side") finds nothing
-  for (const [areaId, list] of byArea) {
-    const area = areas.find((a) => a.id === areaId);
-    chunks(list.filter((t) => split(t).own.length), CHUNK).forEach((part, i) => {
-      const focus = part.some((t) => MOUNTAIN.includes(t.discipline)) ? "mountain" : "crag", withArea = i === 0 && area && split(area).own.length ? area : null;
+  // ONE RESEARCHER TAKES SEVERAL SMALL PLACES. On a mountain batch each climb sits on its own peak, and a brief
+  // per peak gave 20 climbs 19 researchers (dt-2026-12-27-fill-007). A place with under SMALL climbs in the batch
+  // shares a researcher with its neighbours, up to BUNDLE climbs; a crag with a full load keeps its own.
+  const SMALL = 4, BUNDLE = 6, units = [];
+  for (const [areaId, list] of byArea) loads(list.filter((t) => split(t).own.length), (t) => split(t).own.length).forEach((part, i) => units.push({ areaId, part, i }));
+  const bundles = [];
+  let open = null;
+  for (const u of units) {
+    if (u.part.length >= SMALL) { bundles.push([u]); continue; }
+    if (!open || open.reduce((n, x) => n + x.part.length, 0) + u.part.length > BUNDLE) bundles.push(open = []);
+    open.push(u);
+  }
+  for (const bundle of bundles) {
+    {
+      const part = bundle.flatMap((u) => u.part), many = bundle.length > 1, areaId = bundle[0].areaId, i = bundle[0].i;
+      const withAreas = bundle.filter((u) => u.i === 0).map((u) => areas.find((a) => a.id === u.areaId)).filter((a) => a && split(a).own.length);
+      const focus = part.some((t) => MOUNTAIN.includes(t.discipline)) ? "mountain" : "crag";
       const keys = part.flatMap((t) => split(t).own);
       const main = (t) => split(t).own.filter((k) => !fieldOf("route", k).rare), rare = [...new Set(keys.filter((k) => fieldOf("route", k).rare))];
       const common = main(part[0]).filter((k) => part.every((t) => main(t).includes(k)));
-      briefs.push({ key: `${areaId}#${i + 1}`, role, focus, prompt: [
+      briefs.push({ key: `${areaId}#${i + 1}${many ? "+" + (bundle.length - 1) : ""}`, role, focus, prompt: [
         `Batch ${b.id}. ${b.line === "verify" ? "Re-check of live pages: you are NOT told what the app holds. Report what the publishers say." : "Research for blank fields."} Focus: ${focus}.`,
         `Return "tag": "${tagOf(b, "research")}".`,
-        `\nPlace: ${place(part[0], regionOf(areaId))}`,
+        many ? `\nPlaces (each climb below names its own): ${bundle.map((u) => place(u.part[0], regionOf(u.areaId))).join("; ")}` : `\nPlace: ${place(part[0], regionOf(areaId))}`,
         `\nEvery climb below wants: ${common.join(", ") || "(see each climb)"}`,
-        `\nClimbs (id | name | discipline | grade | also wants):\n${part.map((t) => `  ${t.id} | ${t.name} | ${t.discipline} | ${t.grade || "?"}${t.pitches ? " | " + t.pitches + "p" : ""} | ${main(t).filter((k) => !common.includes(k)).join(", ") || "-"}`).join("\n")}`,
+        `\nClimbs (id | name | ${many ? "place | " : ""}discipline | grade | also wants):\n${part.map((t) => `  ${t.id} | ${t.name} | ${many ? (t.area_name || "?") + " | " : ""}${t.discipline} | ${t.grade || "?"}${t.pitches ? " | " + t.pitches + "p" : ""} | ${main(t).filter((k) => !common.includes(k)).join(", ") || "-"}`).join("\n")}`,
         rare.length ? `\nTake these too, for any climb above, ONLY when a page you already have open states them. Never search for them and never list them as dry: ${rare.join(", ")}` : "",
-        withArea ? `\nThe area itself (facts stored once and shown on every climb there):\n  ${withArea.id} | ${withArea.name} | ${split(withArea).own.join(", ")}\n\nWhat each AREA field holds:\n${holds("area", split(withArea).own)}` : "",
+        withAreas.length ? `\nThe area${withAreas.length > 1 ? "s themselves" : " itself"} (facts stored once and shown on every climb there):\n${withAreas.map((a) => `  ${a.id} | ${a.name} | ${split(a).own.join(", ")}`).join("\n")}\n\nWhat each AREA field holds:\n${holds("area", withAreas.flatMap((a) => split(a).own))}` : "",
         `\nWhat each climb field holds:\n${holds("route", keys)}`,
-        hint([...keys, ...(withArea ? split(withArea).own : [])]),
+        hint([...keys, ...withAreas.flatMap((a) => split(a).own)]),
         lessonBlock(b, "researcher"),
       ].filter(Boolean).join("\n") });
-    });
+    }
   }
   // Official facts (land manager, permit, road, emergency) hold for a whole crag or peak: asked once per area.
   const groups = [];
@@ -353,6 +380,17 @@ async function main() {
 
   const b = loadBatch(argv[1] || "");
   if (cmd === "advance") return advance(b, opt("--journal"));
+  // hold <batch> <target id | @area id> <field or object.part> --why "<reason>": keep a doubted fact out of the write.
+  if (cmd === "hold") {
+    const who = argv[2] || "", field = argv[3] || "", why = opt("--why");
+    if (!who || !field || !why || why.length < 12) throw new Error('hold <batch> <target | @area> <field> --why "<the reason, in a sentence>"');
+    const ids = who.startsWith("@") ? b.targets.filter((t) => t.kind === "route" && t.area_id === who.slice(1)).map((t) => t.id) : [who];
+    if (!ids.length || ids.some((id) => !targetOf(b, id))) throw new Error("hold: no such target in this batch");
+    b.holds = (b.holds || []).filter((h) => !(ids.includes(h.target) && h.field === field)).concat(ids.map((target) => ({ target, field, why })));
+    if (b.published) delete b.published; // a preview made before the hold no longer describes the batch
+    saveBatch(b);
+    return out(`held ${field} on ${ids.length} target(s); run the publish preview again`);
+  }
   if (cmd === "brief") {
     const r = brief(b, argv[2]);
     if (!r) {

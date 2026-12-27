@@ -8,6 +8,7 @@ A lesson adds know-how; it never loosens a check (scripts/data-team/learn.mjs).
 
 - Quote the words that show the figure or the names themselves; a quote that does not show the value is held back. (2026-12-26; dt-2026-12-26-fill-001: 10 values held back at the last look)
 - For beta and overview, return the moves as separate short notes in your own shorthand (feature, direction, difficulty), never as a sentence shaped like the page's. (2026-12-26; dt-2026-12-26-fill-009: 11 beta texts left blank for tracking the source clause for clause)
+- Quote one unbroken run of the page's words. Never join two lines or two table cells into one quote: the script looks for the quote as written and drops the fact when it is stitched. (2026-12-27; dt-2026-12-27-verify-004: 13 of 20 quotes not found, each a Type line joined to an FA line)
 
 ## reviewer
 
@@ -21,3 +22,4 @@ A lesson adds know-how; it never loosens a check (scripts/data-team/learn.mjs).
 
 ## manager
 
+- When most reviewer questions ask whether a site is the land manager's own, add that operator or county to sources.json as official and run take research and evidence again before the review round. (2026-12-27; dt-2026-12-27-fill-006: 160 of 261 reviewer questions were that one question; after adding two publishers, 144 remained)

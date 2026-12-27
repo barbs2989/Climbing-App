@@ -153,23 +153,30 @@ export async function planBatch({ line = "fill", areas, routes: want = 20, state
   for (const r of ranked) { if (!byArea.has(r.area_id)) byArea.set(r.area_id, []); byArea.get(r.area_id).push(r); }
   const areaOrder = [...byArea].map(([id, list]) => [id, list.slice(0, PER_AREA).reduce((s, r) => s + weightOf.get(r.id), 0)]).sort((x, y) => y[1] - x[1]).map(([id]) => id);
   const targets = [], count = { looked: 0, low: 0 };
+  // A THIN BATCH WASTES A TEAM (dt-2026-12-27-fill-005: three researchers, 224k tokens, for 64 open fields on a
+  // return visit). When the climbs taken have little left to find, a crag gives up to twice as many climbs and
+  // the batch up to twice as many, until there is about THIN fields a climb to research.
+  const THIN = 8;
+  let fields = 0;
+  const batchFull = () => (targets.length >= want && fields >= want * THIN) || targets.length >= want * 2;
   for (const areaId of areaOrder) {
-    if (targets.length >= want) break;
+    if (batchFull()) break;
     const inArea = byArea.get(areaId);
-    let taken = 0;
-    for (let at = 0; at < inArea.length && taken < PER_AREA && targets.length < want; at += WINDOW) {
+    let taken = 0, areaFields = 0;
+    const areaFull = () => (taken >= PER_AREA && areaFields >= PER_AREA * THIN) || taken >= PER_AREA * 2;
+    for (let at = 0; at < inArea.length && !areaFull() && !batchFull(); at += WINDOW) {
       const ids = inArea.slice(at, at + WINDOW).map((r) => r.id);
       const wide = new Map((await selectAllIn("routes", WIDE, "id", ids, { key, pageSize: 200 })).map((r) => [r.id, r]));
       const locked = await ledgerLocks(ids, now);
       for (const id of ids) {
-        if (taken >= PER_AREA || targets.length >= want) break;
+        if (areaFull() || batchFull()) break;
         const row = wide.get(id);
         if (!row) continue;
         const o = openFields("route", row, row.discipline, line, { locked, log, low, now });
         count.looked += o.skipped.length; count.low += o.low.length;
         if (!o.wanted.length) continue;
         const a = tree.get(row.area_id) || {};
-        taken++;
+        taken++; areaFields += o.wanted.length; fields += o.wanted.length;
         targets.push({ kind: "route", id: row.id, name: row.name, area_id: row.area_id, area_name: a.name || null, region: (tree.get(a.parent_id) || {}).name || null, state: stateName, discipline: row.discipline, grade: row.grade || null, pitches: row.pitches || null, wanted: o.wanted,
           // fill: the blank exactly as stored, so the write can prove nobody filled it in the meantime.
           // verify: the stored value, kept for the SCRIPT to compare. It is never shown to the researcher.
