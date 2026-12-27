@@ -120,7 +120,7 @@ extraction.** No guard reads this file; keeping it true is on the author.
 ## State out of `App` (hooks, since 2026-12-26)
 
 A different move from the component extraction above, with its own rules: `ARCHITECTURE.md`, "State that has left
-`App` for a hook of its own". Done: `lib/useOfflineStates.js` (the states kept offline). Pick the next with
+`App` for a hook of its own". Done: `lib/useOfflineStates.js` (the states kept offline), `lib/useRouteRatings.js` (the open climb's stars, difficulty breakdown and hazard votes). Pick the next with
 `npm run measure:app-seams`; the order is in `docs/codebase/cleanup-priorities.md`, item 18.
 
 ## Next

@@ -30,7 +30,7 @@ group it belongs to, as a `useState` in `App`, per CLAUDE.md's "add a `useState`
 
 - **Navigation** — `tab`, `selRoute`, `routeFrom`, `routeStack`, `routeSubTab`, `pendingSubTab`, `routeView`, `selArea`, `dbAreaCtx`, `dbAreaJump`, `stateJumpReq`, `crewView`, `logbookTab`, `partnersMode`, `msgBack`, `chatFromInbox`
 - **Route browsing** — `filters`, `search`, `discSel`, `cragSort`, `cragFilter`, `areaTreeOpen`, `bookmarks`, `rankDisc`, `rankBoard`
-- **Route-page local copies of contributions** — `localComments`, `hzVotes`, `diffRatings`, `myStars`, `routeRev`, `contribs`, `routeEdits`, `startLocEdits`, `waypointEdits`, `topoAnnotations`, `sunReports`, `condReports`, `cmLikes`, `cmReacts`
+- **Route-page local copies of contributions** — `localComments`, `routeRev`, `contribs`, `routeEdits`, `startLocEdits`, `waypointEdits`, `topoAnnotations`, `sunReports`, `condReports`, `cmLikes`, `cmReacts`
 - **The climber** — `profile`, `editDraft`, `myAvail`, `mySpeedFtHr`, `verified`, `profileLoaded`, `profileReadFailed`, `profilePhotos`, `profilePhotoAlts`, `onboarded`, `authed`
 - **The climber's climbs** — `logs`, `myItineraries`, `userLists`, `objDates`, `catches`, `givenVouches`, `kudosGiven`, `relLedger`
 - **Social** — `connections`, `blocked`, `friendReqIn`, `friendReqOut`, `notifs`, `notifSeen`, `dismissedNotifs`
@@ -55,12 +55,13 @@ back the values and handlers the screens use. No screen changes.
 | Hook | Owns | Handed | Returns |
 |---|---|---|---|
 | `lib/useOfflineStates.js` (2026-12-26) | the states on this device and the states pinned to the account, the one queue every write to the offline store goes through, the once-a-session refresh, the download of a state pinned on another device, the one-time seed | `uid`, `dbStateByName`, `regionWords`, `showToast`, `save` | `downloadedStates`, `pinnedStates`, `pinsFor`, `myPins`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes`, `downloadState`, `updateState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
+| `lib/useRouteRatings.js` (2026-12-26) | for the climb that is open: your stars, the difficulty breakdown and the hazard votes; each one's read, its local copy and its handler | `uid`, `selRoute`, `showToast`, `save`, `setLoginOpen` | `myStars`, `diffRatings`, `hzVotes`, `diffMe`, `diffQ`, `rateRoute`, `rateDifficulty`, `voteHazard` |
 
 **Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed <state names, comma-separated>
 --shared showToast,save,uid` prints the cluster around those names: what it would be handed, what the rest of `App`
 reads from it, and its *border*, the handlers that read the cluster **and** other state. A border of a handful is a
-clean slice. Measured 2026-12-26: ratings and hazard votes (6), push permission (6), the policy prompt (6), comments
-(9) and itineraries (3) are clean; friends (43), groups (37) and crews (69) are not, because their handlers each
+clean slice. Measured 2026-12-26: push permission (6), the policy prompt (6), comments
+(9) and itineraries (3) are clean (ratings and hazard votes were, and moved the same day); friends (43), groups (37) and crews (69) are not, because their handlers each
 reach into three or four other domains. Those need their borders cut down first (a handler that touches crews, chat
 and notifications is three handlers), which is a decision per handler, not a mechanical move.
 
