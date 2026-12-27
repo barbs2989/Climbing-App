@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readAppFile } from "./lib/guard-sources.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -63,14 +64,16 @@ console.log("\n2. the order");
 }
 
 console.log("\n3. App goes through them");
-const app = read("ClimbMatch.jsx"), refresh = read("lib/alertRefresh.js"), db = fs.readdirSync(path.join(ROOT, "lib")).filter((f) => /^db-.*\.js$/.test(f)).map((f) => read("lib/" + f)).join("\n");
+// with the hooks that left App stitched back in: friends and group events are read in lib/useFriends.js and
+// lib/useGroupFeeds.js since 2026-12-26
+const app = readAppFile(path.join(ROOT, "ClimbMatch.jsx")), refresh = read("lib/alertRefresh.js"), db = fs.readdirSync(path.join(ROOT, "lib")).filter((f) => /^db-.*\.js$/.test(f)).map((f) => read("lib/" + f)).join("\n");
 const list = /const _alertReads=\[([^\]]+)\]/.exec(app);
 if (!list) ok(false, "App's _alertReads list could not be read");
 else {
   const reads = list[1].split(",").map((x) => x.trim());
   ok(reads.length >= 20, `${reads.length} reads behind the list`);
   for (const q of reads) {
-    const hook = new RegExp("\\b" + q + "=(use\\w+)\\(").exec(app);
+    const hook = new RegExp("\\b" + q + "\\s*=\\s*(use\\w+)\\(").exec(app);
     const key = hook && new RegExp("export function " + hook[1] + "\\([\\s\\S]*?queryKey: \\[\"([\\w-]+)\"").exec(db);
     if (!key) { ok(false, `${q}: its query key could not be found`); continue; }
     ok(refresh.includes('"' + key[1] + '"'), `${q} ("${key[1]}") is asked again while the app is open`);
