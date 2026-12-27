@@ -1,4 +1,4 @@
--- 0697: a trip report's comments follow the report.
+-- 0698: a trip report's comments follow the report.
 --
 -- comment_target_readable() is the one rule behind who reads a comment thread and who may add to it (the read and
 -- insert policies on `comments`; likes and reactions follow the comment). 0258 gave it the group post, 0621 the
