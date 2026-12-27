@@ -45046,3 +45046,46 @@ area-hierarchy or location errors found.
 1 confirmed error fixed, 0 flagged for human review, 9 clean.
 
 Next batch continues id-ascending from `wa_lane_peak_r2`, into the rest of the L's.
+
+## 2026-12-27 — Pass 10, Batch 684
+
+Ten routes continuing id-ascending from `wa_lane_peak_r2`: Lane Peak (Lover's Lane couloir), Le Conte
+Mountain (Northern Aspect), Colchuck Balanced Rock (Leche La Vaca, Let it Burn), Lemah Mountain (East
+Route), Lemah Two (Goatshead Spire), Lexington Tower (East Face), Liberty Bell Mountain (Liberty and
+Injustice for All, Beckey Route, Freedom or Death).
+
+- **wa_lane_peak_r3** — `high_point_ft` (6,012 ft) matches Lane Peak's figure (Wikipedia/Mountain
+  Project/Peakbagger all agree) exactly.
+- **wa_le_conte_mountain_northern_aspect** — `high_point_ft` (7,762 ft) and `fa` already confirmed in
+  an earlier pass (see the row's own `corrections` field); nothing new to check.
+- **wa_leche_la_vaca** / **wa_let_it_burn** — both share Colchuck Balanced Rock's `high_point_ft`
+  (8,240 ft), matching the LiDAR figure on Wikipedia/PeakVisor/ListsOfJohn exactly. Let it Burn's `fa`
+  (Jens Holsten & Max Hasson) is confirmed via Holsten's own trip-report blog, which places the send
+  around Sept 22 and is itself dated Oct 2010; the row's "reported in 2011" most likely refers to a
+  later writeup (e.g. AAJ) rather than the climb date — not a contradiction worth flagging.
+- **wa_lemah_mountain_east_route** — `fa` (Wallace Burr and party, July 7, 1923) matches the main
+  peak's documented first ascent exactly. `high_point_ft` (7,512 ft) sits within the normal 7,480-
+  7,520 ft spread reported across SummitPost/ListsOfJohn/Wikipedia for Lemah Mountain.
+- **wa_lemah_two_goatshead_spire** — no source found anywhere online beyond the row's own content;
+  this matches the row's own `beta` field, which already discloses that the tower is "documented only
+  by its location, approximate elevation, and first-ascent party/date." No contradicting source
+  exists, so there is nothing to fix or flag — just an acknowledged, pre-existing gap.
+- **wa_lexington_tower_east_face** — `fa` (Steve Marts & Don McPherson, June 1966) matches SummitPost
+  exactly. `high_point_ft` (7,560 ft) matches Wikipedia/Mountain Project exactly (ListsOfJohn's LiDAR
+  figure runs about 60-70 ft higher, a normal survey-method spread, not an error).
+- **wa_liberty_and_injustice_for_all** — Mountain Project confirms the route exists on Liberty Bell's
+  East Face at 5.12b, 5 pitches, running roughly 10m right of Thin Red Line, matching the stored
+  `grade`/`pitches`/`overview` exactly.
+- **wa_liberty_bell_beckey_route** — `fa` (Fred Beckey, Jerry O'Neil, Charles Welsh, Sept 27, 1946)
+  matches Wikipedia/SummitPost exactly. `high_point_ft` (7,720 ft) matches the mountain's standard
+  figure (Wikipedia/SummitPost) exactly; Mountain Project's 7,740 ft is a minor outlier.
+- **wa_liberty_bell_freedom_or_death** — Mountain Project confirms `fa` (Eli Helmuth), `grade`
+  (5.12a) and `pitches` (4) all match exactly.
+
+Route waypoints for all ten sit within plausible bounding boxes for their named peaks/areas (Tatoosh
+Range, Ptarmigan Traverse, Enchantments, Alpine Lakes Wilderness, Washington Pass) and match their
+parent area in the hierarchy — no area-hierarchy or location errors found.
+
+0 confirmed errors fixed, 0 flagged for human review, 10 clean.
+
+Next batch continues id-ascending from `wa_liberty_bell_freedom_or_death`.

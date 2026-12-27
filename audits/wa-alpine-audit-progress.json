@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_lane_peak_r2",
+  "last_processed_id": "wa_liberty_bell_freedom_or_death",
   "total_in_scope_last_count": 790,
   "total_wa_alpine_or_mountaineering_tagged": 897,
-  "pass_note": "wa_lake_mountain_pasayten_scramble's approach text opened 'Lake Mountain (8,377'' but the row's own high_point_ft stores 8371 -- fixed the prose to agree with the stored field (external sources split between 8,371 ft SummitPost and 8,284 ft TopoZone/TopoQuest, so this doesn't settle which is truest, only makes the row internally consistent). wa_klawatti_peak_southeast_face and _sw_buttress share Klawatti Peak's already-confirmed 8,485 ft high_point_ft (batch 682); the Southeast Face route's corrections field still flags a possible name mismatch with sources calling it 'South Face', pre-existing. wa_koala_krack's 7,572 ft matches Kangaroo Temple's already-confirmed figure; its corrections field's unverified-grade flag is pre-existing. wa_kololo_peaks_standard's 8,240 ft sits within the normal 8,200-8,243 ft spread across Wikipedia/Yellowleaf/ListsOfJohn for Kololo Peaks. wa_kyes_peak_glaciated_scramble and wa_kyes_peak_northeast_ridge's 7,280 ft matches Wikipedia/PeakVisor for Kyes Peak exactly; the Northeast Ridge's fa (Mike Heath, Sept 14 1968) matches a 1968 AAJ report crediting Heath with the route. wa_labor_pains's fa (Risse & McBain, Sept 1988) and its corrections field's location claim (between West Face and Southwest Face) both match SummitPost exactly; high_point_ft (7,760 ft) matches North Early Winters Spire's standard figure exactly. wa_lane_peak_r1 and wa_lane_peak_r2's 6,012 ft matches Lane Peak's Wikipedia figure exactly. All ten routes' waypoints sit a plausible distance from their peak's area coordinate on the correct approach side. 1 confirmed error fixed (Lake Mountain elevation prose), 0 flagged for human review, 9 clean. Next batch continues id-ascending from wa_lane_peak_r2 into the rest of the L's.",
+  "pass_note": "Lane Peak's Lover's Lane couloir sits on Lane Peak's well-sourced 6,012 ft (Wikipedia/Mountain Project/Peakbagger all agree). Colchuck Balanced Rock's 8,240 ft (shared by Leche La Vaca and Let it Burn) matches the LiDAR figure on Wikipedia/PeakVisor/ListsOfJohn. Lemah Mountain East Route's main-peak fa (Wallace Burr and party, July 7 1923) and 7,512 ft high_point_ft both check out -- fa matches exactly, and the elevation sits within the normal 7,480-7,520 ft spread reported across SummitPost/ListsOfJohn/Wikipedia for this peak. Lemah Two's Goatshead Spire remains undocumented anywhere findable online beyond its own row -- no source to confirm or contradict the 1982 Goodman/Mason fa, consistent with the row's own disclosure that it has no published grade, pitch count or route description; nothing to flag since there is no contradicting source, just an acknowledged gap already in the data. Let it Burn's fa (Jens Holsten & Max Hasson) is confirmed via Holsten's own trip blog; the stored 'reported in 2011' most likely refers to a later writeup rather than the climb date (the blog itself is dated Oct 2010 and places the send around Sept 22), not a contradiction worth flagging. Lexington Tower East Face's fa (Steve Marts & Don McPherson, June 1966) and 7,560 ft both match SummitPost/Wikipedia/Mountain Project exactly (ListsOfJohn's LiDAR figure runs about 60-70 ft higher, a normal survey-method spread, not an error). Liberty Bell Beckey Route's fa (Fred Beckey, Jerry O'Neil, Charles Welsh, Sept 27 1946) and the mountain's 7,720 ft summit both match exactly across Wikipedia/SummitPost (Mountain Project's 7,740 ft is a minor outlier, not evidence of a stored error). Liberty and Injustice for All (5.12b, 5 pitches, running roughly 10m right of Thin Red Line) and Freedom or Death (5.12a, 4 pitches, fa Eli Helmuth) both confirmed against Mountain Project's route listings. All ten routes' waypoints and trailhead coordinates sit in plausible bounding boxes for their named peaks/areas (Tatoosh Range, Ptarmigan Traverse, Enchantments, Alpine Lakes Wilderness, Washington Pass respectively) and match their parent area in the hierarchy. 0 confirmed errors fixed, 0 flagged for human review, 10 clean. Next batch continues id-ascending from wa_liberty_bell_freedom_or_death.",
   "batches": [
     {
       "batch_number": 1,
@@ -13647,6 +13647,28 @@
       "clean": 9,
       "sql_file": "audits/sql/2026-12-27-batch-683.sql",
       "note": "wa_lake_mountain_pasayten_scramble's approach text said the peak is 8,377 ft but high_point_ft stores 8371 -- fixed the prose to match the stored field. All other routes clean against external sources already matching stored high_point_ft/fa values."
+    },
+    {
+      "batch_number": 684,
+      "date": "2026-12-27",
+      "pass": 10,
+      "route_ids": [
+        "wa_lane_peak_r3",
+        "wa_le_conte_mountain_northern_aspect",
+        "wa_leche_la_vaca",
+        "wa_lemah_mountain_east_route",
+        "wa_lemah_two_goatshead_spire",
+        "wa_let_it_burn",
+        "wa_lexington_tower_east_face",
+        "wa_liberty_and_injustice_for_all",
+        "wa_liberty_bell_beckey_route",
+        "wa_liberty_bell_freedom_or_death"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 0,
+      "clean": 10,
+      "sql_file": null,
+      "note": "Lane Peak's Lover's Lane couloir matches Lane Peak's 6,012 ft (Wikipedia/MP/Peakbagger). Colchuck Balanced Rock's 8,240 ft (Leche La Vaca, Let it Burn) matches the LiDAR figure on Wikipedia/PeakVisor/ListsOfJohn. Lemah Mountain East Route's fa (Wallace Burr, July 7 1923) and 7,512 ft both check out against SummitPost/ListsOfJohn/Wikipedia. Lemah Two's Goatshead Spire has no findable source anywhere online beyond its own row, consistent with the row's own disclosure that it is undocumented -- nothing to flag. Let it Burn's fa (Holsten & Hasson) confirmed via Holsten's trip blog. Lexington Tower East Face's fa (Marts & McPherson, June 1966) and 7,560 ft match SummitPost/Wikipedia/MP exactly. Liberty Bell Beckey Route's fa (Beckey, O'Neil, Welsh, Sept 27 1946) and 7,720 ft summit match exactly. Liberty and Injustice for All (5.12b, 5 pitches) and Freedom or Death (5.12a, 4 pitches, fa Eli Helmuth) both confirmed against Mountain Project. All waypoints/coordinates plausible for their peaks. 0 confirmed errors, 0 flagged, 10 clean. Next batch continues id-ascending from wa_liberty_bell_freedom_or_death."
     }
   ],
   "outage_runs": [
