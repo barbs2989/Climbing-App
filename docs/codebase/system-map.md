@@ -170,7 +170,7 @@ not grow by 120,000 words), and draws it from plain data: nothing written in a p
 missing or empty, the page does not name something the map says the part holds, or a file path in it does not
 exist. So a new table cannot be put on a part without that part's page saying what it is. (2) The rule: a pull
 request that changes how a part works changes its page in the same pull request (CLAUDE.md, and the team's
-`rules.md`). (3) The reader, below, which reads one part's code against its page, three parts a day. The build
+`rules.md`). (3) The reader, below, which reads one part's code against its page, one part a day. The build
 cannot tell whether a sentence is TRUE; only (2) and (3) can.
 
 **What a page never says.** This repository is public and the desk's files are served publicly. A fault that would
@@ -179,12 +179,12 @@ reads), and is written on the page as an ordinary rule once it is fixed.
 
 ### The reader, and the second reader
 
-Up to three times a day (`hunter.perDay`, at least `hunter.gapHours` apart, from `hunter.hour`, when this Mac is
-not busy) the manager starts a session on `hunter.model` for ONE part of the map: it reads that part's code against
+Once a day (`hunter.perDay`, which was three for a few hours; from `hunter.hour`, when this Mac is not busy. When it
+is more than one, they are `hunter.gapHours` apart) the manager starts a session on `hunter.model` for ONE part of the map: it reads that part's code against
 its page, `docs/system/<part id>.md`, looking for faults no test and no phone has shown. It changes nothing.
 
 **Which part.** One that changed on main in the last three days goes first, the most changed one first, but never the
-same part twice within three days; its brief lists the files that changed. The day's last reading is always the part
+same part twice within three days; its brief lists the files that changed. Every third reading goes to the part
 that has gone unread the longest, so the parts nobody touches are read too (`nextReading`, `changedParts`: a file
 belongs to the part the map gives it, a migration to the parts whose tables it names).
 

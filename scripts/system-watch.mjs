@@ -196,11 +196,12 @@ export function confirmOf(inc, st) {
   return held && c.token && sha256(c.token) === held && ["yes", "no"].includes(c.verdict) ? c.verdict : "bad";
 }
 // WHICH PART IS READ NEXT. New faults come with new changes, so a part that changed since it was last read goes first,
-// the most changed one first, but not the same part again within three days. The day's LAST reading is always the
-// longest unread part instead, so that the parts nobody touches are read too. `changed`: { part id: { n, at } }.
-export function nextReading(ids, readAt, changed, nth, perDay, at) {
+// the most changed one first, but not the same part again within three days. Every THIRD reading goes to the longest
+// unread part instead, so that the parts nobody touches are read too. `before`: why the earlier readings were made,
+// oldest first. `changed`: { part id: { n, at } }.
+export function nextReading(ids, readAt, changed, before, at) {
   const last = (id) => Date.parse((readAt || {})[id]) || 0;
-  const hot = nth < Math.max(1, perDay - 1) ? ids.filter((id) => changed[id] && Date.parse(changed[id].at) > last(id) && at - last(id) > 3 * 864e5) : [];
+  const hot = before.length < 2 || before.slice(-2).includes("round") ? ids.filter((id) => changed[id] && Date.parse(changed[id].at) > last(id) && at - last(id) > 3 * 864e5) : [];
   if (hot.length) return { id: hot.sort((a, b) => changed[b].n - changed[a].n || last(a) - last(b))[0], why: "changed" };
   return ids.length ? { id: ids.slice().sort((a, b) => last(a) - last(b))[0], why: "round" } : null;
 }
@@ -266,8 +267,8 @@ if (args.includes("--selftest")) {
     must(confirmOf(N, { confirms: { n: sha256("k") } }) === "yes" && confirmOf(N, { confirms: { n: sha256("z") } }) === "bad" && confirmOf(N, {}) === "bad" && confirmOf({ ...N, evidence: {} }, {}) === null, "a finding counts as confirmed only with the token given to the second reader");
     must(unconfirmed(N) && !unconfirmed({ ...N, state: "waiting_owner" }) && !unconfirmed({ ...N, fix_url: "x" }) && !unconfirmed({ ...N, fingerprint: "test:s_home" }), "only a finding nobody has checked waits for the second reader");
     const now0 = Date.parse("2026-12-26T12:00:00Z"), ids = ["p1", "p2", "p3"], seen = { p1: "2026-12-25T00:00:00Z", p2: "2026-12-01T00:00:00Z" }, ch = { p1: { n: 9, at: "2026-12-26T00:00:00Z" }, p2: { n: 2, at: "2026-12-26T00:00:00Z" } };
-    must(nextReading(ids, seen, ch, 0, 3, now0).id === "p2", "a part that changed since it was read goes first, but not one read in the last three days");
-    must(nextReading(ids, seen, ch, 2, 3, now0).id === "p3" && nextReading(ids, seen, {}, 0, 3, now0).id === "p3", "the day's last reading, and a quiet day, go to the part unread the longest");
+    must(nextReading(ids, seen, ch, [], now0).id === "p2" && nextReading(ids, seen, ch, ["changed", "round"], now0).id === "p2", "a part that changed since it was read goes first, but not one read in the last three days");
+    must(nextReading(ids, seen, ch, ["round", "changed", "changed"], now0).id === "p3" && nextReading(ids, seen, {}, [], now0).id === "p3", "every third reading, and one when nothing changed, goes to the part unread the longest");
     const CA = { "render-guards.yml": "screens", "area-count-drift.yml": "database", "odd.yml": "nobody" };
     must(agentForTests("release", ["workflow:render-guards.yml"], CA) === "screens" && agentForTests("release", ["workflow:area-count-drift.yml"], CA) === "database", "a red walk of the screens goes to the Screens agent, a red audit of the catalog to the Database agent");
     must(agentForTests("release", ["workflow:deploy.yml"], CA) === "release" && agentForTests("release", ["workflow:odd.yml"], CA) === "release" && agentForTests("database", ["table:crews", "table:routes"], CA) === "database" && agentForTests("release", ["workflow:render-guards.yml"], undefined) === "release", "a check with no routing, an unknown agent name, or a problem that is not one check keeps its part's agent");
@@ -942,7 +943,7 @@ for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_a
   if (id && id !== "dry") { state.sessions["back:" + inc.id] = { role: "release", session: id, at: now(), n: ((s && s.n) || 0) + 1 }; saveState(); }
 }
 
-// THE READER. A few times a day (hunter.perDay, hunter.gapHours apart) one part of the map is read against its page
+// THE READER. Once a day (hunter.perDay; when it is more, hunter.gapHours apart) one part of the map is read against its page
 // (docs/system/<id>.md) for faults nobody has measured. It fixes nothing: what it finds is filed with
 // scripts/system-incident.mjs `found`, checked by a second reader, and only then put to the owner.
 /** What changed on main in the last three days, by part: { id: { n: commits, at: the newest, files } }. */
@@ -967,7 +968,7 @@ const readings = state.launches.filter((l) => l.role === "hunter"), readToday = 
 if (!state.readAt) { state.readAt = {}; for (const l of readings) state.readAt[l.incident.replace(/^read:/, "")] = l.at; }
 if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday < CFG.hunter.perDay && new Date().getHours() >= CFG.hunter.hour && now() - lastRead > CFG.hunter.gapHours * 3600000) {
   const ids = MAP.parts.map((p) => p.id).filter((id) => fs.existsSync(path.join(ROOT, "docs", "system", id + ".md")));
-  const changed = changedParts(), pick = nextReading(ids, state.readAt, changed, readToday, CFG.hunter.perDay, now()), box = boxOk("hunter");
+  const changed = changedParts(), pick = nextReading(ids, state.readAt, changed, state.readWhy || [], now()), box = boxOk("hunter");
   if (pick && NO_AGENTS) log("  would start the reader on", G.byId[pick.id].label, "(" + (pick.why === "changed" ? "changed since it was last read" : "unread the longest") + ")");
   else if (pick && !box.ok) log("  this Mac is too busy to start the reader now (" + box.why + "); it is tried again next run");
   else if (pick) {
@@ -984,7 +985,7 @@ if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday
     if (!id) log("  could not start the reader:", (out || "claude did not answer").trim().slice(0, 200));
     else {
       state.launches.push({ day: today(), at: iso(), role: "hunter", incident: "read:" + part.id, session: id, model: m.model, effort: m.effort });
-      state.readAt[part.id] = iso(); saveState(); sessionList = undefined;
+      state.readAt[part.id] = iso(); state.readWhy = (state.readWhy || []).concat(pick.why).slice(-6); saveState(); sessionList = undefined;
       log("  started the reader (" + id + ", " + m.model + ", " + m.effort + " effort) on", part.label, "(" + (ch ? "changed since it was last read" : "unread the longest") + "), reading", readToday + 1, "of", m.perDay, "today");
     }
   }
