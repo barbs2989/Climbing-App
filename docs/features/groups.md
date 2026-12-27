@@ -214,7 +214,7 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 - **Repeating events** (`seriesDates` in `lib/eventSeries.js`): Weekly, Every 2 weeks and Monthly write 10, 8 and 6 separate
   `group_events` rows sharing a `series_id`, in one insert; the form says how many and that the series then ends. Monthly keeps
   the day of the month, clamped to a short month's last day (Jan 31, Feb 28, Mar 31).
-- **The host's event tools** (owner 2026-11-19; the open-event sheet in `ClimbMatch.jsx`, host only). **Edit** reopens
+- **The host's event tools** (owner 2026-11-19; `src/components/GroupEventPage.tsx`, host only). **Edit** reopens
   `GroupEventForm` on that event (`editId` in its draft: no group or repeat choice) and saves through `updateGroupEvents`;
   on a series, a checkbox applies the title, time, meeting spot, details and cap to the later events too, whose dates
   never move. A series event also shows a *This series* card: how many are left and the last date, **Add N more**
@@ -304,6 +304,18 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 | `src/components/GroupPlaceFields.tsx` | `GroupPlaceFields`, the form's *Where it climbs* (a catalog area, or a typed place and its state) and *Based in* (0516) |
 | `src/components/GroupPlaceSearch.tsx` | `GroupPlaceSearch`, the catalog search behind *Near a place* and the form's *Where it climbs* |
 | `src/components/PartnersHereCard.tsx` | `onGroupsHere`, the area page's *Climbing groups near* link |
+| `src/components/GroupPage.tsx` | `GroupPage`, an open group (out of `App`, 2026-12-26): the header, the four tabs, the welcome note, who you are in it. Everything it needs from `App` is a named prop |
+| `src/components/GroupPostCard.tsx` | `GroupPostCard`, one post in the Discussion: words, photo grid, counts, Like · Comment · Share, its comments |
+| `src/components/GroupPostMenu.tsx`, `src/components/GroupPostShareSheet.tsx` | a post's ⋯ menu; sending a post's link to a friend or a crew |
+| `src/components/GroupComments.tsx` | `GroupComments`, the comments under a post or an event: one wiring of the app's comment handlers for both |
+| `src/components/GroupEventPage.tsx` | `GroupEventPage`, one event, with the host's series tools |
+| `src/components/GroupInviteSheet.tsx`, `src/components/GroupEventInvite.tsx` | inviting friends to a group and to an event; both draw GroupFriendPicker.tsx |
+| `src/components/GroupJoinAskSheet.tsx`, `src/components/GroupReportSheet.tsx`, `src/components/GroupMemberActionSheet.tsx` | the rules-and-questions sheet; reporting a group, post or comment; removing, banning or declining someone. What is typed in each lives in the sheet, not in App |
+| `src/components/GroupFormSheet.tsx`, `lib/useGroupFormActions.js`, `lib/groupDraft.js` | the *Create a group* / *Group settings* form; saving it, deleting the group and handing it over; what the typed form becomes on the group, or why it cannot be saved yet |
+| `lib/useGroupPageState.js` | `useGroupPageState`, what an open group remembers while another screen covers it: the draft per group, the post being edited, the sort. The drafts go when the account changes |
+| `lib/useGroupPostActions.js` | `useGroupPostActions`: edit, pin, react to, save and delete a post |
+| `lib/useGroupEventActions.js` | `useGroupEventActions`: RSVP, invite, cancel, extend or end a series |
+| `lib/groupRoster.js`, `lib/groupFeedOrder.js` | pure: who is in the group (the count and the rows read one list); which posts show and in what order |
 | `src/components/GroupDiscussionTab.tsx` | `GroupDiscussionTab`, an open group's Discussion tab (lifted from App, PR62) |
 | `src/components/GroupAboutTab.tsx` | `GroupAboutTab`, an open group's About tab |
 | `src/components/GroupMembersTab.tsx` | `GroupMembersTab`, an open group's Members tab (roster and member requests); the first `MEMBERS_FIT` (7, the rows that fill a 390x844 phone, measured 2026-11-23), then *Show N more members* unfolds the rest in place; *Search members* by the heading opens a `ListPage` with a name search and a sort (group order, name, moderators first) |
@@ -341,4 +353,4 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 
 ## Creating a group (audit 2026-12-17)
 
-The Create sheet (`groupForm` in `ClimbMatch.jsx`, `submit`) is one form with Group settings. Signed in, it stays open with `busy` set and a "Creating…" button until `createGroupRow` resolves; only then is the group listed (no toast since 2026-12-26: the new group is on screen). A refused insert leaves the draft in place with the error in the form. Signed out, the group lives on this device and says so. `createGroupRow` writes every column the form collects, including `rules`, `invite_policy` and `area_region`.
+The Create sheet (`GroupFormSheet`, opened by `groupForm` in `ClimbMatch.jsx`; `submit` is in `lib/useGroupFormActions.js`) is one form with Group settings. Signed in, it stays open with `busy` set and a "Creating…" button until `createGroupRow` resolves; only then is the group listed (no toast since 2026-12-26: the new group is on screen). A refused insert leaves the draft in place with the error in the form. Signed out, the group lives on this device and says so. `createGroupRow` writes every column the form collects, including `rules`, `invite_policy` and `area_region`.

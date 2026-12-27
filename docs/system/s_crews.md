@@ -121,4 +121,4 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - Safety and float plans: `src/components/CrewSafetyScreen.tsx`, `lib/SafetyTab.jsx`, `lib/FloatPlans.jsx`.
 - After the trip: `src/components/TripRecapSheet.tsx`, `src/components/TripReplySheet.tsx`, `src/components/PastDateTile.tsx`, `src/components/PastMonthHead.tsx`.
 - Other pages: `src/components/CrewRequestsView.tsx`, `src/components/CrewFriendsView.tsx`.
-- Rules: `ClimbMatchCore.jsx` (`datesAgreed()`, `agreedDate()`, `rankAgreedDays()`, `crewStage()`, `isArchivedCrew()`, `crewMax()`); handlers in `ClimbMatch.jsx` (`formCrew()`, `crewRemoveMember()`, `leaveCrew()`); database calls in `lib/db-crews.js`.
+- Rules: `ClimbMatchCore.jsx` (`datesAgreed()`, `agreedDate()`, `rankAgreedDays()`, `crewStage()`, `isArchivedCrew()`, `crewMax()`); starting one in `lib/useStartCrew.js` (`formCrew()`); who is in it in `lib/useCrewMembers.js` (`crewRemoveMember()`, `leaveCrew()`); database calls in `lib/db-crews.js`.

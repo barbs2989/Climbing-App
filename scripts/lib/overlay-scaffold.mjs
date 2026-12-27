@@ -113,8 +113,8 @@ export const TOP_PROBES = {
 export const OVERLAY_PAYLOADS = {
   // ---- reachable only by building the screen they live inside ----
   //
-  // These two render INSIDE the openGroupId group view, and the `posts` they look up is a
-  // local of that IIFE — which is why they were exempt as unreachable. They are not
+  // These two render INSIDE the openGroupId group view (GroupPage), and the `posts` they look up is a
+  // local of it — which is why they were exempt as unreachable. They are not
   // unreachable; they need the screen around them to exist first, and every piece of that
   // screen is App state the opener can set.
   //
@@ -124,6 +124,8 @@ export const OVERLAY_PAYLOADS = {
   // what becomes the `posts` local. None of this is DB-backed — group posts are client state —
   // so no fixture could seed them, and this is the only way to reach these two in any walk.
   postMenuFor: { prep: 'setCreatedGroups([{id:"__ov_group",name:"Overlay probe group",blurb:"",location:"",disciplines:["alpine"],visibility:"public",ownerId:0,memberIds:[0],moderatorIds:[]}]);setGroupPosts({__ov_group:[{id:"__ov_post",authorId:0,text:"Overlay probe post.",date:"2026-01-01"}]});setOpenGroupId("__ov_group");', expr: '"__ov_post"' },
+  // The group page itself, the same group and post (a component whose root is the dialog since 2026-12-26).
+  openGroupId: { prep: 'setCreatedGroups([{id:"__ov_group",name:"Overlay probe group",blurb:"",location:"",disciplines:["alpine"],visibility:"public",ownerId:0,memberIds:[0],moderatorIds:[]}]);setGroupPosts({__ov_group:[{id:"__ov_post",authorId:0,text:"Overlay probe post.",date:"2026-01-01"}]});', expr: '"__ov_group"' },
   // reactPickerFor left this list on 2026-11-05: the reaction picker is Facebook's floating emoji bar now (role="group",
   // anchored to the button that opened it, no scrim), not a dialog, so there is nothing for a walk to open.
   // 4b's Share sheet: the same group view, the same post.

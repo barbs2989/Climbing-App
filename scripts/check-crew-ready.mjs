@@ -414,7 +414,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   const okR = can({ _dbId: "x", _organizerId: 0 }) && can({ _dbId: "x", _mine: true }) && can({ id: "local" }) && !can({ _dbId: "x", _organizerId: PARTNER }) && !can(null);
   if (!okR) failures.push("crewMayInvite: only the crew's organizer (or a crew just made on this screen, or a guest's own) may invite");
   console.log(`  ${okR ? "ok  " : "FAIL"}  only the crew's organizer may invite into it`);
-  const surfaces = { "lib/PartnerSearch.jsx": 2, "src/components/ClimberProfileSheet.tsx": 1, "src/components/CrewFriendsView.tsx": 1, "ClimbMatch.jsx": 1 };
+  const surfaces = { "lib/PartnerSearch.jsx": 2, "src/components/ClimberProfileSheet.tsx": 1, "src/components/CrewFriendsView.tsx": 1, "src/components/CrewInvitePrompt.tsx": 1 };
   for (const [f, n] of Object.entries(surfaces)) {
     const okS = (readOpt(new URL("../" + f, import.meta.url)).match(/crewMayInvite\(/g) || []).length >= n;
     if (!okS) failures.push(`${f} offers an invite into a crew without asking crewMayInvite`);
