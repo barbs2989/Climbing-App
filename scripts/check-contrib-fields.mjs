@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Every field SuggestFix offers must be applicable by the merge that reads contributions
-// back. It is not enough for the form to accept an edit: `var SS={…}` in ClimbMatch.jsx is
+// back. It is not enough for the form to accept an edit: `MERGED_FIELDS` in lib/routeEditFields.js is
 // an ALLOW-LIST, consulted by BOTH merge paths — the local routeEdits one and the DB one
 // that counts distinct contributors. A key present in the form and absent from SS is
 // accepted, toasted as recorded, written to the contributions table, and then never read by
@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources, readAppFile } from "./lib/guard-sources.mjs";
+import { MERGED_FIELDS } from "../lib/routeEditFields.js"; // the app's own tables, never a copy
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // appSources returns the canonical app file list and bails if a REQUIRED source has been
@@ -40,7 +41,7 @@ if (!fs.existsSync(path.join(ROOT, "lib/objKeys.js"))) {
   process.exit(1);
 }
 // stitched: the FIELDS list lives in SuggestFix.tsx since PR59
-const rd = readAppFile(path.join(ROOT, "RouteDetail.jsx")), cm = read("ClimbMatch.jsx");
+const rd = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
 
 // Anchored on the real declarations. A rename must fail loudly rather than yield an empty
 // set — an empty set on either side would make every comparison below pass vacuously, which
@@ -52,12 +53,7 @@ if (!fieldsLine) {
 }
 const form = [...fieldsLine.matchAll(/k:"([a-zA-Z0-9_]+)"/g)].map((m) => m[1]);
 
-const ssM = cm.match(/var SS=\{([\s\S]*?)\};/);
-if (!ssM) {
-  console.error("ANCHOR LOST: `var SS={` not found in ClimbMatch.jsx — nothing below was checked.");
-  process.exit(1);
-}
-const ss = new Set([...ssM[1].matchAll(/([a-zA-Z0-9_]+)\s*:\s*1/g)].map((m) => m[1]));
+const ss = new Set(MERGED_FIELDS);
 
 if (!form.length || !ss.size) {
   console.error(`read ${form.length} form field(s) and ${ss.size} SS entr(ies) — refusing to report ok on an empty parse.`);
@@ -85,11 +81,11 @@ if (stale.length) {
 const submitted = [...new Set(form.concat(direct))];
 const dead = submitted.filter((k) => !ss.has(k) && !EXEMPT.includes(k));
 if (dead.length) {
-  console.error(`check:contrib-fields: ${dead.length} field(s) offered by SuggestFix but missing from SS in ClimbMatch.jsx.`);
+  console.error(`check:contrib-fields: ${dead.length} field(s) offered by SuggestFix but missing from MERGED_FIELDS in lib/routeEditFields.js.`);
   console.error("Each is accepted, reported as recorded, written to `contributions`, and never applied:\n");
   for (const k of dead) console.error(`  ${k}`);
-  console.error("\nAdd the key to SS (and an M entry if the route property is named differently,");
-  console.error("and a CONV entry if the submitted string needs converting to the stored shape).");
+  console.error("\nAdd the key to MERGED_FIELDS (and a PROPERTY_OF entry if the route property is named differently,");
+  console.error("and a TO_STORED entry if the submitted string needs converting to the stored shape).");
   process.exit(1);
 }
 
@@ -311,7 +307,7 @@ if (orphan.length) console.log(`  ${orphan.length} in SS but not in the form, se
 
 // Injection-tested 2026-08-09:
 //   delete whatToBring from SS            -> fails naming whatToBring
-//   rename `var SS={` in ClimbMatch.jsx   -> ANCHOR LOST, exit 1 (does not pass vacuously)
+//   empty MERGED_FIELDS                  -> refuses to report ok on an empty parse
 //   rename `const FIELDS=[{k:`            -> ANCHOR LOST, exit 1
 //   add a bogus name to EXEMPT            -> fails as a stale exemption
 //

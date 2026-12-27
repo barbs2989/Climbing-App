@@ -24,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources, readAppFile } from "./lib/guard-sources.mjs";
+import { MERGED_FIELDS } from "../lib/routeEditFields.js"; // the app's own tables, never a copy
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES = appSources(ROOT, "check:contrib-field-columns");
@@ -58,10 +59,7 @@ if (fieldsStart < 0) dead("`const FIELDS=[{k:` not found in RouteDetail.jsx");
 const fieldsLine = rd.slice(fieldsStart, rd.indexOf("\n", fieldsStart));
 const FIELD_KEYS = [...new Set([...fieldsLine.matchAll(/\{k:"([A-Za-z0-9_]+)"/g)].map((m) => m[1]))];
 if (FIELD_KEYS.length < 40) dead(`found only ${FIELD_KEYS.length} FIELDS keys`);
-const cm = read("ClimbMatch.jsx");
-const ssM = cm.match(/var SS=\{([\s\S]*?)\};/);
-if (!ssM) dead("`var SS={` not found in ClimbMatch.jsx");
-const SS_KEYS = [...new Set([...ssM[1].replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?:^|[,{\s])([A-Za-z0-9_]+)\s*:\s*1/g)].map((m) => m[1]))];
+const SS_KEYS = MERGED_FIELDS;
 if (SS_KEYS.length < 40) dead(`found only ${SS_KEYS.length} SS keys`);
 const OFFERED = new Set([...FIELD_KEYS, ...SS_KEYS]);
 

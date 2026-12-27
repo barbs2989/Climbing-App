@@ -42,6 +42,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources, readAppFile } from "./lib/guard-sources.mjs";
+import { PROPERTY_OF } from "../lib/routeEditFields.js"; // the app's own tables, never a copy
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GUARD = "check:correction-readers";
@@ -65,38 +66,30 @@ const FILES = ["RouteDetail.jsx", "lib/rappels.js", "lib/rack.js", "lib/descentB
 const FILE = FILES.join(" + ");
 // readAppFile: RouteDetail.jsx is read STITCHED, with the components moved out of it (PR52 on) back in.
 const SRC = FILES.map((f) => readAppFile(path.join(ROOT, f))).join("\n");
-const APP = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
+const APP = fs.readFileSync(path.join(ROOT, "lib/routeWithEdits.js"), "utf8"); // where edits are laid over a route (out of App, 2026-12-26)
 
 // ---------------------------------------------------------------------------------------
 // The rename map is READ FROM THE APP, never restated here.
 //
 // Both merge paths file a contribution through `M`:
-//     local:  o[M[k]||k] = CONV[k] ? CONV[k](e[k].value) : e[k].value
-//     DB:     var pk = M[f]||f ; ... o[pk] = ...
+//     local:  changes[propertyOf(field)] = storedValue(field, device[field].value)
+//     DB:     changes[propertyOf(field)] = storedValue(field, approved[field].value)
 // so a correction submitted under form key `descentText` lands in route.DESCENT, while
 // route.descentText keeps the untouched enrichment prose. #897 hand-modelled that mapping
 // and got it backwards, then "fixed" the reader in the same wrong direction, so its test and
 // its fix agreed with each other and both disagreed with the code. A guard that restates the
 // map can make the identical mistake — so derive it, and fail ANCHOR LOST if it moves.
 // ---------------------------------------------------------------------------------------
-const mLit = APP.match(/var M=\{[^}]*\}/);
-if (!mLit) {
-  console.error(`\n${GUARD} FAILED — ANCHOR LOST: \`var M={\` not found in ClimbMatch.jsx.`);
-  console.error("The contribution rename map is where every destination below comes from,");
-  console.error("so nothing under it was actually checked.\n");
-  process.exit(1);
-}
-const M = {};
-for (const m of mLit[0].matchAll(/(\w+):"([^"]+)"/g)) M[m[1]] = m[2];
+const M = PROPERTY_OF;
 if (Object.keys(M).length < 10) {
-  console.error(`\n${GUARD} FAILED — parsed only ${Object.keys(M).length} entries out of \`var M\`.`);
+  console.error(`\n${GUARD} FAILED — found only ${Object.keys(M).length} entries in PROPERTY_OF.`);
   console.error("That is a broken parse, not a small map.\n");
   process.exit(1);
 }
 // Both merge paths must still route through M. If either stops, every destination this
 // guard derives is a statement about code that no longer runs.
 const mergeAt = {};
-for (const [label, re] of [["local", /o\[M\[k\]\|\|k\]/], ["DB", /M\[f\]\|\|f/]]) {
+for (const [label, re] of [["local", /changes\[propertyOf\(field\)\] = storedValue\(field, device\[field\]\.value\)/], ["DB", /changes\[propertyOf\(field\)\] = storedValue\(field, approved\[field\]\.value\)/]]) {
   const m = re.exec(APP);
   if (!m) {
     console.error(`\n${GUARD} FAILED — the ${label} merge path no longer files contributions through M.`);
@@ -129,7 +122,7 @@ const LAST_MERGE = Math.max(mergeAt.local, mergeAt.DB);
 // rename rule switches back on by itself. Position matters as much as presence — a mirror
 // upstream of a merge would be overwritten by it, so it must sit after BOTH.
 const MIRRORED = new Set();
-for (const m of APP.matchAll(/if\s*\(\s*o\.(\w+)\s*!=\s*null\s*\)\s*o\.(\w+)\s*=\s*o\.(\w+)\s*;/g)) {
+for (const m of APP.matchAll(/if\s*\(\s*changes\.(\w+)\s*!=\s*null\s*\)\s*changes\.(\w+)\s*=\s*changes\.(\w+)\s*;/g)) {
   if (m[1] !== m[3] || m.index < LAST_MERGE) continue;
   MIRRORED.add(`${m[1]}|${m[2]}`);
   MIRRORED.add(`${m[2]}|${m[1]}`);
@@ -364,7 +357,7 @@ if (PCT < 30) {
   console.error("while reporting green. Fix the extractor before trusting anything under it.\n");
   process.exit(1);
 }
-console.log(`  rename map           : ${Object.keys(M).length} entries read from ClimbMatch.jsx's \`var M\``);
+console.log(`  rename map           : ${Object.keys(M).length} entries, PROPERTY_OF in lib/routeEditFields.js`);
 
 // ---------------------------------------------------------------------------------------
 // RULE 1 — every reader of a rival enrichment column must carry the correction guard.

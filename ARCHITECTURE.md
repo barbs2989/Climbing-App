@@ -95,7 +95,8 @@ for groups; `lib/useCrewJoinRequest.js` and `lib/useChatSending.js` finish the s
 `lib/useStartCrew.js`: which screens close around the new card stays in `App`, as its `showCrew`. Filling the
 screens from the reads (same day): chats are `lib/useChatLoading.js`, whole; crews are two pure files, `lib/crewFromRow.js`
 (a stored row into a crew) and `lib/mergeStoredCrews.js` (a fresh read over the crews on screen), called from one short
-effect in `App`. Filling the groups stays in `App`: it is three
+effect in `App`. The open climb with climbers' approved edits laid over it is `lib/routeWithEdits.js`, pure; which fields an
+edit may change, and what each becomes, is `lib/routeEditFields.js`, three tables the guards import rather than parse. Filling the groups stays in `App`: it is three
 short lines, one per list it sets.
 
 **The group page and the event page are components (2026-12-26)**, not hooks: `src/components/GroupPage.tsx` and
