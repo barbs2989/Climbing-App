@@ -1010,6 +1010,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     request of a CI run is cold**: 2.6s against the 3s anon `statement_timeout` is a measured first
     call, and `--live` now retries a 5xx (4 tries, growing pause) and still throws if it never reads.
     Locally the retry absorbed two 57014s before reading all 681 directions.
+  - **Red again for 9 days (2026-12-26): 30 live rows, ALL of them the detector being wrong**, and the
+    card had been hiding all 30. The catalog fill for other states (#4499, #4517) wrote drives in
+    wording the corpus had never seen: a road called a Trail (*"Apache Trail, which is State Route
+    88"*), a place called Moraine Lake, a ford on a gravel road, a shuttle's minutes, *"onto Mountain
+    Rd."*, a fly-in to a glacier. Each has one narrow exception (`ROAD_WORDS`, `flyIn`, `locatesLot`,
+    `roadFords`) and a corpus row. **Tie an exception to the whole phrase it was written for, and give it a
+    WALK row too**: the first cut keyed on a word ("road" anywhere, any "it bends", any "Moraine Lake") and
+    review found seven walks it let through. Measured before shipping: of 1,150 live values
+    the 30 are the only verdicts that changed, and the 2026-09-24 repair file's strings are refused
+    exactly as before.
 - **`check:crew-gear` was REMOVED (2026-10-14) with the thing it guarded.** The crew card used to
   derive a "what to bring" list from the route (`crewGearFor`, `GearTiers`); the route page already
   shows the gear a climb takes, so the card now holds the crew's OWN typed list, and each member
