@@ -180,6 +180,7 @@
     "type-check": "node scripts/check-types.mjs",
     "lint": "node scripts/check-lint.mjs",
     "measure:guard-reach": "node scripts/measure-guard-reach.mjs",
+    "check:same-code": "node scripts/check-same-code.mjs",
     "measure:app-seams": "node scripts/measure-app-seams.mjs",
     "docs:archive-changes": "node scripts/archive-recent-changes.mjs",
     "check:planted-bugs": "node scripts/check-planted-bugs.mjs",

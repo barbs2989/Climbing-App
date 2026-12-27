@@ -9,7 +9,7 @@ The manager watches the whole app and hands each real problem to a specialist, a
 - Decides what is a real problem and opens it.
 - Starts a specialist, then a Reviewer who reads the fix.
 - Merges a fix when the rules allow, and checks it worked.
-- Up to three times a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
+- Once a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
 - Writes a heartbeat each pass and a daily summary after 7 a.m.
 
 ## Step by step
@@ -37,7 +37,7 @@ The specialists and models: Screens (opus, high), Database (fable, high), Jobs (
 
 A red check on main goes to the agent for what it tests: the screen walks (`render-guards.yml`, `zero-state.yml`) to Screens; the catalog audits (area counts, rappel lengths, trailhead directions, state files) to Database; the rest to Release.
 
-The reader: from 1 a.m., up to 3 times a day and at least 6 hours apart, an opus session at high effort reads one part against its page. The first two readings of a day go to parts that changed in the last 3 days (the most changed first, never the same part within 3 days); the last goes to the part unread the longest. It changes nothing and files at most 3 findings a reading.
+The reader: once a day, from 1 a.m., an opus session at high effort reads one part against its page. Two readings out of three go to a part that changed in the last 3 days (the most changed first, never the same part within 3 days); every third goes to the part unread the longest. It changes nothing and files at most 3 findings a reading.
 
 The second reader: once the first has ended, a fable session at medium effort traces each of its findings through the code.
 
@@ -68,7 +68,7 @@ Limits:
 |---|---|
 | Problems the team takes up by itself | 4 a day (corrections do not count again; what the owner approved does not count at all) |
 | Problems per specialist | one at a time, approved ones too |
-| Readings | 3 a day, 6 hours apart, 3 findings each |
+| Readings | 1 a day, 3 findings at most |
 | Free memory needed to start an agent | 25% |
 | Processor load per core (not for the Reviewer or the second reader) | under 30 |
 | A specialist working | 3 hours, then the owner |
