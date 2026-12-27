@@ -110,10 +110,6 @@ function childNoun(children: { area_type: string }[] | null | undefined) {
 // `classic` flag, the guidebook's 3- and 4-star climbs (`guide_stars`, 0-4), and climbs our own climbers rate
 // 3.5+ (`stars`, 0294). Nothing here is read from another site. Best first: curated, then guidebook stars, then
 // climbers' stars, then name. An area with none falls back to TOP RATED HERE.
-<<<<<<< HEAD
-=======
-const CLASSICS_HOLD_MIN = 20; // climbs under an area before its page keeps a place for classics still loading; measured 2026-12-26, 42 of 50 sampled regions of 20 climbs or more have classics
->>>>>>> fca236e1d (Area pages: the objectives number sits beside its word; docs and the photo walk's area steps)
 const CLASSIC_GUIDE_STARS = 3, CLASSIC_CLIMBER_STARS = 3.5;
 function isAreaClassic(r: AreaPageRoute) { return !!r.classic || (r.guide_stars != null && r.guide_stars >= CLASSIC_GUIDE_STARS) || (r.stars != null && r.stars >= CLASSIC_CLIMBER_STARS); }
 // Best first, as area_classics (0393) orders the areas above: the classic score, else guidebook stars, else ours.
