@@ -123,14 +123,16 @@ to join a crew (`lib/useCrewJoinRequest.js`) and sending messages (`lib/useChatS
 components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEventActions.js`,
 `lib/useGroupFormActions.js`), and starting a crew became `lib/useStartCrew.js` (same day; `ClimbMatch.jsx` 725 KB to 604 KB).
 
-**What is next:** the effects that fill crews, chats and groups from their reads. Take the pure part first, a stored
-row turned into the crew or group the screens draw, then the merge into the list on screen. After that, the large
-calculations still written inline (`routeForDetail`, the notifications list, Home's next climb). What is left of
-friends (blocking, mutual friends) is small.
+**Then filling the screens from the reads:** chats (`lib/useChatLoading.js`) and crews (`lib/crewFromRow.js`,
+`lib/mergeStoredCrews.js`), same day; `ClimbMatch.jsx` is about 583 KB. Filling the groups is three short lines and stays.
+
+**What is next:** the large calculations still written inline in `App`, each of which can be a pure file: the open
+climb's record (`routeForDetail`, 18 KB), the notifications list (`_alerts`) and Home's next climb (`homeNextClimb`).
+What is left of friends (blocking, mutual friends) is small.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the effects that fill crews, chats and groups from the database out of `App`: first the pure part (a stored row
-into the crew or group the screens draw), then the merge, by the rules in ARCHITECTURE.md, one pull request each.
+**Note item:** Move the large calculations written inline in `App` (`routeForDetail`, then `_alerts`, then `homeNextClimb`) into pure files
+in `lib/`, by the rules in ARCHITECTURE.md, one pull request each; compare old and new on many made-up inputs before merging.
 
 ### 19. The giant single-screen files
 
