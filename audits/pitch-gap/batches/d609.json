@@ -1,0 +1,351 @@
+{
+  "skip_reasons": {
+    "mt_trial_by_fire": "descent points to peak page; walk-off exists",
+    "nc_warriors_way": "no descent text",
+    "nm_rage_against_the_dying_fire": "no count; top pitch uses full half rope",
+    "nm_rainbow_dancer": "bail rappel only",
+    "nv_dogma": "no count; pitches average over half rope",
+    "nv_left_side_zar_wall": "rope length only in gear list",
+    "nv_solar_slab": "no rope length for rappels",
+    "nv_texas_hold_em": "needs 80 m, swinging to reach",
+    "qc_3_droite_glissade_d_ulysse": "trail with no direction; rappel also mentioned",
+    "ut_desert_shield_2": "rappel route, no rope length",
+    "ut_ostler_peak_ice_siren_song": "snow-covered talus; descent text already stored",
+    "ab_7_the_bowl_and_red_shirt_dreambed": "walk off with no direction; long rappel option",
+    "ab_mothers_day_buttress_mothers_day_buttress": "descent not described",
+    "az_left_side_heavy_metal": "approached by rappel; no way down from top",
+    "bc_left_central_main_wall_where_s_the_remote": "rappel route, pitches exceed half rope",
+    "bc_the_dihedrals_warriors_of_the_wasteland": "rappel with no rope length",
+    "ca_2_lower_brother_dust_in_the_wind": "scramble or rappel, no detail",
+    "ca_freeblast": "mixed single and two-rope descent",
+    "ca_freestone_geek_towers_left": "part single-rope, part two-rope",
+    "ut_north_creek_canyon_frozen_assets": "two-rope note predates bolted rappels of unknown length"
+  },
+  "nh_sliding_board": {
+    "area": "nh_7_the_slabs",
+    "set": {
+      "descent_text": "At the top, turn right, to the north, and pick up the trail that leads down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105909834"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105909834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_sliding_board.txt"
+      },
+      "changed": "Walk-off written. No rappels line because a normal rappel is also offered."
+    }
+  },
+  "nh_standard_route_7": {
+    "area": "nh_7_the_slabs",
+    "set": {
+      "rappels": "None. Walk off to the right across the top to the marked hiking trail.",
+      "descent_text": "Head right over the level summit slab to a meandering path that soon meets the yellow-blazed hiking trail. Follow it north toward Cathedral Ledge, go past the hikers' turnoff, and once down turn right to get back to the base."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105910131"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105910131": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_standard_route_7.txt"
+      },
+      "changed": "Walk-off written; the rain retreat by rappel is left out."
+    }
+  },
+  "nm_north_face_2": {
+    "area": "nm_sugarloaf",
+    "set": {
+      "descent_text": "From the summit, an exposed 4th class traverse along the south spur leads to a two-bolt anchor at its far end, on the left. A single rope can get down to the saddle by way of an intermediate two-bolt station. From there scramble west to a second short rappel from a two-bolt anchor that reaches the ground. Follow the cliff base back to the start."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105834678"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105834678": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_north_face_2.txt"
+      },
+      "changed": "Descent written. No rappels line: no rope length is tied to the descent."
+    }
+  },
+  "nv_tank_peak_east_face_full_disclosure": {
+    "area": "nv_tank_peak_east_face",
+    "set": {
+      "rappels": "None. Leave the top on foot, heading southeast.",
+      "descent_text": "From the top of Tank Peak, walk down toward the southeast."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/124797662"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124797662": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tank_peak_east_face_full_disclosure.txt"
+      },
+      "changed": "Walk-off direction only."
+    }
+  },
+  "or_peregrine_traverse": {
+    "area": "or_acker_rock",
+    "set": {
+      "descent_text": "Facing the lookout, rappel off the right side from where the knife ridge ends to the foot of a large tree, without going below the tree ledge. Follow the scramble trail along the bottom of the ridge up to Acker Rock Lookout, then take the lookout trail to NF-950 and walk the road to the gate."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111000177"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111000177": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_peregrine_traverse.txt"
+      },
+      "changed": "Descent written; no rope length is stated for the rappel."
+    }
+  },
+  "qc_3_droite_l_odyss_e": {
+    "area": "qc_3_droite",
+    "set": {
+      "descent_text": "From the last belay, below a very large boulder, head right to the descent trail. A rope has been left fixed along this stretch; check it before trusting it."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/120726714"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120726714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_3_droite_l_odyss_e.txt"
+      },
+      "changed": "Walk-off written; the in-place rope leading to the trail is not mentioned."
+    }
+  },
+  "ut_day_of_atonement": {
+    "area": "ut_e_crags_dbc_canyon",
+    "set": {
+      "descent_text": "From the summit notch, go round the corner and down to the left, then downclimb 4th class slabs to the south."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105718099"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105718099": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_day_of_atonement.txt"
+      },
+      "changed": "Scramble descent written. No rappels line because rappelling another route is also offered."
+    }
+  },
+  "ut_death_by_chocolate": {
+    "area": "ut_e_crags_dbc_canyon",
+    "set": {
+      "descent_text": "The way down on foot has 4th class slabs and is hard to find: follow the ridge south from the top, climb over a red step with a couple of bouldering moves, cross a gap, then work down slabs and shallow grooves. Trend left, to the north, to a big clean slab split by two long cracks, slide down them and push on through brush. At a prominent flake, head left and keep trending that way over slabs and grooves to where the slot canyon starts, about an hour in all."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105718096"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105718096": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_death_by_chocolate.txt"
+      },
+      "changed": "4th class walk-off written. The rappel option needs a long drop and is left out."
+    }
+  },
+  "ut_the_great_north_ridge": {
+    "area": "ut_b_crags_spotted_wolf_canyon",
+    "set": {
+      "rappels": "None. Downclimb 4th class slabs south to the notch, then head north down slabs and a gully.",
+      "descent_text": "Downclimb 4th class slabs southward to the notch, then turn north and continue down further slabs and a gully. Where it steepens about halfway, a slot crack off to the left makes things easier; allow an hour or more."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106176729"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106176729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_great_north_ridge.txt"
+      },
+      "changed": "Scramble descent written."
+    }
+  },
+  "ab_7_the_bowl_and_red_shirt_red_shirt": {
+    "area": "ab_7_the_bowl_and_red_shirt",
+    "set": {
+      "rappels": "None. Go down on foot around the rear of the cliff.",
+      "descent_text": "Head down on foot around the rear of the cliff. Anything left at the foot of the route means a trip back up to fetch it."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105916975"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105916975": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_7_the_bowl_and_red_shirt_red_shirt.txt"
+      },
+      "changed": "Walk-off written."
+    }
+  },
+  "ab_ashlar_ridge_roger_s_lunch_buffet": {
+    "area": "ab_ashlar_ridge",
+    "set": {
+      "rappels": "None. Walk down along the ridge."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/116613234"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/116613234": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_ashlar_ridge_roger_s_lunch_buffet.txt"
+      },
+      "changed": "Walk-off; descent text already stored."
+    }
+  },
+  "ab_take_it_for_granite_aftonroe": {
+    "area": "ab_take_it_for_granite",
+    "set": {
+      "descent_text": "From the top chains, make three rappels of 30 m, 25 m and 25 m to climber's right of the route, ending on a good ledge. Follow cairns and flagging east along the ledge toward Banff and over a short drop into a gully, then cross it. Stay left of the main gravel gully until you can cross it low down and return west to the foot of the climbs."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107321855"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107321855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_take_it_for_granite_aftonroe.txt"
+      },
+      "changed": "Separate descent line written. No rappels line: no rope length stated."
+    }
+  },
+  "ab_the_scoop_ballista": {
+    "area": "ab_the_scoop",
+    "set": {
+      "descent_text": "Head west on foot and loop back northward to the car."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109411723"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109411723": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_the_scoop_ballista.txt"
+      },
+      "changed": "Preferred walk-off written."
+    }
+  },
+  "ak_south_buttress": {
+    "area": "ak_3rd_tower_main",
+    "set": {
+      "descent_text": "Follow the western ridge down to the top of the prominent gully and rappel the gully, or the face to its skier's left, to the triangular snowfield. Go down the snow to the last ledge, then rappel the gully at the snowfield's lower edge on the skier's left to reach the glacier."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111620948"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111620948": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_south_buttress.txt"
+      },
+      "changed": "Descent written; rappel lengths are not stated."
+    }
+  },
+  "bc_mt_chek_how_did_i_get_here_this_is_not_my_beautiful_house_this_": {
+    "area": "bc_mt_chek",
+    "set": {
+      "rappels": "None. Walk off from the summit by the flagged trail and the Frontside 180 trail.",
+      "descent_text": "From the summit belay, follow the flags to the junction with the summit and Frontside 180 trail. Take the Frontside 180 trail down past the Monastery to the west side of the summit."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/126320804"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126320804": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_chek_how_did_i_get_here_this_is_not_my_beautiful_house_this_.txt"
+      },
+      "changed": "Walk-off written."
+    }
+  },
+  "bc_shannon_falls_wall_the_spirit_of_squamish": {
+    "area": "bc_shannon_falls_wall",
+    "set": {
+      "rappels": "None. Walk down to the right on the Upper Falls descent trail.",
+      "descent_text": "From the top, go right to pick up the climbers' trail by the Upper Falls and follow it down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120765388"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120765388": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shannon_falls_wall_the_spirit_of_squamish.txt"
+      },
+      "changed": "Walk-off written."
+    }
+  },
+  "ca_ghostrider": {
+    "area": "ca_whitney_portal_buttress",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105901933"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105901933": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_ghostrider.txt"
+      },
+      "changed": "Text says two 60 m ropes are required to rappel."
+    }
+  },
+  "ca_hawkman_s_escape": {
+    "area": "ca_2_lower_brother",
+    "set": {
+      "rappels": "About 6 to 8 rappels with a 70 m rope, mixed with downclimbing, on the West slabs below Middle Brother. Bring webbing.",
+      "descent_text": "From the summit, follow the ridge north to the foot of Middle Brother's big wall. Descend the slabs to the west with rappels and downclimbing, or head east back to Michael's Ledges, which also takes rappels. Below the western slabs, a steep drainage through forest with no trail takes about an hour."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/113906469"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113906469": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hawkman_s_escape.txt"
+      },
+      "changed": "Counts and rope length from the party that did the West slabs."
+    }
+  },
+  "ca_homeworld": {
+    "area": "ca_aa_parkline_slab",
+    "set": {
+      "descent_text": "Rappel the route with a single 60 m rope. From the top of pitch 3, swing to climber's left to an alternate rappel station."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106710269"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106710269": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_homeworld.txt"
+      },
+      "changed": "Descent written. No rappels line: no count given."
+    }
+  },
+  "ca_jericho_wall_free": {
+    "area": "ca_1_jericho_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115686304"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115686304": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_jericho_wall_free.txt"
+      },
+      "changed": "Text says to rappel with two 60 m ropes."
+    }
+  }
+}
