@@ -354,7 +354,7 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
 - The evidence script finds a quote by its words. A page that states a fact only in a table image or a PDF scan
   reads as "not on the page".
 - The copy check sees only pages the batch cited. Text that matches a page nobody cited is caught later by
-  `audit:copied-prose`.
+  `npm run audit:copied-prose -- --live`, run by hand: it fetches every cited page again, so it is not in the rotation.
 
 ## A text that could not be compared is not written (2026-12-27)
 

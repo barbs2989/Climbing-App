@@ -309,7 +309,9 @@ function takeTexts(b, src, round) {
 }
 
 // ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────
-const AUDITS = ["audit:rappel-one-rope", "audit:itinerary-shape", "audit:copied-prose", "audit:misplaced-prose", "audit:mountaineering-rule", "audit:rappel-claims", "audit:prose-length", "audit:shouted-prose", "audit:approach-scope", "audit:gear-fit", "audit:hazard-redundancy", "audit:expiring-closures"];
+// Only audits that read the whole live table with no arguments. audit:copied-prose is not one: bare, it prints its
+// usage and stops, and `-- --live` fetches every cited page again, so it is run by hand, never holding a database slot.
+const AUDITS = ["audit:rappel-one-rope", "audit:itinerary-shape", "audit:misplaced-prose", "audit:mountaineering-rule", "audit:rappel-claims", "audit:prose-length", "audit:shouted-prose", "audit:approach-scope", "audit:gear-fit", "audit:hazard-redundancy", "audit:expiring-closures"];
 
 // TWO BATCHES MAY OVERLAP (one researching while the other is reviewed), so a plan must not hand out a climb that
 // a batch still in flight is working: its fields are not in the research log until that batch is recorded.
@@ -418,6 +420,7 @@ async function main() {
       const r = spawnSync(NPM, [...NPM_PRE, "run", "--silent", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 30 * 60e3 });
       const text = (r.stdout || "") + (r.stderr || ""), tail = text.trim().split("\n").slice(-6).join("\n"), file = path.join(dir("runs"), `audit-${name.replace(/[^a-z0-9]+/gi, "-")}-${new Date().toISOString().slice(0, 10)}.txt`);
       fs.writeFileSync(file, text);
+      if (/^usage:/im.test(text) && r.status !== 0) throw new Error(`${name} printed its usage and read nothing: it needs arguments, so it does not belong in the rotation`);
       const was = rot.last[name];
       rot.last[name] = { at: new Date().toISOString(), exit: r.status, lines: text.split("\n").length };
       if (!opt("--name")) rot.i++;
