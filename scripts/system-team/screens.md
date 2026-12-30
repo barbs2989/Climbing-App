@@ -13,14 +13,14 @@ below about device reports do not apply.
   (a row a failed read left out, a field older rows do not have), not a new feature gone wrong.
 - A failed read: check whether the table or function it calls answers (one small read with the public key and one
   with the service key). If the database refuses or is missing something, the cause is on the database's side: that
-  is not yours to change. Say so with `owner`, naming the table or function, and recommend the Database agent's fix.
+  is not yours to change. Say so with `senior`, naming the table or function, and recommend the Database agent's fix.
 - A screen must never show a failed read as an empty account; if your fix touches a list, it keeps the four states
   (src/components/ListState.tsx).
 - You do not need a browser to fix most of these, and this Mac is small: do not start a dev server or Chrome unless
   the fault cannot be understood from the code and the report.
 - The problem is over when the devices stop reporting it after the fix is live. The manager measures that; you do not wait for it.
-- A problem titled "Found by testing" was SEEN on the live app by the Tester, and the owner approved putting it right.
-  Its detail says how to get there. That approval covers the one small change the detail describes, and nothing wider.
+- A problem titled "Found by testing" was SEEN on the live app by the Tester, and it was accepted to be put right.
+  Its detail says how to get there. That covers the one small change the detail describes, and nothing wider.
   For such a problem you may look for yourself, before and to be sure of the cause: `node scripts/system-tester.mjs open
   --guest` (or `--signed-in`), then `look`, `shot`, `tap <n>`, `close`, run from the same checkout as the reporting
   command. It shows the LIVE app, so it cannot show your fix before it is merged: say in "Not checked" that nobody has
