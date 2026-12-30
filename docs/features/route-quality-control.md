@@ -209,7 +209,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   (`route_flags`, one open flag per reporter per target, ≤5 a day). An open flag drops a
   medium field to low until the owner marks it fixed or dismissed; it never lowers a high field.
   **A flag is for the whole section it sits on** (0701, owner note 2026-12-30: the flag in TECHNICAL STATS filed
-  *Flag Grade*). One flag on each facts card's heading (TECHNICAL STATS, *Sport climb* FACTS and the like, THE OUTING,
+  *Flag Grade*). One flag on each facts card's heading (TECHNICAL STATS, ROUTE FACTS, PROBLEM FACTS, THE OUTING,
   THE CLIMB) and each crag facts section (WHERE IT STARTS, GEAR & SAFETY, ROCK & DRYING) covers everything the card
   prints, and the sheet lists it: *This flag covers the whole section: Composite grade, Total ascent, Rock…*. The
   grade keeps its level chip and has no flag of its own. A heading over several details (RAPPELS, RACK, ACCESS &
