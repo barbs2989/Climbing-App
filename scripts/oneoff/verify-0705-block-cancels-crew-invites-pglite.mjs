@@ -1,10 +1,10 @@
-// verify-0702-block-cancels-crew-invites-pglite.mjs — a block cancels an unanswered crew invite between the two (0702).
+// verify-0705-block-cancels-crew-invites-pglite.mjs — a block cancels an unanswered crew invite between the two (0705).
 // Replays the migrations into PGlite ONCE and asks the same questions twice, each time of new climbers and crews: just
-// before 0702, where some answers must be wrong (a verifier that cannot fail proves nothing), and just after it, where
+// before 0705, where some answers must be wrong (a verifier that cannot fail proves nothing), and just after it, where
 // all must be right. It stops there: what a later migration decides about invites is that migration's to prove. Every block is written as the signed-in climber, the way blockUser() sends it.
 // No production database, no service key:
-//   node scripts/oneoff/verify-0702-block-cancels-crew-invites-pglite.mjs
-// Exits 1 if an answer after 0702 is wrong, or if none was wrong before it.
+//   node scripts/oneoff/verify-0705-block-cancels-crew-invites-pglite.mjs
+// Exits 1 if an answer after 0705 is wrong, or if none was wrong before it.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -94,8 +94,6 @@ async function ask(set) {
   const agreed = async () => (await one("select agreed_date::text as d from public.crews where id = $1", [invited])).d;
   if ((await agreed()) !== day) throw new Error("setup: the crew did not settle on its day");
   await friends("org", "ann");
-  const full = await tryInvite("org", small, "eve");
-  ok(/full/i.test(full.error || ""), "control: a crew of 2 with one invite waiting is full (" + (full.error || "not refused") + ")");
 
   // 1. The ORGANIZER blocks the climber.
   let was = (await told()).length;
@@ -114,8 +112,9 @@ async function ask(set) {
   ok(!!(await one("select 1 from public.crew_email_invites where crew_id = $1 and claimed_by is null", [mailed])), "an email invite nobody has claimed still waits");
   ok(await accept("ann", theirs), "…and the unrelated organizer's invite can still be accepted");
   ok((await linked("org", "ann")) === 0, "the block still ends the friendship");
-  const freed = await tryInvite("org", small, "eve");
-  ok(!freed.error && (await status("eve", small)) === "invited", "the freed spot in the crew of 2 can be given to somebody else" + (freed.error ? " — " + freed.error : ""));
+  // Since 0703 only a confirmed member takes a spot, so this holds before 0705 too; it must not stop holding.
+  const last = await tryInvite("org", small, "eve");
+  ok(!last.error && (await accept("eve", small)), "the last spot in a crew of 2 can go to somebody else" + (last.error ? " — " + last.error : ""));
 
   // 2. Lifting the block restores nothing, and the organizer may invite again.
   await unblock("org", "ann");
@@ -136,7 +135,7 @@ async function ask(set) {
   // 4. No invites between the two.
   b = await block("dan", "eve");
   ok(!b.error && (await blocked("dan", "eve")), "blocking somebody with no invites works" + (b.error ? " — " + b.error : ""));
-  ok((await status("dan", invited)) === "invited" && (await status("eve", small)) === "invited", "…and their invites from others are untouched");
+  ok((await status("dan", invited)) === "invited" && (await status("eve", small)) === "confirmed", "…and their crews with others are untouched");
 
   // 5. A cancel the database refuses: the block still stands, and the other crews' invites still go.
   const stuck = await crewOf("org"), free = await crewOf("org");
@@ -158,20 +157,20 @@ const ready = async () => {
   place = r ? { col: "route_id", id: r.id, disc: null } : { col: "area_id", id: a.id, disc: "sport" };
 };
 for (const f of fs.readdirSync(DIR).filter((f) => /^\d+_.*\.sql$/.test(f)).sort()) {
-  if (f.startsWith("0702_")) {
+  if (f.startsWith("0705_")) {
     await ready();
-    console.log("BEFORE 0702");
+    console.log("BEFORE 0705");
     before = await ask("a1");
   }
   await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit");
   if (before !== null) break;
 }
-if (before === null) { console.log("0702 is not in supabase/migrations"); process.exit(1); }
-console.log("\nAFTER 0702");
+if (before === null) { console.log("0705 is not in supabase/migrations"); process.exit(1); }
+console.log("\nAFTER 0705");
 await ready();
 const after = await ask("b2");
-console.log(`\nwrong answers: ${before} before 0702, ${after} after`);
-if (!before) console.log("FAILED: nothing was wrong before 0702, so this verifier does not see what it changes");
+console.log(`\nwrong answers: ${before} before 0705, ${after} after`);
+if (!before) console.log("FAILED: nothing was wrong before 0705, so this verifier does not see what it changes");
 if (after) console.log("FAILED: a block does not cancel an unanswered crew invite as decided");
 if (before && !after) console.log("a block cancels an unanswered crew invite between the two, and tells nobody");
 process.exit(before && !after ? 0 : 1);

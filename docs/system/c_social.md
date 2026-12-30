@@ -104,7 +104,7 @@ Database functions called: `check_in_at_route_base`, `route_base_spots`, `admin_
 
 ## What else changes
 
-- Blocking deletes any friendship or request between the two, cancels an unanswered crew invite from one to the other (0702), and silences vouches between them. The crew lists on screen are read again.
+- Blocking deletes any friendship or request between the two, cancels an unanswered crew invite from one to the other (0705), and silences vouches between them. The crew lists on screen are read again.
 - Vouch changes refresh the counts on partner cards.
 - A check-in can change `routes.waypoints`, so the route page's map moves too. Each pin that is placed, moved or held is written to `route_base_pin_changes`.
 - What a restricted climber does sends you no phone notification.

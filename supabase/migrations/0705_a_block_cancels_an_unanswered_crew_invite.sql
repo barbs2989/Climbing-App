@@ -1,8 +1,8 @@
--- 0702 (owner's decision): when one climber blocks another, an UNANSWERED crew invite between the two is cancelled.
+-- 0705 (owner's decision): when one climber blocks another, an UNANSWERED crew invite between the two is cancelled.
 --
 -- Unanswered = a crew_members row still 'invited', where one of the two organizes the crew (crews.created_by) and the
--- other is the climber invited. Whichever of them blocks. The row is deleted, as Withdraw invite does, so the spot it
--- held is free again. Lifting the block does not bring it back; the organizer can invite again.
+-- other is the climber invited. Whichever of them blocks. The row is deleted, as Withdraw invite does.
+-- Lifting the block does not bring it back; the organizer can invite again.
 --
 -- Not touched: somebody already in (confirmed), a request to join (pending), a crew neither of them organizes, and an
 -- email invite nobody has claimed (0700 leaves that waiting). Invites sent before this migration are not repaired.
