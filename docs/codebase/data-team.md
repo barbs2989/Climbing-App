@@ -86,7 +86,7 @@ twice as many, and one researcher takes up to twenty of them: three researchers 
 
 **Two batches may overlap.** While one batch is with the reviewers, the next may be planned and researched: a
 plan never hands out a climb that a batch not yet recorded is working (`record` marks the batch; a batch older
-than three days no longer holds its climbs). Publish one batch at a time.
+than three days no longer holds its climbs). One batch publishes at a time; a second waits for the lock.
 
 Commands that touch the database wait for a place at the database gate (`~/dev/db-throttle`). A session that
 already holds one passes `--slot <its name>`.
@@ -312,7 +312,22 @@ the database gate, so nothing is lost while the table or the database is unavail
 ## Running it
 
 - By hand, as the main session: `claude --agent data-manager`, then "run the next batch".
-- Nothing is scheduled. A recurring run is the owner's to install.
+- **By itself** (owner, 2026-12-30: "figure out a way to set them up automatically", "start them more often"). The agent
+  team's manager keeps two data sessions going (`dataTeamPass()` in `scripts/data-team/auto.mjs`, called by
+  `scripts/system-watch.mjs` every five minutes): when one ends, the next pass starts another.
+  - Each session is a `data-manager` that does one rhythm (three fills, a re-check, a proofread, a rules audit) and
+    ends. It runs on Opus, because nobody else reads the previews before they are applied. A preview writes a reading
+    sheet (`~/dev/data-team/runs/<batch>-read.txt`): every value to be written, beside the quotes it rests on.
+  - Limits, in `scripts/system-team/config.json` › `dataTeam`: 2 at once, 12 starts in 24 hours, none while memory is
+    short. After two sessions in a row that end within 15 minutes (a usage limit, a fault) the next waits 2 hours.
+  - They share one checkout, `~/dev/climbmatch-data-team`. `scripts/data-team/lock.mjs` lets one plan or publish at a
+    time (so the team holds one place at the database gate, never two), and one write the records at a time. An area or
+    climb in another session's open batch is passed over.
+  - Every 4 hours the manager sends the research log, scoreboard, queue and undo files to main in a pull request, and
+    merges it when every check passed. It refuses one that touches anything else. A conflict or a red check is
+    reported in the daily summary and left for a person; the sessions carry on.
+  - **Stop them:** *Pause the team* on the Review desk, or `"enabled": false`. A running session finishes its rhythm.
+  - Do not also run batches from another checkout for long: its scoreboard and queue would conflict with these.
 - **Each role names its model and its effort** (owner, 2026-12-26), and `check:data-team` pins both. A role that
   names neither inherits the session's: the first test agents ran bulk reading at the build session's highest
   effort.

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SUPABASE_URL, headers, requireServiceKey } from "../lib/supabase-env.mjs";
 import { dir } from "./batch.mjs";
+import { withLock } from "./lock.mjs";
 
 const file = () => path.join(dir("state"), "activity.jsonl");
 const read = () => (fs.existsSync(file()) ? fs.readFileSync(file(), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -31,14 +32,13 @@ async function send(row) {
 
 /** Append a row locally, then try to send it. Never throws: the batch does not fail because the log could not be sent. */
 export async function logActivity(row, { online = true } = {}) {
-  const rows = read();
-  rows.push({ ...row, sent: false });
-  write(rows);
+  const rows = withLock("activity", () => { const all = read(); all.push({ ...row, sent: false }); write(all); return all; });
   return online ? syncActivity() : { sent: 0, waiting: rows.filter((r) => !r.sent).length };
 }
 
 /** Send every unsent row, oldest first, a second apart. Stops at the first refusal. */
-export async function syncActivity() {
+export const syncActivity = () => withLock("activity", sendWaiting);
+async function sendWaiting() {
   const rows = read();
   let sent = 0, why = null;
   for (const r of rows) {

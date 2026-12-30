@@ -349,6 +349,46 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
   ok(shapeErrors(F("approach_variants"), [{ name: "a", primary: true }, { name: "b", primary: true }]).length > 0 && shapeErrors(F("rappel_detail"), [{ n: 1, length: 30 }]).length > 0, "two primary ways in, or a rappel row keyed length, are refused");
 }
 
+{
+  const sheet = pub.readingSheet({ targets: [{ id: "r1", kind: "route", name: "Arete", grade: "5.9", area_name: "Crag" }], texts: [{ target: "r1", field: "beta", value: "Start left.", facts_used: ["f2"] }],
+    facts: [{ id: "f1", target: "r1", field: "bolts", value: 7, final: { usable: true }, evidence: [{ quote: "7 bolts", publisher: "P", found: "exact" }, { quote: "gone", found: false }] }, { id: "f2", target: "r1", field: "beta", value: "x", final: { usable: true }, evidence: [{ quote: "begin on the left", publisher: "P", found: "exact" }] }, { id: "f3", target: "r1", field: "bolts", value: 9, final: { usable: false }, evidence: [] }] }, ["r1/bolts", "r1/beta"]);
+  ok(/Arete/.test(sheet) && /beta: Start left\./.test(sheet) && /"begin on the left"/.test(sheet) && /bolts: 7\n\s+"7 bolts"/.test(sheet) && !/gone|9"/.test(sheet), "the reading sheet shows each value to be written beside the quotes it rests on");
+}
+
+// ── two sessions at once, kept going by the manager ───────────────────────────────────────────────────────────
+{
+  const { tryLock, unlock, withLock } = await import("./lock.mjs"), auto = await import("./auto.mjs"), { spawnSync } = await import("node:child_process");
+  const other = (body) => spawnSync(process.execPath, ["--input-type=module", "-e", `const { tryLock, withLock } = await import(${JSON.stringify(new URL("./lock.mjs", import.meta.url).href)}); ${body}`], { env: process.env, encoding: "utf8" });
+  ok(tryLock("files") && other('process.stdout.write(String(tryLock("files")))').stdout === "false", "a second process does not get a lock that is held");
+  ok(tryLock("files"), "the process that holds a lock may take it again");
+  unlock("files");
+  ok(other('process.stdout.write(String(tryLock("files")))').stdout === "false", "and still holds it until the outer use ends");
+  unlock("files");
+  ok(other('process.stdout.write(String(tryLock("files")))').stdout === "true", "a released lock is free");
+  other('tryLock("files"); process.kill(process.pid, "SIGKILL")');
+  ok(fs.existsSync(path.join(batch.dir("locks"), "files.lock")) && tryLock("files"), "a lock whose owner died is taken over");
+  unlock("files");
+  let left = null;
+  await withLock("files", async () => { left = "x"; }).then(() => { left = tryLock("files"); unlock("files"); });
+  ok(left === true && !fs.existsSync(path.join(batch.dir("locks"), "files.lock")), "an async holder releases when it finishes");
+  throws(() => withLock("files", () => { throw new Error("x"); }), "a failing holder passes its error on");
+  ok(!fs.existsSync(path.join(batch.dir("locks"), "files.lock")), "and releases the lock");
+
+  const cfg = { sessions: 2, perDay: 4, gapMinutes: 10, maxHours: 8, shortMinutes: 15, restMinutes: 120 }, t = Date.parse("2026-12-30T12:00:00Z"), at = (min) => new Date(t - min * 60000).toISOString();
+  const run = (m, e) => ({ at: at(m), ...(e == null ? {} : { ended: at(e) }) }), may = (r) => auto.mayStart(r, t, cfg).ok;
+  ok(may([]) && may([run(60)]) && !may([run(60), run(30)]), "two sessions are kept going, never three");
+  ok(!may([run(5)]) && !may([run(1000, 900), run(800, 700), run(600, 500), run(400, 300)]), "a gap between starts, and a limit a day");
+  ok(!may([run(60, 55), run(40, 35)]) && may([run(300, 295), run(200, 195)]) && may([run(200, 100), run(40, 35)]), "two sessions that end at once make the next one wait");
+  const job = (m, tasks) => ({ updatedAt: at(m), inFlight: { tasks } }), w = (state, j) => auto.atWork(run(120), { state }, j, t, cfg);
+  ok(w("working", null) && w("blocked", job(60, 1)) && w("done", job(60, 1)) && !w("blocked", job(60, 0)) && !w("done", job(60, 0)) && !w("failed", job(60, 1)), "a session waiting for its agents is at work; one with nothing in flight has ended");
+  ok(!auto.atWork(run(500), { state: "working" }, null, t, cfg) && !auto.atWork(run(60), undefined, null, t, cfg), "one past its hours, or gone, no longer holds a place");
+  const pr = (o) => auto.shipStep({ state: "OPEN", mergeable: "MERGEABLE", files: ["records/undo/a.json"], checks: ["pass", "skipping"], ...o });
+  ok(pr({}) === "merge" && pr({ checks: [] }) === "wait" && pr({ checks: ["skipping"] }) === "wait" && pr({ checks: ["pass", "pending"] }) === "wait" && pr({ mergeable: "UNKNOWN" }) === "wait" && pr({ state: "MERGED" }) === "merged", "records merge only when every check has passed");
+  ok([{ files: ["records/undo/a.json", "lib/db.js"] }, { files: [] }, { files: ["records/undo.mjs"] }, { checks: ["pass", "fail"] }, { mergeable: "CONFLICTING" }, { state: "CLOSED" }].every((o) => /^stuck/.test(pr(o))), "a records pull request that touches code, fails or conflicts is never merged");
+  const two = [{ id: "a", state: "x", priority: 9, routes: 9 }, { id: "b", state: "x", priority: 1, routes: 9 }];
+  ok(plan.pickArea(two, {}, { busy: new Set(["a"]) }).id === "b" && plan.pickArea(two, {}, {}).id === "a", "an area another session is working is passed over");
+}
+
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.error(`check:data-team: ${failed} of ${n} checks failed`); process.exit(1); }
 console.log(`check:data-team: ${n} checks passed (${FIELDS.length} fields, ${sources.REGISTRY.length} publishers, ${Object.keys(RUNS_AT).length} roles)`);
