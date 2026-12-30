@@ -19,7 +19,8 @@
   "dt-2026-12-27-fill-008",
   "dt-2026-12-27-fill-009",
   "dt-2026-12-27-verify-010",
-  "dt-2026-12-27-fill-011"
+  "dt-2026-12-27-fill-011",
+  "dt-2026-12-30-fill-001"
  ],
  "cells": {
   "mountainproject|elevation_ft|crag": {
@@ -2011,18 +2012,18 @@
    "turned_down": 1
   },
   "mountainproject|fixed_gear|crag": {
-   "cited": 18,
-   "found": 18,
+   "cited": 23,
+   "found": 19,
    "unread": 0,
    "confirmed": 4,
-   "turned_down": 14
+   "turned_down": 15
   },
   "mountainproject|comms|crag": {
-   "cited": 23,
-   "found": 23,
+   "cited": 63,
+   "found": 63,
    "unread": 0,
    "confirmed": 0,
-   "turned_down": 23
+   "turned_down": 63
   },
   "jeffcosheriffco.gov|emergency|crag": {
    "cited": 20,
@@ -3437,6 +3438,41 @@
    "unread": 0,
    "confirmed": 0,
    "turned_down": 5
+  },
+  "sierradrifters.com|comms|crag": {
+   "cited": 40,
+   "found": 40,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 40
+  },
+  "calflyfisher.com|comms|crag": {
+   "cited": 20,
+   "found": 0,
+   "unread": 20,
+   "confirmed": 0,
+   "turned_down": 0
+  },
+  "monocounty.ca.gov|emergency|crag": {
+   "cited": 160,
+   "found": 120,
+   "unread": 40,
+   "confirmed": 0,
+   "turned_down": 120
+  },
+  "monosar.org|emergency|crag": {
+   "cited": 120,
+   "found": 120,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 120
+  },
+  "nih.org|emergency|crag": {
+   "cited": 40,
+   "found": 0,
+   "unread": 40,
+   "confirmed": 0,
+   "turned_down": 0
   }
  },
  "fields": {
@@ -4239,26 +4275,26 @@
    "sampled": 3
   },
   "fixed_gear|crag": {
-   "wanted": 63,
-   "facts": 18,
+   "wanted": 103,
+   "facts": 23,
    "usable": 4,
    "published": 4,
-   "dry": 48,
+   "dry": 83,
    "blank": 0
   },
   "emergency|crag": {
-   "wanted": 65,
-   "facts": 301,
+   "wanted": 105,
+   "facts": 501,
    "usable": 159,
    "published": 65,
    "dry": 0,
    "blank": 0,
-   "sampled": 44,
-   "sample_missed": 27
+   "sampled": 81,
+   "sample_missed": 64
   },
   "comms|crag": {
-   "wanted": 65,
-   "facts": 35,
+   "wanted": 105,
+   "facts": 75,
    "usable": 12,
    "published": 11,
    "dry": 30,
