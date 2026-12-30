@@ -77,7 +77,8 @@ out and listed for the owner. Until 2026-12-30 the last one silently replaced th
 **Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
 keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
 when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
-from the next county). Run the preview again afterwards.
+from the next county). Run the preview again afterwards. Running any earlier step again
+also throws the old preview away, so a re-checked batch is always read again before it goes live.
 
 **A thin batch takes more climbs.** When the climbs picked have little left to find (under about eight open
 fields a climb, as on a return visit to a crag), a crag gives up to twice as many climbs and the batch up to
@@ -171,6 +172,7 @@ were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 
 A re-check also passes over a stored **0 pitches**: it is the catalog's default on about 185,000 climbs and means
 nobody recorded a count, so a publisher saying 1 is not a disagreement for the owner.
+Figures are compared in the field's own unit (115 ft is 35 m), compass words as letters, and PG13 as PG-13.
 
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
