@@ -17,7 +17,9 @@
   "dt-2026-12-27-fill-006",
   "dt-2026-12-27-fill-007",
   "dt-2026-12-27-fill-008",
-  "dt-2026-12-27-fill-009"
+  "dt-2026-12-27-fill-009",
+  "dt-2026-12-27-verify-010",
+  "dt-2026-12-27-fill-011"
  ],
  "cells": {
   "mountainproject|elevation_ft|crag": {
@@ -56,18 +58,18 @@
    "turned_down": 0
   },
   "mountainproject|bolts|crag": {
-   "cited": 53,
-   "found": 45,
+   "cited": 56,
+   "found": 48,
    "unread": 0,
-   "confirmed": 42,
+   "confirmed": 45,
    "turned_down": 3
   },
   "mountainproject|anchor|crag": {
-   "cited": 78,
-   "found": 73,
+   "cited": 80,
+   "found": 75,
    "unread": 0,
-   "confirmed": 70,
-   "turned_down": 3
+   "confirmed": 71,
+   "turned_down": 4
   },
   "mountainproject|rope_length_m|crag": {
    "cited": 42,
@@ -91,10 +93,10 @@
    "turned_down": 0
   },
   "mountainproject|beta|crag": {
-   "cited": 247,
-   "found": 242,
+   "cited": 260,
+   "found": 255,
    "unread": 2,
-   "confirmed": 238,
+   "confirmed": 251,
    "turned_down": 4
   },
   "summitpost|bolts|crag": {
@@ -147,10 +149,10 @@
    "turned_down": 1
   },
   "mountainproject|crux|crag": {
-   "cited": 84,
-   "found": 77,
+   "cited": 85,
+   "found": 78,
    "unread": 1,
-   "confirmed": 75,
+   "confirmed": 76,
    "turned_down": 2
   },
   "mountainproject|detailed_rack|crag": {
@@ -189,10 +191,10 @@
    "turned_down": 5
   },
   "mountainproject|hazards|crag": {
-   "cited": 81,
-   "found": 66,
+   "cited": 82,
+   "found": 67,
    "unread": 1,
-   "confirmed": 34,
+   "confirmed": 35,
    "turned_down": 32
   },
   "sloperclimbing.com|sun|crag": {
@@ -357,10 +359,10 @@
    "turned_down": 0
   },
   "mountainproject|watch_out|crag": {
-   "cited": 12,
-   "found": 11,
+   "cited": 13,
+   "found": 12,
    "unread": 0,
-   "confirmed": 11,
+   "confirmed": 12,
    "turned_down": 0
   },
   "rakkup.com|location|crag": {
@@ -462,10 +464,10 @@
    "turned_down": 20
   },
   "mountainproject|rock|crag": {
-   "cited": 77,
-   "found": 77,
+   "cited": 80,
+   "found": 80,
    "unread": 0,
-   "confirmed": 74,
+   "confirmed": 77,
    "turned_down": 3
   },
   "spearheadadventure.com|rock|crag": {
@@ -546,10 +548,10 @@
    "turned_down": 0
   },
   "themountainguides.com|rock|crag": {
-   "cited": 10,
-   "found": 10,
+   "cited": 12,
+   "found": 12,
    "unread": 0,
-   "confirmed": 10,
+   "confirmed": 12,
    "turned_down": 0
   },
   "mt-adventures.blogspot.com|beta|crag": {
@@ -679,10 +681,10 @@
    "turned_down": 1
   },
   "57hours.com|rock|crag": {
-   "cited": 12,
-   "found": 12,
+   "cited": 15,
+   "found": 15,
    "unread": 0,
-   "confirmed": 0,
+   "confirmed": 3,
    "turned_down": 12
   },
   "sloperclimbing.com|blurb|crag": {
@@ -833,10 +835,10 @@
    "turned_down": 0
   },
   "valdezalaska.org|season_months|mountain": {
-   "cited": 1,
-   "found": 1,
+   "cited": 2,
+   "found": 2,
    "unread": 0,
-   "confirmed": 1,
+   "confirmed": 2,
    "turned_down": 0
   },
   "alaskaiceclimbing.com|fa|mountain": {
@@ -1092,11 +1094,11 @@
    "turned_down": 10
   },
   "wikipedia.org|rock|mountain": {
-   "cited": 14,
-   "found": 14,
+   "cited": 15,
+   "found": 15,
    "unread": 0,
    "confirmed": 4,
-   "turned_down": 10
+   "turned_down": 11
   },
   "mountainproject|max_angle|mountain": {
    "cited": 5,
@@ -2009,18 +2011,18 @@
    "turned_down": 1
   },
   "mountainproject|fixed_gear|crag": {
-   "cited": 17,
-   "found": 17,
+   "cited": 18,
+   "found": 18,
    "unread": 0,
-   "confirmed": 3,
+   "confirmed": 4,
    "turned_down": 14
   },
   "mountainproject|comms|crag": {
-   "cited": 10,
-   "found": 10,
+   "cited": 23,
+   "found": 23,
    "unread": 0,
    "confirmed": 0,
-   "turned_down": 10
+   "turned_down": 23
   },
   "jeffcosheriffco.gov|emergency|crag": {
    "cited": 20,
@@ -2149,11 +2151,11 @@
    "turned_down": 0
   },
   "mountainproject|length_m|mountain": {
-   "cited": 1,
-   "found": 1,
+   "cited": 40,
+   "found": 40,
    "unread": 0,
-   "confirmed": 1,
-   "turned_down": 0
+   "confirmed": 35,
+   "turned_down": 5
   },
   "summitpost|parking_name|mountain": {
    "cited": 11,
@@ -3302,33 +3304,166 @@
    "unread": 0,
    "confirmed": 64,
    "turned_down": 7
+  },
+  "alaskaiceclimbing.com|grade|mountain": {
+   "cited": 20,
+   "found": 20,
+   "unread": 0,
+   "confirmed": 15,
+   "turned_down": 5
+  },
+  "alaskaiceclimbing.com|ice_grade|mountain": {
+   "cited": 20,
+   "found": 20,
+   "unread": 0,
+   "confirmed": 17,
+   "turned_down": 3
+  },
+  "mountainproject|pitches|mountain": {
+   "cited": 18,
+   "found": 18,
+   "unread": 0,
+   "confirmed": 18,
+   "turned_down": 0
+  },
+  "americanalpineclub|length_m|mountain": {
+   "cited": 3,
+   "found": 3,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 2
+  },
+  "alaskaiceclimbing.com|length_m|mountain": {
+   "cited": 20,
+   "found": 20,
+   "unread": 0,
+   "confirmed": 15,
+   "turned_down": 5
+  },
+  "americanalpineclub|pitches|mountain": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 0
+  },
+  "mountainproject|grade|mountain": {
+   "cited": 24,
+   "found": 19,
+   "unread": 0,
+   "confirmed": 15,
+   "turned_down": 4
+  },
+  "mountainproject|ice_grade|mountain": {
+   "cited": 24,
+   "found": 19,
+   "unread": 0,
+   "confirmed": 17,
+   "turned_down": 2
+  },
+  "erikweihenmayer.com|pitches|mountain": {
+   "cited": 2,
+   "found": 2,
+   "unread": 0,
+   "confirmed": 2,
+   "turned_down": 0
+  },
+  "mountainproject|commitment|mountain": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 0
+  },
+  "erikweihenmayer.com|length_m|mountain": {
+   "cited": 2,
+   "found": 2,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 2
+  },
+  "alaskaiceclimbing.com|pitches|mountain": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 1,
+   "turned_down": 0
+  },
+  "substack.com|rock|mountain": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 1
+  },
+  "57hours.com|comms|crag": {
+   "cited": 13,
+   "found": 13,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 13
+  },
+  "themountainguides.com|comms|crag": {
+   "cited": 12,
+   "found": 12,
+   "unread": 0,
+   "confirmed": 12,
+   "turned_down": 0
+  },
+  "sanjuancountyut.gov|emergency|crag": {
+   "cited": 75,
+   "found": 75,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 75
+  },
+  "blm|emergency|crag": {
+   "cited": 75,
+   "found": 50,
+   "unread": 0,
+   "confirmed": 25,
+   "turned_down": 25
+  },
+  "sanjuanhealth.org|emergency|crag": {
+   "cited": 50,
+   "found": 50,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 50
+  },
+  "blm|permit|crag": {
+   "cited": 5,
+   "found": 5,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 5
   }
  },
  "fields": {
   "bolts|crag": {
-   "wanted": 95,
-   "facts": 53,
-   "usable": 42,
-   "published": 41,
-   "dry": 43,
+   "wanted": 120,
+   "facts": 56,
+   "usable": 45,
+   "published": 44,
+   "dry": 65,
    "blank": 0,
    "sampled": 4
   },
   "prot_rating|crag": {
-   "wanted": 140,
+   "wanted": 145,
    "facts": 5,
    "usable": 5,
    "published": 5,
-   "dry": 135,
+   "dry": 140,
    "blank": 0,
    "sampled": 1
   },
   "ffa|crag": {
-   "wanted": 140,
+   "wanted": 145,
    "facts": 16,
    "usable": 15,
    "published": 7,
-   "dry": 124,
+   "dry": 129,
    "blank": 0
   },
   "location|crag": {
@@ -3341,39 +3476,40 @@
    "sampled": 13
   },
   "crux|crag": {
-   "wanted": 127,
-   "facts": 83,
-   "usable": 76,
-   "published": 64,
-   "dry": 51,
+   "wanted": 132,
+   "facts": 84,
+   "usable": 77,
+   "published": 65,
+   "dry": 55,
    "blank": 6,
    "sampled": 7,
    "sample_missed": 2
   },
   "rock|crag": {
-   "wanted": 135,
-   "facts": 129,
-   "usable": 102,
-   "published": 101,
+   "wanted": 140,
+   "facts": 134,
+   "usable": 107,
+   "published": 106,
    "dry": 9,
    "blank": 0,
    "sampled": 3
   },
   "anchor|crag": {
-   "wanted": 137,
-   "facts": 77,
-   "usable": 68,
-   "published": 68,
-   "dry": 62,
+   "wanted": 142,
+   "facts": 79,
+   "usable": 69,
+   "published": 69,
+   "dry": 65,
    "blank": 0,
-   "sampled": 5
+   "sampled": 6,
+   "sample_missed": 1
   },
   "sun|crag": {
-   "wanted": 138,
+   "wanted": 143,
    "facts": 11,
    "usable": 11,
    "published": 11,
-   "dry": 127,
+   "dry": 132,
    "blank": 0,
    "sampled": 1
   },
@@ -3403,12 +3539,12 @@
    "sampled": 12
   },
   "beta|crag": {
-   "wanted": 140,
-   "facts": 247,
-   "usable": 240,
-   "published": 106,
+   "wanted": 145,
+   "facts": 260,
+   "usable": 253,
+   "published": 108,
    "dry": 8,
-   "blank": 24,
+   "blank": 27,
    "sampled": 31,
    "sample_missed": 4
   },
@@ -3423,11 +3559,11 @@
    "sample_missed": 1
   },
   "rope_length_m|crag": {
-   "wanted": 139,
+   "wanted": 144,
    "facts": 41,
    "usable": 21,
    "published": 21,
-   "dry": 98,
+   "dry": 103,
    "blank": 0
   },
   "rope_type|crag": {
@@ -3439,11 +3575,11 @@
    "blank": 0
   },
   "rope_note|crag": {
-   "wanted": 140,
+   "wanted": 145,
    "facts": 10,
    "usable": 6,
    "published": 6,
-   "dry": 131,
+   "dry": 136,
    "blank": 0
   },
   "access|crag": {
@@ -3457,31 +3593,31 @@
    "sample_missed": 1
   },
   "permit|crag": {
-   "wanted": 140,
-   "facts": 164,
+   "wanted": 145,
+   "facts": 169,
    "usable": 144,
    "published": 46,
    "dry": 90,
-   "blank": 4,
-   "sampled": 14,
-   "sample_missed": 4
+   "blank": 7,
+   "sampled": 15,
+   "sample_missed": 5
   },
   "hazards|crag": {
-   "wanted": 132,
-   "facts": 84,
-   "usable": 36,
-   "published": 30,
-   "dry": 68,
+   "wanted": 137,
+   "facts": 85,
+   "usable": 37,
+   "published": 31,
+   "dry": 72,
    "blank": 4,
    "sampled": 1,
    "sample_missed": 1
   },
   "watch_out|crag": {
-   "wanted": 139,
-   "facts": 11,
-   "usable": 10,
-   "published": 7,
-   "dry": 128,
+   "wanted": 144,
+   "facts": 12,
+   "usable": 11,
+   "published": 8,
+   "dry": 132,
    "blank": 3,
    "sampled": 1
   },
@@ -3697,11 +3833,11 @@
    "blank": 1
   },
   "rock|mountain": {
-   "wanted": 133,
-   "facts": 52,
+   "wanted": 135,
+   "facts": 53,
    "usable": 36,
    "published": 36,
-   "dry": 84,
+   "dry": 85,
    "blank": 0,
    "sampled": 2
   },
@@ -4061,9 +4197,9 @@
    "blank": 0
   },
   "season_months|mountain": {
-   "wanted": 22,
-   "facts": 12,
-   "usable": 11,
+   "wanted": 23,
+   "facts": 13,
+   "usable": 12,
    "published": 11,
    "dry": 10,
    "blank": 0
@@ -4094,38 +4230,39 @@
    "blank": 0
   },
   "length_m|mountain": {
-   "wanted": 22,
-   "facts": 2,
-   "usable": 2,
-   "published": 2,
+   "wanted": 61,
+   "facts": 44,
+   "usable": 36,
+   "published": 6,
    "dry": 20,
-   "blank": 0
+   "blank": 0,
+   "sampled": 3
   },
   "fixed_gear|crag": {
-   "wanted": 38,
-   "facts": 17,
-   "usable": 3,
-   "published": 3,
-   "dry": 24,
+   "wanted": 63,
+   "facts": 18,
+   "usable": 4,
+   "published": 4,
+   "dry": 48,
    "blank": 0
   },
   "emergency|crag": {
-   "wanted": 40,
-   "facts": 151,
-   "usable": 134,
-   "published": 40,
+   "wanted": 65,
+   "facts": 301,
+   "usable": 159,
+   "published": 65,
    "dry": 0,
    "blank": 0,
-   "sampled": 11,
-   "sample_missed": 3
+   "sampled": 44,
+   "sample_missed": 27
   },
   "comms|crag": {
-   "wanted": 40,
-   "facts": 10,
-   "usable": 0,
-   "published": 0,
+   "wanted": 65,
+   "facts": 35,
+   "usable": 12,
+   "published": 11,
    "dry": 30,
-   "blank": 0
+   "blank": 1
   },
   "blurb|mountain": {
    "wanted": 13,
@@ -4350,6 +4487,42 @@
    "published": 1,
    "dry": 0,
    "blank": 0
+  },
+  "grade|mountain": {
+   "wanted": 40,
+   "facts": 35,
+   "usable": 23,
+   "published": 7,
+   "dry": 8,
+   "blank": 0,
+   "sampled": 5,
+   "sample_missed": 1
+  },
+  "ice_grade|mountain": {
+   "wanted": 40,
+   "facts": 34,
+   "usable": 25,
+   "published": 9,
+   "dry": 8,
+   "blank": 0,
+   "sampled": 1
+  },
+  "commitment|mountain": {
+   "wanted": 1,
+   "facts": 1,
+   "usable": 1,
+   "published": 0,
+   "dry": 0,
+   "blank": 0
+  },
+  "pitches|mountain": {
+   "wanted": 40,
+   "facts": 19,
+   "usable": 19,
+   "published": 5,
+   "dry": 21,
+   "blank": 0,
+   "sampled": 3
   }
  }
 }

@@ -2,8 +2,7 @@
 
 A team of agents that researches and fills route and area data, and re-checks what is already live
 (owner, 2026-12-26). Each role has one job and only the tools that job needs. Every step that can be a script is
-a script. The team logs every finished step to an admin-only table; the Review desk's **Data team** section over
-that table is its own pull request, which lands once the table is live.
+a script. The team reports to the Review desk's **Data team** section (`review.html#datateam`).
 
 Read this before you run a batch, change a role, or change what the team is allowed to write.
 
@@ -149,6 +148,14 @@ can be edited to get through one. This catches a skipped step or a hand edit; it
 - Levels are checked again at publish by `validateEntry()` in `scripts/lib/research-ledger.mjs`, the rule
   `enrich:apply` enforces. The ledger and the lock rules are [research-ledger.md](research-ledger.md).
 
+### A doubt travels, a yes does not
+
+The Reviewer reads a shared fact once per crag, and a confirm stays at that crag, since it may rest on the page
+naming it. A downgrade or reject also covers every other crag in the batch resting on the same words from the same
+page, unless that crag has its own confirm. Before 2026-12-30 it did not: 58 facts in earlier batches went live
+beside a copy the Reviewer had doubted. Read by hand, 34 were right (the doubt was about the other place) and 24
+were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
+
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
 A text fails when any of these is true:
@@ -276,10 +283,6 @@ are not filled by the team. Four cells were written as sentences on 2026-12-26 a
   scripts in rotation, with the size of its output compared with the last run.
 
 ## The dashboard
-
-The desk section is not in this change: it reads a table that exists only after migration 0695 has applied, and
-`check:schema-drift` rightly refuses a read of a table the database does not have. It follows in its own pull
-request. Until then `npm run data-team -- status` prints where each batch is.
 
 `data_team_activity` (migration 0695): one row per finished step with counts, and one scoreboard row per batch.
 Admins read it; only the service key writes. A row is saved on the machine first and sent when a command holds

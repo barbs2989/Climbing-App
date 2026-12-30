@@ -172,6 +172,11 @@ ev.applyVerdicts(bq, [{ id: "f1", decision: "reject", page_shows: false }]);
 ok(!bq.facts[0].final.usable && !bq.facts[1].final.usable && !bq.facts[2].final.usable, "a reject covers every copy at that crag, including one the script had passed; the other crag's copy got no verdict and is not usable");
 ev.applyVerdicts(bq, [{ id: "f1", decision: "confirm", page_shows: true }, { id: "f3", decision: "confirm", page_shows: true }]);
 ok(bq.facts.every((x) => x.final.usable), "a confirm covers every copy too");
+bq.facts[2] = { ...bq.facts[2], pre: "usable", needs_review: null };
+ev.applyVerdicts(bq, [{ id: "f1", decision: "downgrade", page_shows: true }]);
+ok(!bq.facts[2].final.usable, "a doubt covers another crag's copy resting on the same words, though the script had passed it");
+ev.applyVerdicts(bq, [{ id: "f1", decision: "downgrade", page_shows: true }, { id: "f3", decision: "confirm", page_shows: true }]);
+ok(bq.facts[2].final.usable, "a crag with its own confirm keeps it");
 
 // ── 5. the copy check ─────────────────────────────────────────────────────────────────────────────────────────
 const src = cc.sourceContext([PAGE]);

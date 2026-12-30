@@ -297,6 +297,8 @@ export async function checkBatch(b, { fetchText, now = Date.now(), log = () => {
  * batch (2026-12-26) asked for the same rock type nine times and would have sampled one permit sentence twenty.
  */
 const reviewKey = (b, x) => { const t = targetOf(b, x.target) || {}; return [t.kind === "area" ? t.id : t.area_id, x.field, JSON.stringify(x.value), (x.evidence || []).map((e) => e.url + "#" + e.quote).sort().join("|")].join("\u0001"); };
+// The same without the crag: the same words from the same page, used for a neighbouring crag.
+const claimKey = (x) => [x.field, JSON.stringify(x.value), (x.evidence || []).map((e) => e.url + "#" + e.quote).sort().join("|")].join("\u0001");
 export function reviewReps(b) {
   const first = new Map(), members = new Map(), rep = new Map();
   for (const x of b.facts || []) { const k = reviewKey(b, x); members.set(k, [...(members.get(k) || []), x]); if (x.needs_review && !first.has(k)) first.set(k, x); }
@@ -306,9 +308,14 @@ export function reviewReps(b) {
 
 export function applyVerdicts(b, verdicts) {
   const by = new Map((verdicts || []).map((v) => [v.id, v])), reps = reviewReps(b);
+  // A DOUBT TRAVELS, A YES DOES NOT. A confirm may rest on the page naming that crag, so it stays at the crag. A
+  // doubt covers every crag resting on the same words: on 2026-12-30 a "no entrance fee" the Reviewer had lowered
+  // at one Indian Creek wall (the page goes on to list paid permits) was about to be written at the next one.
+  const doubts = new Map();
+  for (const x of b.facts || []) { const v = by.get(x.id); if (v && (v.decision === "reject" || v.decision === "downgrade") && !doubts.has(claimKey(x))) doubts.set(claimKey(x), v); }
   for (const fact of b.facts || []) {
     const t = targetOf(b, fact.target), f = t && fieldOf(t.kind, fact.field), rep = (reps.get(fact.id) || {}).rep;
-    const v = by.get(fact.id) || (rep && by.get(rep.id)) || null;
+    const v = by.get(fact.id) || (rep && by.get(rep.id)) || doubts.get(claimKey(fact)) || null;
     fact.verdict = v && ["confirm", "downgrade", "reject"].includes(v.decision) ? { decision: v.decision, page_shows: !!v.page_shows, reason: String(v.reason || "").slice(0, 300) } : null;
     let usable = fact.pre === "usable", level = fact.level;
     if (fact.pre === "no") usable = false;
