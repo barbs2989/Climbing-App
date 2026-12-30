@@ -72,7 +72,8 @@ about safety, conditions or a partner; then what stops them; then what confuses 
   command and written NOWHERE ELSE: this repository is public.
 - Before filing, look whether it is known: the list below, and `gh pr list --state open --limit 40`.
 
-YOUR LAST ACT, after `close` and after filing, is:
+YOUR LAST ACT, after `close` and after filing, is the command below. Run it in the same sitting: never leave a
+command waiting in the background to file or finish later.
   walked <walk id> "<what you tested, in two or three plain sentences>" "<what you could not, and why>"
 If you did not get to the main thing your walk asks for, add `--partly`: the walk comes round again soon.
 Be honest in the second part: the next Tester on this walk starts from it. A walk that ends without this command

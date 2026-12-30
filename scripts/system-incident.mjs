@@ -44,6 +44,11 @@ function kick() {
     execFileSync("launchctl", ["kickstart", "gui/" + process.getuid() + "/com.climbmatch.system-watch"], { stdio: "ignore", timeout: 10000 });
   } catch { /* not installed here, or already running: the manager's next pass picks it up */ }
 }
+function walkBegan() {
+  const two = Date.now() - 2 * 3600000; let last = 0;
+  try { last = Math.max(0, ...(JSON.parse(fs.readFileSync(process.env.SYSTEM_WATCH_STATE || path.join(os.homedir(), "dev", "climbmatch-system-watch-state.json"), "utf8")).walks || []).map((w) => Date.parse(w.at) || 0)); } catch { /* no manager here */ }
+  return new Date(Math.max(two, last)).toISOString();
+}
 // THE READER'S FINDING. Nobody measured it and no phone reported it, so it starts no fix. It is filed as "noticed", the
 // manager has a second reader check it, and only what holds is put to the owner. `id` is a PART id here, not a problem's.
 if (cmd === "found") {
@@ -59,8 +64,9 @@ if (cmd === "found") {
   if ((await get("?select=id&fingerprint=eq." + encodeURIComponent(fingerprint) + "&or=(resolved_at.is.null,resolved_at.gte." + new Date(Date.now() - 30 * 864e5).toISOString() + ")")).length) { console.log("already filed, open or settled in the last 30 days: nothing written."); process.exit(0); }
   // THREE A READING, and a reading is of ONE part: the count is of this part's findings, so three filed on other
   // parts (by an earlier reading, or by hand) never leave a whole reading unable to file.
-  // The Tester files on whatever part the fault is, so its limit is of a walk (four) and not of a part.
-  if (seen) { const mine = await get("?select=id&evidence->>seen=not.is.null&opened_at=gte." + new Date(Date.now() - 2 * 3600000).toISOString()); if (mine.length >= 4) die("four findings are already filed by this walk; that is the limit"); }
+  // The Tester files on whatever part the fault is, so its limit is of a walk (four) and not of a part:
+  // counted from when the manager started this walk, or over two hours when a person runs one by hand.
+  if (seen) { const mine = await get("?select=id&evidence->>seen=not.is.null&opened_at=gte." + walkBegan()); if (mine.length >= 4) die("four findings are already filed by this walk; that is the limit. Do not wait for it to lift: name what is left in the second part of `walked`, for the next Tester"); }
   const today = seen ? [] : await get("?select=id&evidence->>seen=is.null&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
   if (today.length >= 3) die("three findings are already filed for " + part.label + " in the last 20 hours; keep the rest for its next reading, most serious first");
   const row = { fingerprint, part: part.id, agent: part.agent, title: ((seen ? "Found by testing: " : "Found by reading: ") + title).slice(0, 160), detail, evidence: { found: true, ...(seen ? { seen } : {}) }, state: "noticed", owner_reason: null,
