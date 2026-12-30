@@ -45214,4 +45214,38 @@ Checked `wa_little_annapurna_northwest_buttress`, `wa_little_annapurna_south_fac
 
 0 confirmed errors fixed, 2 flagged for human review, 8 clean.
 
-Next batch continues id-ascending from `wa_lizard_mountain_south_route`.
+## 2026-12-30 — Pass 10, Batch 687
+
+Checked `wa_luahna_peak_east_slopes`, `wa_luna_glacier`, `wa_lundin_peak_east_ridge`,
+`wa_lundin_peak_northwest_face`, `wa_lundin_peak_south_face_left`, `wa_lundin_peak_southeast_ridge`,
+`wa_lundin_peak_west_ridge`, `wa_magic_mountain_north_face`, `wa_magic_mountain_northeast_couloir`,
+`wa_magic_mountain_south_ridge`.
+
+- **wa_luahna_peak_east_slopes** — `fa` (Rodney Glisan, H.H. Prouty, Winthrop Stone, C.W.
+  Whittlesey, Mazamas, Aug 13 1911) and `high_point_ft` (8445) both match Wikipedia exactly.
+- **wa_luna_glacier** — `fa` (Fred & Helmy Beckey, 1940) matches OpenBeta and Wikipedia's Phantom
+  Peak article. Phantom Peak's stored `high_point_ft` (8016) sits close to Wikipedia's Picket Range
+  table figure (8004 ft); WTA's conflicting 8207 ft looks like it's actually Mount Challenger's
+  figure misattributed — left as-is.
+- **wa_lundin_peak_east_ridge / southeast_ridge / west_ridge** and **wa_magic_mountain_north_face /
+  northeast_couloir** — `high_point_ft` (6057 for Lundin, 7610 for Magic Mountain) matches Mountain
+  Project/Wikipedia/WTA exactly across all five routes.
+- **wa_magic_mountain_south_ridge** — `fa` (Calder Bressler, Ray Clough, Bill Cox, Tom Myers, July
+  1938) and `high_point_ft` (7610) both match Wikipedia/Mountain Project exactly.
+- **wa_lundin_peak_west_ridge** — the hazards entry "documented fatal fall, 1980" checks out against
+  an AAC accident report: Jerry Pruitt fell 600 ft descending unroped on Oct 11 1980 after loose
+  rock shifted underfoot — matches the stored loose-rock/talus hazard precisely.
+- **wa_lundin_peak_northwest_face** — `fa` (Dan Davis, Sept 29 1968) isn't findable in any source,
+  but the row is a thin stub (no grade/pitches/length recorded) consistent with an undocumented
+  minor line — nothing to flag.
+- **wa_lundin_peak_south_face_left** — flagged for human review, not fixed. Its dimensions (500
+  ft/152 m, 4 pitches, Grade II, 5.10) match Mountain Project's plain "South Face" route exactly,
+  but that route's confirmed `fa` is Jim Crooks & Ed Kennedy, 1941 — not Mike & Don Preiss. The
+  Preiss name only appears on a separately-listed OpenBeta route ("South Face, 2001 Variation")
+  whose own fa field is marked with a "?" and whose year (2001) doesn't match the stored 2004.
+  Can't tell if this is a naming collision between two real routes or a wrong fa on this row — needs
+  a human check against Mountain Project/OpenBeta's area page directly.
+
+0 confirmed errors fixed, 1 flagged for human review, 9 clean.
+
+Next batch continues id-ascending from `wa_magic_mountain_south_ridge`.
