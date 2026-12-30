@@ -49,6 +49,8 @@ export const digest = (b, stage) => sha(PART[stage](b));
 export function stamp(b, stage, extra = {}) {
   b.stages = b.stages || {};
   for (const s of STAGES.slice(STAGES.indexOf(stage) + 1)) delete b.stages[s];
+  // A preview describes the batch as it was: once an earlier step runs again, it has to be made and read again.
+  if (STAGES.indexOf(stage) < STAGES.indexOf("publish")) delete b.published;
   b.stages[stage] = { at: new Date().toISOString(), sha: digest(b, stage), ...extra };
   return b;
 }
