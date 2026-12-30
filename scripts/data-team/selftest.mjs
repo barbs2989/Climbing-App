@@ -349,6 +349,12 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
   ok(shapeErrors(F("approach_variants"), [{ name: "a", primary: true }, { name: "b", primary: true }]).length > 0 && shapeErrors(F("rappel_detail"), [{ n: 1, length: 30 }]).length > 0, "two primary ways in, or a rappel row keyed length, are refused");
 }
 
+{
+  const sheet = pub.readingSheet({ targets: [{ id: "r1", kind: "route", name: "Arete", grade: "5.9", area_name: "Crag" }], texts: [{ target: "r1", field: "beta", value: "Start left.", facts_used: ["f2"] }],
+    facts: [{ id: "f1", target: "r1", field: "bolts", value: 7, final: { usable: true }, evidence: [{ quote: "7 bolts", publisher: "P", found: "exact" }, { quote: "gone", found: false }] }, { id: "f2", target: "r1", field: "beta", value: "x", final: { usable: true }, evidence: [{ quote: "begin on the left", publisher: "P", found: "exact" }] }, { id: "f3", target: "r1", field: "bolts", value: 9, final: { usable: false }, evidence: [] }] }, ["r1/bolts", "r1/beta"]);
+  ok(/Arete/.test(sheet) && /beta: Start left\./.test(sheet) && /"begin on the left"/.test(sheet) && /bolts: 7\n\s+"7 bolts"/.test(sheet) && !/gone|9"/.test(sheet), "the reading sheet shows each value to be written beside the quotes it rests on");
+}
+
 // ── two sessions at once, kept going by the manager ───────────────────────────────────────────────────────────
 {
   const { tryLock, unlock, withLock } = await import("./lock.mjs"), auto = await import("./auto.mjs"), { spawnSync } = await import("node:child_process");
