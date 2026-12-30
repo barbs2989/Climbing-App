@@ -4,7 +4,7 @@ import { isCompletedTick } from "./ticks.js";
 import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { HOME_GLOW } from "./ScreenHero";
-import { VIEW_TAB } from "./buttonStyles.js";
+import { BTN_MAIN, VIEW_TAB } from "./buttonStyles.js";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
 import { clickable } from "./clickable";
@@ -26,12 +26,13 @@ import { realMatchPct } from "../src/components/RealClimberRow.tsx";
 
 // Two populations. Signed in with the DB on, every row is a REAL climber from leaderboard()
 // (0194), which counts on the server under anti-padding rules the ranked climber cannot edit.
-// Otherwise (the signed-out demo, or no DB) the board is the seed example set plus you, and
-// says so. The two never mix: a real climber is never ranked against an invented one.
+// Signed out with the DB on there is no board to show: a guest is asked to sign in (`guest`).
+// With no DB the board is the seed example set plus you. The two never mix: a real climber is never ranked against an invented one.
 /* The area types the Crag regular row is drawn for: a crag and the walls inside it, nothing wider. */
 const CRAG_REGULAR_TYPES=["crag","wall"];
-export default function Leaderboards({notice,meLive,onView,onClimb,logs,connections,showOnRanks,blocked,rankDisc,setRankDisc,rankBoard,setRankBoard,routeById,logsUnavailable,connectionsUnavailable,uid,useDb}){const wide=useWideScreen();/* Ranks rows: ~42px on the website, 56 on a phone (competitor review batch A, item 8) */
+export default function Leaderboards({notice,meLive,onView,onClimb,logs,connections,showOnRanks,blocked,rankDisc,setRankDisc,rankBoard,setRankBoard,routeById,logsUnavailable,connectionsUnavailable,uid,useDb,onSignIn}){const wide=useWideScreen();/* Ranks rows: ~42px on the website, 56 on a phone (competitor review batch A, item 8) */
   const real=!!(useDb&&uid);
+  /* A GUEST IS ASKED TO SIGN IN (tester, 2026-12-30): every read here waits for a signed-in climber, so signed out there is no board, and "Nobody has scored on this board yet" told a newcomer nobody is on the app. */const guest=!!useDb&&!uid;
   const [breakFor,setBreakFor]=useState(null);
   const board=rankBoard,setBoard=setRankBoard;
   /* The tab OPENS on Near me (owner 2026-12-02: the active climbers around you), or Overall when there is nothing to measure from. Until the climber picks a scope it is DERIVED from their own zip (read first, so a climber with none never sees a Near-me board of one flash by), and follows a sign-in that lands after this mounted. */const [picked,setPicked]=useState(null);const myZipQ=useMyZip(real&&!picked?uid:null);const scopeWaiting=real&&!picked&&myZipQ.isPending&&myZipQ.failureCount===0;const scope=picked||(real&&myZipQ.data&&myZipQ.data.lat!=null?"near":"overall");const setScope=setPicked;const [lbN,setLbN]=useState(15);
@@ -215,6 +216,8 @@ export default function Leaderboards({notice,meLive,onView,onClimb,logs,connecti
   /* THE PAGE TOP'S FIGURES (owner picked look B of the Ranks more-branding mock-up, 2026-12-26): your place, your number on this board, and how far the next place up is. They stand where the opening sentence and the "You’re #N of M" row used to. A board still loading or unread draws dashes; Top climbs, a hidden climber and an unranked one get none (the lines below say why). The gap is left out at #1, and past the top 100, where the rows on hand are not your neighbours. */
   /* NO FIGURES AT THE TOP (owner note, 2026-12-26: "remove the numbers at the top of ranks page ie #1"): the #N · of M climbers, your number and the gap to the next place stood here for a day. Your place is your own row in the table (tinted, pinned under the list when it is further down) and the ridge. */
   const areaPicker=<RankAreaPicker real={real} ranked={{id:areaId,name:aCur.name||(areaNameUnavailable?"Couldn’t load this area’s name":real&&areaPathQ.isPending?"Loading…":"")}} trail={aTrail} browseId={picking?pickId:null} onBrowse={setPickId} onRank={id=>{setAreaId(id);setPickId(null);}}/>;
+  /* In place of the switch, the menus and the board: with nothing read, none of them could change anything. */
+  if(guest)return <div data-cm-ranks-signin="" style={{textAlign:"center",padding:"24px 20px 40px"}}><EmptyDrawing kind="ridge" style={{margin:"0 auto 12px"}}/><div style={{fontSize:16,color:C.text,fontWeight:600}}>Sign in to see the rankings</div><div style={{fontSize:13,color:C.textSub,margin:"8px auto 16px",lineHeight:1.5,maxWidth:320}}>Rankings are shown only to people who are signed in: overall, near you, among your friends or in one area.</div>{onSignIn?<button type="button" onClick={onSignIn} style={BTN_MAIN(C)}>Sign in</button>:null}</div>;
   /* Choosing an area is a page of its own, in place of the board (as the Climbs tab’s Route finder replaces its area
      page): while it is open nothing else here is drawn. The picker keeps ONE slot in this tree either way, so it stays
      mounted across opening and closing and can move focus and the scroll itself. */

@@ -64,7 +64,7 @@ Ranks is the Leaderboards tab. It counts the climbs people have logged and puts 
 - **You are not on the board:** a line says why. For Send points: "Have a partner confirm a climb, or record it with GPS, to place here."
 - **No zip code:** Near me shows only you and asks you to add one.
 - **You turned rankings off:** "You're hidden from leaderboards — you won't appear in any ranking."
-- **Guest:** the database gives rankings only to signed-in climbers, so the real boards are not read.
+- **Guest:** the database gives rankings only to signed-in climbers, so no board is read. In place of the four buttons, the menus and the list, the tab says "Sign in to see the rankings" with a Sign in button.
 - **The number changed:** opening the detail counts again. If it differs from the row, the board is refreshed.
 - **Climbs waiting for you to confirm:** a line at the top opens Requests.
 
