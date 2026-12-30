@@ -14,7 +14,7 @@
 // A failed read never draws a healthy chart: with no health data the parts are drawn untested, and the page says so.
 import { useMemo, useState, useEffect } from "react";
 import { useSystemHealth, approveSystemIncident, takeBackSystemFix, setSystemTeamPaused } from "../lib/db";
-import { healthOf, errorsByPart, stepsOf, reach, isFinding, unconfirmed } from "../lib/system-health.mjs";
+import { healthOf, errorsByPart, stepsOf, reach, isFinding, foundByTesting, unconfirmed } from "../lib/system-health.mjs";
 import MAP from "virtual:system-map";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
@@ -83,7 +83,7 @@ function Dot({ col }) { return <span aria-hidden="true" style={{ flexShrink: 0, 
 function nextOf(inc) {
   const who = agentOf(inc) || "team", back = !!inc.fix_url && (inc.steps || []).some((x) => x && x.step === "sent_back");
   switch (inc.state) {
-    case "noticed": return unconfirmed(inc) ? "Nothing for you to do yet. One reader claims this. A second reader checks it in the code next, and it comes to you only if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day that you did not ask for.";
+    case "noticed": return unconfirmed(inc) ? (foundByTesting(inc) ? "Nothing for you to do yet. The Tester saw this in the live app." : "Nothing for you to do yet. One reader claims this.") + " A second reader checks it next, and it comes to you only if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day that you did not ask for.";
     case "assigned": case "cause_found": return "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
     case "fix_written": return "Nothing for you to do. The fix is written. Next: the Reviewer reads it.";
     case "in_review": return "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
@@ -119,7 +119,7 @@ function Incident({ inc, health, onPick }) {
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0", maxWidth: 900, overflowWrap: "anywhere" }}>{inc.detail}</p>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.text, margin: "6px 0 0", maxWidth: 900 }}>
       Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{unconfirmed(inc) || rejected ? "." : isFinding(inc) && inc.state === "waiting_owner" ? ". If you approve, it goes to the " + (agentOf(inc) || inc.agent) + "." : <>, handed to the {agentOf(inc) || inc.agent}.</>}
-      {!open ? "" : isFinding(inc) ? " Found by reading the code: no test is failing and no screen is measured broken." : (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "")}
+      {!open ? "" : foundByTesting(inc) ? " Found by using the live app: the Tester saw it on the screen, and no test is failing." : isFinding(inc) ? " Found by reading the code: no test is failing and no screen is measured broken." : (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "")}
     </p>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>{stepsOf(inc).map((s) => { const k = stepLook[s.state]; return (
       <div key={s.k} title={s.note || ""} style={{ flex: "1 1 120px", border: "1px solid " + k[1], background: k[2], borderRadius: 8, padding: "8px 10px" }}>

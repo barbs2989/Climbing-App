@@ -54,7 +54,7 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - **Empty:** "You have no crews yet." with "Join a crew" and "Find partners". With past crews only, it says no trip is coming up.
 - **The place is gone:** "This crew's climb is no longer available" (or area) with "Remove this crew".
 - **Guest:** a crew is kept on this device only: "Crew saved on this device — sign in to keep it".
-- **Full:** "The crew is full — raise its size to invite more." Invited people and unclaimed email invites each hold a spot. The largest crew is 12. A new crew starts at 4, or 6 for hiking, scrambling and bouldering.
+- **Full:** "The crew is full — raise its size to invite more." Only people who said yes take a spot; invites may outnumber the spots, and the rest close when the crew fills. The largest crew is 12. A new crew starts at 4, or 6 for hiking, scrambling and bouldering.
 - **Reminders:** one a day per person: "Already reminded today — … has it in Notifications".
 - **Passed days** say "This day has passed" and cannot be picked.
 - **Day locked by the trip:** once the day comes, it stays until reports close 14 days later.
