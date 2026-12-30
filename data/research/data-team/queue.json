@@ -10,7 +10,7 @@
    "california": 4,
    "utah": 3,
    "alaska": 2,
-   "arizona": 1,
+   "arizona": 2,
    "new_york": 2,
    "montana": 1,
    "wyoming": 1,
@@ -18,12 +18,16 @@
    "bc": 1,
    "oregon": 1,
    "new_hampshire": 1,
-   "north_carolina": 1
+   "north_carolina": 1,
+   "nevada": 1,
+   "south_dakota": 1,
+   "on": 1,
+   "idaho": 1
   },
-  "n": 24,
+  "n": 29,
   "last": {
-   "area": "ny_d_keene_valley_and_chapel_pond",
-   "batch": "dt-2026-12-30-fill-017"
+   "area": "id_city_of_rocks",
+   "batch": "dt-2026-12-30-fill-023"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
@@ -45,7 +49,12 @@
    "nh_mt_willard": 1,
    "co_boulder_canyon": 1,
    "ut_little_cottonwood_canyon": 1,
-   "nc_linville_gorge": 1
+   "nc_linville_gorge": 1,
+   "az_granite_mountain": 1,
+   "nv_first_pullout_calico_i": 1,
+   "sd_sunshine": 1,
+   "on_lake_superior_w_marathon_to_thunder_bay_includes_kama_a": 1,
+   "id_city_of_rocks": 1
   }
  },
  "verify": {
@@ -55,12 +64,13 @@
    "california": 2,
    "utah": 1,
    "alaska": 1,
-   "arizona": 1
+   "arizona": 1,
+   "new_york": 1
   },
-  "n": 7,
+  "n": 8,
   "last": {
-   "area": "az_waterfall_the_2",
-   "batch": "dt-2026-12-30-verify-014"
+   "area": "ny_d_keene_valley_and_chapel_pond",
+   "batch": "dt-2026-12-30-verify-022"
   },
   "visits": {
    "co_clear_creek_canyon": 2,
@@ -68,7 +78,8 @@
    "ut_indian_creek": 1,
    "ak_valdez_2": 1,
    "ca_central_gorge": 1,
-   "az_waterfall_the_2": 1
+   "az_waterfall_the_2": 1,
+   "ny_d_keene_valley_and_chapel_pond": 1
   }
  },
  "proofread": {
