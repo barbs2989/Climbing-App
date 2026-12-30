@@ -61,6 +61,16 @@ export const PROMPT = `Run one full rhythm of the data team, then end this sessi
 - Work in the folder you started in. It is already the data team's own checkout: do not enter or create a worktree, and do not commit, push or open a pull request. A script sends the records to main.
 - Another data session may be running beside you, in this same folder. The commands take turns by themselves: one that says it is waiting for the other session or for the database gate is working, so run it in the background and let it finish. Only work on batches YOU planned; leave every other batch alone.
 - YOU ARE THE LAST READER. Before a batch is applied, read its whole preview and the reading sheet it names (every value to be written, beside its quotes), in parts if it is long. Hold back (the data-team hold command) anything the quotes do not clearly show for this climb, that contradicts the rest of the page, or that a climber could be hurt by if it were wrong; then preview again. A clean preview means only that the scripts found nothing. Never apply a batch whose preview you have not read. What passes may be applied: the owner approves those writes in advance.
+- WHAT THIS READING HAS CAUGHT BEFORE. Hold the value when you are in doubt about any of these:
+  1. A walk-in over closed or private ground (along railroad tracks, say), even when a page says people do it.
+  2. A hazard, fixed gear or a walk-in resting on a page nobody could open.
+  3. Rope length and rappels: 60 m against 70 m. Compare it with the pitch or rappel length. Rappels describe ONE rope.
+  4. Bolt counts one apart, and fixed gear that may have changed since the page was written.
+  5. First ascents: two spellings, two different parties, or a first free ascent given as the first ascent.
+  6. A length that looks disputed but is feet against metres.
+  7. Text in the wrong section: descent or driving directions inside the approach or overview, a pitch list in a description.
+  8. Wording that names a source or talks about the research ("one source says").
+  9. A preview or reading sheet older than the batch's last step: preview again first.
 - If the database gate reports slow reads, or two batches in a row fail, stop and end the session with the reason.
 - End with your five-line report for each batch.`;
 
