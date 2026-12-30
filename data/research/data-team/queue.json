@@ -6,9 +6,9 @@
    }
   },
   "turns": {
-   "colorado": 4,
+   "colorado": 5,
    "california": 4,
-   "utah": 2,
+   "utah": 3,
    "alaska": 2,
    "arizona": 1,
    "new_york": 1,
@@ -19,10 +19,10 @@
    "oregon": 1,
    "new_hampshire": 1
   },
-  "n": 20,
+  "n": 22,
   "last": {
-   "area": "nh_mt_willard",
-   "batch": "dt-2026-12-30-fill-009"
+   "area": "ut_little_cottonwood_canyon",
+   "batch": "dt-2026-12-30-fill-013"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
@@ -41,7 +41,9 @@
    "bc_the_smoke_bluffs": 1,
    "or_smith_rock": 1,
    "ca_central_gorge": 1,
-   "nh_mt_willard": 1
+   "nh_mt_willard": 1,
+   "co_boulder_canyon": 1,
+   "ut_little_cottonwood_canyon": 1
   }
  },
  "verify": {
@@ -50,19 +52,21 @@
    "colorado": 2,
    "california": 2,
    "utah": 1,
-   "alaska": 1
+   "alaska": 1,
+   "arizona": 1
   },
-  "n": 6,
+  "n": 7,
   "last": {
-   "area": "ca_central_gorge",
-   "batch": "dt-2026-12-30-verify-010"
+   "area": "az_waterfall_the_2",
+   "batch": "dt-2026-12-30-verify-014"
   },
   "visits": {
    "co_clear_creek_canyon": 2,
    "ca_inner_gorge": 1,
    "ut_indian_creek": 1,
    "ak_valdez_2": 1,
-   "ca_central_gorge": 1
+   "ca_central_gorge": 1,
+   "az_waterfall_the_2": 1
   }
  },
  "proofread": {
@@ -70,17 +74,19 @@
   "turns": {
    "colorado": 1,
    "california": 1,
-   "utah": 1
+   "utah": 1,
+   "alaska": 1
   },
-  "n": 3,
+  "n": 4,
   "last": {
-   "area": "ut_indian_creek",
-   "batch": "dt-2026-12-30-proofread-011"
+   "area": "ak_valdez_2",
+   "batch": "dt-2026-12-30-proofread-015"
   },
   "visits": {
    "co_clear_creek_canyon": 1,
    "ca_inner_gorge": 1,
-   "ut_indian_creek": 1
+   "ut_indian_creek": 1,
+   "ak_valdez_2": 1
   }
  }
 }

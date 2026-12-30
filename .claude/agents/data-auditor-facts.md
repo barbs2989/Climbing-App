@@ -27,7 +27,9 @@ A fact is `{ target, field, value, evidence, tried }`.
   several facts are several entries. Never restate the page's sentence with the words changed.
 - `evidence`: one entry per page: `{ url, quote, fact, as_value }`. `quote` is 5 to 40 words copied EXACTLY from
   the page and containing the fact: a script opens the URL and looks for them, and a quote that is not there voids
-  the fact. `fact` is the page's statement in 20 of your own words at most. `as_value` is the figure this page gives.
+  the fact. `fact` is the page's statement in 20 of your own words at most. `as_value` is for number, grade, window
+  and compass fields only: what this page gives, in the field's own unit and shape (35, never "115 ft"; W, never
+  "west"). Leave it out for every other field.
 - `tried`: every publisher you looked at for this field.
 
 `dry`: `{ target, field, tried }` for what no publisher states.

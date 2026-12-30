@@ -98,8 +98,26 @@ export function surnames(v) {
   }
   return out;
 }
+/**
+ * A figure written with its unit ("115 ft" for a field in metres) in the field's own unit, and a compass direction
+ * in letters ("west" is W). A verify batch (2026-12-30) called 13 lengths disputed because one page's "115 ft" was
+ * compared, bare, with the 35 m the same line gives. A figure with no unit is taken to be in the field's own.
+ */
+const COMPASS = { north: "n", south: "s", east: "e", west: "w" };
+export function inFieldUnit(f, v) {
+  if (typeof v !== "string") return v;
+  if (f.key === "aspect") return v.toLowerCase().replace(/[ -]?facing\b/g, "").replace(/north|south|east|west/g, (w) => COMPASS[w]).replace(/\b([ns])[ -]([ew])\b/g, "$1$2").trim();
+  if (f.key === "prot_rating") return v.replace(/PG[ -]?13/i, "PG-13");
+  const m = v.replace(/(\d),(?=\d{3}\b)/g, "$1").match(/(-?\d+(?:\.\d+)?)\s*(feet|foot|ft|'|metres|meters|metre|meter|m)(?![a-z])/i);
+  if (!m) return v;
+  const feet = /^(f|')/i.test(m[2]), n = Number(m[1]);
+  if (/_m$/.test(f.key)) return feet ? n * 0.3048 : n;
+  if (/_ft$/.test(f.key)) return feet ? n : n / 0.3048;
+  return v;
+}
 export function agree(f, a, b) {
   if (a == null || b == null) return false;
+  a = inFieldUnit(f, a); b = inFieldUnit(f, b);
   switch (f.tol) {
     case "names": { const x = surnames(a), y = surnames(b); return x.size > 0 && x.size === y.size && [...x].every((n) => y.has(n)); }
     case "pct10": { const x = num(a), y = num(b); return x != null && y != null && Math.abs(x - y) <= Math.max(0.1 * Math.max(Math.abs(x), Math.abs(y)), f.key === "length_m" ? 15 : 0); }
