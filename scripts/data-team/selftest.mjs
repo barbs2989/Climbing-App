@@ -284,6 +284,11 @@ b7.line = "verify"; b7.targets[0].stored = { pitches: 0 }; b7.targets[0].wanted 
 b7.facts = [{ ...b4.facts[0], field: "pitches", value: 1 }];
 const p7 = pub.buildPublish(b7);
 b7.targets[0].stored = { pitches: 2 };
+const partFact = (id, field, value) => ({ id, target: "rp", field, value, evidence: [{ url: "https://x.gov/a", publisher: "x", group: "x", official: true, found: "exact", quote: String(value) }], final: { usable: true, level: "locked", method: "official-1" } });
+const bp = { id: "dt-part", line: "fill", texts: [], targets: [{ kind: "route", id: "rp", area_id: "a", discipline: "sport", wanted: ["access"], was: { access: null } }], facts: [partFact("a1", "access.closures", "Closed during releases"), partFact("a2", "access.closures", "Releases come most years"), partFact("a3", "access.land_manager", "Agency One"), partFact("a4", "access.land_manager", "Agency Two")] };
+const pp = pub.buildPublish(bp), partSet = (pp.routeJob.find((r) => r.id === "rp") || { set: {} }).set.access || {};
+ok(partSet.closures === "Closed during releases; Releases come most years", "two confirmed closure facts are joined, the last does not replace the first");
+ok(partSet.land_manager === undefined && pp.parked.some((x) => x.field === "access.land_manager"), "any other part with two confirmed values is left out and listed");
 ok(!p7.parked.length && !p7.counts.confirmed_live && pub.buildPublish(b7).parked.length === 1, "0 pitches is nothing recorded, not a figure a publisher disagrees with; 2 against 1 is");
 
 // ── 7. the research log, the scoreboard, the queue ────────────────────────────────────────────────────────────

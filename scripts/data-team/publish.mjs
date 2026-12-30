@@ -104,7 +104,16 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if ((t.discipline === "scrambling" || /^class\s*[1-3]\b/i.test(String(t.grade || ""))) && ["what_to_bring", "detailed_rack", "pro_tips", "rope_note"].includes(key) && /\b(rope|rappel|belay|harness)/i.test(JSON.stringify(value))) { out.held.push({ target: t.id, field: key, why: "it tells a scrambler to bring a rope; a scramble is never roped" }); out.counts.held++; continue; }
     } else if (f.shape === "object") {
       value = {};
-      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k)) value[k] = x.value; }
+      // TWO CONFIRMED FACTS FOR ONE PART. The last one used to win unseen: "closed to the public during the releases"
+      // was replaced by "releases are court-mandated", and 20 pages would have lost the closure (dt-2026-12-30-fill-008).
+      // Closure patterns add up, so they are joined; any other part with two values is left out and listed.
+      const parts = {};
+      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k) && !(parts[k] = parts[k] || []).some((v) => JSON.stringify(v) === JSON.stringify(x.value))) parts[k].push(x.value); }
+      for (const [k, vals] of Object.entries(parts)) {
+        if (vals.length === 1) value[k] = vals[0];
+        else if (k === "closures") value[k] = vals.join("; ");
+        else { out.parked.push({ target: t.id, field: `${key}.${k}`, why: `${vals.length} different values were confirmed: ${vals.map(show).join(" / ")}` }); out.counts.needs_you++; }
+      }
       if (!Object.keys(value).length) continue;
     } else {
       const vals = [...new Map(mine.map((x) => [JSON.stringify(x.value), x])).values()];
