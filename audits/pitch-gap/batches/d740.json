@@ -1,0 +1,165 @@
+{
+  "me_pete_s_puzzle_area_double_clutch": {
+    "area": "me_pete_s_puzzle_area",
+    "set": {
+      "descent_text": "From the top of the short upper pitch, walk off to climber's left."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112466408"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112466408": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_pete_s_puzzle_area_double_clutch.txt"
+      },
+      "changed": "Walk-off as stated. No rappels line: the lower anchor also has rappel rings."
+    }
+  },
+  "mt_hooves_and_claws": {
+    "area": "mt_gamma",
+    "set": {
+      "descent_text": "A 60-foot rappel from a tree at the north end of the summit gets you down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106422871"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106422871": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_hooves_and_claws.txt"
+      },
+      "changed": "Stated drop of 60 ft. No rappels line: no rope length given."
+    }
+  },
+  "mt_lost_cabin_lake_buttress_lost_cabin_lake_buttress_gray_slab_arete": {
+    "area": "mt_lost_cabin_lake_buttress",
+    "set": {
+      "rappels": "None. Leave on foot down the rear of the buttress to rejoin the trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123089023"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123089023": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_lost_cabin_lake_buttress_lost_cabin_lake_buttress_gray_slab_arete.txt"
+      },
+      "changed": "Plain walk-off. Descent note already stored."
+    }
+  },
+  "mt_retirement_wall_notorious": {
+    "area": "mt_retirement_wall",
+    "set": {
+      "rappels": "Three rappels from the top reach the ground with a single 70 m rope.",
+      "descent_text": "Rappel from the top to the ground in three stages on a single 70 m rope, picking up any gear left on the starting ledge on the way."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/203913066"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203913066": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_retirement_wall_notorious.txt"
+      },
+      "changed": "Count and rope length as stated."
+    }
+  },
+  "mt_the_big_shoe_dance": {
+    "area": "mt_elliot_s_crag_buttress",
+    "set": {
+      "descent_text": "From the top of the second pitch, scramble off to the left. There are a few exposed but easy moves."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112561519"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112561519": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_the_big_shoe_dance.txt"
+      },
+      "changed": "Ungraded scramble, so no rappels line."
+    }
+  },
+  "mt_twin_falls_area_21_stitches": {
+    "area": "mt_twin_falls_area",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115390373"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115390373": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_twin_falls_area_21_stitches.txt"
+      },
+      "changed": "Text rappels from the trees on two ropes."
+    }
+  },
+  "mt_twin_falls_area_exploratory_lap": {
+    "area": "mt_twin_falls_area",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115390403"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115390403": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_twin_falls_area_exploratory_lap.txt"
+      },
+      "changed": "Text rappels from the trees on two ropes."
+    }
+  },
+  "nb_the_beach_slab_cover_girl": {
+    "area": "nb_the_beach_slab",
+    "set": {
+      "descent_text": "From the top, walk off to the right."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119851322"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119851322": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nb_the_beach_slab_cover_girl.txt"
+      },
+      "changed": "Walk-off option. Rappel left out: it uses the whole half of a 70 m rope."
+    }
+  },
+  "skip_reasons": {
+    "me_mt_sabattus_october": "rappels are the approach; no way down from top",
+    "me_off_width_chimney": "no way down given",
+    "me_parking_lot_buttress_2_christian_soldiers": "two 60 m rappels short of stored length",
+    "me_the_cavern_agitator": "no way down given",
+    "me_tumbledown_mtn_rock_paradis_gully_ice_climb": "rappel with no rope length",
+    "me_upper_slab_and_upper_wall_boney_fingers": "stops at a tree ledge",
+    "me_weissmuller_route": "no rope length",
+    "me_window_route": "60 m barely reaches; no count for 70 m",
+    "mi_arrowhead_2": "no way down given",
+    "mt_arrowhead_bowl_no_name_bowl_my_ex_girlfriend_is_in_love_with_a_road_biker": "scree gully may hold snow; note already stored",
+    "mt_bertha_buttress_big_bertha_direct": "only a lower-off part-way",
+    "mt_braxton_roof_rock_braxton_aid_roof": "no way down given",
+    "mt_guide_route": "rappel stops at a ledge part-way",
+    "mt_kitchen_wall_get_it_while_it_s_hot": "no rope length",
+    "mt_montana_big_pie_east_seventh_stomach": "way down would be inferred",
+    "mt_north_end_horse_s_mane": "two ropes; rappels already stored",
+    "mt_palm_springs_buttress_logistics_meeting": "talus with snow; note already stored",
+    "mt_power_pusher": "other route's rappels, no count",
+    "mt_the_island_2_around_the_island": "points at another route's rappels",
+    "mt_tick_traverse": "stops at another route's anchors",
+    "mt_winter_wall_scratch_crack": "old pins or slung boulder; two ropes only one option",
+    "mt_worker_bee": "rappels with no rope length",
+    "nb_cheekbone_area_granite_planet": "no way down given",
+    "nb_gallery_wall_aka_l_shape_pink_stripe_on_grey_canvas": "no rope length",
+    "nb_main_wall_2_octopus_ink": "no rope length",
+    "nb_moe_wall_eat_moe": "no way down from top",
+    "nb_pooh_corner_psychic_hotline": "no way down given",
+    "nb_pooh_corner_snot": "no way down given",
+    "nb_sea_monster_area_one_green_line": "no way down given",
+    "nc_anne_marie": "rappel with no rope length",
+    "nc_big_green_big_greeny_weeny": "two ropes from top but single rope works lower",
+    "mt_wedge_the_spellcaster": "two ropes claim hedged for a single 70"
+  }
+}

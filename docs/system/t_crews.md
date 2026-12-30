@@ -42,7 +42,7 @@ Who came off a crew that had a chosen day: `crew_id`, `user_id`, `left_at`, `agr
 
 ### `crew_email_invites`
 
-A spot held for an email address: `id`, `crew_id`, `email`, `invited_by`, `note`, `created_at`, `claimed_by`, `claimed_at`. One per crew and address.
+An invite sent to an email address: `id`, `crew_id`, `email`, `invited_by`, `note`, `created_at`, `claimed_by`, `claimed_at`. One per crew and address.
 
 ### `crew_float_filings`
 
@@ -79,7 +79,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 1. A climber starts a crew at a climb or area. A trigger (an automatic database step) adds them as a confirmed member.
 2. The organizer invites someone, who gets an alert. Or a climber asks to join a crew that is not private, and the organizer gets an alert.
 3. The invitee accepts for themselves; the organizer accepts or declines requests.
-4. Invite by email holds a spot. When that verified address signs up, or signs in, the invite becomes a member row that names the organizer as inviter, so they can accept it. If either has blocked the other, or the climber does not take the organizer's invites, it stays waiting (0700).
+4. Invite by email takes no spot. When that verified address signs up, or signs in, the invite becomes a member row that names the organizer as inviter, so they can accept it. If either has blocked the other, or the climber does not take the organizer's invites, it stays waiting (0700).
 
 **Picking a day**
 
@@ -103,9 +103,11 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 
 ## States and edge cases
 
-- A full crew: "This crew is full". Invited, confirmed and unclaimed email places all count.
+- A full crew: "This crew is full". Only confirmed members count. The last one in closes every unanswered invite, email invite and request (0703).
 - Ten proposed days: "a crew can have at most 10 proposed days — take one back first".
 - While reports are open and others were on the trip, the day cannot change and the crew cannot be disbanded.
+- A block between the organizer and another climber cancels an invite or a request to join still waiting between them, whichever of them blocks (0705, 0706). Nobody is told, and unblocking does not bring it back. A confirmed member and an email invite nobody has claimed stay as they were.
+- An organizer who has blocked a climber cannot invite them until they unblock them, and is told so (0706).
 - Leaving removes your ride, float filing and votes. Items you added to the gear list move to the organizer.
 - The open list shows the newest 200 crews, leaving out private, dismissed, already climbed, past and banned or suspended organizers' crews. Guests see no member list or note.
 - A share link shows place, days, size and first names of members who show their name. It shows nothing if sharing is off, the crew is private or dismissed, or the date has passed.

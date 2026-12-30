@@ -61,7 +61,7 @@ const sees = async (n, t, ms = 20000) => { try { await pages[n].getByText(t).las
 const text = async (n) => (await pages[n].evaluate(() => document.body.innerText)).replace(/\n+/g, " | ");
 const step = (n, k) => pages[n].locator(`[data-crew-step="${k}"]`).click();
 const sheet = (n) => pages[n].getByRole("dialog").last();
-const bell = async (n) => { await pages[n].getByRole("button", { name: /^Notifications/ }).first().click(); };
+const bell = async (n) => { /* the bell is on Home only (#4864) */ await pages[n].getByRole("button", { name: /^Home/ }).last().click(); await pages[n].getByRole("button", { name: /^Notifications/ }).first().click(); };
 
 async function answer(n, risk) {
   const p = pages[n];
@@ -101,7 +101,7 @@ try {
   await bell("Blake"); ok("Blake's bell shows it", await sees("Blake", /Olive Walker is waiting for your answer/));
   await pages.Blake.getByText(/is waiting for your answer/).last().click(); await tap("Blake", /Accept/);
   await tap("Olive", "✓ Done");
-  ok("Olive's open card hears Blake accept", await sees("Olive", /3 of 3 in/));
+  ok("Olive's open card hears Blake accept", await sees("Olive", /3 of 4 in/));
   await put("crew_day_acks", { crew_id: crew.id, user_id: B, date: day });
   ok("and the day settle", await sees("Olive", /Locked in/));
 
@@ -122,11 +122,11 @@ try {
   await put(`crew_members?crew_id=eq.${crew.id}&user_id=eq.${B}`, { gear_extras: ["Light rack", "Ice axe"], gear_wanted: { "ice axe": 3 } }, "PATCH");
   await put(`crew_members?crew_id=eq.${crew.id}&user_id=eq.${A}`, { gear_claims: ["Light rack"] }, "PATCH");
   await step("Blake", "crew"); await tap("Blake", "Leave crew"); await pages.Blake.getByRole("alertdialog").getByRole("button", { name: "Leave crew" }).click();
-  ok("Olive's card drops to two", await sees("Olive", /2 of 2 in/));
+  ok("Olive's card drops to two", await sees("Olive", /2 of 4 in/));
   ok("Olive and Avery are both told", (await notice(O, "crew_member_left")).length === 1 && (await notice(A, "crew_member_left")).length === 1);
   ok("Blake, who left, is not", (await notice(B, "crew_member_left")).length === 0 && (await notice(B, "crew_removed")).length === 0);
   await open("Olive"); await bell("Olive"); ok("Olive's bell names him", await sees("Olive", /Blake Walker left your West Ridge crew/), (await text("Olive")).slice(0, 400)); await open("Olive");
-  ok("a quick tap on Crews after opening the app lands on Mine", await sees("Olive", /2 of 2 in/));
+  ok("a quick tap on Crews after opening the app lands on Mine", await sees("Olive", /2 of 4 in/));
   await step("Olive", "gear");
   ok("the list keeps what Blake had added, and who is bringing it", await sees("Olive", /Bringing: Avery/) && await sees("Olive", /3 wanted/), (await text("Olive")).slice(-700));
   await tap("Olive", "✓ Done");

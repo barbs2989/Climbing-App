@@ -194,6 +194,8 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   const valued = !needsWriter(f) && f.shape !== "object";
   const out = (level, pre, why, extra = {}) => ({ level, method: extra.method || (new Set(found.map((e) => e.group)).size >= 2 ? "agree-2" : "single-source"), pre, needs_review: why || null, ...extra });
   if (valued) { const se = shapeErrors(f, fact.value); if (se.length) return out("unconfirmed", "no", null, { why: se[0] }); }
+  // Mountain Project works its elevations out from its own map pins, and its pins are never evidence here.
+  if (f.key === "elevation_ft" && evs.length && evs.every((e) => e.group === "mountainproject")) return out("unconfirmed", "no", null, { why: "an elevation only Mountain Project gives comes from its own pin" });
   if (!found.length) return unread.length ? out("unconfirmed", "needs", "no script could read the cited page") : out("unconfirmed", "no", null, { why: "the cited page does not show this fact" });
   const claimed = valued ? found.filter((e) => agree(f, e.as_value, fact.value)) : found;
   const against = valued ? found.filter((e) => e.as_value != null && !agree(f, e.as_value, fact.value)) : [];
@@ -202,7 +204,7 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   // Only a quote that SHOWS the value backs it. None does: the Reviewer reads the page, and nothing locks.
   const backing = valued ? claimed.filter((e) => !quoteDoubt(f, fact.value, e.quote)) : claimed;
   if (!backing.length) return out("unconfirmed", "needs", quoteDoubt(f, fact.value, claimed.map((e) => e.quote)) || quoteDoubt(f, fact.value, claimed[0].quote), { method: "single-source" });
-  const groups = new Set(backing.map((e) => e.group)).size, official = backing.some((e) => e.official);
+  const groups = new Set(backing.map((e) => e.group).filter((g) => !(f.key === "elevation_ft" && g === "mountainproject"))).size, official = backing.some((e) => e.official);
   let r;
   if (f.lock === "official" || f.lock === "road") {
     r = official ? out("locked", "usable", null, { method: "official-1", expires_at: plusDays(now, f.lock === "road" ? 90 : 365) })
@@ -297,6 +299,8 @@ export async function checkBatch(b, { fetchText, now = Date.now(), log = () => {
  * batch (2026-12-26) asked for the same rock type nine times and would have sampled one permit sentence twenty.
  */
 const reviewKey = (b, x) => { const t = targetOf(b, x.target) || {}; return [t.kind === "area" ? t.id : t.area_id, x.field, JSON.stringify(x.value), (x.evidence || []).map((e) => e.url + "#" + e.quote).sort().join("|")].join("\u0001"); };
+// The same without the crag: the same words from the same page, used for a neighbouring crag.
+const claimKey = (x) => [x.field, JSON.stringify(x.value), (x.evidence || []).map((e) => e.url + "#" + e.quote).sort().join("|")].join("\u0001");
 export function reviewReps(b) {
   const first = new Map(), members = new Map(), rep = new Map();
   for (const x of b.facts || []) { const k = reviewKey(b, x); members.set(k, [...(members.get(k) || []), x]); if (x.needs_review && !first.has(k)) first.set(k, x); }
@@ -306,9 +310,14 @@ export function reviewReps(b) {
 
 export function applyVerdicts(b, verdicts) {
   const by = new Map((verdicts || []).map((v) => [v.id, v])), reps = reviewReps(b);
+  // A DOUBT TRAVELS, A YES DOES NOT. A confirm may rest on the page naming that crag, so it stays at the crag. A
+  // doubt covers every crag resting on the same words: on 2026-12-30 a "no entrance fee" the Reviewer had lowered
+  // at one Indian Creek wall (the page goes on to list paid permits) was about to be written at the next one.
+  const doubts = new Map();
+  for (const x of b.facts || []) { const v = by.get(x.id); if (v && (v.decision === "reject" || v.decision === "downgrade") && !doubts.has(claimKey(x))) doubts.set(claimKey(x), v); }
   for (const fact of b.facts || []) {
     const t = targetOf(b, fact.target), f = t && fieldOf(t.kind, fact.field), rep = (reps.get(fact.id) || {}).rep;
-    const v = by.get(fact.id) || (rep && by.get(rep.id)) || null;
+    const v = by.get(fact.id) || (rep && by.get(rep.id)) || doubts.get(claimKey(fact)) || null;
     fact.verdict = v && ["confirm", "downgrade", "reject"].includes(v.decision) ? { decision: v.decision, page_shows: !!v.page_shows, reason: String(v.reason || "").slice(0, 300) } : null;
     let usable = fact.pre === "usable", level = fact.level;
     if (fact.pre === "no") usable = false;

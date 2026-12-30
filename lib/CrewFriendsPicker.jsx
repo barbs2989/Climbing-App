@@ -9,13 +9,14 @@
 // the friends sheet show. Anyone else is still found with the search below this picker.
 import { useState } from "react";
 import { C, pubFirst, pubName, profileDiscGrades, profileGradeRows } from "../ClimbMatchCore.jsx";
+import { crewSpotsLine } from "./crewSpots.js";
 import { crewGradeFit, crewFitLabel, FIT_RANK } from "./crewFit.js";
 import { BTN_SECONDARY, BTN_LINK, TEXT_TAP_INLINE, SOLID_FILL } from "./buttonStyles.js";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 
-// `room`: how many more the crew's size limit allows (null = no limit). Ticks stop there, and Select all picks only
-// that many -- the database refuses an invite past the limit (0415), so ticking more only promised invites that fail.
+// `room`: spots nobody has taken yet (null = no limit). Ticks may go past it (0703, owner 2026-12-30): the first to say
+// yes are in, and the other invites close when the crew fills. At 0 the crew is full and nobody can be invited.
 export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeName, placeSub, grade, place = null, onInvite, room = null, unavailable = false, loading = false }) {
   const [picked, setPicked] = useState([]);
   const [note, setNote] = useState("");
@@ -42,10 +43,9 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
   const found = nameQ ? list.filter(f => (String(pubName(f) || "") + " " + String(f.username || "")).toLowerCase().indexOf(nameQ) >= 0) : list;
   const shown = found.length > FRIEND_CAP ? (function () { const on = found.filter(f => isOn(f.id)); return on.concat(found.filter(f => !isOn(f.id)).slice(0, Math.max(0, FRIEND_CAP - on.length))); })() : found;
   const hiddenN = found.length - shown.length;
-  const capped = room != null;
-  const atLimit = capped && picked.length >= room;
-  const toggle = id => setPicked(p => isOn(id) ? p.filter(x => x !== id) : (capped && p.length >= room ? p : p.concat([id])));
-  const allOn = picked.length > 0 && picked.length === (capped ? Math.min(room, list.length) : list.length);
+  const full = room != null && room <= 0;
+  const toggle = id => setPicked(p => isOn(id) ? p.filter(x => x !== id) : (full ? p : p.concat([id])));
+  const allOn = picked.length > 0 && picked.length === list.length;
   const chosen = list.filter(f => isOn(f.id));
   const where = placeName + (placeSub ? " on " + placeSub : "");
   const suggested = "Want to join my crew for " + where + "? " + (grade ? "It’s " + grade + ". " : "") + "Let me know!";
@@ -57,9 +57,9 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
   return <div style={{ marginBottom: 12 }}>
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
       <div style={{ fontSize: 13, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.5 }}>{"Your friends · " + list.length}</div>
-      {list.length > 1 && (!capped || room > 1) ? <button type="button" onClick={() => setPicked(allOn ? [] : list.slice(0, capped ? room : list.length).map(f => f.id))} style={{ ...BTN_LINK(C), ...TEXT_TAP_INLINE, fontSize: 13 }}>{allOn ? "Clear" : "Select all"}</button> : null}
+      {list.length > 1 && !full ? <button type="button" onClick={() => setPicked(allOn ? [] : list.map(f => f.id))} style={{ ...BTN_LINK(C), ...TEXT_TAP_INLINE, fontSize: 13 }}>{allOn ? "Clear" : "Select all"}</button> : null}
     </div>
-    {capped ? <div style={{ fontSize: 12, fontWeight: 700, color: room > 0 && !atLimit ? C.textMuted : C.amber, marginBottom: 8 }}>{room <= 0 ? "The crew is full — raise its size above to invite anyone." : atLimit ? "That fills the crew — raise its size above to add more." : "Room for " + room + " more"}</div> : null}
+    {room != null ? <div style={{ fontSize: 12, lineHeight: 1.45, color: full ? C.amber : C.textMuted, marginBottom: 8 }}>{full ? "The crew is full — raise its size above to invite anyone." : crewSpotsLine(room)}</div> : null}
     {list.length > FRIEND_CAP ? <input type="search" aria-label="Find a friend by name" value={q} onChange={e => setQ(e.target.value)} placeholder="Find a friend by name" style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", marginBottom: 8, borderRadius: 8, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: "inherit", outline: "none" }} /> : null}
     <div role="group" aria-label="Your friends">
       {!shown.length ? <div role="status" style={{ fontSize: 13, color: C.textMuted, padding: "8px 2px 12px" }}>{"No friend matches “" + q.trim() + "”."}</div> : null}
@@ -69,7 +69,7 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
         const g = disc ? (profileDiscGrades(f).find(x => x[0] === disc) || [])[1] : null;
         const fit = fitOf(f);
         const fitTxt = fit && fit.fit !== "unknown" ? crewFitLabel(fit, place) : "";
-        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && atLimit ? true : undefined} style={{ opacity: !on && (atLimit || (capped && room <= 0)) ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 12, minHeight: 52, boxSizing: "border-box", padding: "8px 12px", marginBottom: 8, borderRadius: 8, cursor: "pointer", textAlign: "left", background: on ? "transparent" : C.card, border: "1px solid " + (on ? C.brand : C.border), color: C.text }}>
+        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && full ? true : undefined} style={{ opacity: !on && full ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 12, minHeight: 52, boxSizing: "border-box", padding: "8px 12px", marginBottom: 8, borderRadius: 8, cursor: "pointer", textAlign: "left", background: on ? "transparent" : C.card, border: "1px solid " + (on ? C.brand : C.border), color: C.text }}>
           <span aria-hidden="true" style={{ width: 22, height: 22, flexShrink: 0, borderRadius: 8, border: "2px solid " + (on ? C.blue : C.textMuted), background: on ? C.blue : "transparent", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{on ? <ActionIcon name="check" size={13} color={C.onSolid} /> : null}</span>
           <Av src={f.avatar} size={32} />
           <span style={{ flex: 1, minWidth: 0 }}>

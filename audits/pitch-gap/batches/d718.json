@@ -1,0 +1,332 @@
+{
+  "ut_palisades_wall_hallux_aid": {
+    "area": "ut_palisades_wall",
+    "set": {
+      "descent_text": "Rappel the route; a single 60 m rope is enough."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/126854423"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126854423": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_palisades_wall_hallux_aid.txt"
+      },
+      "changed": "Text gives the rope; no rappel count, so no rappels line."
+    }
+  },
+  "ut_pawn_of_potash_math_or_magic": {
+    "area": "ut_pawn_of_potash",
+    "set": {
+      "rappels": "Two rappels off the tower with a single 60 m rope, of 60 ft and 90 ft."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123825222"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123825222": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_pawn_of_potash_math_or_magic.txt"
+      },
+      "changed": "Count, rope and drops stated. No direction given, so no descent note."
+    }
+  },
+  "ut_reids_peak_ice_marvell_route": {
+    "area": "ut_reids_peak",
+    "set": {
+      "descent_text": "Go down the East Ridge and return to the saddle between Reids Peak and Bald Mountain."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121757596"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121757596": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_reids_peak_ice_marvell_route.txt"
+      },
+      "changed": "Ridge and saddle stated; no grade for the way down, so no rappels line."
+    }
+  },
+  "ut_scheme_hatcher_widen_s_way": {
+    "area": "ut_scheme_hatcher",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/200947257"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200947257": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_scheme_hatcher_widen_s_way.txt"
+      },
+      "changed": "Text states a 130 ft rappel from the summit."
+    }
+  },
+  "ut_shipyard_the_valjean": {
+    "area": "ut_shipyard_the",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/125329509"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/125329509": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_shipyard_the_valjean.txt"
+      },
+      "changed": "Text says the rappel from the first anchor takes two 60 m ropes."
+    }
+  },
+  "ut_spring_wall_the_odyssey": {
+    "area": "ut_spring_wall",
+    "set": {
+      "descent_text": "Rappel the route; a 70 m rope is enough for all of it."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/202425458"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/202425458": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_spring_wall_the_odyssey.txt"
+      },
+      "changed": "No rappel count, so no rappels line."
+    }
+  },
+  "ut_steer_ridge_area_rickety_groover": {
+    "area": "ut_steer_ridge",
+    "set": {
+      "rappels": "None. Walk off to climber's left.",
+      "descent_text": "From the top, walk off on climber's left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123743788"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123743788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_steer_ridge_area_rickety_groover.txt"
+      },
+      "changed": "Plain walk-off stated."
+    }
+  },
+  "ut_strawberry_pinnacles_ice_why_wander_steps": {
+    "area": "ut_strawberry_pinnacles_ice",
+    "set": {
+      "descent_text": "The walk-offs are easy: go skier's left at the top curtain and skier's right at the bottom ones."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/200394228"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200394228": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_strawberry_pinnacles_ice_why_wander_steps.txt"
+      },
+      "changed": "Rope rappel is also offered and it is a winter gully, so no rappels line."
+    }
+  },
+  "ut_the_devil_made_me_do_it": {
+    "area": "ut_devil_s_castle",
+    "set": {
+      "rappels": "Three rappels with a single 60 m rope, using each of the three belay stations.",
+      "descent_text": "Rappel the route from belay to belay in three stages with a single 60 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119422556"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119422556": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_devil_made_me_do_it.txt"
+      },
+      "changed": "Kept the three-rappel 60 m way; left out the 70 m claim, which cannot reach from the second belay of two 25 m pitches."
+    }
+  },
+  "ut_the_madhouse_delusions_of_grandeur": {
+    "area": "ut_the_madhouse",
+    "set": {
+      "descent_text": "From the top, scramble down about 5 m into the notch. From the summit, hike about 100 yards northeast to 3rd class slopes above West Sawtooth Canyon and go down them for 500 ft to reach the wash above the Tombstone, a few hundred yards upstream."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/201982746"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201982746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_madhouse_delusions_of_grandeur.txt"
+      },
+      "changed": "The notch downscramble has no grade, so no rappels line. Recommended walk-off; the looser 5th class gully alternative left out."
+    }
+  },
+  "ut_the_madhouse_hypomania": {
+    "area": "ut_the_madhouse",
+    "set": {
+      "rappels": "None. Walk off: scramble down 3rd class slopes northeast of the summit.",
+      "descent_text": "From the summit, hike about 100 yards northeast to 3rd class slopes above West Sawtooth Canyon and go down them for 500 ft to reach the wash above the Tombstone, a few hundred yards upstream."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/201977041"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201977041": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_madhouse_hypomania.txt"
+      },
+      "changed": "Recommended walk-off; the looser 5th class gully alternative left out."
+    }
+  },
+  "ut_the_shadow_of_fear": {
+    "area": "ut_mysteron_the",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121487741"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121487741": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_shadow_of_fear.txt"
+      },
+      "changed": "Text says the rappel to the ground takes two ropes."
+    }
+  },
+  "ut_the_weasel_formation_sodizin_tower_where_s_bert": {
+    "area": "ut_the_weasel_formation",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122334878"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122334878": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_weasel_formation_sodizin_tower_where_s_bert.txt"
+      },
+      "changed": "Text states a 170 ft rappel to the ground."
+    }
+  },
+  "ut_tom_tom_tower_area_tom_tom_tower_zeitgeber": {
+    "area": "ut_tom_tom_tower_area",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/125666811"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/125666811": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tom_tom_tower_area_tom_tom_tower_zeitgeber.txt"
+      },
+      "changed": "Text says the descent was two double-rope rappels."
+    }
+  },
+  "ut_trophy_trophy": {
+    "area": "ut_trophy",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/127178711"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/127178711": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_trophy_trophy.txt"
+      },
+      "changed": "Text states two 150 ft rappels."
+    }
+  },
+  "ut_whipple_wall_cookies_for_questing": {
+    "area": "ut_whipple_wall",
+    "set": {
+      "rappels": "None. Walk off from the top."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/201020838"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201020838": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_whipple_wall_cookies_for_questing.txt"
+      },
+      "changed": "Plain walk-off; no direction, so no descent note."
+    }
+  },
+  "ut_whipple_wall_skull_yeah": {
+    "area": "ut_whipple_wall",
+    "set": {
+      "descent_text": "From the top, walk off down a gully on the north side."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/201020693"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201020693": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_whipple_wall_skull_yeah.txt"
+      },
+      "changed": "Gully may hold snow, so no rappels line."
+    }
+  },
+  "vt_mount_pisgah_aurora": {
+    "area": "vt_pisgah_crag",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/116582402"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/116582402": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_aurora.txt"
+      },
+      "changed": "Text expects three long rappels on 70 m ropes over 183 m of climbing."
+    }
+  },
+  "vt_nebraska_notch_the_itsy_bitsy_spider": {
+    "area": "vt_nebraska_notch_2",
+    "set": {
+      "descent_text": "Walk or ski off on skier's right."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/122101024"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122101024": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_nebraska_notch_the_itsy_bitsy_spider.txt"
+      },
+      "changed": "Rappelling is also offered with no rope length, so no rappels line."
+    }
+  },
+  "skip_reasons": {
+    "ut_strawberry_pinnacles_ice_the_hanging_gardens": "only unclear bypass and tree rappel notes",
+    "ut_parriot_mesa_greg_warrior_poet": "way down is another route's rappels",
+    "ut_random_unsorted_lair_of_the_capybara": "two 70 m rope rappels cannot cover 76 m",
+    "ut_reids_peak_ice_higher_grounds": "descent note stored; snow slope, no None",
+    "ut_reids_peak_ice_sunshine_chimney": "descent note stored; snow slope, no None",
+    "ut_santaquin_canyon_ice_ricochet": "single tree rappel, no rope length",
+    "ut_shake_wait": "rope length only in gear list",
+    "ut_south_going_zax_fifty_nine_years": "no way off the summit given",
+    "ut_the_kennel_no_bark_all_beak": "mixed one-rope and two-rope rappels",
+    "ut_the_title_track": "walk off with no direction; rappel with no rope tied to it",
+    "ut_the_weasel_formation_little_weasel_spire": "two ropes only in gear list",
+    "ut_the_weasel_formation_sodizin_tower_bat_out_of_hell": "rappel line stored; descent needs a 170 ft rappel",
+    "ut_top_notch_buttress_caveman_tactics": "full 35 m rappels on a 70 m rope",
+    "ut_yesterday_s_news": "only the approach rappels mentioned",
+    "ut_yum_kipper_toad_rage": "removable improvised summit anchor, no fixed stations",
+    "vt_main_cliff_4_raiders_of_the_lost_arch_to_curving_crack": "rappel the route, no rope length",
+    "vt_marshfield_ledge_2_wankers_in_the_kingdom": "two rappels, no rope length",
+    "vt_mount_pisgah_five_musketeers": "way down is another route",
+    "ut_sheely_tunnel_wall_helitack_tower": "rope claim carries a knot-the-ends warning",
+    "ut_the_dolphin_s_cave": "rappel is off a one-party slung boulder",
+    "ut_the_estwing_arete": "walk-off needs a pitch past the stored finish"
+  }
+}

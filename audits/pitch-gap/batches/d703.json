@@ -1,0 +1,257 @@
+{
+  "az_gambit": {
+    "area": "az_main_wall_left",
+    "set": {
+      "descent_text": "Head east and walk off down the gully."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105855285"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105855285": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_gambit.txt"
+      },
+      "changed": "walk-off used; rappel option needs two ropes, so no rappel line"
+    }
+  },
+  "az_golden_wall_what_s_golden": {
+    "area": "az_golden_wall",
+    "set": {
+      "descent_text": "From the summit anchor, use a 70 m rope and rappel anchor to anchor, going straight down and not along the bolt lines."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122026592"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122026592": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_golden_wall_what_s_golden.txt"
+      },
+      "changed": "70 m tied to descent; count not stated, so no rappel line; unverified 60 m left out"
+    }
+  },
+  "az_green_dagger": {
+    "area": "az_swamp_slabs",
+    "set": {
+      "rappels": "None. Walk off to climber's left.",
+      "descent_text": "From the top, walk off toward climber's left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106594331"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106594331": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_green_dagger.txt"
+      },
+      "changed": "plain walk-off with direction"
+    }
+  },
+  "az_hall_of_legends_mid_leap_invasive_treaties": {
+    "area": "az_hall_of_legends_mid_leap",
+    "set": {
+      "descent_text": "Rappel back down the line of the climb using a 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/202925902"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/202925902": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_hall_of_legends_mid_leap_invasive_treaties.txt"
+      },
+      "changed": "rope length stated; matches stored rappel line"
+    }
+  },
+  "az_hogback_growler": {
+    "area": "az_out_of_downers_dome",
+    "set": {
+      "rappels": "None. Walk east along the summit ridge to an easy step down to the ground.",
+      "descent_text": "Unrope and walk carefully east along the summit ridge to a very easy step down to the ground, partly hidden by a tree."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105799423"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105799423": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_hogback_growler.txt"
+      },
+      "changed": "walk-off; unconfirmed westward alternative left out"
+    }
+  },
+  "az_lebowski_wall_calmer_than_you": {
+    "area": "az_lebowski_wall",
+    "set": {
+      "descent_text": "Rappel from the bolted anchors using one 60 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123914849"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123914849": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_lebowski_wall_calmer_than_you.txt"
+      },
+      "changed": "single 60 m stated as the descent"
+    }
+  },
+  "az_mad_hatter": {
+    "area": "az_goat_hill",
+    "set": {
+      "rappels": "None. Walk off from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107944641"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107944641": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_mad_hatter.txt"
+      },
+      "changed": "walk-off stated with no direction, so no descent note"
+    }
+  },
+  "az_middle_section_karl_s_korner": {
+    "area": "az_middle_section",
+    "set": {
+      "descent_text": "Once pitch 3 is done, scramble up to the cliff top, then take the walk-off on the right."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/124776872"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124776872": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_middle_section_karl_s_korner.txt"
+      },
+      "changed": "walk-off option; rappels already stored"
+    }
+  },
+  "az_north_face_8": {
+    "area": "az_o_neill_butte",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113779060"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113779060": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_north_face_8.txt"
+      },
+      "changed": "two 60 m ropes stated as required; dead-tree anchor not described"
+    }
+  },
+  "az_northface": {
+    "area": "az_slingshot_rock",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111859401"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111859401": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_northface.txt"
+      },
+      "changed": "descent includes a two-rope rappel stated outright"
+    }
+  },
+  "az_oops_i_sharted": {
+    "area": "az_muttonhead_the",
+    "set": {
+      "rappels": "None. Exit right after the last offwidth move and walk off.",
+      "descent_text": "After the offwidth move on the third pitch, exit to the right to reach the walk-off."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106095146"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106095146": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_oops_i_sharted.txt"
+      },
+      "changed": "walk-off with direction"
+    }
+  },
+  "az_p1_the_tunnel_area_osprey": {
+    "area": "az_p1_the_tunnel_area",
+    "set": {
+      "descent_text": "Rappel back down the line of the climb using a 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/201534065"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201534065": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_p1_the_tunnel_area_osprey.txt"
+      },
+      "changed": "70 m stated; neighbouring-route option left out"
+    }
+  },
+  "az_red_canyon_small_town": {
+    "area": "az_red_canyon",
+    "set": {
+      "descent_text": "To walk off, head west toward Clifton."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123469430"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123469430": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_red_canyon_small_town.txt"
+      },
+      "changed": "walk-off given; rappel needs two ropes or downclimbing, left out"
+    }
+  },
+  "az_ridge_route": {
+    "area": "az_boulder_canyon",
+    "set": {
+      "descent_text": "From the top anchor, make a 20 m rappel to the top of the first pitch, then downclimb that 4th class pitch."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113752561"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113752561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_ridge_route.txt"
+      },
+      "changed": "stated 20 m drop; rappel to the east left out for lack of length; no rope length, so no rappel line"
+    }
+  },
+  "skip_reasons": {
+    "az_grand_wazoo_2": "downclimb, then sketchy tree and rope stretch",
+    "az_greasy_gizzards": "needs two ropes; rappel line already stored",
+    "az_hall_of_legends_mid_leap_greatest_sin": "no rope length; 35 m pitch",
+    "az_hall_of_legends_mid_leap_victorio": "35 m rappels use the whole half of a 70 m rope",
+    "az_hard_times": "points to another route; old anchors",
+    "az_harquahala_range_hara_hooray": "rappels off single nuts",
+    "az_hawks_nest_molina_tower": "rappel with no rope length",
+    "az_into_the_maelstrom": "text gives approach rappels only, no way off the top",
+    "az_lebowski_wall_i_dabbled_in_pacifism": "rappel with no rope length",
+    "az_london_tower": "needs two ropes; rappel line already stored",
+    "az_maid_in_the_shade": "mixed double and single rope rappels",
+    "az_matt_s_line_aka_left_of_el_cautivo": "points to another page; ungraded scramble; rope need unsure",
+    "az_ne_side_route_b": "no descent described",
+    "az_never_ever_land_box_camp_towers_watchboas": "one 25 m rappel cannot be the whole way down",
+    "az_never_ever_land_lemonata": "rappel with no rope length tied to it",
+    "az_never_ever_land_north_fork_direct": "rappel off a small tree, no rope length",
+    "az_never_ever_land_torre_de_lim_n": "no descent described",
+    "az_no_more_credit_from_the_liquor_store": "rappel with no rope length",
+    "az_north_face_5": "rope length hedged; 37 m first pitch",
+    "az_north_face_route_2": "no rope length",
+    "az_north_face_the_arid_alpinist": "no described way down; rope only in gear list",
+    "az_pocket_creek_tower_anchan_tradition": "rappel with no rope length",
+    "az_pocket_creek_tower_primitive_but_pleasant": "points to another route's rappel",
+    "az_point_5391_greenie_direct": "points to the area description",
+    "az_prime_rib_of_rurp": "walk-off undescribed; rappels are another line",
+    "az_regular_route_6": "two ropes advised but single 60 m possibly works"
+  }
+}

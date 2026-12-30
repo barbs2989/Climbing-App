@@ -86,7 +86,7 @@ All of it is in `lib/db-logs.js`. A **log** is one row in `climb_logs`: one clim
 - **A shared report link** answers nothing when the report is private or gone, and an error when the read failed. My own report always opens.
 - **An older database** missing newer columns: the log is saved without the newest 14 answers, and reports are read without them.
 - **Kudos given twice** counts once.
-- **Typed partner names**: 20 at most, 100 letters each. An empty list removes the row.
+- **Typed partner names**: 20 at most, 100 letters each. An empty list removes the row. If they cannot be read, they are asked for again once a minute, and until they are known a log is saved without touching them.
 - **A page view** counts once per person, climb and day. A guest is counted by a random code kept on the phone. If it fails, nothing is shown.
 - **Usual time and party size** appear only from 3 answers up.
 - **Freshness**: 5 minutes for report counts, 60 seconds for the rest. The saved-climb list is always read afresh.

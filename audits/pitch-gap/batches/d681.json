@@ -1,0 +1,181 @@
+{
+ "qc_cap_trinit_les_joyeux_lurons": {
+  "area": "qc_cap_trinit",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119404164"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119404164": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_les_joyeux_lurons.txt"
+   },
+   "changed": "text says the route is rappelled with two ropes; no descent note"
+  }
+ },
+ "ut_texas_tower_east_face_free": {
+  "area": "ut_texas_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201344763"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201344763": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_texas_tower_east_face_free.txt"
+   },
+   "changed": "text states double-rope rappels down the east face; no descent note"
+  }
+ },
+ "ut_battle_rattle": {
+  "area": "ut_mt_ogden_2",
+  "set": {
+   "rappels": "None. Walk off south by trail to the saddle, follow the ridge trail past the west side of the Needles to the Middle Bowl saddle, then take the trail to the gondola.",
+   "descent_text": "From the top, take the hiking trail down to the saddle on the south. Stay on the ridge trail, passing the Needles on their right (west) side, as far as the Middle Bowl saddle, where a clear trail leads back to the gondola."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111975704"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111975704": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_battle_rattle.txt"
+   },
+   "changed": "plain trail walk-off"
+  }
+ },
+ "skip_reasons": {
+  "or_a_picnic_lunch_wall_family_guy": "walk-off points at other routes, no direction",
+  "qc_g_les_voies_de_la_vire_la_travers_e_du_grand_morne": "no descent in text",
+  "qc_le_gros_bras_pilote_de_brousse": "fixed line walk-off from part-way, not described",
+  "qc_mont_du_gros_bras_la_coupe_aux_l_vres": "walk down with no direction",
+  "qc_mont_du_gros_bras_le_grand_polatouche": "no way down in text",
+  "qc_parc_de_la_jacques_cartier_glissade": "rappels with no rope length or count",
+  "ut_10_percent": "single-rope rappels then one two-rope rappel",
+  "ut_beyond_the_80th_meridian": "rappels with no rope length",
+  "ut_lower_left_buttress_kennedy_route": "descent stored; no rope length",
+  "ut_portable_darkness": "walk-off names only a side; 60 m rappel uses whole half-rope",
+  "ut_the_labyrinth": "no descent in text",
+  "ut_the_oracle_beak_to_the_future": "rappel route, no rope length",
+  "ut_the_rectory_jesus_saves": "retreat from part-way",
+  "ut_variation_to_dsr": "rappels with no lengths",
+  "ut_wishful_thinking": "walk off via another route, no direction",
+  "wa_crying_dragon": "60 m rope but no rappel count",
+  "wa_d_dana_s_arch_area_the_ruthless_objectification_of_dan_kluskiewicz": "walk-off undescribed or other routes' anchors",
+  "wa_dingbat_crag_dream_of_wild_blackberries": "last rappel only just reaches; 35 m drops on 70 m",
+  "wa_mount_stuart_stuart_glacier_couloir": "descent stored; glacier",
+  "wa_mythic_wall_missed_it_wall": "no descent in text",
+  "wa_mythic_wall_mythic_wall": "neighbouring arete, no lengths",
+  "wa_narrow_arrow_and_further_right_narrow_arrow_indirect": "rappel only from part-way",
+  "wa_snake_charmer": "no rappel count from the top",
+  "wa_spouse_wall_kiss_of_the_wasp": "walk-off but text also offers rappels",
+  "wa_winter_spring_ice_snow_mixed_2_the_upper_west_side": "snow gully or two-rope option",
+  "wy_aristeia": "hedged two-rope estimate",
+  "wy_cac_route": "mixed rappel lengths, single-nut anchors",
+  "wy_dem_bones": "sling rappel over snow, no length",
+  "wy_forest_creatures": "rope length only in gear list",
+  "wa_the_butte_tresses_i_can_t_believe_it_s_not_butte_r": "70 m rappels against a 115 ft first pitch use the whole half-rope"
+ },
+ "ut_the_weasel_formation_ozymandias": {
+  "area": "ut_the_weasel_formation",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105718363"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718363": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_weasel_formation_ozymandias.txt"
+   },
+   "changed": "long rappels of 160 ft and 150 ft stated; no descent note"
+  }
+ },
+ "wa_dragontail_peak_dragon_s_jaw": {
+  "area": "wa_dragontail_peak",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126835237"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126835237": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_dragontail_peak_dragon_s_jaw.txt"
+   },
+   "changed": "text states double ropes for the rappel; the other option is more climbing"
+  }
+ },
+ "ut_tissue_of_invention_ne_face": {
+  "area": "ut_deseret_peak",
+  "set": {
+   "rappels": "None. Follow the trail down by way of the saddle at the head of the couloir.",
+   "descent_text": "Walk down the good trail from the top, picking up any gear left at the saddle at the head of the couloir on the way. Allow about 2 hours."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105992209"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105992209": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tissue_of_invention_ne_face.txt"
+   },
+   "changed": "plain trail walk-off"
+  }
+ },
+ "wa_lost_warriors": {
+  "area": "wa_south_face_4",
+  "set": {
+   "rappels": "None. At the top of the upper ramp, before the trees, unrope, head left (north, away from the river) about 30 feet, take the switchback trail up to the guardrail and visitor path, then follow that down to the parking lot."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105789552"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789552": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_lost_warriors.txt"
+   },
+   "changed": "walk-off; descent text already stored"
+  }
+ },
+ "wa_south_east_corner": {
+  "area": "wa_south_face_4",
+  "set": {
+   "rappels": "None. Unrope and walk off north (climber's right) at first, then take the uphill path among the trees until it meets the public hiking route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105800483"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105800483": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_east_corner.txt"
+   },
+   "changed": "walk-off; descent text already stored"
+  }
+ },
+ "wy_giant_s_bite_the_big_red_buttress": {
+  "area": "wy_leg_lake",
+  "set": {
+   "rappels": "None. Walk down grassy slopes to the southwest, then turn east along the creek back to Leg Lake.",
+   "descent_text": "From the summit, descend the grassy slopes toward the southwest, then turn east in the creek and follow it back to Leg Lake."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107273924"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107273924": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_giant_s_bite_the_big_red_buttress.txt"
+   },
+   "changed": "plain walk-off"
+  }
+ }
+}

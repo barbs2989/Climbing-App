@@ -1,0 +1,181 @@
+{
+ "az_stonedmasters": {
+  "area": "az_chimney_rock",
+  "set": {
+   "rappels": "None. Walk off to the right and come back along the foot of the wall.",
+   "descent_text": "From the top, walk off to the right, then follow the base back around."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106372288"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106372288": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_stonedmasters.txt"
+   },
+   "changed": "Plain walk-off stated in the text."
+  }
+ },
+ "az_the_short_lead": {
+  "area": "az_barks_canyon_wall",
+  "set": {
+   "descent_text": "From the two-bolt anchor on top, descend the route in two rappels; a 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121949441"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121949441": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_short_lead.txt"
+   },
+   "changed": "Rappel count and rope length stated; rappels already stored."
+  }
+ },
+ "az_the_ultimate_dirty_sanchez": {
+  "area": "az_ultimates_west",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105850508"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105850508": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_ultimate_dirty_sanchez.txt"
+   },
+   "changed": "Text gives one two-rope rappel from the top alcove anchor and no other way down."
+  }
+ },
+ "az_tim_toula_spire": {
+  "area": "az_mormon_canyon",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109653996"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109653996": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_tim_toula_spire.txt"
+   },
+   "changed": "Text gives one two-rope rappel of 190 ft and no other way down."
+  }
+ },
+ "az_twist_cracks": {
+  "area": "az_sean_s_wall",
+  "set": {
+   "rappels": "From the oak tree ledge anchors, one rappel with a 70 m rope, or two rappels with a 60 m rope.",
+   "descent_text": "Start down from the anchors on the oak tree ledge: a 70 m rope needs only one rappel, a 60 m rope needs two."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119810201"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119810201": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_twist_cracks.txt"
+   },
+   "changed": "Rope lengths and rappel counts stated."
+  }
+ },
+ "bc_1_north_faces_from_fairy_meadow_gog_east_face": {
+  "area": "bc_1_north_faces_from_fairy_meadow",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203452969"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203452969": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_1_north_faces_from_fairy_meadow_gog_east_face.txt"
+   },
+   "changed": "Text states a 50 m rappel to the base; descent note already stored."
+  }
+ },
+ "bc_backside_area_the_groove_tube": {
+  "area": "bc_backside_area",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope from the anchor at the top of the wall.",
+   "descent_text": "From the top anchor on the wall, a 60 m rope gets you to the base in two rappels."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117304890"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117304890": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_backside_area_the_groove_tube.txt"
+   },
+   "changed": "Rappel count and rope length stated."
+  }
+ },
+ "bc_bar_fly_wall_cheers": {
+  "area": "bc_bar_fly_wall",
+  "set": {
+   "descent_text": "A trail off to the right offers a way down from the top on foot."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114308295"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114308295": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_bar_fly_wall_cheers.txt"
+   },
+   "changed": "Trail stated as an alternative to two rappels; rappels left out as no rope length is given."
+  }
+ },
+ "bc_bulletheads_north_fight_club": {
+  "area": "bc_bulletheads_north",
+  "set": {
+   "rappels": "Two rappels from the top with a 70 m rope, which leaves rope to spare."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120467712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120467712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_bulletheads_north_fight_club.txt"
+   },
+   "changed": "Text confirms a 70 m rope for two rappels; the hedged 60 m remark is left out."
+  }
+ },
+ "skip_reasons": {
+  "az_stone_ipa": "rappel has no rope length or drop",
+  "az_submarine_steamboat_rock_depth_charge": "120 ft rappel; 60 m option only hedged",
+  "az_sundog_wall_half_crack": "only a rappel back to the slot",
+  "az_sweet_pea": "walk-off has no direction",
+  "az_t_rex_2": "rappel has no rope length or drop",
+  "az_teaser_2": "writer unsure about rope and anchor",
+  "az_the_middle_3rd_class_d": "points to other routes' rappels",
+  "az_the_middle_ages_edge_of_an_age": "rappel described is the approach to the base",
+  "az_the_middle_dellosaurus": "no rope length or count",
+  "az_the_middle_groove_me": "rope only just reaches, from midway",
+  "az_the_ozzy_cliff_bands_ocb_sleeping_village": "rap or walk off with no detail",
+  "az_the_phantom_missed_the_opera": "only says walk off or rap",
+  "az_the_pharmacist": "only a fixed line",
+  "az_the_pickle_no_zukes": "rappel is a part-way option to another route",
+  "az_the_railyard_no_sham_bo": "rappel has no rope length",
+  "az_the_railyard_petticoat_junction": "no confirmed rope length",
+  "az_unknown_25": "no rope length or count",
+  "az_up_the_hatch": "no rope length; other option is another route",
+  "az_ursa_minor": "60 m needs stretch; 70 m only in gear list",
+  "az_vortex_tower_north_arete": "no rope length; another route",
+  "az_west_face_3_petey_mesquitey": "rappels have no rope length",
+  "az_whiskey_wall_tears_in_the_wind": "rappel described is the approach",
+  "az_whiskey_wall_yplaa": "rappel described is the approach",
+  "az_yabbadabbadoo": "points to another route's rappel",
+  "az_yellow_wall": "no rappel hardware or rope length; alternative points elsewhere",
+  "bc_amo_wall_stranger_than_friction": "no direction or landmark; rappels already stored",
+  "bc_bridge_river_valley_shriek_of_the_sheep": "no rope length; rappels already stored",
+  "bc_campground_wall_feelin_groovy": "rope need is a guess; rappels already stored",
+  "bc_cbc_wall_nostalgia": "one rappel with 70 m cannot cover stored 55 m",
+  "bc_campground_wall_sunshine_chimney_south_aka_rocket_pig": "descent stops at a ledge; fixed rope below it per neighbouring route"
+ }
+}

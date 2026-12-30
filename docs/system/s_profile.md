@@ -54,7 +54,7 @@ Your profile is the page other climbers read before they climb with you. This pa
 
 **Adding a friend.** *+ Friend* becomes *Requested · undo*. When they have asked you, the button reads *Accept*. Removing a friend asks "Remove X as a friend?" and explains that one of you must send a new request to reconnect.
 
-**Restricting or blocking.** Restricting is quiet: they are not told, and can still see your profile and message you. Blocking also ends the friendship and clears friend requests both ways. *Unblock* says "X unblocked — they can message you and invite you to crews again".
+**Restricting or blocking.** Restricting is quiet: they are not told, and can still see your profile and message you. Blocking also ends the friendship, clears friend requests both ways and cancels a crew invite or a request to join a crew still waiting between you. *Unblock* says "X unblocked — they can message you and invite you to crews again".
 
 **The résumé.** It saves itself 0.9 seconds after your last change. Logged climbs fill in the experience list; swipe one left to hide it. A climb added by hand needs a date: "Pick the date you climbed it."
 

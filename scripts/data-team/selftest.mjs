@@ -108,6 +108,10 @@ ok(mg.length === 4 && mg[0].evidence.length === 2 && mg[0].evidence[1].as_value 
 const fact = (o) => ({ id: "f1", target: "r1", field: "length_m", value: 34, evidence: [], tried: [], ...o });
 // A made-up quote that shows its value, as an honest one does ("q" alone when there is no figure or name to show).
 const E = (group, as_value, o = {}) => ({ url: `https://${group}.example/x`, quote: as_value == null ? "q" : `q ${typeof as_value === "object" ? JSON.stringify(as_value) : as_value}`, group, official: false, found: "exact", as_value, ...o });
+ok(shapeErrors(F("face"), "East wall of Keystone Canyon").length && shapeErrors(F("face"), "Left of Bridalveil Falls").length && !shapeErrors(F("face"), "West side of Sleeping Giant Mountain").length && !shapeErrors(F("face"), "Northeast Face").length, "a canyon's side is not a face: its east wall faces west");
+const mpEl = (group) => ev.judgeFact(fieldOf("area", "elevation_ft"), { id: "f1", target: "t", field: "elevation_ft", value: 916, tried: [], evidence: [{ url: "u", quote: "Elevation: 916 ft 279 m", as_value: 916, found: true, group, publisher: group }] }, { batch: "zz" });
+ok(mpEl("mountainproject").pre === "no" && mpEl("usgs").pre !== "no", "an elevation only Mountain Project gives is not evidence; another publisher's is");
+ok(shapeErrors(F("anchor"), "anchors on a ledge; type not stated").length && shapeErrors(F("anchor"), "Newly replaced anchors").length && !shapeErrors(F("anchor"), "2 bolts with chains").length, "an anchor is what is up there, not a remark about the page or its date");
 const j1 = ev.judgeFact(F("fa"), fact({ field: "fa", value: "Don Harder, 1972", evidence: [E("a", "Don Harder, 1972"), E("b", "Don Harder, 1972")] }), { batch: "zz" });
 ok(j1.level === "locked" && j1.method === "agree-2", "two publishers agreeing lock a fact");
 const j2 = ev.judgeFact(F("fa"), fact({ field: "fa", value: "Don Harder, 1972", evidence: [E("a", "Don Harder, 1972")] }), { batch: "zz" });
@@ -172,6 +176,11 @@ ev.applyVerdicts(bq, [{ id: "f1", decision: "reject", page_shows: false }]);
 ok(!bq.facts[0].final.usable && !bq.facts[1].final.usable && !bq.facts[2].final.usable, "a reject covers every copy at that crag, including one the script had passed; the other crag's copy got no verdict and is not usable");
 ev.applyVerdicts(bq, [{ id: "f1", decision: "confirm", page_shows: true }, { id: "f3", decision: "confirm", page_shows: true }]);
 ok(bq.facts.every((x) => x.final.usable), "a confirm covers every copy too");
+bq.facts[2] = { ...bq.facts[2], pre: "usable", needs_review: null };
+ev.applyVerdicts(bq, [{ id: "f1", decision: "downgrade", page_shows: true }]);
+ok(!bq.facts[2].final.usable, "a doubt covers another crag's copy resting on the same words, though the script had passed it");
+ev.applyVerdicts(bq, [{ id: "f1", decision: "downgrade", page_shows: true }, { id: "f3", decision: "confirm", page_shows: true }]);
+ok(bq.facts[2].final.usable, "a crag with its own confirm keeps it");
 
 // ── 5. the copy check ─────────────────────────────────────────────────────────────────────────────────────────
 const src = cc.sourceContext([PAGE]);
@@ -269,6 +278,13 @@ b6.facts = [b4.facts[0], { ...b4.facts[1], evidence: [E("a", "Don Harder, 1972",
 const p6 = pub.buildPublish(b6);
 ok(!p6.routeJob.length && !Object.keys(p6.enrich).length, "a re-check writes nothing to a page");
 ok(p6.parked.some((p) => p.field === "length_m") && p6.counts.confirmed_live === 1 && p6.ledgerOnly.r1.ledger[0].field === "fa", "a live value that disagrees goes to the owner; one that agrees is locked as it stands");
+
+const b7 = B();
+b7.line = "verify"; b7.targets[0].stored = { pitches: 0 }; b7.targets[0].wanted = ["pitches"];
+b7.facts = [{ ...b4.facts[0], field: "pitches", value: 1 }];
+const p7 = pub.buildPublish(b7);
+b7.targets[0].stored = { pitches: 2 };
+ok(!p7.parked.length && !p7.counts.confirmed_live && pub.buildPublish(b7).parked.length === 1, "0 pitches is nothing recorded, not a figure a publisher disagrees with; 2 against 1 is");
 
 // ── 7. the research log, the scoreboard, the queue ────────────────────────────────────────────────────────────
 b4.texts[0].copy.status = "pass";

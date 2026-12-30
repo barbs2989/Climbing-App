@@ -54,9 +54,9 @@ All of it is in `lib/db-crews.js`. A "use…" function reads and keeps a screen 
 
 **Inviting somebody.**
 1. `addCrewMember()` adds a `crew_members` row marked `invited`. A second tap on the same person changes nothing.
-2. The database refuses it if the crew is full, if they blocked the inviter, or if they do not take invites from them.
+2. The database refuses it if the crew is full, if either has blocked the other, or if they do not take invites from them.
 3. Their phone gets "Invited you to the … crew".
-4. They accept (`confirmed`) or decline (the row is deleted). A decline tells the organizer their spot is open again.
+4. They accept (`confirmed`) or decline (the row is deleted). A decline tells the organizer. When the crew fills first, the invite is closed and they are told.
 
 **Settling the day.**
 1. A member proposes a day. The database records who proposed it, says they can make it, and sends the crew one phone alert at most per day.
@@ -100,7 +100,7 @@ All of it is in `lib/db-crews.js`. A "use…" function reads and keeps a screen 
 
 **Limits**
 
-- A full crew refuses: "This crew is full". Confirmed members, unanswered invites and email invites all hold a spot. A size of 0 means no limit.
+- A full crew refuses: "This crew is full". Only confirmed members take a spot, so an organizer may invite more climbers than there are spots. When the last spot goes, every unanswered invite, email invite and request to join is closed and each climber is told. A size of 0 means no limit.
 - 10 proposed days: "a crew can have at most 10 proposed days — take one back first".
 - Gear: an item is 1 to 80 characters, a count 0 to 999, 50 items added per person, 100 carried per person. Each refusal is turned into a plain sentence, such as "That item isn’t on the crew’s list."
 - A ride: 1 to 8 seats, a rough area of up to 60 characters.

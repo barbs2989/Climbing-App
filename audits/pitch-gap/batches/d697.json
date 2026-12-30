@@ -1,0 +1,291 @@
+{
+  "nc_stone_mountain_south_face_permission_granite": {
+    "area": "nc_stone_mountain_south_face",
+    "set": {
+      "descent_text": "From the top, walk off to the left to reach the trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/124519265"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124519265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_mountain_south_face_permission_granite.txt"
+      },
+      "changed": "Walk-off described; rappel option left out (no clear count, pitches near half a 70 m rope)."
+    }
+  },
+  "nc_stone_mountain_south_face_sufficiently_breathless": {
+    "area": "nc_stone_mountain_south_face",
+    "set": {
+      "descent_text": "Easy ground above the pitch 4 anchor lets you walk off. Head toward the tree island to reach the trail down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123193463"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123193463": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_mountain_south_face_sufficiently_breathless.txt"
+      },
+      "changed": "Walk-off; no rappels line because a single-rope rappel is also offered without a count."
+    }
+  },
+  "nc_stone_mountain_south_face_teflon_trip": {
+    "area": "nc_stone_mountain_south_face",
+    "set": {
+      "descent_text": "Easy ground above the pitch 4 anchor lets you walk off. Head toward the tree island to reach the trail down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123239862"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123239862": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_mountain_south_face_teflon_trip.txt"
+      },
+      "changed": "Walk-off; no rappels line because a single-rope rappel is also offered without a count."
+    }
+  },
+  "nh_henderson_ridge": {
+    "area": "nh_05_huntington_ravine",
+    "set": {
+      "rappels": "None. Finish up over the crag above and hike down the Lion Head Trail.",
+      "descent_text": "After the technical climbing ends, scramble to the top of the crag above, walk around the Alpine Garden and take the Lion Head Trail down to Pinkham."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106410481"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106410481": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_henderson_ridge.txt"
+      },
+      "changed": "Walk-off stated; the old-pin rappel is a bail and left out."
+    }
+  },
+  "nh_windjammer": {
+    "area": "nh_painted_walls",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106172231"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106172231": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_windjammer.txt"
+      },
+      "changed": "Fixed two-rope sentence: a single 180 ft rappel."
+    }
+  },
+  "nl_cook_s_hole_the_breathing_stone": {
+    "area": "nl_cook_s_hole",
+    "set": {
+      "rappels": "None. Walk east to the Friar Trail and take it south, which brings you past the foot of the wall.",
+      "descent_text": "From the top, head east less than 100 m to the yellow blazes of the Friar Trail, then follow it south toward town; it passes near the foot of the cliff."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117753083"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117753083": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nl_cook_s_hole_the_breathing_stone.txt"
+      },
+      "changed": "Plain trail walk-off."
+    }
+  },
+  "nm_ace_s_face_jokers_are_wild": {
+    "area": "nm_ace_s_face",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111677306"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111677306": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_ace_s_face_jokers_are_wild.txt"
+      },
+      "changed": "Fixed two-rope sentence: two rappels stated as needing two ropes."
+    }
+  },
+  "nm_frontera_2_space_oddity": {
+    "area": "nm_frontera",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123845668"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123845668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_frontera_2_space_oddity.txt"
+      },
+      "changed": "Fixed two-rope sentence: two full 60 m rappels."
+    }
+  },
+  "nm_needle_the_west_chimney": {
+    "area": "nm_needle_the",
+    "set": {
+      "rappels": "None. Walk off north, following cairns, with a couple of short third-class moves to the saddle.",
+      "descent_text": "Walk off north from the finish on 5th Avenue, following cairns that come and go along the upper face and climb higher than expected. A couple of short third-class moves lead to the saddle between Hidden Wall and the Needle."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/127114538"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/127114538": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_needle_the_west_chimney.txt"
+      },
+      "changed": "Walk-off with cairns and third-class moves."
+    }
+  },
+  "nm_revenge_of_the_elderly": {
+    "area": "nm_gemstone_east",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106136454"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106136454": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_revenge_of_the_elderly.txt"
+      },
+      "changed": "Fixed two-rope sentence: the text says the two rappels require two 60 m ropes; single-rope drops are only guessed at."
+    }
+  },
+  "nv_case_face_the_basket_case": {
+    "area": "nv_case_face_the",
+    "set": {
+      "rappels": "Three rappels with a 70 m rope from the bolted anchor at the top reach the base.",
+      "descent_text": "From the bolted anchor at the top, make three rappels with a 70 m rope to the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/126896303"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126896303": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_case_face_the_basket_case.txt"
+      },
+      "changed": "Count and rope stated; stored length includes a long traverse."
+    }
+  },
+  "nv_case_face_the_men_in_back": {
+    "area": "nv_case_face_the",
+    "set": {
+      "rappels": "Three rappels with a 70 m rope from the bolted anchor about 20 ft to the right, above Basket Case.",
+      "descent_text": "Walk about 20 ft right from the top to the bolted anchor above Basket Case. Three rappels with a 70 m rope reach the base of that route."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/127222819"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/127222819": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_case_face_the_men_in_back.txt"
+      },
+      "changed": "Count, anchor and rope stated."
+    }
+  },
+  "nv_case_face_the_men_in_black": {
+    "area": "nv_case_face_the",
+    "set": {
+      "rappels": "Three rappels with a 70 m rope from the bolted anchor about 20 ft to the right, above Basket Case.",
+      "descent_text": "The bolted anchor above Basket Case is about 20 ft right of the top. Three rappels with a 70 m rope reach the base of that route."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/127216371"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/127216371": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_case_face_the_men_in_black.txt"
+      },
+      "changed": "Count, anchor and rope stated."
+    }
+  },
+  "nv_desert_alpinist": {
+    "area": "nv_desert_alpinist_wall",
+    "set": {
+      "rappels": "None. Hike northeast along the ridge line.",
+      "descent_text": "From the top, hike northeast along the ridge line."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113363963"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113363963": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_desert_alpinist.txt"
+      },
+      "changed": "Plain walk-off."
+    }
+  },
+  "nv_don_t_call_me_white": {
+    "area": "nv_hinkey_summit",
+    "set": {
+      "descent_text": "Rappel the route from the double-bolt stations; a 60 m rope is enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117986767"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117986767": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_don_t_call_me_white.txt"
+      },
+      "changed": "Rope stated and pitches are 27 m; no rappels line because no count is given."
+    }
+  },
+  "nv_forbidden_fruit": {
+    "area": "nv_eden_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117859261"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117859261": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_forbidden_fruit.txt"
+      },
+      "changed": "Fixed two-rope sentence: rappels with two 70 m ropes."
+    }
+  },
+  "skip_reasons": {
+    "nc_eve_s_face_jean_belay": "70 m rappel falls short; otherwise two ropes",
+    "nc_north_side_whispers_of_the_north": "80 m or two ropes; 80 m works so no sentence",
+    "nc_razors_edge_canyon_lost_llama": "no descent stated",
+    "nh_asteroid_belt": "single-rope option uses the full half rope",
+    "nh_butterfingers": "rap the route, rope need hedged",
+    "nh_mt_lafayette_summer_slide": "no established descent",
+    "nh_tachycardia": "points to another route's rappels",
+    "nm_del_agua_spire_southeast_ridge": "rappel close on 60 m, tat anchor",
+    "nm_duck_soup": "rappel with no rope length",
+    "nm_eaglebeak": "first-ascent rappels, no lengths",
+    "nm_frontera_partial_eclipse": "points to another route's anchors",
+    "nm_jokers_not_wild": "descent not worked out",
+    "nm_pino_wall_windfull_thinking": "rappel with no rope length",
+    "nm_thai_cookin": "rope unsure; walk-off only an untried alternative",
+    "nm_the_west_face_interstellar": "rappel stops above the ground",
+    "nm_west_ridge": "points to another page's walk-off",
+    "ns_headwall_better_than_a_movie": "rappel with no rope length",
+    "ns_headwall_in_between_evolution": "no way down described",
+    "nv_blister_in_the_sun_gone_daddy_gone": "gully mentioned for approach only",
+    "nv_bottle_bill": "points to another route",
+    "nv_bruja_s_brew": "rappels with no rope length",
+    "nv_cleft_the_brap_machine_paradise": "no descent stated",
+    "nv_cleft_the_buick_repairs": "only a first-pitch rappel",
+    "nv_ginger_buttress_salty_dog": "no descent stated"
+  }
+}
