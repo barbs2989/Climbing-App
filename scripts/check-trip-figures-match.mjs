@@ -21,6 +21,8 @@
 //      never less than it when it does; the Descent is never less than "Walk back from X" (plus the rappels);
 //      the total holds both; the Approach tile names the place.
 //   C. a loop or traverse: the profile's "Whole way up" IS planTimes' time to the summit, shared out by leg.
+//   E. the walk to a camp a published approach ends at (North Ridge of Mount Baker read 4.6 hr, 3 hr and 2.5 h for one
+//      walk, 2026-12-30): the profile's legs to it, the Approach tile and the camp's card print one time.
 //   D. Full trip time adds up: Total trip = approach + climbing to the start + climb + descent, everywhere.
 import fs from "node:fs";
 import os from "node:os";
@@ -37,12 +39,14 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Calculator from ${j("src/components/Calculator.tsx")};
 import TripProfileCard from ${j("src/components/TripProfileCard.tsx")};
+import CampingPanel from ${j("src/components/CampingPanel.tsx")};
 export { summitLegs } from ${j("src/components/SummitLegsCard.tsx")};
-export { tripProfile } from ${j("lib/tripProfile.js")};
+export { tripProfile, upLegHrs } from ${j("lib/tripProfile.js")};
 export { planTimes } from ${j("lib/planTimes.js")};
 export { tripLegGeometry, fmtLegKm, fmtLegHrs } from ${j("lib/tripLegs.js")};
 export { uElev } from ${j("ClimbMatchCore.jsx")};
 export const calcHtml = (route) => renderToStaticMarkup(React.createElement(Calculator, { route }));
+export const campHtml = (route, calc) => renderToStaticMarkup(React.createElement(CampingPanel, { route, calc }));
 export const profileHtml = (route) => renderToStaticMarkup(React.createElement(TripProfileCard, { route, calc: {}, onEditWaypoints: () => {} }));
 `;
 const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-tripfigures-")), "bundle.cjs");
@@ -120,6 +124,23 @@ for (const [name, route] of Object.entries(ROUTES)) for (const calc of SETTINGS)
     ok(`${tag}: the leg card prints the same distance, gain, drop and times`,
       stat(u, "Distance") === "~" + A.fmtLegKm(up.km) && stat(u, "Gain") === "↑ " + A.uElev(up.gainFt) && stat(d, "Drop") === "↓ " + A.uElev(down.dropFt)
       && stat(u, "Time") === A.fmtLegHrs(up.timeH, up.floor) && stat(d, "Time") === A.fmtLegHrs(down.timeH, down.floor), JSON.stringify(sl.shown));
+  }
+}
+// E. The walk to camp. A 3-day plan whose day 1 is the published approach, and the camp of night 1 a leg end.
+{
+  const day = (title, hours) => ({ title, hours, miles: 4, gainFt: 3000 });
+  const plan = { ...base, pitches: 6, timing: { approachTimeHrs: 3, summitTimeHrs: 9, descentTimeHrs: 5, totalHrs: 17 }, itinerary: { days: [day("Hike to High Camp", 3), day("Climb", 12), day("Hike out", 2)] }, bivy: [{ name: "High Camp", elev: 6000, role: "main", nights: [1, 2] }], waypoints: wps.map(w => w.type === "Camp" ? { ...w, type: "Campsite" } : w) };
+  const nearer = { ...plan, waypoints: [wps[0], { type: "Water", name: "Creek", elev: 4200, distMi: 1.7 }, ...plan.waypoints.slice(1)] };
+  const toHike = { ...plan, distKm: null, gainFt: null, gainM: null, itinerary: { days: plan.itinerary.days.map(d => ({ title: d.title, hours: d.hours })) }, waypoints: plan.waypoints.slice(0, 2) };
+  for (const [name, route, legs] of [["one leg to camp", plan, 1], ["two legs to camp", nearer, 2], ["a partial profile that stops at camp", toHike, 1], ["a loop", { ...plan, outingShape: "loop", distKm: 14 * 1.609344 }, 1]]) for (const calc of SETTINGS) {
+    const tag = `camp, ${name} [${JSON.stringify(calc)}]`;
+    const P = A.planTimes(route, calc), tp = A.tripProfile(route, P, A.tripLegGeometry(route), calc);
+    if (!tp.legs) { ok(`${tag}: draws a trip profile`, false, tp.reason); continue; }
+    const hrs = A.upLegHrs(tp), to = a => a.slice(0, legs).reduce((s, h) => s + h, 0), camp = text(A.campHtml(route, calc));
+    ok(`${tag}: the legs to camp ARE the published approach`, near(to(tp.legs.up.map(l => l.timeH)), P.hikeH), `${to(tp.legs.up.map(l => l.timeH))} vs ${P.hikeH}`);
+    ok(`${tag}: ...and print the Approach tile's hours`, to(hrs).toFixed(1) === P.hikeH.toFixed(1), `${hrs} vs ${P.hikeH}`);
+    ok(`${tag}: the camp card prints them too`, camp.includes("\u2248" + P.hikeH.toFixed(1).replace(/\.0$/, "") + " h walk in"), camp.slice(0, 400));
+    if (!tp.partial) ok(`${tag}: the whole way up is still the time to the summit`, near(tp.legs.up.reduce((s, l) => s + l.timeH, 0), P.totalH) && Math.abs(hrs.reduce((s, h) => s + h, 0) - P.totalH) < 0.051, `${hrs} vs ${P.totalH}`);
   }
 }
 console.log(`\ncheck:trip-figures-match: ${fail ? `${fail} of ${ran} FAILED` : `ok — trip profile, the leg cards and Full trip time print the same time, distance, gain and drop on every profile kind (${ran} assertions).`}`);

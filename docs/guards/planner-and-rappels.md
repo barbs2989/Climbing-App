@@ -1432,3 +1432,13 @@ fails 6.
   whole-day profile does: distance and gain per leg, `wholeDayH` for the time. It was the only such route of
   2,232 with waypoints on the 2026-12-25 snapshot (measured by running `planTimes()` and `tripProfile()` over
   every one: 1 disagreement, 0 after). Case "partial, one published whole day" pins it, render included.
+- **The walk to a camp (2026-12-30, found by testing).** North Ridge of Mount Baker read 4.6 hr (TRIP PROFILE), 3 hr
+  (Full trip time) and 2.5 h (the camp card) for one walk to Hogsback: the profile shared the whole 12 hr to the summit
+  by walking effort, so the walk took part of the climb, and the card timed itself with no rest. `approachCamp()` finds
+  the camp a published approach ends at (the days before the summit day add up to it within 0.26 hr, and one camp is
+  slept at that night), the profile's legs to it share the approach, and `campWalkIn()` prints the profile's hours.
+  Section E pins it on four shapes at three settings; turning the split off fails it. Measured on the nightly snapshot of
+  2026-12-30: 856 mountain routes list a camp, 407 have such an approach, 134 have the camp as a leg end.
+  **What stays apart, on purpose:** 94 cards whose camp is on the profile of a climb with no such approach. The profile's
+  share there holds climbing hours (4.8 hr for the 1.8 miles to Burgundy Creek), so the card keeps its own walk
+  estimate; do not copy the share onto it. The way DOWN is still one share by effort, not split at the camp.

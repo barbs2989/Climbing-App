@@ -19,7 +19,7 @@ A climb on a peak shows its sections in this order. A crag climb has a shorter l
 - **Trip shape** (Out and back, Loop, Point to point) and **Trip profile** (each leg up and down).
 - **Full trip time.** A calculator, described below.
 - **Trip plan.** Suggested day-by-day plans, and My itinerary for your own.
-- **Camping & bivy.** Overnight permit, night by night, and each site with height, distance and your walking time to it.
+- **Camping & bivy.** Overnight permit, night by night, and each site with height, distance and the walking time to it.
 - **Crowds & solitude.**
 - **Base of the climb** (sport, trad, top rope). Check in when you stand at the start.
 - **Recorded tracks.** The three latest, and a way to send your own.
@@ -43,7 +43,8 @@ A climb on a peak shows its sections in this order. A crag climb has a shorter l
 5. `techHrs()` works out the climbing: about 10 minutes for each pitch, plus its length at a speed that falls as the grade rises.
 6. Each person above two adds 5% to the walking and 5 minutes to each roped pitch.
 7. With no pitch count on an alpine, ice, mixed or trad climb, pitches are estimated at 35 m each. With no descent time, rappelling is taken as 70% of the climbing time.
-8. `planTimes()` puts these together and every section prints its figures. "Leave earlier" shows if you would reach the top after 1 PM, "After dark" if you would be back after 6:30 PM, and "Overnight" if it runs past midnight.
+8. When the published approach ends at a camp (the trip plan's day hours say so), Trip profile gives the walk to that camp exactly those hours, and the camp's card prints the same time.
+9. `planTimes()` puts these together and every section prints its figures. "Leave earlier" shows if you would reach the top after 1 PM, "After dark" if you would be back after 6:30 PM, and "Overnight" if it runs past midnight.
 
 **Making your own itinerary**
 
@@ -108,6 +109,8 @@ A climb on a peak shows its sections in this order. A crag climb has a shorter l
 
 - Calculator settings last only while the page is open.
 - The trip plan and calculator are not shown on crag climbs.
+- Where no published approach ends at a camp on the Trip profile, the profile shares the whole time to the summit over its legs, climbing included, so its time to a camp can be longer than the one on the camp's card.
+- The way down in Trip profile is shared over its legs by effort, so its time from camp to the car can differ from "Walk out" in Full trip time.
 - Looks wrong: `src/components/RoutePlanTab.tsx` line 313, shown when a climb has no waypoints, promises forecasts for each point "on the Safety tab". They are on Conditions.
 
 ## Where the code is
@@ -119,6 +122,6 @@ A climb on a peak shows its sections in this order. A crag climb has a shorter l
 - The climb: `src/components/RouteBreakdown.tsx`, `src/components/PitchPhotos.tsx`, `src/components/PitchConsensus.tsx`, `lib/routeThread.js`, `lib/fillerText.js`.
 - Down: `src/components/DescentLegStrip.tsx`, `src/components/RappelTable.tsx`, `src/components/RappelRow.tsx`.
 - Gear: `src/components/RouteGearCheck.tsx`, `src/components/GearSafetyCard.tsx`.
-- Plans and camps: `src/components/ItineraryView.tsx`, `src/components/CampingPanel.tsx`, `src/components/CampSite.tsx`, `src/components/NightByNight.tsx`, `src/components/OvernightPermit.tsx`.
+- Plans and camps: `src/components/ItineraryView.tsx`, `src/components/CampingPanel.tsx`, `src/components/CampSite.tsx`, `lib/camps.js` (`campWalkIn()`, the walk to a camp), `src/components/NightByNight.tsx`, `src/components/OvernightPermit.tsx`.
 - Base check-in: `src/components/BaseCheckinPanel.tsx`, `lib/baseCheckin.js`.
 - Tracks: `lib/RouteTracksPanel.jsx`, `lib/GpsSubmissionModal.jsx`.
