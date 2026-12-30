@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 414 functions, 157 triggers.
+-- Counts: 415 functions, 158 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -25,6 +25,7 @@ CREATE TRIGGER trg_areas_set_path BEFORE INSERT OR UPDATE OF parent_id, id ON pu
 CREATE TRIGGER trg_areas_type_disciplines AFTER UPDATE OF area_type ON public.areas FOR EACH ROW EXECUTE FUNCTION areas_type_change_disciplines();
 CREATE TRIGGER trg_refuse_bucket_copy_area BEFORE INSERT OR UPDATE OF name, parent_id ON public.areas FOR EACH ROW EXECUTE FUNCTION refuse_bucket_copy_area();
 CREATE TRIGGER trg_refuse_duplicate_area BEFORE INSERT OR UPDATE OF name, parent_id ON public.areas FOR EACH ROW EXECUTE FUNCTION refuse_duplicate_area();
+CREATE TRIGGER blocked_users_cancel_crew_invites AFTER INSERT ON public.blocked_users FOR EACH ROW EXECUTE FUNCTION cancel_crew_invites_on_block();
 CREATE TRIGGER blocked_users_end_connection AFTER INSERT ON public.blocked_users FOR EACH ROW EXECUTE FUNCTION end_connection_on_block();
 CREATE TRIGGER climb_logs_clear_stale_confirmations AFTER UPDATE ON public.climb_logs FOR EACH ROW EXECUTE FUNCTION climb_logs_clear_stale_confirmations();
 CREATE TRIGGER climb_logs_default_visibility BEFORE INSERT ON public.climb_logs FOR EACH ROW EXECUTE FUNCTION climb_logs_default_visibility();
@@ -2657,6 +2658,34 @@ AS $function$
     coalesce(is_admin(uid), false)
     or (coalesce((select p.is_reviewer from profiles p where p.id = uid), false) and coalesce(is_active_user(uid), false))
   );
+$function$;
+
+-- cancel_crew_invites_on_block() · may call: service_role
+CREATE OR REPLACE FUNCTION public.cancel_crew_invites_on_block()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  r record;
+begin
+  for r in
+    select m.crew_id, m.user_id
+      from crew_members m join crews c on c.id = m.crew_id
+     where m.status = 'invited'
+       and ((c.created_by = new.blocker and m.user_id = new.blocked)
+         or (c.created_by = new.blocked and m.user_id = new.blocker))
+  loop
+    begin
+      -- The status is asked again: an invite accepted a moment ago is a membership, and stays.
+      delete from crew_members where crew_id = r.crew_id and user_id = r.user_id and status = 'invited';
+    exception when others then
+      raise warning 'cancel_crew_invites_on_block, crew %: %', r.crew_id, sqlerrm;
+    end;
+  end loop;
+  return null;
+end;
 $function$;
 
 -- catalog_breadcrumb(p ltree) · may call: anon, authenticated, public, service_role
