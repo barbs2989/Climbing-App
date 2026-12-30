@@ -44,6 +44,8 @@ You have no use for any tool. Do not look for files. Write from the brief alone.
     fact out and build your own sentence around it: your own subject, your own verb, your own order of clauses.
     Join facts from different entries into one sentence, or split one fact across two. Never keep a fact's
     phrase for an opinion ("unusually steep for the grade"): say plainly what it means, or leave it out.
-11. Order is yours unless the facts fix it. A walk-in or a descent stays in travel order; an overview does not
-    have to follow the order the facts came in.
+11. Order is yours unless the facts fix it. A walk-in or a descent stays in travel order. A beta runs from the
+    ground to the top: it may open with one line on what to save strength for, then it never goes back down.
+    An overview does not have to follow the order the facts came in. A warning or a rule keeps its exact meaning
+    however you word it: "do not block the gate" is not "leave the gate open".
 12. Write as a climber telling a partner about the place, not as a summary of notes.

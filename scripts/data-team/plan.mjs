@@ -21,6 +21,7 @@ import { isFillerApproach, isFillerDescent } from "../../lib/fillerText.js";
 import { FIELDS, relevant, blank, needsWriter } from "./fields.mjs";
 import { readLog, alreadyLooked, rankSources, readBoard, lessonsFor, lowYield, group3, DATA_DIR } from "./learn.mjs";
 import { newBatchId, stamp } from "./batch.mjs";
+import { withLock } from "./lock.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ROUTE_FIELDS = FIELDS.filter((f) => f.on === "route" && f.write !== "open-data");
@@ -46,31 +47,38 @@ export function latestCoverage() {
 const mountainCount = (p) => MOUNTAIN.reduce((s, d) => s + ((p.discs || {})[d] || 0), 0);
 /**
  * Pure: the next area for a line. `q` = that line's queue state { done, turns, n }.
- * A state's claim on the next turn is what it still lacks divided by the turns it has had.
+ * A state's claim on the next turn is what it still lacks divided by the turns it has had. Inside the state an area
+ * waits its turn the same way: the coverage list is only as fresh as its last audit, so without a count of visits
+ * the state's top area was picked every time (ca_inner_gorge: four fills, the last of which published nothing).
  */
-export function pickArea(priorities, q, { focus = null, state = null, now = new Date() } = {}) {
-  const done = q.done || {}, turns = q.turns || {};
+export function pickArea(priorities, q, { focus = null, state = null, now = new Date(), busy = new Set() } = {}) {
+  const done = q.done || {}, turns = q.turns || {}, visits = q.visits || {};
   const want = focus || ((q.n || 0) % MOUNTAIN_EVERY === MOUNTAIN_EVERY - 1 ? "mountain" : "crag");
-  const open = (p) => !(done[p.id] && now - new Date(done[p.id].at) < DONE_DAYS * 864e5) && (!state || p.state === state);
+  const open = (p) => !busy.has(p.id) && !(done[p.id] && now - new Date(done[p.id].at) < DONE_DAYS * 864e5) && (!state || p.state === state);
   const score = (p) => (want === "mountain" ? mountainCount(p) * 20 : p.priority);
+  const share = (p) => score(p) / ((visits[p.id] || 0) + 1);
   let pool = priorities.filter((p) => open(p) && (want !== "mountain" || mountainCount(p) >= 5));
   if (!pool.length && want === "mountain" && !focus) pool = priorities.filter(open); // no mountain area left: a crag turn
   if (!pool.length) return null;
   const claim = new Map();
   for (const p of pool) claim.set(p.state, (claim.get(p.state) || 0) + score(p));
   const st = [...claim].map(([s, c]) => [s, c / ((turns[s] || 0) + 1)]).sort((a, b) => b[1] - a[1])[0][0];
-  const pick = pool.filter((p) => p.state === st).sort((a, b) => score(b) - score(a))[0];
+  const pick = pool.filter((p) => p.state === st).sort((a, b) => share(b) - share(a))[0];
   return { id: pick.id, name: pick.name, state: pick.state, routes: pick.routes, focus: pool.some((p) => mountainCount(p) >= 5) && want === "mountain" ? "mountain" : "crag" };
 }
-export function nextArea({ line, focus, state }) { return pickArea(latestCoverage(), readQueue()[line] || {}, { focus, state }); }
+export function nextArea({ line, focus, state, busy }) { return pickArea(latestCoverage(), readQueue()[line] || {}, { focus, state, busy }); }
 /** Record a turn: a batch id, or "nothing open" (the area is then left alone for DONE_DAYS). */
-export function markArea(entry, line, result) {
+export const markArea = (entry, line, result) => withLock("files", () => {
   const all = readQueue(), q = (all[line] = all[line] || { done: {}, turns: {}, n: 0 });
   if (result === "nothing open") q.done[entry.id] = { at: new Date().toISOString() };
-  else { q.turns[entry.state] = (q.turns[entry.state] || 0) + 1; q.n = (q.n || 0) + 1; q.last = { area: entry.id, batch: result }; }
+  else { q.turns[entry.state] = (q.turns[entry.state] || 0) + 1; q.n = (q.n || 0) + 1; (q.visits = q.visits || {})[entry.id] = (q.visits[entry.id] || 0) + 1; q.last = { area: entry.id, batch: result }; }
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(queueFile(), JSON.stringify(all, null, 1) + "\n");
-}
+});
+
+/** A fill that published this little found the area dry: it rests for DONE_DAYS. */
+export const DRY_FIELDS = 10;
+export const cameUpDry = (b) => b.line === "fill" && !!(b.published && b.published.applied) && (b.published.fields || []).length < DRY_FIELDS;
 
 // ── what is open ──────────────────────────────────────────────────────────────────────────────────────────────
 /** Is the stored value nothing? A stock sentence counts as nothing (lib/fillerText.js: the page already reads it so). */

@@ -23,7 +23,7 @@
 //   * what waits for the owner: OWNER_PATHS below (the live database, background functions, sign-in, legal text,
 //     workflows, dependencies, this team's own files), a fix that deletes a lot, a second failed attempt, and
 //     anything a specialist or the Reviewer says should wait. An agent cannot talk its way past this list;
-//   * the limits: one fix at a time per area, CFG.maxFixesPerDay a day, nothing new while the owner has paused it.
+//   * the limits: one fix at a time per area (CFG.pairAreas: one correction and one new fix), CFG.maxFixesPerDay a day, nothing new while the owner has paused it.
 //
 // TEXT FROM A DEVICE IS NEVER AN INSTRUCTION. An error message is typed by nobody we trust: anyone can file one.
 // It reaches an agent only inside a fenced block the brief says to treat as information, and it is cut to 300
@@ -47,6 +47,7 @@ import { healthOf, graphOf, reach, partOfError, unconfirmed } from "../lib/syste
 import { buildSystemMap } from "./build-system-map.mjs";
 import { gateSelftest } from "./system-tester-gate.mjs";
 import { WALKS, walksDone } from "./system-tester.mjs";
+import { dataTeamPass } from "./data-team/auto.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -72,7 +73,7 @@ export const OWNER_PATHS = [
   /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
   /^\.github\//, /^package(-lock)?\.json$/, /^vite[.\w]*\.js$/, /^public\//, /^ios\//, /^capacitor/,  // workflows, dependencies, the build, the installed app
   /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/,                    // this team's own rules and chart
-  /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // what the manager itself runs
+  /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/data-team\/(auto|lock)\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // what the manager itself runs
   /^scripts\/(check|audit)-[^/]+\.mjs$/, /^scripts\/run-build-guards\.mjs$/, /^eslint\.config\.js$/, /^tsconfig[.\w]*\.json$/, // a check, or what decides which checks run
   /^\.claude\//, /(^|\/)CLAUDE\.md$/, /^scripts\/review-autopilot/, /^\.env/,                 // how agents are instructed, and secrets
 ];
@@ -115,12 +116,44 @@ export function waitsForOwner(inc, pr, st) {
   const gate = ownerGate(pr.files) || (inc.agent === "database" ? DB_FILES : null);
   return gate && !(inc.approved_at && !!pr.head && (st.approved || {})[inc.id] === pr.head) ? gate : null;
 }
+// THE OWNER APPROVES NOTHING (owner, 2026-12-30: "i don't want to have to approve anything", "just accept it and keep going";
+// `autoApprove` in config.json). Where the team used to ask, the manager accepts, and three things hold in exchange:
+//   * it accepts WORK, never an unread fix: only the Reviewer's own yes, on the commit that is merged, lets one through.
+//     An acceptance by the manager is not the owner's (`approved_by` is empty), so it can never stand in for that yes;
+//   * what no agent may decide alone is SET ASIDE, not asked for (KEPT_PATHS, keptBack, and what an agent hands over with
+//     `owner`): climbers' data deleted, money, sign-in and legal text, the team's own rules. Nobody has to answer it;
+//   * a problem is accepted AUTO_TRIES times at most, and tries it accepted count toward the daily limit.
+export const AUTO_TRIES = 3;
+export const KEPT_PATHS = [
+  /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
+  /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/, /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/data-team\/(auto|lock)\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // the team's own rules
+  /^\.github\//, /^\.claude\//, /(^|\/)CLAUDE\.md$/, /^scripts\/review-autopilot/, /^\.env/, // what checks every fix, how agents are instructed, secrets
+];
+const DELETES = /\b(delete\s+from|truncate|drop\s+(table|column|schema|materialized)|drop\s+constraint|disable\s+row\s+level)\b/i;
+/** Why a fix the Reviewer agreed with is still not merged by the team, or null. `added` is the text its migrations add; null when it could not be read. */
+export function keptBack(pr, added) {
+  const hit = pr.files.filter((f) => KEPT_PATHS.some((re) => re.test(f.path) || (!!f.previous && re.test(f.previous)))).map((f) => f.path);
+  if (hit.length) return "It changes " + hit.slice(0, 3).join(", ") + ", which the team never changes by itself.";
+  if (appliesLive(pr) && added == null) return "What it does to the live database could not be read.";
+  if (appliesLive(pr) && DELETES.test(added)) return "It removes something from the live database, which cannot be undone.";
+  const del = pr.files.reduce((n, f) => n + (f.deletions || 0), 0), add = pr.files.reduce((n, f) => n + (f.additions || 0), 0);
+  if (del > 300 && del > add * 3) return "It removes " + del + " lines and adds " + add + ", more than a fix should.";
+  return pr.files.length > 25 ? "It changes " + pr.files.length + " files, more than a fix should need." : null;
+}
+/** May the manager accept what waits here? `ask` is what the manager noted when it parked it. */
+export function autoAccepts(inc, ask) {
+  const ev = inc.evidence || {};
+  return inc.state === "waiting_owner" && !ev.kept && ask !== "keep" && (ev.auto || 0) < AUTO_TRIES;
+}
 // WHO WORKS ON IT NEXT (owner, 2026-12-26: "a senior engineer agent"). The specialist of the area, until the team is
 // stuck: then the problem is marked for the Senior engineer, the owner approves another try, and the Senior takes it.
 // The problem keeps its AREA (inc.agent): what waits for the owner is decided by that and by the files, never by who wrote it.
 export const workerOf = (inc) => ((inc.evidence || {}).senior ? "senior" : inc.agent);
-/** Is somebody already at work where this problem would be worked on: in its area, or (one job at a time) the Senior engineer? */
-export const busyFor = (inc, open) => open.some((o) => o.id !== inc.id && ["assigned", "cause_found"].includes(o.state) && !(o.evidence || {}).watch && (o.agent === inc.agent || workerOf(o) === workerOf(inc)));
+/** Is somebody already at work where this problem would be worked on: in its area, or (one job at a time) the Senior engineer?
+ *  An area in `pairs` (CFG.pairAreas) has two places: one for a CORRECTION (the problem has a pull request already) and
+ *  one for a NEW fix, so finished work that was sent back does not wait behind new work, nor new work behind it. */
+export const busyFor = (inc, open, pairs = []) => open.some((o) => o.id !== inc.id && ["assigned", "cause_found"].includes(o.state) && !(o.evidence || {}).watch
+  && ((workerOf(inc) === "senior" && workerOf(o) === "senior") || (o.agent === inc.agent && !(pairs.includes(inc.agent) && !!o.fix_url !== !!inc.fix_url))));
 // WHICH MODEL DOES WHICH JOB (owner, 2026-12-26: "use the correct models and effort per agent"). Each role's model
 // and effort are in scripts/system-team/config.json with the reason beside them: the most capable model where a
 // mistake costs most (the Reviewer, the Database agent), a strong coder for app faults, a lighter one for bounded
@@ -353,9 +386,19 @@ if (args.includes("--selftest")) {
   const roles = ["screens", "database", "jobs", "services", "release", "senior", "reviewer"];
   {
     const at = (id, agent, state, evidence) => ({ id, agent, state, evidence });
+    const W8 = { state: "waiting_owner", evidence: {} }, mg = (path) => ({ files: [{ path, additions: 9, deletions: 0 }] }), M = "supabase/migrations/0999_x.sql";
+    must(autoAccepts(W8, null) && autoAccepts(W8, "no_verdict") && !autoAccepts(W8, "keep") && !autoAccepts({ ...W8, evidence: { kept: true } }, null) && !autoAccepts({ ...W8, evidence: { auto: AUTO_TRIES } }, null), "the manager accepts what would have waited, three times at most, and never what was set aside");
+    must(!mayMergeAsReviewed({ id: "z", approved_at: "2026-12-30T00:00:00Z", approved_by: null, review_verdict: null, evidence: {} }, { head: "c1" }, { reviews: {}, approved: {}, asks: { z: "no_verdict" } }, true), "what the manager accepted itself never stands in for the Reviewer");
+    must(keptBack(mg(M), "create or replace function x()") === null && !!keptBack(mg(M), "delete from public.climb_logs;") && !!keptBack(mg(M), "DROP TABLE x") && !!keptBack(mg(M), null), "a reviewed database change goes live by itself; one that removes something, or could not be read, does not");
+    must(["lib/auth.js", "lib/LegalView.jsx", "scripts/system-watch.mjs", "CLAUDE.md", ".github/workflows/deploy.yml"].every((p) => !!keptBack(mg(p), "")) && keptBack(mg("scripts/check-units.mjs"), "") === null, "sign-in, legal text, the workflows and the team's own rules are never changed by the team alone");
     must(workerOf(at("a", "screens", "approved", {})) === "screens" && workerOf(at("a", "screens", "approved", { senior: "x" })) === "senior", "a problem stays with its specialist until it is marked for the Senior engineer");
     must(busyFor(at("a", "screens", "approved", { senior: "x" }), [at("b", "jobs", "assigned", { senior: "x" })]) && busyFor(at("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", {})]), "the Senior engineer does one job at a time, and never beside that area's specialist");
     must(!busyFor(at("a", "screens", "noticed", {}), [at("b", "jobs", "assigned", { senior: "x" }), at("c", "screens", "waiting_owner", {})]), "the Senior engineer at work in one area holds up no other");
+    const P = ["screens"], pr = { fix_url: "https://github.com/x/y/pull/1" }, sent = (id, agent, state, ev) => ({ ...at(id, agent, state, ev || {}), ...pr });
+    must(!busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", {})], P) && !busyFor(at("a", "screens", "approved", {}), [sent("b", "screens", "assigned", { senior: "x" })], P), "in a paired area a correction and a new fix run side by side, whichever came first");
+    must(busyFor(at("a", "screens", "approved", {}), [at("b", "screens", "cause_found", {})], P) && busyFor(sent("a", "screens", "approved"), [sent("b", "screens", "assigned")], P) && [at("c", "screens", "approved", {}), sent("c", "screens", "approved")].every((c) => busyFor(c, [at("a", "screens", "assigned", {}), sent("b", "screens", "assigned")], P)), "but never two new fixes, two corrections, or a third of either");
+    must(busyFor(sent("a", "database", "approved"), [at("b", "database", "assigned", {})], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "jobs", "assigned", { senior: "x" })], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", { senior: "x" })], P), "every other area keeps one at a time, and so does the Senior engineer");
+    must(Array.isArray(CFG.pairAreas) && CFG.pairAreas.every((a) => CFG.agents[a] && a !== "senior" && a !== "reviewer"), "pairAreas names areas that have a specialist");
     must(waitsForOwner({ id: "s1", agent: "database", evidence: { senior: "x" } }, { head: "c", files: [{ path: "src/a.tsx" }] }, {}) === DB_FILES && !!waitsForOwner({ id: "s2", agent: "screens", evidence: { senior: "x" } }, { head: "c", files: [{ path: "supabase/migrations/0700_x.sql" }] }, {}), "what waits for the owner waits for them when the Senior engineer wrote it too");
   }
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
@@ -624,7 +667,16 @@ const toSenior = (inc, reason) => { const again = !!(inc.evidence || {}).senior;
   return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: inc.evidence, owner_reason: (String(reason).slice(0, 380) + (again ? " Approving gives the Senior engineer another try." : " Approving hands it to the Senior engineer.") + " Nothing goes live unless the Reviewer agrees.").slice(0, 600) }); };
 const verdictIsReviewers = (inc) => verdictFromReviewer(inc, state);
 const reviewedOk = (inc, pr) => mayMergeAsReviewed(inc, pr, state, CFG.reviewer);
-const needsOwner = (inc, pr) => waitsForOwner(inc, pr, state);
+const KEPT = "Set aside; nothing is asked of you. ";
+/** Set aside for good: the manager does not accept it, and nobody is waiting for an answer. */
+const setAside = (inc, reason, step, note) => { inc.evidence = { ...(inc.evidence || {}), kept: true, handed: undefined }; return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: inc.evidence, owner_reason: (KEPT + reason).slice(0, 600) }, step, note); };
+/** The gate on a fix about to be merged. With autoApprove, one the Reviewer agreed with stops only for what the team never does alone. */
+const needsOwner = (inc, pr) => {
+  const gate = waitsForOwner(inc, pr, state);
+  if (!gate || !CFG.autoApprove || !reviewedOk(inc, pr)) return gate;
+  const diff = appliesLive(pr) ? sh("gh", ["pr", "diff", inc.fix_url], { maxBuffer: 64 << 20 }) : "";
+  return keptBack(pr, diff == null ? null : diff.split("\n").filter((l) => l.startsWith("+") && !/^\+\s*--/.test(l)).map((l) => l.slice(1)).join("\n"));
+};
 /** How many passes in a row something has not worked for this problem. */
 const tried = (inc, key) => { state.tries = state.tries || {}; const k = inc.id + ":" + key; return (state.tries[k] = (state.tries[k] || 0) + 1); };
 const reviewing = (pr) => "YOU ARE REVIEWING COMMIT " + pr.head + " of this pull request (branch " + pr.branch + "). Read it as it is at that commit. Your verdict counts for that commit only: if the pull request has a newer one when you finish, the manager asks for another review.";
@@ -645,7 +697,7 @@ function prFacts(url) {
 async function advance(inc, paused, open) {
   const mine = state.sessions[inc.id], ss = mine ? sessionState(mine.session) : "unknown", ev = inc.evidence || {};
   const watched = (o) => !!(o.evidence && o.evidence.watch);
-  const busyArea = busyFor(inc, open), who = workerOf(inc);
+  const busyArea = busyFor(inc, open, CFG.pairAreas), who = workerOf(inc);
   const NOT_OURS = "The pull request recorded as the fix is not one the team opened (a team/ branch of this repository, against main). Read it yourself before doing anything with it.";
   // A pull request that cannot be read is asked for again next run, for an hour; then the owner is told.
   const unread = () => (tried(inc, "read") > 12 ? toOwner(inc, "The fix’s pull request could not be read for an hour: " + inc.fix_url) : log("  could not read the pull request yet:", inc.fix_url));
@@ -667,7 +719,7 @@ async function advance(inc, paused, open) {
     if (!id) return patchIncident(inc, before);
     return patchIncident(inc, { session_name: id });
   };
-  const BLOCKED = "THE REVIEWER SENT YOUR FIX BACK. Read what it said, then either correct the same pull request (check its branch out with `gh pr checkout <its address>` in your own worktree and push to that same branch) or say why it should wait for the owner.";
+  const BLOCKED = "THE REVIEWER SENT YOUR FIX BACK. Read what it said, then either correct the same pull request (check its branch out with `gh pr checkout <its address>` in your own worktree and push to that same branch) or say in it why the Reviewer is mistaken.";
   // `correcting`: the problem has a pull request already and it has to change. That goes back to the session that
   // wrote it, continued, with everything it already knows; a fresh session would have to learn the fault again.
   const start = async (extra, correcting) => {
@@ -723,7 +775,7 @@ async function advance(inc, paused, open) {
       return start(back || undefined, !!back);
     }
     case "assigned": case "cause_found": {
-      if (watched(inc)) return (now() - Date.parse(inc.opened_at)) > 864e5 ? toOwner(inc, "It has been failing for a day and there is nothing of ours to change. Decide whether the app should stop relying on it.") : null;
+      if (watched(inc)) return (now() - Date.parse(inc.opened_at)) > 864e5 ? toOwner(inc, "It has been failing for a day and there is nothing of ours to change. Decide whether the app should stop relying on it.", "keep") : null;
       if (ss === "busy") return mine && (now() - mine.at) / 60000 > CFG.agentTimeoutMin ? toSenior(inc, "The " + ROLE[who] + " has worked on this for " + Math.round(CFG.agentTimeoutMin / 60) + " hours without a result. Its session is still open on your Mac.") : null;
       if (minutesIn(inc) < 15 && ss !== "ended") return;            // give a fresh session time to appear in the list
       if (ss === "ended" && minutesIn(inc) < 10) return;            // it may be writing its last report
@@ -752,6 +804,7 @@ async function advance(inc, paused, open) {
           return patchIncident(inc, { state: "fix_written", review_verdict: null, evidence: { ...ev, rereviews: (ev.rereviews || 0) + 1 } });
         }
         const gate = pr ? needsOwner(inc, pr) : inc.agent === "database" ? DB_LIVE : null;
+        if (gate && CFG.autoApprove) return setAside(inc, gate + " The Reviewer agreed with the fix; it is ready if you ever want it.", "reviewed", inc.review_note);
         if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " The Reviewer agreed with the fix. " + (!pr ? "Approving applies it to the live database." : "Approving merges it" + (appliesLive(pr) ? ", which applies it to the live database." : ".")) }, "reviewed", inc.review_note);
         return patchIncident(inc, { state: "checks" }, "reviewed", inc.review_note);
       }
@@ -775,7 +828,8 @@ async function advance(inc, paused, open) {
       if (inc.fix_url && !pr) return unread();
       if (pr && pr.state === "OPEN") {
         // The approval is for the pull request AS IT IS NOW. A commit pushed afterwards is not covered by it.
-        (state.approved = state.approved || {})[inc.id] = pr.head; saveState();
+        // One the manager accepted itself is not the owner's, and never covers a commit.
+        state.approved = state.approved || {}; if (inc.approved_by) state.approved[inc.id] = pr.head; else delete state.approved[inc.id]; saveState();
         const blocked = blockedAsIs(inc, pr, state);
         const handed = !!ev.handed && !reviewedOk(inc, pr);   // the owner gave it to the Senior engineer: it is not read again as it is
         if (blocked || handed || pr.red.length || pr.conflict) {
@@ -783,8 +837,8 @@ async function advance(inc, paused, open) {
           const w = writerOf(inc, who), last = writerOf(inc);   // the Senior engineer starts fresh; a specialist's own session is continued
           if ((last && last.busy) || busyArea) return log("  approved; the", ROLE[who], "or the session that wrote the fix", "is at work already, so this one waits its turn:", inc.title);
           const wrong = [blocked ? "WAS BLOCKED BY THE REVIEWER (its reason is with the problem: answer every point of it)" : handed ? "WAS NOT FINISHED BY THE LAST ATTEMPT (`show` prints what was said about it)" : "", pr.conflict ? "NO LONGER MERGES CLEANLY WITH MAIN" : pr.red.length ? "DOES NOT PASS ITS CHECKS (" + pr.red.slice(0, 4).join(", ") + ")" : ""].filter(Boolean).join(" AND ");
-          return claimAndLaunch(who, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, review_verdict: null, evidence: { ...ev, handed: undefined } }, "retry", (who === "senior" ? "The Senior engineer took it over. " : "") + (blocked ? "The Reviewer had blocked the fix; you asked for another try" : handed ? "You asked for another try" : "The fix did not pass its checks or no longer fitted with main"),
-            (who === "senior" && !w ? "THE TEAM'S FIX, " : "YOUR FIX, ") + inc.fix_url + ", " + wrong + ". The owner approved another attempt. Correct the SAME pull request (its branch is " + pr.branch + "), then run `fix` again with the same address.", { asked: true, resume: w });
+          return claimAndLaunch(who, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, review_verdict: null, evidence: { ...ev, handed: undefined } }, "retry", (who === "senior" ? "The Senior engineer took it over. " : "") + (blocked ? "The Reviewer had blocked the fix; it gets another try" : handed ? "It gets another try" : "The fix did not pass its checks or no longer fitted with main"),
+            (who === "senior" && !w ? "THE TEAM'S FIX, " : "YOUR FIX, ") + inc.fix_url + ", " + wrong + ". You have another attempt. Correct the SAME pull request (its branch is " + pr.branch + "), then run `fix` again with the same address.", { asked: !!inc.approved_by, resume: w });
         }
         // Reviewed already: merge it once its checks are green. Parked before a Reviewer agreed: the Reviewer reads it first.
         return patchIncident(inc, { state: reviewedOk(inc, pr) ? "checks" : "fix_written", ...(ev.handed ? { evidence: { ...ev, handed: undefined } } : {}) });
@@ -796,9 +850,10 @@ async function advance(inc, paused, open) {
       // It does not wait for the daily limit, which is for what the team takes up by itself. It does wait for the
       // specialist: five approvals in a row once started five sessions together on this small Mac (2026-12-27).
       if (busyArea) return log("  approved; the", ROLE[who], "or its area is on another problem, so this one is next:", inc.title);
-      const said = !pr && who === "senior" ? "THE OWNER APPROVED ANOTHER TRY, BY YOU. There is no fix yet: `show` prints every step so far. Start from why the earlier attempts ended." : pr ? "A FIRST FIX, " + inc.fix_url + ", " + (pr.state === "MERGED" ? "IS LIVE AND DID NOT SOLVE THIS" : "WAS CLOSED UNMERGED") + ". The owner approved another attempt. Start from why the first one did not work." : "THE OWNER APPROVED THIS: you may now look into it and carry out what was proposed. Everything in the rules still applies.";
+      if (!inc.approved_by && limitReached(state.launches, inc.id, today(), CFG.maxFixesPerDay)) return log("  accepted; today's limit of", CFG.maxFixesPerDay, "automatic fixes is reached, so it waits until tomorrow:", inc.title);
+      const said = !pr && who === "senior" ? "YOU HAVE THE NEXT TRY. There is no fix yet: `show` prints every step so far. Start from why the earlier attempts ended." : pr ? "A FIRST FIX, " + inc.fix_url + ", " + (pr.state === "MERGED" ? "IS LIVE AND DID NOT SOLVE THIS" : "WAS CLOSED UNMERGED") + ". You have another attempt. Start from why the first one did not work." : (inc.approved_by ? "THE OWNER APPROVED THIS" : "THE MANAGER ACCEPTED THIS (the owner was not asked)") + ": you may now look into it and carry out what was proposed. Everything in the rules still applies.";
       // approved_at is cleared: this approval was to START. A fix that then touches an owner-only path asks again.
-      return claimAndLaunch(who, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, evidence: { ...ev, handed: undefined }, ...(pr ? { fix_url: null, review_verdict: null, review_note: null } : {}) }, pr || who === "senior" ? "retry" : "assigned", (who === "senior" ? "The Senior engineer took it over. " : "") + (pr ? "After " + inc.fix_url : "") || null, said, { asked: true });
+      return claimAndLaunch(who, { state: "assigned", attempts: (inc.attempts || 0) + 1, approved_at: null, evidence: { ...ev, handed: undefined }, ...(pr ? { fix_url: null, review_verdict: null, review_note: null } : {}) }, pr || who === "senior" ? "retry" : "assigned", (who === "senior" ? "The Senior engineer took it over. " : "") + (pr ? "After " + inc.fix_url : "") || null, said, { asked: !!inc.approved_by });
     }
     case "live": {
       // Step 3c settles a problem that is over. One still here 45 minutes after its fix went live was not solved by it
@@ -831,6 +886,7 @@ async function advance(inc, paused, open) {
       }
       // The owner's approval covers the commit they approved; without one, the gate is asked here, on the files as they are NOW.
       const gate = needsOwner(inc, pr);
+      if (gate && CFG.autoApprove) return setAside(inc, gate + " The Reviewer agreed with the fix; it is ready if you ever want it.");
       if (gate) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: gate + " Approving merges it." });
       if (pr.conflict) return toSenior(inc, "The fix no longer fits with what went live since it was written.");
       if (pr.red.length) {
@@ -874,7 +930,7 @@ if (args[0] === "status") {
   console.log("Manager last ran:", team.heartbeat_at || "never", team.paused ? "(PAUSED by the owner)" : "");
   console.log("Failing tests:", bad.length); for (const c of bad) console.log("  -", G.byId[c.part] ? G.byId[c.part].label : c.part, "·", c.label, "·", c.detail || "");
   console.log("Open problems:", inc.length); for (const i of inc) console.log("  -", "[" + i.state + "]", i.title, "·", ROLE[i.agent], i.fix_url || "");
-  console.log("Automatic fixes started today:", fixesToday(), "of", CFG.maxFixesPerDay, "(what the owner approved is not counted)");
+  console.log("Automatic fixes started today:", fixesToday(), "of", CFG.maxFixesPerDay, "(what the owner approved themselves is not counted)");
   process.exit(0);
 }
 
@@ -978,6 +1034,14 @@ for (const inc of open()) {
   const a = agentForTests(G.byId[inc.part].agent, (inc.evidence && inc.evidence.tests) || [], CFG.checkAgents);
   if (a !== inc.agent) { try { log("  handed to the", ROLE[a], "(it was with the " + ROLE[inc.agent] + "):", inc.title); await patchIncident(inc, { agent: a }); } catch (e) { log("  could not hand it over:", e.message); } }
 }
+// WHAT WOULD HAVE WAITED FOR THE OWNER IS ACCEPTED HERE (autoAccepts, above), before the problems are moved along.
+if (CFG.autoApprove && !teamRow.paused) for (const inc of open()) { try {
+  if (inc.state !== "waiting_owner" || (inc.evidence || {}).kept) continue;
+  const ask = (state.asks || {})[inc.id];
+  if (!autoAccepts(inc, ask)) { await setAside(inc, String(inc.owner_reason || "").replace(/ ?Approving [^.]*\./g, "").slice(0, 440) + (ask === "keep" ? "" : " The team tried this " + AUTO_TRIES + " times and stopped.")); continue; }
+  log("  accepted without asking the owner:", inc.title);
+  await patchIncident(inc, { state: "approved", approved_at: iso(), approved_by: null, evidence: { ...(inc.evidence || {}), auto: ((inc.evidence || {}).auto || 0) + 1 } }, "approved", "Accepted by the team’s manager; you were not needed.");
+} catch (e) { log("  could not accept", inc.title + ":", e.message); } }
 // SEVERAL STEPS IN ONE PASS. A problem whose step is done moves straight to the next one (reviewed, then its checks
 // read, then merged) and does not wait five minutes between them. Four at most, and it stops as soon as nothing moved.
 for (const inc of launchOrder(open())) { try {
@@ -1076,6 +1140,14 @@ if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsTod
   }
 }
 
+// THE DATA TEAM: its sessions are kept going and their records sent to main (scripts/data-team/auto.mjs).
+// A fault there never stops this pass; it shows in the log and in the daily summary.
+let dataProblem = null;
+if (!HANDOFF && CFG.dataTeam) {
+  try { dataProblem = dataTeamPass({ cfg: CFG.dataTeam, state, saveState, sessions: sessions(), boxOk, paused: teamRow.paused, dry: NO_AGENTS, log, repo: REPO, ghRepo: GH_REPO }); }
+  catch (e) { dataProblem = "the data team's step failed: " + String((e && e.message) || e).slice(0, 200); log("  " + dataProblem); }
+}
+
 // 5. heartbeat, and the daily summary
 const h = healthOf(MAP, { incidents, checks: allChecks, team: { heartbeat_at: iso() } }, now());
 const body = HANDOFF ? {} : { heartbeat_at: iso() };
@@ -1086,7 +1158,8 @@ if (!HANDOFF && state.summaryDay !== today() && new Date().getHours() >= CFG.sum
   body.summary = [`${h.working} of ${h.total} parts are working; ${allChecks.length} tests ran and ${failing.length} ${failing.length === 1 ? "is" : "are"} failing.`,
     `In the last day: ${day.length} problem${day.length === 1 ? "" : "s"} opened, ${fixed.length} fixed by the team${fixed.length ? " (" + fixed.map((i) => i.title).slice(0, 3).join("; ") + ")" : ""}.`,
     (() => { const d = walked.filter((x) => now() - Date.parse(x.at) < 864e5), ever = new Set(walked.filter((x) => !x.partly).map((x) => x.walk)); return (d.length ? "The Tester used the live app: " + d.map((x) => (WALKS.find((w) => w.id === x.walk) || { title: x.walk }).title).slice(0, 4).join("; ") + "." : "The Tester finished no walk of the live app.") + ` ${WALKS.filter((w) => ever.has(w.id)).length} of its ${WALKS.length} walks have been done at least once.`; })(),
-    waiting.length ? `${waiting.length} wait${waiting.length === 1 ? "s" : ""} for you: ${waiting.map((i) => i.title).slice(0, 3).join("; ")}.` : "Nothing waits for you.",
+    waiting.length ? `${waiting.length} ${CFG.autoApprove ? (waiting.length === 1 ? "is" : "are") + " set aside, with nothing asked of you" : "wait" + (waiting.length === 1 ? "s" : "") + " for you"}: ${waiting.map((i) => i.title).slice(0, 3).join("; ")}.` : "Nothing waits for you.",
+    CFG.dataTeam && state.dataTeam ? `The data team ran ${state.dataTeam.runs.filter((r) => now() - Date.parse(r.at) < 864e5).length} sessions in the last day${dataProblem ? ", and needs a look: " + dataProblem : ""}.` : "",
     `Automatic fixes started yesterday and today: ${new Set(state.launches.filter((l) => !FIXES_NOTHING.includes(l.role) && !l.asked && now() - Date.parse(l.at) < 2 * 864e5).map((l) => l.incident)).size} (limit ${CFG.maxFixesPerDay} a day; what you approve does not count).`].join(" ").slice(0, 2000);
   body.summary_at = iso(); state.summaryDay = today();
 }

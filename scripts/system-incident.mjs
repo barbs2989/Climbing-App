@@ -8,7 +8,7 @@
 //   fix <id> <pull request url> "<what the fix changes>"     a fix is written and pushed; the Reviewer is next
 //   done <id> "<what was done>"          put right WITHOUT a code change (a job loaded again, an approved repair run)
 //   watch <id> "<why>"                   nothing of ours to change: it ends when the other side recovers
-//   owner <id> "<what the owner must decide, and what you recommend>"     it waits for the owner
+//   owner <id> "<what the owner must decide, and what you recommend>"     it is SET ASIDE: only for what the team never does alone (rules.md)
 //   senior <id> "<why>"                  it is beyond this specialist, or it crosses areas: the owner is asked to hand it to the Senior engineer
 //   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only (up to 1,200 characters: the author corrects from these words)
 //   found <part id> "<title>" "<what is wrong, where, the case that shows it, what the fix would be>"     the reader's finding; a second reader checks it before the owner sees it
@@ -44,6 +44,11 @@ function kick() {
     execFileSync("launchctl", ["kickstart", "gui/" + process.getuid() + "/com.climbmatch.system-watch"], { stdio: "ignore", timeout: 10000 });
   } catch { /* not installed here, or already running: the manager's next pass picks it up */ }
 }
+function walkBegan() {
+  const two = Date.now() - 2 * 3600000; let last = 0;
+  try { last = Math.max(0, ...(JSON.parse(fs.readFileSync(process.env.SYSTEM_WATCH_STATE || path.join(os.homedir(), "dev", "climbmatch-system-watch-state.json"), "utf8")).walks || []).map((w) => Date.parse(w.at) || 0)); } catch { /* no manager here */ }
+  return new Date(Math.max(two, last)).toISOString();
+}
 // THE READER'S FINDING. Nobody measured it and no phone reported it, so it starts no fix. It is filed as "noticed", the
 // manager has a second reader check it, and only what holds is put to the owner. `id` is a PART id here, not a problem's.
 if (cmd === "found") {
@@ -59,8 +64,9 @@ if (cmd === "found") {
   if ((await get("?select=id&fingerprint=eq." + encodeURIComponent(fingerprint) + "&or=(resolved_at.is.null,resolved_at.gte." + new Date(Date.now() - 30 * 864e5).toISOString() + ")")).length) { console.log("already filed, open or settled in the last 30 days: nothing written."); process.exit(0); }
   // THREE A READING, and a reading is of ONE part: the count is of this part's findings, so three filed on other
   // parts (by an earlier reading, or by hand) never leave a whole reading unable to file.
-  // The Tester files on whatever part the fault is, so its limit is of a walk (four) and not of a part.
-  if (seen) { const mine = await get("?select=id&evidence->>seen=not.is.null&opened_at=gte." + new Date(Date.now() - 2 * 3600000).toISOString()); if (mine.length >= 4) die("four findings are already filed by this walk; that is the limit"); }
+  // The Tester files on whatever part the fault is, so its limit is of a walk (four) and not of a part:
+  // counted from when the manager started this walk, or over two hours when a person runs one by hand.
+  if (seen) { const mine = await get("?select=id&evidence->>seen=not.is.null&opened_at=gte." + walkBegan()); if (mine.length >= 4) die("four findings are already filed by this walk; that is the limit. Do not wait for it to lift: name what is left in the second part of `walked`, for the next Tester"); }
   const today = seen ? [] : await get("?select=id&evidence->>seen=is.null&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
   if (today.length >= 3) die("three findings are already filed for " + part.label + " in the last 20 hours; keep the rest for its next reading, most serious first");
   const row = { fingerprint, part: part.id, agent: part.agent, title: ((seen ? "Found by testing: " : "Found by reading: ") + title).slice(0, 160), detail, evidence: { found: true, ...(seen ? { seen } : {}) }, state: "noticed", owner_reason: null,
@@ -126,11 +132,11 @@ if (cmd === "show") {
     if (!/^[0-9a-f]{24}$/.test(token || "")) die("while a fix is being reviewed, only its Reviewer can hand it to the owner: owner <id> <token> \"<why>\"");
     inc.evidence = { ...(inc.evidence || {}), review_token: token };
   }
-  await write({ state: "waiting_owner", approved_at: null, review_verdict: null, evidence: inc.evidence || {}, owner_reason: need(rest[0], "what the owner must decide").slice(0, 600) });
+  await write({ state: "waiting_owner", approved_at: null, review_verdict: null, evidence: { ...(inc.evidence || {}), kept: true }, owner_reason: ("Set aside; nothing is asked of you. " + need(rest[0], "why the team must not do this alone")).slice(0, 600) });
 } else if (cmd === "senior") {
   only("assigned", "cause_found");
   if ((inc.evidence || {}).senior) die("the Senior engineer has this problem already; use `owner` for what the owner must decide");
-  await write({ state: "waiting_owner", approved_at: null, evidence: { ...(inc.evidence || {}), senior: new Date().toISOString(), handed: true }, owner_reason: need(rest[0], "why it needs the Senior engineer") + " Approving hands it to the Senior engineer. Nothing goes live unless the Reviewer agrees." });
+  await write({ state: "waiting_owner", approved_at: null, evidence: { ...(inc.evidence || {}), senior: new Date().toISOString(), handed: true }, owner_reason: need(rest[0], "why it needs the Senior engineer") + " It goes to the Senior engineer. Nothing goes live unless the Reviewer agrees." });
 } else if (cmd === "review") {
   only("in_review");
   const [verdict, token, why] = rest;

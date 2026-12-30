@@ -1,0 +1,329 @@
+{
+ "job": "dt-2026-12-30-fill-002-routes",
+ "table": "routes",
+ "at": "2026-12-30T18:17:04.310Z",
+ "rows": [
+  {
+   "id": "ky_king_me",
+   "before": {
+    "location": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "location": "Third bolted line right of The Underling's rockhouse, starting at the outer lip of a roof about 8 ft deep.",
+    "anchor": "Mussy hooks",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_dave_the_dude",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "crux": "Where the face goes blank and you have to gain the flake on the left.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_inhibitor",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "Two roofed corners face each other here. Take the one on the right, which is left-facing.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_soul_ram",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "crux": "Two cruxes: a long lock-off on the crimpy face, then the redpoint crux directly after the rest above it.",
+    "anchor": "chains",
+    "fixed_gear": "old rusty homemade bolts beside the first three or four new bolts",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_super_dario",
+   "before": {
+    "bolts": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_the_underling",
+   "before": {
+    "length_m": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "anchor": "bolted anchor near the ledge edge",
+    "detailed_rack": "Bring cams from TCUs to fist size. Add several shoulder-length slings to keep rope drag down.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_good_times",
+   "before": {
+    "length_m": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "detailed_rack": "Your largest piece should be fist size. Carry a few long slings as well.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_no_return",
+   "before": {
+    "length_m": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_doppler_effect",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "crux": "The steep bulge near the top.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_martin_rides_again",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "location": "Between The Rifleman and Super Dario, roughly 30 ft beyond The Rifleman.",
+    "crux": "Two: one just before the rest under the bulge, the other pulling through the bulge itself.",
+    "anchor": "chains",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_orange_juice",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "Look for the chalked-up orange streak, one bolted line beyond There Goes the Neighborhood.",
+    "crux": "The hardest of three cruxes comes about 70 feet up.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_the_infidel",
+   "before": {
+    "location": null,
+    "access": null
+   },
+   "wrote": {
+    "location": "Right side of the first big orange face on the cliff, starting from the top of a small pedestal.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_appalachian_spring",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "crux": "Above bolt three, a hard gaston.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_funk_rock_city_gyana_mudra",
+   "before": {
+    "prot_rating": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "detailed_rack": "Bring two sets of BD cams from 0.1 to 0.3; offset cams also fit well. Keep nuts and a 0.5 or a 0.5/.75 offset for the finish.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_seppuku",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Of the two lines on the orange buttress, this is the one on the right.",
+    "crux": "Bolt 5, where crimps lead back left toward bolt 6.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_cruising_lane",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "crux": "A single distinct crux at finger-crack size, with good protection.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_eye_of_the_needle",
+   "before": {
+    "bolts": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "anchor": "Chains",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_manic_impression",
+   "before": {
+    "crux": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "crux": "The last moves to the anchors, where your footwork has to be precise.",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_prime_directive",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "location": "Far right end of the crag, beyond Headstone Surfer: the bolted arete and face to the left of the L'Ile Au Ciel corner.",
+    "crux": "Just past the roof, on tiny edges and a poor scoop.",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  },
+  {
+   "id": "ky_there_goes_the_neighborhood",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "crux": "Getting to the third bolt, by thin moves that go straight up.",
+    "anchor": "Shuts",
+    "access": {
+     "land_manager": "US Forest Service, Daniel Boone National Forest"
+    }
+   }
+  }
+ ]
+}

@@ -70,10 +70,15 @@ reads the round in, checks the evidence, writes the next run file, runs the publ
 more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
 failed step stops it. The table's commands still work one at a time.
 
+**Two confirmed facts for one part of an object** (`access.closures`, `road.driveNote`, `emergency.notes`): remarks
+add up, so both are kept, joined with a semicolon. Any other part (a phone, a land manager) with two values is left
+out and listed for the owner. Until 2026-12-30 the last one silently replaced the first; 58 climbs were repaired.
+
 **Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
 keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
 when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
-from the next county). Run the preview again afterwards.
+from the next county). Run the preview again afterwards. Running any earlier step again
+also throws the old preview away, so a re-checked batch is always read again before it goes live.
 
 **A thin batch takes more climbs.** When the climbs picked have little left to find (under about eight open
 fields a climb, as on a return visit to a crag), a crag gives up to twice as many climbs and the batch up to
@@ -81,7 +86,7 @@ twice as many, and one researcher takes up to twenty of them: three researchers 
 
 **Two batches may overlap.** While one batch is with the reviewers, the next may be planned and researched: a
 plan never hands out a climb that a batch not yet recorded is working (`record` marks the batch; a batch older
-than three days no longer holds its climbs). Publish one batch at a time.
+than three days no longer holds its climbs). One batch publishes at a time; a second waits for the lock.
 
 Commands that touch the database wait for a place at the database gate (`~/dev/db-throttle`). A session that
 already holds one passes `--slot <its name>`.
@@ -156,6 +161,19 @@ page, unless that crag has its own confirm. Before 2026-12-30 it did not: 58 fac
 beside a copy the Reviewer had doubted. Read by hand, 34 were right (the doubt was about the other place) and 24
 were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 
+### Values the script turns down by itself
+
+- **An elevation only Mountain Project gives.** The site works it out from its own pin, and its pins are never evidence
+  here. On 2026-12-30, 18 of the 23 crag elevations the team had put live rested on it alone; set against the
+  government ground survey at our own pin, 12 were within 30 ft and stayed, and 6 were 55 to 189 ft off and were
+  blanked (`records/undo/dt-pin-elevations-out-*`).
+- **A remark in place of a value**: "type not stated", or an anchor that is "newly replaced".
+- **A canyon's side given as the `face`**: the east wall of a canyon faces west, so it reads backwards there.
+
+A re-check also passes over a stored **0 pitches**: it is the catalog's default on about 185,000 climbs and means
+nobody recorded a count, so a publisher saying 1 is not a disagreement for the owner.
+Figures are compared in the field's own unit (115 ft is 35 m), compass words as letters, and PG13 as PG-13.
+
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
 A text fails when any of these is true:
@@ -229,6 +247,8 @@ Committed under `data/research/data-team/`, so every session on every machine st
 `next` reads the newest coverage audit (`audits/coverage/`, refreshed by `npm run audit:coverage`): 1,297 regions
 and crags ranked by how much is missing on the climbs people use most. A state's claim on the next batch is what
 it still lacks divided by the turns it has had, so large states get more batches and no province is left out.
+Inside a state the areas take turns too: an area's rank is what it lacks divided by the visits it has had, and an
+area whose fill published fewer than 10 fields rests for 90 days.
 Every fourth batch goes to the mountain disciplines. Within an area the most-used climbs go first, and the area
 itself is a target beside them.
 
@@ -292,7 +312,22 @@ the database gate, so nothing is lost while the table or the database is unavail
 ## Running it
 
 - By hand, as the main session: `claude --agent data-manager`, then "run the next batch".
-- Nothing is scheduled. A recurring run is the owner's to install.
+- **By itself** (owner, 2026-12-30: "figure out a way to set them up automatically", "start them more often"). The agent
+  team's manager keeps two data sessions going (`dataTeamPass()` in `scripts/data-team/auto.mjs`, called by
+  `scripts/system-watch.mjs` every five minutes): when one ends, the next pass starts another.
+  - Each session is a `data-manager` that does one rhythm (three fills, a re-check, a proofread, a rules audit) and
+    ends. It runs on Opus, because nobody else reads the previews before they are applied. A preview writes a reading
+    sheet (`~/dev/data-team/runs/<batch>-read.txt`): every value to be written, beside the quotes it rests on.
+  - Limits, in `scripts/system-team/config.json` › `dataTeam`: 2 at once, 12 starts in 24 hours, none while memory is
+    short. After two sessions in a row that end within 15 minutes (a usage limit, a fault) the next waits 2 hours.
+  - They share one checkout, `~/dev/climbmatch-data-team`. `scripts/data-team/lock.mjs` lets one plan or publish at a
+    time (so the team holds one place at the database gate, never two), and one write the records at a time. An area or
+    climb in another session's open batch is passed over.
+  - Every 4 hours the manager sends the research log, scoreboard, queue and undo files to main in a pull request, and
+    merges it when every check passed. It refuses one that touches anything else. A conflict or a red check is
+    reported in the daily summary and left for a person; the sessions carry on.
+  - **Stop them:** *Pause the team* on the Review desk, or `"enabled": false`. A running session finishes its rhythm.
+  - Do not also run batches from another checkout for long: its scoreboard and queue would conflict with these.
 - **Each role names its model and its effort** (owner, 2026-12-26), and `check:data-team` pins both. A role that
   names neither inherits the session's: the first test agents ran bulk reading at the build session's highest
   effort.
@@ -342,7 +377,7 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
 - The evidence script finds a quote by its words. A page that states a fact only in a table image or a PDF scan
   reads as "not on the page".
 - The copy check sees only pages the batch cited. Text that matches a page nobody cited is caught later by
-  `audit:copied-prose`.
+  `npm run audit:copied-prose -- --live`, run by hand: it fetches every cited page again, so it is not in the rotation.
 
 ## A text that could not be compared is not written (2026-12-27)
 

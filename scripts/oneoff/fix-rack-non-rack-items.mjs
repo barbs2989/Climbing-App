@@ -66,6 +66,12 @@ const PRO_NEEDS = {
   /* Not a protection statement at all — skills and a helmet. The scramble places no gear. */
   wa_mount_stone_lake_of_angels: { keep: "No rack — an unroped Class 4 scramble; no protection is placed.", add: ["navigation — map, compass, GPS"] },
   wa_wallaby_peak_standard: { keep: "No technical rack or rope needed on the standard Class 2-3 route; no roped climbing is required.", add: ["helmet — loose summit block"] },
+  /* 2026-12-27: five Colorado sport lines a fill run wrote with a helmet, boots or waders in the statement. */
+  co_attics_of_my_life: { keep: "Six bolts to anchors.", add: ["helmet — recommended for the belayer"] },
+  co_half_pint: { keep: "Pitch 1: five bolts and a two-bolt anchor. Pitch 2: four bolts and a two-bolt anchor.", add: ["helmet"] },
+  co_loaded_diaper: { keep: "Bring 10 quickdraws; the route is bolted, but some loose rock is reported.", add: ["helmet — some loose rock is reported"] },
+  co_outer_range: { keep: "Seven bolts to a two-bolt anchor.", add: ["helmet — recommended"] },
+  co_profits_of_rage: { keep: "Bring 10–11 quickdraws and a very long rope.", add: ["hiking boots", "waders — may be useful depending on the season"] },
 };
 
 /* A route whose detailed_rack was ENTIRELY non-rack gets a rack sentence written from its own row,

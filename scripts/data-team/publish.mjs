@@ -27,6 +27,8 @@ import { stampErrors, stamp, dir } from "./batch.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ENRICH = path.join(ROOT, "scripts", "enrich-approach-rappel-bivy.mjs");
 const clip = (s, n = 24) => String(s).split(/\s+/).slice(0, n).join(" ");
+/** Object parts that hold a remark, not a value: two confirmed ones are both true, so both are kept. */
+const ADDS_UP = new Set(["closures", "driveNote", "notes"]);
 const show = (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s.length > 80 ? s.slice(0, 77) + "..." : s; };
 
 /** The ledger entry for one published field, or null when there is nothing the ledger will accept. */
@@ -77,6 +79,9 @@ export function buildPublish(b, { now = new Date() } = {}) {
       // only the part before that is the first ascent, and only that is compared.
       const held = key === "fa" && typeof stored === "string" ? stored.split(/[\s.,;(]*\bF[FW]A\b/i)[0] : stored;
       if (needsWriter(f) || f.shape === "object") continue; // prose is not compared by a script
+      // A count below the field's own floor (0 pitches, the catalog's default on 185,000 climbs) is nothing recorded,
+      // not a figure a publisher can disagree with.
+      if (f.shape === "int" && f.min >= 1 && typeof stored === "number" && stored < f.min) continue;
       // A name the page holds with more after it (a date, "lot on Gorge Road") is the same name, not a difference.
       const flat = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const within = (key === "fa" || key === "parking_name") && typeof held === "string" && typeof x.value === "string" && flat(x.value).length >= 8 && flat(held).startsWith(flat(x.value));
@@ -101,7 +106,16 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if ((t.discipline === "scrambling" || /^class\s*[1-3]\b/i.test(String(t.grade || ""))) && ["what_to_bring", "detailed_rack", "pro_tips", "rope_note"].includes(key) && /\b(rope|rappel|belay|harness)/i.test(JSON.stringify(value))) { out.held.push({ target: t.id, field: key, why: "it tells a scrambler to bring a rope; a scramble is never roped" }); out.counts.held++; continue; }
     } else if (f.shape === "object") {
       value = {};
-      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k)) value[k] = x.value; }
+      // TWO CONFIRMED FACTS FOR ONE PART. The last one used to win unseen: "closed to the public during the releases"
+      // was replaced by "releases are court-mandated", and 20 pages would have lost the closure (dt-2026-12-30-fill-008).
+      // Free-text notes add up, so they are joined; any other part with two values is left out and listed.
+      const parts = {};
+      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k) && !(parts[k] = parts[k] || []).some((v) => JSON.stringify(v) === JSON.stringify(x.value))) parts[k].push(x.value); }
+      for (const [k, vals] of Object.entries(parts)) {
+        if (vals.length === 1) value[k] = vals[0];
+        else if (ADDS_UP.has(k)) value[k] = vals.join("; ");
+        else { out.parked.push({ target: t.id, field: `${key}.${k}`, why: `${vals.length} different values were confirmed: ${vals.map(show).join(" / ")}` }); out.counts.needs_you++; }
+      }
       if (!Object.keys(value).length) continue;
     } else {
       const vals = [...new Map(mine.map((x) => [JSON.stringify(x.value), x])).values()];
@@ -149,6 +163,21 @@ const runEnrich = (file, apply, print) => {
   return { code: r.status, tail: outText.split("\n").slice(-12).join("\n") };
 };
 
+/** Everything a batch is about to write, each value beside the words it rests on: what the last reader reads. */
+export function readingSheet(b, fields) {
+  const facts = new Map((b.facts || []).map((f) => [f.id, f])), names = new Map((b.targets || []).map((t) => [t.id, `${t.name} [${t.kind}${t.grade ? ", " + t.grade : ""}] ${t.area_name || ""}`.trim()]));
+  const quotes = (f) => (f.evidence || []).filter((e) => e.found !== false).map((e) => `      "${String(e.quote || "").trim()}"  ${e.publisher || e.url}${e.found ? "" : " (page not read by a script)"}`);
+  const out = [];
+  let last = null;
+  for (const key of [...fields].sort()) {
+    const [target, field] = key.split("/"), text = (b.texts || []).find((t) => t.target === target && t.field === field);
+    const under = text ? (text.facts_used || []).map((id) => facts.get(id)).filter(Boolean) : (b.facts || []).filter((f) => f.target === target && String(f.field).split(/[/.]/)[0] === field && f.final && f.final.usable);
+    if (target !== last) { out.push("", `${names.get(target) || target}  (${target})`); last = target; }
+    out.push(`  ${field}: ${text ? text.value : under.map((f) => JSON.stringify(f.value)).join(" + ") || "(see the batch file)"}`, ...under.flatMap(quotes));
+  }
+  return out.join("\n").trim() + "\n";
+}
+
 /**
  * Preview (default) or apply a batch. The caller holds the database slot.
  * @returns the plan, with `results` and whether everything was written
@@ -161,6 +190,11 @@ export async function publishBatch(b, { apply = false, print = console.log, now 
   plan.parked.forEach((p) => print(`  needs you  ${p.target}.${p.field}: ${p.why}`));
   if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look (each line says why)`);
   plan.held.forEach((p) => print(`  held back  ${p.target}.${p.field}: ${p.why}`));
+  if (!apply && plan.fields.length) {
+    const sheet = path.join(runs, b.id + "-read.txt");
+    fs.writeFileSync(sheet, readingSheet(b, plan.fields));
+    print(`  READ BEFORE APPLYING: ${sheet}  (every value to be written, beside its quotes)`);
+  }
   let ok = true;
   if (plan.routeJob.length) { results.routes = await runDataJob({ job: b.id + "-routes", plan: plan.routeJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.routes.refused.length && !results.routes.failed.length; }
   if (plan.areaJob.length) { results.areas = await runDataJob({ job: b.id + "-areas", table: "areas", plan: plan.areaJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.areas.refused.length && !results.areas.failed.length; }

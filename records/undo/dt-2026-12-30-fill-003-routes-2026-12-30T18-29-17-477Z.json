@@ -1,0 +1,112 @@
+{
+ "job": "dt-2026-12-30-fill-003-routes",
+ "table": "routes",
+ "at": "2026-12-30T18:29:17.477Z",
+ "rows": [
+  {
+   "id": "ak_keystone_canyon_2_hung_jury",
+   "before": {
+    "prot_rating": null
+   },
+   "wrote": {
+    "prot_rating": "R"
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_american_way",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "Alaska Department of Natural Resources (state and state-selected land, Thompson Pass Special Use Area)"
+    },
+    "emergency": {
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_bebop",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Bring slings to build an anchor on the alders.",
+    "access": {
+     "land_manager": "Alaska Department of Natural Resources (state and state-selected land, Thompson Pass Special Use Area)"
+    },
+    "emergency": {
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_bird_man",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "Alaska Department of Natural Resources (state and state-selected land, Thompson Pass Special Use Area)"
+    },
+    "emergency": {
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_dr_wielands_wild_eye",
+   "before": {
+    "face": null,
+    "prot_rating": null
+   },
+   "wrote": {
+    "face": "Wowee Zowee wall",
+    "prot_rating": "R"
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_lost_and_found",
+   "before": {
+    "face": null
+   },
+   "wrote": {
+    "face": "Wowee Zowee wall"
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_prix_du_concellation_silver_haired_daddy",
+   "before": {
+    "face": null
+   },
+   "wrote": {
+    "face": "Wowee Zowee wall"
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_unknown_route_number_1",
+   "before": {
+    "obj_haz": null
+   },
+   "wrote": {
+    "obj_haz": [
+     "The gully you go up to reach the route can avalanche."
+    ]
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_unknown_route_number_2",
+   "before": {
+    "crux": null
+   },
+   "wrote": {
+    "crux": "The steep 20 ft of ice right below the finish"
+   }
+  }
+ ]
+}

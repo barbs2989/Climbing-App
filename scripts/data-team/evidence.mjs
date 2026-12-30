@@ -98,8 +98,26 @@ export function surnames(v) {
   }
   return out;
 }
+/**
+ * A figure written with its unit ("115 ft" for a field in metres) in the field's own unit, and a compass direction
+ * in letters ("west" is W). A verify batch (2026-12-30) called 13 lengths disputed because one page's "115 ft" was
+ * compared, bare, with the 35 m the same line gives. A figure with no unit is taken to be in the field's own.
+ */
+const COMPASS = { north: "n", south: "s", east: "e", west: "w" };
+export function inFieldUnit(f, v) {
+  if (typeof v !== "string") return v;
+  if (f.key === "aspect") return v.toLowerCase().replace(/[ -]?facing\b/g, "").replace(/north|south|east|west/g, (w) => COMPASS[w]).replace(/\b([ns])[ -]([ew])\b/g, "$1$2").trim();
+  if (f.key === "prot_rating") return v.replace(/PG[ -]?13/i, "PG-13");
+  const m = v.replace(/(\d),(?=\d{3}\b)/g, "$1").match(/(-?\d+(?:\.\d+)?)\s*(feet|foot|ft|'|metres|meters|metre|meter|m)(?![a-z])/i);
+  if (!m) return v;
+  const feet = /^(f|')/i.test(m[2]), n = Number(m[1]);
+  if (/_m$/.test(f.key)) return feet ? n * 0.3048 : n;
+  if (/_ft$/.test(f.key)) return feet ? n : n / 0.3048;
+  return v;
+}
 export function agree(f, a, b) {
   if (a == null || b == null) return false;
+  a = inFieldUnit(f, a); b = inFieldUnit(f, b);
   switch (f.tol) {
     case "names": { const x = surnames(a), y = surnames(b); return x.size > 0 && x.size === y.size && [...x].every((n) => y.has(n)); }
     case "pct10": { const x = num(a), y = num(b); return x != null && y != null && Math.abs(x - y) <= Math.max(0.1 * Math.max(Math.abs(x), Math.abs(y)), f.key === "length_m" ? 15 : 0); }
@@ -194,6 +212,8 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   const valued = !needsWriter(f) && f.shape !== "object";
   const out = (level, pre, why, extra = {}) => ({ level, method: extra.method || (new Set(found.map((e) => e.group)).size >= 2 ? "agree-2" : "single-source"), pre, needs_review: why || null, ...extra });
   if (valued) { const se = shapeErrors(f, fact.value); if (se.length) return out("unconfirmed", "no", null, { why: se[0] }); }
+  // Mountain Project works its elevations out from its own map pins, and its pins are never evidence here.
+  if (f.key === "elevation_ft" && evs.length && evs.every((e) => e.group === "mountainproject")) return out("unconfirmed", "no", null, { why: "an elevation only Mountain Project gives comes from its own pin" });
   if (!found.length) return unread.length ? out("unconfirmed", "needs", "no script could read the cited page") : out("unconfirmed", "no", null, { why: "the cited page does not show this fact" });
   const claimed = valued ? found.filter((e) => agree(f, e.as_value, fact.value)) : found;
   const against = valued ? found.filter((e) => e.as_value != null && !agree(f, e.as_value, fact.value)) : [];
@@ -202,7 +222,7 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   // Only a quote that SHOWS the value backs it. None does: the Reviewer reads the page, and nothing locks.
   const backing = valued ? claimed.filter((e) => !quoteDoubt(f, fact.value, e.quote)) : claimed;
   if (!backing.length) return out("unconfirmed", "needs", quoteDoubt(f, fact.value, claimed.map((e) => e.quote)) || quoteDoubt(f, fact.value, claimed[0].quote), { method: "single-source" });
-  const groups = new Set(backing.map((e) => e.group)).size, official = backing.some((e) => e.official);
+  const groups = new Set(backing.map((e) => e.group).filter((g) => !(f.key === "elevation_ft" && g === "mountainproject"))).size, official = backing.some((e) => e.official);
   let r;
   if (f.lock === "official" || f.lock === "road") {
     r = official ? out("locked", "usable", null, { method: "official-1", expires_at: plusDays(now, f.lock === "road" ? 90 : 365) })

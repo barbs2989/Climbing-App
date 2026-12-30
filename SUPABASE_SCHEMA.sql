@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 109 tables, 1074 columns, 616 keyed/checked constraints (189 foreign keys), 329 RLS policies.
+-- Counts: 109 tables, 1076 columns, 617 keyed/checked constraints (189 foreign keys), 329 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 

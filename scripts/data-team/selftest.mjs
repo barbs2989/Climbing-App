@@ -99,6 +99,9 @@ ok(ev.locate(PAGE, "The route is 95 feet long and bolted", "95 feet") === null, 
 ok(ev.locate(PAGE, "route is 110 ft long, protected with gear to 3 inches", "110 feet long")?.found === "near", "a near quote is found by its fact");
 const F = (k, on = "route") => fieldOf(on, k);
 ok(ev.agree(F("length_m"), 33.5, 34) && !ev.agree(F("length_m"), 33, 60), "lengths agree within tolerance and not beyond it");
+ok(ev.agree(F("length_m"), "115 ft", 35) && ev.agree(F("length_m"), "115 ft (35 m)", 35) && ev.agree(F("length_m"), "35 m", 35) && !ev.agree(F("length_m"), "115 ft", 60) && !ev.agree(F("length_m"), "115 m", 35), "a length given in feet is compared in metres, and a real difference still shows");
+ok(ev.agree(F("aspect"), "west", "W") && ev.agree(F("aspect"), "north-west facing", "NW") && !ev.agree(F("aspect"), "west", "E"), "a compass direction in words agrees with its letters");
+ok(ev.agree(F("prot_rating"), "PG13", "PG-13") && !ev.agree(F("prot_rating"), "PG", "PG-13"), "PG13 and PG-13 are one rating");
 ok(ev.agree(F("grade"), "5.10b", "5.10b/c") && !ev.agree(F("grade"), "5.10b", "5.11a"), "a slash grade agrees with either half");
 ok(ev.agree(F("pitches"), 3, 3) && !ev.agree(F("pitches"), 3, 4), "pitch counts agree only when equal");
 ok(ev.agree(F("fa"), "Don Harder, Donn Heller, 1972", "Don Harder and Don Heller") && !ev.agree(F("fa"), "Lowell Anderson, Dave Page", "Terry Lien, Jon Nelson") && !ev.agree(F("fa"), "Don Harder", "Don Harder, Don Heller"), "first-ascent names agree when the same people are named, however spelled");
@@ -108,6 +111,10 @@ ok(mg.length === 4 && mg[0].evidence.length === 2 && mg[0].evidence[1].as_value 
 const fact = (o) => ({ id: "f1", target: "r1", field: "length_m", value: 34, evidence: [], tried: [], ...o });
 // A made-up quote that shows its value, as an honest one does ("q" alone when there is no figure or name to show).
 const E = (group, as_value, o = {}) => ({ url: `https://${group}.example/x`, quote: as_value == null ? "q" : `q ${typeof as_value === "object" ? JSON.stringify(as_value) : as_value}`, group, official: false, found: "exact", as_value, ...o });
+ok(shapeErrors(F("face"), "East wall of Keystone Canyon").length && shapeErrors(F("face"), "Left of Bridalveil Falls").length && !shapeErrors(F("face"), "West side of Sleeping Giant Mountain").length && !shapeErrors(F("face"), "Northeast Face").length, "a canyon's side is not a face: its east wall faces west");
+const mpEl = (group) => ev.judgeFact(fieldOf("area", "elevation_ft"), { id: "f1", target: "t", field: "elevation_ft", value: 916, tried: [], evidence: [{ url: "u", quote: "Elevation: 916 ft 279 m", as_value: 916, found: true, group, publisher: group }] }, { batch: "zz" });
+ok(mpEl("mountainproject").pre === "no" && mpEl("usgs").pre !== "no", "an elevation only Mountain Project gives is not evidence; another publisher's is");
+ok(shapeErrors(F("anchor"), "anchors on a ledge; type not stated").length && shapeErrors(F("anchor"), "Newly replaced anchors").length && !shapeErrors(F("anchor"), "2 bolts with chains").length, "an anchor is what is up there, not a remark about the page or its date");
 const j1 = ev.judgeFact(F("fa"), fact({ field: "fa", value: "Don Harder, 1972", evidence: [E("a", "Don Harder, 1972"), E("b", "Don Harder, 1972")] }), { batch: "zz" });
 ok(j1.level === "locked" && j1.method === "agree-2", "two publishers agreeing lock a fact");
 const j2 = ev.judgeFact(F("fa"), fact({ field: "fa", value: "Don Harder, 1972", evidence: [E("a", "Don Harder, 1972")] }), { batch: "zz" });
@@ -238,6 +245,7 @@ ok(/not asked for/.test(ev.refusal(bs, fact({ field: "grade" })) || "") && ev.re
 bs.facts = [fact({ id: "f1", evidence: [{ url: "https://www.mountainproject.com/route/1/godzilla", quote: "110 ft", as_value: 34 }] })];
 batch.stamp(bs, "plan"); batch.stamp(bs, "research");
 await ev.checkBatch(bs, { fetchText: async () => "Godzilla is 110 ft of crack climbing on the Lower Town Wall." });
+bs.published = { ok: true }; batch.stamp(bs, "publish"); const kept_ = !!bs.published; batch.stamp(bs, "research"); ok(kept_ && !bs.published, "a preview is thrown away once an earlier step runs again");
 batch.stamp(bs, "evidence");
 ok(batch.stampErrors(bs, "evidence").length === 0 && bs.facts.length === 1 && bs.facts[0].pre, "the evidence step judges the facts without changing what the research step signed");
 const p4 = pub.buildPublish(b4);
@@ -275,6 +283,18 @@ const p6 = pub.buildPublish(b6);
 ok(!p6.routeJob.length && !Object.keys(p6.enrich).length, "a re-check writes nothing to a page");
 ok(p6.parked.some((p) => p.field === "length_m") && p6.counts.confirmed_live === 1 && p6.ledgerOnly.r1.ledger[0].field === "fa", "a live value that disagrees goes to the owner; one that agrees is locked as it stands");
 
+const b7 = B();
+b7.line = "verify"; b7.targets[0].stored = { pitches: 0 }; b7.targets[0].wanted = ["pitches"];
+b7.facts = [{ ...b4.facts[0], field: "pitches", value: 1 }];
+const p7 = pub.buildPublish(b7);
+b7.targets[0].stored = { pitches: 2 };
+const partFact = (id, field, value) => ({ id, target: "rp", field, value, evidence: [{ url: "https://x.gov/a", publisher: "x", group: "x", official: true, found: "exact", quote: String(value) }], final: { usable: true, level: "locked", method: "official-1" } });
+const bp = { id: "dt-part", line: "fill", texts: [], targets: [{ kind: "route", id: "rp", area_id: "a", discipline: "sport", wanted: ["access"], was: { access: null } }], facts: [partFact("a1", "access.closures", "Closed during releases"), partFact("a2", "access.closures", "Releases come most years"), partFact("a3", "access.land_manager", "Agency One"), partFact("a4", "access.land_manager", "Agency Two")] };
+const pp = pub.buildPublish(bp), partSet = (pp.routeJob.find((r) => r.id === "rp") || { set: {} }).set.access || {};
+ok(partSet.closures === "Closed during releases; Releases come most years", "two confirmed closure facts are joined, the last does not replace the first");
+ok(partSet.land_manager === undefined && pp.parked.some((x) => x.field === "access.land_manager"), "any other part with two confirmed values is left out and listed");
+ok(!p7.parked.length && !p7.counts.confirmed_live && pub.buildPublish(b7).parked.length === 1, "0 pitches is nothing recorded, not a figure a publisher disagrees with; 2 against 1 is");
+
 // ── 7. the research log, the scoreboard, the queue ────────────────────────────────────────────────────────────
 b4.texts[0].copy.status = "pass";
 b4.published = { applied: true, fields: ["r1/length_m", "r1/fa", "r1/overview"] };
@@ -306,6 +326,8 @@ ok(plan.pickArea(pri, {}).id === "ut_a", "the queue starts with the area that la
 ok(plan.pickArea(pri, { turns: { utah: 60 }, n: 60 }).state !== "utah", "a state that has had many turns yields to the others");
 ok(plan.pickArea(pri, { n: 3 }).id === "wa_p" && plan.pickArea(pri, { n: 3 }).focus === "mountain", "every fourth batch goes to the mountain disciplines");
 ok(plan.pickArea(pri, { done: { ut_a: { at: new Date().toISOString() } } }).id === "ut_b", "an area with nothing open is left alone");
+ok(plan.pickArea(pri, { visits: { ut_a: 1 } }).id === "ut_b" && plan.pickArea(pri, { visits: { ut_a: 1, ut_b: 1 } }).id === "ut_a", "a visited area lets the state's next one go first, then comes round again");
+ok(plan.cameUpDry({ line: "fill", published: { applied: true, fields: [] } }) && !plan.cameUpDry({ line: "fill", published: { applied: true, fields: Array(40).fill("a/b") } }) && !plan.cameUpDry({ line: "verify", published: { applied: true, fields: [] } }), "a fill that publishes almost nothing rests its area; a re-check does not");
 // A pitch list with no numbers is numbered by its order; a half-numbered one is refused, and so is a row with no notes.
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ notes: "The ramp." }, { notes: "The pillar." }])).length === 0 && numberPitches([{ notes: "a" }, { notes: "b" }])[1].pitch === 2, "an unnumbered pitch list is numbered by its order");
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ pitch: 1, notes: "a" }, { notes: "b" }])).length === 1 && shapeErrors(F("pitch_detail"), [{ pitch: 1 }]).length === 1, "a half-numbered pitch list, or a row with no notes, is refused");
@@ -325,6 +347,46 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
   ok(shapeErrors(F("season"), "Jun-early Aug").length === 0 && shapeErrors(F("season"), "Jul-Sep (best).").length > 0 && shapeErrors(F("length_m"), 27.4).length > 0 && shapeErrors(F("location"), "x".repeat(161)).length > 0, "a window, a length and a location keep the app's limits");
   ok(shapeErrors(F("start_type"), "Sit").length === 0 && shapeErrors(F("start_type"), "two sidepulls").length > 0, "a boulder's start is Sit or Stand, never the starting holds");
   ok(shapeErrors(F("approach_variants"), [{ name: "a", primary: true }, { name: "b", primary: true }]).length > 0 && shapeErrors(F("rappel_detail"), [{ n: 1, length: 30 }]).length > 0, "two primary ways in, or a rappel row keyed length, are refused");
+}
+
+{
+  const sheet = pub.readingSheet({ targets: [{ id: "r1", kind: "route", name: "Arete", grade: "5.9", area_name: "Crag" }], texts: [{ target: "r1", field: "beta", value: "Start left.", facts_used: ["f2"] }],
+    facts: [{ id: "f1", target: "r1", field: "bolts", value: 7, final: { usable: true }, evidence: [{ quote: "7 bolts", publisher: "P", found: "exact" }, { quote: "gone", found: false }] }, { id: "f2", target: "r1", field: "beta", value: "x", final: { usable: true }, evidence: [{ quote: "begin on the left", publisher: "P", found: "exact" }] }, { id: "f3", target: "r1", field: "bolts", value: 9, final: { usable: false }, evidence: [] }] }, ["r1/bolts", "r1/beta"]);
+  ok(/Arete/.test(sheet) && /beta: Start left\./.test(sheet) && /"begin on the left"/.test(sheet) && /bolts: 7\n\s+"7 bolts"/.test(sheet) && !/gone|9"/.test(sheet), "the reading sheet shows each value to be written beside the quotes it rests on");
+}
+
+// ── two sessions at once, kept going by the manager ───────────────────────────────────────────────────────────
+{
+  const { tryLock, unlock, withLock } = await import("./lock.mjs"), auto = await import("./auto.mjs"), { spawnSync } = await import("node:child_process");
+  const other = (body) => spawnSync(process.execPath, ["--input-type=module", "-e", `const { tryLock, withLock } = await import(${JSON.stringify(new URL("./lock.mjs", import.meta.url).href)}); ${body}`], { env: process.env, encoding: "utf8" });
+  ok(tryLock("files") && other('process.stdout.write(String(tryLock("files")))').stdout === "false", "a second process does not get a lock that is held");
+  ok(tryLock("files"), "the process that holds a lock may take it again");
+  unlock("files");
+  ok(other('process.stdout.write(String(tryLock("files")))').stdout === "false", "and still holds it until the outer use ends");
+  unlock("files");
+  ok(other('process.stdout.write(String(tryLock("files")))').stdout === "true", "a released lock is free");
+  other('tryLock("files"); process.kill(process.pid, "SIGKILL")');
+  ok(fs.existsSync(path.join(batch.dir("locks"), "files.lock")) && tryLock("files"), "a lock whose owner died is taken over");
+  unlock("files");
+  let left = null;
+  await withLock("files", async () => { left = "x"; }).then(() => { left = tryLock("files"); unlock("files"); });
+  ok(left === true && !fs.existsSync(path.join(batch.dir("locks"), "files.lock")), "an async holder releases when it finishes");
+  throws(() => withLock("files", () => { throw new Error("x"); }), "a failing holder passes its error on");
+  ok(!fs.existsSync(path.join(batch.dir("locks"), "files.lock")), "and releases the lock");
+
+  const cfg = { sessions: 2, perDay: 4, gapMinutes: 10, maxHours: 8, shortMinutes: 15, restMinutes: 120 }, t = Date.parse("2026-12-30T12:00:00Z"), at = (min) => new Date(t - min * 60000).toISOString();
+  const run = (m, e) => ({ at: at(m), ...(e == null ? {} : { ended: at(e) }) }), may = (r) => auto.mayStart(r, t, cfg).ok;
+  ok(may([]) && may([run(60)]) && !may([run(60), run(30)]), "two sessions are kept going, never three");
+  ok(!may([run(5)]) && !may([run(1000, 900), run(800, 700), run(600, 500), run(400, 300)]), "a gap between starts, and a limit a day");
+  ok(!may([run(60, 55), run(40, 35)]) && may([run(300, 295), run(200, 195)]) && may([run(200, 100), run(40, 35)]), "two sessions that end at once make the next one wait");
+  const job = (m, tasks) => ({ updatedAt: at(m), inFlight: { tasks } }), w = (state, j) => auto.atWork(run(120), { state }, j, t, cfg);
+  ok(w("working", null) && w("blocked", job(60, 1)) && w("done", job(60, 1)) && !w("blocked", job(60, 0)) && !w("done", job(60, 0)) && !w("failed", job(60, 1)), "a session waiting for its agents is at work; one with nothing in flight has ended");
+  ok(!auto.atWork(run(500), { state: "working" }, null, t, cfg) && !auto.atWork(run(60), undefined, null, t, cfg), "one past its hours, or gone, no longer holds a place");
+  const pr = (o) => auto.shipStep({ state: "OPEN", mergeable: "MERGEABLE", files: ["records/undo/a.json"], checks: ["pass", "skipping"], ...o });
+  ok(pr({}) === "merge" && pr({ checks: [] }) === "wait" && pr({ checks: ["skipping"] }) === "wait" && pr({ checks: ["pass", "pending"] }) === "wait" && pr({ mergeable: "UNKNOWN" }) === "wait" && pr({ state: "MERGED" }) === "merged", "records merge only when every check has passed");
+  ok([{ files: ["records/undo/a.json", "lib/db.js"] }, { files: [] }, { files: ["records/undo.mjs"] }, { checks: ["pass", "fail"] }, { mergeable: "CONFLICTING" }, { state: "CLOSED" }].every((o) => /^stuck/.test(pr(o))), "a records pull request that touches code, fails or conflicts is never merged");
+  const two = [{ id: "a", state: "x", priority: 9, routes: 9 }, { id: "b", state: "x", priority: 1, routes: 9 }];
+  ok(plan.pickArea(two, {}, { busy: new Set(["a"]) }).id === "b" && plan.pickArea(two, {}, {}).id === "a", "an area another session is working is passed over");
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

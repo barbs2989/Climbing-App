@@ -19,7 +19,7 @@ The Logbook is your own record: climbs you want to do, climbs you have done, cha
 
 **Saved.** *Areas*, *Peaks*, *Itineraries* and *Offline*. Add a place by name or by browsing (`SavedPlaceAdd`). *List me* beside a place puts you in partner search there. Itineraries are day plans you wrote; share them, save as PDF, copy to a crew or delete. Offline lists the climb maps on this device.
 
-**Logging a climb** (`LogClimbSheet`, drawing `lib/LogAscent.jsx`). The short form asks for the date, the style (Lead, Redpoint, Summit, Attempt and so on) and stars. After saving you can add more: your grade, the road, the walk in, conditions, hazards, times, camps, rappels, a write-up, beta, gear, photos, a topo, a GPS track and who you climbed with. *Report conditions* files only what you found, without logging a climb.
+**Logging a climb** (`LogClimbSheet`, drawing `lib/LogAscent.jsx`). The top of the form names the climb, its grade and where it is, so climbs that share a name can be told apart. The short form asks for the date, the style (Lead, Redpoint, Summit, Attempt and so on) and stars. After saving you can add more: your grade, the road, the walk in, conditions, hazards, times, camps, rappels, a write-up, beta, gear, photos, a topo, a GPS track and who you climbed with. *Report conditions* files only what you found, without logging a climb.
 
 **Trip report page** (`lib/TripReport.jsx`). Shows only what the climber entered, with photos, track, partners, comments, Kudos, Share and Report.
 
