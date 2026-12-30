@@ -1366,6 +1366,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     are many (pipeline, one-off research appliers), so the drift is caught where it lands, not at
     each writer. Not a build gate: no code change causes or fixes it. A red run is fixed by adding
     the sentence to `scripts/oneoff/rack-rewrites.json` and running `fix-rack-non-rack-items.mjs`.
+    - **One writer refuses it now (2026-12-30).** The data team's `shapeErrors` holds back a
+      `detailed_rack` sentence this audit would fail (`nonRackSentences` in
+      `scripts/lib/rope-and-rack-rules.mjs`, the same two classifiers), after 33 more routes had to be
+      re-homed (#5006). Still caught only where it lands: `pro_needs` (this audit's own regex, not
+      shared), the `rack` array, and any run that writes outside the data team.
   - **The *neither* list is a backlog now, not noise (2026-11-26).** The owner's rule reads "Rack only
     needs to be the protection", so a sentence that is neither rack nor gear ("The rock is chossy.",
     "Rap the route.", "The landing is flat.") does not belong on the card either. **877 sentences on
