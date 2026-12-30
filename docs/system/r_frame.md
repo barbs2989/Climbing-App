@@ -29,6 +29,13 @@ Moving around:
 2. The bottom bar is Home, Climbs, Crews, Logbook, Ranks, Profile. Find and Groups are screens off the bar.
 3. `openRoute()` opens a climb, remembers the one you came from and records that you viewed it.
 
+Changing account:
+
+1. Signing in, signing out or switching account empties everything `App` holds about a climber: profile, photos, availability, résumé, objectives and lists, groups, crews, logs, friends and messages.
+2. On the way out it also closes screens left open on something of that account, such as a chat, a group page or the profile editor.
+3. Signed out, My Objectives shows the lists a guest kept on this device, if there are any.
+4. Signed in, the new account's own rows are then read.
+
 Saving:
 
 1. `saveChange()` changes the screen first.
