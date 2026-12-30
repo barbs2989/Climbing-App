@@ -45171,3 +45171,47 @@ Checked `wa_liberty_crack_free`, `wa_liberty_traverse`, `wa_lichtenberg_mountain
 above), 7 clean.
 
 Next batch continues id-ascending from `wa_little_annapurna_northeast_face`.
+
+## 2026-12-30 — Pass 10, Batch 686
+
+Checked `wa_little_annapurna_northwest_buttress`, `wa_little_annapurna_south_face`,
+`wa_little_big_chief_mountain_southwest_face`, `wa_little_mac_spire_southwest_route`,
+`wa_little_sister_north_face`, `wa_little_sister_southeast_ridge`, `wa_little_sister_west_face`,
+`wa_little_tahoma_east_shoulder`, `wa_live_free_or_die`, `wa_lizard_mountain_south_route`.
+
+- **wa_little_annapurna_south_face** — `fa` (Eiichi Fukushima & Laurence "Larry" Campbell, 1969)
+  matches a Mountaineers club history and SummitPost/Lemke Climbs route write-ups (year and both
+  climbers check out; the stored Sept 6 date isn't independently confirmable either way).
+- **wa_little_mac_spire_southwest_route** — `fa` year (1969) is corroborated by a 1971 AAJ note
+  titled "Little Mac Spire, Southwest Arete" describing the peak's first ascent and naming that year.
+- **wa_little_tahoma_east_shoulder** — `fa` (J.B. Flett & Henry H. Garrison, Aug 29 1894) matches
+  Wikipedia/OpenBeta exactly. The stored $82 climbing-registration fee and $12/person/night
+  wilderness permit both match the live NPS fee schedule.
+- **wa_live_free_or_die** — `fa` (Herrington, Hadley & Keena-Levin, 2017, built ground-up over six
+  weeks on toprope) matches Mountain Project and Herrington's own AAC journal account. The free
+  grade is quoted as 5.12 / 5.12+ / 5.12- across sources (MP, AAC, this row) with no way to pick a
+  winner — left as-is.
+- **wa_lizard_mountain_south_route** — its own `road` and `bail` fields cite two different Suiattle
+  River Road closures (milepost 12 since Nov 2026, milepost 4 since Apr 2026). Checked: both are
+  real, currently active Forest Service orders (06-05-26-25 and 06-05-26-03) covering different
+  stretches of the same road — not a contradiction, nothing to fix.
+- **wa_little_sister_north_face / southeast_ridge / west_face** — all three repeat an FR 12/38
+  closure note whose quoted end date (Oct 1 2026) has passed. Not fixed: the stored text already
+  hedges with "confirm it has reopened before driving," so it isn't a stale, unqualified claim.
+- **wa_little_big_chief_mountain_southwest_face** — flagged for human review, not fixed. Its
+  `watch_out` field reads "Recorded Falcon Route is 549m and 15 pitches; verify details and descent
+  plan." Checked: there IS a real sibling route on the same peak (`wa_northwest_face_4`, "Falcon
+  Route (Northwest Face)", length_m 549, pitches 15) matching those numbers exactly — so this is a
+  genuine data leak (another route's stats sitting in a hazards field) rather than a hazard, but
+  there's no authoritative source for what this route's own watch_out text should actually say.
+- **wa_little_sister_west_face** — flagged for human review, not fixed. Its `fa` (Darin Berdinka,
+  June 21 2013) could not be confirmed as specifically the "West Face" line — a contemporaneous 2013
+  trip report describes Berdinka's known Little Sister line that summer as the "NW rib," which may
+  or may not be this same route. Needs a human check against Beckey/Mountain Project/Cascade
+  Climbers directly rather than a guess.
+- **wa_little_annapurna_northwest_buttress** — thin stub (no fa, no coordinates, generic approach
+  boilerplate); nothing to confirm or contradict online.
+
+0 confirmed errors fixed, 2 flagged for human review, 8 clean.
+
+Next batch continues id-ascending from `wa_lizard_mountain_south_route`.
