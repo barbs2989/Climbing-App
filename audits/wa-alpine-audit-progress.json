@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_middle_peak_north_face",
+  "last_processed_id": "wa_mount_adams_avalanche_white_salmon_glaciers",
   "total_in_scope_last_count": 790,
   "total_wa_alpine_or_mountaineering_tagged": 897,
-  "pass_note": "Confirmed error: wa_middle_peak_north_face's fa field (Doug Klewin & Dan McNerthney, Dec 1978) was misattributed from a different peak -- an AAC Publications report (written by Klewin) titles that climb 'Middle Peak of Mount Index, North Face', a well-known roadside peak near Index, WA on US-2, not this row's own Gunsight Range Middle Peak in Glacier Peak Wilderness between the Chickamin and Blue glaciers -- a same-name peak mixup. Cleared fa rather than guess a replacement. Mailbox Peak New Trail's gain_ft (4000) and 10.4mi round trip match WTA's own trail page exactly. Martin Peak West Ridge's fa (Ida Zacher Darr, solo, 1936) is corroborated by a 2025 Mazama Bulletin article; its high_point_ft (8509) matches Wikipedia/ListsOfJohn LiDAR exactly, and its stored Holden Village/FR 8301 closure (since Dec 2025 floods) is still current per Holden Village's own July 2026 release and the USFS order running to Dec 31 2027. West McMillan Spire's fa (Beckey brothers, Aug 29 1940, West Ridge) and shared high_point_ft (8004) both check out against OpenBeta/PeakVisor. Marvin's Ear's fa (Zentler, Sept 16 2017) matches the climber's own AAC Publications account exactly (OpenBeta's conflicting 2016 date is the weaker source). Mesahchie Peak West Ridge's high_point_ft (8795) matches Wikipedia/SummitPost; noted (not fixed) that this row alone in the batch is auto_generated=true. Flagged for human review, not fixed: Main Peak's Tepeh Towers has a genuine three-way elevation split (TopoZone 8113 used here vs TopoQuest 8362 vs ListsOfJohn 8405) with no way to pick a winner.",
+  "pass_note": "Confirmed error: both wa_monte_cristo_peak_standard_route_variation_1 and _variation_2 stored fa as \"James K. Keyes, W. Zerum, 1923\" -- Wikipedia (citing Beckey) gives the middle initial as M., and the peak's own wa_monte_cristo_peak_scramble row already stores the correct James M. Keyes for the same 1923 ascent, so both variations disagreed with the source and their own sibling row; corrected both. wa_monte_cristo_peak_scramble itself checks out (high_point_ft 7136 matches Wikipedia NGVD29 exactly) but is flagged for human review: its id says scramble yet it describes a roped 5.6 Grade III climb, the same id/content mismatch flagged for wa_big_kangaroo_southwest_rib in batch 3. wa_mix_up_peak_east_face's high_point_ft (7440) and 1947 FA (Grande/Kendrick) both fall within the spread of reputable sources (7400-7460 ft). wa_mojo_rising's fa (Allen, Smith, Kauffman, 2006) matches a first-ascensionist's own Cascade Climbers trip report exactly. wa_mount_adams_adams_glacier's fa (Beckey, Lind, Mulhall, July 1945) matches Beckey's own 1946 AAJ account. wa_mount_adams_avalanche_white_salmon_glaciers's fa (Angus, Moreau, 1957) matches a Mountain Project listing. wa_middle_peak_traverse_route is mostly blank, nothing to check. Flagged, not fixed: wa_milk_n_honey's third FA name (\"Thomas Ramier\") could not be confirmed or contradicted -- the corroborating 2010 trip report was posted under a forum handle, not a full name, and this audit will not try to unmask a pseudonym to settle it. Flagged, not fixed: wa_mixup_peak_pbs_late_night_special's fa (Jed Pipolo, Jenna Bonenfant, Erik Schulz, 2026) has no corroborating source found anywhere -- not contradicted, just unverifiable.",
   "batches": [
     {
       "batch_number": 1,
@@ -13777,6 +13777,28 @@
       "clean": 8,
       "sql_file": "audits/sql/2026-12-30-batch-688.sql",
       "note": "Confirmed error: wa_middle_peak_north_face's fa field (Doug Klewin & Dan McNerthney, Dec 1978) was misattributed from a different peak -- an AAC Publications report (written by Klewin) titles that climb 'Middle Peak of Mount Index, North Face', a well-known roadside peak near Index, WA on US-2, not this row's own Gunsight Range Middle Peak in Glacier Peak Wilderness between the Chickamin and Blue glaciers -- a same-name peak mixup. Cleared fa rather than guess a replacement. Mailbox Peak New Trail's gain_ft (4000) and 10.4mi round trip match WTA's own trail page exactly. Martin Peak West Ridge's fa (Ida Zacher Darr, solo, 1936) is corroborated by a 2025 Mazama Bulletin article; its high_point_ft (8509) matches Wikipedia/ListsOfJohn LiDAR exactly, and its stored Holden Village/FR 8301 closure (since Dec 2025 floods) is still current per Holden Village's own July 2026 release and the USFS order running to Dec 31 2027. West McMillan Spire's fa (Beckey brothers, Aug 29 1940, West Ridge) and shared high_point_ft (8004) both check out against OpenBeta/PeakVisor. Marvin's Ear's fa (Zentler, Sept 16 2017) matches the climber's own AAC Publications account exactly (OpenBeta's conflicting 2016 date is the weaker source). Mesahchie Peak West Ridge's high_point_ft (8795) matches Wikipedia/SummitPost; noted (not fixed) that this row alone in the batch is auto_generated=true. Flagged for human review, not fixed: Main Peak's Tepeh Towers has a genuine three-way elevation split (TopoZone 8113 used here vs TopoQuest 8362 vs ListsOfJohn 8405) with no way to pick a winner."
+    },
+    {
+      "batch_number": 689,
+      "date": "2026-12-30",
+      "pass": 10,
+      "route_ids": [
+        "wa_middle_peak_traverse_route",
+        "wa_milk_n_honey",
+        "wa_mix_up_peak_east_face",
+        "wa_mixup_peak_pbs_late_night_special",
+        "wa_mojo_rising",
+        "wa_monte_cristo_peak_scramble",
+        "wa_monte_cristo_peak_standard_route_variation_1",
+        "wa_monte_cristo_peak_standard_route_variation_2",
+        "wa_mount_adams_adams_glacier",
+        "wa_mount_adams_avalanche_white_salmon_glaciers"
+      ],
+      "confirmed_errors_fixed": 2,
+      "flagged_for_human_review": 3,
+      "clean": 5,
+      "sql_file": "audits/sql/2026-12-30-batch-689.sql",
+      "note": "Confirmed errors: wa_monte_cristo_peak_standard_route_variation_1 and _variation_2 both had fa misspelled as James K. Keyes instead of James M. Keyes (per Wikipedia/Beckey and the peak's own sibling route wa_monte_cristo_peak_scramble). Flagged for human review: wa_monte_cristo_peak_scramble is a roped 5.6 climb misnamed scramble in its id; wa_milk_n_honey's third FA name unconfirmable without unmasking a forum handle; wa_mixup_peak_pbs_late_night_special's fa entirely unverifiable, no source found."
     }
   ],
   "outage_runs": [

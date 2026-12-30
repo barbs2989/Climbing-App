@@ -45297,3 +45297,54 @@ Checked `wa_magic_mountain_west_ridge`, `wa_mailbox_peak_new_trail`, `wa_mailbox
 1 confirmed error fixed, 1 flagged for human review, 8 clean.
 
 Next batch continues id-ascending from `wa_middle_peak_north_face`.
+
+## 2026-12-30 — Pass 10, Batch 689
+
+Checked `wa_middle_peak_traverse_route`, `wa_milk_n_honey`, `wa_mix_up_peak_east_face`,
+`wa_mixup_peak_pbs_late_night_special`, `wa_mojo_rising`, `wa_monte_cristo_peak_scramble`,
+`wa_monte_cristo_peak_standard_route_variation_1`, `wa_monte_cristo_peak_standard_route_variation_2`,
+`wa_mount_adams_adams_glacier`, `wa_mount_adams_avalanche_white_salmon_glaciers`.
+
+- **wa_monte_cristo_peak_standard_route_variation_1** and **_variation_2** — confirmed error,
+  fixed. Both stored `fa` as "James K. Keyes, W. Zerum, 1923", but Wikipedia's Monte Cristo Peak
+  article (citing Beckey's Cascade Alpine Guide) gives the climber's middle initial as "M.", not
+  "K." — and the peak's third route in this same batch, `wa_monte_cristo_peak_scramble`, already
+  stores the correct "James M. Keyes" for the identical 1923 ascent, so the two variation rows
+  disagreed with both the source and their own sibling row. Corrected the initial in both.
+- **wa_monte_cristo_peak_scramble** — `high_point_ft` (7136) matches Wikipedia's NGVD29 figure
+  exactly; `fa` ("James M. Keyes and W. Zerum — 1923") matches the same source and is the form the
+  two variation routes above were corrected to match. Flagged for human review, not fixed: this
+  route's id says "scramble" but its own content (a roped 5.6 chimney, Grade III, rack and rappel
+  notes) describes a Basic Alpine Climb, not a scramble — the same kind of id/content mismatch
+  flagged for `wa_big_kangaroo_southwest_rib` in batch 3, a naming decision for a human, not a data
+  fix.
+- **wa_mix_up_peak_east_face** — `high_point_ft` (7440) and `fa` (Wesley Grande & Jack Kendrick,
+  1947, first ascent of the peak) both land within the range of reputable sources (a Wikipedia
+  mirror gives 7,440 ft; ListsOfJohn and a Mountaineers route page give 7,400–7,460 ft — ordinary
+  survey/LiDAR spread, not a contradiction).
+- **wa_mojo_rising** — `fa` (Mark Allen, Tom Smith, Joel Kauffman, 2006) matches a Cascade Climbers
+  trip report posted by one of the first ascensionists naming all three climbers and the Oct 13-14,
+  2006 date exactly.
+- **wa_mount_adams_adams_glacier** — `fa` (Fred Beckey, Dave Lind, Robert Mulhall, July 1945)
+  matches Beckey's own 1946 American Alpine Journal account and Wikipedia; `high_point_ft` (12276)
+  is Mount Adams' well-established summit elevation.
+- **wa_mount_adams_avalanche_white_salmon_glaciers** — `fa` ("Angus, Moreau, 1957") matches a
+  Mountain Project listing crediting the same two climbers in September 1957; no reason found to
+  doubt it.
+- **wa_middle_peak_traverse_route** — mostly blank (`fa`/`grade`/coordinates/elevation all null,
+  boilerplate overview text), same Gunsight Range peak as `wa_middle_peak_north_face` in batch 688;
+  nothing in it to check against a source this run.
+- Flagged for human review, not fixed: **wa_milk_n_honey** — the stored `fa` names "Thomas Ramier,
+  Craig Rankin and Abe Traven, August 24, 2010". A 2010 Cascade Climbers trip report by one of the
+  first ascensionists confirms Rankin, Traven and the date, but was posted under a forum handle, not
+  a full name, and does not mention a "Ramier" — not evidence the name is wrong, since the handle
+  wasn't matched to any real name here (deliberately: unmasking a forum pseudonym isn't something
+  this audit will do), just not independently confirmable either way.
+- Flagged for human review, not fixed: **wa_mixup_peak_pbs_late_night_special** — `fa` ("Jed
+  Pipolo, Jenna Bonenfant, Erik Schulz, 2026") turned up no corroborating source at all — no trip
+  report, journal note, or guidebook mention of this route or these climbers. Not contradicted by
+  anything found, so not cleared; just entirely unverifiable with what's searchable.
+
+2 confirmed errors fixed, 3 flagged for human review, 5 clean.
+
+Next batch continues id-ascending from `wa_mount_adams_avalanche_white_salmon_glaciers`.
