@@ -106,6 +106,7 @@ The answer to a report: `report_id`, `reply` (`was_there` or `note`), `note` (28
 - A full crew: "This crew is full". Invited, confirmed and unclaimed email places all count.
 - Ten proposed days: "a crew can have at most 10 proposed days — take one back first".
 - While reports are open and others were on the trip, the day cannot change and the crew cannot be disbanded.
+- A block between the organizer and a climber they invited cancels the invite if it is still unanswered, whichever of them blocks (0702). The spot is free again, nobody is told, and unblocking does not bring it back. A confirmed member, a request to join, and an email invite nobody has claimed stay as they were.
 - Leaving removes your ride, float filing and votes. Items you added to the gear list move to the organizer.
 - The open list shows the newest 200 crews, leaving out private, dismissed, already climbed, past and banned or suspended organizers' crews. Guests see no member list or note.
 - A share link shows place, days, size and first names of members who show their name. It shows nothing if sharing is off, the crew is private or dismissed, or the date has passed.
