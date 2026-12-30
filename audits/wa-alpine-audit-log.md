@@ -45248,4 +45248,52 @@ Checked `wa_luahna_peak_east_slopes`, `wa_luna_glacier`, `wa_lundin_peak_east_ri
 
 0 confirmed errors fixed, 1 flagged for human review, 9 clean.
 
-Next batch continues id-ascending from `wa_magic_mountain_south_ridge`.
+## 2026-12-30 — Pass 10, Batch 688
+
+Checked `wa_magic_mountain_west_ridge`, `wa_mailbox_peak_new_trail`, `wa_mailbox_peak_old_trail`,
+`wa_main_peak_tepeh_towers`, `wa_martin_peak_west_ridge`, `wa_marvin_s_ear`,
+`wa_mcmillan_spire_west_southwest_ridge`, `wa_mcmillan_spire_west_west_ridge`,
+`wa_mesahchie_peak_west_ridge`, `wa_middle_peak_north_face`.
+
+- **wa_middle_peak_north_face** — confirmed error, fixed. The `fa` column credited "Doug Klewin
+  and Dan McNerthney, December 1978" for this route's north face, but that climb belongs to a
+  different peak that happens to share the name "Middle Peak": AAC Publications (report written
+  by Klewin himself) titles it "Middle Peak of Mount Index, North Face" — Mount Index being a
+  well-known roadside peak near Index, WA on US-2, nowhere near this row's own `overview`/`location`
+  (the Gunsight Range's Middle Peak, Glacier Peak Wilderness, between the Chickamin and Blue
+  glaciers, two-day approach). Classic same-name peak mixup. Cleared the `fa` field rather than
+  substitute an unverified first ascent — no source ties any FA to the actual Gunsight Range
+  Middle Peak's north face.
+- **wa_mailbox_peak_new_trail** — `gain_ft` (4000) and the 10.4 mi round trip already in the
+  `descent_text` both match WTA's own official trail page exactly (other sources range 9.4–11.2 mi
+  and ~4,000–4,900 ft, but WTA is the maintaining agency's own figure). `high_point_ft` (4841)
+  matches a Mountaineers listing; WTA itself gives a slightly lower 4822 — within normal survey
+  variance, left as-is.
+- **wa_martin_peak_west_ridge** — `fa` (Ida Zacher Darr, solo, July 1936) is corroborated by a 2025
+  Mazama Bulletin article describing Darr's solo first ascent of Martin Peak in 1936. `high_point_ft`
+  (8509) matches Wikipedia/ListsOfJohn's LiDAR figure exactly. The `access`/`road` closure fields
+  (Holden Village/FR 8301 closed since the Dec 2025 floods) are still current: Holden Village's own
+  July 2026 release says it's closed to guests through the end of 2026, and the USFS closure order
+  runs to Dec 31 2027 unless rescinded sooner — not stale.
+- **wa_mcmillan_spire_west_west_ridge** — `fa` (Fred & Helmy Beckey, Aug 29 1940) matches OpenBeta
+  and a Beckey-family trip report naming both climbers; exact day not independently confirmable
+  elsewhere. `high_point_ft` (8004, shared with the Southwest Ridge route) matches PeakVisor exactly
+  (Mountain Project rounds to 8000; ListsOfJohn's 8020 is the outlier).
+- **wa_marvin_s_ear** — `fa` (Morgan & Sheila Zentler, Sept 16 2017) matches the AAC Publications
+  report, written by Zentler himself, exactly. OpenBeta lists a conflicting Sept 2016 date, but the
+  climber's own first-person AAJ account is the stronger source and already agrees with the stored
+  row — left as-is.
+- **wa_mesahchie_peak_west_ridge** — `high_point_ft` (8795) matches Wikipedia/SummitPost exactly
+  (ListsOfJohn's LiDAR figure, 8809, is close but not used). This row is marked `auto_generated:
+  true`, unlike every other route in this batch — noted but not itself a factual error, nothing in
+  its content contradicted a source.
+- **wa_magic_mountain_west_ridge** — `high_point_ft` (7610) matches Magic Mountain's elevation as
+  already confirmed against Wikipedia/Mountain Project in batch 687; this route's own pitch
+  count/grade/length are guidebook-level detail not checkable against the sources on hand this run.
+- Flagged for human review, not fixed: **wa_main_peak_tepeh_towers** — Tepeh Towers' `high_point_ft`
+  (8113) matches TopoZone, but TopoQuest (8362) and ListsOfJohn (8405) disagree by hundreds of feet,
+  a real three-way split rather than rounding noise; no way to pick a winner from these sources.
+
+1 confirmed error fixed, 1 flagged for human review, 8 clean.
+
+Next batch continues id-ascending from `wa_middle_peak_north_face`.
