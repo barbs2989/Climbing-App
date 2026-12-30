@@ -749,6 +749,9 @@ app is on the System map; the agent team's rules).
 
 ## 7. Last significant change
 
+2026-12-30 (owner: "figure out a way to set them up automatically"): the data team runs itself. The agent team's manager
+keeps two of its sessions going and merges their records (`scripts/data-team/auto.mjs`); *Pause the team* stops new ones.
+
 2026-12-26 (0695, owner: "setup a team of agents that each has their own purpose ... for researching and filling
 out data in the app automatically", with a manager, a copied-text checker, agents that review live data, and "a
 dashboard of activities on the review desk"): the data team (`scripts/data-team/`, eight roles in

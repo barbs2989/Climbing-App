@@ -71,6 +71,6 @@ export const nextStage = (b) => STAGES.find((s) => !(b.stages && b.stages[s])) |
 
 export const targetOf = (b, id) => (b.targets || []).find((t) => t.id === id) || null;
 export const newBatchId = (line, now = new Date()) => {
-  const d = now.toISOString().slice(0, 10), have = fs.readdirSync(dir("batches")).filter((f) => f.startsWith(`dt-${d}-`)).length;
+  const d = now.toISOString().slice(0, 10), have = Math.max(0, ...fs.readdirSync(dir("batches")).filter((f) => f.startsWith(`dt-${d}-`)).map((f) => Number((f.match(/-(\d+)\.json$/) || [])[1]) || 0));
   return `dt-${d}-${line}-${String(have + 1).padStart(3, "0")}`;
 };
