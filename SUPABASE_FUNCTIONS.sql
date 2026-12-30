@@ -2673,13 +2673,13 @@ begin
   for r in
     select m.crew_id, m.user_id
       from crew_members m join crews c on c.id = m.crew_id
-     where m.status = 'invited'
+     where m.status in ('invited', 'pending')
        and ((c.created_by = new.blocker and m.user_id = new.blocked)
          or (c.created_by = new.blocked and m.user_id = new.blocker))
   loop
     begin
-      -- The status is asked again: an invite accepted a moment ago is a membership, and stays.
-      delete from crew_members where crew_id = r.crew_id and user_id = r.user_id and status = 'invited';
+      -- The status is asked again: one accepted a moment ago is a membership, and stays.
+      delete from crew_members where crew_id = r.crew_id and user_id = r.user_id and status in ('invited', 'pending');
     exception when others then
       raise warning 'cancel_crew_invites_on_block, crew %: %', r.crew_id, sqlerrm;
     end;
@@ -5673,6 +5673,11 @@ declare
 begin
   -- Someone else did the adding: the invitee must not have blocked the inviter (0094).
   if new.invited_by is not null and new.invited_by <> new.user_id then
+    -- The inviter's own block (0706): said plainly, and only ever to them.
+    if new.invited_by = auth.uid()
+       and exists (select 1 from blocked_users where blocker = new.invited_by and blocked = new.user_id) then
+      raise exception 'You’ve blocked this climber. Unblock them to invite them.';
+    end if;
     if exists (select 1 from blocked_users where blocker = new.user_id and blocked = new.invited_by) then
       -- Says nothing about a block, exactly as the message guard does not.
       raise exception 'this climber cannot be added to your crew';
