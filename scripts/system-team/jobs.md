@@ -11,5 +11,5 @@ functions, the database's schedules, and the review autopilot and the note runne
 - A background function that is not deployed or answers with an error, a schedule that is missing, a notification
   queue that is not draining: find out why (the function's code under supabase/functions/, the schedule in
   SUPABASE_FUNCTIONS.sql, one-row reads of the queue). Deploying a function and changing a schedule are changes to
-  the live backend: write the fix if code is needed, and it waits for the owner. Never deploy by hand.
+  the live backend: write the fix if code is needed, and it goes live once reviewed. Never deploy by hand.
 - The team's own manager (the "Agent team" part) is not yours to change: `owner`.
