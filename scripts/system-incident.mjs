@@ -12,6 +12,7 @@
 //   senior <id> "<why>"                  it is beyond this specialist, or it crosses areas: the owner is asked to hand it to the Senior engineer
 //   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only (up to 1,200 characters: the author corrects from these words)
 //   found <part id> "<title>" "<what is wrong, where, the case that shows it, what the fix would be>"     the reader's finding; a second reader checks it before the owner sees it
+//       … --seen <broken|looks-off|better>     the same, from the Tester, who saw it by using the live app
 //   confirm <id> yes|no <token> "<why>"  the second reader's answer about a finding; the token is in its brief only
 //   taken-back <id> "<the revert's pull request>"    a fix the owner asked to take back is reverted and live
 //   not-taken-back <id> "<why>"          it could not be reverted cleanly; the owner is told why
@@ -48,7 +49,9 @@ function kick() {
 if (cmd === "found") {
   const part = PARTS.find((p) => p.id === id);
   if (!part) die("found needs a part id of the System map (node scripts/build-system-map.mjs --part <id>): " + id);
-  const title = clean(rest[0], 150), detail = clean(rest[1], 1100);
+  const at = rest.indexOf("--seen"), seen = at < 0 ? null : rest[at + 1];   // the Tester's; without it, the reader's
+  if (at >= 0) { if (!["broken", "looks-off", "better"].includes(seen)) die("--seen needs one of: broken, looks-off, better"); rest.splice(at, 2); }
+  const title = clean(rest[0], 150), detail = clean(rest[1], seen ? 1400 : 1100);
   if (title.length < 12 || detail.length < 60) die("found needs a title and a detail: what is wrong, where (file and line), the case that shows it, and what the fix would be");
   const fingerprint = "found:" + part.id + ":" + createHash("sha1").update(title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()).digest("hex").slice(0, 16);
   const get = async (q) => { const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents" + q, { headers: H() }); if (!r.ok) die("the database refused (" + r.status + ")"); return r.json(); };
@@ -56,10 +59,12 @@ if (cmd === "found") {
   if ((await get("?select=id&fingerprint=eq." + encodeURIComponent(fingerprint) + "&or=(resolved_at.is.null,resolved_at.gte." + new Date(Date.now() - 30 * 864e5).toISOString() + ")")).length) { console.log("already filed, open or settled in the last 30 days: nothing written."); process.exit(0); }
   // THREE A READING, and a reading is of ONE part: the count is of this part's findings, so three filed on other
   // parts (by an earlier reading, or by hand) never leave a whole reading unable to file.
-  const today = await get("?select=id&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
+  // The Tester files on whatever part the fault is, so its limit is of a walk (four) and not of a part.
+  if (seen) { const mine = await get("?select=id&evidence->>seen=not.is.null&opened_at=gte." + new Date(Date.now() - 2 * 3600000).toISOString()); if (mine.length >= 4) die("four findings are already filed by this walk; that is the limit"); }
+  const today = seen ? [] : await get("?select=id&evidence->>seen=is.null&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + new Date(Date.now() - 20 * 3600000).toISOString());
   if (today.length >= 3) die("three findings are already filed for " + part.label + " in the last 20 hours; keep the rest for its next reading, most serious first");
-  const row = { fingerprint, part: part.id, agent: part.agent, title: ("Found by reading: " + title).slice(0, 160), detail, evidence: { found: true }, state: "noticed", owner_reason: null,
-    steps: [{ step: "noticed", at: new Date().toISOString(), note: "Found by reading the code." }] };
+  const row = { fingerprint, part: part.id, agent: part.agent, title: ((seen ? "Found by testing: " : "Found by reading: ") + title).slice(0, 160), detail, evidence: { found: true, ...(seen ? { seen } : {}) }, state: "noticed", owner_reason: null,
+    steps: [{ step: "noticed", at: new Date().toISOString(), note: seen ? "Found by using the live app." : "Found by reading the code." }] };
   const r = await fetch(SUPABASE_URL + "/rest/v1/system_incidents", { method: "POST", headers: H(), body: JSON.stringify(row) });
   if (!r.ok) die("the database refused (" + r.status + "): " + (await r.text()).slice(0, 300));
   console.log("filed: " + row.title + " (a second reader checks it before the owner sees it)");

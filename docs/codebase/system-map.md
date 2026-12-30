@@ -212,6 +212,31 @@ Approving a finding starts the part's specialist, and the fix goes through the R
 alone for 30 days is closed. The briefs are `scripts/system-team/hunter.md` and `scripts/system-team/confirm.md`.
 `node scripts/build-system-map.mjs --part <id>` prints what the map knows about one part.
 
+### The Tester
+
+Owner, 2026-12-30: an agent whose job is to "go through the website browser and actually click through things and test
+out every aspect of the app in small parts so that they can catch bugs or maybe things that look off UI or UX
+improvements". The readers read code; the Tester (`tester` in `scripts/system-team/config.json`) uses the live app.
+
+**Small parts.** `scripts/system-team/walks.json` holds the walks: each names the part it is on, whether it is done as a
+guest or signed in, where it starts and what to try. The self-test fails when a screen of the map has no walk, so a new screen
+gets one in the same pull request. Which is next: `nextWalk()`, the readers' rule on walks (what changed first, every
+third the longest undone). `node scripts/system-tester.mjs walks` lists them with the day each was last done.
+
+**Its browser** is `scripts/system-tester.mjs`: a separate Chrome with its own empty profile, never the owner's, driven
+one command at a time (`open`, `look`, `shot`, `tap`, `type`, `back`, `offline`, `measure`, `close`). After each tap it says
+what changed on the screen, or that nothing did, and what failed behind it. A person can use it the same way:
+`node scripts/system-tester.mjs open --guest`.
+
+**The live app is the one climbers use**, so every request passes `gate()` in `scripts/system-tester-gate.mjs`. It is
+closed by default: reads pass; a save passes only when nobody but the walk's throwaway accounts can see the row; the rest
+is answered 403 inside the browser and reported to the Tester as HELD, so that it does not call our refusal a fault. A new
+table or function is therefore held until somebody adds it. Live channels are not connected and ads are not loaded. The
+accounts come from `scripts/lib/ui-fixture.mjs`, hidden from partner search and Ranks before the first page opens.
+
+**What it files** is a finding like a reader's, with `--seen broken|looks-off|better`: checked by the second reader (whose
+brief gains `confirm-seen.md`), then the owner's to approve. `better` is one small refinement a walk at most, never a feature.
+
 ### What is decided in code, not by any agent
 
 - **Only the manager merges**, and only when the Reviewer agreed AND every check on the pull request is green.
