@@ -1,0 +1,166 @@
+{
+ "ut_lost_world_butte_30_minute_tape_job": {
+  "area": "ut_lost_world_butte",
+  "set": {
+   "rappels": "Three rappels with a single 70 m rope, stopping at the intermediate anchor as well to keep the rope from snagging.",
+   "descent_text": "Rappel the route in three stages on one 70 m rope. Include the intermediate anchor, which helps avoid rope snags."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123549669"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123549669": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lost_world_butte_30_minute_tape_job.txt"
+   },
+   "changed": "Count and rope stated outright for this route."
+  }
+ },
+ "ut_mammoth_wall_paleoboy": {
+  "area": "ut_mammoth_wall",
+  "set": {
+   "rappels": "None. Walk off by the trail heading east.",
+   "descent_text": "A clear trail leaves the top eastward and drops to the Dry Canyon trail, which you hike back up to the wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202417269"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202417269": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_mammoth_wall_paleoboy.txt"
+   },
+   "changed": "Plain trail walk-off."
+  }
+ },
+ "ut_nature_center_wall_aunt_lulu": {
+  "area": "ut_nature_center_wall",
+  "set": {
+   "descent_text": "Go down the gully behind the climb, to the north. It is the large gully that splits the wall just left of where the route starts."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123520860"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123520860": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_nature_center_wall_aunt_lulu.txt"
+   },
+   "changed": "Gully not graded, so no None line."
+  }
+ },
+ "ut_rizz_tower_who_s_got_rizz": {
+  "area": "ut_rizz_tower",
+  "set": {
+   "descent_text": "Rappel north from the summit on a single 70 m rope, back to the top of the class 3 slickrock scramble below the route."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200378388"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200378388": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_rizz_tower_who_s_got_rizz.txt"
+   },
+   "changed": "Rope, direction and end point stated; rappel count not stated, so no rappel line."
+  }
+ },
+ "ut_solstice_tower_everythings_better_with_shredder": {
+  "area": "ut_solstice_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106277305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106277305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_solstice_tower_everythings_better_with_shredder.txt"
+   },
+   "changed": "Text states one two-rope rappel from the fixed summit anchors."
+  }
+ },
+ "ut_southeast_face_2": {
+  "area": "ut_dragon_s_tail_the",
+  "set": {
+   "rappels": "Two rappels from two-bolt anchors with a 70 m rope: about 100 ft to the saddle, then 95 ft.",
+   "descent_text": "Rappel the route with a 70 m rope, first from the summit to the saddle and then down to the ground. A 60 m rope is not advised, as it barely reaches the saddle."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109721341"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109721341": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_southeast_face_2.txt"
+   },
+   "changed": "Rappel lengths and recommended rope stated."
+  }
+ },
+ "ut_strawberry_pinnacles_ice_the_soul_memorial_to_meg": {
+  "area": "ut_strawberry_pinnacles_ice",
+  "set": {
+   "descent_text": "From the top of the ridge, traverse off to climber's left and descend the steep ridge."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125600092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125600092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_strawberry_pinnacles_ice_the_soul_memorial_to_meg.txt"
+   },
+   "changed": "Walk-off side of two options; the other is a two-rope rappel off a dead tree, left out."
+  }
+ },
+ "ut_tabernacle_dome_socks_of_mysterious_origin": {
+  "area": "ut_tabernacle_dome",
+  "set": {
+   "descent_text": "From the big ledge with the ponderosa pine, hike off the formation by heading right, to the west."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122039032"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122039032": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tabernacle_dome_socks_of_mysterious_origin.txt"
+   },
+   "changed": "Walk-off with direction; rappel line already stored."
+  }
+ },
+ "skip_reasons": {
+  "ut_leo_s_tower_avoid_the_lloyd": "100 ft rappel, no rope length; already stored",
+  "ut_lower_fin_neil_s_nails": "rappel line stored; 115 ft pitch is whole half of 70 m",
+  "ut_man_can_be_domesticated": "two ropes only in gear list; top-out way down not described",
+  "ut_monument_rock_the_bone_collector": "rope length hedged",
+  "ut_mossback_buttress_kent_s_finger_crack": "rap the route, no rope length",
+  "ut_north_fork_3_taking_the_lords_name_in_vein": "70 m too short for 91 m in two pitches",
+  "ut_not_notch_canyon_the_pencil": "two ropes or a hedged single 70 m",
+  "ut_nova_s_route": "two ropes; rappel line already stored",
+  "ut_pond_scum_smoothie": "rappel off cord-slung block",
+  "ut_practice_slab_training_wheels_fell_off": "no rope length or walk-off direction",
+  "ut_procrastinator_wall_zeitgeist": "rappel, no rope length",
+  "ut_prospector_canyon_princess_pants": "rap the route; ropes only in gear list",
+  "ut_prospector_canyon_putterman_s_pinkie": "rap the route; ropes only in gear list",
+  "ut_prospector_canyon_the_north_pole": "rap the route, no rope length",
+  "ut_provo_other_areas_shower_tower": "rap the route, no rope length",
+  "ut_provo_other_areas_soft_n_juicy": "rap the route, no rope length",
+  "ut_reids_peak_ice_rainbow_frontier": "descent note stored; scramble from a snowfield, no None line",
+  "ut_romanee_conti": "points at another route",
+  "ut_route_to_nowhere": "rap the route, no rope length",
+  "ut_scruffy_band_not_my_fault": "one 70 m rappel cannot cover 70 m route",
+  "ut_scruffy_band_upper_dagger": "rappel off a questionable tree",
+  "ut_sheep_rock_area_a_good_shepherd_brings_desperate_men": "no rope length; walk-off undirected",
+  "ut_short_circuit_tower_johnny_5_is_alive": "rap the route; ropes only in gear list",
+  "ut_stratosphere_sundog": "no rappel count; 76 m length does not fit one 70 m rappel",
+  "ut_super_slab_black_goat": "no way down described",
+  "ut_talking_bull": "rappel with no rope length",
+  "ut_tattletail_tower_rat_trap": "40 m pitch uses whole half of 80 m rope",
+  "ut_the_passage": "no way down from the top",
+  "ut_the_peninsula_wall_pick_pockets": "other routes' rappels, no rope length",
+  "ut_the_peninsula_wall_pocket_tots": "other routes' rappels, no rope length",
+  "ut_the_ranger_i_know_that_truck": "rap the route, no rope length"
+ }
+}

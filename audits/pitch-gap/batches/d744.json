@@ -1,0 +1,166 @@
+{
+ "skip_reasons": {
+  "nv_funk_rock_wild_and_peaceful": "rappels stored; no rope length for a descent note",
+  "nv_gemstone_gully_tower_of_jewels": "left gear and rappelled; bail, no rope",
+  "nv_great_red_book_area_the_johnny_law": "110 ft pitch uses whole half of 70 m rope; count not stated",
+  "nv_iron_horse_yippee_ki_yay": "descent stored; text silent on rappels",
+  "nv_jackrabbit_buttress_the_arch_angel": "points at another route",
+  "nv_kraft_crags_dnr12": "points at another route descent trail",
+  "nv_kraft_crags_dnr7": "points at another route descent trail",
+  "nv_kraft_crags_three_s_company": "walk off as for another route",
+  "nv_ledger_crags_the_cornered": "no descent given",
+  "nv_ledger_crags_the_escape_route": "optional rappel tree only",
+  "nv_maraschino_crack": "rappel with no rope length or drop",
+  "nv_moderate_mecca_upper_truth_hurts": "walk-off with no direction or landmark",
+  "nv_pick_your_poison": "points at another route anchors",
+  "nv_pillar_talk": "no rappel count; stations to the ground unclear",
+  "nv_red_rock_elementary_school_playground_bully": "approach rappel only",
+  "nv_smiley_face": "no descent given",
+  "nv_the_overlook_redbud_roof": "ungraded downclimb with only a compass side",
+  "nv_upper_case_carpetbagger": "walk-off stops on the terraces",
+  "nv_upper_case_piton_route": "descent stops on the terraces",
+  "nv_varnishing_point": "two-rope descent; rappels stored",
+  "nv_willow_springs_south_well_and_good": "rappel off a bush with tat",
+  "ny_50_50": "points at other rappel lines, no rope length from top",
+  "ny_chapel_pond_canyon_duncan_t_asha_g": "rappel anchors with no rope length",
+  "ny_chapel_pond_chouinard_s_right": "no rope length; walk-off is another route's",
+  "ny_chapel_pond_shipton_s_extension": "rappels with no rope length",
+  "ny_chock_full_o_nuts": "long tree rappel, rope only just reaches",
+  "ny_d_w_a_dihedrals_with_attitude": "rappel off tat",
+  "ny_dark_side_lower_tier_escalator": "slings, no rope length, way down unclear",
+  "ny_e_the_mac_wall_pt_phone_home": "no rope length; upper pitch not covered",
+  "ny_echo_cliffs_at_panther_mountain_further_up_further_in_link_up": "no descent given"
+ },
+ "nv_echo_falls_2_echo_falls": {
+  "area": "nv_echo_falls_2",
+  "set": {
+   "rappels": "None. Walk off to the left, from the top of either pitch.",
+   "descent_text": "Walk off to the left; this works from the top of either pitch."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105889420"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105889420": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_echo_falls_2_echo_falls.txt"
+   },
+   "changed": "Plain walk-off stated."
+  }
+ },
+ "nv_falling_rein": {
+  "area": "nv_rad_cliff_the",
+  "set": {
+   "descent_text": "From the top, walk off to the east."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106285668"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106285668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_falling_rein.txt"
+   },
+   "changed": "Walk-off east; no None line because an anchor on a neighbouring route is also offered."
+  }
+ },
+ "nv_high_scalin": {
+  "area": "nv_blister_in_the_sun",
+  "set": {
+   "rappels": "None. A gully on the east side is the walk-off.",
+   "descent_text": "Walk off to the east, heading down a gully."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106212942"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106212942": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_high_scalin.txt"
+   },
+   "changed": "Plain walk-off down a gully."
+  }
+ },
+ "nv_man_s_best_friend_area_kibbles_n_bits": {
+  "area": "nv_man_s_best_friend_area",
+  "set": {
+   "rappels": "Two rappels down the route on a single 60 m rope.",
+   "descent_text": "Rappel the route from the top anchor, just below the cliff top, in two rappels on a single 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123175091"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123175091": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_man_s_best_friend_area_kibbles_n_bits.txt"
+   },
+   "changed": "Text states two rappels with one 60 m rope."
+  }
+ },
+ "nv_moderate_mecca_upper_mugshot": {
+  "area": "nv_moderate_mecca_upper",
+  "set": {
+   "descent_text": "From the big ledge on top, scramble up and over, then walk down toward Red Springs or circle back to the base area."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202927616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202927616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_moderate_mecca_upper_mugshot.txt"
+   },
+   "changed": "Walk-down stated; no None line because a rappel on a neighbouring route is also offered."
+  }
+ },
+ "nv_seraphim_wall_heaven_year_itch": {
+  "area": "nv_seraphim_wall",
+  "set": {
+   "rappels": "Two rappels on a single 70 m rope reach the ground.",
+   "descent_text": "From the bolted anchors on the small ledge left of the huge hueco, two rappels on a single 70 m rope reach the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122986269"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122986269": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_seraphim_wall_heaven_year_itch.txt"
+   },
+   "changed": "Text states two rappels with one 70 m rope; the long two-rope option is left out."
+  }
+ },
+ "nv_southwest_face_the_lone_ranger": {
+  "area": "nv_southwest_face",
+  "set": {
+   "descent_text": "The route is not set up for rappelling. From the top, carry on to the summit and walk down the hiking trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118771506"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118771506": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_southwest_face_the_lone_ranger.txt"
+   },
+   "changed": "Summit trail descent; the scramble to another route rappel is left out for lack of a rope length."
+  }
+ },
+ "ny_center_of_progress_cliff_quercus_rubra": {
+  "area": "ny_center_of_progress_cliff",
+  "set": {
+   "descent_text": "Walk off to climber's right. A 70 m rope will not reach from the top to the first anchor."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127346859"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127346859": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_center_of_progress_cliff_quercus_rubra.txt"
+   },
+   "changed": "Walk-off stated; no rappel line because a single rope does not reach."
+  }
+ }
+}

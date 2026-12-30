@@ -1,0 +1,211 @@
+{
+  "bc_polished_wall_via_escondida": {
+    "area": "bc_polished_wall",
+    "set": {
+      "descent_text": "Rappel back down the route; a 70 m rope is enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114379246"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114379246": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_polished_wall_via_escondida.txt"
+      },
+      "changed": "Rope length stated for rappelling; rappels already stored."
+    }
+  },
+  "bc_pub_wall_walk_it_off": {
+    "area": "bc_pub_wall",
+    "set": {
+      "descent_text": "You can walk off from the top by taking the trail down the back side."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114292981"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114292981": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_pub_wall_walk_it_off.txt"
+      },
+      "changed": "Walk-off trail stated; rappel option left out as no rope length."
+    }
+  },
+  "bc_quagmire_area_sodfancier_s_delight": {
+    "area": "bc_quagmire_area",
+    "set": {
+      "descent_text": "From the top, you can rappel down with a single 70 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/115154373"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115154373": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_quagmire_area_sodfancier_s_delight.txt"
+      },
+      "changed": "Rope stated; no rappel count so no rappels line."
+    }
+  },
+  "bc_shangri_low_dusk_wall_heat_wave": {
+    "area": "bc_shangri_low_dusk_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117041079"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117041079": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_low_dusk_wall_heat_wave.txt"
+      },
+      "changed": "Text says the descent rappel takes two ropes; no walk-off given."
+    }
+  },
+  "bc_soups_and_salad_baba_s_borscht": {
+    "area": "bc_soups_and_salad",
+    "set": {
+      "descent_text": "Keep scrambling from the last anchor to the top of Half Dome, and come down by its northwest ridge, also a scramble."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/114367630"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114367630": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_soups_and_salad_baba_s_borscht.txt"
+      },
+      "changed": "Stated way down when finished for the day; ridge is ungraded so no None line."
+    }
+  },
+  "bc_the_great_wall_orient_express": {
+    "area": "bc_the_great_wall",
+    "set": {
+      "descent_text": "From the top, scramble up, bearing slightly right toward the hikers' lookout, then walk off to the left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113364602"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113364602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_great_wall_orient_express.txt"
+      },
+      "changed": "Walk-off stated; rappel option left out as no rope length."
+    }
+  },
+  "bc_the_raven_s_castle_flight_of_the_fledgelings": {
+    "area": "bc_the_raven_s_castle",
+    "set": {
+      "descent_text": "From the top, walk off to the south, which is to the left."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106621064"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106621064": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_raven_s_castle_flight_of_the_fledgelings.txt"
+      },
+      "changed": "Walk-off stated; two-rope rappel option left out."
+    }
+  },
+  "bc_the_raven_s_castle_the_archer_s_arrow": {
+    "area": "bc_the_raven_s_castle",
+    "set": {
+      "descent_text": "A walk-off leads south, to the left, from the top."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106621073"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106621073": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_raven_s_castle_the_archer_s_arrow.txt"
+      },
+      "changed": "Walk-off stated; two-rope option left out."
+    }
+  },
+  "bc_top_shelf_crouching_liger": {
+    "area": "bc_top_shelf",
+    "set": {
+      "rappels": "Two rappels from the top with a 70 m rope.",
+      "descent_text": "Rappel from the top anchors in two stages on a 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114386033"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114386033": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_top_shelf_crouching_liger.txt"
+      },
+      "changed": "Count and rope stated; walk-off has no direction so left out."
+    }
+  },
+  "bc_top_shelf_maker_s_mark": {
+    "area": "bc_top_shelf",
+    "set": {
+      "rappels": "Two rappels from the top with a 60 m rope.",
+      "descent_text": "Either make two rappels with a 60 m rope, or walk up and off from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/114385966"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/114385966": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_top_shelf_maker_s_mark.txt"
+      },
+      "changed": "Count, rope and walk-off direction stated."
+    }
+  },
+  "bc_upper_perching_wall_ranger_patrol": {
+    "area": "bc_upper_perching_wall",
+    "set": {
+      "descent_text": "Two rappels of 30 m each from bolted anchors bring you down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117080649"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117080649": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_upper_perching_wall_ranger_patrol.txt"
+      },
+      "changed": "Drop stated; no rope length so no rappels line."
+    }
+  },
+  "skip_reasons": {
+    "bc_main_wall_5_southern_comfort": "no descent stated; no rope length",
+    "bc_main_wall_where_eagles_dare": "rap the route with no rope length",
+    "bc_mindless_devotion_spazberry_jam": "35 m pitch uses whole half of 70 m rope",
+    "bc_mount_poland_area_polish_peacock": "no rope length; rappels stored",
+    "bc_mt_maclean_andy_s_marmots": "single fixed nuts; walk-off has no direction",
+    "bc_nesakwatch_spires_chew_the_nuun": "party bailed; no way down from top",
+    "bc_north_apron_the_terror": "no descent stated",
+    "bc_parking_lot_wall_zed_ridge": "no top anchor; single malleon",
+    "bc_polished_wall_lazy_river": "no descent described",
+    "bc_pub_wall_pub_crawl": "no rope length; rappels stored",
+    "bc_pulpit_rock_last_days_of_the_honeymoon": "way off from the top not stated",
+    "bc_raptor_wall_cross_town_traffic": "no rope length; rappels stored",
+    "bc_raspberry_wall_thunder_hawk": "two ropes or another route's rappels",
+    "bc_right_center_going_home": "rope only just reaches",
+    "bc_ryan_river_conservancy_hot_dogs_beer": "no rope length; rappels stored",
+    "bc_shangri_low_dusk_wall_loose_tooth": "no descent stated",
+    "bc_slhanay_slhanay": "two-rope rap is from pitch 1 only",
+    "bc_snooka_ice_climbs_snooka_b_line": "walk off has no direction; rappels stored",
+    "bc_southern_dihedrals_fat_boy_and_the_buttless_wonder": "two ropes only in gear advice",
+    "bc_sport_temple_phantom_menace": "no rope length for two rappels; rappels stored",
+    "bc_the_coquitlam_cliffs_one_for_the_homies": "descends to another wall; unclear",
+    "bc_the_dihedrals_the_never_ending_traverse": "no rappel count; long traversing pitches",
+    "bc_the_grooves_for_foot_soldiers": "only mentions a rap station",
+    "bc_the_grooves_rained_out_of_action": "no rope length; rappels stored",
+    "bc_the_north_walls_chilkoot_pass": "points to another route's descent",
+    "bc_the_prow_west_swift": "no rope length; rappels stored",
+    "bc_the_raven_s_castle_slesse_s_500": "walk-off direction conflicts with neighbouring routes",
+    "bc_the_sheriff_s_badge_quickdraw": "no rope length; 45 m first pitch",
+    "bc_upper_south_apron_granville_street": "no descent from the top"
+  }
+}

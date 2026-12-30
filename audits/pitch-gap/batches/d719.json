@@ -1,0 +1,148 @@
+{
+ "wa_canary": {
+  "area": "wa_upper_castle",
+  "set": {
+   "rappels": "None. Walk down the trail behind the summit, which leads to Logger's Ledge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105790788"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105790788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_canary.txt"
+   },
+   "changed": "Plain trail descent stated."
+  }
+ },
+ "wa_headlight_s_dribble_blue_marmot": {
+  "area": "wa_headlight_s_dribble",
+  "set": {
+   "rappels": "None. Walk off to climber's right around to the base of the third pitch, then go down easy slabs to skier's left to reach the bottom."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123051752"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123051752": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_headlight_s_dribble_blue_marmot.txt"
+   },
+   "changed": "Walk-off with directions stated."
+  }
+ },
+ "wa_saints": {
+  "area": "wa_upper_castle",
+  "set": {
+   "rappels": "None. Walk off from the summit."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108401793"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108401793": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_saints.txt"
+   },
+   "changed": "Walk-off stated; the rappel mentioned is only from the first pitch anchor."
+  }
+ },
+ "wa_the_bad_and_the_ugly_finished_business": {
+  "area": "wa_the_bad_and_the_ugly",
+  "set": {
+   "rappels": "With one 70 m rope, three rappels: to the pitch two anchor, to a bolted anchor by a tree, then to the ground in the gully that has a fixed rope. Walk back up from there to your packs."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124969670"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124969670": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_bad_and_the_ugly_finished_business.txt"
+   },
+   "changed": "Single 70 m stations listed; the two-rope option left out."
+  }
+ },
+ "wa_the_fin_2_northwest_ridge": {
+  "area": "wa_the_fin_2",
+  "set": {
+   "rappels": "None. An easy class 2-3 scramble leaves the summit from its north side and heads down to the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201469388"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201469388": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_fin_2_northwest_ridge.txt"
+   },
+   "changed": "Graded scramble descent stated."
+  }
+ },
+ "wa_via_ferrata_wall_romancing_the_stone": {
+  "area": "wa_via_ferrata_wall",
+  "set": {
+   "rappels": "Three rappels down the route with a single 70 m rope. A walk-off also works: a faint trail leads left and winds down to the base at Nomad Buttress."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124186272"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124186272": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_via_ferrata_wall_romancing_the_stone.txt"
+   },
+   "changed": "Count and rope length stated, walk-off alternative kept."
+  }
+ },
+ "wa_west_face_7_beth_priestley_memorial_route": {
+  "area": "wa_west_face_7",
+  "set": {
+   "rappels": "None. Walk off from the top by the trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120906349"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120906349": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_west_face_7_beth_priestley_memorial_route.txt"
+   },
+   "changed": "Trail walk-off stated; rappelling is only a discouraged two-rope option."
+  }
+ },
+ "skip_reasons": {
+  "wa_a_oz_wilman_s_walkabout": "no rappel count",
+  "wa_b_central_area_why_here_tiger_lily": "60 m ends short; no rappel count",
+  "wa_black_slabs_shades_of_gray": "rappels reach the rope ends",
+  "wa_blues_cliff_the_black_dog_bo": "no rope length",
+  "wa_c_the_apron_area_cloudbeams": "rappel or gully walk-off; no rope length",
+  "wa_diamond_the_2_splitter_in_the_sky": "rope length hedged",
+  "wa_fee_demo_wall_crack": "no rappel count",
+  "wa_full_or_nearly_wall_routes_noble_pursuits": "no rope length",
+  "wa_genesis": "no rappel count",
+  "wa_golden_hour_wall_solar_storm": "rope length only in gear list",
+  "wa_magic_dome_spellbinder": "no rope length",
+  "wa_main_peak_4_img_indirect": "way down not clear; ungraded downclimb",
+  "wa_mixup_peak_pbs_late_night_special": "single-rope summit rappels, then two-rope stations",
+  "wa_monte_cristo_peak_standard_route_variation_1": "downclimb and no rappel count",
+  "wa_nightmare_needles_fantasia_tower_north_face": "no rope length",
+  "wa_prime_rib_3": "no count or rope length",
+  "wa_rat_creek_spires_puff_the_magic_dragon": "way down from the mesa not described",
+  "wa_shadow_wall_bitter_oasis_full": "80 m lower is only an option",
+  "wa_sore_thumb_ovary_the_hill": "no rope length",
+  "wa_south_cluster_worlds_shortest_multi_pitch": "ungraded downclimb",
+  "wa_ssp_lower_tier_reality_is_better_than_religion": "no rope length",
+  "wa_the_bad_and_the_ugly_business_before_pleasure": "points at another route",
+  "wa_the_corona_crest_from_a_distance": "no rope length",
+  "wa_the_goods_dance_of_the_cedar": "rappel lengths but no rope length",
+  "wa_the_goods_deep_dance_lorax_dance": "no rappel count",
+  "wa_via_ferrata_wall_legends_of_the_send": "no rope length",
+  "wa_via_ferrata_wall_peshmerga": "walk-off or rappel, neither detailed",
+  "wa_watmough_bay_lopez_island_heckler_s_corner": "ungraded scramble",
+  "wa_winter_ice_climbs_in_tumwater_comic_book_hero": "no rope length",
+  "wv_muscle_beach": "needs two ropes; rappels already stored",
+  "wy_4_far_right_warmup_area_cups_first": "no rope length",
+  "wy_9_cabin_creek_chasing_the_sun": "single-rope for part only; descent note stored"
+ }
+}
