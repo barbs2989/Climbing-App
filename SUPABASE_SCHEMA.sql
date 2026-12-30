@@ -2172,8 +2172,11 @@ CREATE TABLE public.route_flags (
   resolved_at timestamp with time zone,
   resolved_by uuid,
   resolution_note text,
+  section text,
+  fields text[],
   CONSTRAINT route_flags_pkey PRIMARY KEY (id),
   CONSTRAINT route_flags_note_check CHECK (((char_length(note) >= 1) AND (char_length(note) <= 1000))),
+  CONSTRAINT route_flags_section_check CHECK (((section IS NULL) OR ((char_length(section) >= 1) AND (char_length(section) <= 80)))),
   CONSTRAINT route_flags_status_check CHECK ((status = ANY (ARRAY['open'::text, 'fixed'::text, 'dismissed'::text]))),
   CONSTRAINT route_flags_field_fkey FOREIGN KEY (field) REFERENCES contribution_fields(form_key),
   CONSTRAINT route_flags_reporter_fkey FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -2650,7 +2653,7 @@ CREATE TABLE public.user_notices (
   read_at timestamp with time zone,
   CONSTRAINT user_notices_pkey PRIMARY KEY (id),
   CONSTRAINT user_notices_body_check CHECK (((body IS NULL) OR (char_length(body) <= 2000))),
-  CONSTRAINT user_notices_kind_check CHECK ((kind = ANY (ARRAY['contribution_approved'::text, 'contribution_rejected'::text, 'contribution_warning'::text, 'contribution_restricted'::text, 'contribution_banned'::text, 'contribution_reinstated'::text, 'flag_resolved'::text, 'contribution_withdrawn'::text, 'safety_report'::text, 'group_approved'::text, 'group_event_cancelled'::text, 'crew_joined'::text, 'crew_request_declined'::text, 'crew_invite_declined'::text, 'crew_reminder'::text, 'crew_member_left'::text, 'crew_removed'::text, 'crew_disbanded'::text]))),
+  CONSTRAINT user_notices_kind_check CHECK ((kind = ANY (ARRAY['contribution_approved'::text, 'contribution_rejected'::text, 'contribution_warning'::text, 'contribution_restricted'::text, 'contribution_banned'::text, 'contribution_reinstated'::text, 'flag_resolved'::text, 'contribution_withdrawn'::text, 'safety_report'::text, 'group_approved'::text, 'group_event_cancelled'::text, 'crew_joined'::text, 'crew_request_declined'::text, 'crew_invite_declined'::text, 'crew_reminder'::text, 'crew_member_left'::text, 'crew_removed'::text, 'crew_disbanded'::text, 'crew_full'::text, 'crew_filled'::text]))),
   CONSTRAINT user_notices_title_check CHECK (((char_length(title) >= 1) AND (char_length(title) <= 200))),
   CONSTRAINT user_notices_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 );

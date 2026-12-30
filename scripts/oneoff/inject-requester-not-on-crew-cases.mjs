@@ -75,8 +75,8 @@ const CASES = [
     repl: 'function crewAllConfirmed(c){var inC=((c&&c.members)||[]);' },
 
   { name: "invite-prompt-size", file: "prompt", expect: "the invite prompt's size",
-    find: '+crewSize(crew)+"/"+most+',
-    repl: '+(crew.members.length+1)+"/"+most+' },
+    find: '+crewSize(crew)+"/"+(crew.cap||most)+',
+    repl: '+(crew.members.length+1)+"/"+(crew.cap||most)+' },
 
   { name: "quick-list-denominator", file: "crews", expect: "the crew-tab quick list denominator",
     find: 'const otherMem=crewInCrew(cr).filter((m: CrewListViewMember)=>m.climberId!==0);',
@@ -89,8 +89,8 @@ const CASES = [
 
   // The size must normalise YOU, or the two stored shapes disagree again.
   { name: "size-double-counts-you", file: "core", expect: "the two conventions still disagree",
-    find: 'function crewSize(c){return 1+crewInCrew(c).filter(function(m){return m.climberId!==0&&m.status!=="declined";}).length;}',
-    repl: 'function crewSize(c){return 1+crewInCrew(c).filter(function(m){return m.status!=="declined";}).length;}' },
+    find: 'function crewSize(c){return 1+crewInCrew(c).filter(function(m){return m.climberId!==0&&m.status==="confirmed";}).length;}',
+    repl: 'function crewSize(c){return 1+crewInCrew(c).filter(function(m){return m.status==="confirmed";}).length;}' },
 
   // SILENT: documentation naming the forbidden shape is not the forbidden shape.
   { name: "SILENT-comment-quotes-the-old-expression", file: "core", silent: true,

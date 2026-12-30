@@ -41,7 +41,7 @@ A climber's record: `user_id`, `status` (`ok`, `warned`, `restricted`, `banned`)
 
 ### `route_flags`
 
-"Something here looks wrong": `id`, `route_id`, `field` (optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
+"Something here looks wrong": `id`, `route_id`, `field` (optional), `section` and `fields` (the part of the page a flag covers and the details in it, optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
 
 ### `route_field_confidence`
 
@@ -55,13 +55,13 @@ The research record: `route_id`, `field`, `value`, `method` (`agree-2`, `officia
 
 What the AI concluded about one edit or flag: `item_kind` (`contribution` or `flag`), `item_id`, what it was about, `item_hash` (to notice a later change), `current_value`, `suggested_value`, `ai_value`, `verdict` (`agree`, `disagree`, `partly`, `unsure`), `confidence` (`2-source`, `1-source`, `none`), `sources`, `reasoning` (1 to 1,200), `model`, `checked_at`, and `auto_action` (`approve`, `approve_ai_value`, `turn_down`, `fix_flag`, `dismiss_flag`, `approve_proposal`, `reject_proposal`, `needs_owner`), `auto_note` (600), `auto_at`, `auto_hash`.
 
-### `data_team_activity`
-
-What the data team of agents did ([data-team.md](../codebase/data-team.md)): one row for each finished step of a batch, each source count and each lesson, with its counts and what it left for the owner. The desk's *Data team* section reads it.
-
 ### `review_worklist`
 
 Findings from data audits for the owner: `audit`, `item_key`, `route_id`, `area_id`, `title` (300), `detail` (4,000), `found_at`, `last_seen`, `status` (`open`, `done`, `ignored`), `resolved_by`, `resolved_at`, `note` (1,000).
+
+### `data_team_activity`
+
+What the data team's agents did, one row per finished step (0695): `at`, `kind` (`stage`, `scoreboard`, `lesson`), `batch`, `line`, `stage`, `status` (`ok`, `preview`, `parked`, `failed`), `state`, `discipline`, `counts`, `detail` and a short `note`. A log: nothing acts on it.
 
 ### `review_bot_accounts`
 

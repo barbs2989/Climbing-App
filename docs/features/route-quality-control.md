@@ -208,6 +208,15 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Flags.** A climber can file "this looks wrong" on a section without the right value
   (`route_flags`, one open flag per reporter per target, ≤5 a day). An open flag drops a
   medium field to low until the owner marks it fixed or dismissed; it never lowers a high field.
+  **A flag is for the whole section it sits on** (0704, owner note 2026-12-30: the flag in TECHNICAL STATS filed
+  *Flag Grade*). One flag on each facts card's heading (TECHNICAL STATS, ROUTE FACTS, PROBLEM FACTS, THE OUTING,
+  THE CLIMB) and each crag facts section (WHERE IT STARTS, GEAR & SAFETY, ROCK & DRYING) covers everything the card
+  prints, and the sheet lists it: *This flag covers the whole section: Composite grade, Total ascent, Rock…*. The
+  grade keeps its level chip and has no flag of its own. A heading over several details (RAPPELS, RACK, ACCESS &
+  REGULATIONS, KNOWN HAZARDS…; `SECTION_FIELDS` in `lib/confidence.jsx`) covers them all too. The row stores
+  `section` (the heading) and `fields` (the details); each covered field that is medium reads low while it is open.
+  The Review desk and the nightly checker show the section's name and every value in it. A section flag is never
+  fixed by the AI alone, because no one value fixes a section: it waits for the owner.
   **Flag is available on EVERY level and on every mapped section** (owner note 2026-12-17: "only a locked
   one can be flagged — is that true?" It was not; the help text implied it). A section with no level yet
   still gets a bare Flag, and the chip tooltips and legend say so.
@@ -433,8 +442,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **The level on the page** (`lib/confidence.jsx`): App provides `ConfidenceCtx` ({levels, routeId,
   onFlag}) around `RouteDetail`; the shared heading components `SL` (core) and `CardHead` (`src/components/CardHead.tsx`) map their
   text to a form key through `headKey` / `HEAD_KEYS` and render `ConfChip` (High / Med. /
-  Low, with a ⚑ Flag button — headings, plus the grade's own chip beside *Composite Grade* in
-  `TechStats`). No legend line explains the levels (owner removed it 2026-11-11). The
+  Low, with a ⚑ Flag button — headings, plus the grade's own chip, level only, beside *Composite Grade* in
+  `TechStats`, whose cards carry `SectionFlag` on the heading). No legend line explains the levels (owner removed it 2026-11-11). The
   page carries the chips alone. Every pencil on the page goes through `openFix` in `RouteDetail.jsx`: a HIGH
   field's pencil opens the flag sheet instead of the editor. **A pencil that covers several fields is
   not one field's pencil** (owner, 2026-11-11): the ROUTE FACTS / TECHNICAL STATS card pencil
@@ -463,7 +472,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   A third pass (2026-12-17, `audits/alpine-vs-trad/README.md`) researched 1,269 areas in BOTH directions (the alpine side had never been judged) and re-filed 703 routes, 379 of them alpine to trad; rows the research could not settle keep their label.
   Discipline is locked against climber edits (0406), so a re-filing is an owner migration.
 - **The flag sheet** (`lib/FlagRouteInfo.jsx`, `FlagRouteSheet`, mounted by App beside the appeal
-  sheet): a note of 5–1000 characters on one field or the whole route → `fileRouteFlag`; refusals show
+  sheet): a note of 5–1000 characters on one section, one field or the whole route → `fileRouteFlag`; refusals show
   the database's sentence.
 
 - **Pitches and rappels** (`SuggestFix`): each ROUTE BREAKDOWN row has its own "✎ Edit this pitch",
@@ -713,7 +722,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 - **`route_field_confidence`**: overrides only (`route_id`, `field`, `level`, `reason`, `set_by`).
 - **`contribution_standing`**: `status` ok | warned | restricted | banned, `strikes`, `until`,
   `reason`. Read own or admin.
-- **`route_flags`**: `route_id`, `field` (null = whole route), `note`, `reporter`, `status` open |
+- **`route_flags`**: `route_id`, `field` (null = whole route, or a section with no one field), `section` and `fields` (0704), `note`, `reporter`, `status` open |
   fixed | dismissed, resolution. Read own or admin.
 - **`user_notices`**: `kind`, `title`, `body`, `link`, `read_at`. Read / mark-read / delete own;
   inserted only by definer functions.
