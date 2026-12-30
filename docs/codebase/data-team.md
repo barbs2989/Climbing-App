@@ -241,6 +241,8 @@ Committed under `data/research/data-team/`, so every session on every machine st
 `next` reads the newest coverage audit (`audits/coverage/`, refreshed by `npm run audit:coverage`): 1,297 regions
 and crags ranked by how much is missing on the climbs people use most. A state's claim on the next batch is what
 it still lacks divided by the turns it has had, so large states get more batches and no province is left out.
+Inside a state the areas take turns too: an area's rank is what it lacks divided by the visits it has had, and an
+area whose fill published fewer than 10 fields rests for 90 days.
 Every fourth batch goes to the mountain disciplines. Within an area the most-used climbs go first, and the area
 itself is a target beside them.
 

@@ -1,6 +1,10 @@
 {
  "fill": {
-  "done": {},
+  "done": {
+   "ca_inner_gorge": {
+    "at": "2026-12-30T18:02:36.393Z"
+   }
+  },
   "turns": {
    "colorado": 4,
    "california": 3,
@@ -11,12 +15,30 @@
    "montana": 1,
    "wyoming": 1,
    "kentucky": 1,
-   "bc": 1
+   "bc": 1,
+   "oregon": 1
   },
-  "n": 17,
+  "n": 18,
   "last": {
-   "area": "bc_the_smoke_bluffs",
-   "batch": "dt-2026-12-30-fill-006"
+   "area": "or_smith_rock",
+   "batch": "dt-2026-12-30-fill-007"
+  },
+  "visits": {
+   "co_clear_creek_canyon": 3,
+   "ca_inner_gorge": 3,
+   "ut_indian_creek": 2,
+   "ak_valdez_2": 2,
+   "az_waterfall_the_2": 1,
+   "ny_d_keene_valley_and_chapel_pond": 1,
+   "mt_hyalite_canyon": 1,
+   "wy_rock_springs_buttress": 1,
+   "co_uncompahgre_gorge_aka_ouray_ice_park": 1,
+   "ca_14_whitney_surrounding_peaks": 1,
+   "tn_stone_fort_bouldering": 1,
+   "ut_zion_national_park": 1,
+   "ky_northern_gorge": 1,
+   "bc_the_smoke_bluffs": 1,
+   "or_smith_rock": 1
   }
  },
  "verify": {
@@ -31,6 +53,12 @@
   "last": {
    "area": "co_clear_creek_canyon",
    "batch": "dt-2026-12-30-verify-004"
+  },
+  "visits": {
+   "co_clear_creek_canyon": 2,
+   "ca_inner_gorge": 1,
+   "ut_indian_creek": 1,
+   "ak_valdez_2": 1
   }
  },
  "proofread": {
@@ -43,6 +71,10 @@
   "last": {
    "area": "ca_inner_gorge",
    "batch": "dt-2026-12-30-proofread-005"
+  },
+  "visits": {
+   "co_clear_creek_canyon": 1,
+   "ca_inner_gorge": 1
   }
  }
 }

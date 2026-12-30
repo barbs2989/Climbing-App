@@ -317,6 +317,8 @@ ok(plan.pickArea(pri, {}).id === "ut_a", "the queue starts with the area that la
 ok(plan.pickArea(pri, { turns: { utah: 60 }, n: 60 }).state !== "utah", "a state that has had many turns yields to the others");
 ok(plan.pickArea(pri, { n: 3 }).id === "wa_p" && plan.pickArea(pri, { n: 3 }).focus === "mountain", "every fourth batch goes to the mountain disciplines");
 ok(plan.pickArea(pri, { done: { ut_a: { at: new Date().toISOString() } } }).id === "ut_b", "an area with nothing open is left alone");
+ok(plan.pickArea(pri, { visits: { ut_a: 1 } }).id === "ut_b" && plan.pickArea(pri, { visits: { ut_a: 1, ut_b: 1 } }).id === "ut_a", "a visited area lets the state's next one go first, then comes round again");
+ok(plan.cameUpDry({ line: "fill", published: { applied: true, fields: [] } }) && !plan.cameUpDry({ line: "fill", published: { applied: true, fields: Array(40).fill("a/b") } }) && !plan.cameUpDry({ line: "verify", published: { applied: true, fields: [] } }), "a fill that publishes almost nothing rests its area; a re-check does not");
 // A pitch list with no numbers is numbered by its order; a half-numbered one is refused, and so is a row with no notes.
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ notes: "The ramp." }, { notes: "The pillar." }])).length === 0 && numberPitches([{ notes: "a" }, { notes: "b" }])[1].pitch === 2, "an unnumbered pitch list is numbered by its order");
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ pitch: 1, notes: "a" }, { notes: "b" }])).length === 1 && shapeErrors(F("pitch_detail"), [{ pitch: 1 }]).length === 1, "a half-numbered pitch list, or a row with no notes, is refused");
