@@ -1,0 +1,167 @@
+{
+ "ca_west_face_left_light_of_e_rendil": {
+  "area": "ca_west_face_left",
+  "set": {
+   "rappels": "Three rappels down the line with a single 70 m rope, from the anchor under the arete of The Lighter Side, to the ground.",
+   "descent_text": "From the anchor at the end of the second pitch, under the arete of The Lighter Side, make three rappels on a single 70 m rope back to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203125699"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203125699": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_face_left_light_of_e_rendil.txt"
+   },
+   "changed": "Count, rope and start stated."
+  }
+ },
+ "ca_west_farthing_wall_nasty_hobbits": {
+  "area": "ca_west_farthing_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126870788"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126870788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_farthing_wall_nasty_hobbits.txt"
+   },
+   "changed": "Two-rope rappels from this finish; walk-off belongs to a higher third pitch."
+  }
+ },
+ "ca_what": {
+  "area": "ca_east_wall_inner_exorcist_area",
+  "set": {
+   "descent_text": "From the top, head east across exposed fourth class terrain to a boulder-hopping move, also exposed fourth class, that gains the walk-off."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106084748"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106084748": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_what.txt"
+   },
+   "changed": "East walk-off; horn and stretch rappels left out; no None line because exposed."
+  }
+ },
+ "co_armaj_das": {
+  "area": "co_pine_cone_dome",
+  "set": {
+   "rappels": "None. The walk-off goes rightward, to the east.",
+   "descent_text": "From the top, head right, which is east, and walk down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105759723"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759723": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_armaj_das.txt"
+   },
+   "changed": "Walk-off with direction."
+  }
+ },
+ "co_banzai_escape": {
+  "area": "co_west_face_4",
+  "set": {
+   "rappels": "None. Walk down by heading east, then north.",
+   "descent_text": "From the top, walk off east and then north, coming down beside the Gray Wave Wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119472045"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119472045": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_banzai_escape.txt"
+   },
+   "changed": "Walk-off with direction."
+  }
+ },
+ "co_billy_goat_arete": {
+  "area": "co_hillbilly_rock",
+  "set": {
+   "descent_text": "A 60 ft rappel off the north side of the summit gets you down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105756415"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756415": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_billy_goat_arete.txt"
+   },
+   "changed": "Stated short rappel; pointer to North Face downclimb left out; no rope length so no rappels line."
+  }
+ },
+ "co_blastoff": {
+  "area": "co_falcon_buttress",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118853082"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118853082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_blastoff.txt"
+   },
+   "changed": "Summit rappel takes two 60 m ropes."
+  }
+ },
+ "co_box_the_box_cutter": {
+  "area": "co_box_the",
+  "set": {
+   "rappels": "None. Downclimb fourth class on the southeast ridge, then leave to the north along a large ledge.",
+   "descent_text": "From the top, downclimb some fourth class on the southeast ridge, then exit northward on the big ledge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122726855"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122726855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_box_the_box_cutter.txt"
+   },
+   "changed": "Graded scramble off."
+  }
+ },
+ "skip_reasons": {
+  "ca_tuttle_south_basecamp_wall_basecamp_hearsay": "down-scramble has no grade; descent note stored",
+  "ca_under_the_rainbow": "two ropes; rappels stored",
+  "ca_upper_poison_dome_south_face_bell_adonna": "stated rappels do not reach the ground",
+  "ca_wanderin_into_lichtenstein": "rap station with no rope or drop",
+  "ca_west_face_of_the_lamb_carpet_crawler": "no descent stated",
+  "ca_west_face_right_slider_banger": "rappels another route; stops at start ledge",
+  "ca_west_farthing_wall_amon_amarth": "two-rope rappel or bare walk off",
+  "ca_west_farthing_wall_crusader": "two-rope rappel or bare walk off",
+  "ca_west_farthing_wall_dude_where_s_my_car": "two-rope rappel or bare walk off",
+  "co_a_twitch_upon_the_thread_submitted_as_unknown": "rope claim hedged; rappels stored",
+  "co_acoplopse": "rap anchor is below the second pitch",
+  "co_adventure_wall_norman_s_notch": "no clear anchor or count; stops part-way",
+  "co_alpine_blue_ribbon": "points to another route",
+  "co_ames_wall_2_ames_ice_chode": "no rappel lengths",
+  "co_ancient_relics": "descent from a different finish",
+  "co_aphrodite": "no rope length or drop",
+  "co_apple_cider": "no rope length or drop",
+  "co_arching_way": "two ropes is only one option",
+  "co_baby_helen_s_north_face_drifting_off": "rope claim hedged; no rope length for two stages",
+  "co_batman_s_delight": "stops part-way; rappels stored",
+  "co_battletoads_wall_super_smash_bros": "no rope length; 33 m pitch",
+  "co_bear_corners": "long rappel or unmeasured shorter option",
+  "co_big_buttress_walking_pneumonia": "no descent stated",
+  "co_birds_of_prey_approach": "rap the line with no rope length; rappels stored",
+  "co_black_canyon_national_park_ice_crystal_flume": "rope barely reaches",
+  "co_black_canyon_national_park_ice_gandalf_s_beard": "rappels are the approach",
+  "co_black_canyon_national_park_ice_shadowfax": "rappels are the approach",
+  "co_black_knight": "no descent stated",
+  "co_bobble_head_tower": "unclear whether 60 m is rope or drop",
+  "co_book_of_thor": "points to another route",
+  "co_a_few_moments_of_pleasure": "way down only hedged; writer went another way"
+ }
+}

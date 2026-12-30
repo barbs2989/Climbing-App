@@ -1,0 +1,118 @@
+{
+ "ak_johnny_cash_ice_falls_doubles_over_the_guardrail": {
+  "area": "ak_johnny_cash_ice_falls",
+  "set": {
+   "descent_text": "From the trees at the top, walk off down a steep slope to skier's left of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118746728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118746728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_johnny_cash_ice_falls_doubles_over_the_guardrail.txt"
+   },
+   "changed": "Walk-off from the text. No rappels line: an ice climb, the slope may hold snow."
+  }
+ },
+ "ak_north_face": {
+  "area": "ak_plunger_the",
+  "set": {
+   "descent_text": "Climb down the south side of the summit, about 10 ft at easy 5th class, to reach the rappel anchor, then rappel from the slung anchors with a single 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108152369"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108152369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_north_face.txt"
+   },
+   "changed": "Downclimb and one-rope rappel as stated. No rappels line: number of rappels not given."
+  }
+ },
+ "ak_solomon_gulch_2_necromancer": {
+  "area": "ak_solomon_gulch_2",
+  "set": {
+   "descent_text": "Above the second pitch, head down on foot to Dayville Road."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108618588"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108618588": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_solomon_gulch_2_necromancer.txt"
+   },
+   "changed": "Walk-off with its landmark. Rappel option left out: no rope length. No None line since a rappel is also offered."
+  }
+ },
+ "ak_underachiever": {
+  "area": "ak_left_side_walls",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109330260"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109330260": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_underachiever.txt"
+   },
+   "changed": "Text calls for a double rope rappel and gives no other way down."
+  }
+ },
+ "ak_upper_goat_ridge_cliffs_shark_dike": {
+  "area": "ak_upper_goat_ridge_cliffs",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127023842"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127023842": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_upper_goat_ridge_cliffs_shark_dike.txt"
+   },
+   "changed": "Text states two 65 m rappels on two ropes. Descent note left out for the one-rope rule."
+  }
+ },
+ "skip_reasons": {
+  "ak_jaw_cheval": "pointer to another route's rappel",
+  "ak_jaw_dropper": "way down from the top stops part-way",
+  "ak_keystone_canyon_2_chickenshit": "rappel route named only",
+  "ak_keystone_canyon_2_zero_gully": "no clear way down",
+  "ak_last_call": "walk-off points elsewhere, rappel rope unclear",
+  "ak_layback_to_the_future": "walk off with no direction, no rope length",
+  "ak_lucky_number_fifty_sleven": "rappels, no rope or drop",
+  "ak_mccarthy_bus_lane": "rappels, no rope or drop",
+  "ak_mendenhall_glacier_area_ice_little_nugget": "way down stops part-way",
+  "ak_mineral_creek_ice_climbs_2_vanishing_point": "alders only, no detail",
+  "ak_north_wall_the_wankers": "two 60 m rappels do not fit stored length",
+  "ak_northurn_lights_dleight": "rappels, no rope or drop",
+  "ak_partition_peak_papa_segundo": "ungraded downclimb to snow",
+  "ak_party_on_garth": "rappels, no rope or drop",
+  "ak_party_on_wayne": "rappels, no rope or drop",
+  "ak_pika_s_penthouse": "rappels, no rope or drop",
+  "ak_pika_s_playhouse": "rappels, no rope or drop",
+  "ak_ping_pong_madness": "rappels, no rope or drop",
+  "ak_porter_oswald": "walk off with no direction",
+  "ak_rebecca_s_roof": "rappel, no rope length",
+  "ak_ruby_shoes": "rappel count, rope length and drop not given",
+  "ak_sawmill_cove_watching_tb": "rappel reaches rope ends",
+  "ak_sheep_creek_2_stem_city": "rappel, no rope length",
+  "ak_silverfish_wall_blood_in_the_water": "long rappels; rappels stored",
+  "ak_slippery_when_wet": "needs two ropes; rappels stored",
+  "ak_snot_a_rocket": "rappels, no rope or drop",
+  "ak_snowbird_slab_cornerstone_social_drop": "descent inferred; pitch reaches rope ends",
+  "ak_steave_s_goalie": "rappel, no rope length",
+  "ak_steve_s_tanker": "rappel, no rope length",
+  "ak_stoken_the_stove": "rappels, no rope or drop",
+  "ak_sway_penny_yoga": "rappels, no rope or drop",
+  "ak_the_unforgiven": "points to another route",
+  "ak_what_would_squeak_do": "rappel, no rope length",
+  "az_15_pesos": "rappel rope nearly runs out"
+ }
+}

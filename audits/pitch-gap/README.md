@@ -378,3 +378,12 @@ rappel table, 44 `rappels` lines, 30 descent notes; 345 skips; 0 refused. b888 h
 `lengthM` on 37 pitches, so a 100 ft pitch showed as 100 m. `feet-as-metres.mjs` checks all 14,055 tables this job has
 written against their texts; 13 were suspect, two of those right. `fix-feet-as-metres.mjs` corrected the 11
 (undo in `records/undo/`). Run the scan after any new pitch lists.
+
+**The descent pass is finished (2026-12-30).** All 153 lists, d600-d752 (`node audits/pitch-gap/tally.mjs d600 d752`): 2,033 routes,
+1,241 `rappels` lines, 1,415 descent notes, 3,954 skips, 0 refused. Nothing with a saved text is left unread for the way down.
+
+**44 stored lines corrected (`fix-rappel-safety-lines.mjs`, undo in `records/undo/`).** 21 rappel or descent lines, most from
+`audits/rappel-section-gap`, were wrong or left out what keeps the climber safe (a two-rope rappel, a 70 m rope, webbing to bring).
+Each was re-read against the whole text. 23 more were the placeholder "Plan a route-specific multi-pitch descent...", replaced
+by the route's own reviewed walk-off. The saved copies show that placeholder on 392 routes in all; the
+rest had no reviewed walk-off to put there and still carry it.

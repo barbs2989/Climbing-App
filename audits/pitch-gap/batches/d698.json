@@ -1,0 +1,135 @@
+{
+ "nv_higher_learning_wall_goodman_peak_ntp": {
+  "area": "nv_higher_learning_wall_goodman_peak",
+  "set": {
+   "descent_text": "From the top of the wall, walk off to the right, heading north."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123090974"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123090974": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_higher_learning_wall_goodman_peak_ntp.txt"
+   },
+   "changed": "Walk-off direction; rappel alternative has no rope length."
+  }
+ },
+ "ny_center_of_progress_cliff_silver_flake": {
+  "area": "ny_center_of_progress_cliff",
+  "set": {
+   "rappels": "None. Walk off to climber's right from the top.",
+   "descent_text": "Walk off to climber's right along the top of the cliff and keep near the edge until the way down is clear."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122333637"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122333637": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_center_of_progress_cliff_silver_flake.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "ny_gully_cliff_the_right_notion": {
+  "area": "ny_gully_cliff",
+  "set": {
+   "descent_text": "Downclimb most of the final pitch, bearing to climber's left, then follow a series of ramps down and to climber's left to the Amphitheater of the Overhangs. The downclimb is exposed easy 5th class, and you may want a belay."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122948021"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122948021": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_gully_cliff_the_right_notion.txt"
+   },
+   "changed": "Downclimb, so no \"None.\" line."
+  }
+ },
+ "ny_return_to_sender": {
+  "area": "ny_sugarloaf",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109473325"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109473325": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_return_to_sender.txt"
+   },
+   "changed": "Text says the rappels take two ropes."
+  }
+ },
+ "on_shotgun_riverside_roadblock": {
+  "area": "on_shotgun_riverside",
+  "set": {
+   "rappels": "Three rappels with a single 60 m rope from the top anchors: 20 m, then 25 m to the first-pitch anchors, then to the ground.",
+   "descent_text": "From the top anchors, rappel 20 m to a station about 5 m to climber's left of the third-pitch anchors, then 25 m to the first-pitch anchors, and once more to the ground with a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203041733"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203041733": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_shotgun_riverside_roadblock.txt"
+   },
+   "changed": "Count, stations and rope length given."
+  }
+ },
+ "qc_acropole_des_draveurs_l_envol_du_monarque": {
+  "area": "qc_acropole_des_draveurs",
+  "set": {
+   "rappels": "None. Hike down from the top on the Acropole des Draveurs trail.",
+   "descent_text": "From the top, follow the popular Acropole des Draveurs hiking trail down, about 1 hour 15 minutes."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110838318"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110838318": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_acropole_des_draveurs_l_envol_du_monarque.txt"
+   },
+   "changed": "Trail walk-off."
+  }
+ },
+ "skip_reasons": {
+  "nv_ginger_buttress_the_life_aquatic": "rappel with no rope length",
+  "nv_ginger_buttress_unintelligible_groaning": "two ropes only in gear list",
+  "nv_ledger_crags_the_jenga_book": "tree rappel with no rope length",
+  "nv_ledger_crags_the_jumble_book": "tree rappel with no rope length",
+  "nv_mossy_ledges_area_mental_case": "points to another route, no lengths",
+  "nv_movin_on_up": "rappel on another route, no rope length",
+  "nv_seventh_avenue_express": "named rappel with no rope length",
+  "nv_south_face_3_nakatomi_plaza": "rappel off a single bolt, no length",
+  "nv_south_face_3_seeking_sietches": "improvised way, joins a descent not described",
+  "nv_southeast_buttress_lightning_rod_men": "rappels not described",
+  "nv_southeast_buttress_thing_1": "tree rappel with no rope length",
+  "nv_tales_from_the_gripped": "70 m claim but no count; stored line says otherwise",
+  "nv_working_class_heroes": "named rappel with no rope length",
+  "ny_bella_vista_slab_le_jour_de_bon_heures": "no count or rope length",
+  "ny_hyjek_s_horror": "no rope length",
+  "ny_panther_gorge_2_agharta": "improvised rappels, no rope length",
+  "ny_panther_gorge_2_just_nickel_and_iron": "improvised rappels, no rope length",
+  "ny_southeast_slopes_bygolly_gully": "glissade with rappels, no rope length",
+  "ny_sugarloaf_inca_roads": "140 ft pitch too long for stated 70 m rope",
+  "ny_today_you_will_be_with_me_in_paradise": "silent on descent",
+  "ny_tomcat": "rappels with no rope length",
+  "ny_wallface_rubicon": "party report with two ropes on another route",
+  "or_b_north_bowl_swampland_express": "only a rope-stretching lower from pitch 3",
+  "or_west_ridge_3": "rappel off old tat",
+  "qc_02_fx_garneau_l_p_e_de_damocl_s": "only an access rappel",
+  "qc_2_centre_l_examen_de_rattrapage": "rope-stretching rappel, start unclear",
+  "qc_5_secteur_de_droite_40_printemps": "tree rappel with no rope length",
+  "qc_b_secteur_multi_pitch_l_offwidth": "45 m top pitch too long for stated 60 m, no count",
+  "qc_cap_trinit_phoque": "no way down described",
+  "qc_le_gros_bras_harmonie_int_rieure": "walk-off has no direction; rappels need two ropes",
+  "or_talweg": "two rappels stop on a ridge part-way, one party report",
+  "qc_02_fx_garneau_myrtilophobia": "gully downclimb named only, no grade"
+ }
+}

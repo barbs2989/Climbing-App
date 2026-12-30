@@ -1,0 +1,133 @@
+{
+  "wy_no_shortage_wall_type_2_fun": {
+    "area": "wy_no_shortage_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/202834405"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/202834405": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_no_shortage_wall_type_2_fun.txt"
+      },
+      "changed": "The text says to bring two ropes for the rappel; no walk-off or single-rope option."
+    }
+  },
+  "wy_omega_crack": {
+    "area": "wy_omega_buttress",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106021967"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106021967": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_omega_crack.txt"
+      },
+      "changed": "Both rappels of the descent are stated as double-rope; descent_text left out."
+    }
+  },
+  "wy_triple_roofs": {
+    "area": "wy_a_west_sector",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106549384"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106549384": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_triple_roofs.txt"
+      },
+      "changed": "The text rappels from the top anchor with two 60 m ropes and gives no single-rope way; descent_text left out."
+    }
+  },
+  "wy_weight_weighed_2nd_pitch_variation_to_ganger_munger": {
+    "area": "wy_a_west_sector",
+    "set": {
+      "descent_text": "From the top, walk west (looker's left) along the ledge to the bolted anchors above Boxcar Arete. Three rappels from there on a 70 m rope reach the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/115191752"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/115191752": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_weight_weighed_2nd_pitch_variation_to_ganger_munger.txt"
+      },
+      "changed": "Ledge traverse and rappel line as stated; rappels already stored."
+    }
+  },
+  "wy_whoville_ramos_route": {
+    "area": "wy_whoville",
+    "set": {
+      "descent_text": "Come down from the summit in two rappels using a 70 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/124518682"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124518682": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_whoville_ramos_route.txt"
+      },
+      "changed": "Count and rope length as stated; rappels already stored."
+    }
+  },
+  "yt_rusted_goat_wall_cojones_de_acero": {
+    "area": "yt_rusted_goat_wall",
+    "set": {
+      "descent_text": "Follow the goat trail toward climber's right until the cell tower shows, then scramble up at the far right, where the angle is gentle, about 75 m to a first grassy ledge. Carry on up and left over two more ledges and some rises to the summit, and hike down on the trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117507596"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117507596": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/yt_rusted_goat_wall_cojones_de_acero.txt"
+      },
+      "changed": "Foot descent; no None line because the scramble has no grade."
+    }
+  },
+  "wy_zephyr_wall_sukuma": {
+    "area": "wy_zephyr_wall",
+    "set": {
+      "rappels": "None. Walk off from the top of the formation.",
+      "descent_text": "From the top of the formation, walk off."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/124600058"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124600058": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_zephyr_wall_sukuma.txt"
+      },
+      "changed": "Walk-off as stated; the alternative rappel from a neighbouring anchor has no length and is left out."
+    }
+  },
+  "skip_reasons": {
+    "wy_giver_for_givens": "60 m reach too tight; stations below the start ledge unknown",
+    "wy_grateful_chimney": "rappel off a dead tree",
+    "wy_high_tide_legends_of_the_fall": "no way down from the top",
+    "wy_jenni_s_way": "variation; mountain descents only named",
+    "wy_moose_wall_the_final_isolation": "one way stops on a ledge, other needs a long rappel",
+    "wy_post_creek_right_flow": "no rope length",
+    "wy_sandstone_buttress_funky_monkey": "rope stops short of the ground",
+    "wy_south_tower_summit": "rappel anchors described as poor; rappels stored",
+    "wy_spearhead_pinnacle_north_ridge": "stops at the col above the snow couloir",
+    "wy_trap_line_wall_the_cougar": "lowering only, no rope length",
+    "wy_west_canyon_south_rim_the_ode_d_tribute": "no way down from the top",
+    "wy_whoville_weehawken": "points at another route",
+    "wy_zoo_station_dog_day_afternoon": "rappel ends at the rope ends",
+    "yt_glave_peak_three_guardsmen_nw_ridge": "old account over other summits, hard to follow",
+    "yt_main_wall_mighty_wood": "two-rope rappel, but a possible scramble off",
+    "yt_upper_swiss_wall_fun_to_do": "no way down described"
+  }
+}
