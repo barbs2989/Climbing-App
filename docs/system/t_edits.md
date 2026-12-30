@@ -41,7 +41,7 @@ A climber's record: `user_id`, `status` (`ok`, `warned`, `restricted`, `banned`)
 
 ### `route_flags`
 
-"Something here looks wrong": `id`, `route_id`, `field` (optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
+"Something here looks wrong": `id`, `route_id`, `field` (optional), `section` and `fields` (the part of the page a flag covers and the details in it, optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
 
 ### `route_field_confidence`
 

@@ -167,7 +167,7 @@ function ClimberDrawer({ c, admin, onClose }) {
           <div style={{ color: C.textSub }}>{clip(showFor(x, x.applied_value != null ? x.applied_value : x.value), 200)}</div>
           {x.reason ? <div style={{ color: C.textMuted }}>Why: {clip(x.reason, 200)}</div> : null}{x.review_note && x.status === "rejected" ? <div style={{ color: C.textMuted }}>Reason given: {clip(x.review_note, 200)}</div> : null}</div>; })}
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Flags ({d.flags.length})</h3>
-        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
+        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.section || x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
       </> : null}
     </div>
   </div>;
