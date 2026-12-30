@@ -47,6 +47,7 @@ import { healthOf, graphOf, reach, partOfError, unconfirmed } from "../lib/syste
 import { buildSystemMap } from "./build-system-map.mjs";
 import { gateSelftest } from "./system-tester-gate.mjs";
 import { WALKS, walksDone } from "./system-tester.mjs";
+import { dataTeamPass } from "./data-team/auto.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -72,7 +73,7 @@ export const OWNER_PATHS = [
   /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
   /^\.github\//, /^package(-lock)?\.json$/, /^vite[.\w]*\.js$/, /^public\//, /^ios\//, /^capacitor/,  // workflows, dependencies, the build, the installed app
   /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/,                    // this team's own rules and chart
-  /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // what the manager itself runs
+  /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/data-team\/(auto|lock)\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // what the manager itself runs
   /^scripts\/(check|audit)-[^/]+\.mjs$/, /^scripts\/run-build-guards\.mjs$/, /^eslint\.config\.js$/, /^tsconfig[.\w]*\.json$/, // a check, or what decides which checks run
   /^\.claude\//, /(^|\/)CLAUDE\.md$/, /^scripts\/review-autopilot/, /^\.env/,                 // how agents are instructed, and secrets
 ];
@@ -125,7 +126,7 @@ export function waitsForOwner(inc, pr, st) {
 export const AUTO_TRIES = 3;
 export const KEPT_PATHS = [
   /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
-  /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/, /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // the team's own rules
+  /^scripts\/system-/, /^lib\/system-/, /^review\/SystemMapSection\.jsx$/, /^scripts\/(build|check)-system-map\.mjs$/, /^scripts\/data-team\/(auto|lock)\.mjs$/, /^scripts\/lib\/(supabase-env|vite-system-map|vite-csp|quiet-box)\.mjs$/, // the team's own rules
   /^\.github\//, /^\.claude\//, /(^|\/)CLAUDE\.md$/, /^scripts\/review-autopilot/, /^\.env/, // what checks every fix, how agents are instructed, secrets
 ];
 const DELETES = /\b(delete\s+from|truncate|drop\s+(table|column|schema|materialized)|drop\s+constraint|disable\s+row\s+level)\b/i;
@@ -1131,6 +1132,14 @@ if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsTod
   }
 }
 
+// THE DATA TEAM: its sessions are kept going and their records sent to main (scripts/data-team/auto.mjs).
+// A fault there never stops this pass; it shows in the log and in the daily summary.
+let dataProblem = null;
+if (!HANDOFF && CFG.dataTeam) {
+  try { dataProblem = dataTeamPass({ cfg: CFG.dataTeam, state, saveState, sessions: sessions(), boxOk, paused: teamRow.paused, dry: NO_AGENTS, log, repo: REPO, ghRepo: GH_REPO }); }
+  catch (e) { dataProblem = "the data team's step failed: " + String((e && e.message) || e).slice(0, 200); log("  " + dataProblem); }
+}
+
 // 5. heartbeat, and the daily summary
 const h = healthOf(MAP, { incidents, checks: allChecks, team: { heartbeat_at: iso() } }, now());
 const body = HANDOFF ? {} : { heartbeat_at: iso() };
@@ -1142,6 +1151,7 @@ if (!HANDOFF && state.summaryDay !== today() && new Date().getHours() >= CFG.sum
     `In the last day: ${day.length} problem${day.length === 1 ? "" : "s"} opened, ${fixed.length} fixed by the team${fixed.length ? " (" + fixed.map((i) => i.title).slice(0, 3).join("; ") + ")" : ""}.`,
     (() => { const d = walked.filter((x) => now() - Date.parse(x.at) < 864e5), ever = new Set(walked.filter((x) => !x.partly).map((x) => x.walk)); return (d.length ? "The Tester used the live app: " + d.map((x) => (WALKS.find((w) => w.id === x.walk) || { title: x.walk }).title).slice(0, 4).join("; ") + "." : "The Tester finished no walk of the live app.") + ` ${WALKS.filter((w) => ever.has(w.id)).length} of its ${WALKS.length} walks have been done at least once.`; })(),
     waiting.length ? `${waiting.length} ${CFG.autoApprove ? (waiting.length === 1 ? "is" : "are") + " set aside, with nothing asked of you" : "wait" + (waiting.length === 1 ? "s" : "") + " for you"}: ${waiting.map((i) => i.title).slice(0, 3).join("; ")}.` : "Nothing waits for you.",
+    CFG.dataTeam && state.dataTeam ? `The data team ran ${state.dataTeam.runs.filter((r) => now() - Date.parse(r.at) < 864e5).length} sessions in the last day${dataProblem ? ", and needs a look: " + dataProblem : ""}.` : "",
     `Automatic fixes started yesterday and today: ${new Set(state.launches.filter((l) => !FIXES_NOTHING.includes(l.role) && !l.asked && now() - Date.parse(l.at) < 2 * 864e5).map((l) => l.incident)).size} (limit ${CFG.maxFixesPerDay} a day; what you approve does not count).`].join(" ").slice(0, 2000);
   body.summary_at = iso(); state.summaryDay = today();
 }

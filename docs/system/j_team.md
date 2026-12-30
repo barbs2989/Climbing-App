@@ -11,6 +11,7 @@ The manager watches the whole app and hands each real problem to a specialist, a
 - Merges a fix when the rules allow, and checks it worked.
 - Once a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
 - Twice a day, has a Tester use one small part of the live app in a real browser, and the second reader check what it saw.
+- Keeps two data team sessions going, which research and fill climbs, and sends their records to main.
 - Writes a heartbeat each pass and a daily summary after 7 a.m.
 
 ## Step by step
@@ -87,6 +88,7 @@ Limits:
 | Readings | 1 a day, 3 findings at most |
 | Walks of the live app | 2 a day, 4 findings a walk |
 | The Tester's browser | one at a time; closes after 12 minutes without a command, 40 in all |
+| Data team sessions | 2 at once, 12 in 24 hours; 2 hours' rest after two that end within 15 minutes |
 | Free memory needed to start an agent | 25% |
 | Processor load per core (not for the Reviewer or the second reader) | under 30 |
 | A specialist working | 3 hours, then the Senior engineer |
@@ -138,6 +140,7 @@ The System map on the Review desk colours each part from these rows. A fix merge
 - `scripts/system-watch.mjs` – `OWNER_PATHS`, `errorProblems()`, `advance()`.
 - `scripts/system-incident.mjs` – the only commands that move a problem.
 - `scripts/system-watch-cron.sh`, `scripts/system-watch.plist`.
+- `scripts/data-team/auto.mjs` – `dataTeamPass()`; `scripts/data-team/lock.mjs`; [data-team.md](../codebase/data-team.md).
 - `scripts/system-team/config.json` and the briefs beside it, including `hunter.md` (reader), `confirm.md` (second reader) and `red-check.md`.
 - `scripts/system-tester.mjs` (the Tester's browser), `scripts/system-tester-gate.mjs` – `gate()`, `scripts/system-team/tester.md`, `scripts/system-team/walks.json`, `scripts/system-team/confirm-seen.md`.
 - `lib/system-health.mjs` – `healthOf()`; `docs/codebase/system-map.md`.

@@ -82,6 +82,19 @@
     "maxFindings": 4,
     "why": "Looks at pictures of the screen and judges them as a climber would, which needs a strong eye; medium effort, because most of its time is spent tapping, and a second reader on another model checks what it files."
   },
+  "dataTeam": {
+    "enabled": true,
+    "sessions": 2,
+    "model": "opus",
+    "effort": "medium",
+    "perDay": 12,
+    "gapMinutes": 10,
+    "maxHours": 8,
+    "shortMinutes": 15,
+    "restMinutes": 120,
+    "shipEveryHours": 4,
+    "why": "Two at once: they research and review side by side and take turns publishing, so a third would mostly wait. This Mac has 8 GB. Opus runs the session because nobody else reads the previews, and that reading has caught wrong facts in most rounds; the roles it starts keep their own models. perDay is what bounds the usage; each session is one rhythm of three fills, a re-check, a proofread and an audit."
+  },
   "confirmer": {
     "model": "fable",
     "effort": "medium",
