@@ -194,6 +194,8 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   const valued = !needsWriter(f) && f.shape !== "object";
   const out = (level, pre, why, extra = {}) => ({ level, method: extra.method || (new Set(found.map((e) => e.group)).size >= 2 ? "agree-2" : "single-source"), pre, needs_review: why || null, ...extra });
   if (valued) { const se = shapeErrors(f, fact.value); if (se.length) return out("unconfirmed", "no", null, { why: se[0] }); }
+  // Mountain Project works its elevations out from its own map pins, and its pins are never evidence here.
+  if (f.key === "elevation_ft" && evs.length && evs.every((e) => e.group === "mountainproject")) return out("unconfirmed", "no", null, { why: "an elevation only Mountain Project gives comes from its own pin" });
   if (!found.length) return unread.length ? out("unconfirmed", "needs", "no script could read the cited page") : out("unconfirmed", "no", null, { why: "the cited page does not show this fact" });
   const claimed = valued ? found.filter((e) => agree(f, e.as_value, fact.value)) : found;
   const against = valued ? found.filter((e) => e.as_value != null && !agree(f, e.as_value, fact.value)) : [];
@@ -202,7 +204,7 @@ export function judgeFact(f, fact, { batch = "", now = Date.now(), route = false
   // Only a quote that SHOWS the value backs it. None does: the Reviewer reads the page, and nothing locks.
   const backing = valued ? claimed.filter((e) => !quoteDoubt(f, fact.value, e.quote)) : claimed;
   if (!backing.length) return out("unconfirmed", "needs", quoteDoubt(f, fact.value, claimed.map((e) => e.quote)) || quoteDoubt(f, fact.value, claimed[0].quote), { method: "single-source" });
-  const groups = new Set(backing.map((e) => e.group)).size, official = backing.some((e) => e.official);
+  const groups = new Set(backing.map((e) => e.group).filter((g) => !(f.key === "elevation_ft" && g === "mountainproject"))).size, official = backing.some((e) => e.official);
   let r;
   if (f.lock === "official" || f.lock === "road") {
     r = official ? out("locked", "usable", null, { method: "official-1", expires_at: plusDays(now, f.lock === "road" ? 90 : 365) })

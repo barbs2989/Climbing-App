@@ -215,7 +215,12 @@ export function shapeErrors(f, v) {
       break;
     case "grade": str(v, 24); if (typeof v === "string" && /[()]|\.\s|\s{2}/.test(v)) e.push(`${at}: a grade holds the grade and nothing else`); break;
     case "window": str(v, f.max || 12); if (typeof v === "string" && /[(.;]/.test(v)) e.push(`${at}: a window is months only, no brackets or sentence`); break;
-    case "text": case "desc": str(v, f.max); break;
+    case "text": case "desc": str(v, f.max);
+      // A researcher's remark about the page is not a value ("anchors on a ledge; type not stated"), and "newly
+      // replaced" says when somebody wrote it, not what is up there. Both reached a preview on 2026-12-30.
+      if (typeof v === "string" && /\b(?:not (?:stated|given|specified)|unspecified)\b/i.test(v)) e.push(`${at}: a note about the page, not a value`);
+      else if (f.key === "anchor" && /\b(?:newly|recently|replaced)\b/i.test(v)) e.push(`${at}: says when the anchor was changed, not what it is`);
+      break;
     case "prose": str(v, f.max || 2400); break;
     case "months": if (!Array.isArray(v) || !v.length || v.some((m) => !Number.isInteger(m) || m < 1 || m > 12)) e.push(`${at}: needs month numbers 1 to 12`); break;
     case "list": if (!Array.isArray(v) || !v.length || v.some((s) => typeof s !== "string" || !s.trim())) e.push(`${at}: needs a list of sentences`); break;
