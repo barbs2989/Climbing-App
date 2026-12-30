@@ -1,4 +1,4 @@
--- 0701: a flag covers the whole section it was tapped on.
+-- 0704: a flag covers the whole section it was tapped on.
 --
 -- Until now a flag named ONE detail, or the whole route. The flag in TECHNICAL STATS sat on the grade, so a climber
 -- who saw a wrong rock type or elevation gain filed "Flag Grade". A flag can now name its section as printed on the
@@ -106,7 +106,7 @@ begin
   if p_field is not null and not exists (select 1 from contribution_fields where form_key = p_field) then
     raise exception 'unknown field: %', p_field;
   end if;
-  -- 0701: a section flag names its section and carries the details the section shows. Only known details are kept.
+  -- 0704: a section flag names its section and carries the details the section shows. Only known details are kept.
   if v_section is not null then
     select array_agg(form_key order by form_key) into v_fields from contribution_fields where form_key = any(p_fields);
   end if;

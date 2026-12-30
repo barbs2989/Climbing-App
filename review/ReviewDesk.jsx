@@ -364,7 +364,7 @@ function EditsTable({ admin, start }) {
         key: "f:" + fl.id, kind: "flag", ids: [fl.id], route_id: fl.route_id, area_id: null, field: fl.section ? null : fl.field, // a section has no one value to enter
         label: fl.section || (fl.field ? ((cf && cf.label) || fl.field) : "Whole route"),
         name: (fl.routes && fl.routes.name) || fl.route_id, state: String(fl.route_id || "").split("_")[0].toUpperCase(),
-        // A section flag shows every detail the section holds, by name (0701).
+        // A section flag shows every detail the section holds, by name (0704).
         cur: fl.section && (fl.fields || []).length && route ? Object.fromEntries(fl.fields.map((k) => fields[k]).filter((x) => x && x.column_name).map((x) => [x.label, route[x.column_name] ?? null])) : cf && route ? route[cf.column_name] : undefined, said: undefined, note: fl.note, removes: false, climbers: 1,
         created_at: fl.created_at, ai: ai["flag:" + fl.id] || null,
       });

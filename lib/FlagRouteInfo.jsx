@@ -1,5 +1,5 @@
 // "This looks wrong" without the right value (0307–0309): a note on one section of a route (every
-// detail in it, 0701), on one detail, or on the whole route, that the owner reviews and resolves. Opened from the ⚑ Flag control beside a
+// detail in it, 0704), on one detail, or on the whole route, that the owner reviews and resolves. Opened from the ⚑ Flag control beside a
 // section (ConfChip), from a locked (high-confidence) field's pencil, and from the edit sheet.
 //
 // The sheet never applies a value: a flag lowers a medium field to low until it is resolved and

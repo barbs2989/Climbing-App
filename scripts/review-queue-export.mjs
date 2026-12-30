@@ -121,7 +121,7 @@ for (const rows of clusters.values()) {
 for (const fl of flags) {
   const f = fieldBy[fl.field];
   const r = routeBy[fl.route_id];
-  // 0701: a section flag is about every detail in the section, so the checker reads them all, by label. Its `field`
+  // 0704: a section flag is about every detail in the section, so the checker reads them all, by label. Its `field`
   // goes out empty, which sends it to the owner: one value cannot fix a section, whatever its heading's detail is.
   const inSection = fl.section ? (fl.fields || []).map((k) => fieldBy[k]).filter((x) => x && x.column_name) : null;
   const cur = inSection ? (r ? Object.fromEntries(inSection.map((x) => [x.label, r[x.column_name] ?? null])) : null) : f && r ? (r[f.column_name] ?? null) : null;

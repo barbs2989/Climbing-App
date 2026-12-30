@@ -208,7 +208,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Flags.** A climber can file "this looks wrong" on a section without the right value
   (`route_flags`, one open flag per reporter per target, ≤5 a day). An open flag drops a
   medium field to low until the owner marks it fixed or dismissed; it never lowers a high field.
-  **A flag is for the whole section it sits on** (0701, owner note 2026-12-30: the flag in TECHNICAL STATS filed
+  **A flag is for the whole section it sits on** (0704, owner note 2026-12-30: the flag in TECHNICAL STATS filed
   *Flag Grade*). One flag on each facts card's heading (TECHNICAL STATS, ROUTE FACTS, PROBLEM FACTS, THE OUTING,
   THE CLIMB) and each crag facts section (WHERE IT STARTS, GEAR & SAFETY, ROCK & DRYING) covers everything the card
   prints, and the sheet lists it: *This flag covers the whole section: Composite grade, Total ascent, Rock…*. The
@@ -718,7 +718,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 - **`route_field_confidence`**: overrides only (`route_id`, `field`, `level`, `reason`, `set_by`).
 - **`contribution_standing`**: `status` ok | warned | restricted | banned, `strikes`, `until`,
   `reason`. Read own or admin.
-- **`route_flags`**: `route_id`, `field` (null = whole route, or a section with no one field), `section` and `fields` (0701), `note`, `reporter`, `status` open |
+- **`route_flags`**: `route_id`, `field` (null = whole route, or a section with no one field), `section` and `fields` (0704), `note`, `reporter`, `status` open |
   fixed | dismissed, resolution. Read own or admin.
 - **`user_notices`**: `kind`, `title`, `body`, `link`, `read_at`. Read / mark-read / delete own;
   inserted only by definer functions.

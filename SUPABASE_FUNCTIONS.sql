@@ -4939,7 +4939,7 @@ begin
   if p_field is not null and not exists (select 1 from contribution_fields where form_key = p_field) then
     raise exception 'unknown field: %', p_field;
   end if;
-  -- 0701: a section flag names its section and carries the details the section shows. Only known details are kept.
+  -- 0704: a section flag names its section and carries the details the section shows. Only known details are kept.
   if v_section is not null then
     select array_agg(form_key order by form_key) into v_fields from contribution_fields where form_key = any(p_fields);
   end if;

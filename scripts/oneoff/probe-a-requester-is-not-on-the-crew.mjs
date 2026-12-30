@@ -113,7 +113,7 @@ const READERS = [
   ["core", "PartnerSearch invite chip keeps the invite button suppressed for a requester",
     'return asked?<span style={{flexShrink:0,fontSize:12,fontWeight:700,color:C.amber,padding:"3px 4px"}}>Asked to join</span>'],
   ["core", "“Invite to your crew” no longer reads a crew as full on spots nobody holds",
-    'if(cr.cap&&crewSize(cr)>=cr.cap)return false;'],
+    'if(crewSpotsLeft(cr)===0)return false;'],
   ["core", "the inbox crew-thread preview counts the crew, not the requests",
     'crewSize(t.cr)+" climber"'],
   // isReady and the celebration BOTH resolve through `crewAllConfirmed` now (readiness was derived
@@ -128,7 +128,7 @@ const READERS = [
   ["app", "“Invite X to one of your crews” counts the crew",
     'count:crewSize(cr),max:cr.cap||0'],
   ["app", "the invite prompt's size",
-    '+crewSize(crew)+"/"+most+'],
+    '+crewSize(crew)+"/"+(crew.cap||most)+'],
   ["app", "...and its sentence distinguishes a request from a membership",
     'crewAskedToJoin(crew,climber.id)?first+" has asked to join your crew for this climb'],
   ["app", "the friend-suggestion shared-climb row",
