@@ -71,6 +71,16 @@
     "effort": "high",
     "maxFindings": 3
   },
+  "tester": {
+    "enabled": true,
+    "hour": 1,
+    "perDay": 2,
+    "gapHours": 5,
+    "model": "opus",
+    "effort": "medium",
+    "maxFindings": 4,
+    "why": "Looks at pictures of the screen and judges them as a climber would, which needs a strong eye; medium effort, because most of its time is spent tapping, and a second reader on another model checks what it files."
+  },
   "confirmer": {
     "model": "fable",
     "effort": "medium",

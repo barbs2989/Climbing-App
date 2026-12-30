@@ -45,6 +45,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { healthOf, graphOf, reach, partOfError, unconfirmed } from "../lib/system-health.mjs";
 import { buildSystemMap } from "./build-system-map.mjs";
+import { gateSelftest } from "./system-tester-gate.mjs";
+import { WALKS, walksDone } from "./system-tester.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -188,8 +190,8 @@ export function launchOrder(list) {
 }
 // FOUR FIXES A DAY means four PROBLEMS THE TEAM TOOK UP BY ITSELF. A correction the Reviewer asked for, or a second
 // session on the same problem, is the same fix. What the owner approved (`asked`) is not the team acting by itself, so
-// it neither waits for the limit nor uses one of the four. The Reviewer and the two readers fix nothing.
-const FIXES_NOTHING = ["reviewer", "hunter", "confirmer"];
+// it neither waits for the limit nor uses one of the four. The Reviewer, the two readers and the Tester fix nothing.
+const FIXES_NOTHING = ["reviewer", "hunter", "tester", "confirmer"];
 export function fixesStarted(launches, day) { return new Set((launches || []).filter((l) => l.day === day && !FIXES_NOTHING.includes(l.role) && !l.asked).map((l) => l.incident)); }
 export const askedFor = (launches, id) => (launches || []).some((l) => l.incident === id && l.asked);
 export function limitReached(launches, id, day, max) { const s = fixesStarted(launches, day); return !askedFor(launches, id) && !s.has(id) && s.size >= max; }
@@ -211,6 +213,26 @@ export function nextReading(ids, readAt, changed, before, at) {
   if (hot.length) return { id: hot.sort((a, b) => changed[b].n - changed[a].n || last(a) - last(b))[0], why: "changed" };
   return ids.length ? { id: ids.slice().sort((a, b) => last(a) - last(b))[0], why: "round" } : null;
 }
+// WHICH WALK THE TESTER DOES NEXT. The same rule, on walks (scripts/system-team/walks.json): one on a part that changed
+// first, every third one the walk not done the longest. A walk counts as done when the Tester says so (`walked`). One that
+// was started and never finished comes round again after 20 hours; after two such starts it waits its turn like a done one,
+// so a walk that cannot be done never holds up the others.
+/** When each walk was last done: { walk id: iso }. `starts` is the manager's own list of { walk, at }. */
+export function walkTimes(walks, done, starts, at) {
+  const out = {};
+  for (const w of walks) {
+    const d = Math.max(0, ...done.filter((x) => x.walk === w.id && !x.partly).map((x) => Date.parse(x.at) || 0)), since = starts.filter((x) => x.walk === w.id && Date.parse(x.at) > d).map((x) => Date.parse(x.at)), last = Math.max(0, ...since);
+    const t = since.length >= 2 || at - last < 20 * 3600000 ? Math.max(d, last) : d;
+    if (t) out[w.id] = new Date(t).toISOString();
+  }
+  return out;
+}
+export function nextWalk(walks, times, changedPart, before, at) {
+  const ch = {}; for (const w of walks) if (changedPart[w.part]) ch[w.id] = changedPart[w.part];
+  return nextReading(walks.map((w) => w.id), times, ch, before, at);
+}
+/** How a finding was made: "tested" by using the live app, or "read" in the code. */
+export const foundHow = (inc) => ((inc.evidence || {}).seen ? "tested" : "read");
 // WHO GETS A RED CHECK ON MAIN. Every check belongs to the part "Checks on main", but what a check TESTS decides who
 // can fix it: a walk of the screens goes to the Screens agent, an audit of what the catalog holds to the Database
 // agent, the rest to the Release agent (scripts/system-team/config.json, checkAgents).
@@ -275,6 +297,19 @@ if (args.includes("--selftest")) {
     const now0 = Date.parse("2026-12-26T12:00:00Z"), ids = ["p1", "p2", "p3"], seen = { p1: "2026-12-25T00:00:00Z", p2: "2026-12-01T00:00:00Z" }, ch = { p1: { n: 9, at: "2026-12-26T00:00:00Z" }, p2: { n: 2, at: "2026-12-26T00:00:00Z" } };
     must(nextReading(ids, seen, ch, [], now0).id === "p2" && nextReading(ids, seen, ch, ["changed", "round"], now0).id === "p2", "a part that changed since it was read goes first, but not one read in the last three days");
     must(nextReading(ids, seen, ch, ["round", "changed", "changed"], now0).id === "p3" && nextReading(ids, seen, {}, [], now0).id === "p3", "every third reading, and one when nothing changed, goes to the part unread the longest");
+    {
+      const WK = [{ id: "w1", part: "s_home" }, { id: "w2", part: "s_home" }, { id: "w3", part: "s_ranks" }], T = (h) => new Date(now0 - h * 3600000).toISOString();
+      const tm = walkTimes(WK, [{ walk: "w1", at: T(200) }], [{ walk: "w1", at: T(201) }, { walk: "w2", at: T(30) }, { walk: "w3", at: T(2) }], now0);
+      must(tm.w1 === T(200) && !tm.w2 && tm.w3 === T(2), "a walk the Tester started and never finished comes round again, but not within 20 hours");
+      must(!walkTimes(WK, [{ walk: "w2", at: T(29), partly: true }], [{ walk: "w2", at: T(30) }], now0).w2, "a walk done in part is not done");
+      must(walkTimes(WK, [], [{ walk: "w2", at: T(60) }, { walk: "w2", at: T(30) }], now0).w2 === T(30), "a walk that failed twice waits its turn and does not hold up the others");
+      must(nextWalk(WK, tm, { s_home: { n: 3, at: T(1) } }, [], now0).id === "w2" && nextWalk(WK, tm, {}, [], now0).id === "w2" && nextWalk(WK, { w1: T(200), w2: T(100), w3: T(300) }, { s_home: { n: 3, at: T(1) } }, ["changed", "changed"], now0).id === "w3", "a part that changed is walked first, and every third walk is the one not done the longest");
+      const screens = MAP.parts.filter((p) => /^s_/.test(p.id) && !["s_desk", "s_site"].includes(p.id)).map((p) => p.id);
+      must(new Set(WALKS.map((w) => w.id)).size === WALKS.length && WALKS.every((w) => G.byId[w.part] && ["guest", "signed-in"].includes(w.as) && w.title && String(w.test).length > 60), "every walk is on a part of the map and says who walks and what to try (" + WALKS.length + ")");
+      must(screens.every((id) => WALKS.some((w) => w.part === id)), "every screen of the app has a walk" + (screens.every((id) => WALKS.some((w) => w.part === id)) ? "" : " (none for " + screens.filter((id) => !WALKS.some((w) => w.part === id)).join(", ") + ")"));
+      must(CFG.tester.model !== CFG.confirmer.model && MODEL_RANK.indexOf(CFG.confirmer.model) >= MODEL_RANK.indexOf(CFG.tester.model) && EFFORT_RANK.includes(CFG.tester.effort) && CFG.tester.why, "what the Tester files is checked by another model, and never a weaker one");
+      gateSelftest(must, ROOT);
+    }
     const CA = { "render-guards.yml": "screens", "area-count-drift.yml": "database", "odd.yml": "nobody" };
     must(agentForTests("release", ["workflow:render-guards.yml"], CA) === "screens" && agentForTests("release", ["workflow:area-count-drift.yml"], CA) === "database", "a red walk of the screens goes to the Screens agent, a red audit of the catalog to the Database agent");
     must(agentForTests("release", ["workflow:deploy.yml"], CA) === "release" && agentForTests("release", ["workflow:odd.yml"], CA) === "release" && agentForTests("database", ["table:crews", "table:routes"], CA) === "database" && agentForTests("release", ["workflow:render-guards.yml"], undefined) === "release", "a check with no routing, an unknown agent name, or a problem that is not one check keeps its part's agent");
@@ -552,9 +587,11 @@ function launch(role, inc, extra, o = {}) {
 // through the code itself. All the findings of one reading go to one session. Its token is what makes its answer count.
 function launchConfirmer(part, list, token) {
   const m = CFG.confirmer;
-  const prompt = [brief("confirm.md"), "THE PART: " + part.id + " (" + part.label + "). " + part.about, "WHAT THE FIRST READER CLAIMS (claims to test, not facts):\n" + JSON.stringify(list.map((i) => ({ id: i.id, title: i.title.replace(/^Found by reading: /, ""), claim: i.detail })), null, 1),
+  const seen = list.some((i) => foundHow(i) === "tested");
+  const prompt = [brief("confirm.md"), seen ? brief("confirm-seen.md") : "", "THE PART: " + part.id + " (" + part.label + "). " + part.about, "WHAT THE FIRST READER CLAIMS (claims to test, not facts):\n" + JSON.stringify(list.map((i) => ({ id: i.id, found_by: foundHow(i) === "tested" ? "using the live app (" + i.evidence.seen + ")" : "reading the code", title: i.title.replace(/^Found by (reading|testing): /, ""), claim: i.detail })), null, 1),
     "YOUR TOKEN: " + token + "  (it goes in the `confirm` command and nowhere else)",
-    `Answer each one with:  node ${path.join(ROOT, "scripts", "system-incident.mjs")} confirm <its id> yes|no ${token} "<why>"   (run it exactly from that path: it holds the credentials).`].join("\n\n");
+    `Answer each one with:  node ${path.join(ROOT, "scripts", "system-incident.mjs")} confirm <its id> yes|no ${token} "<why>"   (run it exactly from that path: it holds the credentials).`,
+    seen ? `THE TESTER'S BROWSER, if you need one look:  node ${path.join(ROOT, "scripts", "system-tester.mjs")} open --guest|--signed-in   (run it exactly from that path).` : ""].filter(Boolean).join("\n\n");
   const out = sh("claude", ["--bg", "-n", "team: Second reader · " + part.label, "--permission-mode", "auto", "--disallowed-tools", "AskUserQuestion,EnterPlanMode,ExitPlanMode", "--model", m.model, "--effort", m.effort, "--", prompt], { cwd: REPO, timeout: 120000 });
   const id = out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0];
   if (!id) { log("  could not start the second reader:", (out || "claude did not answer").trim().slice(0, 200)); return null; }
@@ -655,18 +692,21 @@ async function advance(inc, paused, open) {
   // A FINDING IS CHECKED BEFORE IT IS PUT TO THE OWNER. Yes: it waits for them, with what the second reader saw. No: it
   // is closed with the reason, which stays on the chart for a day. No answer twice: it goes to them, and says so.
   const AGENT_FIXES = "Approving has the " + ROLE[inc.agent] + " fix it, and the Reviewer reads the fix as usual" + (inc.agent === "database" ? "; a change to the live database then waits for you again." : ".");
+  const HOW = foundHow(inc) === "tested" ? "Found by using the live app" : "Found by reading the code";
   const checkFinding = async () => {
     const said = confirmOf(inc, state), c = ev.confirm || {}, told = { ...ev, confirm: c.verdict ? { verdict: c.verdict, why: c.why } : undefined };
     if (said === "bad") { log("  a finding was marked as checked without the second reader's token; it is not counted:", inc.title); return patchIncident(inc, { evidence: { ...ev, confirm: undefined } }); }
-    if (said === "yes") { log("  the second reader confirmed it; it waits for the owner:", inc.title); return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: told, owner_reason: ("Found by reading the code, then checked by a second reader: " + String(c.why || "").slice(0, 330) + " " + AGENT_FIXES).slice(0, 600) }, "confirmed", c.why); }
+    if (said === "yes") { log("  the second reader confirmed it; it waits for the owner:", inc.title); return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: told, owner_reason: (HOW + ", then checked by a second reader: " + String(c.why || "").slice(0, 330) + " " + AGENT_FIXES).slice(0, 600) }, "confirmed", c.why); }
     if (said === "no") { log("  the second reader found it does not hold; closed:", inc.title); return patchIncident(inc, { state: "closed", resolved_at: iso(), evidence: told }, "rejected", c.why); }
     const began = (now() - Date.parse(ev.confirm_started || 0)) / 60000;
     if (ev.confirm_started && (began < 10 || (ss === "busy" && began < 90))) return;
-    if ((ev.confirmers || 0) >= 2) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: "Found by reading the code. A second reader was asked twice and gave no answer, so NOBODY HAS CONFIRMED THIS. " + AGENT_FIXES });
+    if ((ev.confirmers || 0) >= 2) return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: HOW + ". A second reader was asked twice and gave no answer, so NOBODY HAS CONFIRMED THIS. " + AGENT_FIXES });
     if (paused) return;
     // The first reader may still be filing the rest of what it found: they are checked together, by one session.
     const reader = state.launches.filter((l) => l.role === "hunter" && l.incident === "read:" + inc.part).pop();
     if (reader && now() - Date.parse(reader.at) < 90 * 60000 && sessionState(reader.session) === "busy") return;
+    const tester = foundHow(inc) === "tested" ? state.launches.filter((l) => l.role === "tester").pop() : null;   // it files on any part, and closes its browser first
+    if (tester && now() - Date.parse(tester.at) < 90 * 60000 && sessionState(tester.session) === "busy") return;
     const mates = open.filter((o) => unconfirmed(o) && o.part === inc.part && !(o.evidence || {}).confirm && ((o.evidence || {}).confirmers || 0) === (ev.confirmers || 0));
     if (NO_AGENTS) return log("  would start the second reader on", mates.length, "finding(s):", inc.title);
     const box = boxOk("confirmer");
@@ -925,7 +965,7 @@ for (const inc of open()) { try {
     const again = errors.filter((e) => !(liveBuilds && !liveBuilds.has(e.build)) && fingerprintOf(e.kind === "read" || e.kind === "save" ? e.kind : "crash", partOfError(MAP, e) || "r_frame", e.message) === inc.fingerprint);
     const lastSeen = again.length ? Date.parse(again[0].created_at) : Date.parse((inc.evidence && inc.evidence.last) || inc.opened_at);
     const liveAt = (inc.steps.filter((s) => s.step === "live").pop() || {}).at;
-    if (inc.state === "live" && liveAt && now() - Date.parse(liveAt) > 30 * 60000 && lastSeen < Date.parse(liveAt)) await patchIncident(inc, { state: "fixed", resolved_at: iso() }, "fixed", inc.evidence && inc.evidence.found ? "The fix for what the reader found is live." : "No device has reported it since the fix went live.");
+    if (inc.state === "live" && liveAt && now() - Date.parse(liveAt) > 30 * 60000 && lastSeen < Date.parse(liveAt)) await patchIncident(inc, { state: "fixed", resolved_at: iso() }, "fixed", inc.evidence && inc.evidence.found ? "The fix for what was found is live." : "No device has reported it since the fix went live.");
     else if (inc.evidence && inc.evidence.found) { if (inc.state === "waiting_owner" && now() - Date.parse(inc.opened_at) > 30 * 864e5) await patchIncident(inc, { state: "closed", resolved_at: iso() }, "fixed", "Not approved in 30 days."); }   // a finding waits for its second reader or the owner, not for a device
     else if (["noticed", "waiting_owner"].includes(inc.state) && !inc.fix_url && now() - lastSeen > 6 * 3600000) await patchIncident(inc, { state: "closed", resolved_at: iso() }, "fixed", "It stopped being reported.");
   }
@@ -994,7 +1034,7 @@ if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday
     const before = json(await db("/rest/v1/system_incidents?select=title,state&fingerprint=like." + encodeURIComponent("found:" + part.id + ":") + "*&opened_at=gte." + iso(now() - 60 * 864e5) + "&limit=60"));
     const prompt = [brief("hunter.md"), "THE PART TO READ NOW: " + part.id + " (" + part.label + "). " + part.about,
       ch ? "WHY THIS ONE: it changed since it was last read. Read what changed first, then the rest of the part:\n  git log -p --since=3.days -- " + ch.files.slice(0, 15).join(" ") + (ch.files.length > 15 ? "\n  (and " + (ch.files.length - 15) + " more files)" : "") : "WHY THIS ONE: no part has gone longer without being read.",
-      Array.isArray(before) && before.length ? "ALREADY FILED ON THIS PART (do not file these again, in these words or others; \"closed\" means it was checked and did not hold, or was not wanted):\n" + before.map((x) => "  - [" + x.state + "] " + x.title.replace(/^Found by reading: /, "")).join("\n") : "",
+      Array.isArray(before) && before.length ? "ALREADY FILED ON THIS PART (do not file these again, in these words or others; \"closed\" means it was checked and did not hold, or was not wanted):\n" + before.map((x) => "  - [" + x.state + "] " + x.title.replace(/^Found by (reading|testing): /, "")).join("\n") : "",
       "Start with:  node scripts/build-system-map.mjs --part " + part.id + "   and its page, docs/system/" + part.id + ".md",
       `File what you find with:  node ${path.join(ROOT, "scripts", "system-incident.mjs")} found ${part.id} "<title>" "<detail>"   (run it exactly from that path: it holds the credentials; at most ${m.maxFindings} this time).`].filter(Boolean).join("\n\n");
     const out = sh("claude", ["--bg", "-n", "team: Reader · " + part.label, "--permission-mode", "auto", "--disallowed-tools", "AskUserQuestion,EnterPlanMode,ExitPlanMode", "--model", m.model, "--effort", m.effort, "--", prompt], { cwd: REPO, timeout: 120000 });
@@ -1008,6 +1048,34 @@ if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday
   }
 }
 
+// THE TESTER. Twice a day one small WALK of the live app (scripts/system-team/walks.json) is done in a real browser, as
+// a climber would (scripts/system-tester.mjs). It fixes nothing: what it sees is filed with `found … --seen`, checked by
+// the second reader, and only then put to the owner. Never beside another session that has only just been started here.
+const walked = walksDone(), startsToday = (state.walks || []).filter((w) => new Date(w.at).toLocaleDateString("en-CA") === today()).length, lastWalk = Math.max(0, ...(state.walks || []).map((w) => Date.parse(w.at)));
+if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsToday < CFG.tester.perDay && new Date().getHours() >= CFG.tester.hour && now() - lastWalk > CFG.tester.gapHours * 3600000) {
+  const pick = nextWalk(WALKS, walkTimes(WALKS, walked, state.walks || [], now()), changedParts(), state.walkWhy || [], now()), w = pick && WALKS.find((x) => x.id === pick.id), box = boxOk("tester");
+  const fresh = state.launches.some((l) => now() - Date.parse(l.at) < 10 * 60000), busy = state.launches.filter((l) => l.role === "tester" && now() - Date.parse(l.at) < 3 * 3600000).some((l) => sessionState(l.session) === "busy");
+  if (w && NO_AGENTS) log("  would start the Tester on", w.id, "(" + (pick.why === "changed" ? "its part changed" : "not walked the longest") + ")");
+  else if (w && (fresh || busy)) log("  another session has just been started; the Tester waits for the next run");
+  else if (w && !box.ok) log("  this Mac is too busy to start the Tester now (" + box.why + "); it is tried again next run");
+  else if (w) {
+    const part = G.byId[w.part], m = CFG.tester, was = walked.filter((x) => x.walk === w.id).pop(), tool = "node " + path.join(ROOT, "scripts", "system-tester.mjs");
+    const before = json(await db("/rest/v1/system_incidents?select=title,state,part&fingerprint=like." + encodeURIComponent("found:") + "*&opened_at=gte." + iso(now() - 60 * 864e5) + "&order=opened_at.desc&limit=80"));
+    const prompt = [brief("tester.md"), "YOUR WALK NOW: " + w.id + " — " + w.title + "\n" + w.test + "\nIt is on the part " + part.id + " (" + part.label + "): " + part.about + " You are " + (w.as === "guest" ? "somebody who has not signed in." : "signed in to a throwaway account."),
+      was ? "THE LAST TIME (" + was.at.slice(0, 10) + "). Tested: " + was.did + (was.not ? " Not tested: " + was.not + " Start with that." : "") : "Nobody has done this walk before.",
+      Array.isArray(before) && before.length ? "ALREADY FILED (do not file these again, in these words or others; \"closed\" means it was checked and did not hold, or was not wanted):\n" + before.map((x) => "  - [" + x.state + "] " + x.part + ": " + x.title.replace(/^Found by (reading|testing): /, "")).join("\n") : "",
+      `Your browser:  ${tool} open ${w.id}   and then the other commands. Run it exactly from that path.\nThe parts of the map, for \`found\`:  ${MAP.parts.filter((p) => /^(s_|c_|r_frame)/.test(p.id)).map((p) => p.id + " = " + p.label).join("; ")}.\nFile what you find with:  node ${path.join(ROOT, "scripts", "system-incident.mjs")} found <part id> "<title>" "<detail>" --seen <broken|looks-off|better>   (at most ${m.maxFindings} this time).\nEnd with:  ${tool} walked ${w.id} "<tested>" "<not tested, and why>"`].filter(Boolean).join("\n\n");
+    const out = sh("claude", ["--bg", "-n", "team: Tester · " + w.title.slice(0, 50), "--permission-mode", "auto", "--disallowed-tools", "AskUserQuestion,EnterPlanMode,ExitPlanMode", "--model", m.model, "--effort", m.effort, "--", prompt], { cwd: REPO, timeout: 120000 });
+    const id = out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0];
+    if (!id) log("  could not start the Tester:", (out || "claude did not answer").trim().slice(0, 200));
+    else {
+      state.launches.push({ day: today(), at: iso(), role: "tester", incident: "walk:" + w.id, session: id, model: m.model, effort: m.effort });
+      state.walks = (state.walks || []).concat({ walk: w.id, at: iso() }); state.walkWhy = (state.walkWhy || []).concat(pick.why).slice(-6); saveState(); sessionList = undefined;
+      log("  started the Tester (" + id + ", " + m.model + ", " + m.effort + " effort) on", w.id, "(" + (pick.why === "changed" ? "its part changed" : "not walked the longest") + "), walk", startsToday + 1, "of", m.perDay, "today");
+    }
+  }
+}
+
 // 5. heartbeat, and the daily summary
 const h = healthOf(MAP, { incidents, checks: allChecks, team: { heartbeat_at: iso() } }, now());
 const body = HANDOFF ? {} : { heartbeat_at: iso() };
@@ -1017,12 +1085,14 @@ if (!HANDOFF && state.summaryDay !== today() && new Date().getHours() >= CFG.sum
   const fixed = incidents.filter((i) => i.state === "fixed" && i.resolved_at && now() - Date.parse(i.resolved_at) < 864e5), waiting = open().filter((i) => i.state === "waiting_owner");
   body.summary = [`${h.working} of ${h.total} parts are working; ${allChecks.length} tests ran and ${failing.length} ${failing.length === 1 ? "is" : "are"} failing.`,
     `In the last day: ${day.length} problem${day.length === 1 ? "" : "s"} opened, ${fixed.length} fixed by the team${fixed.length ? " (" + fixed.map((i) => i.title).slice(0, 3).join("; ") + ")" : ""}.`,
+    (() => { const d = walked.filter((x) => now() - Date.parse(x.at) < 864e5), ever = new Set(walked.filter((x) => !x.partly).map((x) => x.walk)); return (d.length ? "The Tester used the live app: " + d.map((x) => (WALKS.find((w) => w.id === x.walk) || { title: x.walk }).title).slice(0, 4).join("; ") + "." : "The Tester finished no walk of the live app.") + ` ${WALKS.filter((w) => ever.has(w.id)).length} of its ${WALKS.length} walks have been done at least once.`; })(),
     waiting.length ? `${waiting.length} wait${waiting.length === 1 ? "s" : ""} for you: ${waiting.map((i) => i.title).slice(0, 3).join("; ")}.` : "Nothing waits for you.",
     `Automatic fixes started yesterday and today: ${new Set(state.launches.filter((l) => !FIXES_NOTHING.includes(l.role) && !l.asked && now() - Date.parse(l.at) < 2 * 864e5).map((l) => l.incident)).size} (limit ${CFG.maxFixesPerDay} a day; what you approve does not count).`].join(" ").slice(0, 2000);
   body.summary_at = iso(); state.summaryDay = today();
 }
 state.launches = state.launches.filter((l) => now() - Date.parse(l.at) < 7 * 864e5);
 for (const k of Object.keys(state.sessions)) if (now() - state.sessions[k].at > 7 * 864e5) delete state.sessions[k];
+state.walks = (state.walks || []).filter((w) => now() - Date.parse(w.at) < 60 * 864e5);
 { const live = new Set(open().map((i) => i.id)); for (const m of [state.tries, state.reviews, state.approved, state.asks, state.confirms]) for (const k of Object.keys(m || {})) if (!live.has(k.split(":")[0])) delete m[k]; }
 saveState();   // before the heartbeat, which can fail: what this pass started must be on disk either way
 if (!DRY && !HANDOFF) { const r = await db("/rest/v1/system_team?id=is.true", { method: "PATCH", body, prefer: "return=minimal" }); if (r.status >= 300) throw new Error("could not write the heartbeat: " + why(r)); }
