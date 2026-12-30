@@ -77,6 +77,9 @@ export function buildPublish(b, { now = new Date() } = {}) {
       // only the part before that is the first ascent, and only that is compared.
       const held = key === "fa" && typeof stored === "string" ? stored.split(/[\s.,;(]*\bF[FW]A\b/i)[0] : stored;
       if (needsWriter(f) || f.shape === "object") continue; // prose is not compared by a script
+      // A count below the field's own floor (0 pitches, the catalog's default on 185,000 climbs) is nothing recorded,
+      // not a figure a publisher can disagree with.
+      if (f.shape === "int" && f.min >= 1 && typeof stored === "number" && stored < f.min) continue;
       // A name the page holds with more after it (a date, "lot on Gorge Road") is the same name, not a difference.
       const flat = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const within = (key === "fa" || key === "parking_name") && typeof held === "string" && typeof x.value === "string" && flat(x.value).length >= 8 && flat(held).startsWith(flat(x.value));

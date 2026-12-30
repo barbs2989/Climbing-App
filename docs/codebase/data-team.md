@@ -165,6 +165,9 @@ were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 - **A remark in place of a value**: "type not stated", or an anchor that is "newly replaced".
 - **A canyon's side given as the `face`**: the east wall of a canyon faces west, so it reads backwards there.
 
+A re-check also passes over a stored **0 pitches**: it is the catalog's default on about 185,000 climbs and means
+nobody recorded a count, so a publisher saying 1 is not a disagreement for the owner.
+
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
 A text fails when any of these is true:

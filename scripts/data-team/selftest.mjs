@@ -279,6 +279,13 @@ const p6 = pub.buildPublish(b6);
 ok(!p6.routeJob.length && !Object.keys(p6.enrich).length, "a re-check writes nothing to a page");
 ok(p6.parked.some((p) => p.field === "length_m") && p6.counts.confirmed_live === 1 && p6.ledgerOnly.r1.ledger[0].field === "fa", "a live value that disagrees goes to the owner; one that agrees is locked as it stands");
 
+const b7 = B();
+b7.line = "verify"; b7.targets[0].stored = { pitches: 0 }; b7.targets[0].wanted = ["pitches"];
+b7.facts = [{ ...b4.facts[0], field: "pitches", value: 1 }];
+const p7 = pub.buildPublish(b7);
+b7.targets[0].stored = { pitches: 2 };
+ok(!p7.parked.length && !p7.counts.confirmed_live && pub.buildPublish(b7).parked.length === 1, "0 pitches is nothing recorded, not a figure a publisher disagrees with; 2 against 1 is");
+
 // ── 7. the research log, the scoreboard, the queue ────────────────────────────────────────────────────────────
 b4.texts[0].copy.status = "pass";
 b4.published = { applied: true, fields: ["r1/length_m", "r1/fa", "r1/overview"] };
