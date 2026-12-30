@@ -61,7 +61,7 @@ const [edits, flags, fields, verdicts, proposals] = await Promise.all([
   // answers 400, which would stop the whole nightly check; read without it then (nothing can be marked yet).
   get("contributions?select=id,route_id,area_id,field,value,reason,review_note,challenges_lock,contributor,created_at&kind=eq.field&status=eq.pending&order=created_at.asc&limit=1000")
     .catch((e) => { if (!/challenges_lock/.test(String(e && e.message))) throw e; return get("contributions?select=id,route_id,area_id,field,value,reason,review_note,contributor,created_at&kind=eq.field&status=eq.pending&order=created_at.asc&limit=1000"); }),
-  get("route_flags?select=id,route_id,field,note,created_at&status=eq.open&order=created_at.asc&limit=1000"),
+  get("route_flags?select=id,route_id,field,section,fields,note,created_at&status=eq.open&order=created_at.asc&limit=1000"),
   get("contribution_fields?select=form_key,column_name,label,is_prose"),
   get("review_ai_verdicts?select=item_kind,item_id,item_hash,verdict,confidence,checked_at&limit=5000"),
   // 0505: proposed climbs and areas get a verdict too. area_id is the area a climb is filed in, or an area's PARENT.
@@ -121,12 +121,16 @@ for (const rows of clusters.values()) {
 for (const fl of flags) {
   const f = fieldBy[fl.field];
   const r = routeBy[fl.route_id];
+  // 0701: a section flag is about every detail in the section, so the checker reads them all, by label. Its `field`
+  // goes out empty, which sends it to the owner: one value cannot fix a section, whatever its heading's detail is.
+  const inSection = fl.section ? (fl.fields || []).map((k) => fieldBy[k]).filter((x) => x && x.column_name) : null;
+  const cur = inSection ? (r ? Object.fromEntries(inSection.map((x) => [x.label, r[x.column_name] ?? null])) : null) : f && r ? (r[f.column_name] ?? null) : null;
   items.push({
-    item_kind: "flag", item_id: fl.id, item_hash: itemHash({ n: fl.note, f: fl.field, cur: f && r ? (r[f.column_name] ?? null) : null }),
-    route_id: fl.route_id, area_id: null, field: fl.field,
-    field_label: fl.field ? (f ? f.label : fl.field) : "Whole route", column: f ? f.column_name : null,
+    item_kind: "flag", item_id: fl.id, item_hash: itemHash({ n: fl.note, f: fl.field, ...(fl.section ? { s: fl.section } : {}), cur }),
+    route_id: fl.route_id, area_id: null, field: inSection ? null : fl.field,
+    field_label: fl.section ? `Whole section: ${fl.section}` : fl.field ? (f ? f.label : fl.field) : "Whole route", column: !inSection && f ? f.column_name : null,
     route: routeCtx(r),
-    current_value: f && r ? (r[f.column_name] ?? null) : null,
+    current_value: cur,
     suggested_value: null, climber_note: fl.note, removes_something: false, also_ids: [], climbers: 1,
     created_at: fl.created_at,
     previous_verdict: verdictBy["flag:" + fl.id] || null,

@@ -824,7 +824,7 @@ begin
   lvl := 'medium';
   if f.is_gear and r.gear_confidence = 'inferred' then lvl := 'low'; end if;
   if f.is_prose and coalesce(r.auto_generated, false) then lvl := 'low'; end if;
-  if lvl = 'medium' and exists (select 1 from route_flags where route_id = r.id and field = p_field and status = 'open') then
+  if lvl = 'medium' and exists (select 1 from route_flags where route_id = r.id and (field = p_field or p_field = any(fields)) and status = 'open') then
     lvl := 'low';
   end if;
   return lvl;
@@ -4918,8 +4918,8 @@ begin
 end;
 $function$;
 
--- file_route_flag(p_route_id text, p_field text, p_note text) · may call: authenticated, service_role
-CREATE OR REPLACE FUNCTION public.file_route_flag(p_route_id text, p_field text, p_note text)
+-- file_route_flag(p_route_id text, p_field text, p_note text, p_section text, p_fields text[]) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.file_route_flag(p_route_id text, p_field text, p_note text, p_section text DEFAULT NULL::text, p_fields text[] DEFAULT NULL::text[])
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -4929,6 +4929,8 @@ declare
   uid uuid := auth.uid();
   v_id uuid;
   v_note text := nullif(btrim(coalesce(p_note, '')), '');
+  v_section text := left(nullif(btrim(coalesce(p_section, '')), ''), 80);
+  v_fields text[];
 begin
   if uid is null then raise exception 'sign in to flag route information' using errcode = '42501'; end if;
   if not is_active_user(uid) or not can_flag(uid) then raise exception 'Your account cannot flag route information right now.' using errcode = '42501'; end if;
@@ -4937,13 +4939,17 @@ begin
   if p_field is not null and not exists (select 1 from contribution_fields where form_key = p_field) then
     raise exception 'unknown field: %', p_field;
   end if;
+  -- 0701: a section flag names its section and carries the details the section shows. Only known details are kept.
+  if v_section is not null then
+    select array_agg(form_key order by form_key) into v_fields from contribution_fields where form_key = any(p_fields);
+  end if;
   if not is_admin(uid) and (select count(*) from route_flags where reporter = uid and created_at > now() - interval '24 hours') >= 5 then
     raise exception 'You’ve flagged a lot today — try again tomorrow.';
   end if;
-  insert into route_flags (route_id, field, note, reporter)
-  values (p_route_id, p_field, left(v_note, 1000), uid)
-  on conflict (reporter, route_id, coalesce(field, '')) where status = 'open'
-  do update set note = excluded.note, created_at = now()
+  insert into route_flags (route_id, field, note, reporter, section, fields)
+  values (p_route_id, p_field, left(v_note, 1000), uid, v_section, v_fields)
+  on conflict (reporter, route_id, coalesce(field, ''), coalesce(section, '')) where status = 'open'
+  do update set note = excluded.note, fields = excluded.fields, created_at = now()
   returning id into v_id;
   return v_id;
 end;
@@ -9332,11 +9338,11 @@ begin
   update route_flags set status = p_status, resolved_at = now(), resolved_by = uid, resolution_note = v_note where id = p_id;
   insert into moderation_actions (actor, action, target_kind, target_id, target_owner, note)
   values (uid, case p_status when 'fixed' then 'flag_fixed' else 'flag_dismissed' end, 'route_flag', p_id::text, f.reporter,
-          f.route_id || '/' || coalesce(f.field, '*') || coalesce(': ' || v_note, ''));
+          f.route_id || '/' || coalesce(f.section, f.field, '*') || coalesce(': ' || v_note, ''));
   perform _notify(f.reporter, 'flag_resolved',
     case p_status when 'fixed' then 'Thanks — the route page was fixed' else 'Your flag was reviewed' end,
     'On ' || coalesce((select name from routes where id = f.route_id), 'a route') ||
-    case when f.field is not null then ' (' || coalesce((select label from contribution_fields where form_key = f.field), f.field) || ')' else '' end ||
+    case when f.section is not null then ' (' || f.section || ')' when f.field is not null then ' (' || coalesce((select label from contribution_fields where form_key = f.field), f.field) || ')' else '' end ||
     case p_status when 'fixed' then ': fixed.' else ': no change was needed.' end || coalesce(' ' || v_note, ''),
     jsonb_build_object('route', f.route_id, 'field', f.field, 'flag', f.id));
 end;

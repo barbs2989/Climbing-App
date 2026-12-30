@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { C, ROUTE_GAP, RSL as SL } from "../../ClimbMatchCore.jsx";
 import { FACT_FIELD } from "../../lib/cragFactField.js";
-import { ConfidenceCtx, firstEditable } from "../../lib/confidence.jsx";
+import { ConfidenceCtx, SectionFlag, firstEditable } from "../../lib/confidence.jsx";
 import EditIconButton from "./EditIconButton.tsx";
 import CragFactRows, { type CragFact } from "./CragFactRows.tsx";
 
@@ -26,4 +26,4 @@ export function CragFactPencil({title,rows,onEdit}: Pick<CragFactSectionProps,"t
   return onEdit&&first?<EditIconButton onClick={function(){onEdit(first);}} title={"Edit "+title.toLowerCase()}/>:null;}
 
 export default function CragFactSection({title,rows,onEdit,onEditArea}: CragFactSectionProps){
-  return <div style={{marginBottom:ROUTE_GAP}}><SL action={<CragFactPencil title={title} rows={rows} onEdit={onEdit}/>}>{title}</SL><div style={{background:C.card,borderRadius:12,padding:"2px 16px"}}><CragFactRows rows={rows} onEdit={onEdit} onEditArea={onEditArea}/></div></div>;}
+  return <div style={{marginBottom:ROUTE_GAP}}><SL action={<><SectionFlag title={title} items={rows.map(function(f){return f[0];})}/><CragFactPencil title={title} rows={rows} onEdit={onEdit}/></>}>{title}</SL><div style={{background:C.card,borderRadius:12,padding:"2px 16px"}}><CragFactRows rows={rows} onEdit={onEdit} onEditArea={onEditArea}/></div></div>;}

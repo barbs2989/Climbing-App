@@ -115,6 +115,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   **Non-finding, measured 2026-11-11:** `route_field_confidence` had no rows, so no manual "high"
   override locks an empty field, even though `_route_field_level_for` reads the override before the
   empty test.
+  Since 2026-12-30 it also holds that each facts card and crag facts section has ONE flag, on its heading, for
+  everything it prints (owner: the flag in TECHNICAL STATS filed *Flag Grade*), and that every fact label pushed in
+  `TechStats.tsx` maps through `factFields()` to a real `contribution_fields` key (read from the migrations; derived
+  tiles are listed as exempt). It cannot see a label built at run time, such as `climbLabel`.
 - **`check:editable-coverage`** asserts that every `routes` column in the schema snapshot either has
   an editor (a `contribution_fields` row names it as a `column_name`) or is declared in the script's
   `NEVER` map with a reason a reviewer can check (identity, derived numbers, owner-curated lists,
