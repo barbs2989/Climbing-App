@@ -136,6 +136,8 @@ ok("printSheet takes an opened window", /function printSheet\(title,bodyHtml,toa
 const db = readDbSource();
 const reader = (db.match(/export async function fetchCragGuide[\s\S]*?\n\}/) || [""])[0];
 ok("the tick read's failure sets ticksFailed", /catch \(e\) \{ ticksFailed = true; \}/.test(reader));
+const ticksFinished = (/** @type {string} */ code) => /select\("route_id,tick_type,stars"\)/.test(code) && /if \(isCompletedTick\(l\.tick_type, l\.stars\)\) done\.add\(/.test(code);
+ok("Done is ticked for a finished climb only, never an attempt, a project or a conditions-only report", ticksFinished(reader));
 ok("the reader marks a cut read", /cut = true/.test(reader));
 ok("a photo with no drawn line does not count toward the topo cap, and the cut is marked", /\.filter\(\(t\) => t\.url && t\.lines\.length\)[\s\S]*topoCut = drawn\.length > CRAG_GUIDE_MAX_TOPOS/.test(reader));
 ok("the topo read's failure sets topoFailed, and it reads visible wall photos only", /catch \(e\) \{ topos = \[\]; topoFailed = true; \}/.test(reader) && /\.eq\("moderation", "visible"\)\.eq\("area_photo", false\)/.test(reader) && /l\.moderation === "visible"/.test(reader));
@@ -143,6 +145,7 @@ ok("the topo read's failure sets topoFailed, and it reads visible wall photos on
 // INJECTION: each rule above must be able to fail.
 console.log("6. injection cases (each must FAIL the rule it targets)");
 const inj = [
+  ["an attempt ticked as done reads as finished", () => ticksFinished(reader.replace("if (isCompletedTick(l.tick_type, l.stars)) ", ""))],
   ["an unescaped name reads as escaped", () => escaped(html.replace("&lt;script&gt;", "<script>"))],
   ["a window opened after the await reads as before", () => opensFirst(fn.replace("window.open(", "later(").replace("await fetchCragGuide(", "await fetchCragGuide(window.open("))],
   ["two lines of one climb on a photo read as one", () => [...G.topoPlacements(tsecs, [{ ...redrawn, lines: redrawn.lines.map((l) => ({ ...l, route_id: l.created_at < "2026-03" ? "r1" : "r3" })) }]).values()][0][0].lines.length === 1],

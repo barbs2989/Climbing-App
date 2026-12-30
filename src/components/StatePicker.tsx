@@ -76,7 +76,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
         {isLoading ? <LoadingRows C={C} label={`Loading ${nouns}…`} style={{ marginTop: 8 }}/>
           : inCountry.length ? <div style={{ marginTop: 8, borderTop: "1px solid " + C.borderLight, columnCount: 2, columnGap: 28 }}>{sorted.map((x: StatePickerState) => (
             <button key={x.id} onClick={() => onPick(x)} aria-label={x.name + (x.route_count != null ? ", " + x.route_count.toLocaleString() + (x.route_count === 1 ? " climb" : " climbs") : "")} style={r}>
-              <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "break-word" }}>{x.name}</span>
+              <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "break-word" }}>{x.name}</span>{" "}
               <span aria-hidden="true" style={{ height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{max && x.route_count ? <span style={{ display: "block", height: "100%", width: Math.max(3, Math.round(x.route_count / max * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>
               <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textSub, textAlign: "right", whiteSpace: "nowrap" }}>{x.route_count != null ? x.route_count.toLocaleString() : ""}</span>
               <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>
@@ -103,7 +103,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
     const sorted = sort === "most" ? list.slice().sort((x, y) => (y.route_count || 0) - (x.route_count || 0) || x.name.localeCompare(y.name)) : list;
     return <div style={{ borderTop: "1px solid " + C.borderLight }}>{sorted.map(x => (
       <button key={x.id} onClick={() => pick(x)} aria-label={x.name + (x.route_count != null ? ", " + x.route_count.toLocaleString() + (x.route_count === 1 ? " climb" : " climbs") : "")} style={rowStyle}>
-        <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "anywhere" }}>{x.name}</span>
+        <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "anywhere" }}>{x.name}</span>{" "}
         <span aria-hidden="true" style={{ height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{max && x.route_count ? <span style={{ display: "block", height: "100%", width: Math.max(3, Math.round(x.route_count / max * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>
         <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textSub, textAlign: "right", whiteSpace: "nowrap" }}>{x.route_count != null ? x.route_count.toLocaleString() : ""}</span>
         <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>

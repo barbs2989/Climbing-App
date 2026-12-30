@@ -165,9 +165,10 @@ const CASES = [
     // Anchored on the bare statement, NOT on a line with leading whitespace: the indentation
     // moved under a rebase and check:injection-anchors reported this ROTTED. An anchor that
     // matches nothing proves nothing -- the guard still prints ok with the rule unexercised.
-    edit: (s) => s.replace("const myConnQ=useMyConnections(uid);",
+    // (the friends read it used to sit on left for lib/useFriends.js on 2026-12-26; this is the statement that stayed)
+    edit: (s) => s.replace("const connHydratedRef=useRef(false);",
       "/* NOT: mutualCount(c.id,connections.map(x=>x.id)), and NOT CLIMBERS.find — see 0182. */" + NL +
-      "const myConnQ=useMyConnections(uid);"),
+      "const connHydratedRef=useRef(false);"),
     expect: "pass",
   },
   {

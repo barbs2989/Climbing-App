@@ -58,7 +58,8 @@ if (!DECL.test(app)) {
       if (app[i] === "(") d++;
       else if (app[i] === ")") { d--; if (d === 0) { end = i; break; } }
     }
-    const args = end > 0 ? app.slice(at + "useComments(".length, end) : "";
+    // on one line: the call is written over several in lib/useCommentThreads.js, and the message below is one sentence
+    const args = (end > 0 ? app.slice(at + "useComments(".length, end) : "").replace(/\s+/g, " ").trim();
     if (end < 0) {
       problems.push("could not balance the `useComments(...)` argument list — refusing to judge it.");
     } else if (!/areaCommentTargets/.test(args)) {
@@ -78,7 +79,7 @@ if (!/areaCommentTargets\.length\s*\?/.test(app)) {
 
 // The exclusion, copied from the seed instance rather than invented: a country or a state is too
 // broad to discuss. Asserted so a later edit cannot quietly widen it to the whole world.
-if (!/areaCommentTargets[\s\S]{0,200}\["world","country","state"\]/.test(app)) {
+if (!/areaCommentTargets[\s\S]{0,200}\["world",\s*"country",\s*"state"\]/.test(app)) {
   problems.push("area comments no longer exclude world/country/state — a continent is not a conversation.");
 } else {
   ok("world/country/state are excluded from area comments");

@@ -44,7 +44,8 @@ const bail = (guard, msg) => {
 // must see BOTH, or a component in the new folder is invisible to it — the #547 shape again, one
 // directory over. So the list is built here, once, and every guard takes it from here.
 //
-//   componentFiles(root)             → every .jsx/.tsx under lib/ (flat) and src/components/ (recursive)
+//   componentFiles(root)             → every .jsx/.tsx under lib/ (flat) and src/components/ (recursive),
+//                                      plus each hook moved out of App (lib/use<Thing>.js in MOVED)
 //   componentFiles(root, { js: true }) → ...plus the .js/.ts modules beside them (db.js, auth.js, ...)
 //
 // Root-relative, sorted, so two guards agree on the order. lib/ missing or empty is a hard failure
@@ -68,6 +69,10 @@ export function componentFiles(root, { js = false, guard = "a guard" } = {}) {
   };
   const comp = path.join(root, "src/components");
   if (fs.existsSync(comp)) walk(comp);
+  // A HOOK moved out of App (lib/use<Thing>.js, registered in MOVED) is App's own code: it shows toasts and makes
+  // writes. It is a .js file, which the default list leaves out, so a guard that walks "the component files" beside
+  // a raw read of ClimbMatch.jsx would stop seeing it (check:preview-claims counted 11 fewer toasts, 2026-12-26).
+  for (const f of MOVED_ALL) if (/^lib\/use\w+\.js$/.test(f) && !out.includes(f) && fs.existsSync(path.join(root, f))) out.push(f);
   return out.sort();
 }
 
@@ -278,6 +283,50 @@ export const MOVED = {
     "src/components/PartnerRequirementsPanel.tsx",
   ],
   "ClimbMatch.jsx": [
+    // A HOOK, not a component: App's offline-states state and handlers (2026-12-26, the first slice of App's own
+    // state to move out). Same contract: one `export default function`, every import on one line.
+    "lib/useOfflineStates.js",
+    "lib/useRouteRatings.js", // the open climb's stars, difficulty breakdown and hazard votes (2026-12-26)
+    "lib/useCommentThreads.js", // which comment threads are read, and what a climber can do to a comment (2026-12-26)
+    "lib/useMyItineraries.js", // the trip plans a climber saved for themselves (2026-12-26)
+    "lib/usePushPermission.js", // phone notifications on this device: the ask, on and off, the tapped notification (2026-12-26)
+    "lib/useGroupFeeds.js", // every group's posts and events as the screens read them: the read half of groups (2026-12-26)
+    "lib/useGroupDiscover.js", // finding a group to join: the filters, Near you, the list, Recommended for you (2026-12-26)
+    "lib/useCrewUpdates.js", // what a crew shares: size, meeting spot, dates, float plan, itinerary, gear (2026-12-26)
+    "lib/useGroupPageState.js", // what the open group's page remembers: drafts, the post being edited, the sort (2026-12-26)
+    "lib/useGroupPostActions.js", // editing, pinning, reacting to, saving and deleting a post in a group (2026-12-26)
+    "lib/groupFeedOrder.js", // which of a group's posts show, and in what order (2026-12-26)
+    "lib/groupRoster.js", // who is in the open group: the one list the count and the rows read (2026-12-26)
+    "lib/useGroupEventActions.js", // RSVP, invite, cancel, and a host's repeating series (2026-12-26)
+    "src/components/GroupPage.tsx",
+    "src/components/GroupEventPage.tsx",
+    "src/components/GroupEventInvite.tsx",
+    "src/components/GroupFriendPicker.tsx",
+    "src/components/GroupInviteSheet.tsx",
+    "src/components/GroupFormSheet.tsx",
+    "src/components/AppMenu.tsx",
+    "src/components/CrewInvitePrompt.tsx",
+    "src/components/ListShareSheet.tsx",
+    "src/components/SendToFriends.tsx",
+    "src/components/SendButton.tsx",
+    "src/components/MutualFriendsSheet.tsx",
+    "lib/useGroupFormActions.js", // creating, saving, handing over and deleting a group (2026-12-26)
+    "lib/groupDraft.js", // the group form's draft into the fields it is saved with, or what still has to be fixed (2026-12-26)
+    "src/components/GroupJoinAskSheet.tsx",
+    "src/components/GroupReportSheet.tsx",
+    "src/components/GroupMemberActionSheet.tsx",
+    "src/components/GroupPostCard.tsx",
+    "src/components/GroupPostMenu.tsx",
+    "src/components/GroupPostShareSheet.tsx",
+    "src/components/GroupComments.tsx",
+    "lib/useGroupMembership.js", // getting into a group and out of one, and the one button that does it (2026-12-26)
+    "lib/useChatSending.js", // sending a message, photo or video, to a climber or a crew (2026-12-26)
+    "lib/useCrewJoinRequest.js", // asking to join a crew, and taking it back (2026-12-26)
+    "lib/useStartCrew.js", // starting a crew: the card, the row, the invites, the day (2026-12-26)
+    "lib/useCrewMembers.js", // who is in a crew: invites, requests, the vote to remove, handing over, leaving (2026-12-26)
+    "lib/useCrewDays.js", // how a crew settles on a day: the six handlers behind the days on a crew card (2026-12-26)
+    "lib/useFriends.js", // friends and friend requests: the lists, the read that fills them, send / take back / accept / decline (2026-12-26)
+    "lib/usePolicyPrompt.js", // the notice asking an account to accept the current Terms and Privacy Policy (2026-12-26)
     "src/components/YearInClimbing.tsx",
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",

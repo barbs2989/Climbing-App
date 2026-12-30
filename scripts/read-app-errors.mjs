@@ -27,6 +27,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const args = process.argv.slice(2);
@@ -165,8 +166,19 @@ for (const r of rows) {
   const g = groups.get(k);
   g.n++; g.builds.add(r.build || "?"); g.paths.add(r.path || "?"); g.users.add(r.user_id || "guest"); g.earliest = r.created_at;
 }
+if (has("--places")) console.log("(--places: only where in OUR code each report points. The devices' own words are left out: anyone can send a report.)\n");
 for (const g of groups.values()) {
   const r = g.first;
+  if (has("--places")) {
+    // For the agent team (scripts/system-team/screens.md). A report's message, stack, address and browser name are
+    // typed by a device nobody controls; a file of ours and a line number are not.
+    const places = [...new Set(symbolicate(r.stack, r.build).join("\n").match(/[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:jsx?|tsx?|mjs):\d+/g) || [])].filter((p) => !p.startsWith("node_modules/") && fs.existsSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", p.replace(/:\d+$/, "")))).slice(0, 12);
+    const build = [...g.builds].filter((b) => /^[A-Za-z0-9_.-]{1,80}$/.test(b)).slice(0, 3).join(", ") || "unknown";
+    console.log(`■ ${["render", "error", "rejection", "read", "save"].includes(r.kind) ? r.kind.toUpperCase() : "REPORT"}  ${g.n}× · ${g.users.size} climber(s) · last ${r.created_at.slice(0, 16)} · build ${build}`);
+    console.log(places.length ? places.map((p) => "    " + p).join("\n") : "    (its stack does not map to a file of ours)");
+    console.log("");
+    continue;
+  }
   console.log(`■ ${r.kind.toUpperCase()}  ${r.message}`);
   console.log(`  ${g.n}× · ${g.users.size} climber(s) · last ${r.created_at.slice(0, 16)}${g.n > 1 ? " · first " + g.earliest.slice(0, 16) : ""} · path ${[...g.paths].slice(0, 3).join(", ")}`);
   console.log(`  build ${[...g.builds].slice(0, 3).join(", ")} · ${String(r.user_agent || "").slice(0, 90)}`);

@@ -1,0 +1,80 @@
+{
+ "ut_south_face_diagonal": {
+  "area": "ut_great_white_throne",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107414650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107414650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_south_face_diagonal.txt"
+   },
+   "changed": "Two-rope sentence only; no per-pitch text. The approach gully is not a descent from the top.",
+   "pitch_count_found": 0,
+   "unsure": "The text says only to descend the route with two 50 m ropes; it is read as rappelling after topping out."
+  }
+ },
+ "nm_walking_upright": {
+  "area": "nm_east_slabs",
+  "set": {
+   "rappels": "None. Walk off down the ridge line to the north east, taking care where it is close to technical at the start.",
+   "descent_text": "Walk off along the ridge to the north east, with care early on where it verges on technical. Carry on below the steeper rock to the ridge above Bivy Cave, then descend it, more cleanly on its north side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108262967"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108262967": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_walking_upright.txt"
+   },
+   "changed": "Walk-off lines; no per-pitch text.",
+   "pitch_count_found": 0
+  }
+ },
+ "co_nuggernaut": {
+  "area": "co_tradistan_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107012202"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107012202": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_nuggernaut.txt"
+   },
+   "changed": "Two-rope sentence only; no per-pitch text.",
+   "pitch_count_found": 0,
+   "unsure": "The text describes a mix of double-rope and single-rope rappels, so two ropes are taken to be required."
+  }
+ },
+ "skip_reasons": {
+  "ut_leaving_llamaland": "no per-pitch text; rappel route with no rope length",
+  "ut_riddler_s_delight": "no per-pitch text",
+  "az_original_route_3": "no per-pitch text",
+  "ca_hindsight": "one-pitch variation on top of another route; only pointers to its rappels",
+  "ca_left_side_3": "no per-pitch text",
+  "ca_regular_route_direct_start": "under half the pitches described; rest is another route",
+  "ca_the_gulp": "variation of another route; no per-pitch text or descent",
+  "ca_west_lark": "no per-pitch text",
+  "co_kachina_wings": "no per-pitch text",
+  "nm_route_2": "no per-pitch text",
+  "nv_battery_park": "no per-pitch text",
+  "ut_east_face_3": "only a terse grade list; rappel route may need two ropes and reach is doubtful",
+  "ut_gatekeeper_crack": "no per-pitch text",
+  "ca_balance_bitch": "first four pitches are another route",
+  "ca_descending_ascending_vertical_elevation_dave": "no per-pitch text; the rappels given are the way in to the base, not a descent from the top",
+  "ca_goodrich_pinnacle_left_side": "no per-pitch text; rappel with no rope length",
+  "ca_northeast_farce": "no per-pitch text",
+  "ca_the_acolyte": "no per-pitch text",
+  "co_dependence": "no per-pitch text",
+  "co_green_slab_original_route": "Review: text counts 4 to 5 pitches against 6 stored, so the descent line is out; no per-pitch table",
+  "nv_high_anxiety": "Review: walk-off is only the secondary option and stops at a landmark, not the base; rappel option is another route with two ropes",
+  "co_southeast_overhang": "Review: only 2 of 5 pitches described, the other 3 get one phrase; no descent given"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "nc_the_fabulous_thunderbird": {
+  "area": "nc_victory_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin from a patch of dirt at the far left of the wall and follow a small corner or weakness up to a good ledge, where you build a gear anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the corner system and belay on the next ledge, using your own anchor."
+   },
+   {
+    "pitch": "3",
+    "notes": "Pick the easiest line to the top, tending somewhat right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107020250"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107020250": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_fabulous_thunderbird.txt"
+   },
+   "changed": "Three short pitch entries and the two-rope sentence; no grades or lengths given. Review: kept the two-rope sentence: the text asks for two ropes for the rappel, and the scramble is only hedged.",
+   "pitch_count_found": 3,
+   "unsure": "The text calls for two ropes to rappel but also says a scramble down to the left may be possible; that scramble was not written."
+  }
+ },
+ "nh_conehead_direct": {
+  "area": "nh_cone_head_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at the lowest, central point of the cliff and climb the face, using the crack in places, to a belay at a big tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up and right, then work back left onto a very shallow rib and belay close to where it ends."
+   },
+   {
+    "pitch": "3",
+    "notes": "Head straight up to a shallow roof, pass through it into a V-shaped groove and follow that to the top. The top-out is dirty."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106491712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106491712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_conehead_direct.txt"
+   },
+   "changed": "Three leads numbered from the named belays; no grades, lengths or descent in the text. Review: removed route-wide gear and rock-quality remarks from single pitches.",
+   "pitch_count_found": 3
+  }
+ },
+ "nm_surfin_the_turf": {
+  "area": "nm_el_malpais",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Take a chimney about 40 feet to a ledge, move left along it and climb the crack above, the left one of the twin chimney cracks. Return to the right-hand crack when you can and follow grassy ground to a belay at a small pine. Continuing straight up instead of traversing is a slightly harder variation (5.7+)."
+   },
+   {
+    "pitch": "2",
+    "notes": "Scramble south and upward across boulders and turf to reach the top of the buttress."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Climb a steep band of orange caprock to finish in an exposed position."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106596327"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106596327": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_surfin_the_turf.txt"
+   },
+   "changed": "Three numbered pitches, a one-rope rappel line and descent text. Review: removed rappels and descent_text: the text gives no rope length or drop lengths for the two rappels.",
+   "pitch_count_found": 3
+  }
+ },
+ "tn_911": {
+  "area": "tn_911_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Just right of the cave, climb a dirty corner with some bushes to a small pinnacle and belay. Gear is plentiful on this lead."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Go straight up over a bulge onto a pocketed slab and follow the pockets to a narrow ledge with a left-facing hand crack. Place protection, then move leftward to a tree-covered ledge and anchor in the crack there. It is run out unless you trust marginal cams in the pockets."
+   },
+   {
+    "pitch": "3",
+    "notes": "Step right and follow a string of ledges and ramps to the foot of the golden corner, then climb its fine crack. Protection is good apart from the move right below the corner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111280880"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111280880": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_911.txt"
+   },
+   "changed": "Three leads numbered from the described belays; only pitch 2 has a stated grade. No descent in the text. Review: ledge wording brought back to what the text says.",
+   "pitch_count_found": 3
+  }
+ },
+ "tx_thundercrack": {
+  "area": "tx_thunderbird",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "The start can be the lower bolted line or a dihedral on either side of it. All lead to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Work up ledges and features on loose rock to the foot of the hand crack and build a belay there."
+   },
+   {
+    "pitch": "3",
+    "anchor": "slings",
+    "crux": true,
+    "notes": "Climb the 40-foot hand crack. The hardest part is at the top, where it narrows to polished finger jams and you have to reach up to a jam; slings mark the finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114297636"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114297636": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_thundercrack.txt"
+   },
+   "changed": "Three leads taken from the stated anchors; crux flagged on the crack pitch. Review: dropped an unsupported adjective; middle belay kept, the text says to set an anchor at the foot of the crack.",
+   "pitch_count_found": 3,
+   "unsure": "The middle belay at the foot of the crack is read from running prose."
+  }
+ },
+ "ny_superman_flake": {
+  "area": "ny_sugarloaf",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109473258"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109473258": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_superman_flake.txt"
+   },
+   "changed": "No per-pitch text; only the two-rope rappel sentence.",
+   "pitch_count_found": 0,
+   "unsure": "The text says to rappel with two 60 m ropes without saying outright that one rope cannot reach."
+  }
+ },
+ "ut_high_water_tower": {
+  "area": "ut_high_water_tower",
+  "set": {
+   "rappels": "With a 70-meter rope, make one rappel off the summit down to the head of pitch 1, and a second from there to the starting shelf.",
+   "descent_text": "Two rappels return you to the shelf where the climb begins, with a stop at the top of pitch 1 on the way down from the summit. A 70-meter rope reaches for both."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117030295"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117030295": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_high_water_tower.txt"
+   },
+   "changed": "No per-pitch text; one-rope rappel line and descent text for a 70 m rope.",
+   "pitch_count_found": 0,
+   "other_findings": "Route is described as aid climbing; stored discipline is trad."
+  }
+ },
+ "skip_reasons": {
+  "nc_los_desaparecidos": "pitches 2 and 3 get only a direction; rappel has no rope length",
+  "nc_north_by_northwest_variation": "writer has not climbed it; descent is a pointer to another route",
+  "nc_sentinel_chimney": "no per-pitch text; rappel elsewhere with no rope length",
+  "nc_traditional_values": "pitches 2 and 3 get only a direction; rappel has no rope length",
+  "nc_windigo": "numbering unclear (starts from a ledge reached by other climbs, route-finding disputed); rappel reach not stated for every drop",
+  "nh_the_white_buttress": "text describes only a third pitch reached via other climbs",
+  "nm_mom_s_apple_pie": "no per-pitch text; rappel has no rope length",
+  "nm_west_ridge_5": "pitch breaks not given; final rappel only barely reaches",
+  "nv_brooklyn_bridge": "only one belay named, count would not match; rappel has no rope length",
+  "nv_exibition": "no per-pitch text",
+  "nv_old_men_of_the_west": "only one pitch described; 35 m rappel is from the first pitch anchor, not the top",
+  "nv_riding_hood": "no per-pitch text",
+  "ny_white_pillar": "writer has not climbed past the first anchor",
+  "or_balanza": "no per-pitch text; descent only points at another route",
+  "tn_cave_route": "only pitch 1 of 3 described",
+  "ut_aguille_du_tangelo": "no per-pitch text",
+  "ut_bonafide": "no per-pitch text; rappels have no rope length",
+  "ut_desert_eclipse": "no per-pitch table possible; no descent given"
+ }
+}

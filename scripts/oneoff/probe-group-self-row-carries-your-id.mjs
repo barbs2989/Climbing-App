@@ -24,28 +24,13 @@
 // attempt 1) shows `+ Mod` and `✕` on BOTH rows while the passing attempt shows them on one —
 // so neither rendered row matched `_meGid`, which is only possible if a row carried the wrong id.
 //
-// THE EXPRESSIONS ARE LIFTED FROM SOURCE AND EXECUTED, never re-typed: a copy would agree with
-// itself whatever the app did. ANCHOR LOST if either moves.
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+// IT RUNS THE APP'S OWN FILE, lib/groupRoster.js (the roster left App on 2026-12-26), never a copy:
+// a copy would agree with itself whatever the app did.
+import groupRoster from "../../lib/groupRoster.js";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const src = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
 const problems = [];
 const ok = (m) => console.log("  ok    " + m);
 const fail = (m) => { console.log("  FAIL  " + m); problems.push(m); };
-
-const start = src.indexOf("var _rosterIds=");
-if (start < 0) { console.error("ANCHOR LOST: `var _rosterIds=` is not in ClimbMatch.jsx — the group roster moved"); process.exit(1); }
-// The roster expression used to end where `var mods=` began; that Moderators strip is gone (members see
-// a count, managers the roster), so the lift now ends where the posts list begins.
-const end = src.indexOf("var posts=groupPostsAll[", start);
-if (end < 0) { console.error("ANCHOR LOST: could not bound the _roster expression"); process.exit(1); }
-let block = src.slice(start, end);
-// comments out, so the explanatory prose cannot be executed or matched
-block = block.replace(/\/\*[\s\S]*?\*\//g, " ");
-if (!/_rosterIds/.test(block) || !/_asMember/.test(block)) { console.error("ANCHOR LOST: the lifted block is not the roster shape"); process.exit(1); }
 
 const OWNER = "11111111-1111-4111-8111-111111111111";
 const MATE = "22222222-2222-4222-8222-222222222222";
@@ -53,13 +38,9 @@ const MATE = "22222222-2222-4222-8222-222222222222";
 // The app's own ME: CLAUDE.md — "ME, whose id is NEVER reassigned — it is 0 signed in or out".
 const ME = { id: 0, name: "Quinn Fixture", username: "climbmatch-ci-owner" };
 
-function roster({ mem, resolvable }) {
-  const _asMember = (id) => (resolvable.indexOf(id) >= 0
-    ? { id: id, name: "@" + id.slice(0, 4), avatar: "", username: id.slice(0, 4), showName: false, _profile: true }
-    : null);
-  const fn = new Function("mem", "isMod", "_meGid", "_asMember", "ME", block + " return _roster;");
-  return fn(mem, true, OWNER, _asMember, ME);
-}
+const profile = (id) => ({ id, username: id.slice(0, 4), avatar: "" });
+const rosterOf = (mem, resolvable) => groupRoster({ cl: { _db: true }, memberIds: mem, isMod: true, meId: OWNER, profiles: resolvable.map(profile), me: ME, publicName: (p) => "@" + p.username }).roster;
+const roster = ({ mem, resolvable }) => rosterOf(mem, resolvable);
 
 // ── THE PATH: creator not in `mem`, so `_profMap` (keyed on mem) cannot hold their profile.
 const r = roster({ mem: [MATE], resolvable: [MATE] });

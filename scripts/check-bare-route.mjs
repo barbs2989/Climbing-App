@@ -237,21 +237,29 @@ for (const d of [...CRAG, "alpine"]) {
   if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
   else ok("nearby fire: not on Reports");
   // REPORTS IS ITS OWN TAB (owner, 2026-12-16: on Conditions the reports sat too far down). The reports,
-  // "Been here lately?" and the tab bar's report COUNT belong to Reports (sub-tab `conditions`) and to
-  // nothing else: the first cut of the split left the count on Conditions ("Conditions 2", with no
-  // report on that tab), which every guard here passed because none of them looked.
+  // and "Been here lately?" belong to Reports (sub-tab `conditions`) and to nothing else.
+  // THE TAB BAR CARRIES NO NUMBER (owner note, 2026-12-26: "Remove reports number on scrolling bar").
+  // Until then Reports wore the report count ("Reports 2"), and the first cut of the split had left
+  // it on Conditions ("Conditions 2", with no report on that tab). Every tab is its word and nothing
+  // more; how many reports there are is said on the Reports tab itself. Read from the bar's own
+  // buttons, on the two tabs the count has sat on, so a number put back on ANY tab fails here.
+  const tabWords = (html) => { const at = html.indexOf("data-cm-route-tabs"); if (at < 0) return null; const bar = html.slice(at, html.indexOf("</div>", at)); return (bar.match(/<button[\s\S]*?<\/button>/g) || []).map((b) => text(b).trim()); };
   {
     const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     const ACT = [{ user: "Maya Chen", date: day(3), text: "Snow to the notch.", avatar: "", condTags: ["Dry"] },
                  { user: "Leo Park", date: day(9), text: "Dry and warm.", avatar: "", condTags: ["Dry"] }];
     for (const d of [...CRAG, ...ALPINE]) {
       const r = { ...bare(d, "5.9"), activity: ACT };
-      const rep = text(render(r, "conditions")), cond = text(render(r, "forecast"));
+      const repHtml = render(r, "conditions"), condHtml = render(r, "forecast");
+      const rep = text(repHtml), cond = text(condHtml);
+      const bars = [tabWords(repHtml), tabWords(condHtml)];
+      const numbered = bars.flatMap((b) => b || []).filter((w) => /\d/.test(w));
       const leaks = ["Been here lately?", "Maya Chen", "Trip Reports", "Send Reports"].filter((k) => cond.includes(k));
       if (!rep.includes("Been here lately?") || !rep.includes("Maya Chen") || !rep.includes("Leo Park")) fail(`${d}: the Reports tab does not list the route's reports`);
       else if (leaks.length) fail(`${d}: the Conditions tab still shows what climbers reported (${leaks.join(", ")})`);
-      else if (!/Reports\s+2\s+Safety/.test(rep) || /Conditions\s+2\s/.test(rep)) fail(`${d}: the tab bar's report count is not beside Reports`);
-      else ok(`${d}: reports and their count on Reports, none on Conditions`);
+      else if (bars.some((b) => !b || !b.some((w) => /^Reports\b/.test(w)) || !b.some((w) => /^Conditions\b/.test(w)))) fail(`${d}: could not read the route page's tab bar (no [data-cm-route-tabs] buttons named Conditions and Reports), so the no-number rule was not checked`);
+      else if (numbered.length) fail(`${d}: the tab bar prints a number on a tab (${[...new Set(numbered)].join(", ")}); a tab is its word only`);
+      else ok(`${d}: reports on Reports, none on Conditions, and no number on the tab bar`);
     }
   }
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and
@@ -547,6 +555,23 @@ for (const d of [...CRAG, "alpine"]) {
     const [g, p] = d === "bouldering" ? ["V3", "R"] : ["5.9", "PG13"];
     if (!new RegExp(">" + g.replace(".", "\\.") + "</span><span[^>]*>" + p + "</span>").test(html)) fail(`${d}: the header does not draw the protection rating ${p} as its own pill right after the grade ${g}`);
     else ok(`${d}: protection rating ${p} is its own pill right after the grade`);
+  }
+  // THE FIGURES STRIP: each discipline's own set, figures only, never the walk in (owner note, 2026-12-26: "Remove
+  // walk in from the upper data section on the header ... It needs to mainly be data"). Bare = every cell says Add.
+  for (const [d, g, want] of [["sport", "5.9", ["Pitches", "Length", "Bolts"]], ["trad", "5.9", ["Pitches", "Length"]], ["toprope", "5.9", ["Length"]],
+    ["aid", "5.9 C1", ["Pitches", "Length"]], ["bouldering", "V3", ["Height", "Pads"]], ["alpine", "5.9", ["Dist", "Gain"]]]) {
+    const adds = [...render({ ...bare(d, g), pitches: null }, "overview").matchAll(/data-cm-hdr-add="([^"]+)"/g)].map((m) => m[1]);
+    const exp = [...want, "★"];
+    if (adds.join() !== exp.join()) fail(`${d}: a bare route's header strip asks for [${adds}], expected [${exp}]`);
+    else ok(`${d}: header strip asks for ${want.join(", ")} and a rating`);
+  }
+  {
+    const h = render({ ...bare("sport", "5.10a"), pitches: 3, routeFt: 280, bolts: 27, _dbArea: { id: "zz", areaType: "crag", approachMin: 13, approach: "Up the trail." } }, "overview");
+    const strip = text(h.slice(h.indexOf('data-header-strap="1"'), h.indexOf("data-cm-route-tabs")));
+    if (/walk in/i.test(strip)) fail("sport: the header prints the walk in; it belongs to the Plan tab");
+    else if (!/\b3\s+Pitches\b/.test(strip) || !/\b27\s+Bolts\b/.test(strip) || !/Length/.test(strip)) fail(`sport: the filled header strip lost a figure: ${strip}`);
+    else if (/3 pitches|long\b/.test(strip)) fail(`sport: pitches or length is said in the strap and again in the strip: ${strip}`);
+    else ok("sport: pitches, length and bolts are header figures, said once, and the walk in is not there");
   }
   // A crag route with a breakdown and a climate box but nothing that opens Plan: the breakdown on
   // Overview, CLIMATE & SEASON on the Conditions tab (owner note 2026-10-24) and NOT on Overview.

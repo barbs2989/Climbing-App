@@ -1,0 +1,297 @@
+{
+  "ca_lamont_pinnacles_v": {
+    "area": "ca_lamont_pinnacles",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start up the right-hand crack, a brief but hard stretch of finger jamming. Set the belay under the roof."
+      },
+      {
+        "pitch": "2",
+        "notes": "Move left beneath the roof, then head upward. Gear to 2 inches is advised for the route."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123421899"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123421899": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_lamont_pinnacles_v.txt"
+      },
+      "changed": "Two leads split at the belay under the roof. No grades, lengths or descent given per pitch.",
+      "pitch_count_found": 2,
+      "unsure": "The text is very brief and it is inferred that the right-hand crack is the whole first lead.",
+      "other_findings": "Text gives 5.11; stored grade is 5.10+."
+    }
+  },
+  "ca_light_bender_tower_lights_out": {
+    "area": "ca_light_bender_tower",
+    "set": {
+      "descent_text": "From the pine tree belay, move about 15 ft to a larger pine and rappel 80 ft to ledges. Walk off from there to the top notch of Echo Canyon."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/126771298"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126771298": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_light_bender_tower_lights_out.txt"
+      },
+      "changed": "Descent lines only; no table because it is unclear whether the lower scramble counts as a pitch."
+    }
+  },
+  "ca_marmot_crack": {
+    "area": "ca_voyager_rock",
+    "set": {
+      "rappels": "One rappel to the ground from the two ringed bolts on the main wall of Voyager Dome, using a 70 m rope. Shorter ropes do not reach; knot the ends.",
+      "descent_text": "Rappel once from the two ringed anchor bolts on the main wall of Voyager Dome. A 70 m rope is required to reach the ground, so tie knots in the ends."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119431187"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119431187": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_marmot_crack.txt"
+      },
+      "changed": "Single rappel line and descent from the added anchor; no table because the pitch split is not located.",
+      "unsure": "The rappel needs a full 70 m rope, though the text does not say it only barely reaches.",
+      "other_findings": "An older part of the text describes rappelling from slung nuts before the bolts were added."
+    }
+  },
+  "ca_mommy_s_little_monster": {
+    "area": "ca_upper_tier_2",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Follow the ramp toward Midnight Oil for a short distance, placing gear if wanted, then step right onto the face to reach the first bolt. Clip bolts up to a ledge, with a small piece recommended as extra protection, where you can build a gear belay or carry straight on."
+      },
+      {
+        "pitch": "2",
+        "notes": "Go left and up the easy corner, either placing gear or running it out. At its end, more bolts protect a short vertical face to the anchors, just above a big ledge."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/119406806"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119406806": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mommy_s_little_monster.txt"
+      },
+      "changed": "Two leads split at the ledge above the bolted face. No descent given. Review: marked the ledge belay as optional.",
+      "pitch_count_found": 2,
+      "unsure": "The ledge belay is offered as an option; the text also allows continuing in one lead."
+    }
+  },
+  "ca_nolina_tower_zig_zag": {
+    "area": "ca_nolina_tower",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin just right of the large nolina growing about 20 ft up, climb to it, and follow the clear left-leaning seam under the blank face. Go around the corner and build a belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Head up and right, then pick the weak points between the bulges, going left and then back right to finish. Belay from cracks on top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "None. Leave the summit on foot by the tower's uphill side, then scramble down to regain the canyon.",
+      "descent_text": "No rappel is needed: leave the summit on foot by the tower's uphill side and scramble down to regain the canyon."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/200274216"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200274216": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_nolina_tower_zig_zag.txt"
+      },
+      "changed": "Two leads and walk-off written. No grades per pitch.",
+      "pitch_count_found": 2
+    }
+  },
+  "ca_north_whizz_dome_thy_will_be_done": {
+    "area": "ca_north_whizz_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Use a small tree to gain the face, then lieback up the corner. Belay under the small roof.",
+        "grade": "5.9"
+      },
+      {
+        "pitch": "2",
+        "notes": "Undercling through the roof to reach a left-facing corner, and follow it to the top.",
+        "grade": "5.10c"
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122536338"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122536338": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_north_whizz_dome_thy_will_be_done.txt"
+      },
+      "changed": "Two leads split at the belay below the small roof. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "ca_parker_bluff_mr_parker_s_parrot": {
+    "area": "ca_parker_bluff",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "The first lead is a flared chimney, found on the pillar's right-hand side. Belay in the notch. This lead can be stretched together with the next one.",
+        "grade": "5.6"
+      },
+      {
+        "pitch": "2",
+        "notes": "Tricky face climbing above the notch leads to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123441735"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123441735": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_parker_bluff_mr_parker_s_parrot.txt"
+      },
+      "changed": "Two leads split at the notch of the pillar. No descent given.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored grade is 5.7; the text gives 5.6 for the chimney and no grade for the face above."
+    }
+  },
+  "ca_parker_bluff_whaleback_crack": {
+    "area": "ca_parker_bluff",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb a thin flake to a tree and belay there."
+      },
+      {
+        "pitch": "2",
+        "notes": "Head left to an easy crack, continue past two bolts, then work right through cracks and ledges to the summit."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/123441714"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123441714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_parker_bluff_whaleback_crack.txt"
+      },
+      "changed": "Two leads split at the tree. No rappels line: the stated drop is 150 ft and the text does not say how many ropes.",
+      "pitch_count_found": 2,
+      "other_findings": "The text gives a 150 ft rappel from the right side of the pillar, longer than one rope allows; the stored descent_text points to it without saying so."
+    },
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    }
+  },
+  "ca_sevy": {
+    "area": "ca_sunday_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the leftmost bolt line to the dihedral and follow the dihedral until the rope is nearly used up. Belay in the alcove."
+      },
+      {
+        "pitch": "2",
+        "notes": "Move right from the alcove, then climb up to the summit, where the descent trail is."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "The route finishes at the summit, where you pick up the descent trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105791725"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105791725": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_sevy.txt"
+      },
+      "changed": "Two leads split at the alcove belay, plus descent_text. No rappels line since the text does not rule one out.",
+      "pitch_count_found": 2
+    }
+  },
+  "ca_the_camel": {
+    "area": "ca_bush_dome",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start inside the chimney by a small crack that takes gear, then go deeper to pass a constriction; passing it on the outside may be possible. The rock is extremely poor with little protection for a stretch. Past it, a small ledge lets you switch to a fair crack, or stay with wide chimney technique, up to a large ledge; a couple of size 3 or 4 pieces are nice for the anchor, though sizes 1 and 2 can do."
+      },
+      {
+        "pitch": "2",
+        "notes": "A short lead of friction climbing on very gritty, poor rock, where footholds will probably need cleaning. There is just one place for protection, near the start."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106052227"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106052227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_camel.txt"
+      },
+      "changed": "Two leads written. No descent given. Review: gear sizes no longer given as inches.",
+      "pitch_count_found": 2
+    }
+  },
+  "ca_the_flare": {
+    "area": "ca_willit_pillar",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Climb the face on the right side of the big chimney system, which avoids its crumbly, poorly protected start. Continue into a right-leaning, right-facing crack system and up to a ledge. Belay here, or carry on and accept rope drag."
+      },
+      {
+        "pitch": "2",
+        "notes": "From the ledge, trend rightward and upward onto a face, where a few committing moves lead to the summit. Protection on this route calls for some skill."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105725008"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105725008": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_flare.txt"
+      },
+      "changed": "Two leads split at the ledge. No descent given. Review: marked the ledge belay as optional.",
+      "pitch_count_found": 2,
+      "unsure": "The belay is optional (continuing causes rope drag)."
+    }
+  },
+  "skip_reasons": {
+    "ca_lamont_pinnacles_true_grit": "the text says the roof has not been fully freed",
+    "ca_main_wall_26_the_fischer_king": "no per-pitch text (no belay is located)",
+    "ca_monkey_business_3": "no per-pitch text (only one belay is named, so the second lead has no clear end)",
+    "ca_north_face_21_northeast_ridge": "no per-pitch text",
+    "ca_north_ridge_3": "no per-pitch text; rappels given without a rope length or drop",
+    "ca_outer_space_solar_wind": "no per-pitch text (describes a single short bolted pitch; stored count is 2)",
+    "ca_parker_bluff_jaws": "no per-pitch text; descent fields already filled",
+    "ca_parker_bluff_your_secret_s_safe_with_me": "only one of 2 pitches described; descent fields already filled",
+    "ca_right_of_alcove_mystic_rabbit": "no per-pitch text (described as a single pitch)",
+    "ca_save_the_roll": "no per-pitch text",
+    "ca_short_story_3": "no per-pitch text",
+    "ca_southern_star_the_german_says_to_wait_here": "second pitch is only another route",
+    "ca_tahquitz_ice_surrounding_flows_north_east_farce_ice": "no per-pitch text",
+    "ca_parker_bluff_white_rabbit": "first pitch is not described (only that it ends at a tree belay)"
+  }
+}

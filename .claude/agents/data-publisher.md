@@ -24,6 +24,9 @@ it wrote. You never write to the database any other way, and you never see the o
    and the undo file paths it printed. Do not try to repair anything.
 5. Record: `npm run data-team -- record <batch>`
 
+**A `proofread` batch** has no `publish` step. When you are told to apply one whose preview was clean, run
+`npm run data-team -- advance <batch>` once. It must end `done:`; anything else, STOP and report the lines.
+
 ## Report
 
 Fields written, fields locked, live values confirmed, fields left blank by the copy check, items for the owner

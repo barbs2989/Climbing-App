@@ -14,6 +14,8 @@ npm run build      # production build to dist/ — runs every guard in build:gua
 npm run preview    # serve the built dist/ locally
 npm run errors:read # what crashed on climbers' phones (app_errors), grouped, each stack frame mapped back to file:line via the build's source maps (service key, DB gate)
 npm run ops:status # is anything on main red, and since WHEN? every workflow's state, how often each cron REALLY ran, open Dependabot + stale PRs (gh only; the Ops status workflow keeps ONE ops-status issue in step)
+npm run system:map # the Review desk's System map as an outline, read off the code: every part and what it needs (-- --json for all of it)
+npm run system:watch # one pass of the agent team's manager: test every part, decide what is a problem, move each one a step (service key; -- --dry writes nothing, -- status prints where things stand)
 npm run clean:worktrees # list worktrees + local branches whose PR merged (idle 24h, nothing untracked or precious); -- --apply removes them
 
 # ── Guard infrastructure — notes: docs/guards/infrastructure.md ──
@@ -21,11 +23,14 @@ npm run check:drift# does the live site actually serve the current tip of main?
 npm run check:ci-cancel # can a guard running on main be cancelled by the next merge? (in build)
 npm run check:quiet-box-wiring # every BROWSER probe refuses an oversubscribed box BEFORE launching one (in build)
 npm run check:guard-wiring # every guard RUNS, is named here, and this file agrees about its CREDENTIAL (in build)
+npm run check:system-map # is EVERYTHING in the app on a part of the System map (tables, functions, schedules, workflows, hosts, tabs), does every part have a complete How-it-works page (docs/system/), and do the agent team's rules hold on made-up inputs? (in build)
 npm run check:action-versions # no workflow pins an action below the version we moved to (in build)
 npm run check:portable-scripts # no script uses a spelling that breaks on WINDOWS: a URL's .pathname as a path, npx/npm spawned by name, import() of a bare path (in build)
 npm run check:types # every TypeScript file under src/ type-checks, strict — Vite strips types and checks nothing (in build)
 npm run type-check # the same as check:types, under the name the owner asked for
 npm run lint # ESLint, every rule an error: unused variables, `any`, rules-of-hooks + hook dependency arrays; ZERO findings, no baseline file, every disable names its rule and a reason (in build)
+npm run check:same-code -- old.jsx lib/useCrewDays.js meRankDate,meAgreeDates # is each function that moved the same code, formatting and comments aside? (not in the build; run it on every move out of App)
+npm run measure:app-seams -- --where showToast # where one of App's names is declared and read (line:column, render time or later); --seed pushBusy,pushAsk --shared showToast,save,uid measures how cleanly that state could leave App for a hook (ARCHITECTURE.md)
 npm run measure:guard-reach -- --out before.json # ...then --out after.json --compare before.json: did moving code make a guard go BLIND? (hand-run around every extraction)
 
 # ── Static code guards — notes: docs/guards/static-code.md ──
@@ -40,6 +45,7 @@ npm run check:no-nul  # no source file git would treat as BINARY, so diffs stay 
 npm run check:double-submit # a button tapped twice writes ONCE: every non-idempotent insert exported from lib/db.js is wrapped by lib/inflight.js `once` (in build)
 npm run check:save-helper # one way to save (lib/save.js): a failed write undoes the change and says so in one wording; the crew, friend and chat writes in ClimbMatch.jsx go through it; Edit profile says it is saving, then that it saved (in build)
 npm run check:one-home # a rule stated in one place stays there: the distance between two points (lib/geo.js), the unit factors (lib/unitFactors.js), which ticks are a completed climb (lib/ticks.js), month names (lib/months.js), how a day is written (core dayText), who is signed in (lib/sessionUid.js), seasons, scale names (in build)
+npm run check:db-import-cycles # no file of the data layer (lib/db.js, lib/db-*.js) imports another in a circle, and none imports "./db.js"; then its self-test
 npm run check:no-secrets # no Supabase service key, service_role JWT, or literal anon key / project URL in source (in build)
 npm run check:safe-href # no link can run script: every dynamic href goes through safeHref(), and both builds carry the CSP (in build)
 npm run check:script-roots # no script reads the app files of somebody ELSE's worktree (in build)
@@ -82,7 +88,7 @@ npm run check:message-delivery # a message from a SECOND real account arrives, a
 npm run check:block-guarantees # blocked: cannot read, message or crew-invite you (2 real accounts; hand-run)
 npm run check:new-climber-journey # a new climber onboards, opens a crew, removes a friend — did any of it reach the DB? (hand-run)
 npm run check:overlay-scroll # no overlay pane may chain its scroll to the page behind
-npm run check:pinned-dismiss # a popup's ✕ / ← Back stays on screen, and tappable, scrolled to the end; and a popup OPENS at its top unless it edits one field
+npm run check:pinned-dismiss # a popup's ✕ / ← Back stays on screen, and tappable, scrolled to the end, and DOES something when pressed; and a popup OPENS at its top unless it edits one field
 npm run check:overlay-fullscreen # on a phone every popup COVERS the screen as a page; the app behind never shows through
 npm run check:a11y-badges # no control announces two fragments welded into one token
 npm run check:selected-state # a control that LOOKS selected must SAY it is selected
@@ -147,6 +153,7 @@ npm run check:notifications-steady # the notification list does not come and go 
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
+npm run check:skill-guides # every profile skill opens a card, and each card is whole: what, when, 3-5 points, keeping it current, with a new partner, 2-3 links, a course kind (in build; `-- --live` also fetches every link)
 
 # ── The route page — notes: docs/guards/route-page.md ──
 npm run check:bare # renders a route with NO enrichment — the shape 99.5% of them have
@@ -327,6 +334,7 @@ npm run check:migrations # two migrations must never share a number (in build)
 npm run check:migration-replay # does supabase/migrations rebuild an EMPTY database, as a Supabase preview does? (--compare-live: into the LIVE schema)
 npm run check:profile-privacy # PGlite replay, then profiles read as anon/authenticated: hidden name/photos and private columns refused, every app select list still allowed; and signed out, climb_logs.partners is refused while every other climb_logs column is granted, and every invoker function a guest can call that reads climb_logs still runs (CI on a PR touching a migration or lib/db.js; 0434/0501/0540)
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
+npm run check:private-data # PGlite replay, then: can somebody see, change or take what is not theirs? the journeys of a group, a crew, an email invite and a friendship, with everyone in between (invited, asked, left, blocked), then EVERY table as a stranger and as a guest (read, change, delete, forge). A new table is tested without being listed. Runs in GitHub on every pull request that touches supabase/ (private-data.yml); ~1-2 min
 npm run check:vouch-rules # PGlite replay, then VOUCHES (0640) driven as each climber: a vouch rests on a shared climb (your log naming them, or a crew trip you were both on), says at least one thing, can be hidden by its receiver, is silenced by a block or a ban, is read signed-in only, and the counts count only what shows (hand-run)
 npm run check:crew-trip-day # PGlite replay, then crews driven through ticks, orders, picks and locks: the STORED day (what trip reports read) is the day the card says is Locked in, after every write (hand-run, 0560)
 npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys; a restricted account can write nothing another climber sees, through a table or a function, unless it is listed with a reason (in build)

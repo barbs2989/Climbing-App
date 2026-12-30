@@ -105,11 +105,16 @@ export const TOP_PROBES = {
 // the payload, and it is FAIL-CLOSED: a dialog state that is neither listed here nor exempt
 // in NEEDS_EXTRA_STATE fails the run (assertKnownOverlays), so a modal added tomorrow cannot
 // quietly go unwalked. That is the property the name-shape discovery lost.
+// THE CLIMBER POP-UPS OPEN ABOUT A FRIEND (2026-12-26, owner: "Do any other buttons don't work?"). There is no made-up
+// climber to offer since the examples were removed, so these five were `null` and no walk ever opened a profile, the
+// connect sheet, the vouch form, mutual friends or Report a climber. They now take the signed-in account's first
+// friend: empty in the demo (still skipped, with the reason), a real climber in check:signed-in, which then reads the
+// pop-up and presses its way out.
 export const OVERLAY_PAYLOADS = {
   // ---- reachable only by building the screen they live inside ----
   //
-  // These two render INSIDE the openGroupId group view, and the `posts` they look up is a
-  // local of that IIFE — which is why they were exempt as unreachable. They are not
+  // These two render INSIDE the openGroupId group view (GroupPage), and the `posts` they look up is a
+  // local of it — which is why they were exempt as unreachable. They are not
   // unreachable; they need the screen around them to exist first, and every piece of that
   // screen is App state the opener can set.
   //
@@ -119,6 +124,8 @@ export const OVERLAY_PAYLOADS = {
   // what becomes the `posts` local. None of this is DB-backed — group posts are client state —
   // so no fixture could seed them, and this is the only way to reach these two in any walk.
   postMenuFor: { prep: 'setCreatedGroups([{id:"__ov_group",name:"Overlay probe group",blurb:"",location:"",disciplines:["alpine"],visibility:"public",ownerId:0,memberIds:[0],moderatorIds:[]}]);setGroupPosts({__ov_group:[{id:"__ov_post",authorId:0,text:"Overlay probe post.",date:"2026-01-01"}]});setOpenGroupId("__ov_group");', expr: '"__ov_post"' },
+  // The group page itself, the same group and post (a component whose root is the dialog since 2026-12-26).
+  openGroupId: { prep: 'setCreatedGroups([{id:"__ov_group",name:"Overlay probe group",blurb:"",location:"",disciplines:["alpine"],visibility:"public",ownerId:0,memberIds:[0],moderatorIds:[]}]);setGroupPosts({__ov_group:[{id:"__ov_post",authorId:0,text:"Overlay probe post.",date:"2026-01-01"}]});', expr: '"__ov_group"' },
   // reactPickerFor left this list on 2026-11-05: the reaction picker is Facebook's floating emoji bar now (role="group",
   // anchored to the button that opened it, no scrim), not a dialog, so there is nothing for a walk to open.
   // 4b's Share sheet: the same group view, the same post.
@@ -181,15 +188,15 @@ export const OVERLAY_PAYLOADS = {
 
   // A climber object. There is no made-up climber to open these with (the sample people left the app
   // 2026-11-26, their code 2026-12-24), so a walk records them as having no payload.
-  connectModal: { expr: "null", needsData: "a real climber" },
-  giveVouchWith: { expr: "null", needsData: "a real climber" },
-  mutualModal: { expr: "null", needsData: "a real climber" },
-  profileModal: { expr: "null", needsData: "a real climber" },
+  connectModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  giveVouchWith: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  mutualModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
+  profileModal: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
   // The `?list=<uuid>` link viewer (0199). Its one setter passes the uuid read from the address bar.
   // No list has the nil uuid, so the walk sees the "private, or deleted" state — still the dialog,
   // its heading and its ✕, which is what the walks assert on.
   sharedListId: { expr: "'00000000-0000-0000-0000-000000000000'" },
-  reportUser: { expr: "null", needsData: "a real climber" },
+  reportUser: { expr: "((connections||[])[0]||null)", needsData: "a real climber (a friend of the signed-in account)" },
   // Resume is also opened on yourself (`setResumeFor(ME)`), and that is the branch that
   // matters — `logs={resumeFor.id===0?logs:[]}` and the seed-history gate both key on it.
   resumeFor: { expr: "ME" },

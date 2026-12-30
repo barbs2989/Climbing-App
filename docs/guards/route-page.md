@@ -74,7 +74,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   finds them under the card's fallback heading, written "Rock" (CSS uppercases it), not the literal "ROCK" it used
   to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
   (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
-  - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
+  - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), and show none of them on Conditions (`forecast`). Added after the split from Conditions (#4472) shipped with the tab bar's report count still on Conditions: no guard looked, and a code review caught it. **The tab bar carries no number since 2026-12-26** (owner note: "Remove reports number on scrolling bar"): the check reads the buttons inside `[data-cm-route-tabs]` on both tabs and fails any that holds a digit, so it covers every tab and not only Reports; it also fails when it cannot find the bar, which would otherwise pass with nothing read. Until then it asserted the opposite (*Reports 2*). The count put back fails 9 assertions.
   - **Where the crux is (2026-12-25).** The owner moved the Crux sentence out of TECHNICAL STATS to head BETA. The guard renders ten disciplines with a marked `crux` and fails if it shows other than once on Overview, sits before the BETA heading (or with a stats heading between), or if an empty one offers no *+ Crux*. It reads Overview only: it cannot see a second copy on another tab.
 - **`check:stored-facts-shown`** pins four readers added by the 2026-12-25 "stored but not shown" audit: the Location
   row on a mountain, ice or mixed route (595 routes stored one; `TechStats` built the row only in its crag branch), the
@@ -1010,6 +1010,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     request of a CI run is cold**: 2.6s against the 3s anon `statement_timeout` is a measured first
     call, and `--live` now retries a 5xx (4 tries, growing pause) and still throws if it never reads.
     Locally the retry absorbed two 57014s before reading all 681 directions.
+  - **Red again for 9 days (2026-12-26): 30 live rows, ALL of them the detector being wrong**, and the
+    card had been hiding all 30. The catalog fill for other states (#4499, #4517) wrote drives in
+    wording the corpus had never seen: a road called a Trail (*"Apache Trail, which is State Route
+    88"*), a place called Moraine Lake, a ford on a gravel road, a shuttle's minutes, *"onto Mountain
+    Rd."*, a fly-in to a glacier. Each has one narrow exception (`ROAD_WORDS`, `flyIn`, `locatesLot`,
+    `roadFords`) and a corpus row. **Tie an exception to the whole phrase it was written for, and give it a
+    WALK row too**: the first cut keyed on a word ("road" anywhere, any "it bends", any "Moraine Lake") and
+    review found seven walks it let through. Measured before shipping: of 1,150 live values
+    the 30 are the only verdicts that changed, and the 2026-09-24 repair file's strings are refused
+    exactly as before.
 - **`check:crew-gear` was REMOVED (2026-10-14) with the thing it guarded.** The crew card used to
   derive a "what to bring" list from the route (`crewGearFor`, `GearTiers`); the route page already
   shows the gear a climb takes, so the card now holds the crew's OWN typed list, and each member
@@ -1512,7 +1522,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   PARTIAL when the read was cut. TOPOS (2026-12-16): a photo prints under the wall holding most of its drawn climbs, numbered to
   that wall's rows; a one-point line, a non-https photo and a photo of no listed climb are left out; URL, alt and caption
   escaped; a failed topo read SAID. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
-  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts.
+  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts. *Done* is ticked through
+  `isCompletedTick` (2026-12-26: it had ticked attempts, projects and conditions-only reports).
   - **What it cannot see.** Whether the printed page LOOKS right on paper (print one by hand), whether the live
     read stays inside the caps on a real crag, and whether a photo has LOADED before the climber prints (the page draws
     it straight from storage; a slow image prints blank until it arrives).

@@ -1,0 +1,556 @@
+{
+ "or_split_personality": {
+  "area": "or_redmans_tooth",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Start on the face uphill, leftward of the crack and trace the bolts up, then below overhanging rock until they meet that crack on the right. Bolts then lead back left over the slab beneath a big roof to a ledge with a tree at mid-height. The belay is bolted, without chains."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "From the ledge, head left to a wide chimney cleaving the whole upper pinnacle and clip bolts up into it (5.9). Scramble its broad lower part (5.5, a single bolt) until it narrows, and finish by chimneying to the top (5.8, a single bolt)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118084281"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118084281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_split_personality.txt"
+   },
+   "changed": "Two pitches, one rappel station and both descent lines. Review: removed the rappel table and both descent lines: about a 95 ft drop with no rope named.",
+   "pitch_count_found": 2
+  }
+ },
+ "or_sunspear_crack": {
+  "area": "or_sunspear_pinnacle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 9,
+    "anchor": "chains",
+    "notes": "Take the plain crack at the foot of the pinnacle to a roomy ledge with a chain anchor. Gear up to 3 inches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "notes": "Shift the belay to anchors at the far left of the ledge. About 30 feet of crack climbing gains a slab and headwall with bolts. Move slightly right and continue through the next slab and headwall, where first getting into the crack can be tricky, then up the last headwall to the summit. Gear up to 3 inches low down and 2.5 inches higher."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117632777"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117632777": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_sunspear_crack.txt"
+   },
+   "changed": "Two pitches. No descent lines: the rappel is mentioned without a rope length or drop height.",
+   "pitch_count_found": 2,
+   "other_findings": "Text mentions rappelling from two bolts without chains back to the start; reach not stated."
+  }
+ },
+ "or_tall_tail": {
+  "area": "or_brontosaur_rock",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117300144"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117300144": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_tall_tail.txt"
+   },
+   "changed": "Two-rope sentence only: the second rappel needs two ropes. No pitch table: the text gives little beyond pitch lengths.",
+   "other_findings": "Text gives pitch lengths of 150 ft and about 50 ft; rappel anchors are webbing, no chains."
+  }
+ },
+ "or_the_cave_route": {
+  "area": "or_treasure_island",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "chains",
+    "notes": "Begin from the bolted belay on the ledge about 20 feet up, reached by following the bolts from the downhill side. Aim below and left of the Fist Cave (5.7), then follow bolts onto the left slab for friction climbing (5.10a) and up into a big cave (5.9). Belay from chains inside, or carry on about 25 feet to the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Leave the cave on its left side, clipping bolts (5.8), and keep going to finish on top (5.7)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117668650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117668650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_the_cave_route.txt"
+   },
+   "changed": "Two pitches; the short start to the low belay ledge is noted inside pitch 1. Review: removed both descent lines (100 ft rappel with no rope named).",
+   "pitch_count_found": 2,
+   "other_findings": "There is a roughly 20 ft bolted start to a belay ledge below the pitch the text calls P1. Poison oak near the bottom."
+  }
+ },
+ "or_time_warp": {
+  "area": "or_clock_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The first 10 feet or so are shared with Deadbeat's Escapement. At the second bolt, break left and follow that line to the left end of a large belay ledge, where the anchors are shared."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "notes": "Climb the arete straight above the belay to the summit. Other lines also leave this ledge for the top if a different finish is wanted."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117673376"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117673376": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_time_warp.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "or_undertaker": {
+  "area": "or_steins_overlook",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 27,
+    "bolts": 9,
+    "notes": "Open with a bouldery overhanging fist crack protected low by a single bolt. A ledge gives a rest; then move rightward and muscle up a steep rounded arete past sloping bulges."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 27,
+    "bolts": 8,
+    "notes": "Work through a series of bulges, mostly avoiding wide-crack technique in the 6-inch fissure. Bolts are spaced on this route, so take care not to fall near ledges."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Top out, belay from the tree and scramble off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113643228"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113643228": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_undertaker.txt"
+   },
+   "changed": "Two pitches and a walk-down line; no rappel line since none is given. Review: removed the lowering option (no rope length given); kept the scramble off.",
+   "pitch_count_found": 2,
+   "other_findings": "Anchors carry stainless steel carabiners."
+  }
+ },
+ "or_white_raven_s_peril": {
+  "area": "or_citadel_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "notes": "The start is the lone off-width at the far left of the wall, a bolted chimney of about 30 feet at 5.8. Follow bolts onto the slab to the belay anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "crux": true,
+    "notes": "Follow bolts rightward from the belay; after the second clip comes the crux move onto a gentler slab, which can be aided on the bolt if need be. Continue up the headwall and out right under the overhang, then bolts lead left to the arete above it (5.6). The arete ends at a top belay without chains."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off along the ridge and down a faint scramble trail.",
+   "descent_text": "Walk uphill along the ridge to the traces of a rough scramble trail. It winds down about 20 feet, goes out left, then descends on the left side of Sunspear Pinnacle as you look downhill."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117633227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117633227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_white_raven_s_peril.txt"
+   },
+   "changed": "Two pitches, a no-rappel line and the walk-off.",
+   "pitch_count_found": 2
+  }
+ },
+ "or_zuni_warrior": {
+  "area": "or_stegosaurus_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Reached by scrambling along the formation's eastern flank into a narrow cleft. Scramble the east-facing slab that forms one wall of the cleft to a wide ledge with a bolt and follow it left to its end (5.7). Climb a short wall (5.9), then a slanting slab to a shallow cave about 5 feet wide below a big crack, where there are belay anchors (5.3)."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the cave by chimneying and squeezing into the crack, clipping a bolt as you reach out of it (5.7 to 5.8). The rest of the crack tops out, protected with your own gear (5.6); it can be somewhat dirty."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118182012"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118182012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_zuni_warrior.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_airy_route": {
+  "area": "pa_d_tango_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Go up the crack into a crack resembling a cave, which is the crux, then move rightward and up to the belay shared with Tango."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go rightward round the corner and gain a ledge. From there either scramble easily off to the right to a tree belay, or finish directly up the face."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106164175"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106164175": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_airy_route.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2,
+   "other_findings": "Protection is described as somewhat on the runout side."
+  }
+ },
+ "pa_blockhead": {
+  "area": "pa_f_cramped_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Share the Loose Block start up the corner to a 12-foot-high ledge. Continue in the big corner, then step rightward onto a roomy ledge, an optional belay. A steep dihedral then leads to the belay ledge, marked by a cedar."
+   },
+   {
+    "pitch": "2",
+    "notes": "Finish the same way as Loose Block Direct: up the short wall, by a piton, and onto the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106164272"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106164272": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_blockhead.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_chieftain": {
+  "area": "pa_f_land_of_the_giants",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the platform 6 feet right of the open book of Surprise. Climb the face past three small ceilings, going right of the first (which has a serrated lip), left of the second and right of the third, then follow a crack up the face to a belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head out through the middle of the big ceiling overhead to gain a corner that faces left, which leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107238499"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107238499": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_chieftain.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2,
+   "other_findings": "Text warns of a PG/R protection level."
+  }
+ },
+ "pa_cramped_thumb": {
+  "area": "pa_f_cramped_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start up the face immediately left of a little corner, passing an old bent piton, then angle up right to an overhang and clear it at a notch. A groove leads to the original belay, a little stance with aging pitons; traverse left around the corner to a better one that takes a #2 Camalot."
+   },
+   {
+    "pitch": "2",
+    "notes": "Make a long rightward traverse beneath the roof to reach a corner that faces left, and use awkward moves to get around the overhang. Finish leftward up a grubby crack. The two pitches can be run together to skip the odd belay, and long slings or double ropes are useful."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106164285"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106164285": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_cramped_thumb.txt"
+   },
+   "changed": "Two pitches. No descent information. Review: said double ropes where the wording was unclear.",
+   "pitch_count_found": 2,
+   "other_findings": "The crux is said to protect well, with runouts on easier ground."
+  }
+ },
+ "pa_die_fledermaus": {
+  "area": "pa_trailside",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "The start is round the corner, rightward of the route 7 Slates of Gray. Chimney until it ends; stick clipping the high first bolt helps if chimneys are uncomfortable. Pull over the bulging face at the crux, use flakes and little footholds to about the ninth bolt, then trend up and right past two or three more to anchors below a large pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "An optional traditional or solo pitch continues to the trees, with serious runouts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the right, toward the south."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109907617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109907617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_die_fledermaus.txt"
+   },
+   "changed": "Bolted first pitch and optional second pitch, a no-rappel line and the walk-off. Review: removed the no-rappel line: the walk-off is listed after the optional pitch and nothing says how to get down from the first anchor. Kept the walk-off descent line for the top.",
+   "pitch_count_found": 2,
+   "other_findings": "Protection lists 13 bolts plus a 2-bolt anchor; second pitch rated 5.5 R/X.",
+   "unsure": "The walk-off is listed after the optional second pitch; the text does not say how to get down from the first anchor."
+  }
+ },
+ "pa_fanagle": {
+  "area": "pa_2_5_alpine_wall_aka_tall_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 8,
+    "anchor": "shared 2-bolt anchor",
+    "crux": true,
+    "notes": "A 10-foot slab leads to steeper corners. Lieback the overhanging corner and mantle onto a stance by a high bolt, then stem up the shallow bowl at the crux and cruise to the anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5th class",
+    "lengthM": 34,
+    "notes": "An optional pitch, not advised, on traditional gear over moderate ground to the trees. There is no set line, so pick your own way."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the south."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110899768"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110899768": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_fanagle.txt"
+   },
+   "changed": "Bolted first pitch, optional trad second pitch and the walk-off line; the two-rope rappel is only an alternative.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_fear_virgin_crossover": {
+  "area": "pa_i_sun_wall_long_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the Fear-Refactored or Smear Factor bolt line, the second or third off the ground. From Smear, climb straight up beside and partly on the seeping mossy face, with delicate balance moves at the second bolt, then move right into the corner after three or four bolts. The corner is small, faces right and slants rightward past about six bolts. Runners, skipped clips or back-cleaning help at the fourth and fifth bolts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Much easier climbing to the second-pitch anchor on Virgin Suicides. Much of the stone is dirty and loose, so take care not to drop any on climbers below."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107545437"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107545437": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_fear_virgin_crossover.txt"
+   },
+   "changed": "Two pitches. No descent information. Review: removed the description of the Fear start, which was not climbed. Kept the table: the text itself separates the second pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Start off Smear Factor felt harder than the 5.9+ listed, about 5.10+. Bring at least a dozen draws and runners.",
+   "unsure": "The writer had not tried the Fear start and does not say where the first belay is."
+  }
+ },
+ "pa_heel_a_peel": {
+  "area": "pa_south_buttress_linoy_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The start is down and left of the arete forming one side of The Gun corner. Climb to a block under a clear, slightly overhanging crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Use the crack and some clever footwork to get through the overhang, then carry on to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108188367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108188367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_heel_a_peel.txt"
+   },
+   "changed": "Two brief pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_hugh_s_11": {
+  "area": "pa_south_buttress_linoy_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb up to the foot of the obvious west-facing wall, the first large right-facing corner past the Gun Corner, roughly 45 feet above the trail."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the noticeably clean splitter crack high on that wall's uphill side; it stands out from the ground among the other features."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108190252"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108190252": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_hugh_s_11.txt"
+   },
+   "changed": "Two brief pitches. No descent information.",
+   "pitch_count_found": 2,
+   "unsure": "The first pitch is only a short lead to the base of the crack wall."
+  }
+ },
+ "pa_hummingbird": {
+  "area": "pa_d_tango_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The short crack leads roughly 20 feet up to a little ledge below a rotten band. Pass it via a face with one bolt, continue through more loose shale and move right to a good belay ledge shared with Tango."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step a little left and work up a series of steps to a big roof, then pull through the notch in it to the top; it is easier than it appears. A big cam is useful at the roof."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106164170"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106164170": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_hummingbird.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_loose_block_direct": {
+  "area": "pa_f_cramped_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in the corner used by Loose Block, passing a ledge at about 12 feet, and belay higher on a roomy ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Keep following the corner to a treed ledge. Behind the tree, a short face with a piton leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106164232"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106164232": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_loose_block_direct.txt"
+   },
+   "changed": "Two pitches. No descent information.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_monkey_see_monkey_do": {
+  "area": "pa_south_buttress_linoy_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin at the second corner that faces left and climb about 25 feet up the corner to an obvious ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the ledge, make a long leftward traverse to a pine and belay at it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108181564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108181564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_monkey_see_monkey_do.txt"
+   },
+   "changed": "Two pitches. No descent lines: the tree rappel has no stated drop or rope length.",
+   "pitch_count_found": 2,
+   "other_findings": "Descent is a rappel from the pine; bring material to sling it, as fixed cord or chains may not be there. The pitches can be linked."
+  }
+ },
+ "skip_reasons": {
+  "or_skullduggery": "pitch 1 is only the first pitch of Peach Cling; no descent stated",
+  "or_through_the_lookingglass": "pitch 1 is only another route; rappel reach not stated",
+  "pa_corpsicle": "pitch 1 is only the first pitch of Monkey See, Monkey Do; no descent stated",
+  "or_upper_arrow_rock": "text calls this the second pitch of a longer line and the middle belay is only reported as past practice; rappel reach unconfirmed",
+  "pa_heroine_hypnosis": "text describes 3 pitches, stored count is 2; no descent stated"
+ }
+}

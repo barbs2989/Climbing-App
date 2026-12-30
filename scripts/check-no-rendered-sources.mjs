@@ -114,6 +114,10 @@ for (const rel of FILES) {
       // A CSS SELECTOR handed to querySelector(All) — `.leaflet-control-attribution`, the tile credit the map
       // kit's Me button stands above (2026-12-02) — finds an element; it is never screen text.
       if (cv && (cv.property.name === "querySelector" || cv.property.name === "querySelectorAll") && cal.arguments[0] === p.node) return;
+      // A COLUMN LIST handed to a database read — `.select("item_id,verdict,sources,model")`, the desk's read of
+      // the AI's verdicts (2026-12-26) — names columns to the database; it is never screen text. Printing what
+      // such a column HOLDS is rule 1's business, and still fails there.
+      if (cv && cv.property.name === "select" && cal.arguments[0] === p.node) return;
       literals++; wording(p.node.value, p.node);
     },
     TemplateElement(p) { literals++; wording(p.node.value.cooked, p.node); },

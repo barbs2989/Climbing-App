@@ -10,6 +10,7 @@
 //   record    <batch>                              research log, source scoreboard, activity
 //   status    [<batch>]                            where each batch is
 //   lesson    <role> "<text>" --basis "<what measured outcome it comes from>"
+//   next --line proofread [--area <id> --state <state>]   text already live, for the Live editor; then `advance`
 //   audit     [--name audit:xyz]                   run the next live-data rules audit in rotation
 //   sync                                           send activity rows the dashboard has not received
 //
@@ -25,9 +26,10 @@ import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } fr
 import { fieldOf, needsWriter } from "./fields.mjs";
 import { planBatch, nextArea, markArea } from "./plan.mjs";
 import { checkBatch as checkEvidence, applyVerdicts, reviewList, reviewReps, pageFile, mergeAgreeing, refusal } from "./evidence.mjs";
-import { checkBatch as checkCopy, passagesFor, MAX_ROUNDS } from "./copycheck.mjs";
+import { checkBatch as checkCopy, passagesFor, MAX_ROUNDS, EDITOR_PASS } from "./copycheck.mjs";
 import { logEntries, appendLog, readBoard, writeBoard, scoreBatch, diversity, byPublisher, logTotals, readLessons, adoptLesson, lessonsFor, watched, group3, SAMPLE_WATCH_ONE_IN } from "./learn.mjs";
 import { publishBatch } from "./publish.mjs";
+import { planProof, readBriefs, polishBriefs, proofTag, takeRead, takePolish, applyProof, logProof, count as proofCount } from "./proofread.mjs";
 import { logActivity, syncActivity, stageRow } from "./activity.mjs";
 import { publisherById, REGISTRY } from "./sources.mjs";
 
@@ -164,16 +166,42 @@ function writeBriefs(b, onlyRetry) {
     const passages = [], pid = new Map();
     const texts = part.flatMap(({ t, keys }) => keys.map((k) => ({ target: t.id, field: k })));
     for (const x of facts) for (const e of x.evidence || []) if (e.context && !pid.has(e.context)) { pid.set(e.context, passages.length + 1); passages.push(e.context); }
+    const about = `\nClimbs and areas:\n${part.map(({ t }) => `  ${t.id} | ${t.name} | ${t.kind === "area" ? "area" : t.discipline + " | " + (t.grade || "?")} | ${place(t)}`).join("\n")}\n\nWhat each field holds:\n${[holds("route", part.filter((p) => p.t.kind === "route").flatMap((p) => p.keys)), holds("area", part.filter((p) => p.t.kind === "area").flatMap((p) => p.keys))].filter(Boolean).join("\n")}`;
+    // What the Editor found wrong with the first writing, for the texts whose wording was already ours.
+    const fixes = onlyRetry ? texts.map((x) => ({ ...x, fix: (((b.texts || []).find((o) => o.target === x.target && o.field === x.field) || {}).copy || {}).fix })).filter((x) => x.fix) : [];
     briefs.push({ key: `write#${i + 1}`,
       facts: facts.map((x) => ({ ...factLine(x), target: x.target, pre: x.pre, ...(onlyRetry && x.final ? { final: !!x.final.usable } : {}), rep: ((reps.get(x.id) || {}).rep || {}).id, needs: !!x.needs_review && !x.sampled, safety: !!(fieldOf(targetOf(b, x.target).kind, x.field) || {}).safety, found: (x.evidence || []).some((e) => e.found), passages: [...new Set((x.evidence || []).map((e) => pid.get(e.context)).filter(Boolean))] })),
       passages, texts,
       head: [`Batch ${b.id}. Write the fields listed, from the facts given and nothing else.`, `Return "tag": "${tagOf(b, onlyRetry ? "rewrite" : "write")}".`,
         `\nClimbs and areas:\n${part.map(({ t, keys }) => `  ${t.id} | ${t.name} | ${t.kind === "area" ? "area" : t.discipline + " | " + (t.grade || "?")} | ${place(t)} | write: ${keys.join(", ")}`).join("\n")}`,
         `\nWhat each field holds:\n${holds("route", part.filter((p) => p.t.kind === "route").flatMap((p) => p.keys))}${part.some((p) => p.t.kind === "area") ? "\n" + holds("area", part.filter((p) => p.t.kind === "area").flatMap((p) => p.keys)) : ""}`,
+        fixes.length ? `\nAn earlier writing of these was turned down. Do not repeat the fault:\n${fixes.map((x) => `  ${x.target} / ${x.field}: ${x.fix}`).join("\n")}` : "",
         lessonBlock(b, "writer")].filter(Boolean).join("\n"),
-      judgeHead: [`Batch ${b.id}. Read each text beside the source passages its facts came from.`, `Return "tag": "${tagOf(b, onlyRetry ? "rejudge" : "judge")}".`, lessonBlock(b, "copy-checker")].filter(Boolean).join("\n") });
+      judgeHead: [`Batch ${b.id}. Judge each text on its wording, its facts and how it reads.`, `Return "tag": "${tagOf(b, onlyRetry ? "rejudge" : "judge")}".`, about, lessonBlock(b, "editor")].filter(Boolean).join("\n") });
   });
   return briefs;
+}
+
+/** The workflow with this round's data in it. */
+function runFile(b, run, stage) {
+  if (has("--inline-roles") || b.inline_roles) {
+    // For a session that started before the role files existed. The roles' tool limits are not in force.
+    run.inline = {};
+    for (const f of fs.readdirSync(path.join(ROOT, ".claude", "agents")).filter((x) => /^data-.*\.md$/.test(x))) {
+      const text = fs.readFileSync(path.join(ROOT, ".claude", "agents", f), "utf8"), fm = (text.match(/^---\n([\s\S]*?)\n---\n/) || ["", ""]);
+      const tools = ((fm[1].match(/^tools:\s*(.+)$/m) || [])[1] || "").split(",").map((t) => t.trim()).filter((t) => t && t !== "Glob");
+      // Said in words because nothing enforces it here: the wiring test's researcher fetched pages with curl.
+      const limit = tools.length ? `TOOLS: in this run you hold more tools than your role allows. Use ONLY ${tools.join(" and ")}. Never use any other tool: no shell command, no curl, no reading or writing a file.` : "TOOLS: use no tool at all in this run except the one that returns your answer.";
+      run.inline[f.replace(/\.md$/, "")] = { limit, text: text.slice(fm[0].length).trim(), model: ((fm[1].match(/^model:\s*(\S+)/m) || [])[1]) || "sonnet", effort: ((fm[1].match(/^effort:\s*(\S+)/m) || [])[1]) || "medium" };
+    }
+    b.inline_roles = true;
+    saveBatch(b);
+  }
+  const template = fs.readFileSync(path.join(ROOT, ".claude", "workflows", "data-team.js"), "utf8"), mark = "const RUN = args // RUN";
+  if (!template.includes(mark)) throw new Error("the workflow file lost its RUN line");
+  const file = path.join(dir("runs"), `${b.id}-${stage}.js`);
+  fs.writeFileSync(file, template.replace(mark, "const RUN = " + JSON.stringify(run)));
+  return file;
 }
 
 function brief(b, stage) {
@@ -198,23 +226,7 @@ function brief(b, stage) {
     run.tags = { write: tagOf(b, "rewrite"), judge: tagOf(b, "rejudge") };
     if (!run.write.length) return null;
   } else throw new Error("brief: stage is research, review or rewrite");
-  if (has("--inline-roles")) {
-    // For a session that started before the role files existed. The roles' tool limits are not in force.
-    run.inline = {};
-    for (const f of fs.readdirSync(path.join(ROOT, ".claude", "agents")).filter((x) => /^data-.*\.md$/.test(x))) {
-      const text = fs.readFileSync(path.join(ROOT, ".claude", "agents", f), "utf8"), fm = (text.match(/^---\n([\s\S]*?)\n---\n/) || ["", ""]);
-      const tools = ((fm[1].match(/^tools:\s*(.+)$/m) || [])[1] || "").split(",").map((t) => t.trim()).filter((t) => t && t !== "Glob");
-      // Said in words because nothing enforces it here: the wiring test's researcher fetched pages with curl.
-      const limit = tools.length ? `TOOLS: in this run you hold more tools than your role allows. Use ONLY ${tools.join(" and ")}. Never use any other tool: no shell command, no curl, no reading or writing a file.` : "TOOLS: use no tool at all in this run except the one that returns your answer.";
-      run.inline[f.replace(/\.md$/, "")] = { limit, text: text.slice(fm[0].length).trim(), model: ((fm[1].match(/^model:\s*(\S+)/m) || [])[1]) || "sonnet", effort: ((fm[1].match(/^effort:\s*(\S+)/m) || [])[1]) || "medium" };
-    }
-    b.inline_roles = true;
-    saveBatch(b);
-  }
-  const template = fs.readFileSync(path.join(ROOT, ".claude", "workflows", "data-team.js"), "utf8"), mark = "const RUN = args // RUN";
-  if (!template.includes(mark)) throw new Error("the workflow file lost its RUN line");
-  const file = path.join(dir("runs"), `${b.id}-${stage}.js`);
-  fs.writeFileSync(file, template.replace(mark, "const RUN = " + JSON.stringify(run)));
+  const file = runFile(b, run, stage);
   return { file, agents: (run.research || []).length + (run.review || []).length + (run.write || []).length * 2 };
 }
 
@@ -271,7 +283,7 @@ function takeTexts(b, src, round) {
   const texts = b.line === "verify" ? [] : readAnswers(src, tagOf(b, round === 1 ? "write" : "rewrite")).flatMap((a) => a.texts || []);
   const judged = new Map(readAnswers(src, tagOf(b, round === 1 ? "judge" : "rejudge")).flatMap((a) => a.judgements || []).map((j) => [j.target + "|" + j.field, j]));
   const fresh = texts.filter((t) => t && targetOf(b, t.target) && t.field && t.value != null).map((t) => ({ target: t.target, field: String(t.field), value: t.value, facts_used: (t.facts_used || []).map(String), round,
-    judge: judged.has(t.target + "|" + t.field) ? { verdict: judged.get(t.target + "|" + t.field).verdict === "ours" ? "ours" : "close", reason: String(judged.get(t.target + "|" + t.field).reason || "").slice(0, 200) } : null }));
+    judge: judged.has(t.target + "|" + t.field) ? (({ wording, factual, reads, reason }) => ({ wording, factual, reads, reason: String(reason || "").slice(0, 240) }))(judged.get(t.target + "|" + t.field)) : null }));
   // Give a crag-wide text to every other climb at the crag that holds the same shared facts.
   for (const t of [...fresh]) {
     const used = t.facts_used.map((id) => b.facts.find((x) => x.id === id)), tg = targetOf(b, t.target);
@@ -292,7 +304,8 @@ function takeTexts(b, src, round) {
   const n = (s) => b.texts.filter((t) => t.copy.status === s).length;
   const retry = n("retry");
   if (!retry) stamp(b, "copycheck", { round });
-  return { texts: b.texts.length, passed: n("pass"), retry, blank: n("blank") };
+  const no = (k) => b.texts.filter((t) => t.round === round && t.judge && t.judge[k] !== EDITOR_PASS[k]).length;
+  return { texts: b.texts.length, passed: n("pass"), retry, blank: n("blank"), editor: { close: no("wording"), unsupported: no("factual"), "reads badly": no("reads") } };
 }
 
 // ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -329,10 +342,44 @@ function advance(b, journal) {
   out("done: the batch is live and recorded");
 }
 
+// The Live editor's line has its own short path: read → reword what reads badly → preview → apply. Nothing here
+// goes through the fill line's stamps, because nothing here is a new fact.
+async function advanceProof(b, journal) {
+  const say = (c) => Object.entries(c).map(([k, v]) => `${v} ${k}`).join(", ");
+  const answers = (step, key) => { if (!journal) throw new Error(`advance: pass --journal with the ${step} round's transcript folder`); const a = readAnswers(journal, proofTag(b, step)); return a.flatMap((x) => x[key] || []); };
+  const start = (run, n) => { const f = runFile(b, { batch: b.id, stage: "proofread", tags: {}, ...run }, b.step); saveBatch(b); out(`run file: ${f}\nagents: ${n}\nhand-off: start the run file above, then advance again with --journal`); };
+  if (b.step === "read" && !journal) { const proof = readBriefs(b); return start({ proof }, proof.length); }
+  if (b.step === "read") {
+    const js = answers("read", "judgements");
+    if (!js.length) throw new Error("no live editor's answer for this batch is in that journal");
+    out(`read: ${say(takeRead(b, js))}`);
+    if (b.step === "polish") { const polish = polishBriefs(b); return start({ polish }, polish.length * 2); }
+  } else if (b.step === "polish") {
+    if (!journal) { const polish = polishBriefs(b); return start({ polish }, polish.length * 2); }
+    out(`reworded: ${say(takePolish(b, answers("polish", "texts"), answers("compare", "comparisons")))}`);
+  }
+  const listed = b.texts.filter((t) => ["conflict", "lifted"].includes(t.outcome));
+  if (b.step === "done") return out("done: this batch is already applied and recorded");
+  const apply = !!b.previewed && !journal;
+  if (!apply) listed.forEach((t) => out(`  ${t.outcome === "lifted" ? "reads as lifted" : "contradicts    "}  ${t.target}.${t.field}: ${t.reason}`));
+  await withSlot(async () => {
+    const ok = await applyProof(b, { apply, print: out });
+    if (!ok) { process.exitCode = 1; saveBatch(b); return out("NOT clean: nothing more is written until the lines above are settled"); }
+    const c = proofCount(b);
+    if (!apply) { b.previewed = new Date().toISOString(); saveBatch(b); return out(`preview clean: ${c.reworded || 0} text(s) would be reworded, ${listed.length} listed for a re-check or the owner. Read it, then advance again to apply.`); }
+    b.step = "done"; b.recorded = new Date().toISOString();
+    const n = logProof(b);
+    saveBatch(b);
+    const names = new Map(b.targets.map((t) => [t.id, t.name]));
+    await logActivity({ ...stageRow(b, "proofread", listed.length ? "parked" : "ok", c), detail: { parked: listed.slice(0, 20).map((t) => ({ name: names.get(t.target) || t.target, field: t.field, why: String(t.reason).slice(0, 200) })) } });
+    out(`done: ${c.reworded || 0} text(s) reworded and re-read; ${n} recorded as read`);
+  });
+}
+
 async function main() {
   if (cmd === "plan" || cmd === "next") {
     const line = opt("--line", "fill"), routes = Number(opt("--routes", 20));
-    if (!["fill", "verify"].includes(line)) throw new Error("--line is fill or verify");
+    if (!["fill", "verify", "proofread"].includes(line)) throw new Error("--line is fill, verify or proofread");
     await withSlot(async () => {
       let areas = opt("--area") ? opt("--area").split(",") : null, state = opt("--state"), entry = null, disciplines = opt("--disciplines") ? opt("--disciplines").split(",") : null;
       for (let tries = 0; tries < 5; tries++) {
@@ -342,10 +389,12 @@ async function main() {
           areas = [entry.id]; state = entry.state;
           if (entry.focus === "mountain") disciplines = MOUNTAIN;
         }
-        const { batch, summary } = await planBatch({ line, areas, routes, state, disciplines, busy: inFlight() });
+        if (line === "proofread" && (!areas || !state)) throw new Error("plan --line proofread needs --area and --state");
+        const { batch, summary } = line === "proofread" ? await planProof({ areas, state, routes }) : await planBatch({ line, areas, routes, state, disciplines, busy: inFlight() });
         if (!batch) { out(summary); if (cmd === "next") { markArea(entry, line, "nothing open"); continue; } return; }
         saveBatch(batch);
         if (cmd === "next") markArea(entry, line, batch.id);
+        if (line === "proofread") { out(summary); return out(`next: npm run data-team -- advance ${batch.id}`); }
         await logActivity(stageRow(batch, "plan", "ok", { climbs: batch.targets.filter((t) => t.kind === "route").length, areas: batch.targets.filter((t) => t.kind === "area").length, fields: batch.targets.reduce((s, t) => s + t.wanted.length, 0), skipped_looked: batch.skipped_already_looked || 0 }, batch.targets[0].area_name || batch.targets[0].name));
         out(summary);
         return out(`next: npm run data-team -- brief ${batch.id} research`);
@@ -355,7 +404,7 @@ async function main() {
   }
   if (cmd === "status") {
     const files = argv[1] ? [argv[1]] : fs.readdirSync(dir("batches")).filter((f) => f.endsWith(".json")).sort().slice(-15).map((f) => f.replace(/\.json$/, ""));
-    for (const id of files) { const b = loadBatch(id); out(`${b.id}  ${b.line}  ${b.state || ""}  ${b.targets.length} targets, ${(b.facts || []).length} facts, ${(b.texts || []).length} texts  →  ${b.published && b.published.applied ? "published" : b.published ? "previewed" : "waiting for " + nextStage(b)}`); }
+    for (const id of files) { const b = loadBatch(id); out(`${b.id}  ${b.line}  ${b.state || ""}  ${b.targets.length} targets, ${(b.facts || []).length} facts, ${(b.texts || []).length} texts  →  ${b.published && b.published.applied ? "published" : b.published ? "previewed" : "waiting for " + (b.line === "proofread" ? b.step : nextStage(b))}`); }
     if (!files.length) out("no batches yet: npm run data-team -- next");
     return;
   }
@@ -379,7 +428,8 @@ async function main() {
   }
 
   const b = loadBatch(argv[1] || "");
-  if (cmd === "advance") return advance(b, opt("--journal"));
+  if (cmd === "advance") return b.line === "proofread" ? advanceProof(b, opt("--journal")) : advance(b, opt("--journal"));
+  if (b.line === "proofread") throw new Error("a proofread batch moves with `advance` only");
   // hold <batch> <target id | @area id> <field or object.part> --why "<reason>": keep a doubted fact out of the write.
   if (cmd === "hold") {
     const who = argv[2] || "", field = argv[3] || "", why = opt("--why");
@@ -422,7 +472,7 @@ async function main() {
       await logActivity(stageRow(b, "review", "ok", rv), { online: false });
       await logActivity(stageRow(b, "copycheck", "ok", r), { online: false });
       out(`review: ${rv.answered} of ${rv.asked} read, ${rv.confirmed} confirmed, ${rv.turned_down} turned down; ${rv.usable} facts usable`);
-      out(`texts: ${r.texts} written, ${r.passed} passed the copy check, ${r.retry} to write again, ${r.blank} left blank`);
+      out(`texts: ${r.texts} written, ${r.passed} passed, ${r.retry} to write again, ${r.blank} left blank | the Editor turned down: ${Object.entries(r.editor).map(([k, n]) => n + " " + k).join(", ")}`);
       return out(r.retry ? `next: npm run data-team -- brief ${b.id} rewrite` : `next: npm run data-team -- publish ${b.id}`);
     }
     if (argv[2] === "rewrite") {

@@ -1,0 +1,265 @@
+{
+  "ab_north_ghost_yellow_bird": {
+    "area": "ab_north_ghost",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 20,
+        "notes": "Easy ice, WI2 to WI3, ending at a belay on a tree. From there, bring up the second and walk about 20 m up the snow slope to where the steep ice starts."
+      },
+      {
+        "pitch": "2",
+        "notes": "Choose a line up the steep ice. Anchor on a tree to either the right or the left. It is roughly 32 to 33 m from the trees down to the snow."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/118598465"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118598465": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_yellow_bird.txt"
+      },
+      "changed": "Two pitches written. No descent lines: two rappels are given but no rope reach, and one drop may exceed what a 60 m rope allows. Review: removed the hedged rope-reach sentence; kept two pitches, as the text describes the lower step to a tree belay and then the main ice.",
+      "pitch_count_found": 2,
+      "unsure": "The first short step is separated from the main ice by a snow walk; check that it counts as one of the two stored pitches."
+    }
+  },
+  "ab_outhouse_wall_bone_machine": {
+    "area": "ab_outhouse_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.8",
+        "notes": "Begins at a low, easy-to-spot bolt by a tree. Thin, tricky slab moves lead to a small roof; pull over it to the first anchor."
+      },
+      {
+        "pitch": "2",
+        "notes": "Carry on through steeper, blocky rock to the second anchor. A 70 m rope is long enough for lowering from here."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "Lower from the upper anchor; a 70 m rope is long enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117649156"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117649156": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_outhouse_wall_bone_machine.txt"
+      },
+      "changed": "Two pitches and a lower-off descent line.",
+      "pitch_count_found": 2
+    }
+  },
+  "ab_outhouse_wall_heart_attack_and_vine": {
+    "area": "ab_outhouse_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.7",
+        "anchor": "bolted anchor",
+        "notes": "Follow the crack system on gear to an intermediate bolted anchor. Many parties stop here."
+      },
+      {
+        "pitch": "2",
+        "grade": "5.10",
+        "anchor": "bolted anchor",
+        "notes": "A steep face protected by bolts leads to the upper bolted anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113513334"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113513334": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_outhouse_wall_heart_attack_and_vine.txt"
+      },
+      "changed": "Two pitches written. Text gives no descent.",
+      "pitch_count_found": 2
+    }
+  },
+  "ab_outhouse_wall_men_with_brooms": {
+    "area": "ab_outhouse_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Bolted face climbing over overlapping leaves of grey rock."
+      },
+      {
+        "pitch": "2",
+        "notes": "An easier pitch up the yellow face on big holds, bolt protected, to the second anchor."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108314133"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108314133": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_outhouse_wall_men_with_brooms.txt"
+      },
+      "changed": "Two pitches written; row already has descent lines. Review: kept; the text places the second pitch on the yellow face above the grey rock.",
+      "pitch_count_found": 2,
+      "unsure": "The text names no belay between the two pitches beyond implying one where the grey rock gives way to the yellow face."
+    }
+  },
+  "ab_peanut_gallery_weathering_heights": {
+    "area": "ab_peanut_gallery",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 50,
+        "notes": "Steep ice up to where the angle starts to relent, where a fairly sheltered belay can be built. There are no bolted belays."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 50,
+        "anchor": "tree",
+        "notes": "Easier ice, winding a little near the top, finishes at a tree with obvious rappel slings."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/117997556"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117997556": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_peanut_gallery_weathering_heights.txt"
+      },
+      "changed": "Two pitches and the rappels line for drops longer than one rope allows. Review: corrected the bolt remark to what the text says (no bolted belays); two-rope sentence kept, the text gives 50 m drops.",
+      "pitch_count_found": 2,
+      "unsure": "The text says two 50 m rappels (tree, then V-thread) without mentioning ropes; the two-rope sentence rests on the drop length."
+    }
+  },
+  "ab_phantom_crag_rainbow_serpent": {
+    "area": "ab_phantom_crag",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start either from the ice shield below the route or directly at the foot of the free-standing pillar. The pillar is vertical and sustained, ending at a comfortable belay under the overhangs."
+      },
+      {
+        "pitch": "2",
+        "crux": true,
+        "notes": "Get past the overhangs by whichever side, right or left, offers the easier way, then climb a long, sustained pillar to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108012239"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108012239": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_phantom_crag_rainbow_serpent.txt"
+      },
+      "changed": "Two pitches written. No descent given beyond V-thread material.",
+      "pitch_count_found": 2,
+      "other_findings": "Text says the bowl holding this route is reached only by climbing Aquarius."
+    }
+  },
+  "az_dislocation_direct": {
+    "area": "az_swamp_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "From Pine Tree Ledge, about 30 ft left of where the standard Dislocation route begins, go straight up obvious cracks to a ledge with an optional belay. Good cracks then lead leftward and upward, parting from the standard route as it goes right, to a belay after nearly 60 m of rope."
+      },
+      {
+        "pitch": "2",
+        "notes": "Climb a corner to a ledge, then a short stretch of face and a second corner to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105974239"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105974239": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_dislocation_direct.txt"
+      },
+      "changed": "Two pitches written; the optional intermediate belay is left in the notes. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "az_jaws_2": {
+    "area": "az_neptune",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Get to a good ledge under the offwidth, about 70 ft up, either by traversing in from the left (5.7+) or by climbing straight up (5.11). Anchor gear includes a chockstone, two 0.75 cams that can be tricky to place, and/or a number 5 Friend."
+      },
+      {
+        "pitch": "2",
+        "notes": "Wide crack with some good footholds for about the first third, then none; grunt or layback the edge to a melon-sized chockstone about 10 ft higher. Above it the crack admits your body and turns into a squeeze chimney, with some protection inside, for the rest of the way. At the col, anchor to the bushes or boulders."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106193725"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106193725": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_jaws_2.txt"
+      },
+      "changed": "Two pitches, walk-off descent and None rappels line. Review: removed the None rappels line: the way off takes a hand crack and slab of unstated difficulty, not a plain walk-off.",
+      "pitch_count_found": 2
+    }
+  },
+  "az_tread_gently": {
+    "area": "az_swamp_slabs",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on Pine Tree Ledge, about 50 ft right of Dislocation Buttress and around the corner. Engaging moves on face features gain a diagonal crack about 10 ft up; place gear, follow it up and left, then take vertical cracks to a belay ledge."
+      },
+      {
+        "pitch": "2",
+        "notes": "Climb to the right-facing corner and overhang above. Jam, layback and undercling out the bulge and around the corner, which is the crux, then finish up easy cracks."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105974242"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105974242": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_tread_gently.txt"
+      },
+      "changed": "Two pitches written. No descent given.",
+      "pitch_count_found": 2
+    }
+  },
+  "skip_reasons": {
+    "ab_house_of_cards_aqualung": "no per-pitch text; the note on cleaning with a second is unclear",
+    "ab_panther_falls_panther_falls": "no per-pitch text (one or two pitches, no split); the rappels mentioned are an approach",
+    "ak_a_stoner_among_us": "first pitch is only the start of Break the Chains",
+    "ak_keystone_canyon_2_fang_gully": "no per-pitch text; walk-off direction contradicts itself (left vs right) and no rope reach for the V-thread rappel",
+    "ak_notoriously_outspoken": "only bolt counts per pitch; rappel with 2 ropes is stated but the middle anchor leaves need for two ropes unclear",
+    "ak_stonemaster": "little beyond bolt counts",
+    "az_adios_larry": "no per-pitch text",
+    "az_chunky_monkey": "first pitch given only as a 5.10 approach pitch, nothing described",
+    "az_co_op_crack": "first pitch given only as an approach pitch, nothing described",
+    "az_princess_spire_regular_route": "belay split unclear (tree ledge, anchors, summit slabs against 2 stored pitches)",
+    "az_sharks_fin": "no per-pitch text",
+    "az_war_of_the_worlds": "writer climbed only the first short pitch",
+    "az_waterfall_area_butterfly_day_dream": "no per-pitch text",
+    "ak_creation_science": "page reads as a single lead against 2 stored pitches, so no table and no descent line",
+    "ak_thin_as_ice": "no per-pitch text; rappels are only an alternative to walking off and give no rope length",
+    "az_the_totem_pole": "upper pitch is not really described (only continuing to the top) and the page reads as possibly one lead"
+  }
+}

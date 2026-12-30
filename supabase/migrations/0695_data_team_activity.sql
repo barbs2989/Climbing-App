@@ -20,7 +20,7 @@ create table if not exists public.data_team_activity (
   at         timestamptz not null default now(),
   kind       text not null default 'stage' check (kind in ('stage', 'scoreboard', 'lesson')),
   batch      text check (batch is null or char_length(batch) <= 80),
-  line       text check (line is null or line in ('fill', 'verify', 'audit')),
+  line       text check (line is null or line in ('fill', 'verify', 'audit', 'proofread')),
   stage      text check (stage is null or char_length(stage) <= 80),
   status     text not null default 'ok' check (status in ('ok', 'preview', 'parked', 'failed')),
   state      text check (state is null or char_length(state) <= 40),

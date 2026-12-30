@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 407 functions, 154 triggers.
+-- Counts: 411 functions, 155 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -105,6 +105,7 @@ CREATE TRIGGER group_events_screen_floor BEFORE INSERT OR UPDATE ON public.group
 CREATE TRIGGER trg_group_event_cancelled_notice BEFORE DELETE ON public.group_events FOR EACH ROW EXECUTE FUNCTION group_event_cancelled_notice();
 CREATE TRIGGER trg_group_event_cap_raised AFTER UPDATE OF capacity ON public.group_events FOR EACH ROW WHEN ((new.capacity IS DISTINCT FROM old.capacity)) EXECUTE FUNCTION group_event_cap_raised();
 CREATE TRIGGER trg_group_event_update BEFORE UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION guard_group_event_update();
+CREATE TRIGGER group_members_lock_identity BEFORE UPDATE ON public.group_members FOR EACH ROW EXECUTE FUNCTION group_members_lock_identity();
 CREATE TRIGGER push_on_group_member AFTER INSERT OR UPDATE OF status ON public.group_members FOR EACH ROW EXECUTE FUNCTION push_on_group_member();
 CREATE TRIGGER trg_group_member_left_drop_rsvps AFTER DELETE ON public.group_members FOR EACH ROW EXECUTE FUNCTION group_member_left_drop_rsvps();
 CREATE TRIGGER trg_group_request_approved_notice AFTER UPDATE OF status ON public.group_members FOR EACH ROW WHEN (((old.status = 'pending'::text) AND (new.status = 'active'::text))) EXECUTE FUNCTION group_request_approved_notice();
@@ -1755,6 +1756,22 @@ begin
   return new_id;
 end $function$;
 
+-- approve_system_incident(p_id uuid) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.approve_system_incident(p_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if not is_owner() then raise exception 'only the owner can approve a fix' using errcode = '42501'; end if;
+  update system_incidents
+     set approved_at = now(), approved_by = auth.uid(), state = 'approved', updated_at = now(),
+         steps = steps || jsonb_build_array(jsonb_build_object('step', 'approved', 'at', now()))
+   where id = p_id and state = 'waiting_owner' and resolved_at is null;
+  if not found then raise exception 'that fix is not waiting for approval'; end if;
+end; $function$;
+
 -- are_friends(a uuid, b uuid) · may call: service_role
 CREATE OR REPLACE FUNCTION public.are_friends(a uuid, b uuid)
  RETURNS boolean
@@ -2898,18 +2915,33 @@ CREATE OR REPLACE FUNCTION public.claim_crew_email_invites()
 AS $function$
 begin
   if new.email_confirmed_at is null then return new; end if;
-  insert into public.crew_members (crew_id, user_id, status, note)
-  select i.crew_id, new.id, 'invited', coalesce(i.note, '')
-  from public.crew_email_invites i
-  where lower(i.email) = lower(new.email) and i.claimed_by is null
+
+  -- As claim_my_crew_email_invites() (0697). An invite this account does not take is left unclaimed, never raised:
+  -- this runs inside creating the account.
+  insert into public.crew_members (crew_id, user_id, status, note, invited_by)
+  select i.crew_id, new.id, 'invited', coalesce(i.note, ''), c.created_by
+    from public.crew_email_invites i
+    join public.crews c on c.id = i.crew_id
+   where lower(i.email) = lower(new.email)
+     and i.claimed_by is null
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, new.id)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = new.id)
   on conflict (crew_id, user_id) do nothing;
 
-  update public.crew_email_invites
-  set claimed_by = new.id, claimed_at = now()
-  where lower(email) = lower(new.email) and claimed_by is null;
+  update public.crew_email_invites i
+     set claimed_by = new.id, claimed_at = now()
+    from public.crews c
+   where c.id = i.crew_id
+     and lower(i.email) = lower(new.email)
+     and i.claimed_by is null
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, new.id)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = new.id);
 
   return new;
-end; $function$;
+end;
+$function$;
 
 -- claim_my_crew_email_invites() · may call: anon, authenticated, service_role
 CREATE OR REPLACE FUNCTION public.claim_my_crew_email_invites()
@@ -2934,19 +2966,27 @@ begin
     return 0;
   end if;
 
-  insert into public.crew_members (crew_id, user_id, status, note)
-  select i.crew_id, v_uid, 'invited', coalesce(i.note, '')
+  -- The inviter is the crew's organizer (0697): the row can then be accepted, and the invite test is asked of them.
+  insert into public.crew_members (crew_id, user_id, status, note, invited_by)
+  select i.crew_id, v_uid, 'invited', coalesce(i.note, ''), c.created_by
     from public.crew_email_invites i
+    join public.crews c on c.id = i.crew_id
    where lower(i.email) = v_email
      and i.claimed_by is null
-     and private.crew_invite_allowed(i.invited_by, v_uid)
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, v_uid)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = v_uid)
   on conflict (crew_id, user_id) do nothing;
 
   update public.crew_email_invites i
      set claimed_by = v_uid, claimed_at = now()
-   where lower(i.email) = v_email
+    from public.crews c
+   where c.id = i.crew_id
+     and lower(i.email) = v_email
      and i.claimed_by is null
-     and private.crew_invite_allowed(i.invited_by, v_uid);
+     and c.created_by is not null
+     and private.crew_invite_allowed(c.created_by, v_uid)
+     and not exists (select 1 from public.blocked_users b where b.blocker = c.created_by and b.blocked = v_uid);
 
   get diagnostics v_n = row_count;
   return v_n;
@@ -3068,6 +3108,16 @@ AS $function$
     when t like 'ge\_%' then exists (
       select 1 from group_events e
       where e.id::text = substr(t, 4) and can_read_group_event(e.id))
+    when t like 'tr\_%' then exists (
+      select 1 from climb_logs l
+      where l.id::text = substr(t, 4)
+        and (l.user_id = auth.uid()
+             or ((l.moderation = 'visible' or is_admin(auth.uid()))
+                 and (l.trip_report_visibility = 'public'
+                      or (l.trip_report_visibility = 'crew' and l.crew_id in (
+                            select cm.crew_id from crew_members cm
+                            where cm.user_id = auth.uid() and cm.status = 'confirmed'))
+                      or (l.trip_report_visibility = 'friends' and is_my_friend(l.user_id))))))
     else true
   end;
 $function$;
@@ -4738,8 +4788,8 @@ begin
 end;
 $function$;
 
--- file_app_error(p_kind text, p_message text, p_stack text, p_component_stack text, p_path text, p_build text, p_user_agent text) · may call: anon, authenticated, service_role
-CREATE OR REPLACE FUNCTION public.file_app_error(p_kind text, p_message text, p_stack text DEFAULT NULL::text, p_component_stack text DEFAULT NULL::text, p_path text DEFAULT NULL::text, p_build text DEFAULT NULL::text, p_user_agent text DEFAULT NULL::text)
+-- file_app_error(p_kind text, p_message text, p_stack text, p_component_stack text, p_path text, p_build text, p_user_agent text, p_screen text, p_op text) · may call: anon, authenticated, service_role
+CREATE OR REPLACE FUNCTION public.file_app_error(p_kind text, p_message text, p_stack text DEFAULT NULL::text, p_component_stack text DEFAULT NULL::text, p_path text DEFAULT NULL::text, p_build text DEFAULT NULL::text, p_user_agent text DEFAULT NULL::text, p_screen text DEFAULT NULL::text, p_op text DEFAULT NULL::text)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -4749,14 +4799,21 @@ declare
   v_uid uuid := auth.uid();
   v_msg text := left(nullif(btrim(coalesce(p_message, '')), ''), 1000);
   v_path text := left(nullif(btrim(coalesce(p_path, '')), ''), 300);
+  v_screen text := left(nullif(btrim(coalesce(p_screen, '')), ''), 40);
+  v_op text := left(nullif(btrim(coalesce(p_op, '')), ''), 120);
 begin
-  if p_kind not in ('render','error','rejection') or v_msg is null then
+  if p_kind not in ('render', 'error', 'rejection', 'read', 'save') or v_msg is null then
     return; -- a malformed report is dropped, never raised: the caller is already handling an error
   end if;
+  -- A screen and an op are the app's own short names (a tab id, a read's key, one verb). Anything else is
+  -- dropped, not stored: these two are read by the agent team, and a sentence has no business in them.
+  if v_screen is not null and v_screen !~ '^[a-z][a-z0-9:_-]*$' then v_screen := null; end if;
+  if v_op is not null and v_op !~ '^[A-Za-z0-9][A-Za-z0-9:_.-]*$' then v_op := null; end if;
   -- Same error, same screen, same climber (or any guest), inside 10 minutes: already recorded.
   if exists (select 1 from app_errors
              where md5(message) = md5(v_msg) and message = v_msg
                and path is not distinct from v_path
+               and screen is not distinct from v_screen
                and user_id is not distinct from v_uid
                and created_at > now() - interval '10 minutes') then
     return;
@@ -4769,9 +4826,9 @@ begin
     return;
   end if;
 
-  insert into app_errors (user_id, kind, message, stack, component_stack, path, build, user_agent)
+  insert into app_errors (user_id, kind, message, stack, component_stack, path, build, user_agent, screen, op)
   values (v_uid, p_kind, v_msg, left(p_stack, 4000), left(p_component_stack, 4000), v_path,
-          left(p_build, 80), left(p_user_agent, 300));
+          left(p_build, 80), left(p_user_agent, 300), v_screen, v_op);
 
   delete from app_errors where created_at < now() - interval '90 days';
 end;
@@ -5186,6 +5243,22 @@ begin
        and not exists (select 1 from group_event_invites i where i.event_id = r.event_id and i.invitee = r.user_id);
   end if;
   return null;
+end $function$;
+
+-- group_members_lock_identity() · may call: anon, authenticated, public, service_role
+CREATE OR REPLACE FUNCTION public.group_members_lock_identity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if current_user in ('authenticated', 'anon')
+     and (new.group_id is distinct from old.group_id
+          or new.user_id is distinct from old.user_id
+          or new.invited_by is distinct from old.invited_by) then
+    raise exception 'that part of a group membership cannot be changed' using errcode = '42501';
+  end if;
+  return new;
 end $function$;
 
 -- group_request_approved_notice() · may call: service_role
@@ -11233,6 +11306,22 @@ begin
 end;
 $function$;
 
+-- set_system_team_paused(p_paused boolean) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.set_system_team_paused(p_paused boolean)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if not is_owner() then raise exception 'only the owner can pause the team' using errcode = '42501'; end if;
+  update system_team
+     set paused = coalesce(p_paused, false),
+         paused_at = case when coalesce(p_paused, false) then now() else null end,
+         paused_by = case when coalesce(p_paused, false) then auth.uid() else null end
+   where id;
+end; $function$;
+
 -- set_vouch_hidden(p_vouch uuid, p_hidden boolean) · may call: authenticated, service_role
 CREATE OR REPLACE FUNCTION public.set_vouch_hidden(p_vouch uuid, p_hidden boolean)
  RETURNS boolean
@@ -11415,6 +11504,21 @@ begin
   end if;
   return rid;
 end $function$;
+
+-- take_back_system_fix(p_id uuid) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.take_back_system_fix(p_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if not is_owner() then raise exception 'only the owner can take a fix back' using errcode = '42501'; end if;
+  update system_incidents
+     set take_back_at = now(), take_back_by = auth.uid(), updated_at = now()
+   where id = p_id and fix_url is not null and take_back_at is null and state in ('live', 'fixed');
+  if not found then raise exception 'that fix is not live, or was already taken back'; end if;
+end; $function$;
 
 -- topo_line_route_at_topo_place() · may call: anon, authenticated, public, service_role
 CREATE OR REPLACE FUNCTION public.topo_line_route_at_topo_place()

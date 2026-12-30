@@ -1,0 +1,126 @@
+{
+ "ut_dry_river_wall_the_rock_river": {
+  "area": "ut_dry_river_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A corner crack climbed with a mix of stemming and face moves. A standard rack covers it."
+   },
+   {
+    "pitch": "2",
+    "notes": "Lieback up a doubled crack, then stem into the corner. Standard rack."
+   },
+   {
+    "pitch": "3",
+    "notes": "Some scrambling and a short stemming corner. Standard rack; the size 7 piece near the top may be unnecessary."
+   },
+   {
+    "pitch": "4",
+    "notes": "Follow the crack up into an offwidth roof, the hard spot on this lead. A size 7 or 8 piece before the offwidth is optional but shortens the swing in a fall. Standard rack."
+   },
+   {
+    "pitch": "5",
+    "notes": "Stem a corner into the face higher up, where the choice is offwidth technique or face climbing. Standard rack low down; .3 to .5 pieces up high, which can be skipped at the cost of harder climbing."
+   },
+   {
+    "pitch": "6",
+    "notes": "Climb the face into a crack system, or swing around the left side for somewhat easier ground with less chance of hitting something in a fall. There is an added anchor on a ledge about halfway up the route. Standard rack, with .3 to .75 for the higher options; at the top, move right along the ledge of anchors to reach the next lead."
+   },
+   {
+    "pitch": "7",
+    "notes": "Traverse left, taking the low line past wedged blocks to the tower; a high traverse goes but carries a much greater risk of swinging into the wall. A good crack system leads past a ledge to the crux of a flared crack, then a sparsely protected, bold face with a horizontal cam slot as an option. Bring a standard double rack for the low traverse plus a size 4."
+   },
+   {
+    "pitch": "8",
+    "notes": "Traverse right around the wall into a corner crack that funnels upward, aiming for the tree, with a large ledge just past it. Standard rack."
+   },
+   {
+    "pitch": "9",
+    "notes": "A slightly overhanging crack to start, widening to size 8 offwidth, with a size 6 placement near the top before the anchor. Carry .5 to 2, plus 6 and/or 8 for the top; better options exist."
+   },
+   {
+    "pitch": "10",
+    "notes": "A long corner crack where several lines low down merge into the main crack and go over a lip to the anchor. Gear suggested is .5, .75, doubled 1s and 4 through 7. To reach the hike out, either traverse from here through an offwidth or climb a small stemming crack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Top out and make the long hike out: follow the peninsula north to FR 761, then take the road down Red Cloud to the Dry Fork settlement road and back to the start. Leaving a second vehicle is recommended."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203015487"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203015487": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_dry_river_wall_the_rock_river.txt"
+   },
+   "changed": "Wrote all 10 pitches with no per-pitch grades (none given) and no crux flag (crux is mentioned on more than one lead). Added rappel line and descent text. No rappel table: no station list. Review: removed the rappels line and the rappel clause of the descent (an alternative to the hike out, stations not named, stated only as the case for now). Review: kept the short exit inside pitch 10, as it is only a choice of ways to reach the hike.",
+   "pitch_count_found": 10
+  }
+ },
+ "mt_northeast_arete": {
+  "area": "mt_st_paul_peak",
+  "set": {
+   "rappels": "None. Walk off the easy class 2 slope to the saddle, or cut across earlier if heading straight to Cliff Lake.",
+   "descent_text": "An easy walk down class 2 terrain returns to the saddle. Parties bound straight for Cliff Lake can cut across before reaching it."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119565590"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119565590": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_northeast_arete.txt"
+   },
+   "changed": "No pitch table (running description, leads not divided). Added rappels and descent from the walk-off; the rappel into the cirque is part of the approach.",
+   "pitch_count_found": 0,
+   "approach_figures": [
+    "about 1.5 hours to the St Paul/Rock Peak saddle from the Cliff Lake approach",
+    "allow an hour for this part of the approach",
+    "allow at least 8-10 hours"
+   ]
+  }
+ },
+ "ca_the_diamond_2": {
+  "area": "ca_two_eagle_peak",
+  "set": {
+   "descent_text": "Come down from the summit by the class 3 East Ridge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111029917"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111029917": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_diamond_2.txt"
+   },
+   "changed": "No pitch table. Added descent text. Review: removed the gully sentence (optional shortcut, 100 ft rappel with no rope named, station not named).",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "bc_psyche_slab_psychopath": "no per-pitch text",
+  "bc_psyche_slab_sanitarium": "no per-pitch text; rappels named without a rope length",
+  "bc_slesse_mountain_slesse_massif_traverse": "no per-pitch text; descent fields already filled",
+  "bc_stonerabbit_peak_south_face_sw_face_to_south_ridge": "no per-pitch text (two five-pitch blocks only); no descent given",
+  "bc_vowell_group_archduke_trio": "no per-pitch text; descent fields already filled",
+  "ca_lower_cathedral_west_the_groom_s_variation": "no per-pitch text",
+  "ca_mt_chamberlin_west_pillar": "no per-pitch text",
+  "ca_not_so_direct": "no per-pitch text",
+  "ca_seven_gables_7th_gable_or_spiral_ridge": "no per-pitch text",
+  "co_northwest_face_5": "no per-pitch text; descent only floated as a possibility",
+  "co_unaweep_wall_proper_ancient_wisdom": "no per-pitch text",
+  "nl_western_brook_pond_captains_courageous": "no per-pitch text; no descent given (stored descent_text is a note about the pitch 4 chimney, not a descent)",
+  "nu_coronation_glacier_escape_from_azkaban": "no per-pitch text; descent already stored, rappels not clearly answered",
+  "nu_mount_sheehan_first_air": "no per-pitch text; rappels already stored and the text gives no rope length for a descent line",
+  "ut_cradle_to_grave": "no per-pitch text",
+  "wa_northwest_ridge_2": "no per-pitch text; descent fields already filled",
+  "wy_brown_cow": "no per-pitch text",
+  "wy_north_ridge_6": "no per-pitch text; descent uses rappel anchors the text calls tattered and rusted, with no rope reach",
+  "wy_space_ghost": "no per-pitch text",
+  "ca_magician_the_sidewalk_magic": "no per-pitch text; rappels already stored, and the two summit rappels are only part of the way down so no descent line",
+  "mt_passive_aggressive_disorder": "no per-pitch text; rappels already stored, and the descent is by rappels whose stations are not named so no descent line",
+  "wy_squaretop_mountain_west_face": "no per-pitch text; descent hedged (second or third gully) so no descent line"
+ }
+}

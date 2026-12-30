@@ -126,6 +126,8 @@ export interface RealClimberRowProps {
   /** Their saved skills from the list's one read (usePartnerSkills); undefined = not read. */
   skills?: string[] | null;
   skillsFailed?: boolean;
+  /** The month they last practiced each skill, from the same read (usePartnerSkillDates); printed beside the skill. */
+  skillPracticed?: Record<string, string> | null;
   /** Shared objectives, Invite to your crew, mutual friends -- drawn by the list, under the bio. */
   extras?: ReactNode;
   /** The blue line under the name when they list no areas ("Wants this climb"); none by default -- "Suggested match" on every card said nothing (audit 2026-11-18). */
@@ -156,7 +158,7 @@ export function realMatchPct(p: PartnerRow, objIds: string[] | null | undefined,
    profile carries no level, catches or pace, so this renders only what the
    row actually has and says so when there is too little to score a match — reusing the
    seed climber card here is what produced the "undefined · 0" bug fixed in #715. */
-export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){/* MY reliability, for my side of the match (0519): one query key for every row, so the list reads it once. */const _myRelQ=useReliabilityOf(DB_UID?[DB_UID]:[]);/* THE SCORE IS FED REAL SIGNALS NOW (0209). Until then `_cand` carried one of the four signals
+export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed,skillPracticed}: RealClimberRowProps){/* MY reliability, for my side of the match (0519): one query key for every row, so the list reads it once. */const _myRelQ=useReliabilityOf(DB_UID?[DB_UID]:[]);/* THE SCORE IS FED REAL SIGNALS NOW (0209). Until then `_cand` carried one of the four signals
      compatUnknown counts -- it hardcoded `objectiveIds:[]`, and `profiles` had no availability or
      pace column -- so `_unk` was >= 3 for every real climber and the score never rendered. The row
      now gets availability, the week grid and pace from its own columns, and objectives from ONE
@@ -222,7 +224,7 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
         {(p.location||_where.length)?_fact("pin",[p.location||null].concat(_where).filter(Boolean).join(" · ")):null}
         {(_overlap||_av.length)?_fact("calendar",<>{_av.length?<span style={{marginRight:4}}>{"Usually free: "+_av.join(" · ")}</span>:null}{_overlap?<>{" "}<span style={{color:C.green,fontWeight:700,whiteSpace:"nowrap"}}>✓ Overlaps yours</span></>:null}</>):null}
       </div>:null}
-      {skillNeed?<DisciplineSkills need={skillNeed} skills={skills} failed={skillsFailed} listsDisc={(_c.disciplines||[]).indexOf(skillNeed.disc)>=0}/>:null}
+      {skillNeed?<DisciplineSkills need={skillNeed} skills={skills} failed={skillsFailed} practiced={skillPracticed} listsDisc={(_c.disciplines||[]).indexOf(skillNeed.disc)>=0}/>:null}
       {p.bio?<p style={{fontSize:14,color:C.text,lineHeight:1.5,margin:"0 0 12px",overflowWrap:"anywhere"}}>{p.bio}</p>:null}
       {extras||null}
       {(climbs!=null||vouches!=null)?<div style={{display:"flex",borderTop:"1px solid "+C.borderLight,borderBottom:"1px solid "+C.borderLight,marginBottom:12}}>{([["mountain",climbs,"climbs","climb",climbsPrivate?null:(onClimbs||null)],["award",vouches,"vouches","vouch",onVouches||null]] as [string, number | null | undefined, string, string, ((c: typeof _cand) => void) | null][]).filter(function(st){return st[1]!=null;}).map(function(st,i){const act=st[4];/* A PRIVATE résumé's figure is TEXT, not a dead button (it read as the résumé failing to open). */const priv=st[2]==="climbs"&&!!climbsPrivate;return <span key={st[2]} {...(act?clickable(function(){act(_c);}):{})} style={{flex:1,minWidth:0,display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",alignContent:"center",gap:"0 8px",boxSizing:"border-box",minHeight:44,padding:"8px 8px",borderLeft:i?"1px solid "+C.borderLight:"none",fontSize:13,color:act?C.blue:C.text,fontWeight:act?700:400,cursor:act?"pointer":"default",textAlign:"center"}}><ActionIcon name={st[0]} size={14} color={act?C.blue:C.textSub}/><span style={{fontFamily:FONT_MONO,fontSize:14,fontWeight:600,color:C.text}}>{st[1]}</span>{" "+(st[1]===1?st[3]:st[2])}{priv?<span style={{width:"100%",fontSize:11,color:C.textSub}}>résumé private</span>:null}</span>;})}</div>:null}

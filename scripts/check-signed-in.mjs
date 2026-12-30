@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { NPX, NPX_PRE } from "./lib/npx.mjs";
+import { pressDismiss } from "./lib/press-dismiss.mjs";
 // Walks the app as a REAL, SIGNED-IN account that already owns things.
 //
 // Why this exists. The two checks either side of it cannot reach this state:
@@ -724,6 +725,7 @@ try {
   }
 
   assertKnownOverlays(overlays, fail);
+  let pressedOut = 0;
   for (const name of overlays) {
     if (NEEDS_EXTRA_STATE[name]) {
       log(`  ${name}: skipped — ${NEEDS_EXTRA_STATE[name]}`);
@@ -787,7 +789,12 @@ try {
     // the forbidden-text and page-error checks inside capture(), which is what caught
     // #674's "undefined" and the friends row here.
     await capture(`modal:${name}`, { min: 30, tab: opened.tab });
+    // ...and its way out WORKS (scripts/lib/press-dismiss.mjs). This account opens the pop-ups the demo cannot (a
+    // profile, a vouch, a crew invite, a recap), so this is the only walk that presses their ✕ / ← Back.
+    const pd = await pressDismiss(page);
+    if (pd) { asserted++; pressedOut++; if (!pd.did) fail(`modal:${name}`, `pressing "${pd.ctl}" did NOTHING: the pop-up is still open, showing the same thing, with nothing opened over it`); }
   }
+  log(`  ways out pressed: ${pressedOut}`);
 
   // The TRIP RECAP asks you to mark who showed, and its own copy says no-shows lower reliability
   // and feed the trust score. It built its roster as a hardcoded "You" row concatenated with EVERY

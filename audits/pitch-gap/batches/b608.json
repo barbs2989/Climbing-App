@@ -1,0 +1,168 @@
+{
+ "or_gardener_s_delight": {
+  "area": "or_gunsight_mountain",
+  "set": {
+   "descent_text": "Go down the back of the mountain to the south, then hike southwest into Angell Basin, between Gunsight Mountain and Lee's Peak, and rejoin the Hoffer Lake trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106030217"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106030217": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_gardener_s_delight.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text. Review: removed the None rappels line; the text never says the backside is a plain walk-off."
+  }
+ },
+ "pa_h_high_wall_raptor_of_the_steep": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin at a crack and corner just to the right of the route Flying to Houston. Climb grassy ledges to a belay beneath a roof that has a right-facing corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left around the corner roof and head up and left to a small corner in the roof with a horizontal flake. Place protection, pull over the roof, then follow more vegetated ledges to a belay in an alcove, sitting atop a large boulder. Old nuts found in the alcove were rusty and one broke when tugged, so do not trust them."
+   },
+   {
+    "pitch": "3",
+    "notes": "Go left and up until a traverse left through some lichen gains the prow. Climb the prow to the bolts."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124871213"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124871213": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_h_high_wall_raptor_of_the_steep.txt"
+   },
+   "changed": "Three pitches from prose with named belays. No rappel line or table: the two 35 m drops are over 30 m and no rope length is given.",
+   "unsure": "Pitch breaks come from running prose, and the position of an old piton was too unclear to include.",
+   "pitch_count_found": 3,
+   "other_findings": "Text gives two 35 m rappels for the way down, with no rope length stated."
+  }
+ },
+ "pa_h_high_wall_tombstone": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in front of a large fallen tree, left of the sport routes. Head directly up until it is possible to angle left into a left-facing corner, and belay at a horizontal 15 ft under the big roof."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the corner over overhanging blocks, testing holds with care, until you can move right and get out of the roof across a dirty face. Belay on a good ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Follow a corner and finish on clean rock to grassy ledges at the top. This section can also be run together with the pitch below."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124939367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124939367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_h_high_wall_tombstone.txt"
+   },
+   "changed": "Three pitches from prose with named belays; the upper belay ledge is kept as the default though it can be passed.",
+   "unsure": "Pitch breaks come from running prose, and the third pitch can be linked onto the second.",
+   "pitch_count_found": 3
+  }
+ },
+ "qc_lac_l_cluse_mon_premier_rod_o": {
+  "area": "qc_lac_l_cluse",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M3",
+    "lengthM": 35,
+    "notes": "Begin on a slab, climb a small corner with a wide crack, then make an alpine-style traverse leftward beneath the roofs."
+   },
+   {
+    "pitch": "2",
+    "grade": "M5",
+    "lengthM": 55,
+    "anchor": "fir tree",
+    "notes": "A sustained start leads into more leftward traversing with awkward hard sections here and there. Finish through the small firs and belay on a fir tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "M6",
+    "lengthM": 40,
+    "notes": "An exposed start completes the traverse around a corner, with a strange sitting move. The finish is a 10 m finger crack in a vertical wall, which holds the M6 crux. Watch for rope drag after the two small zigzags."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121763116"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121763116": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_lac_l_cluse_mon_premier_rod_o.txt"
+   },
+   "changed": "Three pitches with grades and lengths. No descent given.",
+   "pitch_count_found": 3
+  }
+ },
+ "sd_mt_dallymore_southeast_scramble": {
+  "area": "sd_mt_dallymore",
+  "set": {
+   "rappels": "One 75 ft rappel from the last large tree in the lower meadow, landing at the start of the climb and bypassing the first chimney.",
+   "descent_text": "From the summit go 50 ft northeast and downclimb a 40 ft crack to the upper meadow, then scramble 200 ft northeast to a drop and follow low-angle gullies into the lower meadow. About 150 ft down it, rappel 75 ft from the last large tree to the start."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125205711"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125205711": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_mt_dallymore_southeast_scramble.txt"
+   },
+   "changed": "Descent lines only. No pitch table: the text gives no belays. Review: reworded where the rappel tree stands; kept, as the drop is stated, the tree is named and the text gives it as the way down.",
+   "unsure": "The distances along the meadows and gullies are approximate walking and scrambling figures from one party."
+  }
+ },
+ "ut_echo_to_henefer_ice_unnamed_echo_reservoir_flow": {
+  "area": "ut_echo_to_henefer_ice",
+  "set": {
+   "rappels": "None. Walk off to either side on game trails.",
+   "descent_text": "Walk off on either side of the flow, following game trails."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123691705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123691705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_echo_to_henefer_ice_unnamed_echo_reservoir_flow.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text."
+  }
+ },
+ "skip_reasons": {
+  "ns_wave_wall_annihilator": "unfinished project under development",
+  "nv_aeolian_wall_cactus_joe_s_connection": "no clear belay breaks; the descent is only optional or unstated",
+  "nv_seraphim_wall_method_fool": "leads not divided clearly; upper part is only a pointer to another route",
+  "nv_upper_case_the_oubliette": "no per-pitch text; rappel tree given with no rope reach",
+  "nv_whoosh": "no per-pitch text",
+  "or_barley_cox_route": "only grades per pitch; rappels already stored and first drop length unstated",
+  "or_moondial_the_airsick_nw_ridge_right_open_project": "unfinished open project",
+  "or_mystic_void": "single short line, no per-pitch text or descent",
+  "or_se_buttress": "no per-pitch text; rappel anchor doubtful and descent only partly described",
+  "qc_05_secteur_de_l_cluse_s_la_coul_e_douce": "no per-pitch text",
+  "qc_1_amphitheatre_batman_directe": "first two pitches belong to another route",
+  "qc_10_passion_tropicale_blanche_neige": "no clear per-pitch text; descent already stored",
+  "qc_le_fou_hivernal_par_la_peau_des_dalles": "pitch breaks do not match the stored count",
+  "qc_le_fou_hivernal_plan_de_match": "no belays given; includes an unclimbed project section",
+  "ut_arrowhead_north_face": "no per-pitch text; no usable descent from the top",
+  "ut_main_fork_indian_canyon_ice_rotten_eggs": "no per-pitch text",
+  "ut_mount_agassiz_ice_courduroy_cascade": "writer is unsure how the pitches divide",
+  "nv_hop_route": "text describes two pitches against three stored, and the second rappel station is not named",
+  "qc_a_dalle_quatre_saisons_plaisir_automnal": "belay positions ambiguous; two rappels on one 60 m rope fall short of the stored length and no stations are named"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "ut_echoes_2": {
+  "area": "ut_crossroads_broomstick_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6 A1",
+    "anchor": "bolts",
+    "notes": "Start with face moves up to a ledge. Above, follow a thin right-facing corner through the roof, then a thin crack to the bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "A1",
+    "anchor": "bolts",
+    "notes": "Keep following the crack, passing a loose block, to a fixed nut. Tension rightward from there to a ledge with a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9 A2",
+    "notes": "Cracks and corners lead to the top with a mix of free and aid climbing on dirty, loose rock. Build a belay from whatever is available."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Follow the wall's crest to the right, then go down a small slot canyon and talus to the car.",
+   "descent_text": "From the top, head right on the crest beyond a dryfall and cross the neighboring buttress to reach a narrow slot canyon. Go down it, skirt a second dryfall on the left, and take the talus to the car."
+  },
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105718582"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718582": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_echoes_2.txt"
+   },
+   "confidence": "high",
+   "changed": "Three pitches and the walk-off written. No lengths given.",
+   "pitch_count_found": 3
+  }
+ },
+ "ut_planet_x_via_the_route_problicom_motion": {
+  "area": "ut_viewfinder_towers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "A2+",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Begin mid north face and take a bulging crack up and left to a ledge. A thinner crack reaches a rotten band, then a crack to the right leads to a second rotten band. Continue into better rock, tension right to a ledge and finish up a last crack to the belay; the line wanders, so manage rope drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 3,
+    "notes": "After a high step, lasso the summit block with a length of rope, tie it off and belly up to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105718234"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105718234": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_planet_x_via_the_route_problicom_motion.txt"
+   },
+   "confidence": "high",
+   "changed": "Two pitches written. No rappel or descent lines: the stated drop is 110 ft with no rope length.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.5 reflects only the free summit moves; the main pitch is A2+. Text descent: downclimb to the belay, then a 110 ft rappel down the north face."
+  }
+ },
+ "skip_reasons": {
+  "co_industrial_measures": "no per-pitch text",
+  "co_julia_raye_s_journey": "prose traverse with one suggested mid-way belay (two leads) against 3 stored pitches; lower-off reach not stated",
+  "co_mallory_s_malice": "lettered sections, not pitches; the walk-off is only an alternative relayed from another climber; the other descents need two ropes or downclimbing"
+ }
+}

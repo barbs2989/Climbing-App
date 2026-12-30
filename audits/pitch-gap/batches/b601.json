@@ -1,0 +1,221 @@
+{
+  "ca_south_face_12": {
+    "area": "ca_impala_the",
+    "set": {
+      "descent_text": "Scramble west along the ridge to the notch separating the false summit from the true one. From there head down and west to regain the sandy bench where the climb began."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106823422"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106823422": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_south_face_12.txt"
+      },
+      "changed": "Descent lines only; the climb is not divided pitch by pitch. Review: kept both lines; the text gives a scramble along the ridge and down to the start."
+    }
+  },
+  "ca_south_face_13": {
+    "area": "ca_peak_13_048",
+    "set": {
+      "descent_text": "A short hike leads from the top down to Darwin Col. Going down from the col is a talus hike at times, but early in the season it can be solid ice at about 40 degrees."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106518035"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106518035": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_south_face_13.txt"
+      },
+      "changed": "Descent lines only; no per-pitch text. Review: removed the \"None.\" line (the way down may be on steep ice); reworded descent_text to drop \"possibly\"."
+    }
+  },
+  "ca_west_farthing_wall_baked_flakes": {
+    "area": "ca_west_farthing_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "bolts": 1,
+        "anchor": "slings around a tree",
+        "notes": "Begin beneath the small tree left of the big one, aiming for a lone bolt roughly 25 ft off the ground. Work up and right on flakes to the tree ledge, arriving right of the small tree, which sits about 105 ft up. Its slings may need replacing."
+      },
+      {
+        "pitch": "2",
+        "anchor": "bolted",
+        "notes": "The face on this lead is easier but poorly protected, trending up and left. Two horizontal cracks each accept a #1 Camalot, and the belay is bolted."
+      },
+      {
+        "pitch": "3",
+        "bolts": 5,
+        "crux": true,
+        "notes": "The crux lead follows a shallow corner past four bolts, some gear and a piton that may or may not still be there. Then move right, clip one last bolt and reach a ledge."
+      },
+      {
+        "pitch": "4",
+        "notes": "Go left and then up. Protection includes one horizontal crack that takes a finger-size piece, and the climbing gets steadily easier to the top."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "set": {
+      "descent_text": "Walk off to the right from the top, which is the preferred way down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/126861538"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126861538": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_farthing_wall_baked_flakes.txt"
+      },
+      "changed": "Four pitches written and the walk-off descent. No rappel line: the rappel option uses tree slings that may need replacing.",
+      "pitch_count_found": 4
+    }
+  },
+  "co_cascade_mountain_ice_gnar_couloir": {
+    "area": "co_cascade_mountain_ice",
+    "set": {
+      "rappels": "None. Walk off the back side of the mountain to an old mining road.",
+      "descent_text": "An easy walk off the back side of the mountain connects with an old mining road."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/202087609"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/202087609": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_cascade_mountain_ice_gnar_couloir.txt"
+      },
+      "changed": "Descent lines only; pitches not described one by one.",
+      "approach_figures": [
+        "About 700' of scree brings you to 800' of climbing."
+      ]
+    }
+  },
+  "co_chossinator": {
+    "area": "co_dallas_peak",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "grade": "5.6",
+        "lengthM": 24,
+        "notes": "Reverse from the belay to the foot of the pitch and start with a poorly protected 5.4 face, then a flaring crack and a small ledge. Pass a short chimney with loose chockstones, move right into a run-out, loose 5.6 section, and commit up and right onto a low-angle beehive-shaped dome. The dome has no gear and much loose rock, and ends at a wide ledge with boulders and plenty of belay options."
+      },
+      {
+        "pitch": "2",
+        "grade": "3rd class",
+        "lengthM": 152,
+        "notes": "Scramble over flat rock chips toward a big left-facing corner, then up in the corner to the crest of the west ridge, where four towers come into view."
+      },
+      {
+        "pitch": "3-4",
+        "grade": "5.4",
+        "notes": "Traverse the four towers on run-out ground. Downclimb the first on its left at 5.4, stay left and go over the second; getting off it may call for a short rope and small finger-size gear. The last two are easier but carry bigger loose blocks, and there are sheltered spots for short-roping and hip belays on towers two to four."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121133726"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121133726": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_chossinator.txt"
+      },
+      "changed": "Pitches 1, 2 and 3-4 as the text groups them, plus descent lines. Review: removed both descent lines; they only send the climber down another route, with no stations named.",
+      "pitch_count_found": 4,
+      "approach_figures": [
+        "depart the Sneffels Highline trail at 11,400’ and 2.5 miles",
+        "popping out of tree line at 12,200'",
+        "The next 500 feet are up unpleasant 30-degree scree",
+        "this section ends at the SW edge of the headwall at 12800'",
+        "the Chossinator is 50 yards to its right",
+        "scramble up and left 15 feet on easy 5th Class to gain a flat ledge"
+      ],
+      "other_findings": "Stored length_m 24 matches only pitch 1 (80 ft); the text gives a further 500 ft of scrambling and a 200 ft ridge."
+    }
+  },
+  "co_left_n_up": {
+    "area": "co_slab_the_2",
+    "set": {
+      "descent_text": "From the gnarled pine at the top, go a short way along the ridge, then climb down off the west side."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105755905"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105755905": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_left_n_up.txt"
+      },
+      "changed": "Descent lines only; no per-pitch text. The alternative of continuing to the summit is left out. Review: removed the \"None.\" line; the text does not say the west downclimb is easy."
+    }
+  },
+  "co_syzygy": {
+    "area": "co_slab_the_2",
+    "set": {
+      "descent_text": "Past the gnarled tree, head south along the summit ridge and climb down off the west side."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105755902"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105755902": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_syzygy.txt"
+      },
+      "changed": "Descent lines only; no per-pitch text. The alternative of continuing to the summit is left out. Review: removed the \"None.\" line; the text does not say the west downclimb is easy."
+    }
+  },
+  "co_the_path": {
+    "area": "co_cosmo",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106897243"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106897243": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_path.txt"
+      },
+      "changed": "Two-rope sentence only; no pitch table (belays not clear beyond the first) and no descent_text. Review: two-rope sentence kept: the text directs a two-rope rappel at both stations on the way down."
+    }
+  },
+  "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_chimney_fire_seeley_marjerison": {
+    "area": "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas",
+    "set": {
+      "rappels": "None. Walk to the summit of Pamola and go down the Dudley trail.",
+      "descent_text": "From the end of the Pamola IV ridge, walk about one hundred yards to the top of Pamola and descend by the Dudley trail."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/125744722"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/125744722": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_chimney_fire_seeley_marjerison.txt"
+      },
+      "changed": "Descent lines only; belays are not stated, so no pitch table."
+    }
+  },
+  "skip_reasons": {
+    "ca_schaffer_buttress_aka_the_wall_of_silence_it_s_no_game": "belays not clear for the later leads; no descent given",
+    "ca_the_tyndall_effect": "no per-pitch text; no descent to the base given",
+    "co_alt_left": "pitches only described in pairs; the rappel has no stated rope reach and starts from a loose ledge",
+    "co_beer_garden_2_beer_garden_aka_first_flow": "only the first pitch of four is described",
+    "co_crestones_alpine_ice_ptarmigan_song": "only the first belay is stated; descent already stored",
+    "co_fallen_hero": "no per-pitch text",
+    "co_highrise_buttress_left": "opening easy pitches not described, so no table from pitch 1; no descent given",
+    "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_shinzo_abe_s_third_arrow": "first two pitches belong to another route; no descent given",
+    "co_my_tighie": "no per-pitch text",
+    "co_southeast_face_direct": "no per-pitch text",
+    "co_tick_dome_rovine_bovine": "no per-pitch text",
+    "co_up_and_right_2": "no per-pitch text; rappel has no stated rope reach",
+    "co_victory_garden": "no per-pitch text; descent fields already filled",
+    "co_west_face_ramble": "no per-pitch text",
+    "co_yard_arms": "no per-pitch text",
+    "id_storm_dome_dead_reckoning": "no per-pitch text"
+  }
+}

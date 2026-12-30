@@ -1,0 +1,155 @@
+{
+ "ca_bald_eagle_peak_rain_dance": {
+  "area": "ca_bald_eagle_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "bolt belay",
+    "notes": "Begin to the right of the large black diorite hole on the upper wall. A finger crack leads to a mantle, after which you work down and leftward around some roofs to reach the bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "anchor": "bolt belay",
+    "notes": "Face climbing mixed with crack features takes you to a bolt. From it, head out rightward and upward, then angle back left to the next belay at a bolt."
+   },
+   {
+    "pitch": "3",
+    "notes": "The last lead trends up and to the left, then continues upward past flakes."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123433979"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123433979": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bald_eagle_peak_rain_dance.txt"
+   },
+   "changed": "Three-pitch table from the belays in the prose; no lengths given; no descent in the text. Review: kept; the mid-pitch bolt is not called a belay, so it stays inside pitch 2, leaving three leads.",
+   "unsure": "The third lead is taken from the words 'final lead' and the second is assumed to run through the mid-pitch bolt to the next bolt belay.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_crystal_wall_2_good_n_plenty": {
+  "area": "ca_crystal_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 50,
+    "notes": "Start on the left-angling arete beside its very smooth right face, clipping two bolts over about 20 feet. At the third bolt step left, then carry on up and leftward past a roof into a crack. Belay near the dike with big holds, a full rope out; a longer rope would shift the belay spots."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move left along the dike for roughly 30 feet to the foot of a steep face covered in chickenheads. Climb it past a small roof and set up a belay among the knobs."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 24,
+    "notes": "Keep going up the chickenheads to finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203500872"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203500872": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_crystal_wall_2_good_n_plenty.txt"
+   },
+   "changed": "Three-pitch table; no per-pitch grades or descent in the text.",
+   "unsure": "Belay positions date from a shorter rope, and the writer notes a 70 m rope would change them.",
+   "pitch_count_found": 3
+  }
+ },
+ "co_direct_se_arete": {
+  "area": "co_second_flatiron",
+  "set": {
+   "descent_text": "Get down from the top by downclimbing on the west side."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106436854"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106436854": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_direct_se_arete.txt"
+   },
+   "changed": "Pitch 1 plus a grouped 2-3 entry, since the middle belay is not located; descent lines added. Review: removed the table (pitches 2 and 3 are not described one by one and their belay is not located) and the None rappels line (ungraded downclimb); descent line kept."
+  }
+ },
+ "bc_woden_peak_west_ridge": {
+  "area": "bc_woden_peak",
+  "set": {
+   "descent_text": "From the summit, go down by way of the south ridge."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112785437"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112785437": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_woden_peak_west_ridge.txt"
+   },
+   "changed": "Descent line only; the ridge is not divided into leads."
+  }
+ },
+ "ca_gendarme_peak_the_needle": {
+  "area": "ca_gendarme_peak",
+  "set": {
+   "descent_text": "From the summit, go down the south side of Gendarme toward a drainage in the basin below. Follow that drainage east to Fifth Lake and pick up the North Fork of Big Pine trail again."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121783965"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121783965": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gendarme_peak_the_needle.txt"
+   },
+   "changed": "Descent line only; the couloir is described in sections, not pitches."
+  }
+ },
+ "ca_mt_san_bernardino_crag_where_s_mr_s_b": {
+  "area": "ca_mt_san_bernardino_crag",
+  "set": {
+   "rappels": "None. Head west from the top and walk down the gully to the base.",
+   "descent_text": "Head west from the top to a gully at the left edge of the rock, and slide your way down its loose fill to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126955180"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126955180": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mt_san_bernardino_crag_where_s_mr_s_b.txt"
+   },
+   "changed": "Descent lines only; the pitches are listed by grade alone. Review: kept; surfing down the gully is a descent on foot, with no downclimbing or rappel.",
+   "unsure": "The gully descent is read as a walk or scree slide with no rappel."
+  }
+ },
+ "skip_reasons": {
+  "bc_triangle_wall_twin_falls_main": "no per-pitch text; no descent given",
+  "ca_bust_it_out": "third pitch not described and second belay optional",
+  "ca_candlelight_buttress_gimme_shelter": "only the first pitch described",
+  "ca_for_real_crack": "only two leads can be told apart against a stored 3",
+  "ca_gabel_hartouni": "no per-pitch text; rappels given with no rope reach",
+  "ca_junior_high": "no per-pitch text",
+  "ca_main_wall_16_log_jam": "writer climbed only the third pitch",
+  "ca_north_face_14": "writer soloed without dividing pitches; descent fields already filled",
+  "ca_parker_bluff_unknown": "no per-pitch text",
+  "ca_redtail": "pitch breaks unclear and count varies with start",
+  "ca_regular_route_left_variation_finish": "only pitch 3 described",
+  "ca_spirit_rock_2_lunge_or_plunge": "only crux pitch mentioned; rappels given with no single-rope reach",
+  "ca_the_bible_belt": "no per-pitch text",
+  "ca_voodoo_dome_2_random_neural_firing": "text describes an unfinished lead",
+  "ca_wind_tree": "only one belay named; no way down beyond the stored descent",
+  "co_black_death": "no per-pitch text; starts on another route and descent only points elsewhere",
+  "co_chama_basin_2_mr_bones_wild_ride": "two leads described against a stored 3",
+  "co_daggermouth": "first two pitches belong to another route",
+  "co_detter_s_line": "no per-pitch text"
+ }
+}
