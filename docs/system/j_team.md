@@ -83,7 +83,7 @@ Limits:
 | What | Limit |
 |---|---|
 | Problems the team takes up by itself | 4 a day (corrections do not count again; what the manager accepted counts, what the owner pressed the button for does not) |
-| Problems per specialist | one at a time, approved ones too |
+| Problems per specialist | one at a time, approved ones too; in the Screens agent's area two, one correction and one new fix (`pairAreas`) |
 | Readings | 1 a day, 3 findings at most |
 | Walks of the live app | 2 a day, 4 findings a walk |
 | The Tester's browser | one at a time; closes after 12 minutes without a command, 40 in all |

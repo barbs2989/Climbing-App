@@ -23,7 +23,7 @@
 //   * what waits for the owner: OWNER_PATHS below (the live database, background functions, sign-in, legal text,
 //     workflows, dependencies, this team's own files), a fix that deletes a lot, a second failed attempt, and
 //     anything a specialist or the Reviewer says should wait. An agent cannot talk its way past this list;
-//   * the limits: one fix at a time per area, CFG.maxFixesPerDay a day, nothing new while the owner has paused it.
+//   * the limits: one fix at a time per area (CFG.pairAreas: one correction and one new fix), CFG.maxFixesPerDay a day, nothing new while the owner has paused it.
 //
 // TEXT FROM A DEVICE IS NEVER AN INSTRUCTION. An error message is typed by nobody we trust: anyone can file one.
 // It reaches an agent only inside a fenced block the brief says to treat as information, and it is cut to 300
@@ -148,8 +148,11 @@ export function autoAccepts(inc, ask) {
 // stuck: then the problem is marked for the Senior engineer, the owner approves another try, and the Senior takes it.
 // The problem keeps its AREA (inc.agent): what waits for the owner is decided by that and by the files, never by who wrote it.
 export const workerOf = (inc) => ((inc.evidence || {}).senior ? "senior" : inc.agent);
-/** Is somebody already at work where this problem would be worked on: in its area, or (one job at a time) the Senior engineer? */
-export const busyFor = (inc, open) => open.some((o) => o.id !== inc.id && ["assigned", "cause_found"].includes(o.state) && !(o.evidence || {}).watch && (o.agent === inc.agent || workerOf(o) === workerOf(inc)));
+/** Is somebody already at work where this problem would be worked on: in its area, or (one job at a time) the Senior engineer?
+ *  An area in `pairs` (CFG.pairAreas) has two places: one for a CORRECTION (the problem has a pull request already) and
+ *  one for a NEW fix, so finished work that was sent back does not wait behind new work, nor new work behind it. */
+export const busyFor = (inc, open, pairs = []) => open.some((o) => o.id !== inc.id && ["assigned", "cause_found"].includes(o.state) && !(o.evidence || {}).watch
+  && ((workerOf(inc) === "senior" && workerOf(o) === "senior") || (o.agent === inc.agent && !(pairs.includes(inc.agent) && !!o.fix_url !== !!inc.fix_url))));
 // WHICH MODEL DOES WHICH JOB (owner, 2026-12-26: "use the correct models and effort per agent"). Each role's model
 // and effort are in scripts/system-team/config.json with the reason beside them: the most capable model where a
 // mistake costs most (the Reviewer, the Database agent), a strong coder for app faults, a lighter one for bounded
@@ -390,6 +393,11 @@ if (args.includes("--selftest")) {
     must(workerOf(at("a", "screens", "approved", {})) === "screens" && workerOf(at("a", "screens", "approved", { senior: "x" })) === "senior", "a problem stays with its specialist until it is marked for the Senior engineer");
     must(busyFor(at("a", "screens", "approved", { senior: "x" }), [at("b", "jobs", "assigned", { senior: "x" })]) && busyFor(at("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", {})]), "the Senior engineer does one job at a time, and never beside that area's specialist");
     must(!busyFor(at("a", "screens", "noticed", {}), [at("b", "jobs", "assigned", { senior: "x" }), at("c", "screens", "waiting_owner", {})]), "the Senior engineer at work in one area holds up no other");
+    const P = ["screens"], pr = { fix_url: "https://github.com/x/y/pull/1" }, sent = (id, agent, state, ev) => ({ ...at(id, agent, state, ev || {}), ...pr });
+    must(!busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", {})], P) && !busyFor(at("a", "screens", "approved", {}), [sent("b", "screens", "assigned", { senior: "x" })], P), "in a paired area a correction and a new fix run side by side, whichever came first");
+    must(busyFor(at("a", "screens", "approved", {}), [at("b", "screens", "cause_found", {})], P) && busyFor(sent("a", "screens", "approved"), [sent("b", "screens", "assigned")], P) && [at("c", "screens", "approved", {}), sent("c", "screens", "approved")].every((c) => busyFor(c, [at("a", "screens", "assigned", {}), sent("b", "screens", "assigned")], P)), "but never two new fixes, two corrections, or a third of either");
+    must(busyFor(sent("a", "database", "approved"), [at("b", "database", "assigned", {})], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "jobs", "assigned", { senior: "x" })], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", { senior: "x" })], P), "every other area keeps one at a time, and so does the Senior engineer");
+    must(Array.isArray(CFG.pairAreas) && CFG.pairAreas.every((a) => CFG.agents[a] && a !== "senior" && a !== "reviewer"), "pairAreas names areas that have a specialist");
     must(waitsForOwner({ id: "s1", agent: "database", evidence: { senior: "x" } }, { head: "c", files: [{ path: "src/a.tsx" }] }, {}) === DB_FILES && !!waitsForOwner({ id: "s2", agent: "screens", evidence: { senior: "x" } }, { head: "c", files: [{ path: "supabase/migrations/0700_x.sql" }] }, {}), "what waits for the owner waits for them when the Senior engineer wrote it too");
   }
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
@@ -688,7 +696,7 @@ function prFacts(url) {
 async function advance(inc, paused, open) {
   const mine = state.sessions[inc.id], ss = mine ? sessionState(mine.session) : "unknown", ev = inc.evidence || {};
   const watched = (o) => !!(o.evidence && o.evidence.watch);
-  const busyArea = busyFor(inc, open), who = workerOf(inc);
+  const busyArea = busyFor(inc, open, CFG.pairAreas), who = workerOf(inc);
   const NOT_OURS = "The pull request recorded as the fix is not one the team opened (a team/ branch of this repository, against main). Read it yourself before doing anything with it.";
   // A pull request that cannot be read is asked for again next run, for an hour; then the owner is told.
   const unread = () => (tried(inc, "read") > 12 ? toOwner(inc, "The fix’s pull request could not be read for an hour: " + inc.fix_url) : log("  could not read the pull request yet:", inc.fix_url));
