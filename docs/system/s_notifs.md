@@ -86,7 +86,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 - **Could not load some:** the rows that did load, under "Some notifications couldn't load. They'll show when the connection is back."
 - **Empty:** a green tick and "You're all caught up."
 - **Archived search with no match:** "No archived notifications match “…”."
-- **Guest:** no rows. Home's copy invites you to sign in.
+- **Guest:** nothing is read, so there are no rows. In place of the green tick the list says "Sign in to get notifications — friend requests, crew invites, messages and news on your climbs land here." with a *Sign in* button, which closes the list and opens the sign-in window. Home says the same.
 - **The save fails:** once, "Couldn't save which notifications you've read — they may show as new next time."
 - **A place that is gone:** "That isn't available any more."
 - **Limits.** The account keeps 300 ids in each of the three lists; ids still on screen are kept before old ones. A swipe acts after 170 pixels. Comment alerts look at your last 300 comments, 100 group posts and 200 logs.
