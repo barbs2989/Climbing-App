@@ -1,0 +1,319 @@
+{
+ "job": "dt-2026-12-26-fill-009-routes",
+ "table": "routes",
+ "at": "2026-12-26T23:17:25.806Z",
+ "rows": [
+  {
+   "id": "az_natural_enhancement",
+   "before": {
+    "prot_rating": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "prot_rating": "PG-13",
+    "rock": "basalt",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_resurrection",
+   "before": {
+    "rock": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "rock": "basalt",
+    "anchor": "Mussy hooks",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_no_utopia",
+   "before": {
+    "rock": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "rock": "basalt",
+    "anchor": "Mussy hook and steel locker",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_the_trident_2",
+   "before": {
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "rock": "basalt",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_sweet_dreams",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 36,
+    "prot_rating": "R",
+    "rock": "basalt",
+    "anchor": "Mussy hooks",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_the_bootlegger",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 33,
+    "rock": "basalt",
+    "anchor": "Mussy hook and steel biner",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_american_caesar",
+   "before": {
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "rock": "basalt",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_dr_octagon",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 35,
+    "rock": "basalt",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_barbarian_rising",
+   "before": {
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "rock": "basalt",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_a_wonderful_life",
+   "before": {
+    "prot_rating": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null
+   },
+   "wrote": {
+    "prot_rating": "PG-13",
+    "crux": "Placing sliders just after a good rest.",
+    "rock": "basalt",
+    "anchor": "Mussy hooks",
+    "sun": "The wall faces west: shade in the morning, sun in the afternoon.",
+    "access": {
+     "landManager": "Coconino National Forest, Red Rock District"
+    }
+   }
+  },
+  {
+   "id": "az_black_and_tan",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "location": "Right of the black falls, on the climber's right side of the amphitheater.",
+    "rock": "Basalt",
+    "anchor": "2 bolts with steel Draco biners"
+   }
+  },
+  {
+   "id": "az_death_and_taxes",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_length_m": null
+   },
+   "wrote": {
+    "length_m": 35,
+    "location": "Shares its start with Could be Worse, in the middle to left part of the amphitheater. Look for the column that overhangs about two-thirds of the way up.",
+    "crux": "The thin stemming section, where one bolt protects you and a pocket is hidden from view.",
+    "rock": "Basalt",
+    "anchor": "2 bolts with chain and ClimbTech mussy hooks",
+    "detailed_rack": "Small cams do most of the work: carry two of each size from #000 to #.5. Add a single set of wires.",
+    "rope_length_m": 70
+   }
+  },
+  {
+   "id": "az_there_will_be_blood",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "rock": "Basalt",
+    "anchor": "Climb Tech mussy hooks"
+   }
+  },
+  {
+   "id": "az_lord_humongous",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "The next line right of Black and Tan. Start directly up the face, or step across from Black and Tan.",
+    "crux": "A steep stretch where the finger holds are good.",
+    "rock": "Basalt",
+    "anchor": "2 bolts with steel Draco biners",
+    "detailed_rack": "Bring doubles up to #3, plus extra cams from .3 to .5. For the direct start, add small and medium wires."
+   }
+  },
+  {
+   "id": "az_false_prophet",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "crux": "Where the corner reaches its steepest angle.",
+    "rock": "Basalt",
+    "anchor": "Climb Tech mussy hooks"
+   }
+  },
+  {
+   "id": "az_dark_arts",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "length_m": 29,
+    "crux": "The stemming gets harder just above the tan block, about halfway up.",
+    "rock": "Basalt",
+    "anchor": "2 bolts with steel Draco biners"
+   }
+  },
+  {
+   "id": "az_could_be_worse",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "length_m": 35,
+    "rock": "Basalt",
+    "anchor": "Climb Tech mussy hooks"
+   }
+  },
+  {
+   "id": "az_pyrokinesis",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "Begins at the same spot as Fade to Black.",
+    "crux": "There are two: a thin, technical one down low and a longer bouldery one up high.",
+    "rock": "Basalt",
+    "anchor": "Climb Tech mussy hooks"
+   }
+  },
+  {
+   "id": "az_fade_to_black",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "Scramble to a low ledge just right of the Dark Arts terrace.",
+    "crux": "The final reach to a finger lock; the thin crack is hard too.",
+    "rock": "Basalt"
+   }
+  },
+  {
+   "id": "az_fierce_invalids_extension",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null
+   },
+   "wrote": {
+    "length_m": 33,
+    "rock": "Basalt",
+    "anchor": "Climb Tech mussy hooks",
+    "detailed_rack": "Cams from 000 to #1 cover the route. The 00 and 0 C3 sizes get used most, so take two or three of each."
+   }
+  }
+ ]
+}

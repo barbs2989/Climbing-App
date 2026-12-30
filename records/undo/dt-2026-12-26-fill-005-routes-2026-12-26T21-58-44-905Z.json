@@ -1,0 +1,331 @@
+{
+ "job": "dt-2026-12-26-fill-005-routes",
+ "table": "routes",
+ "at": "2026-12-26T21:58:44.905Z",
+ "rows": [
+  {
+   "id": "ak_keystone_canyon_2_bridalveil_falls",
+   "before": {
+    "location": null,
+    "crux": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "East side of the canyon, marked by a highway sign: left of Simple Twist of Fate and a few hundred yards left of Greensteps.",
+    "crux": "The Killer Pillar, which comes after the second pitch.",
+    "obj_haz": [
+     "Avalanches can run in the chute to the right of the climb, which is also the walk-off."
+    ],
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_keystone_greensteps",
+   "before": {
+    "location": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The obvious waterfall right of Bridalveil on the east side, with Glass Onion to its left and Love's Way to its right.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_hung_jury",
+   "before": {
+    "location": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On the east wall, just across the Lowe River from the highway.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_glass_onion",
+   "before": {
+    "location": null,
+    "crux": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "High on the canyon wall directly above Hooligan, with Simple Twist of Fate on one side and Greensteps on the other.",
+    "crux": "Possibly not on the pillar at all: the traverse in from Simple Twist of Fate can be the hardest part.",
+    "detailed_rack": "Along with ice screws, bring slings to wrap the alders.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_flying_cloud",
+   "before": {
+    "best_season": null,
+    "emergency": null
+   },
+   "wrote": {
+    "best_season": "Wait for the middle or later part of the ice season. The base of the climb only builds up after cycles of thawing and refreezing.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_horsetail_falls",
+   "before": {
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The steep ice at the start of the second pitch.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_simple_twist_of_fate",
+   "before": {
+    "location": null,
+    "max_angle": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "In the narrow gully that has Bridalveil on its left and Greensteps on its right.",
+    "max_angle": 90,
+    "detailed_rack": "Take plenty of screws for the steep rope length, plus what you need to build V-threads for the way down.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_loves_way",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "High on the east wall, to the right of Greensteps.",
+    "detailed_rack": "Ice screws cover the climb. If you plan to rappel, carry material for V-threads or for slinging alders.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_fang_gully",
+   "before": {
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Bring V-thread material with your ice screws if you want the option to rappel.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_mud_slide",
+   "before": {
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "There are two; the second is a 70-degree slab with thin ice.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_wowie_zowie",
+   "before": {
+    "location": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "East wall of the canyon, about 2 miles upstream of the steel bridge",
+    "crux": "The last pillar, which stands above a shorter section",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_blue_horizons",
+   "before": {
+    "location": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On the canyon's east wall, higher than Peggy's Mane and to its left",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_dr_wielands_wild_eye",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On the Wowie Zowie wall, roughly 100 ft to the right of that climb",
+    "detailed_rack": "Bring a standard rock rack as well as ice screws. Add slings to tie off the alders, and V-thread gear.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_excalibur",
+   "before": {
+    "location": null,
+    "crux": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "High on the canyon's east side; look left of Peggy's Mane and above it",
+    "crux": "The pillar on the second pitch, more than 100 ft long and slightly past vertical",
+    "detailed_rack": "Some of the rappel anchors are V-threads, so pack the gear to make them along with your ice screws.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_kayaker_s_delight",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "best_season": null,
+    "seasonal_hazards": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Where the river forks, about 3 miles up, on the right (east) wall",
+    "detailed_rack": "Ice screws protect the pitch. Take V-thread gear too, in case you don't rappel from the alders.",
+    "best_season": "A cold, dry winter suits this climb best, because the water running down it has to freeze first.",
+    "seasonal_hazards": "Before a cold spell arrives, the ice is a thin skin with water still flowing beneath it. Hold off until the cold has frozen it.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_lost_and_found",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Wowie Zowie wall; walk 400 ft right from Wowie Zowie itself",
+    "detailed_rack": "Rock protection is optional; the start can be snowy rock instead of ice. Ice screws and V-thread gear are the essentials.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_lost_arrow",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null,
+    "timing": null
+   },
+   "wrote": {
+    "location": "At an obvious band of rock on the east wall, beyond the Nordic trails",
+    "detailed_rack": "Besides screws for the ice, carry the tools for a V-thread.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    },
+    "timing": "About 45 minutes to ski in"
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_peggy_s_maine",
+   "before": {
+    "location": null,
+    "crux": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Low on the east wall, at the head of a long gully",
+    "crux": "The final 25 m, where the ice becomes a vertical pillar",
+    "detailed_rack": "V-thread gear belongs on the harness next to the ice screws.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_planet_power",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "High on the Wowie Zowie wall, 400 ft to the right of its top",
+    "detailed_rack": "The approach calls for mixed gear. For the pillar itself, take ice screws, and add V-thread gear.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_prix_du_concellation_silver_haired_daddy",
+   "before": {
+    "location": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Midway up the Wowie Zowie wall, 100 ft right of the Wowie Zowie climb",
+    "detailed_rack": "Ice screws and a V-thread kit cover it.",
+    "emergency": {
+     "nearestHospital": "Providence Valdez Medical Center, 911 Meals Ave, Valdez, 907-835-2249",
+     "county": "Chugach Census Area"
+    }
+   }
+  }
+ ]
+}

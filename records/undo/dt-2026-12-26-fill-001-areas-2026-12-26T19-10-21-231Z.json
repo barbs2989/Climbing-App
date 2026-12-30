@@ -1,0 +1,27 @@
+{
+ "job": "dt-2026-12-26-fill-001-areas",
+ "table": "areas",
+ "at": "2026-12-26T19:10:21.231Z",
+ "rows": [
+  {
+   "id": "co_wall_of_the_90s",
+   "before": {
+    "elevation_ft": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "elevation_ft": 6621,
+    "parking_note": "The parking is west of Tunnel 2, on the south side of US 6. Leave a gap between your car and the foot of the hill, since falling scree can damage it."
+   }
+  },
+  {
+   "id": "co_creek_side_2",
+   "before": {
+    "elevation_ft": null
+   },
+   "wrote": {
+    "elevation_ft": 7400
+   }
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+{
+ "job": "dt-editor-safety-texts",
+ "table": "routes",
+ "at": "2026-12-27T04:17:23.126Z",
+ "rows": [
+  {
+   "id": "co_curvaceous",
+   "before": {
+    "hazards": [
+     "Ledges above the roofs hold loose rock that a climber or the rope can send down onto the belayer."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The ledges above the roofs hold loose rock that can be knocked down onto the belayer."
+    ]
+   }
+  },
+  {
+   "id": "co_roadrunner",
+   "before": {
+    "hazards": [
+     "Several blocks on the route are suspect, so check them before you pull or place gear behind them.",
+     "Protection can be hard to place in spots."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Several of the blocks on the route are suspect.",
+     "Good gear can be hard to place."
+    ]
+   }
+  },
+  {
+   "id": "co_brennivin",
+   "before": {
+    "detailed_rack": "Bring single Camalots in #0.4, 0.5, 1 and 2. They back up the fixed gear on the second pitch, which is a bolt, a piton and some nuts left in place."
+   },
+   "wrote": {
+    "detailed_rack": "Bring one each of the #0.4, 0.5, 1 and 2 Camalots. Pitch 2 also has fixed gear: one bolt, one piton and some nuts."
+   }
+  },
+  {
+   "id": "co_bro_s_gold",
+   "before": {
+    "hazards": [
+     "The rock is poor in places low on pitch 1, so test holds as you leave the ground."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Pitch 1 has some poor rock near its start."
+    ]
+   }
+  },
+  {
+   "id": "ut_inconceivable",
+   "before": {
+    "hazards": [
+     "Some of the rock is poor right at the start, as you leave the ground."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The first few moves are on some poor rock."
+    ]
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_simple_twist_of_fate",
+   "before": {
+    "rappel_detail": [
+     {
+      "anchor": "Bolts",
+      "station": "Canyon rim"
+     },
+     {
+      "anchor": "Bolts, V-threads or alders",
+      "station": "Below the rim, back to the packs"
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": null
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_blue_horizons",
+   "before": {
+    "hazards": [
+     "The canyon below the climb has avalanche danger."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The canyon has avalanche danger."
+    ]
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_dr_wielands_wild_eye",
+   "before": {
+    "descent_text": "Go back down the line you climbed, on rappel. Carry what you need to build V-threads.",
+    "hazards": [
+     "Avalanches are a danger in the canyon.",
+     "The ice is thin where it meets the overhanging rock above the ledge."
+    ]
+   },
+   "wrote": {
+    "descent_text": "Rappel the route.",
+    "hazards": [
+     "Avalanches are a danger in Mineral Creek canyon."
+    ]
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_excalibur",
+   "before": {
+    "hazards": [
+     "You are exposed to avalanche danger while you are in the canyon.",
+     "The second-pitch pillar overhangs slightly for over 100 ft."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "You are exposed to avalanche danger in the canyon."
+    ]
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_kayaker_s_delight",
+   "before": {
+    "descent_text": "One option is to rappel off the alders; the other is to build a V-thread."
+   },
+   "wrote": {
+    "descent_text": "Rappel, using either the alders or a V-thread as your anchor."
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_peggy_s_maine",
+   "before": {
+    "detailed_rack": "V-thread gear belongs on the harness next to the ice screws."
+   },
+   "wrote": {
+    "detailed_rack": "Bring ice screws and the gear to build V-threads."
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_planet_power",
+   "before": {
+    "detailed_rack": "The approach calls for mixed gear. For the pillar itself, take ice screws, and add V-thread gear."
+   },
+   "wrote": {
+    "detailed_rack": "The approach calls for mixed gear. Carry ice screws and V-thread gear as well."
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_prix_du_concellation_silver_haired_daddy",
+   "before": {
+    "hazards": [
+     "Avalanche danger applies in the canyon beneath the Wowie Zowie wall."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "There is a risk of avalanches in the canyon."
+    ]
+   }
+  },
+  {
+   "id": "co_pretty_woman",
+   "before": {
+    "hazards": [
+     "Rock may come down on the belayer, so choose the belay spot with that in mind."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Rock may fall onto the belayer."
+    ]
+   }
+  },
+  {
+   "id": "co_y2k",
+   "before": {
+    "detailed_rack": "Permadraws are fixed on the route. You can add 2 draws of your own for the slab at the start, though they are optional."
+   },
+   "wrote": {
+    "detailed_rack": "Permadraws are fixed on the route, and 2 draws of your own cover the opening slab."
+   }
+  },
+  {
+   "id": "co_alone_time_with_my_banana",
+   "before": {
+    "detailed_rack": "The route is bolted. Gear to add between the bolts is optional."
+   },
+   "wrote": {
+    "detailed_rack": null
+   }
+  },
+  {
+   "id": "co_big_bro_s_watchin_luebben_memorial_route",
+   "before": {
+    "hazards": [
+     "Pitch 3 has broken ledges with loose blocks, and the rock along it crumbles."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Pitch 3 has loose, broken ledges and some crumbly rock."
+    ]
+   }
+  },
+  {
+   "id": "co_black_gold",
+   "before": {
+    "detailed_rack": "Bolts protect the whole route. Most pitches also take trad gear if you want extra, but you can leave it behind."
+   },
+   "wrote": {
+    "detailed_rack": "The route is fully bolted. Trad gear is optional on most pitches."
+   }
+  },
+  {
+   "id": "co_spun_gold",
+   "before": {
+    "detailed_rack": "Twelve draws, with some long slings among them for pitch 5. A couple of cams are optional, and they shorten the runouts on pitch 1."
+   },
+   "wrote": {
+    "detailed_rack": "Take 12 draws, and long slings for pitch 5. A couple of cams are optional."
+   }
+  },
+  {
+   "id": "co_crackside",
+   "before": {
+    "detailed_rack": "One set of cams to a #3 Camalot is enough; three bolts add to the gear."
+   },
+   "wrote": {
+    "detailed_rack": "A single rack up to a #3 Camalot. The route also has 3 protection bolts."
+   }
+  },
+  {
+   "id": "ca_coffee_achiever",
+   "before": {
+    "hazards": [
+     "Big blocks sit loose above the 4th bolt; climb to the right of them and keep your belayer out from underneath."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Above the 4th bolt there are large loose blocks."
+    ]
+   }
+  },
+  {
+   "id": "ca_dilithium_crystal_the_warp_core",
+   "before": {
+    "hazards": [
+     "The rock crumbles right after you pass the first anchor, so test holds there before you pull on them."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The rock is crumbly just past the first anchor."
+    ]
+   }
+  },
+  {
+   "id": "az_no_utopia",
+   "before": {
+    "watch_out": [
+     "A pointed boulder sits under the opening moves, and relaxed belaying there has led to near misses. Keep the belay tight until the leader is well clear of it."
+    ]
+   },
+   "wrote": {
+    "watch_out": [
+     "Casual belaying has led to close calls on the opening moves, which are above a pointed boulder."
+    ]
+   }
+  },
+  {
+   "id": "az_death_and_taxes",
+   "before": {
+    "detailed_rack": "Small cams do most of the work: carry two of each size from #000 to #.5. Add a single set of wires."
+   },
+   "wrote": {
+    "detailed_rack": "Two sets of cams from #000 to #.5, plus one set of wires."
+   }
+  },
+  {
+   "id": "az_false_prophet",
+   "before": {
+    "hazards": [
+     "A belayer stationed under the roof is badly placed if the leader falls."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "Under the roof is a bad place to belay if the leader falls."
+    ]
+   }
+  },
+  {
+   "id": "az_fierce_invalids_extension",
+   "before": {
+    "detailed_rack": "Cams from 000 to #1 cover the route. The 00 and 0 C3 sizes get used most, so take two or three of each."
+   },
+   "wrote": {
+    "detailed_rack": "Cams from 000 to #1, with two or three each of the 00 and 0 C3s."
+   }
+  },
+  {
+   "id": "ny_cascade_pass_cysty_ugler",
+   "before": {
+    "rope_note": "A 60 m rope only just reaches when lowering; knot the end"
+   },
+   "wrote": {
+    "rope_note": "Lowering off takes a 60 m rope."
+   }
+  },
+  {
+   "id": "ny_cascade_pass_cascade_ice_dance",
+   "before": {
+    "detailed_rack": "Bring rock protection in addition to screws: the line passes a rock step as well as ice."
+   },
+   "wrote": {
+    "detailed_rack": "Bring rock gear as well as ice screws."
+   }
+  },
+  {
+   "id": "ny_chapel_pond_spike",
+   "before": {
+    "detailed_rack": "Pack for both rock and ice: your ice and mixed gear, plus rock protection up to 3 in."
+   },
+   "wrote": {
+    "detailed_rack": "An ice and mixed rack that includes rock gear up to 3 in."
+   }
+  },
+  {
+   "id": "ny_chapel_pond_crystal_ice_tower",
+   "before": {
+    "hazards": [
+     "There is not enough room for two parties at the top belay, so let the team ahead clear it before you climb up."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The belay at the top does not have room for two parties."
+    ]
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_northwest_passage",
+   "before": {
+    "hazards": [
+     "In some years ice buries the anchor bolts, so you may not find them clear at the top."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "In some years the anchor bolts may be buried under ice."
+    ]
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_sharp_dressed_man",
+   "before": {
+    "hazards": [
+     "The first bolt is a long way off the ground, so use a stick clip.",
+     "Above the piton there is a runout to the ice of The Thrill is Gone."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The first bolt is high off the ground, so stick-clip it."
+    ]
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_magically_delicious",
+   "before": {
+    "detailed_rack": "Pack a couple of ice screws and a small selection of rock gear for the corner."
+   },
+   "wrote": {
+    "detailed_rack": "Bring some rock gear along with a couple of ice screws."
+   }
+  },
+  {
+   "id": "mt_genesis_area_through_four_more",
+   "before": {
+    "descent_text": "Come down from the two bolts at the top of the climb. They carry old webbing and carabiners left by earlier parties, so inspect both before you weight them."
+   },
+   "wrote": {
+    "descent_text": "The top has a two-bolt anchor for the descent, rigged with tat and leaver biners."
+   }
+  },
+  {
+   "id": "mt_genesis_area_zack_attack",
+   "before": {
+    "what_to_bring": [
+     "Cord or webbing to leave or build anchors with"
+    ],
+    "obj_haz": [
+     "Wind slabs can load the approach gully beneath the route."
+    ]
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Webbing or cord for the anchors"
+    ],
+    "obj_haz": [
+     "Wind slabs in the approach gully, below the route."
+    ]
+   }
+  },
+  {
+   "id": "wy_chocolate_corner",
+   "before": {
+    "hazards": [
+     "Above the anchor, the ground up and right toward the ski area is loose, poor rock."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "If you keep climbing past the anchor, the rock up and to the right is loose choss."
+    ]
+   }
+  },
+  {
+   "id": "wy_do_it_for_doug",
+   "before": {
+    "watch_out": [
+     "Drifting right after pitch 1 puts you on GrandCentral, a different route."
+    ]
+   },
+   "wrote": {
+    "watch_out": [
+     "Drift right and you end up on GrandCentral instead of this route."
+    ]
+   }
+  },
+  {
+   "id": "wy_open_project",
+   "before": {
+    "hazards": [
+     "The clips near the ground are old and not to be trusted, and a fall from there can end on a ledge."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The clips low on the route are old and sketchy, and a fall there could put you on a ledge."
+    ]
+   }
+  },
+  {
+   "id": "co_lower_bridge_to_scottish_gullies_circling_vultures",
+   "before": {
+    "detailed_rack": "Quickdraws for about 8 retro-bolts. That count is approximate, so check the line from the ground."
+   },
+   "wrote": {
+    "detailed_rack": "Expect about 8 retro-bolts on this climb."
+   }
+  },
+  {
+   "id": "co_alcove_pic_of_the_vic_area_to_the_upper_bridge_duncan_s_delight",
+   "before": {
+    "hazards": [
+     "The water at the foot of the climb is open, not frozen over.",
+     "A dropped rope end can be carried beneath the snow bridge at the bottom."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "With open water below the climb, your ropes can end up under the snow bridge."
+    ]
+   }
+  },
+  {
+   "id": "co_alcove_pic_of_the_vic_area_to_the_upper_bridge_abridgement",
+   "before": {
+    "rappels": "You rappel in to start, and the drop is more than 100 ft. Go down a fixed line."
+   },
+   "wrote": {
+    "rappels": null
+   }
+  },
+  {
+   "id": "co_alcove_pic_of_the_vic_area_to_the_upper_bridge_tangled_up_in_blue",
+   "before": {
+    "detailed_rack": "Ice screws, plus slings for the trees on the northeast side of the building."
+   },
+   "wrote": {
+    "detailed_rack": null
+   }
+  },
+  {
+   "id": "ca_z_ski_mountaineering_mt_whitney_ski_the_mountaineers_gully",
+   "before": {
+    "obj_haz": [
+     "The gully itself carries a substantial avalanche hazard.",
+     "On sunny afternoons, snow slides off the slopes above and runs into the creek."
+    ]
+   },
+   "wrote": {
+    "obj_haz": [
+     "The gully itself carries a substantial avalanche hazard."
+    ]
+   }
+  },
+  {
+   "id": "ca_z_ski_mountaineering_mt_whitney_ski_trail_crest",
+   "before": {
+    "what_to_bring": [
+     "Your wilderness permit; winter and spring trips are not exempt.",
+     "Bags or another kit to carry out human waste."
+    ],
+    "obj_haz": [
+     "Wind slab or other slab can build on the last slope under Trail Crest."
+    ]
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Wilderness permit, required all year",
+     "Kit for packing out your waste"
+    ],
+    "obj_haz": [
+     "A slab may form on the last slope below Trail Crest."
+    ]
+   }
+  },
+  {
+   "id": "ca_mount_hale_standard_route",
+   "before": {
+    "permit": "Sleeping out requires a wilderness permit in every season. Inyo entries pay one reservation fee per permit, and entering through the Whitney Zone is charged by the person."
+   },
+   "wrote": {
+    "permit": "Staying overnight takes a wilderness permit at any time of year."
+   }
+  },
+  {
+   "id": "ca_mount_newcomb_southwest_slope",
+   "before": {
+    "obj_haz": [
+     "After a low-snow winter, Perrin Creek can be dry by the middle of June, so do not rely on it for water."
+    ]
+   },
+   "wrote": {
+    "obj_haz": null
+   }
+  },
+  {
+   "id": "ca_mount_pickering_standard_route",
+   "before": {
+    "permit": "Overnight from the east side (Golden Trout) takes a wilderness permit all year: $6 to reserve plus $5 a person through Inyo (2026). The agency where you start issues one permit for the whole trip."
+   },
+   "wrote": {
+    "permit": "Overnight from the east side (Golden Trout) takes a wilderness permit all year: $6 to reserve plus $5 a person through Inyo (2026)."
+   }
+  },
+  {
+   "id": "ca_mt_chamberlin_standard_route",
+   "before": {
+    "descent_text": "Leave the top by walking southwest over the summit plateau. The way down starts on its far side."
+   },
+   "wrote": {
+    "descent_text": "To start down, cross the summit plateau to the southwest."
+   }
+  },
+  {
+   "id": "ca_mt_hitchcock_standard_route",
+   "before": {
+    "permit": "Day hikers and campers alike must hold a permit for the Mt. Whitney zone, at $6 per reservation and $15 a person (2026). Camping trips that start elsewhere in Inyo pay $6 and $5 a person (2026).",
+    "hazards": [
+     "Cliff bands sit below the west ridge and catch anyone who drifts off the route.",
+     "High on the west side the scree is loose underfoot."
+    ]
+   },
+   "wrote": {
+    "permit": "You need a permit to enter the Mt. Whitney Zone, even on a day hike: $15 a person, plus a $6 reservation fee (2026). Overnight trips from other Inyo starts cost $5 a person, plus a $6 reservation fee (2026).",
+    "hazards": [
+     "Get off line below the west ridge and you can run into cliff bands.",
+     "The scree on the upper west side is loose."
+    ]
+   }
+  },
+  {
+   "id": "ut_spaceshot",
+   "before": {
+    "hazards": [
+     "Several pins on the final bolt ladder have sheared, so do not count on every piece being there.",
+     "In winter, verglas can coat the descent gullies that lead to the rappel stations."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "In winter, look for verglas in the descent gullies on the way to the rappel stations."
+    ]
+   }
+  },
+  {
+   "id": "ut_organasm",
+   "before": {
+    "detailed_rack": "Double up on cams to 4 inches and add an extra .5, .75 and #2. Cam hooks are not needed."
+   },
+   "wrote": {
+    "detailed_rack": "Rack two sets of cams up to 4 in, plus an extra .5, .75 and #2. Do not use cam hooks here."
+   }
+  },
+  {
+   "id": "ut_wet_stone_wall",
+   "before": {
+    "hazards": [
+     "When it rains, a waterfall runs down the route.",
+     "The free chimneys are runout.",
+     "Loose rock on the route."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "When it rains, a waterfall runs down the route.",
+     "The free chimneys are runout."
+    ]
+   }
+  },
+  {
+   "id": "ut_lunar_ecstasy",
+   "before": {
+    "descent_text": "Walk off. From the tree, go up and right to the rim, then take the paved trail down to the Grotto."
+   },
+   "wrote": {
+    "descent_text": "Walk off. From the top of the climb, head up and right to the rim, then take the paved trail to the Grotto."
+   }
+  }
+ ]
+}
