@@ -45134,3 +45134,40 @@ Checked 10 routes, all on **wa_liberty_bell** (Washington Pass): `wa_liberty_bel
 noted above as unconfirmed/incomplete rather than wrong), 10 clean.
 
 Next batch continues id-ascending from `wa_liberty_crack`.
+
+## 2026-12-30 — Pass 10, Batch 685
+
+Checked `wa_liberty_crack_free`, `wa_liberty_traverse`, `wa_lichtenberg_mountain_se_route`,
+`wa_lichtenberg_mountain_southeast_ridge`, `wa_lichtenberg_mountain_west_face`,
+`wa_lichtenberg_mountain_west_face_west_rib`, `wa_lincoln_peak_north_ridge`,
+`wa_lincoln_peak_standard`, `wa_little_annapurna_boola_boola_buttress`,
+`wa_little_annapurna_northeast_face`.
+
+- **wa_liberty_crack_free** — `fa` dated the Schaefer/Lee/Herrington/Hadley free variation to 2016,
+  but Mountain Project (posted by Hadley himself) and OpenBeta both date it 2017 — and the row's own
+  `hazards` column already calls the same bolted slab pitch "newer (2017)", while `overview` hedges
+  "(2016-2017)". Two independent external sources plus the row's own other columns agree on 2017;
+  fixed in `audits/sql/2026-12-30-batch-685.sql`.
+- **wa_lincoln_peak_north_ridge** (Wilkes-Booth) — `fa` (Daniel Coltrane & Michal Rynkiewicz, March
+  13, 2015, WI4) matches the AAJ entry and the Cascade Climbers trip report exactly.
+- **wa_lincoln_peak_standard** (X Couloir) — `fa` (Fred Beckey, Wesley Grande, Herb Staley, John
+  Rupley, July 1956) matches AAJ/Lemke Climbs. Stored elevation (9085 ft) sits inside the real spread
+  across sources (AAJ 9080 ft, listsofjohn 9100-9101 ft LiDAR) — not a confident fix, left as-is.
+- **wa_lichtenberg_mountain_se_route** / **southeast_ridge** / **west_face** / **west_face_west_rib**
+  — Lichtenberg Mountain's elevation (5844 ft) and prominence (1124 ft) match PeakVisor/Wikipedia
+  exactly.
+- **wa_little_annapurna_boola_boola_buttress** / **northeast_face** — Little Annapurna's elevation
+  (8485 ft) and prominence (377 ft) match Wikipedia exactly (WTA/SummitPost/Mountaineers round to
+  8440 ft, but 8485 ft is what Wikipedia and peak-listing sites converge on — left as-is). Both of
+  these routes carry generic placeholder text in `approach`/`gear`/`watch_out` ("verify current trail
+  and road conditions", "Route-appropriate protection... verify current needs") instead of
+  route-specific detail — the same kind of completeness gap flagged for The Barber Pole in an earlier
+  batch, not a factual error this audit can fix with SQL.
+- **wa_liberty_traverse** — 26-pitch count and 5.9 grade could not be confirmed or refuted this run
+  (web search results were swamped by the Philadelphia Liberty Bell and Lexington/Concord sites);
+  left as-is per the "don't fix what you can't verify" rule.
+
+1 confirmed error fixed, 2 flagged for human review (the two Little Annapurna placeholder-text rows
+above), 7 clean.
+
+Next batch continues id-ascending from `wa_little_annapurna_northeast_face`.

@@ -2,7 +2,7 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_liberty_crack",
+  "last_processed_id": "wa_little_annapurna_northeast_face",
   "total_in_scope_last_count": 790,
   "total_wa_alpine_or_mountaineering_tagged": 897,
   "pass_note": "Girl Next Door's fa (Goldie & Butler, 2011) matches Mountain Project/OpenBeta exactly. Northwest Face's fa (Kraus & Rupley, 1956) and FFA (Bill/Burgner/Martin/Tarver, 1966) match OpenBeta exactly. Overexposure's fa (Burgner & McPherson, 1966) matches Mountain Project/OpenBeta exactly. Liberty Crack's fa (Marts, McPherson & Stanley, July 1965) and its Fifty Classic Climbs #24 claim both check out against Wikipedia. Thin Red Line's fa (Madsen & Schmitz, 1967 aid) and FFA (Rutherford & Schaefer, Sept 2008, 5.12c) check out online. Independence Route's fa (Bertulis & McPherson, 1966) is consistent with the documented history of Liberty Bell's historic East Face aid lines. Freedom Rider's fa (Burdo & Risse, 1988) and Sidewinder's fa (Doorish & Nason, 1969; variation Burdo, 1991) could not be confirmed or contradicted online -- left as-is. Noted but not fixed: Freedom Rider spells the variation climber 'Brian Burdo' while Sidewinder spells the same name 'Bryan Burdo' -- real-world sources are themselves split on the spelling, so this isn't a confident SQL fix. Serpentine Crack has no fa stored and none found online -- an honest gap, not an error. The Barber Pole's approach field is a generic placeholder unlike its ten siblings on the same peak, which all have turn-by-turn approach text -- a completeness gap for the enrichment pipeline, not something this audit fixes. All ten routes' waypoints sit in plausible positions for Liberty Bell and the Washington Pass highway pullout. 0 confirmed errors fixed, 0 flagged, 10 clean. Next batch continues id-ascending from wa_liberty_crack.",
@@ -13689,6 +13689,28 @@
       "flagged_for_human_review": 0,
       "clean": 10,
       "sql_file": null
+    },
+    {
+      "batch_number": 685,
+      "date": "2026-12-30",
+      "pass": 10,
+      "route_ids": [
+        "wa_liberty_crack_free",
+        "wa_liberty_traverse",
+        "wa_lichtenberg_mountain_se_route",
+        "wa_lichtenberg_mountain_southeast_ridge",
+        "wa_lichtenberg_mountain_west_face",
+        "wa_lichtenberg_mountain_west_face_west_rib",
+        "wa_lincoln_peak_north_ridge",
+        "wa_lincoln_peak_standard",
+        "wa_little_annapurna_boola_boola_buttress",
+        "wa_little_annapurna_northeast_face"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 2,
+      "clean": 7,
+      "sql_file": "audits/sql/2026-12-30-batch-685.sql",
+      "note": "Liberty Crack (Free)'s fa column dated the Schaefer/Lee/Herrington/Hadley free variation to 2016; Mountain Project (posted by Hadley himself) and OpenBeta both date it 2017, and the row's own hazards/overview columns already say 2017/'2016-2017' -- fixed to 2017. Lincoln Peak's Wilkes-Booth fa (Coltrane & Rynkiewicz, March 13 2015, WI4) matches AAJ and Cascade Climbers exactly. Lincoln Peak's X Couloir fa (Beckey, Grande, Staley, Rupley, July 1956) matches AAJ/Lemke Climbs. Lichtenberg Mountain's elevation (5844ft) and prominence (1124ft) match PeakVisor/Wikipedia exactly. Little Annapurna's elevation (8485ft) and prominence (377ft) match Wikipedia exactly (WTA/SummitPost/Mountaineers give a rounder 8440ft, but 8485ft is the figure Wikipedia and peak-listing sites converge on, so left as-is). Lincoln Peak's stored elevation (9085ft) sits inside the real spread across sources (AAJ 9080ft, listsofjohn 9100-9101ft LiDAR, TopoZone 8842ft) -- not an error, left as-is. Flagged for human review, not fixed: Little Annapurna's Boola Boola Buttress and Northeast Face both carry generic placeholder approach/gear/watch_out text ('verify current trail and road conditions', 'Route-appropriate protection...verify current needs') instead of route-specific detail -- a completeness gap like The Barber Pole noted in pass 10's earlier batches, not a factual error to fix with SQL. Liberty Traverse's 26-pitch count and grade could not be confirmed or refuted online this run (search results were swamped by the Philadelphia/Lexington-Concord Liberty Bell) -- left as-is."
     }
   ],
   "outage_runs": [
