@@ -45348,3 +45348,63 @@ Checked `wa_middle_peak_traverse_route`, `wa_milk_n_honey`, `wa_mix_up_peak_east
 2 confirmed errors fixed, 3 flagged for human review, 5 clean.
 
 Next batch continues id-ascending from `wa_mount_adams_avalanche_white_salmon_glaciers`.
+
+## 2026-12-30 — Pass 10, Batch 690
+
+Checked `wa_mount_adams_lava_glacier_headwall`, `wa_mount_adams_lyman_glacier`,
+`wa_mount_adams_mazama_glacier_headwall`, `wa_mount_adams_north_ridge`,
+`wa_mount_adams_northwest_ridge`, `wa_mount_adams_pinnacle_glacier_headwall`,
+`wa_mount_adams_south_climb`, `wa_mount_adams_wilson_glacier_headwall`,
+`wa_mount_anderson_eel_glacier`, `wa_mount_baker_boulder_glacier`.
+
+- **wa_mount_adams_mazama_glacier_headwall** — confirmed error, fixed. `descent_text` held
+  generic placeholder copy ("Use established anchors or descent paths; verify hardware and
+  rope length before lowering or rappelling") — sport-climbing/rappel-anchor language that
+  doesn't describe this route and contradicts the row's own, more specific `descent`/`bail`
+  fields, which both describe a non-technical glacier walk-down reversal of the ascent (no
+  rappelling on the standard line; only the optional steep top variation might need a
+  downclimb or rope). Rewrote `descent_text` to agree with those fields, in the app's own
+  words.
+- **wa_mount_adams_north_ridge** — `fa` credits A.G. Aiken, Edward J. Allen and Andrew J.
+  Burge's 1854 ascent (the first ascent of the mountain) to this route specifically. This
+  matches troutlake.org's local history, which places the 1854 ascent on the north side by
+  men working the immigrant wagon road over Naches Pass — the same side this route climbs —
+  and is consistent with the correction already made to `wa_mount_adams_south_climb` in an
+  earlier pass (which moved this 1854 credit off the south route and marked its own FA
+  "Unknown (climbed since at least the 1860s)"). No further fix needed; this strengthens
+  confidence in that earlier correction rather than reopening it.
+- **wa_mount_adams_south_climb** — `fa` "Unknown (climbed since at least the 1860s)" also
+  checks out: troutlake.org places the first successful south-side ascent at "likely August
+  1864," consistent with "at least the 1860s."
+- **wa_mount_adams_lyman_glacier** — `fa` (Cornelius Molenaar and Robert W. Craig, September
+  1948, north portion) and the Mountaineers.org gear list cited in `corrections` were not
+  contradicted by anything found.
+- **wa_mount_adams_northwest_ridge** — `fa` (Molenaar, Johnson, Ostro, Startzell, September
+  1960) likewise not contradicted; a different Molenaar-era ascent on the same mountain from
+  the 1948 Lyman Glacier FA, which is plausible (he was active on Adams across that span).
+- **wa_mount_adams_lava_glacier_headwall** and **wa_mount_adams_wilson_glacier_headwall** —
+  approach, hazard and access detail is internally consistent and plausible (headwall
+  rockfall/serac hazard, early-season-only advice, Yakama Nation Tract D permit note on
+  Wilson); nothing found to confirm or contradict the specific FAs/dates, and none was
+  flagged as suspicious enough on its own to need human review.
+- **wa_mount_anderson_eel_glacier** — `fa` ("1920 by Fairman B. Lee and party of 13") matches
+  Wikipedia's Eel Glacier article: Lee was a member of the first 1920 expedition to summit
+  Mount Anderson, and the glacier itself is named for his surname spelled backwards.
+  `high_point_ft` (7330) is within the acknowledged elevation spread already logged in this
+  row's own `data_quality.gaps` (sources range 7,321-7,330 ft; 7,330 matches Wikipedia's
+  figure specifically).
+- Flagged for human review, not fixed: **wa_mount_adams_pinnacle_glacier_headwall** — carries
+  the identical generic `descent_text` boilerplate as the Mazama fix above, but this row's own
+  `descent`/`season`/`permit`/`hazards`/`gain_ft`/`high_point_ft` are all null, so there's no
+  corroborated route-specific content on file to replace it with — needs actual research, not
+  a guess, before writing new descent text.
+- Flagged for human review, not fixed: **wa_mount_baker_boulder_glacier** — `fa` ("LaConnor
+  Expedition, 1891"). The August 24, 1891 date for a Boulder Glacier climb is corroborated by
+  a reference page, but no source found names the party "LaConnor Expedition"; the only
+  documented 1891 Mount Baker ascent found (Valentine V. Lowe's party of eight, via Glacier
+  Creek/the north fork Nooksack, the mountain's second ascent after Coleman's 1868 first) is a
+  different route, not Boulder Glacier. Neither confirms nor contradicts the stored party name.
+
+1 confirmed error fixed, 2 flagged for human review, 7 clean.
+
+Next batch continues id-ascending from `wa_mount_baker_boulder_glacier`.
