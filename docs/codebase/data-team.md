@@ -148,6 +148,14 @@ can be edited to get through one. This catches a skipped step or a hand edit; it
 - Levels are checked again at publish by `validateEntry()` in `scripts/lib/research-ledger.mjs`, the rule
   `enrich:apply` enforces. The ledger and the lock rules are [research-ledger.md](research-ledger.md).
 
+### A doubt travels, a yes does not
+
+The Reviewer reads a shared fact once per crag, and a confirm stays at that crag, since it may rest on the page
+naming it. A downgrade or reject also covers every other crag in the batch resting on the same words from the same
+page, unless that crag has its own confirm. Before 2026-12-30 it did not: 58 facts in earlier batches went live
+beside a copy the Reviewer had doubted. Read by hand, 34 were right (the doubt was about the other place) and 24
+were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
+
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
 A text fails when any of these is true:
