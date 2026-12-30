@@ -108,6 +108,7 @@ ok(mg.length === 4 && mg[0].evidence.length === 2 && mg[0].evidence[1].as_value 
 const fact = (o) => ({ id: "f1", target: "r1", field: "length_m", value: 34, evidence: [], tried: [], ...o });
 // A made-up quote that shows its value, as an honest one does ("q" alone when there is no figure or name to show).
 const E = (group, as_value, o = {}) => ({ url: `https://${group}.example/x`, quote: as_value == null ? "q" : `q ${typeof as_value === "object" ? JSON.stringify(as_value) : as_value}`, group, official: false, found: "exact", as_value, ...o });
+ok(shapeErrors(F("face"), "East wall of Keystone Canyon").length && shapeErrors(F("face"), "Left of Bridalveil Falls").length && !shapeErrors(F("face"), "West side of Sleeping Giant Mountain").length && !shapeErrors(F("face"), "Northeast Face").length, "a canyon's side is not a face: its east wall faces west");
 const mpEl = (group) => ev.judgeFact(fieldOf("area", "elevation_ft"), { id: "f1", target: "t", field: "elevation_ft", value: 916, tried: [], evidence: [{ url: "u", quote: "Elevation: 916 ft 279 m", as_value: 916, found: true, group, publisher: group }] }, { batch: "zz" });
 ok(mpEl("mountainproject").pre === "no" && mpEl("usgs").pre !== "no", "an elevation only Mountain Project gives is not evidence; another publisher's is");
 ok(shapeErrors(F("anchor"), "anchors on a ledge; type not stated").length && shapeErrors(F("anchor"), "Newly replaced anchors").length && !shapeErrors(F("anchor"), "2 bolts with chains").length, "an anchor is what is up there, not a remark about the page or its date");

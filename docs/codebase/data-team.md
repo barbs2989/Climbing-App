@@ -156,13 +156,14 @@ page, unless that crag has its own confirm. Before 2026-12-30 it did not: 58 fac
 beside a copy the Reviewer had doubted. Read by hand, 34 were right (the doubt was about the other place) and 24
 were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 
-### Two values the script turns down by itself
+### Values the script turns down by itself
 
 - **An elevation only Mountain Project gives.** The site works it out from its own pin, and its pins are never evidence
   here. On 2026-12-30, 18 of the 23 crag elevations the team had put live rested on it alone; set against the
   government ground survey at our own pin, 12 were within 30 ft and stayed, and 6 were 55 to 189 ft off and were
   blanked (`records/undo/dt-pin-elevations-out-*`).
 - **A remark in place of a value**: "type not stated", or an anchor that is "newly replaced".
+- **A canyon's side given as the `face`**: the east wall of a canyon faces west, so it reads backwards there.
 
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 

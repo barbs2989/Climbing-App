@@ -38,7 +38,7 @@ export const FIELDS = [
   F("aid_grade", "route", "header", "grade", "fact", "owner", "crag", "all", "The aid grade (A2, C1), kept apart from the free grade.", { tol: "same" }),
   F("commitment", "route", "header", "grade", "fact", "owner", "mountain", "multi", "The commitment grade as a bare roman numeral (IV, III+, IV-V). No word Grade.", { tol: "same" }),
   F("aspect", "route", "header", "text", "fact", "owner", "crag", "all", "Compass letters the line faces (N, SW, N/NW).", { tol: "same", max: 8 }),
-  F("face", "route", "header", "text", "never", "job", "mountain", "mountain", "The face or feature of the peak the route climbs (North Face, Southwest Ridge).", { tol: "same", max: 80 }),
+  F("face", "route", "header", "text", "never", "job", "mountain", "mountain", "The face or feature of the peak the route climbs (North Face, Southwest Ridge). A canyon's side is where the climb is, not what it faces: that is location.", { tol: "same", max: 80 }),
   F("glacier_travel", "route", "header", "text", "fact", "owner", "mountain", "mountain", "Does the usual line cross a glacier: yes or no. Decides whether a walk-up is roped. Re-checked, never filled by the team.", { tol: "same", max: 3 }),
   F("snow_in_season", "route", "header", "text", "fact", "owner", "mountain", "mountain", "Is the usual line on snow in its season: yes or no. Re-checked, never filled by the team.", { tol: "same", max: 3 }),
   F("pitches", "route", "header", "int", "fact", "job", "crag", "roped", "Whole number of pitches for the start most parties use, 1 or more.", { single: true, tol: "same", min: 1, max: 60 }),
@@ -220,6 +220,8 @@ export function shapeErrors(f, v) {
       // replaced" says when somebody wrote it, not what is up there. Both reached a preview on 2026-12-30.
       if (typeof v === "string" && /\b(?:not (?:stated|given|specified)|unspecified)\b/i.test(v)) e.push(`${at}: a note about the page, not a value`);
       else if (f.key === "anchor" && /\b(?:newly|recently|replaced)\b/i.test(v)) e.push(`${at}: says when the anchor was changed, not what it is`);
+      // The EAST wall of a canyon faces WEST, so a canyon's side under the "face" heading reads backwards.
+      else if (f.key === "face" && (/\b(?:side|wall|bank)\b.*\b(?:canyon|gorge|valley|creek|river|road|highway)\b/i.test(v) || /^(?:left|right|just)\b/i.test(v))) e.push(`${at}: where the climb is, not the face it is on`);
       break;
     case "prose": str(v, f.max || 2400); break;
     case "months": if (!Array.isArray(v) || !v.length || v.some((m) => !Number.isInteger(m) || m < 1 || m > 12)) e.push(`${at}: needs month numbers 1 to 12`); break;
