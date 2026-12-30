@@ -70,7 +70,7 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - Only you can say you are in: "Only the climber themselves can accept a crew invite".
 - If the organizer leaves, the crew is disbanded for everyone; the confirmation suggests "Make organizer" first.
 - A crew whose trip can still be reported on cannot be disbanded: "This crew can be reported on until …".
-- Someone who takes invites only from friends, from nobody, or who has blocked you, cannot be invited.
+- Someone who takes invites only from friends, from nobody, or who has blocked you, cannot be invited. Nor can someone you blocked, until you unblock them.
 - A private crew is never listed and has no working share link. A listed crew's share link stops working after the climb date.
 - Safety answers are private. The crew sees counts only, and in a crew of two not even counts. Counts need at least two other people's answers.
 - Rides ask for "a town or area, not your address", and only confirmed members see them.
