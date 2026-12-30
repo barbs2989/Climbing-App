@@ -26,7 +26,8 @@
   "dt-2026-12-30-verify-004",
   "dt-2026-12-30-fill-006",
   "dt-2026-12-30-fill-007",
-  "dt-2026-12-30-fill-008"
+  "dt-2026-12-30-fill-008",
+  "dt-2026-12-30-verify-010"
  ],
  "cells": {
   "mountainproject|elevation_ft|crag": {
@@ -149,11 +150,11 @@
    "turned_down": 0
   },
   "mountainproject|length_m|crag": {
-   "cited": 88,
-   "found": 86,
+   "cited": 123,
+   "found": 121,
    "unread": 0,
-   "confirmed": 85,
-   "turned_down": 1
+   "confirmed": 119,
+   "turned_down": 2
   },
   "mountainproject|crux|crag": {
    "cited": 135,
@@ -471,10 +472,10 @@
    "turned_down": 20
   },
   "mountainproject|rock|crag": {
-   "cited": 141,
-   "found": 141,
+   "cited": 143,
+   "found": 143,
    "unread": 0,
-   "confirmed": 117,
+   "confirmed": 119,
    "turned_down": 24
   },
   "spearheadadventure.com|rock|crag": {
@@ -576,10 +577,10 @@
    "turned_down": 0
   },
   "mountainproject|grade|crag": {
-   "cited": 72,
-   "found": 72,
+   "cited": 112,
+   "found": 112,
    "unread": 0,
-   "confirmed": 65,
+   "confirmed": 105,
    "turned_down": 7
   },
   "clearcreekcanyonclimbing.com|grade|crag": {
@@ -590,11 +591,11 @@
    "turned_down": 0
   },
   "mountainproject|fa|crag": {
-   "cited": 110,
-   "found": 91,
+   "cited": 146,
+   "found": 127,
    "unread": 0,
-   "confirmed": 89,
-   "turned_down": 2
+   "confirmed": 124,
+   "turned_down": 3
   },
   "rockclimberstrainingmanual.com|grade|crag": {
    "cited": 6,
@@ -646,11 +647,11 @@
    "turned_down": 2
   },
   "mountainproject|pitches|crag": {
-   "cited": 12,
-   "found": 11,
+   "cited": 15,
+   "found": 14,
    "unread": 0,
-   "confirmed": 9,
-   "turned_down": 2
+   "confirmed": 11,
+   "turned_down": 3
   },
   "elevationoutdoors.com|grade|crag": {
    "cited": 1,
@@ -1276,9 +1277,9 @@
    "turned_down": 20
   },
   "sendage.com|grade|crag": {
-   "cited": 13,
+   "cited": 31,
    "found": 0,
-   "unread": 13,
+   "unread": 31,
    "confirmed": 0,
    "turned_down": 0
   },
@@ -1297,11 +1298,11 @@
    "turned_down": 1
   },
   "mountainproject|parking_name|crag": {
-   "cited": 7,
-   "found": 7,
+   "cited": 9,
+   "found": 9,
    "unread": 0,
-   "confirmed": 6,
-   "turned_down": 1
+   "confirmed": 7,
+   "turned_down": 2
   },
   "grassroutesclimbing.wordpress.com|rock|crag": {
    "cited": 10,
@@ -3964,10 +3965,10 @@
    "turned_down": 0
   },
   "bishopclimbers.org|rock|crag": {
-   "cited": 10,
-   "found": 10,
+   "cited": 12,
+   "found": 12,
    "unread": 0,
-   "confirmed": 10,
+   "confirmed": 12,
    "turned_down": 0
   },
   "adirondackrock.com|overview|crag": {
@@ -3996,6 +3997,20 @@
    "found": 20,
    "unread": 0,
    "confirmed": 20,
+   "turned_down": 0
+  },
+  "osm|parking_name|crag": {
+   "cited": 1,
+   "found": 1,
+   "unread": 0,
+   "confirmed": 0,
+   "turned_down": 1
+  },
+  "thetopo.com|grade|crag": {
+   "cited": 1,
+   "found": 0,
+   "unread": 1,
+   "confirmed": 0,
    "turned_down": 0
   }
  },
@@ -4048,9 +4063,9 @@
    "sample_missed": 2
   },
   "rock|crag": {
-   "wanted": 218,
-   "facts": 198,
-   "usable": 148,
+   "wanted": 220,
+   "facts": 200,
+   "usable": 150,
    "published": 146,
    "dry": 24,
    "blank": 0,
@@ -4201,13 +4216,14 @@
    "blank": 0
   },
   "length_m|crag": {
-   "wanted": 110,
-   "facts": 90,
-   "usable": 86,
-   "published": 61,
+   "wanted": 145,
+   "facts": 125,
+   "usable": 120,
+   "published": 66,
    "dry": 21,
    "blank": 0,
-   "sampled": 3
+   "sampled": 7,
+   "sample_missed": 1
   },
   "pitch_detail|crag": {
    "wanted": 28,
@@ -4270,9 +4286,9 @@
    "sample_missed": 1
   },
   "parking_name|crag": {
-   "wanted": 18,
-   "facts": 9,
-   "usable": 8,
+   "wanted": 20,
+   "facts": 12,
+   "usable": 9,
    "published": 5,
    "dry": 9,
    "blank": 0
@@ -4315,32 +4331,32 @@
    "sampled": 2
   },
   "grade|crag": {
-   "wanted": 76,
-   "facts": 89,
-   "usable": 71,
-   "published": 46,
+   "wanted": 116,
+   "facts": 133,
+   "usable": 111,
+   "published": 51,
    "dry": 0,
    "blank": 0,
-   "sampled": 5
+   "sampled": 9
   },
   "pitches|crag": {
-   "wanted": 96,
-   "facts": 21,
-   "usable": 14,
+   "wanted": 136,
+   "facts": 24,
+   "usable": 16,
    "published": 5,
-   "dry": 78,
+   "dry": 115,
    "blank": 0,
    "sampled": 1
   },
   "fa|crag": {
-   "wanted": 123,
-   "facts": 111,
-   "usable": 90,
+   "wanted": 161,
+   "facts": 147,
+   "usable": 125,
    "published": 27,
-   "dry": 13,
+   "dry": 15,
    "blank": 0,
-   "sampled": 12,
-   "sample_missed": 2
+   "sampled": 26,
+   "sample_missed": 3
   },
   "aspect|crag": {
    "wanted": 25,

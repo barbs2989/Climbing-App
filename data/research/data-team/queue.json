@@ -16,12 +16,13 @@
    "wyoming": 1,
    "kentucky": 1,
    "bc": 1,
-   "oregon": 1
+   "oregon": 1,
+   "new_hampshire": 1
   },
-  "n": 19,
+  "n": 20,
   "last": {
-   "area": "ca_central_gorge",
-   "batch": "dt-2026-12-30-fill-008"
+   "area": "nh_mt_willard",
+   "batch": "dt-2026-12-30-fill-009"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
@@ -39,43 +40,47 @@
    "ky_northern_gorge": 1,
    "bc_the_smoke_bluffs": 1,
    "or_smith_rock": 1,
-   "ca_central_gorge": 1
+   "ca_central_gorge": 1,
+   "nh_mt_willard": 1
   }
  },
  "verify": {
   "done": {},
   "turns": {
    "colorado": 2,
-   "california": 1,
+   "california": 2,
    "utah": 1,
    "alaska": 1
   },
-  "n": 5,
+  "n": 6,
   "last": {
-   "area": "co_clear_creek_canyon",
-   "batch": "dt-2026-12-30-verify-004"
+   "area": "ca_central_gorge",
+   "batch": "dt-2026-12-30-verify-010"
   },
   "visits": {
    "co_clear_creek_canyon": 2,
    "ca_inner_gorge": 1,
    "ut_indian_creek": 1,
-   "ak_valdez_2": 1
+   "ak_valdez_2": 1,
+   "ca_central_gorge": 1
   }
  },
  "proofread": {
   "done": {},
   "turns": {
    "colorado": 1,
-   "california": 1
+   "california": 1,
+   "utah": 1
   },
-  "n": 2,
+  "n": 3,
   "last": {
-   "area": "ca_inner_gorge",
-   "batch": "dt-2026-12-30-proofread-005"
+   "area": "ut_indian_creek",
+   "batch": "dt-2026-12-30-proofread-011"
   },
   "visits": {
    "co_clear_creek_canyon": 1,
-   "ca_inner_gorge": 1
+   "ca_inner_gorge": 1,
+   "ut_indian_creek": 1
   }
  }
 }

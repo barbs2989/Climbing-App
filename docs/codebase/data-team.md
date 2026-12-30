@@ -70,6 +70,10 @@ reads the round in, checks the evidence, writes the next run file, runs the publ
 more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
 failed step stops it. The table's commands still work one at a time.
 
+**Two confirmed facts for one part of an object** (`access.closures`, `road.driveNote`, `emergency.notes`): remarks
+add up, so both are kept, joined with a semicolon. Any other part (a phone, a land manager) with two values is left
+out and listed for the owner. Until 2026-12-30 the last one silently replaced the first; 58 climbs were repaired.
+
 **Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
 keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
 when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
