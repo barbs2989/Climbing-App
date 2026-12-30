@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Find asks a guest to sign in to see climbers (2026-12-30)**: signed out, the Climbers list said *0 climbers found* and offered to clear filters nobody had set. It now says climbers are shown to people who are signed in, with a Sign in button, and a climber found by name says *Sign in to see your match*. → [partners](docs/features/partners.md)
 - **Fires and Red Flag Warnings at your objectives keep up while the app is open (2026-12-30)**: they were read once, when the app opened, so one that began later never reached the bell without a reload. Now they are asked again every 10 minutes in front, on coming back to the app, and when a notification list opens. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **The agent team works on two screen problems at once (2026-12-30)** (owner): one correction of a fix that was sent back and one new fix, so finished work no longer waits behind new work. Every other specialist keeps one at a time. → [system map](docs/codebase/system-map.md)
 - **The log form says which climb you picked (2026-12-30)**: under the name it shows the grade and place, as the search row does, so the wrong one of several climbs with one name is seen before it is saved. → [logbook-crews-home](docs/features/logbook-crews-home.md)
