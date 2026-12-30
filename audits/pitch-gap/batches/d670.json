@@ -1,0 +1,134 @@
+{
+ "nc_left_of_main_southeast_face_gneiss_schist": {
+  "area": "nc_left_of_main_southeast_face",
+  "set": {
+   "rappels": "None. Walk off straight uphill from the last belay to the hiking trail.",
+   "descent_text": "From the tree belay at the top, hike straight uphill to the hikers' trail and take it to the Whiteside Trailhead, where a second car needs to be parked beforehand."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202557321"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202557321": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_left_of_main_southeast_face_gneiss_schist.txt"
+   },
+   "changed": "walk-off stated"
+  }
+ },
+ "qc_cap_trinit_la_cavale": {
+  "area": "qc_cap_trinit",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114777107"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114777107": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_la_cavale.txt"
+   },
+   "changed": "text gives only two-rope options"
+  }
+ },
+ "wy_fremont_peak_five_finger_couloir": {
+  "area": "wy_fremont_peak",
+  "set": {
+   "rappels": "None. The Southwest Slope, the standard way up the peak, is an easy 3rd class scramble down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122779112"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122779112": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_fremont_peak_five_finger_couloir.txt"
+   },
+   "changed": "graded walk-off scramble; descent already stored"
+  }
+ },
+ "wy_i_think_therefore_i_ambush": {
+  "area": "wy_ambush_peak",
+  "set": {
+   "descent_text": "Scramble down the mountain's west face, then head south to the couloir between Ambush and Mount Geike and descend it to where the East Face starts. The couloir is nasty, with steep snow or loose talus. The way down is not obvious, so scout it beforehand and do not try it in the dark."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107229255"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107229255": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_i_think_therefore_i_ambush.txt"
+   },
+   "changed": "stated descent; no None line because of snow"
+  }
+ },
+ "wy_minor_dihedral": {
+  "area": "wy_haystack_mountain",
+  "set": {
+   "rappels": "None. Head south and take the Grassy Goat Trail, a 4th class way down over grassy ledges.",
+   "descent_text": "From the top of the tower, head south down toward the Center section and look for the Grassy Goat Trail, a faint 4th class path across grassy ledges that takes some route finding."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105827766"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105827766": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_minor_dihedral.txt"
+   },
+   "changed": "stated descent"
+  }
+ },
+ "ab_morro_peak_spring_break": {
+  "area": "ab_morro_peak",
+  "set": {
+   "rappels": "None. Scramble up from the last anchors into the forest, then angle left toward the rock wall to pick up the long, slippery trail down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122878526"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122878526": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_morro_peak_spring_break.txt"
+   },
+   "changed": "walk-off; descent already stored"
+  }
+ },
+ "skip_reasons": {
+  "nh_standard_route_left_variant_lower_1929_route_upper": "no descent in text",
+  "nu_south_tower_never_laugh_at_live_dragons": "double ropes only in gear list",
+  "nu_unnamed_tower_follow_the_sun": "rappels stored; no rope length",
+  "qc_cap_trinit_les_topologues": "walk-off has no direction; two-rope rappel alternative",
+  "ut_arrakis": "rappels off single bolts",
+  "ut_notch_your_business": "no descent in text",
+  "ut_west_side_story": "descent stored; no rope length",
+  "wa_high_horse_unbridled_enthusiasm": "descent stored; rappel off a doubtful tree",
+  "wa_lake_ann_buttress_central_pillar": "rope-stretching rappels",
+  "wi_against_medical_advice": "points to another route",
+  "wi_linkups_adidas_wall_slam": "no descent in text",
+  "wy_direct_southwest_face": "one-rope rappel may stop short",
+  "wy_labor_day": "walk off with no usable direction",
+  "wy_mount_moran_staircase_arete": "descent stored; no rappel count or length",
+  "wy_pilot_peak_east_face": "points to an outside rappel description",
+  "wy_serendipity_arete": "writer did not take the descent",
+  "ab_5_bottleneck_tiger_balm_mondays": "walk-off stops at top out; rappel is not the normal way",
+  "ab_7_the_bowl_and_red_shirt_life_in_colour": "walk-off has no direction; two-rope rappel alternative",
+  "ab_castle_mountain_red_moon_rising": "no descent in text",
+  "ab_mount_edith_greenwood_boles": "doubtful anchors, way down uncertain",
+  "ab_triangle_peak_big_corona": "rappelled, no lengths",
+  "ak_resignation_arete": "rappels stored; descent needs two ropes",
+  "az_soul_man_traverse_aka_hot_line_camptown_races_slammerja": "no descent in text",
+  "az_the_potato_baked_loaded": "rappels reach the very ends of a 70 m rope",
+  "az_the_shepherd": "no descent in text",
+  "bc_khartoum_star_wars": "needs a topo; no rappel lengths",
+  "ca_east_face_of_the_turret": "no descent in text",
+  "wy_the_green_monster_southwest_face": "removed at review",
+  "ab_6_kahl_wall_kahl_of_the_dawn": "removed at review",
+  "ab_east_end_of_rundle_eeor_raptor": "removed at review",
+  "bc_kookipi_creek_back_of_beyond_buttress": "removed at review",
+  "bc_prohibition_ridge_prohibition_ridge": "removed at review"
+ }
+}

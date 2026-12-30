@@ -1,0 +1,319 @@
+{
+ "ca_direct_north_buttress": {
+  "area": "ca_merriam_peak",
+  "set": {
+   "descent_text": "The way down is class 2: follow the West Ridge to the Merriam-Royce col and continue downhill to camp. Depending on the season, snow may lie below the col."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106170636"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106170636": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_direct_north_buttress.txt"
+   },
+   "changed": "Descent on foot written. No rappels line because snow may be on the way down."
+  }
+ },
+ "ca_mission_slabs_biergarten": {
+  "area": "ca_mission_slabs",
+  "set": {
+   "descent_text": "You can head off on foot, going right as a climber, and pick up the Rock Garden Trail, or you can rappel. A 60 m rope is enough for the rappels, and a 70 m rope saves one."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203367145"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203367145": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mission_slabs_biergarten.txt"
+   },
+   "changed": "Both ways down written. Rappels column already filled."
+  }
+ },
+ "ca_quiet_desperation_2": {
+  "area": "ca_stately_pleasure_dome",
+  "set": {
+   "rappels": "None. Walk off the top of the dome to the left, heading south.",
+   "descent_text": "From the top, walk off to the left, which is south."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114652050"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114652050": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_quiet_desperation_2.txt"
+   },
+   "changed": "Plain walk-off."
+  }
+ },
+ "ca_r_the_widow_s_tears_area_widow_s_tears": {
+  "area": "ca_r_the_widow_s_tears_area",
+  "set": {
+   "descent_text": "Walk off from the top by the Inspiration Point trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111483625"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111483625": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_r_the_widow_s_tears_area_widow_s_tears.txt"
+   },
+   "changed": "Walk-off by named trail. No rappels line since this winter route's way down may hold snow."
+  }
+ },
+ "ca_south_face_route": {
+  "area": "ca_j_north_dome",
+  "set": {
+   "rappels": "None. Walk off by way of North Dome Gully.",
+   "descent_text": "From the summit, head north to find a trail that bends west, drop to the slabs and cross east to the trail above Royal Arches. Follow it east over Washington's Column, including an exposed class 2 sandy ledge, to the gully of sand and boulders leading to the valley floor. The trail is easy to lose, and a first-time party should allow about 4 hours."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105984188"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105984188": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_south_face_route.txt"
+   },
+   "changed": "North Dome Gully walk-off; the text says no rappels are needed."
+  }
+ },
+ "ca_tenaya_s_tears": {
+  "area": "ca_western_royal_arches",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116367121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116367121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tenaya_s_tears.txt"
+   },
+   "changed": "Text requires two ropes and states a 40 m rappel. descent_text left out."
+  }
+ },
+ "ca_voyager_2": {
+  "area": "ca_fifi_buttress",
+  "set": {
+   "descent_text": "Rappel the route from its bolted anchors with a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109039598"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109039598": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_voyager_2.txt"
+   },
+   "changed": "Rope length stated, pitches within reach. No rappels line: number not given."
+  }
+ },
+ "co_escape_artist": {
+  "area": "co_sob_gully_skier_s_left_side",
+  "set": {
+   "rappels": "One rappel from the left-hand of the two sets of slings, with a 60 m rope.",
+   "descent_text": "Of the two sets of rappel slings at the top, use the left-hand one and rappel with a 60 m rope beneath the tunnel formed by a chockstone. Then go up the gully that leads north toward the campground; the other obvious gully, heading roughly east, involves more rock climbing."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105753301"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105753301": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_escape_artist.txt"
+   },
+   "changed": "Single rappel and gully exit; rappel count is implied by the single station used."
+  }
+ },
+ "co_north_buttress": {
+  "area": "co_pagoda_mountain",
+  "set": {
+   "rappels": "None. Walk down the class 2 East Ridge, staying north to avoid short cliff bands."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105838848"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105838848": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_north_buttress.txt"
+   },
+   "changed": "Walk-off. descent_text already filled."
+  }
+ },
+ "co_rainbow_highway": {
+  "area": "co_black_wall_the",
+  "set": {
+   "rappels": "None. Leave the last anchor by scrambling higher, then descend on foot."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107724863"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107724863": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_rainbow_highway.txt"
+   },
+   "changed": "Plain walk-off. descent_text left out: no direction, only a pointer to other routes."
+  }
+ },
+ "co_sticks_n_stones": {
+  "area": "co_helen_s_dome",
+  "set": {
+   "rappels": "None. Walk off by the Acid and Helen's descent trail.",
+   "descent_text": "From the top, make for the descent trail that serves Acid Rock and Helen's Dome and walk down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105925147"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105925147": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_sticks_n_stones.txt"
+   },
+   "changed": "Walk-off by named trail; optional link-up left out."
+  }
+ },
+ "co_t2": {
+  "area": "co_redgarden_tower_two",
+  "set": {
+   "descent_text": "One way off the top is to hike down the East Slabs."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105748783"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748783": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_t2.txt"
+   },
+   "changed": "Only the walk-off with a landmark kept. Rappel option has no rope length; other route pointer left out. No None line since a rappel is also offered."
+  }
+ },
+ "co_time_stands_still": {
+  "area": "co_devil_s_head_rock",
+  "set": {
+   "descent_text": "Rappel the route, which requires a 70 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115391614"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115391614": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_time_stands_still.txt"
+   },
+   "changed": "Rope length stated for the descent. No rappels line: number not given."
+  }
+ },
+ "mt_my_mom_s_burnt_cat_memorial": {
+  "area": "mt_flathead_buttress",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111065210"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111065210": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_my_mom_s_burnt_cat_memorial.txt"
+   },
+   "changed": "Text says two ropes; an 80 m rope only maybe works. descent_text left out."
+  }
+ },
+ "mt_where_s_jack": {
+  "area": "mt_little_matterhorn_the",
+  "set": {
+   "descent_text": "Get off by the Southeast Face, a mix of downclimbing and rappelling with poor anchors that would be hard to follow for the first time in the dark. Then either hike about ten miles out over Comeau Pass to Lake McDonald, or scramble and rappel down ledges into Snyder Basin and retrace the approach."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117298788"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117298788": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_where_s_jack.txt"
+   },
+   "changed": "Descent line and both exits. No rappels line: no count or lengths."
+  }
+ },
+ "nc_the_glass_menagerie": {
+  "area": "nc_north_side",
+  "set": {
+   "rappels": "None. Walk off to climber's left and down the gully beside the Hidden Wall.",
+   "descent_text": "Push left (as a climber) through the rhododendrons to the gully that separates the North Face from the Hidden Wall. Descend it, then circle along the foot of the cliff to where you started."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105980466"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105980466": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_glass_menagerie.txt"
+   },
+   "changed": "Walk-off; retreat notes left out."
+  }
+ },
+ "nh_dallas": {
+  "area": "nh_jupiter_area",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113017713"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113017713": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_dallas.txt"
+   },
+   "changed": "Text rappels from the top of pitch 6 with two 60 m ropes. descent_text left out."
+  }
+ },
+ "nh_northeast_ridge_of_the_pinnacle": {
+  "area": "nh_05_huntington_ravine",
+  "set": {
+   "rappels": "None. Scramble up to the Alpine Garden and walk down by the trails.",
+   "descent_text": "Scramble up loose talus to the Alpine Garden and continue to the Alpine Garden Trail, taking care around the fragile plants. Go left on it for one mile, then descend the Lion's Head Trail to the Tuckerman Ravine Trail and follow that to the parking lot."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106304119"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106304119": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_northeast_ridge_of_the_pinnacle.txt"
+   },
+   "changed": "Walk-off; auto road ride option left out."
+  }
+ },
+ "skip_reasons": {
+  "ca_edgehogs": "rappels filled; descent needs two ropes",
+  "ca_john_fischer_memorial_route": "rappel runs out of rope; single-ring anchor",
+  "ca_levity_s_end": "only the approach rappels described",
+  "ca_south_face_4": "rappels filled; summit rappel at rope end",
+  "co_magic_in_the_middle": "no way down described",
+  "co_paradise_in_purgatory": "no rope length; walk-off without direction",
+  "co_rolling_stones_wall_paint_it_black": "rappels end near rope ends",
+  "co_sinners_on_sunday": "points at other routes",
+  "co_southeast_corner": "no rappel details",
+  "co_sublime_buttress": "silent on descent",
+  "co_the_kingfisher": "last rappel too long for one rope; downclimb alternative",
+  "id_scenic_traction": "silent on descent",
+  "nc_arm_and_hammer": "silent on descent",
+  "nc_razors_edge_canyon_pan": "no way down from the top",
+  "nh_moby_grape": "walk-off but two-rope rappels also mentioned",
+  "nh_moonshadow": "bail only; walk-off without direction",
+  "nm_wizard_of_air": "points at standard descent; side-option rappel tight",
+  "nv_chicken_lips": "100 ft rappel at end of a 60 m rope",
+  "id_mountaineer_s_route": "points at missing descent directions; unclear start",
+  "nh_lost_in_the_sun": "some pitches rapped on a single 70 m",
+  "nm_gertch_s_folly": "last rappel works on a single 70 m"
+ }
+}

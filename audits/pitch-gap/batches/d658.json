@@ -1,0 +1,245 @@
+{
+  "ny_chapel_pond_rhiannon": {
+    "area": "ny_chapel_pond",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112469394"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112469394": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_rhiannon.txt"
+      },
+      "changed": "Two-rope rappel to the ground stated."
+    }
+  },
+  "ny_chapel_pond_spike": {
+    "area": "ny_chapel_pond",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107948166"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107948166": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_spike.txt"
+      },
+      "changed": "Two-rope rappel stated for the descent."
+    }
+  },
+  "ny_city_lights": {
+    "area": "ny_c_frog_s_head_the_arch",
+    "set": {
+      "rappels": "Two rappels from the bolted anchors with a 60 m rope.",
+      "descent_text": "From the two-bolt anchor on the upper ledge, two rappels with a 60 m rope take you down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105799768"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105799768": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_city_lights.txt"
+      },
+      "changed": "Count and rope stated."
+    }
+  },
+  "ny_connecticut_yankee": {
+    "area": "ny_center_of_progress_cliff",
+    "set": {
+      "descent_text": "From the top, a walk-off leads away to the right."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121448226"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121448226": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_connecticut_yankee.txt"
+      },
+      "changed": "Walk-off direction. No rappels line: a two-rope rappel is also offered."
+    }
+  },
+  "ny_disneyland": {
+    "area": "ny_a_beginning_of_cliff_to_gelsa",
+    "set": {
+      "rappels": "None. Walk climber's right along the top and scramble down just before the road.",
+      "descent_text": "Follow the top of the cliff to climber's right. Just short of the road, an easy scramble leads down to the base."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105799486"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105799486": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_disneyland.txt"
+      },
+      "changed": "Walk-off."
+    }
+  },
+  "ny_doesn_t_remind_me": {
+    "area": "ny_bear_den",
+    "set": {
+      "rappels": "With one 60 m rope, two rappels off the bolts get you down.",
+      "descent_text": "Rappel twice from the bolted anchors with a single 60 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111876673"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111876673": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_doesn_t_remind_me.txt"
+      },
+      "changed": "Count and rope stated."
+    }
+  },
+  "ny_drunkard_s_delight": {
+    "area": "ny_c_frog_s_head_the_arch",
+    "set": {
+      "descent_text": "From the GT Ledge, a bolted rappel line near Morning After reaches the ground with one 60 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105897523"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105897523": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_drunkard_s_delight.txt"
+      },
+      "changed": "Rope and rappel line stated; no count, so no rappels line. The upper-pitch descent is only named, so left out."
+    }
+  },
+  "ny_e_harvest_moon_to_the_end_inside_out": {
+    "area": "ny_d_harvest_moon_to_the_end",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope from the slung Main Line rappel tree.",
+      "descent_text": "Walk a short way right along the ridge, past a cairn, and descend to the Main Line rappel tree with its fixed slings. Two rappels with a 60 m rope reach the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/123224185"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/123224185": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_e_harvest_moon_to_the_end_inside_out.txt"
+      },
+      "changed": "Walk to the tree, count and rope stated."
+    }
+  },
+  "ny_frippery": {
+    "area": "ny_cloudspin_cliff",
+    "set": {
+      "descent_text": "Walk off to climber's left from just behind the rappel tree, on a herd path near the cliff edge. Scramble down a short 6 ft step, turn left and follow the base back."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121304739"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121304739": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_frippery.txt"
+      },
+      "changed": "Walk-off; no rappels line because a two-rope rappel is also offered."
+    }
+  },
+  "ny_inverted_layback": {
+    "area": "ny_a_beginning_of_cliff_to_gelsa",
+    "set": {
+      "rappels": "None. Walk off to the right from the top.",
+      "descent_text": "From the top, the walk-off goes to the right."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105804922"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105804922": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_inverted_layback.txt"
+      },
+      "changed": "Walk-off stated."
+    }
+  },
+  "ny_layback_2": {
+    "area": "ny_a_beginning_of_cliff_to_gelsa",
+    "set": {
+      "rappels": "None. Walk climber's right along the top and scramble down just before the road.",
+      "descent_text": "Follow the top of the cliff to climber's right. Just short of the road, an easy scramble leads down to the base."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105799490"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105799490": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_layback_2.txt"
+      },
+      "changed": "Walk-off."
+    }
+  },
+  "ny_main_line": {
+    "area": "ny_d_harvest_moon_to_the_end",
+    "set": {
+      "descent_text": "Rappel 40 ft from slings on a tree to the bolt-and-chain anchor atop pitch 1, then rappel 90 ft to the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105799504"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105799504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_main_line.txt"
+      },
+      "changed": "Drops stated; no rope length, so no rappels line."
+    }
+  },
+  "ny_positive_latitude": {
+    "area": "ny_potter_mountain_cliff",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107667139"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107667139": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_positive_latitude.txt"
+      },
+      "changed": "Two 60 m ropes stated for the descent."
+    }
+  },
+  "skip_reasons": {
+    "ny_chapel_pond_lilith": "single rope only to P1 belay; no lengths",
+    "ny_chapel_pond_patey_s_gully": "no way down",
+    "ny_chapel_pond_white_line_fever": "walk-off with no direction",
+    "ny_classic_2": "rappel with no rope length; walk-off only named",
+    "ny_cold_turkeys": "another route's bolts, no lengths",
+    "ny_credibility_gap": "single-rope way from the top ledge incomplete",
+    "ny_cruise_control": "only the approach rappel",
+    "ny_feast_of_fools": "way down only from the optional third pitch",
+    "ny_frog_s_head": "rappels with no rope length",
+    "ny_full_recovery": "rappels with no rope length",
+    "ny_grand_central": "no way down",
+    "ny_grey_face": "no rope length; rappels stored",
+    "ny_high_exposure": "no rope length",
+    "ny_jackie": "rappel with no rope length; walk-off only named",
+    "ny_knob_lock_unexpected_pleasure": "no rope length; small tree anchor",
+    "ny_limelight": "rappel stretches the rope",
+    "ny_modern_times": "other routes' rappel lines, no lengths",
+    "ny_moonlight": "no rope length or count",
+    "ny_new_frontier": "no way down",
+    "ny_no_glow": "first rappel is a rope stretcher",
+    "ny_north_face_of_pitchoff_hanging_spoons": "rappel the route, no rope length",
+    "ny_obstacle_delusion": "ends at a rap station, no lengths",
+    "ny_partition": "100 ft rappel off slings, rope not stated",
+    "ny_rico_s_roughnecks": "second-hand rappel claim for an unclimbed pitch",
+    "ny_scary_area": "no way down",
+    "ny_something_interesting": "no rope length",
+    "ny_matinee": "descents only named"
+  }
+}

@@ -399,11 +399,11 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   a team of agents researches and fills blank route and area fields and re-checks live ones
   ([data-team.md](../codebase/data-team.md): the roles, the steps, what a fact is worth, the copy check). The desk
   section is its activity log and has no buttons: the week's totals (batches finished, facts found, how many held
-  up when checked, fields published, locked, left blank by the copy check, needing the owner), where each batch of
+  up when checked, fields published, locked, left blank, needing the owner), where each batch of
   the last three days is waiting, the publishers the confirmed facts rest on with each one's share, the research
   log's totals (*Already looked at*), the newest 40 finished steps, the newest lessons, and *Needs you*: values
-  where publishers disagree with each other or with the page. The team never changes a stored value, so the owner
-  settles those on the climb itself. It reads `data_team_activity` (0695) through `useDataTeamActivity`
+  where publishers disagree with each other or with the page, and live texts the live editor found contradicting
+  their page. The team never changes a stored fact, so the owner settles those on the climb itself. It reads `data_team_activity` (0695) through `useDataTeamActivity`
   (`lib/db-admin.js`); a missing table says so in words, and a failed read never reads as "nothing done".
 - **The Review desk's other sections (2026-11-24, `review/DeskSections.jsx`)**: a health strip (oldest waiting item,
   median time to decide over 30 days, when the AI check last ran, app errors in the last 24 h (climbers' devices only; a development build's reports are left out), whether the live site
@@ -650,7 +650,8 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 
 | File | What lives there |
 |---|---|
-| `ClimbMatch.jsx` | `onContribute` (submit + toast), the route memo's approved-only merge (`_contribFields`, `_pendingEdits`), `mergedNotifs` with notices |
+| `ClimbMatch.jsx` | `onContribute` (submit + toast), `mergedNotifs` with notices |
+| `lib/routeWithEdits.js` | the approved-only merge (`_contribFields`, `_pendingEdits`) |
 | `src/components/SuggestFix.tsx` | `SuggestFix`: the edit sheet, `FIELDS`, the "Awaiting review" line, the standing notice (moved out of RouteDetail.jsx, PR59) |
 | `RouteDetail.jsx` | `openFix`, which opens the edit sheet |
 | `review/SystemMapSection.jsx` | The desk's System map: the chart, the side panel, each problem's steps, Approve / Take back / Pause |

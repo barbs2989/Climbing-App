@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 108 tables, 1062 columns, 605 keyed/checked constraints (189 foreign keys), 328 RLS policies.
+-- Counts: 109 tables, 1074 columns, 616 keyed/checked constraints (189 foreign keys), 329 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 
@@ -1135,6 +1135,34 @@ ALTER TABLE public.data_requests ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "admin manages data requests" ON public.data_requests AS PERMISSIVE FOR UPDATE TO public USING (is_admin(( SELECT auth.uid() AS uid))) WITH CHECK (is_admin(( SELECT auth.uid() AS uid)));
 CREATE POLICY "raise own data request" ON public.data_requests AS PERMISSIVE FOR INSERT TO public WITH CHECK (((user_id = ( SELECT auth.uid() AS uid)) AND (status = 'open'::text)));
 CREATE POLICY "read own data requests" ON public.data_requests AS PERMISSIVE FOR SELECT TO public USING (((user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+
+CREATE TABLE public.data_team_activity (
+  id bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
+  at timestamp with time zone NOT NULL DEFAULT now(),
+  kind text NOT NULL DEFAULT 'stage'::text,
+  batch text,
+  line text,
+  stage text,
+  status text NOT NULL DEFAULT 'ok'::text,
+  state text,
+  discipline text,
+  counts jsonb NOT NULL DEFAULT '{}'::jsonb,
+  detail jsonb,
+  note text,
+  CONSTRAINT data_team_activity_pkey PRIMARY KEY (id),
+  CONSTRAINT data_team_activity_batch_check CHECK (((batch IS NULL) OR (char_length(batch) <= 80))),
+  CONSTRAINT data_team_activity_counts_check CHECK ((jsonb_typeof(counts) = 'object'::text)),
+  CONSTRAINT data_team_activity_detail_check CHECK (((detail IS NULL) OR (jsonb_typeof(detail) = 'object'::text))),
+  CONSTRAINT data_team_activity_discipline_check CHECK (((discipline IS NULL) OR (char_length(discipline) <= 40))),
+  CONSTRAINT data_team_activity_kind_check CHECK ((kind = ANY (ARRAY['stage'::text, 'scoreboard'::text, 'lesson'::text]))),
+  CONSTRAINT data_team_activity_line_check CHECK (((line IS NULL) OR (line = ANY (ARRAY['fill'::text, 'verify'::text, 'audit'::text, 'proofread'::text])))),
+  CONSTRAINT data_team_activity_note_check CHECK (((note IS NULL) OR (char_length(note) <= 600))),
+  CONSTRAINT data_team_activity_stage_check CHECK (((stage IS NULL) OR (char_length(stage) <= 80))),
+  CONSTRAINT data_team_activity_state_check CHECK (((state IS NULL) OR (char_length(state) <= 40))),
+  CONSTRAINT data_team_activity_status_check CHECK ((status = ANY (ARRAY['ok'::text, 'preview'::text, 'parked'::text, 'failed'::text])))
+);
+ALTER TABLE public.data_team_activity ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "data team activity read by admin" ON public.data_team_activity AS PERMISSIVE FOR SELECT TO public USING (is_admin(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.edge_rate_events (
   id bigint NOT NULL DEFAULT nextval('edge_rate_events_id_seq'::regclass),

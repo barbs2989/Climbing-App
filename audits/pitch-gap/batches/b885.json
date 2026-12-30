@@ -1,0 +1,207 @@
+{
+ "co_descent_route": {
+  "area": "co_thumb_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the Thumb's eastern base, immediately right of the slabs used for instruction, go up about 15 feet to a ramp and ledge system. Follow it leftward, easy but narrow at first, halfway around to a broad ledge with a two-bolt anchor on the west side. Splitting this traverse into two leads cuts rope drag.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "A gully leads to the summit; stay on its right. The hardest move, around 5.6, is the last one onto the top; belay there from gear or a stance."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106821610"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106821610": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_descent_route.txt"
+   },
+   "changed": "Two pitches, one rappel station and both descent lines. Review: removed the rappel table and both lines (100 ft drop with no rope named).",
+   "pitch_count_found": 2,
+   "unsure": "The traverse can optionally be split in two, and it is not stated that the 100 foot rappel ends at the ground."
+  }
+ },
+ "wa_rhino_relief": {
+  "area": "wa_a_relief_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Chain anchor",
+    "notes": "Climb to an intermediate chain anchor roughly 40 feet up. Stopping here is optional, since the whole line can be led as one long pitch."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Mussy hooks",
+    "notes": "Traverse rightward and continue up over interesting rock to the upper anchors. Long slings help on a few awkwardly placed bolts, and the top anchor may need replacing."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108604660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108604660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_rhino_relief.txt"
+   },
+   "changed": "Two pitches from the intermediate anchor description. Review: reworded the anchor warning.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 has little description beyond where its anchor sits."
+  }
+ },
+ "wa_field_of_dreams_trick_or_treat": {
+  "area": "wa_field_of_dreams",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Follow the bolt line to an anchor set in white rock. Shortly before the anchor, pass either left as a layback or right on face holds. It is worthwhile as a single pitch."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "The hardest climbing on this lead is at the fixed permanent draw."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123378374"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123378374": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_field_of_dreams_trick_or_treat.txt"
+   },
+   "changed": "Two pitches with stated lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "Stated pitch lengths total 65 m against a stored 61 m."
+  }
+ },
+ "ca_granite_mountain_area_sir_william_buntain": {
+  "area": "ca_granite_mountain_area",
+  "set": {
+   "rappels": "None. Walk and scramble down to the canyon floor on a 3rd to 4th class trail.",
+   "descent_text": "A trail with 3rd to 4th class terrain leads back down into the canyon."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124736776"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124736776": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_granite_mountain_area_sir_william_buntain.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text."
+  }
+ },
+ "wa_cliff_dweller": {
+  "area": "wa_2_the_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Leaving the small saddle behind the semi-detached pillar, take the left side of the slim face to the right and pull through the lower roof to reach the upper pitch, which is shared with Bonsai Tree."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "anchor": "2 chains",
+    "notes": "Exposed, enjoyable climbing passes the upper roof on its right side and finishes at the chain anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108164109"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108164109": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_cliff_dweller.txt"
+   },
+   "changed": "Two pitches from the running description.",
+   "pitch_count_found": 2,
+   "unsure": "The lower belay is not described beyond being where the shared upper pitch begins."
+  }
+ },
+ "wa_b_toxic_tang_area_tang": {
+  "area": "wa_toxic_tang_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "notes": "A thin line runs straight up just left of the cave entrance, close to the lip. It opens with a bouldery sequence and stays demanding all the way to the anchor; thin wires and nuts protect the route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "notes": "A hand crack. This can also be linked with the first pitch as one lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108137346"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108137346": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_b_toxic_tang_area_tang.txt"
+   },
+   "changed": "Two pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_cretin_corner": {
+  "area": "ny_sky_top",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 18,
+    "crux": true,
+    "notes": "Begin at an open book that starts off the ground, right of an overhang and 15 feet left of Mary. Climb the corner and the face above to a big ledge; the crux is in the dihedral, above the gear, where protection is a bit sparse. Vegetation grows in the corner."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "notes": "Either move a little left to the rappel or step around to the right and finish up Mary."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105970346"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105970346": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_cretin_corner.txt"
+   },
+   "changed": "Two pitches and both descent lines; no station list, so no rappel table. Review: removed both rappel lines (single rope with no length, drops not stated).",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is only a traverse to the rappel or a finish on a neighbouring route."
+  }
+ },
+ "skip_reasons": {
+  "wa_dandroof": "no per-pitch text",
+  "co_south_ridge_18": "no per-pitch text",
+  "pa_main_wall_8_locktenders": "no per-pitch text; tree rappel with no rope reach",
+  "ny_ness_west_easy_money": "no per-pitch text; tree rappels with no rope reach",
+  "wa_peewee_s_playground_peewee_7": "belays and upper finish not clearly divided into pitches",
+  "ca_hetch_hetchy_dome_rowell_route_south_face_vi_5_10_a3": "no per-pitch text",
+  "az_undercling": "no per-pitch text",
+  "wa_full_or_nearly_wall_routes_green_drag_on": "fewer than half the pitches described",
+  "wa_excellent_adventure_wall_2_the_dougie_dance": "pitch 1 is another route; lower-off only",
+  "az_moving_over_stone": "no per-pitch text; rope reach for the two rappels unclear",
+  "az_los_gigantos_butte_iii_fiend_without_a_face": "no per-pitch text",
+  "wa_first_tooth_tongue_in_cheek": "no per-pitch text",
+  "ak_keystone_canyon_2_jabberwocky": "no per-pitch text",
+  "az_hotdog_in_a_hallway": "no per-pitch text; rappel with no rope reach",
+  "tx_happy_radio": "no per-pitch text",
+  "ut_tail_of_the_cock": "no per-pitch text; descent needs two ropes",
+  "wa_the_history_channel": "no per-pitch text",
+  "bc_southern_dihedrals_crack_head": "no per-pitch text; descent line removed: rappel count and starting anchor not stated"
+ }
+}

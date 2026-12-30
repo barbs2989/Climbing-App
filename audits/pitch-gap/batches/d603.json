@@ -1,0 +1,194 @@
+{
+  "nc_manatee_fluid": {
+    "area": "nc_laurel_knob",
+    "set": {
+      "descent_text": "Walk off on the newer CCC path, which is the best way down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106277701"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106277701": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_manatee_fluid.txt"
+      },
+      "changed": "Walk-off path preferred by the text; the link left out."
+    }
+  },
+  "co_yorkey_s_crumpet": {
+    "area": "co_east_buttress",
+    "set": {
+      "descent_text": "From the top, rappel about 100 feet from a tree off to the left. A second rappel of roughly 70 feet reaches the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/107236675"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107236675": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_yorkey_s_crumpet.txt"
+      },
+      "changed": "No rappels line: no rope length tied to the descent."
+    }
+  },
+  "ut_perhaps": {
+    "area": "ut_green_adjective_gully",
+    "set": {
+      "descent_text": "At the top, break out rightward to an easy gully and climb down about 10 feet to the Green Adjective anchors. One single-rope rappel from there reaches the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105740054"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105740054": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_perhaps.txt"
+      },
+      "changed": "Way down as given at the end of the text."
+    }
+  },
+  "ut_touch_up": {
+    "area": "ut_green_adjective_gully",
+    "set": {
+      "descent_text": "From the fixed anchor at the top, make a single-rope rappel to where the first pitch ends, followed by a second one to the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105740093"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105740093": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_touch_up.txt"
+      },
+      "changed": "Single-rope option only."
+    }
+  },
+  "co_satan_s_slab": {
+    "area": "co_ridge_2_aka_satan_s_slab",
+    "set": {
+      "descent_text": "From the summit, downclimb west into a chimney and exit it by a ledge that leads north to walking terrain."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105752680"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752680": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_satan_s_slab.txt"
+      },
+      "changed": "No None line: the downclimb has no grade. Short rappel bypass of the summit left out."
+    }
+  },
+  "co_idiot_wind": {
+    "area": "co_sundance_buttress",
+    "set": {
+      "descent_text": "From the top of the formation, about 300 feet of easier climbing above pitch five, traverse east to the Saddle Descent. You can also finish early by rappelling the northeast face from the top of pitch five into the descent gully."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105749092"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105749092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_idiot_wind.txt"
+      },
+      "changed": "Single-rope counts only. Starts from the top of pitch five, an offered finish."
+    }
+  },
+  "co_kor_route_2": {
+    "area": "co_cathedral_wall",
+    "set": {
+      "descent_text": "From the top, head up and west around the upper cliffs to an easy ridge that trends west toward the Petit and Sharkstooth. Look there for the correct descent gully and take it to the Andrews Glacier trail."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105754738"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105754738": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_kor_route_2.txt"
+      },
+      "changed": "No None line: descent is by a gully."
+    }
+  },
+  "co_east_face_achean_pronouncement": {
+    "area": "co_achean_pronouncement",
+    "set": {
+      "descent_text": "Rappel off the south side of the summit, which puts you on hiking ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105752968"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752968": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_achean_pronouncement.txt"
+      },
+      "changed": "Stored rappels line already present."
+    }
+  },
+  "co_kor_s_door": {
+    "area": "co_lower_east_face",
+    "set": {
+      "descent_text": "From Broadway Ledge, either head right to Kiener's and go up and over Longs Peak, or descend Lamb's Slide, which calls for an ice axe and crampons."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105757273"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105757273": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_kor_s_door.txt"
+      },
+      "changed": "Retreat rappels from pitch two left out as a bail."
+    }
+  },
+  "co_stairway_to_heaven_2": {
+    "area": "co_ridge_1_aka_stairway_to_heaven",
+    "set": {
+      "descent_text": "Start just north of the high point and downclimb east on a steep, mossy slab with a few awkward moves, which may feel like the crux of the day. From the ground, head south along the foot of the east face back to the start, with some third class scrambling."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105756502"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105756502": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_stairway_to_heaven_2.txt"
+      },
+      "changed": "No None line: the downclimb has no grade."
+    }
+  },
+  "skip_reasons": {
+    "nc_oasis": "two ropes",
+    "nc_central_pillar_of_laurel": "no descent from top",
+    "nc_stemming_laurel": "rap the route only",
+    "co_dr_gizmo": "rappel route only",
+    "me_sea_gypsy": "no direction given",
+    "nc_hypocrite_s_corner": "no descent described",
+    "ut_the_green_adjective": "only part-way rappel",
+    "ut_tired_of_talus": "only part-way rappel",
+    "co_can_t_touch_this": "rappel route only",
+    "co_panty_liner": "rappel route only",
+    "nc_black_flag": "rap off only",
+    "co_casual_route": "source gives no rappel details",
+    "co_northcutt_carter": "gully may hold snow",
+    "co_yellow_wall": "no rappel lengths",
+    "co_diagonal_super_direct": "only leads to another wall",
+    "co_direct_south_ridge": "source gives no rappels",
+    "co_red_slab_variation": "standard rap, no count or direction",
+    "co_sykes_sickle": "source silent",
+    "co_the_barb": "source silent on rappels",
+    "co_three_stoners": "source silent on rappels",
+    "co_ariana": "no rappel lengths",
+    "co_dalke_route": "source silent",
+    "co_east_prow": "ungraded downclimb",
+    "co_kor_s_flake": "descent only named",
+    "co_orange_julius": "source silent",
+    "co_pervertical_sanctuary": "no rappel lengths",
+    "co_hot_wee_wee": "rope tight below the ledge",
+    "co_black_primo": "rap route, no rope length",
+    "nc_annie_get_your_guns": "rap route, long pitches, no rope length",
+    "co_sidetrack": "60 m rope comes up short"
+  }
+}

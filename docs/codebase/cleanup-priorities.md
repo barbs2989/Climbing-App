@@ -123,14 +123,21 @@ to join a crew (`lib/useCrewJoinRequest.js`) and sending messages (`lib/useChatS
 components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEventActions.js`,
 `lib/useGroupFormActions.js`), and starting a crew became `lib/useStartCrew.js` (same day; `ClimbMatch.jsx` 725 KB to 604 KB).
 
-**What is next:** the effects that fill crews, chats and groups from their reads. Take the pure part first, a stored
-row turned into the crew or group the screens draw, then the merge into the list on screen. After that, the large
-calculations still written inline (`routeForDetail`, the notifications list, Home's next climb). What is left of
-friends (blocking, mutual friends) is small.
+**Then filling the screens from the reads:** chats (`lib/useChatLoading.js`) and crews (`lib/crewFromRow.js`,
+`lib/mergeStoredCrews.js`), same day; `ClimbMatch.jsx` is about 583 KB. Filling the groups is three short lines and stays.
+
+**Then the open climb's record** (`lib/routeWithEdits.js`, `lib/routeEditFields.js`), same day, about 565 KB. Compared with
+the old code on 20,000 made-up routes and edits.
+
+**Then the last two large calculations** (same day), about 550 KB: the notifications list (`lib/alertsList.js`) and Home's next
+climb (`lib/nextClimb.js`), with what Get started asks (`lib/crewAsk.js`, `lib/partnerAsk.js`). Old and new gave the same answer on
+60,000 made-up accounts, apart from the bugs fixed on the way.
+
+**What is next:** nothing large is left to lift out whole. What remains in `App` is wiring, many short handlers, and the
+builders of the bell's rows (`_kudosNotifs`, `_groupReqNotifs`, `_tripNotifs`…), about fifteen small lists that each read one
+query. Move one when a change to it is wanted.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Move the effects that fill crews, chats and groups from the database out of `App`: first the pure part (a stored row
-into the crew or group the screens draw), then the merge, by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
 

@@ -42,6 +42,7 @@ This is the code behind two groups of jobs. The first is what a climber sends to
 - `useFieldLocks(enabled, search)`: the 300 newest hand-set confidence levels, with a search over 200 climbs.
 - `useAiVerdicts()`: the AI checker's verdict on each waiting item, read in pages of 1,000.
 - `usePublicReportsForLeads()`: the newest 1,000 public trip reports with their climbs, so the desk can spot facts a page lacks.
+- `useDataTeamActivity()`: the newest 400 steps the data team finished, and its newest source count.
 - `useDeskHealth()`: the health strip: oldest waiting item, median decision time over 30 days, last AI run, app errors in the last day, and whether the live site is the newest version.
 - `useSystemHealth()`: the System map's figures, read every 60 seconds. `approveSystemIncident()`, `takeBackSystemFix()` and `setSystemTeamPaused()` act on them.
 
@@ -102,6 +103,7 @@ Other limits: a proposal's content is 20,000 characters, and a wall order over 1
 | `routes`, `areas` | Names, wall climbs, parent areas |
 | `climb_logs` | Public trip reports |
 | `data_requests`, `accessibility_reports`, `app_feedback` | File and update requests |
+| `data_team_activity` | The data team's activity log |
 | `system_team`, `system_checks`, `system_incidents`, `app_errors` | The System map and app errors |
 
 GPS tracks (`gps_submissions`) are read and changed only through database functions.

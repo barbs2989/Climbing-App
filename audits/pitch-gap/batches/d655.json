@@ -1,0 +1,185 @@
+{
+  "nh_blurry_eyes": {
+    "area": "nh_main_wall_the",
+    "set": {
+      "rappels": "Two rappels down the route with a single 60 m rope.",
+      "descent_text": "Go down the line of the climb in two rappels on a single 60 m rope. Both anchors are a pair of bolts with quicklinks."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106885523"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106885523": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_blurry_eyes.txt"
+      },
+      "changed": "count and rope stated"
+    }
+  },
+  "nh_green_party": {
+    "area": "nh_main_wall_the",
+    "set": {
+      "rappels": "Two rappels with a single 60 m rope, stopping at the lower anchors on the way to the ground.",
+      "descent_text": "From the top anchors, rappel to the first-pitch anchors and then to the ground. A single 60 m rope is enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106756577"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106756577": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_green_party.txt"
+      },
+      "changed": "count, station and rope stated"
+    }
+  },
+  "nh_learn_to_swim": {
+    "area": "nh_02_the_ocean",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope, using the chains at the top of each pitch.",
+      "descent_text": "Make two rappels from the chains with a 60 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107323064"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107323064": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_learn_to_swim.txt"
+      },
+      "changed": "count and rope stated; walk-off also offered"
+    }
+  },
+  "nh_mountain_minor": {
+    "area": "nh_northeastern_crags_the",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope, starting at the two-bolt anchor at the top.",
+      "descent_text": "From the two-bolt anchor at the end of the diagonal crack, make two rappels with a 60 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108374858"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108374858": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_mountain_minor.txt"
+      },
+      "changed": "count, start and rope stated"
+    }
+  },
+  "nh_rolf_s_amazing_journey": {
+    "area": "nh_10_connie_s_crag",
+    "set": {
+      "rappels": "One rappel with a 60 m rope from the two-bolt anchor at the top.",
+      "descent_text": "Rappel once from the upper two-bolt ringed anchor; a 60 m rope is enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118937976"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118937976": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_rolf_s_amazing_journey.txt"
+      },
+      "changed": "count and rope stated"
+    }
+  },
+  "nh_short_order": {
+    "area": "nh_6_echo_roof",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105970381"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105970381": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_short_order.txt"
+      },
+      "changed": "text says the descent takes two ropes"
+    }
+  },
+  "nh_toe_crack": {
+    "area": "nh_thin_air_face",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105949212"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105949212": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_toe_crack.txt"
+      },
+      "changed": "two ropes stated for the rappel from the finishing belay"
+    }
+  },
+  "nh_wanderlust": {
+    "area": "nh_2_the_cakewalk_area",
+    "set": {
+      "rappels": "Two rappels with a single 60 m rope, by way of the anchor atop the first pitch of Run Don't Walk.",
+      "descent_text": "With a single 60 m rope, rappel directly down from the top to the first-pitch anchor of Run Don't Walk, then again to the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106417754"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106417754": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_wanderlust.txt"
+      },
+      "changed": "single-rope stations stated"
+    }
+  },
+  "nj_corkscrew": {
+    "area": "nj_m_the_great_arch",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108124429"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108124429": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nj_corkscrew.txt"
+      },
+      "changed": "text gives only a two-rope rappel"
+    }
+  },
+  "skip_reasons": {
+    "nh_06_trestle_top_of_notch_ice_2_the_snot_rocket": "walk off or rappel with no direction",
+    "nh_3_painted_walls_ice_climbs_2_way_in_the_wilderness": "rappel with no rope length",
+    "nh_3_yukon_gold_buttress_goldline_aka_goldmine_aka_yukon_gold": "double ropes only in gear list",
+    "nh_bombardment": "rappel without rope length; walk-off unclear",
+    "nh_cloud_walkers": "points to comments",
+    "nh_coyote_rain": "70 m only just reaches",
+    "nh_duet_direct": "new station's cord wears through, per the text",
+    "nh_goofer_s_delight": "no way down given",
+    "nh_greenpeace": "200 ft route, two 60 m rappels too tight",
+    "nh_high_roller": "no rope length",
+    "nh_hostile_territory": "single rope with no length",
+    "nh_journey_to_lost_world": "gully with no direction",
+    "nh_layback_route": "walk off or trees, no direction",
+    "nh_middle_forist_climb": "first pitch may exceed half a 70 m rope",
+    "nh_nero_s_fiddle": "no rope length for the upper lower-off",
+    "nh_path_of_totality": "35 m pitch ends at the ends of a 70 m rope",
+    "nh_rock_du_jours_direct": "100 ft on a 60 m rope",
+    "nh_salespitch": "no way down from the top",
+    "nh_sleeping_beauty": "two ropes vs one 70 m unclear",
+    "nh_sticky_fingers": "needs rope stretch",
+    "nh_the_book_of_solemnity": "no descent text",
+    "nh_the_perez_highway": "no descent text",
+    "nh_tips_terror": "no rope length",
+    "nh_tranquility": "needs two ropes per stored line; trees only",
+    "nj_cryptic_chimney": "no rope length",
+    "nj_double_overhang": "mixed options, unclear; ramp has no direction",
+    "nj_shadow_line": "no rope length",
+    "nj_tanemund": "no rope length",
+    "nj_the_rib": "no rope length",
+    "nh_05_east_face_upper_2_rear_window": "hike-off start point not tied to this top; other way is a rappel",
+    "nh_tropicana": "ledge rappel has no rope length or drop"
+  }
+}

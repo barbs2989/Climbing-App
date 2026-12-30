@@ -1,0 +1,151 @@
+{
+  "vt_easy_gully_buttress_the_brazilian": {
+    "area": "vt_easy_gully_buttress",
+    "set": {
+      "descent_text": "From the ring-bolt anchor at the top, rappel back down the line of the climb using a single 70 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122983273"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122983273": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_easy_gully_buttress_the_brazilian.txt"
+      },
+      "changed": "Rappel note with the stated rope; no rappels line since no count is given."
+    }
+  },
+  "vt_family_picnic": {
+    "area": "vt_b_middle_cliff_routes",
+    "set": {
+      "descent_text": "With a single 60 m rope, rappel first to the anchor at mid-height and continue to the ground from there."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107302807"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107302807": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_family_picnic.txt"
+      },
+      "changed": "Staged rappel with stated rope; no count line; the longer-rope shortcut needing downclimbing left out."
+    }
+  },
+  "vt_main_face_self_incrimination": {
+    "area": "vt_main_face",
+    "set": {
+      "rappels": "Two rappels from the top with a single 60 m rope."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/126785107"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126785107": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_face_self_incrimination.txt"
+      },
+      "changed": "Count and rope as stated; two-rope option left out; no landmark for a descent note."
+    }
+  },
+  "nc_laurel_knob_pipsissewa": {
+    "area": "nc_laurel_knob",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122057705"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122057705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_laurel_knob_pipsissewa.txt"
+      },
+      "changed": "The descent is stated to take two 60 m ropes."
+    }
+  },
+  "co_harvey_s_crack": {
+    "area": "co_scorpio_dome",
+    "set": {
+      "descent_text": "Head left off the summit, scrambling down the ridge, then descend the north face. The ground is very exposed at first, so consider staying roped until past it."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/112300743"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112300743": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_harvey_s_crack.txt"
+      },
+      "changed": "Walk-down as stated; no None line since the scramble has no grade."
+    }
+  },
+  "co_central_chimney_3": {
+    "area": "co_twin_owls_2",
+    "set": {
+      "rappels": "None. Scramble down the first gully on the right (4th class).",
+      "descent_text": "Take the first gully on the right and scramble down it, 4th class, into the Bowels of the Owls."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105764424"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105764424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_central_chimney_3.txt"
+      },
+      "changed": "Graded scramble the text gives as the way down."
+    }
+  },
+  "az_malex_of_four_thoughts": {
+    "area": "az_waterfall_dome",
+    "set": {
+      "rappels": "None. Walk off down the 4th class chickenhead slab to the west or southwest.",
+      "descent_text": "Follow the cairns down the chickenhead slab to the west or southwest, a 4th class walk-off and the quickest way off Waterfall Dome."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106047548"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106047548": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_malex_of_four_thoughts.txt"
+      },
+      "changed": "Graded cairned walk-off."
+    }
+  },
+  "skip_reasons": {
+    "vt_lichenology": "rope stretcher; finish choice",
+    "vt_mount_crushmore": "rappels start from a harder extension",
+    "vt_mount_pisgah_extensive_homology": "no rope length",
+    "vt_mount_pisgah_glass_menagerie": "hedged rope remark only",
+    "vt_mount_pisgah_twenty_below_zero_gully": "no rope length or count",
+    "vt_nichols_ledge_imposter_syndrome": "barely reaches; two-stage rope not tied",
+    "vt_northern_border_dragonwhispers": "no rope length",
+    "vt_plea_deal_aka_sling_the_horn": "no rope length",
+    "vt_quartz_crack": "no descent described",
+    "vt_senderista": "100 ft rappel on a 60 m rope; 70 barely",
+    "vt_sweet_life": "points at another route",
+    "vt_the_diagonal": "two ropes or neighbour line without lengths; 80 m works",
+    "or_european_vacation": "no descent beyond stored line",
+    "ky_fortress_wall_hollywood_boulevard": "two ropes hedged",
+    "ca_l_the_chapel_wall_shockwave": "one rope hedged",
+    "wa_centerfold": "no rappel count; descent note already stored",
+    "wa_full_or_nearly_wall_routes_lovin_arms": "rappel and walk-off both offered; note stored",
+    "az_south_crack": "no descent described",
+    "co_eight_clicks_to_saigon": "depends on anchor chosen",
+    "co_pearl_harbor": "rappel without length",
+    "or_cinnamon_slab": "no rope length",
+    "or_q_mesa_verde_wall_minas_morgul": "walk-off belongs to the higher finish",
+    "wa_flight_time": "no rope length",
+    "wv_gunsight_to_south_peak_direct": "points at other rappel routes",
+    "wa_zig_zag": "no rope length",
+    "wv_triple_s": "no rope length",
+    "az_dam_bureaucrats": "points at another route, two ropes",
+    "ca_billy_s_pillar_left_side": "anchor needs new webbing",
+    "co_interceptor_2": "no rope length",
+    "ut_basket_case": "points at another route",
+    "az_stripper": "full rappel with no rope length",
+    "ca_fred_flintstone": "text disagrees with stored descent note",
+    "co_candyland_2": "text silent on descent"
+  }
+}
