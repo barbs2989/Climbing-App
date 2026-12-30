@@ -341,7 +341,9 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   - Tapping Crews opens **Mine** for 14 days after a trip with somebody else on it, active crew or not (`_crewsTarget`,
     `tripReportsOpen`). Mine with only past crews says *No trip coming up…*, not *You have no crews yet*.
   - The *You logged … but haven’t written it up* reminder (`_nrem`) is left out when that climb's crew row
-    (`_crewFollow`) already asks for the report.
+    (`_crewFollow`) already asks for the report. Its id names the climb and its day (`nrem_<route>_<day>`), and the
+    *Upcoming climb* reminder's names the crew and its day (`climbrem_<crew>_<day>`), so archiving, clearing or reading
+    one never silences the reminder for another climb or a moved day (2026-12-30).
   - `GiveVouch` lists a crew trip you logged once, as your log.
   - **The vouch sheet shows ONE climb, and the rest are a page** (owner note, 2026-12-25: "what if your logbook is very long"). `GiveVouch` prints the climb the vouch rests on (the newest shared climb, the climb the sheet was opened from when a past crew or the after-climb sheet opened it (`prefer`), or the one an edited vouch already rests on) in one row (`data-cm-vouch-climb`) with *Change* and *N climbs together*. *Change* opens every shared climb as a `ListPage` (z 9860, over the sheet) with a search box past 8, read by name or date; picking one closes the page. The climb was NOT removed: a vouch rests on a shared climb (0640). The sheet is drawn afresh (`key`) once the vouch you already gave arrives, so a form opened before it loaded cannot save over it. The *practiced on* date is the climber's own day (`localYmd`).
   - **Long lists inside a form or sheet stop at 8 to 10 rows** (same note: "Audit other places where a list could get too long"): the log form's *Climbed with* chips (`PEOPLE_CAP`, tagged people always shown), the crew invite checklist (`CrewFriendsPicker`, `FRIEND_CAP`, with a *Find a friend by name* box), `SavedClimbList` (`SAVED_CAP`) and the list, group-post and route share sheets. Each says *and N more* and names the search that finds them; none cuts a list without saying so.

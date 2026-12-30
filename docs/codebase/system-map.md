@@ -10,7 +10,7 @@ Three things, each small on its own:
 1. **The map**: every part of the app and what each part needs. Read off the code; never stored.
 2. **The health**: which parts are broken right now. Measured by the manager every 5 minutes, kept in three tables.
 3. **The team**: a manager (a plain script), five specialists, a Senior engineer for what they are stuck on, and a Reviewer (background Claude sessions) that
-   fix what they safely can and leave the rest for the owner's Approve.
+   fix what they can without asking the owner, and set aside what they must never do alone.
 
 The owner sees all three on the Review desk: `review.html#system` (`review/SystemMapSection.jsx`).
 
@@ -95,7 +95,7 @@ inputs (it is half of `check:system-map`).
 | Jobs | Background functions, database schedules, the autopilot and the note runner | sonnet, medium | Reads a log, loads a job again or corrects a script. |
 | Outside services | Weather, snow, fire, map tiles, lookups | sonnet, medium | Decides whether someone else's service is down or changed; usually ends by watching. |
 | Release | Checks on main, the deploy, the live site | sonnet, high | Long logs, careful reading, then a small fix or a revert. |
-| Senior engineer | What the team is stuck on, or what crosses areas; only after the owner approves another try | fable, high | Every job it gets is one the specialists could not solve. |
+| Senior engineer | What the team is stuck on, or what crosses areas; the manager gives it the next try | fable, high | Every job it gets is one the specialists could not solve. |
 | Reviewer | Reads every fix before it can go live | fable, high | The last read before a fix reaches every climber. Never a weaker model than the agent it reads (the selftest holds this). |
 
 A second attempt at the same problem always runs on the most capable model. The table is
@@ -105,7 +105,10 @@ A second attempt at the same problem always runs on the most capable model. The 
 ### The steps of a problem
 
 `noticed` → `assigned` → `cause_found` → `fix_written` → `in_review` → `checks` → `live` → `fixed`, with
-`waiting_owner` → `approved` wherever the owner has to say yes. Agents move a problem only with
+`waiting_owner` → `approved` where the owner used to say yes. Since 2026-12-30 the manager accepts these itself
+(`autoAccepts`; `approved_by` stays empty, so it never counts as the owner's yes to a commit), or marks them
+`evidence.kept`: set aside, nothing asked (`keptBack`). Where this page says something waits for the owner, that is
+now what happens; `"autoApprove": false` in `config.json` brings the waiting back. Agents move a problem only with
 `scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `senior`, `review`), which refuses a move the
 present state does not allow.
 
