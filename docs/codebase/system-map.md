@@ -137,6 +137,14 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   are red, the manager CONTINUES the writer's own session (`claude --bg --resume`) with the Reviewer's words in
   full (up to 1,200 characters), and does not start a cold one. If that session is already at it (the owner wrote to
   it), the problem is simply put in its hands. If it cannot be continued, a fresh session is started as before.
+- **A session the manager gives up on is stopped, and an old brief says so.** A session held up before it read its
+  brief (a usage limit, a prompt nobody answers) counts as ended, but it still holds that brief. When the manager
+  moves its problem on (to the owner, to the Senior engineer, or to a new session) it stops that session
+  (`blockedToStop`, `retire`: `claude stop`, which keeps the conversation, so it can still be continued). And `show`
+  opens with NOT WAITING ON AN AGENT NOW when the problem is in a state where no report is accepted, which the brief
+  tells an agent to take as: change and report nothing, say so, stop. (On 2026-12-27 a session hit a usage limit four
+  seconds after it started; three days later one word woke it on its old brief, and it corrected a pull request the
+  Senior engineer had been given, could report nothing, and held the Senior engineer back for an hour.)
 - **Finishing beats starting.** A fix that was sent back goes before any problem nobody has started on
   (`launchOrder`), and the limit of four a day counts problems the team took up BY ITSELF, not sessions
   (`fixesStarted`, `limitReached`): a correction is the same fix, and what the owner approved neither waits for the
