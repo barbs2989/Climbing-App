@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **The bell asks a guest to sign in (2026-12-30)**: signed out, its list showed a green tick and *You’re all caught up*, when nothing is read for a guest and Home said to sign in. It now says Home’s sentence, with a Sign in button. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **A guest is asked to sign in before logging a climb or editing a profile (2026-12-30)**: both forms opened signed out and said signing in would keep what was written, but a reload or signing in lost it. Now the sign-in window opens first. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **The flag is in the same place on every section of a climb’s page (2026-12-30)** (owner note): at the right end of the heading, after Edit. It used to follow the title, so it moved about with the title’s length. Aspect & sun, Season and What it takes have one now too. → [route-quality-control](docs/features/route-quality-control.md)
 - **Ranks asks a guest to sign in (2026-12-30)**: signed out, the tab said *Nobody has scored on this board yet* and *No climbers logged near you yet*, when the boards are only read for signed-in climbers. It now says *Sign in to see the rankings*, with a Sign in button. → [ranks](docs/features/ranks.md)
