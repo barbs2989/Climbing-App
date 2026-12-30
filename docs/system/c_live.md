@@ -59,8 +59,8 @@ Used by: comments (`lib/db-comments.js`), your crews (`lib/db-crews.js`), group 
 
 - **Failed or empty.** `useLiveQuery` returns the same states as any other read: loading, failed, or an answer. The live line cannot turn a failure into an empty list. If the live line itself fails, the list still works but does not change until its next normal read.
 - **The line drops.** When it comes back, the list is read once more, because changes may have been missed.
-- **The phone was asleep.** Chats do the same when you return to the app, and when the `inbox:` line comes back: the list of chats, the unread counts and the open chat are read again, and any other chat when it is opened. What was missed goes in at its own time.
-- **More than a page was missed.** The older messages leave the screen, and "Load earlier messages" brings them back in order, so no gap is hidden. One of yours that failed to send stays.
+- **The phone was asleep.** Chats do the same when you return to the app, and when the `inbox:` line comes back: the list of chats, the unread counts and the open chat are read again, and any other chat when it is opened. What was missed goes in at its own time. Only the first read of a sign-in takes a whole page: each later one asks only for rows newer than the newest a read has already brought back, because a row carries its photo inside it. A read still on its way is left to land, and then everything is read once more; one stuck for 30 seconds is waited for no longer.
+- **More than a page was missed.** A later read that comes back full (50 for a chat, 100 for the list) may have left some out. The older messages leave the screen, and "Load earlier messages" brings them back in order, so no gap is hidden. One of yours that failed to send stays.
 - **The first connection** does not cause an extra read.
 - **Two screens with the same list** each get their own channel, so closing one does not cut the other.
 - **Guest.** Public lists work live. On a climb's page a guest is counted, under an id made for the visit.

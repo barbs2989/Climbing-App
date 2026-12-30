@@ -57,7 +57,7 @@ Each chat has a "⋯" button: Mark as unread or read, Mute… (1 hour, 8 hours, 
 - **Guest:** tapping Message says "Sign in to message …" and opens sign-in.
 - **A send that failed** stays on your screen: "Couldn't send that message — it's on your screen but not saved. Try again." There is no retry button; you send it again. It is there until the app is closed or reloaded, also when many messages were missed while you were away.
 - **How much loads:** your latest 100 direct messages at sign-in, then 50 at a time with "Load earlier messages".
-- **Coming back to the app:** the open chat, the list of chats and the unread counts are read again, so a message sent while the phone was asleep is there.
+- **Coming back to the app:** the open chat, the list of chats and the unread counts are read again, so a message sent while the phone was asleep is there. Only what is newer than the last read is asked for, so an unlock with nothing new downloads no messages.
 - **Search** returns up to 40 matches and skips anything from before you deleted the chat.
 - **Video problems:** "That video is 72 MB; videos can be up to 50 MB. Trim it and try again."; "This video could not be loaded".
 - **Descriptions** are cut at 300 characters.
