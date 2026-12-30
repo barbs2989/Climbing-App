@@ -43,7 +43,36 @@ const FIX = [
     "walk about 500 feet west across easy ground to the Medicine Bow Peak trail"],
   ["bc_goat_lake_area_patio_seating", D, "then make short rappels directly back to the pass;", "then rappel directly back to the pass, which a single rope will not reach;"],
 ];
-const rows = await selectAllIn("routes", "id,name,area_id,rappels,descent_text", "id", FIX.map((f) => f[0]), { key: requireServiceKey() });
+// Placeholder descent notes on routes whose reviewed rappels line is a walk-off: the note now says that walk-off,
+// taken from the LIVE rappels line, which must still begin "None.".
+const PLACEHOLDER = "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting.";
+const WALK_OFF = [
+  "wa_big_snow_mountain_sasquatch_s_breath",
+  "wa_black_horse_rock_la_croupe_du_poney",
+  "wa_headlight_s_dribble_blue_marmot",
+  "wa_the_fin_2_northwest_ridge",
+  "wa_canary",
+  "wa_e_civil_wall_public_transit_extension",
+  "wa_full_or_nearly_wall_routes_river_of_deceit",
+  "wa_givler_s_crack",
+  "wa_little_beacon_rock_hadley_grove",
+  "wa_pleasure_cruise",
+  "wa_rainy_creek_wall_pfizer",
+  "wa_the_steamboat_captain_s_dream",
+  "wa_in_depth",
+  "wa_tim_s_pond_wall",
+  "wa_nw_buttress",
+  "wa_sw_buttress",
+  "wa_unknown_24",
+  "wa_steppin_out",
+  "wa_waiting_for_the_phil",
+  "wa_east_gibralter_southwest_arete",
+  "wa_valhalla_space_goat",
+  "wa_saints",
+  "wa_west_face_7_beth_priestley_memorial_route",
+  "wa_fuggs_falls_2_fuggs_falls",
+];
+const rows = await selectAllIn("routes", "id,name,area_id,rappels,descent_text", "id", [...new Set([...FIX.map((f) => f[0]), ...WALK_OFF])], { key: requireServiceKey() });
 const plan = [];
 for (const [id, col, was, now] of FIX) {
   const r = rows.find((x) => x.id === id), live = r?.[col] || "";
@@ -51,5 +80,10 @@ for (const [id, col, was, now] of FIX) {
   if (live !== was && !partial) { console.log(`LEFT ALONE ${id} ${col}: live value is ${JSON.stringify(live).slice(0, 160)}`); continue; }
   plan.push({ id, expect: { name: r.name, area_id: r.area_id, [col]: r[col] }, set: { [col]: partial ? live.replace(was, now) : now } });
 }
-console.log(`${plan.length} of ${FIX.length} lines match the live value`);
+for (const id of WALK_OFF) {
+  const r = rows.find((x) => x.id === id);
+  if (r?.[D] !== PLACEHOLDER || !/^None\. \S/.test(r[R] || "")) { console.log(`LEFT ALONE ${id}: placeholder or walk-off line not as expected`); continue; }
+  plan.push({ id, expect: { name: r.name, area_id: r.area_id, [D]: r[D], [R]: r[R] }, set: { [D]: r[R].slice(6) } });
+}
+console.log(`${plan.length} of ${FIX.length + WALK_OFF.length} lines match the live value`);
 await runDataJob({ job: "fix-rappel-safety-lines", plan });
