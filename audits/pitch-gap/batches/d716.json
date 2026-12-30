@@ -1,0 +1,132 @@
+{
+ "or_ramp_route": {
+  "area": "or_lee_s_peak",
+  "set": {
+   "descent_text": "Head down to the northeast into Angell Basin, between Gunsight Mountain and Lee's Peak, and rejoin the Hoffer Lake trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106030236"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106030236": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_ramp_route.txt"
+   },
+   "changed": "Stated direction and landmarks; not called a walk, so no rappels line."
+  }
+ },
+ "qc_19_le_fou_le_centenaire": {
+  "area": "qc_19_le_fou",
+  "set": {
+   "rappels": "Three rappels straight down with a 60 m or 70 m rope: to the start of pitch 3, then to the anchor at the top of the vertical wall, then to the ground.",
+   "descent_text": "Rappel straight down in three stages with a 60 m or 70 m rope, stopping at the pitch 3 belay and again at the top of the vertical wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109021496"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109021496": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_19_le_fou_le_centenaire.txt"
+   },
+   "changed": "Count, stations and rope stated."
+  }
+ },
+ "qc_le_gros_bras_miroir_du_nord": {
+  "area": "qc_le_gros_bras",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124997740"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124997740": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_miroir_du_nord.txt"
+   },
+   "changed": "Only descent given is two 60 m rappels."
+  }
+ },
+ "qc_le_gros_bras_tressaillements_externes": {
+  "area": "qc_le_gros_bras",
+  "set": {
+   "descent_text": "From the top, bushwhack up easy ground to the summit and follow the trail down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120932820"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120932820": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_tressaillements_externes.txt"
+   },
+   "changed": "Walk-off stated. Rappels also offered and they need two ropes, so no rappels line."
+  }
+ },
+ "sd_sunday_gulch_rock_sunday_with_the_sultans": {
+  "area": "sd_sunday_gulch_rock",
+  "set": {
+   "descent_text": "From the top, walk off to the south or southeast."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202481900"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202481900": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_sunday_gulch_rock_sunday_with_the_sultans.txt"
+   },
+   "changed": "Gully rappel option has no rope length; left out, and no rappels line since it is offered."
+  }
+ },
+ "tn_main_face_johnny_s_journey": {
+  "area": "tn_main_face",
+  "set": {
+   "descent_text": "Walk off to climber's left, following the climbers' trail around."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125296438"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125296438": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_johnny_s_journey.txt"
+   },
+   "changed": "Rappel also offered without a rope length, so no rappels line."
+  }
+ },
+ "skip_reasons": {
+  "or_living_to_see_another_day": "rappel text is the way in, not a descent",
+  "or_moondial_the_orbital_arete_nw_ridge": "walk-off only after a fourth pitch",
+  "or_salt_creek_falls_fennesz": "no descent given",
+  "or_south_face_2_flying_scorpion": "descent only named",
+  "or_south_side_men_of_steel": "descent note stored; snow",
+  "or_south_sister_2_north_face_couloir": "descent note stored; snow",
+  "or_strong_reister_route": "last rappel barely reached",
+  "or_the_callis_southeast_face": "party bailed, points to another route",
+  "pa_h_high_wall_witches": "not stated that two ropes are required",
+  "pa_main_wall_8_dead_deer_gully": "no rope length for single-rope option",
+  "pa_main_wall_8_homeland_insecurity": "two ropes or another route, no lengths",
+  "pa_main_wall_8_main_gully": "no descent described",
+  "pa_roadside_gully_roadside_gully": "rope barely reaches",
+  "qc_1_amphitheatre_faucon_rouge": "tat anchor, rope barely reaches",
+  "qc_1_gauche_h_t_roflexible": "other routes without rope length; own rappel too long",
+  "qc_2_centre_d_sob_issance_civile": "points to another route",
+  "qc_c_ligne_jaune_10_000_zoulous_la_ligne_jaune": "rappel reaches only the chimney base",
+  "qc_f_black_white_club_sandwich_les_clochards_c_lestes": "rappel only named",
+  "qc_f_black_white_club_sandwich_plan_quinquennal": "no rope length, walk-off undirected",
+  "qc_h_hyp_rion_affaire_suspecte": "points to another route",
+  "qc_le_mur_du_bras_du_nord_closed_le_couloir_enchant": "text says closed",
+  "qc_le_mur_du_fer_a_cheval_a_passe_o_a_casse": "rappels stored; two ropes",
+  "qc_mile_13_astar": "rappel is the way in; no count",
+  "qc_mont_du_gros_bras_gaston_et_mademoiselle_jeanne": "tat anchors; walk-off undirected",
+  "qc_tranchant_left_eomia": "rappel only named",
+  "sd_elkorn_mountain_the_mason_boos_memorial_route": "no rope length",
+  "sd_heck_of_a_note_the_hymnal": "rappel only named",
+  "tn_daddy_s_creek_gilgamesh": "no descent given",
+  "tn_the_camp_heavy_hors_d_oeuvres": "rappel off chewed cord on small trees",
+  "tn_the_camp_kaboom": "rope claim hedged",
+  "tn_the_camp_mace_chain": "two ropes then one; partly single-rope"
+ }
+}

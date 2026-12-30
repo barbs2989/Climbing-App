@@ -36,6 +36,11 @@
       "effort": "high",
       "why": "Reads long check logs and tells a flaky run from a real fault, then a small fix or a revert. Careful reading more than deep design."
     },
+    "senior": {
+      "model": "fable",
+      "effort": "high",
+      "why": "Takes only what the specialists could not solve, or what crosses their areas, so every job it gets is a hard one. As capable as the Reviewer that reads it, never more."
+    },
     "reviewer": {
       "model": "fable",
       "effort": "high",
@@ -60,8 +65,25 @@
   "hunter": {
     "enabled": true,
     "hour": 1,
+    "perDay": 1,
+    "gapHours": 6,
     "model": "opus",
     "effort": "high",
     "maxFindings": 3
+  },
+  "tester": {
+    "enabled": true,
+    "hour": 1,
+    "perDay": 2,
+    "gapHours": 5,
+    "model": "opus",
+    "effort": "medium",
+    "maxFindings": 4,
+    "why": "Looks at pictures of the screen and judges them as a climber would, which needs a strong eye; medium effort, because most of its time is spent tapping, and a second reader on another model checks what it files."
+  },
+  "confirmer": {
+    "model": "fable",
+    "effort": "medium",
+    "why": "Tests a claim that already names its file and case, so the work is bounded; another model than the reader's, because the same model tends to agree with itself. It decides what reaches the owner."
   }
 }

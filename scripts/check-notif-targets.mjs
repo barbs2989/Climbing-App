@@ -69,7 +69,7 @@ let crewSrc = null;
 walk(appTree, (n) => { if (n.type === "IfStatement" && app.slice(n.test.start, n.test.end) === "/^crew_/.test(n.kind)") crewSrc = app.slice(n.start, n.end); });
 if (!crewSrc) dead("the crew_ branch of _noticeNotifs is not in ClimbMatch.jsx");
 const crewRow = new Function("n", "shortDate", crewSrc);
-for (const [kind, want] of [["crew_reminder", "requests"], ["crew_request_declined", "find"], ["crew_joined", "card"], ["crew_invite_declined", "card"], ["crew_member_left", "card"], ["crew_removed", "mine"], ["crew_disbanded", "mine"]]) {
+for (const [kind, want] of [["crew_reminder", "requests"], ["crew_request_declined", "find"], ["crew_full", "find"], ["crew_filled", "card"], ["crew_joined", "card"], ["crew_invite_declined", "card"], ["crew_member_left", "card"], ["crew_removed", "mine"], ["crew_disbanded", "mine"]]) {
   const link = kind === "crew_removed" ? null : kind === "crew_disbanded" ? { date: "2026-01-02" } : { crew: "1" };
   const t = notifTarget(crewRow({ id: 1, kind, link, title: "t", body: "b" }, String)), to = (t && t.to) || {};
   const got = to.crew ? "card" : to.tab === "discover" ? "find" : to.tab === "crew" ? (to.view === "requests" ? "requests" : "mine") : "nowhere";

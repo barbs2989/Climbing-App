@@ -151,6 +151,9 @@ const EXCLUDED = {
     "check-sql-targets below: there is no standing file for a schedule or a build to run " +
     "it against, because the thing it checks exists only between a batch being written " +
     "and `enrich:apply` writing it. It gates that moment, by hand, before the write.",
+  "check-same-code.mjs":
+    "a tool run by hand when code moves out of a big file: it compares the file as it was before the move with the new " +
+    "one, so there is no standing pair of files for a build to compare",
   "check-sql-targets.mjs":
     "takes a .sql FILE as its argument (`npm run check:sql -- fix.sql`) and reads the " +
     "live DB. There is no standing file to check, so there is nothing for a schedule or " +

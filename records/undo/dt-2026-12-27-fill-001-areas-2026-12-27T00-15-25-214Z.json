@@ -1,0 +1,31 @@
+{
+ "job": "dt-2026-12-27-fill-001-areas",
+ "table": "areas",
+ "at": "2026-12-27T00:15:25.214Z",
+ "rows": [
+  {
+   "id": "ny_chapel_pond",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "elevation_ft": 1796,
+    "parking_name": "Chapel Pond parking area"
+   }
+  },
+  {
+   "id": "ny_cascade_pass",
+   "before": {
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "elevation_ft": 2034,
+    "parking_note": "Two small lots sit on the lake side of Route 73, about 6 miles east of Lake Placid, and there are roadside pull-offs as well.",
+    "approach": "Where you start depends on the side of the pass you want. For the ice on lower Pitchoff, park along Route 73 and walk the short distance in from the road. For the climbs on the waterfall side, head to the picnic area between the lakes and set out from there."
+   }
+  }
+ ]
+}

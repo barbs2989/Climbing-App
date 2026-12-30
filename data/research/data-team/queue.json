@@ -1,0 +1,48 @@
+{
+ "fill": {
+  "done": {},
+  "turns": {
+   "colorado": 4,
+   "california": 3,
+   "utah": 2,
+   "alaska": 2,
+   "arizona": 1,
+   "new_york": 1,
+   "montana": 1,
+   "wyoming": 1,
+   "kentucky": 1,
+   "bc": 1
+  },
+  "n": 17,
+  "last": {
+   "area": "bc_the_smoke_bluffs",
+   "batch": "dt-2026-12-30-fill-006"
+  }
+ },
+ "verify": {
+  "done": {},
+  "turns": {
+   "colorado": 2,
+   "california": 1,
+   "utah": 1,
+   "alaska": 1
+  },
+  "n": 5,
+  "last": {
+   "area": "co_clear_creek_canyon",
+   "batch": "dt-2026-12-30-verify-004"
+  }
+ },
+ "proofread": {
+  "done": {},
+  "turns": {
+   "colorado": 1,
+   "california": 1
+  },
+  "n": 2,
+  "last": {
+   "area": "ca_inner_gorge",
+   "batch": "dt-2026-12-30-proofread-005"
+  }
+ }
+}

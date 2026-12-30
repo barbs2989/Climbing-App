@@ -26,6 +26,7 @@ const NAME = "check:page-title-dot";
 const APP = /^(ClimbMatch\.jsx|ClimbMatchCore\.jsx|RouteDetail\.jsx|lib\/[^/]*\.(jsx?|tsx?)|src\/components\/[^/]*\.(jsx?|tsx?))$/;
 const NO_TITLE = {
   "src/components/CommentMenu.tsx": "a menu of actions on one comment; it has no title",
+  "src/components/GroupPostMenu.tsx": "a menu of actions on one group post; it has no title",
 };
 const read = (f) => { try { return readFileSync(ROOT + f, "utf8"); } catch { return null; } };
 const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
@@ -33,7 +34,7 @@ const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclud
 const fails = [];
 
 const need = [
-  ["ClimbMatch.jsx", /data-cm-page-head=""[^>]*knotHead\(C\.brand\)/, "the phone top bar's page name with knotHead(C.brand)"],
+  ["ClimbMatch.jsx", /data-cm-page-head=""[^>]*knotHead\(C\.brand(, ?\d+)?\)/, "the phone top bar's page name with knotHead(C.brand)"],
   ["ClimbMatch.jsx", /pageBack\.title/, "the top bar reading pageBack.title"],
   ["lib/pageBack.js", /export function findPageTitle\(/, "findPageTitle"],
   ["lib/ScreenHero.jsx", /<h1 data-cm-quiet-title="" data-cm-bar-title=/, "the quiet title's data-cm-bar-title"],

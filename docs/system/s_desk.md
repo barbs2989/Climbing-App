@@ -66,7 +66,9 @@ The Review desk is a separate page, `review.html`, for the owner and reviewers. 
 - **Not read by the AI:** "Not checked yet". A safety report that may concern a child or sexual content is never sent to the AI, and says so.
 - **The AI found one source:** "Deeper research next", then "Manual research" if no second one turns up.
 - **System map not measured:** the chart is drawn as "not tested". If the manager has not run for 20 minutes, the page says it may be out of date.
-- **A finding on the System map:** something the night reader found by reading the code, with no failing test. Its part is drawn as waiting for you; the parts that need it are not called affected and it still counts as working. Its card says "Found by reading the code: no test is failing and no screen is measured broken."
+- **A finding nobody has checked yet:** its card says *Being checked*. It marks no part, is not counted under *Problems now*, and has no button. If the second reader finds it does not hold, it is closed and its card, under *Settled in the last day*, says why.
+- **The button on a waiting card** says what it does: *Approve: have it fixed* (no fix is written yet), *Approve and apply* (a fix is written), or *Give it another try* (the Reviewer blocked the fix).
+- **A finding on the System map:** something the team's reader found by reading the code and a second reader confirmed, with no failing test. Its part is drawn as waiting for you; the parts that need it are not called affected and it still counts as working. Its card says "Found by reading the code: no test is failing and no screen is measured broken." One the Tester saw while using the live app says "Found by using the live app: the Tester saw it on the screen, and no test is failing."
 - **Inside another website:** the page refuses to load and offers "Open ClimbMatch". See `lib/frameGuard.js`.
 - **Offline:** the desk always goes to the network. No copy is kept on the device.
 - **On a phone:** each table row becomes a card.

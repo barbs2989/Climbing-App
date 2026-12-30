@@ -210,12 +210,14 @@ export interface AreaPageProps {
   openCrewCountAt?: PartnersHereCardProps["openCrewCountAt"];
   /** The area browser's Back and the path above this area, drawn in this page's header card (DbAreaBrowser
    *  areaNav); `names` are the areas on that path, so the facts line does not print one of them again. */
+  /** Something is drawn above the page (the Get started card), so the header does not pull up to the top bar. */
+  headerUnder?: boolean;
   headerNav?: { back: ReactNode; path: ReactNode; names: string[] } | null;
 }
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
 const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4, height: 34, minWidth: 0, padding: "0 8px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
-export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav}: AreaPageProps) {
+export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav, headerUnder}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
   const [warnOpen, setWarnOpen] = useState(false);
@@ -386,11 +388,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // It opens on the chip's own discipline when the finder can filter that discipline on that scale; else on every discipline the scale grades.
   const onGrade = (sys: string, b: number, disc?: string) => { const fl = gradeFinderFilters(sys, b, stats.data, disc && discOptions.includes(disc) && (DISC_GRADE_SCALES[disc] || []).includes(sys) ? disc : undefined); if (fl) onFinder(fl); else onFinder(); };
 
-  // THE PAGE, top to bottom (owner, 2026-11-11, area page redesign): the header; then the grade spread (Climbs here
-  // by type behind a dropdown), the description, the Route finder · objectives · Map row, the sub-areas (phone), the
-  // classic climbs, the photo strip, Getting there -- and under them everything else in its old order. A CRAG OR WALL
-  // reads climb first instead (owner, 2026-11-18): Route finder row, the climbs, description, grade spread, classics. On the website the sub-areas are a column to the left of all of it, as Mountain Project
-  // lays out its area pages, so you never scroll past the page to reach the areas below.
+  // THE PAGE, top to bottom: the header; the Route finder · Objectives · Map row (owner, 2026-12-26: first, on every
+  // area page); then the grade spread (Climbs here by type behind a dropdown), the search (phone), the description and
+  // facts, the classic and suggested climbs right above the sub-areas, the photo strip, Getting there -- and under them
+  // everything else. A CRAG OR WALL reads climb first instead (owner, 2026-11-18). On the wide website the sub-areas are
+  // a column to the left of all of it, as Mountain Project lays out its area pages.
   const showAbout = formation || !!(area.blurb && String(area.blurb).trim());
   const childRows = !loading && children && children.length > 0 ? children : null;
   const mapPin = area.lat != null && area.lng != null && isFinite(Number(area.lat)) && isFinite(Number(area.lng)) ? { lat: Number(area.lat), lng: Number(area.lng), zoom: MAP_ZOOM[area.area_type] || 10, name: area.name, pin: area.area_type === "crag" || area.area_type === "wall" } : null;
@@ -400,10 +402,13 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const childList = (variant: "sidebar" | "section") => childRows ? <AreaChildrenList rows={childRows} noun={childNoun(children)} onDrill={onDrill} C={C} grades={wide && variant === "section" ? kidGrades.data || null : null} objectives={objByChild} variant={variant} onAllAreas={onAllAreas} map={variant === "sidebar" && nearHere ? mapPin : null} onNear={nearHere} discCounts={kidDiscs.data || null} /> : null;
   // CLASSIC CLIMBS HERE. Above a wall: all of them across the subtree (ClassicsList: five, then a dropdown), each
   // row naming the wall it is on; a failed read says so; an area with no classics shows nothing rather than "none".
+  // While that read runs its place is held (2026-12-26): the card sits above the sub-areas, and landing late it would
+  // push that list down under a thumb.
   // A wall: areaClassics over its own rows; with none, TOP RATED HERE -- the rows that carry a climber star rating
   // (routes.stars, kept by 0294), best first. An area with neither shows nothing rather than "no ratings yet".
   const classicsEl = !isLeaf && chartable
     ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
+      : classicsUp.isLoading ? <LoadingRows C={C} label="Loading classic climbs…" rows={7} style={{ padding: "12px 16px" }} />
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
   const summitEl = !faceIds || !Array.isArray(children) || !children.length ? null
@@ -427,14 +432,23 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // drew a crag like Jackson Falls climb-first while it loaded and then reordered it (2026-11-18).
   const listUp = formation || isLeaf;
   /* SUGGESTED CLIMBS sits directly UNDER CLASSIC CLIMBS (owner, 2026-11-19: "Move suggested climbs dropdown box under
-     classic climbs"), in both page orders, and in that slot on a page that draws no classics. It was in the page's
-     tail, under the photos, Getting there, Partners and the "Add it" prompts. Its own box, not a section(): it is a
-     dropdown that draws nothing at all when it has nothing to suggest, and a section would leave an empty card. */
+     classic climbs"), and in that slot on a page that draws no classics. Its own box, not a section(): it is a dropdown
+     that draws nothing at all when it has nothing to suggest, and a section would leave an empty card. */
   const suggestedEl = <DbSuggestedClimbs area={area} onOpen={onOpenRoute} C={C} />;
   const section = (el: ReactNode) => <div style={{...(areaSheet(C)),border:"none",boxShadow:"none"}}><div style={{ marginTop: -1 }}>{el}</div></div>;
   // YOUR SAVED CLIMBS HERE: objectives and list climbs under this area, beside the classics (SavedHereList). Not on a
   // world or country page, which would only repeat My Objectives whole.
   const savedEl = area.area_type !== "world" && area.area_type !== "country" ? <SavedHereList area={area} onOpen={onOpenRoute} dense={wide} C={C} wrap={section} /> : null;
+  // PICKS, then the sub-areas (owner note, 2026-12-26: "put suggested climbs and classic climbs section right above
+  // areas section"): the classics, your saved climbs here and Suggested climbs, directly above the list of areas, on
+  // every page that has one. They were under it, past up to a state's worth of rows. On the website that list is the left
+  // panel, so there they follow the search. A wall has no areas under it: its climbs list still comes first and these
+  // stay lower down, after the grade spread.
+  const picksEl = <>
+    {classicsEl && !(isLeaf && routes && routes.length <= 5) ? section(classicsEl) : null}
+    {savedEl}
+    {suggestedEl}
+  </>;
   // AREA FACTS sits directly under the description (owner, 2026-11-18: "area facts should go under description"),
   // in both page orders. It was below the photos and Getting there.
   // AN AREA ABOVE THE CRAGS THAT HOLDS FACTS OF ITS OWN shows them (audit, 2026-12-25): 240 regions store season months
@@ -544,7 +558,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           on the left, Save area, Area tree and Fire map on the right. SAVE lives in the foot row, left of Area tree
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
-      <ScreenHero C={C} title={area.name} bleed={!wide}>
+      <ScreenHero C={C} title={area.name} bleed={!wide} under={headerUnder}>
         {headerNav ? <div style={{ marginTop: 8 }}>{headerNav.path}</div> : null}
         <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
@@ -617,6 +631,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
           so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
       <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
+      {/* THE ROUTE FINDER · OBJECTIVES · MAP ROW IS THE FIRST THING UNDER THE HEADER, on every area page (owner note,
+          2026-12-26: "way higher on area pages so they don't have to scroll to find it"). Above a crag it sat under the
+          grade spread, the search, the description and the facts. Only a warning in force is read before it. */}
+      {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
       {/* Every report from this area, one tap from the top; red when climbers reported hazards lately. It opens the whole
           list in Latest from this area (owner, 2026-12-24). */}
       {latestEl ? <AreaReportsLine area={area} onJump={jumpToLatest} C={C} /> : null}
@@ -624,43 +642,40 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} uElev={uElev} /> : null}
 
       {/* EVERY SECTION ITS OWN CARD, with space between (owner, 2026-11-18: "every section needs to be it's own
-          with spacing"): the grade spread, the search, the description, the Route finder row, the sub-areas, the
-          classics, the photos and Getting there were one bordered sheet split by hairlines. Each is drawn by
+          with spacing"): the grade spread, the search, the description, the Route finder row, the
+          classics, the sub-areas, the photos and Getting there were one bordered sheet split by hairlines. Each is drawn by
           section(), which clips the 1px top rule a section draws to divide itself inside a shared sheet. */}
-      {/* A CRAG, PEAK OR WALL reads climb first (owner, 2026-11-18: "the list of actual climbs is too far down"): the
-          Route finder · Objectives · Map row (no Map on a peak), the climbs (or its search and walls), the description, Climbs here by
+      {/* A CRAG, PEAK OR WALL reads climb first (owner, 2026-11-18: "the list of actual climbs is too far down"):
+          the climbs (or its search, the classics, Suggested climbs
+          and its walls), the description, Climbs here by
           type, the classics. The chart is
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
         {summitEl ? section(summitEl) : null}
         {childRows ? <>
           {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+          {picksEl}
           {!leftEl ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
           {listBlock}
         </> : section(<div style={{ padding: "4px 16px 12px" }}>{listBlock}</div>)}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
         {chartable && !(isLeaf && routes && routes.length < 3) ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
-        {classicsEl && !(isLeaf && routes && routes.length <= 5) ? section(classicsEl) : null}
-        {savedEl}
-        {suggestedEl}
+        {/* Not while the page is still finding out whether it has walls: they would load here, then jump above that list. */}
+        {childRows || loading ? null : picksEl}
       </> : <>
+        {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
+            2026-11-14). The phone draws it under the grade spread. */}
+        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {summitEl ? section(summitEl) : null}
         {chartable ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
         {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
-        {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
-            2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
-        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+        {picksEl}
         {!leftEl && childRows ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
         {/* The list's own loading and failed lines, where the list goes: they sat at the foot of the page (audit, 2026-12-25). */}
         {loading || failedEl ? section(<div style={{ padding: "4px 16px" }}>{loading ? <LoadingRows C={C} label="Loading…"/> : failedEl}</div>) : null}
-        {classicsEl ? section(classicsEl) : null}
-        {savedEl}
-        {suggestedEl}
       </>}
       {/* PHOTOS only on a specific place (0541): the strip asks the database and draws its card through `section`
           only when this area takes photos, so a general area (North Cascades, a state) shows no empty card. */}

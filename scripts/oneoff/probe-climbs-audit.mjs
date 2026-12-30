@@ -1,6 +1,6 @@
 // The Climbs tab audit of 2026-12-25: a failed or slow read is never a dead end, a wrong answer or a lost search.
 // Every Supabase call is answered here: no database.
-//   node scripts/oneoff/probe-climbs-audit.mjs [picker|search|finder|jump|latest|objectives]   (all when none named)
+//   node scripts/oneoff/probe-climbs-audit.mjs [picker|search|finder|jump|latest|objectives|order]   (all when none named)
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
@@ -17,17 +17,17 @@ const server = up ? { kill() {} } : spawn(NPX, [...NPX_PRE, "vite", "--host", "1
 const UID = "00000000-0000-4000-8000-0000000000ab", b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 86400;
 const user = { id: UID, aud: "authenticated", role: "authenticated", email: "probe@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
 const session = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, role: "authenticated", exp }) + ".x", refresh_token: "x", token_type: "bearer", expires_in: 86400, expires_at: exp, user };
-const mine = { id: UID, name: "Probe Climber", username: "probeclimber", show_name: true, location: "Seattle, WA", availability: [], avail_week: [], disciplines: ["trad"], terms_accepted_version: "2026-12-23", terms_accepted_at: "2026-12-23T00:00:00Z", photos: [], created_at: "2026-01-01T00:00:00Z" };
+const mine = { id: UID, name: "Probe Climber", username: "probeclimber", show_name: true, location: "Seattle, WA", availability: [], avail_week: [], disciplines: ["trad"], terms_accepted_version: "2026-12-27", terms_accepted_at: "2026-12-23T00:00:00Z", photos: [], created_at: "2026-01-01T00:00:00Z" };
 const area = (id, name, area_type, path, route_count) => ({ id, name, area_type, path, route_count, parent_id: path.split(".").slice(-2, -1)[0] || null, region: null, lat: 47, lng: -121 });
-const AREAS = [area("usa", "United States", "country", "usa", 5000), area("canada", "Canada", "country", "canada", 900), area("washington", "Washington", "state", "usa.washington", 3000), area("bc", "British Columbia", "state", "canada.bc", 900), area("nw", "Northwest Region", "region", "usa.washington.nw", 100), area("indexwall", "Index Town Walls", "crag", "usa.washington.nw.indexwall", 100), area("squam", "Squamish", "region", "canada.bc.squam", 900)];
+const AREAS = [area("usa", "United States", "country", "usa", 5000), area("canada", "Canada", "country", "canada", 900), area("washington", "Washington", "state", "usa.washington", 3000), area("bc", "British Columbia", "state", "canada.bc", 900), area("nw", "Northwest Region", "region", "usa.washington.nw", 100), area("indexwall", "Index Town Walls", "crag", "usa.washington.nw.indexwall", 100), area("castle", "Castle Rock", "crag", "usa.washington.nw.castle", 40), area("castlewall", "Upper Castle", "wall", "usa.washington.nw.castle.castlewall", 40), area("squam", "Squamish", "region", "canada.bc.squam", 900)];
 const CLIMBS = Array.from({ length: 100 }, (_, i) => ({ id: "r" + i, name: "Crack " + String(i + 1).padStart(3, "0"), grade: "5.9", grade_num: 9, grade_system: "yds", discipline: "trad", area_id: "indexwall", sort_order: i + 1, stars: null, pitches: 1 }));
-const F = { finderPage: null, area: null, areaSearch: 0, objectives: "ok", routeCalls: 0, states: false }; // what to fail or slow, set by each pass
+const F = { finderPage: null, area: null, areaSearch: 0, objectives: "ok", classics: "ok", routeCalls: 0, states: false }; // what to fail or slow, set by each pass
 let browser, page;
 try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(+process.env.PROBE_TIMEOUT || 40000);
   page.on("pageerror", e => { bad++; log("pageerror", e.message.slice(0, 200)); });
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
   const sleep = ms => new Promise(z => setTimeout(z, ms));
@@ -38,6 +38,7 @@ try {
     if (m === "OPTIONS") return json(r, {});
     if (/\/auth\/v1\/user/.test(u)) return json(r, user);
     if (/rpc\/my_profile/.test(u) || /\/rest\/v1\/profiles\?/.test(u)) return json(r, one ? mine : [mine]);
+    if (/rpc\/area_classics/.test(u)) { while (F.classics === "slow") await sleep(200); return json(r, CLIMBS.slice(0, 7).map(c => ({ ...c, name: "Classic " + c.id, classic: true, area_name: "Upper Castle", total: 7 }))); }
     if (/rpc\/routes_in_subtree_count/.test(u)) return json(r, 100);
     if (/rpc\/routes_in_subtree/.test(u)) { const b = q.postDataJSON(); if (b.q) F.routeCalls++; const p = b.off / b.lim; if (F.finderPage === p) return fail(r); return json(r, CLIMBS.slice(b.off, b.off + b.lim)); }
     if (/rpc\/areas_in_subtree/.test(u)) { const b = q.postDataJSON(), hits = AREAS.filter(a => a.name.toLowerCase().includes(b.q.toLowerCase())); if (F.areaSearch && hits.length) await sleep(F.areaSearch); return json(r, hits.map(a => ({ id: a.id, name: a.name, area_type: a.area_type, route_count: a.route_count, parent_name: "x", total: hits.length }))); }
@@ -58,7 +59,7 @@ try {
   const shot = n => page.screenshot({ path: `${DIR}/climbs-${n}.png` });
   const btn = (name, exact = true) => page.getByRole("button", { name, exact }).first();
   const tab = async n => { await page.locator('[aria-label="Primary"]').getByRole("button", { name: n }).click(); await page.waitForTimeout(500); };
-  const has = (re, ms = 40000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
+  const has = (re, ms = +process.env.PROBE_TIMEOUT || 40000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
   const open = async () => { await page.goto(base, { waitUntil: "load", timeout: 120000 }); await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 }); await page.evaluate(async () => { for (const d of await indexedDB.databases()) if (/query|cache/i.test(d.name)) indexedDB.deleteDatabase(d.name); }); await tab(/Climbs/); };
   const wa = async () => { await page.getByLabel("Select a state").selectOption("washington"); await has(/Search Washington/i); };
   const pass = async (name, fn) => { if (!run(name)) return; log("— " + name); try { await open(); await fn(); } catch (e) { bad++; log("ERROR", name, e.message.slice(0, 300)); await shot("error-" + name).catch(() => {}); } };
@@ -92,6 +93,18 @@ try {
     want(await has(/Couldn['’]t open that page/, 25000), "a saved area that cannot be read says so");
     await tab(/Home/); await page.getByRole("button", { name: /near me/i }).first().click(); await page.waitForTimeout(2500);
     want(!/Couldn['’]t open that page/.test(await body()) && await page.locator('[data-area-jump]').count() === 0 && await page.locator('[aria-label="Primary"] [aria-current="page"]').innerText().catch(() => "") !== "Home", "Near me, asked for after it, is not covered by that failure"); await shot("latest"); F.area = null;
+  });
+  // Classic climbs, then Suggested climbs, directly above the list of areas (owner note, 2026-12-26).
+  await pass("order", async () => {
+    const tops = child => page.evaluate(name => { const top = re => { const el = [...document.querySelectorAll("h2,button,[role=button]")].find(e => re.test(e.textContent.trim()) && e.getBoundingClientRect().height); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : null; }; return { search: top(/^Search /), classics: top(/^Classic climbs · 7/i), suggested: top(/^Suggested climbs/), area: top(new RegExp("^" + name)) }; }, child);
+    const rising = t => [t.search, t.classics, t.suggested, t.area].every((v, i, a) => v != null && (!i || v > a[i - 1]));
+    F.classics = "slow"; await page.getByLabel("Select a state").selectOption("washington"); await has(/Northwest Region/); want(await has(/Loading classic climbs/), "classics still loading hold their place"); const before = (await tops("Northwest Region")).area;
+    F.classics = "ok"; await has(/Classic climbs · 7/i); await has(/Suggested climbs/); await page.waitForTimeout(800);
+    for (const [name, child] of [["state", "Northwest Region"], ["region", "Castle Rock"], ["crag", "Upper Castle"]]) {
+      if (name !== "state") { await page.locator('[role="button"],button', { hasText: name === "region" ? "Northwest Region" : "Castle Rock" }).last().click(); await has(new RegExp("Search " + (name === "region" ? "Northwest" : "Castle"), "i")); await has(/Classic climbs · 7/i); await has(/Suggested climbs/); await page.waitForTimeout(800); }
+      const t = await tops(child); want(rising(t), name + ": search, classics, suggested, areas, in that order " + JSON.stringify(t)); if (name === "state") log("     the areas list moved " + (t.area - before) + "px when the classics landed");
+      await page.screenshot({ path: `${DIR}/climbs-order-${name}.png`, fullPage: true });
+    }
   });
   F.objectives = "slow";
   await pass("objectives", async () => {

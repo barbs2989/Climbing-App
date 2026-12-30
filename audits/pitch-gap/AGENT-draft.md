@@ -39,3 +39,5 @@ Rules learned during the round (they win over anything looser in the briefs):
   outright that you walk or climb down.
 
 Reply in under 80 words: counts only (doubts go in each entry's `review.unsure`).
+
+Round 6: `row.pitch_detail` may be an OBJECT with a note such as "not recorded" (Washington routes). It is a placeholder, so treat the route as having no table and write one as usual with `"replace_pitch_detail": true`. Never take a fact from the placeholder. Never build a table the text does not support pitch by pitch, or one whose pitch count differs from `row.pitches`.

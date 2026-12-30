@@ -1,0 +1,136 @@
+{
+ "wa_little_beacon_rock_hadley_grove": {
+  "area": "wa_little_beacon_rock",
+  "set": {
+   "rappels": "None. Scramble up to the top of the formation, then take the clear trail north down to a saddle and follow the approach trail back, keeping left at every junction. Do not rappel this route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126056625"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126056625": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_little_beacon_rock_hadley_grove.txt"
+   },
+   "changed": "Walk-off stated outright; descent note already stored."
+  }
+ },
+ "wa_salami_slabs_top_cat": {
+  "area": "wa_salami_slabs",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120968516"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120968516": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_salami_slabs_top_cat.txt"
+   },
+   "changed": "Every descent given takes two ropes."
+  }
+ },
+ "wa_space_cowboys": {
+  "area": "wa_rodeo_wall",
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope, using the chained anchors."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109294687"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109294687": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_space_cowboys.txt"
+   },
+   "changed": "Count and rope stated; double-rope and walk-off options left out."
+  }
+ },
+ "wa_upper_pratt_ribald_limerick": {
+  "area": "wa_upper_pratt",
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope reach the ground from the top anchor."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126464042"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126464042": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_upper_pratt_ribald_limerick.txt"
+   },
+   "changed": "60 m option used; the 70 m single drop runs near the rope ends."
+  }
+ },
+ "wi_4_doorway_rocks_minor_mass_chen_s_traverse": {
+  "area": "wi_5_4_doorway_rocks_minor_mass",
+  "set": {
+   "rappels": "None. Scramble up and over to the East Bluff Trail and walk back around to the base.",
+   "descent_text": "Scramble up and over to reach the East Bluff Trail and follow it west down to the Doorway. Then turn left, down into the gully that separates Major Mass from Minor Mass."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126818254"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126818254": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wi_4_doorway_rocks_minor_mass_chen_s_traverse.txt"
+   },
+   "changed": "Trail walk-off stated outright."
+  }
+ },
+ "wv_north_peak_east_face_exposition": {
+  "area": "wv_north_peak_east_face",
+  "set": {
+   "rappels": "None. Walk off to the north from the top.",
+   "descent_text": "Walk off the top, heading north."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123361185"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123361185": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_north_peak_east_face_exposition.txt"
+   },
+   "changed": "Walk-off with direction."
+  }
+ },
+ "skip_reasons": {
+  "wa_ingalls_peak_ingalls_error": "rappel anchors, no count or rope",
+  "wa_madsen_s_buttress_slabs_astrolabe": "walk off, no direction",
+  "wa_mexican_radio": "rap anchors only, no rope length",
+  "wa_nomad_buttress_fred": "rappel route, no rope length for it",
+  "wa_northwest_face_lost_at_sea": "70 m rope, no rappel count; descent note stored",
+  "wa_northwest_face_torpedo": "no descent described",
+  "wa_northwest_face_winters_passage": "rappel route, no rope length",
+  "wa_nw_end_honeycomb_and_anarchy_walls_honeycomb_arete": "no rope length",
+  "wa_porcupine_creek_wall_salad_days_direct_start": "70 m barely reaches; partial retreat",
+  "wa_post_modern_wall_seam_iotics": "rap the route, no rope length",
+  "wa_roadside_rock_west_pas_de_deux": "only an approach rappel",
+  "wa_sharkfin_tower_flakes_and_chimneys_south_face": "no count; descent note stored",
+  "wa_smorgasbord_crag_magic_shoelaces": "ungraded downclimb; descent note stored",
+  "wa_source_lake_ice_source_lake_line": "60 m rappel wording unclear about ropes",
+  "wa_south_face_4_flying_circus": "no descent described",
+  "wa_south_park_cloud_frog": "two ropes reach the ground but not said to be required",
+  "wa_the_butte_tresses_butte_alicious": "finishes on another route rappels, no lengths",
+  "wa_the_butte_tresses_stego_shoe_snacks": "rappel, no rope length",
+  "wa_the_butte_tresses_tyrannosaurus_corner": "rappel, no rope length",
+  "wa_the_dirty_double": "rap, no rope length",
+  "wa_upper_pratt_learner_s_permit": "38 m drop exceeds half a 70 m rope",
+  "wa_wart_the_the_troll_who_reared_his_head_into_the_sunshine": "no descent described",
+  "wa_watmough_bay_lopez_island_obtuse_corner": "no descent from the top described",
+  "wa_yellowjacket_tower_east_flank": "rope length only in equipment list",
+  "wa_zappa_wall_there_s_treasure_everywhere": "no descent described",
+  "wv_dirty_old_man": "no descent for this finish",
+  "wv_ecstasy_junior": "walk-off stops at Luncheon Ledge",
+  "wv_roux": "walk-off loose and undirected; rappel is from pitch 1",
+  "wy_3_oblivion_roof_road_to_oblivion_oblivion": "lower-offs only, no rope length",
+  "wy_6_broken_hearts_drainage_the_stent": "needs two ropes; rappel line stored",
+  "wy_central_gorge_workin_on_leavin_the_livin": "only an approach rappel",
+  "wy_cornering_the_start": "no usable descent",
+  "wy_emerson_chimney": "no descent described",
+  "wy_four_bear_towers_cinnabear": "order of the two rappels unclear"
+ }
+}

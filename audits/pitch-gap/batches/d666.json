@@ -1,0 +1,164 @@
+{
+ "co_boulderer_s_delight": {
+  "area": "co_slabbo",
+  "set": {
+   "rappels": "None. Walk off to the right and back around to the base.",
+   "descent_text": "From the top, walk off to the right and back around to the base of the wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105762669"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105762669": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_boulderer_s_delight.txt"
+   },
+   "changed": "Plain walk-off to the right; the first-pitch anchors are not part of it."
+  }
+ },
+ "co_jackson_s_wall": {
+  "area": "co_castle_rock_2",
+  "set": {
+   "descent_text": "From the big ledge at the top, take the walk-off down the side of the formation facing the road, mostly staying left of the trees. One short piece of downclimbing is the hardest part."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105764178"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105764178": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_jackson_s_wall.txt"
+   },
+   "changed": "Walk-off; the tree rappel with no length left out."
+  }
+ },
+ "co_neko_s_route": {
+  "area": "co_pear_the",
+  "set": {
+   "rappels": "None. Walk off left from the ledge and go down the descent gully.",
+   "descent_text": "From the ledge atop the second pitch, walk left past the big ponderosa pine and head down the descent gully."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105754390"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105754390": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_neko_s_route.txt"
+   },
+   "changed": "Walk-off from the top of the stored two pitches."
+  }
+ },
+ "ab_the_ship_s_prow_the_shinning_path": {
+  "area": "ab_the_ship_s_prow",
+  "set": {
+   "rappels": "None. Walk down the easy scree on the east side of the peak.",
+   "descent_text": "From the top, go down the easy scree slopes on the peak's east side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111789554"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111789554": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_the_ship_s_prow_the_shinning_path.txt"
+   },
+   "changed": "Plain scree walk-off."
+  }
+ },
+ "bc_snootli_open_sourcery": {
+  "area": "bc_snootli",
+  "set": {
+   "descent_text": "From the final anchors, head directly right into the trees and follow the descent trail down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119776777"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119776777": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_snootli_open_sourcery.txt"
+   },
+   "changed": "Trail descent; the rappel option has no rope length and is left out."
+  }
+ },
+ "bc_viennese_peak_direct_north_face_bohemian_rhapsody_viennese_peak": {
+  "area": "bc_viennese_peak",
+  "set": {
+   "descent_text": "Skip the obvious south-facing rappel station; a hidden one on a big block at the east edge of the summit gives a rappel of about 20 m to a large sloping ramp. Belay or solo 20 m east to the east ridge and follow it down over Peak 6500, with some 4th and low 5th class downclimbing. Just past that peak you rejoin the approach, which you retrace down to the lakes."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201390910"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201390910": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_viennese_peak_direct_north_face_bohemian_rhapsody_viennese_peak.txt"
+   },
+   "changed": "Normal descent from the summit; one rappel with the drop hedged as about 20 m, so no rappels line without a rope length."
+  }
+ },
+ "ca_beckey_reese_east_face_direct": {
+  "area": "ca_day_needle_aka_crooks_peak",
+  "set": {
+   "descent_text": "From the summit plateau, day parties can walk down the Mount Whitney trail to the Portal. Parties camped in the North Fork hike to Whitney's summit and go down the Mountaineer's Route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111087712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111087712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_beckey_reese_east_face_direct.txt"
+   },
+   "changed": "Both normal ways down, on foot."
+  }
+ },
+ "ca_grand_sentinel_robbins_chouinard_a_k_a_north_face": {
+  "area": "ca_grand_sentinel",
+  "set": {
+   "descent_text": "From the walk-off ledge at the top, head right and go down the Y Gully on the formation's west face."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203780165"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203780165": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grand_sentinel_robbins_chouinard_a_k_a_north_face.txt"
+   },
+   "changed": "Walk-off by the named gully; no None line because a gully may hold snow."
+  }
+ },
+ "skip_reasons": {
+  "ca_intersection_rock_north_and_east_faces_static_cling": "rappel anywhere, no length",
+  "co_buck_fever": "rap the route, no rope length",
+  "co_bummers_rock_thanks_bill_right": "walk off with no direction; rope rappel option tight",
+  "co_crystal_catch": "no way down from the top",
+  "co_fat_bottomed_groove": "no descent in text",
+  "co_free_shot": "route reversal or unmeasured rappels",
+  "co_la_chaim": "scramble off, no direction",
+  "co_main_wall_5_undecided": "rappel runs to rope end",
+  "co_nameless_demons": "single rope only just reaches",
+  "co_rehatch": "125 ft rappel, single 60 leaves downclimbing; stored rappels present",
+  "co_rib_rock_north_upper_face_face_lift": "ridge walk-off stops part-way; rappel has no rope length",
+  "co_sharkstone": "rappel with no length",
+  "co_slippage": "only reaches descent slabs",
+  "co_station_to_station_2": "no descent in text",
+  "me_precipice_aka_the_south_wall_the_girls_from_brewer_mid_cliff_start": "two rappels on 60 m is at the limit of the stored length",
+  "me_standard_route": "one-rope option exists in comments",
+  "ut_pentapitch_area_nuke_the_whales": "downclimb ungraded and stops at another route's top",
+  "wa_magic_bus": "rappel count not stated",
+  "wv_jankowitz_kamm": "rappel with no rope length",
+  "co_redgarden_s_buttress_archer_mclenahan_2": "points to another route's descent",
+  "ab_windtower_the_36th_chamber_of_the_windtower_major_rockfall_2024": "route destroyed by rockfall",
+  "ak_cobra_pillar": "couloir named, not described",
+  "ak_mendenhall_towers_ice_mixed_great_white_conqueror": "descent already stored; no rappels",
+  "ak_two_towers": "no descent in text",
+  "bc_deputy_wall_la_gota_fr_a": "retreat only",
+  "bc_mount_moby_dick_ohno_wall": "no descent in text",
+  "bc_snootli_spirit_walker_aka_snootli_express": "recommended descent needs two ropes; walk-off is a solo alternative",
+  "ca_3_southeast_face_el_ni_o": "no descent in text",
+  "ca_bubbs_creek_wall_the_ecstasy_of_gold": "no descent from the top"
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "tx_boston": {
+  "area": "tx_cheap_wine_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105860322"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105860322": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tx_boston.txt"
+   },
+   "changed": "text rappels both stages on two ropes; a single 60 m left a downclimb on each, so descent_text left out"
+  }
+ },
+ "ut_bighorn_tower_north_notch": {
+  "area": "ut_bighorn_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125865743"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125865743": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_bighorn_tower_north_notch.txt"
+   },
+   "changed": "text gives one 180 ft rappel to the start"
+  }
+ },
+ "ut_buffalo_point_jamn_it_jordan": {
+  "area": "ut_buffalo_point",
+  "set": {
+   "rappels": "None. Walk off; an easy way down is on the south side.",
+   "descent_text": "An easy walk on the south side takes you down from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122375702"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122375702": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_buffalo_point_jamn_it_jordan.txt"
+   },
+   "changed": "plain walk-off with a direction"
+  }
+ },
+ "ut_catbug_spire_lieutenant_vasquez": {
+  "area": "ut_catbug_spire",
+  "set": {
+   "rappels": "Two rappels down the route on a single 60 m rope.",
+   "descent_text": "From the top, rappel the route in two stages with a 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203068236"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203068236": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_catbug_spire_lieutenant_vasquez.txt"
+   },
+   "changed": "60 m count stated; the 70 m single rappel left out as it falls short unless angled"
+  }
+ },
+ "ut_circus_wall_ventura_highway": {
+  "area": "ut_circus_wall",
+  "set": {
+   "rappels": "None. Descend on foot along Island in the Sky's north ridge.",
+   "descent_text": "From the top, go down on foot by Island in the Sky's north ridge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123935036"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123935036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_circus_wall_ventura_highway.txt"
+   },
+   "changed": "walk-off with a landmark; two-rope note is only for retreat"
+  }
+ },
+ "ut_dubinky_towers_north_face": {
+  "area": "ut_dubinky_towers",
+  "set": {
+   "descent_text": "Descend on one rope; the rappel anchor is on the north side of the summit block."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202557513"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202557513": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_dubinky_towers_north_face.txt"
+   },
+   "changed": "short route, one-rope rappel stated; no rope length, so no rappels line"
+  }
+ },
+ "ut_flying_high_again": {
+  "area": "ut_margin_for_air_wall_and_environs",
+  "set": {
+   "rappels": "None. Walk off, heading down to the west.",
+   "descent_text": "From the top, walk down to the west."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113827069"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113827069": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_flying_high_again.txt"
+   },
+   "changed": "walk-off with a direction; summit chains serve another wall, left out"
+  }
+ },
+ "ut_flyover_tower_hard_deck": {
+  "area": "ut_flyover_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202968767"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202968767": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_flyover_tower_hard_deck.txt"
+   },
+   "changed": "text gives one two-rope rappel from the top"
+  }
+ },
+ "skip_reasons": {
+  "tn_the_west_wing_brokenhearted": "rappel uses whole half-rope",
+  "tx_easier_than_it_looks": "walk-off lacks direction; rappels lack length or need two ropes",
+  "ut_a_crags_one_hundred_years_of_succitude": "anchor has a loose screw",
+  "ut_american_fork_twins_the_bookends_aka_hold_on": "descent stored; no rappel count",
+  "ut_big_belly": "no rope length; suspect webbing",
+  "ut_bodkin_van_horn_mccave_crack": "115 ft rappel uses whole half-rope",
+  "ut_book_of_rhymes": "descent stored; no rappels from top",
+  "ut_chicken_towers_caruso": "rap the route, no rope length",
+  "ut_chimneys_are_beautiful_chimneys_are_easy": "points at another route, no rope length",
+  "ut_confluence_the_2_hors_d_oeuvre": "rope claim hedged",
+  "ut_criolla": "another route's sling anchor, no lengths",
+  "ut_culture_shock": "no rope length or height",
+  "ut_devil_s_lettuce": "rappel nears rope ends",
+  "ut_devil_s_tongue": "no rope length; rappels stored",
+  "ut_dihedral_4": "single-bolt rappel, incomplete",
+  "ut_dock_rock_46": "80 m rope short for 41 m; two-rappel option lacks length",
+  "ut_englestead_hollow_below_the_zicicle": "no descent from the top",
+  "ut_excalibur_abbreviated": "100 ft rappel, no rope length; two ropes only an option",
+  "ut_fin_descent_gully_crock_rock": "no descent given",
+  "ut_fin_descent_gully_pay_the_kitty": "no descent given",
+  "ut_futility": "no rope length; rappels stored",
+  "ut_future_artifacts": "rappel the route, no rope length",
+  "ut_gargoyle_wall_confession": "no rope length; rappels stored",
+  "ut_grandstaff_trailhead_wiggle_route": "exit climb, no way back to base",
+  "ut_great_white_icicle_area_microdiscectomy": "walk off with no direction",
+  "ut_hidden_wall_2_full_deposit": "stated ropes too short for pitches",
+  "ut_hound_s_tooth": "rappel off a dead snag",
+  "ut_hueco_traverse": "no rope length or drop height",
+  "ut_ian_hatch_memorial_route": "nut and piton anchor, no rope length for descent",
+  "ut_la_rampa_sir_wilhelm": "no rappel count or rope length",
+  "ut_furious_george": "30 m route on a 60 m rope uses the whole half-rope"
+ }
+}

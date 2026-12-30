@@ -548,11 +548,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     3 km apart, same 0214 `catalog_key` — or that key with bouldering/boulders/mixed/problems also
     ignored when one name carries such a word. An ICE name never pairs with a BOULDERING name.
     Computed in JS from `areas` with the anon key; refuses a read under 40k rows.
-  - **100 pairs are LISTED as read** (`scripts/data/area-duplicates-baseline.json`), all different
+  - **168 pairs are LISTED as read** (2026-12-26; `scripts/data/area-duplicates-baseline.json`), all different
     places sharing a generic name: the West Face of Daff / Fairview / Cottage Domes, Warm-Up
     Boulders in several canyons, Kraft Boulders / Kraft Crags, Cathedral Boulders / Cathedral Peak.
     Do not re-read them. A pair NOT on the list is either one place twice (fold it; 0221's planner
     is `audits/area-pairs-2026-09-26/fold.mjs`) or a newly READ different place (`--write-baseline`).
+  - **A job that makes areas with `catalog.allow_duplicate` on must update this list in the same PR.** #4777 did not, and with
+    0667 and that night's pin fixes left the check red on 40 pairs for ten days. All 40 were read on 2026-12-26: 30 listed, 9 folded,
+    1 nested (`audits/area-duplicates-2026-12-26/`). A crag's boulders within 30 m are the same place; 300 m off, another.
   - **Proven to fail**: with Kraft Boulders / Kraft Crags removed from the list it exits 1 naming
     exactly that pair.
   - **BUCKET COPIES, third pass (0340, 2026-10-21)**: an area NAMED by a list of places — MP's
@@ -1704,3 +1707,41 @@ How to use both tools: [supabase-scripts.md](../codebase/supabase-scripts.md).
 - **`check:data-job`** (in build, offline) drives `scripts/lib/data-job.mjs` against a fake database that can lose a write, fail a
   re-read, or change a row half way, and `scripts/lib/pins.mjs` (no pin twice, none dropped unsaid: how the Ptarmigan
   Traverse lost Cascade Pass). It does not force a new one-off to use the helper; that stays a rule, not a guard.
+
+## `check:data-team` — the data team's rules, pinned (2026-12-26)
+
+How the team works: [data-team.md](../codebase/data-team.md). In build, offline, about a second:
+`scripts/data-team/selftest.mjs` runs the team's own modules on small made-up batches in a temp folder.
+
+- **Why it exists.** The team is agents following role files plus scripts holding thresholds. Either can be
+  loosened by a well-meant edit, and the team is told to learn from its own results. The owner's rule is that a
+  lesson adds know-how and never loosens a check, so the things a lesson must not move are asserted here:
+  - a role that reads the open web lists web tools and nothing else; the writer and the editor can read
+    neither a page nor a file; the publisher and the rules auditor never see the web; only the publisher's file
+    tells a role how to apply a batch;
+  - the numbers: an 8-word copied run (the same as `enrich:apply`), a 4-word whole sentence, a 3-climb template,
+    two writings at most, one usable fact in ten to the Reviewer, 200 asks under 3% before a field is dropped;
+  - a quote that is not on its page is worth nothing; one publisher never locks an ordinary fact; an official
+    field counts only from an official page; the Reviewer can lower and never raise;
+  - the publisher fills blanks only (`expect` carries the blank), names the climb and its area on every write,
+    writes nothing on a re-check, and refuses a batch with a missing or stale stage stamp;
+  - each role's **model and effort** (`RUNS_AT`): a role file that names neither inherits the session's, and the
+    first test agents ran bulk reading at the build session's highest effort (owner, 2026-12-26);
+  - a written text is never locked, whatever its facts' levels; an answer nobody asked for is refused as it is
+    read in, so the evidence step never changes what the research step signed; one verdict on a crag-wide fact
+    covers every climb's copy; a fact a reviewer lowered is not written, safety field or not; the spot-check
+    share can rise for a field that keeps failing it and can never fall below one in ten.
+- **Cannot see:** whether an agent OBEYS its role file. It reads the `tools:` line, which the harness enforces,
+  and the wording about applying, which nothing enforces. It does not run an agent, the workflow, or any command
+  against the database: `enrich:apply` and `runDataJob` keep their own guards (`check:research-locks`,
+  `check:data-job`).
+- **Trap met building it:** a session reads `.claude/agents/` from the folder it STARTED in. The session that wrote
+  the role files had entered its worktree afterwards and could not start one of them ("Agent type not found"),
+  which reads like a broken role file and is not.
+  Hence `brief --inline-roles` for a test run, where the tool limits are not in force.
+- **Trap met running it:** every rule above from "a written text" on was found by the FIRST REAL BATCH, not by
+  the made-up ones: the test batches had no fact to drop, no crag-wide fact and no anchor. A new rule in the
+  evidence or review step wants a case here taken from a real batch's shape.
+- The field list is checked against `SUPABASE_SCHEMA.sql`: a field that is not a column of `routes` or `areas`
+  fails, and so does a field declared lockable that `NEVER_LOCK` (research-ledger.mjs) says never locks.
+

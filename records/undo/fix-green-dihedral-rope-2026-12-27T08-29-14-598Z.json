@@ -1,0 +1,38 @@
+{
+ "job": "fix-green-dihedral-rope",
+ "table": "routes",
+ "at": "2026-12-27T08:29:14.600Z",
+ "rows": [
+  {
+   "id": "co_green_dihedral",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "notes": "From the top of the climb down to the top of the first pitch of the neighboring route Plane Geometry, about 80 feet.",
+      "lengthM": 24
+     },
+     {
+      "n": 2,
+      "notes": "From that station to the ground, about 90 feet. A single 50 m rope is enough.",
+      "lengthM": 27
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "notes": "From the top of the climb down to the top of the first pitch of the neighboring route Plane Geometry, about 80 feet.",
+      "lengthM": 24
+     },
+     {
+      "n": 2,
+      "notes": "From that station to the ground, about 90 feet.",
+      "lengthM": 27
+     }
+    ]
+   }
+  }
+ ]
+}

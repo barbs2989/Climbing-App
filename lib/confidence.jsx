@@ -2,7 +2,7 @@
 // control that is always available — flag it.
 //
 //   ConfidenceCtx  — provided by App around RouteDetail: { levels: {formKey: "high"|"medium"|"low"},
-//                    routeId, onFlag(formKey, label) }. Null everywhere else, so the heading
+//                    routeId, onFlag(formKey, label, covers) }. Null everywhere else, so the heading
 //                    components in core render nothing extra outside a route page.
 //   HEAD_KEYS      — section heading text → the contribute-form key whose level the heading shows.
 //                    The headings come from many components (SL, CardHead, Capped titles), so the
@@ -18,12 +18,31 @@
 // The wording is deliberately about how SURE the page is, never where a value came from:
 // check:no-sources forbids source / provenance / attribution on screen, and the earlier
 // per-section origin pill was removed on purpose (docs/guards/route-page.md).
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { C } from "../ClimbMatchCore.jsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
+import { factFields } from "./cragFactField.js";
 
-/** @type {import("react").Context<{ levels?: Record<string, string>, routeId?: unknown, onFlag?: ((key: string, label: unknown) => void) | null, waiting?: Record<string, boolean> | null, onWaiting?: ((key: string) => void) | null } | null>} */
+/** @type {import("react").Context<{ levels?: Record<string, string>, routeId?: unknown, onFlag?: ((key: string | null, label: unknown, covers?: { fields: string[], items?: string[] } | null) => void) | null, waiting?: Record<string, boolean> | null, onWaiting?: ((key: string) => void) | null } | null>} */
 export const ConfidenceCtx = createContext(null);
+
+// A FLAG IS FOR THE WHOLE SECTION (owner, 2026-12-30), so a heading that prints more than the one detail its level is
+// read from names the rest here, by that detail's key: a flag on RAPPELS covers the table and the count note too.
+/** @type {Record<string, string[]>} */
+const SECTION_FIELDS = {
+  beta: ["beta", "proTips", "crux"],
+  haz: ["haz", "objHaz", "watchOut"],
+  rack: ["rack", "rackItems", "gear", "draws", "screws", "alpineDraws"],
+  ropeNote: ["ropeNote", "ropeLen", "ropeType"],
+  access: ["access", "permit", "permitUrl"],
+  road: ["road", "approachLogistics"],
+  rap: ["rap", "rappelDetail", "rappelCountNote"],
+  aspect: ["aspect", "sun", "face"],
+  climate: ["climate", "season", "bestSeason"],
+  seasonalGuidance: ["seasonalGuidance", "season", "bestSeason"],
+};
+/** @param {string} key @returns {{ fields: string[] } | null} */
+export function sectionCovers(key) { return SECTION_FIELDS[key] ? { fields: SECTION_FIELDS[key] } : null; }
 
 export const HEAD_KEYS = {
   "BETA": "beta", "PRO TIPS": "beta", "CLIMBER BETA": "beta",
@@ -84,3 +103,11 @@ export function ConfChip({ level, label, onFlag, compact }) {
   </span>;
 }
 
+/** The flag on a card of many facts (TECHNICAL STATS, THE CLIMB, GEAR & SAFETY...): no level, because the facts have
+ *  their own, and one flag for all of them. `items` are the facts the card shows, as printed.
+ * @param {{title: string, items: string[]}} props */
+export function SectionFlag({ title, items }) {
+  const cx = useContext(ConfidenceCtx);
+  const go = cx && cx.levels && cx.onFlag;
+  return go ? <ConfChip label={title} compact onFlag={function () { go(null, title, { fields: factFields(items), items }); }} /> : null;
+}

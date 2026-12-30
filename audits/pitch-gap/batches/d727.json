@@ -1,0 +1,164 @@
+{
+  "bc_desoto_rock_firedome": {
+    "area": "bc_desoto_rock",
+    "set": {
+      "descent_text": "From the ringed two-bolt anchor at the top viewpoint, make two 30 m rappels back to the ground. A red fixed line hangs at the ledge above the start."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/118909164"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/118909164": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_desoto_rock_firedome.txt"
+      },
+      "changed": "two stated 30 m rappels; fixed line mentioned"
+    }
+  },
+  "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_g_an_ag_k_es_b_k_lawi_bats_bend": {
+    "area": "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag",
+    "set": {
+      "descent_text": "From the top, make a rappel of about 20 m straight down to a ringed anchor, then one of 28 m to the ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/201669400"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201669400": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_g_an_ag_k_es_b_k_lawi_bats_bend.txt"
+      },
+      "changed": "both drops stated"
+    }
+  },
+  "bc_grad_wall_career_path": {
+    "area": "bc_grad_wall",
+    "set": {
+      "descent_text": "From the top of the wall, turn right for a bushy walk-off."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/119857501"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119857501": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grad_wall_career_path.txt"
+      },
+      "changed": "walk-off only; rappel option has no rope length"
+    }
+  },
+  "bc_grimface_se_notch": {
+    "area": "bc_grimface",
+    "set": {
+      "rappels": "None. Walk off the northwest side, where cairns mark the easiest way down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/124698030"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124698030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grimface_se_notch.txt"
+      },
+      "changed": "plain walk-off stated"
+    }
+  },
+  "bc_khartoum_empire_strikes_back": {
+    "area": "bc_khartoum",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106909281"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106909281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_khartoum_empire_strikes_back.txt"
+      },
+      "changed": "text states a 60 m rappel to the base and two ropes"
+    }
+  },
+  "bc_kicking_horse_canyon_lady_killer": {
+    "area": "bc_kicking_horse_canyon",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120346352"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120346352": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kicking_horse_canyon_lady_killer.txt"
+      },
+      "changed": "text requires double 70 m ropes"
+    }
+  },
+  "bc_lower_valley_ice_climbing_hydro_rambles": {
+    "area": "bc_lower_valley_ice_climbing",
+    "set": {
+      "descent_text": "Walk off from the top, going down through the steep forest on either side."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/200501189"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/200501189": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_valley_ice_climbing_hydro_rambles.txt"
+      },
+      "changed": "walk-off; rappel option has no length"
+    }
+  },
+  "bc_main_area_frontside_the_red_planet": {
+    "area": "bc_main_area_frontside",
+    "set": {
+      "descent_text": "Rappel the route with a single 70 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/203484020"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203484020": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_main_area_frontside_the_red_planet.txt"
+      },
+      "changed": "rope length stated; 30 m pitches; no rappel count so no rappels line"
+    }
+  },
+  "skip_reasons": {
+    "bc_cheam_peak_northwest_face": "walk-off may cross snow",
+    "bc_conroy_s_castle_charlotte_s_web": "no rope length",
+    "bc_cougar_wall_mantle_breakdown": "42 m single rappel, no rope length",
+    "bc_creek_wall_dr_evil": "no rope length",
+    "bc_creek_wall_listen_to_the_creek": "no rope length",
+    "bc_dinner_and_dessert_dessert": "rappel without rope length",
+    "bc_dinner_and_dessert_dinner": "no way down from top",
+    "bc_emerald_lake_cold_choice": "no rope length",
+    "bc_emerald_lake_cold_comfort": "no rope length",
+    "bc_emerald_lake_hamilton_falls": "no rope length",
+    "bc_exchamsiks_the_show_must_go_on": "no rope length",
+    "bc_flood_falls_along_for_the_ride": "no rope or rappel length",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_b_k_la_t_ut_bik_la_sleepy_ladybug": "way down not described",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_c_ek_t_la_awina_irritated_raven": "way down not described",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_n_ayuwes_h_mud_ina_puffins_beak": "way down not described",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_q_lx_ac_iyas_k_ak_mt_a_hummingbird_s_nest": "way down not described",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_tik_x_awayas_x_awi_loons_necklace": "way down not described",
+    "bc_g_ug_me_yas_d_unuq_a_d_unuq_a_s_face_upper_crag_w_ns_ma_a_c_upali_sneaky_robin": "way down not described",
+    "bc_gamma_wall_sword_of_damocles": "no rope length",
+    "bc_gilligan_s_island_ladder_direct": "way down not described",
+    "bc_gilligan_s_island_madness": "way down not described",
+    "bc_gilligan_s_island_no_panic_in_the_titanic": "points at another route",
+    "bc_gladsheim_peak_west_ridge": "no rope length or direction",
+    "bc_gomer_wall_the_generator": "way down not described",
+    "bc_grand_wall_base_area_aged_in_oak": "no rope length",
+    "bc_great_white_2_chalk_addiction": "rope barely reaches",
+    "bc_grub_street_rosebud": "note is the approach",
+    "bc_hail_mary_wall_costal_junction": "another route's anchors, no rope length",
+    "bc_hall_siding_you_crack_me_up": "rappel count and drop unclear",
+    "bc_huckleberry_hill_soft_boys_do_good": "no rope length",
+    "bc_lower_apron_mickey_mouse": "way down not described",
+    "bc_lower_totem_cougar_crack": "way down not described"
+  }
+}

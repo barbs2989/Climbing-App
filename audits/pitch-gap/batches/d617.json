@@ -1,0 +1,230 @@
+{
+ "az_endgame": {
+  "area": "az_end_pinnacle",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105901424"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105901424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_endgame.txt"
+   },
+   "changed": "Text puts two-rope rappels on the only way down; descent_text left out for that reason."
+  }
+ },
+ "az_inception": {
+  "area": "az_super_crack_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106930186"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106930186": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_inception.txt"
+   },
+   "changed": "Text says the way down from the top needs two ropes and one 70 cannot do it; descent_text left out."
+  }
+ },
+ "az_the_golden_spike": {
+  "area": "az_h_s_canyon",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106482320"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106482320": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_golden_spike.txt"
+   },
+   "changed": "Text says to rappel the route with two ropes; descent_text left out."
+  }
+ },
+ "az_ewephoria": {
+  "area": "az_sheepshead_the",
+  "set": {
+   "rappels": "None. Cairns lead down and left into the north-side gully, where a trail then returns to the start.",
+   "descent_text": "Follow the cairns leftward and downhill to the obvious north-side gully. From there a trail leads back to the base of the route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105861181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105861181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_ewephoria.txt"
+   },
+   "changed": "Plain walk-off as described."
+  }
+ },
+ "az_field_of_dreams": {
+  "area": "az_flatiron",
+  "set": {
+   "descent_text": "From the top of the climb, head north on foot until you reach the trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105797459"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105797459": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_field_of_dreams.txt"
+   },
+   "changed": "Walk-off to the north; the two-rope rappel alternative left out."
+  }
+ },
+ "az_kor_wall": {
+  "area": "az_kor_wall",
+  "set": {
+   "rappels": "None. Walk north from the top and follow Hiker's Gully down to the packs.",
+   "descent_text": "From the top, head north and use Hiker's Gully to get back down to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105799739"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105799739": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_kor_wall.txt"
+   },
+   "changed": "Plain walk-off as described."
+  }
+ },
+ "az_mystery_of_the_desert": {
+  "area": "az_muttonhead_the",
+  "set": {
+   "rappels": "None. The way down is a walk-off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105928187"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105928187": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_mystery_of_the_desert.txt"
+   },
+   "changed": "Text calls the descent a walk-off; no direction given, so no descent_text."
+  }
+ },
+ "az_trundler_s_club": {
+  "area": "az_trundler_s_buttress",
+  "set": {
+   "rappels": "Four rappels from the Party Ledge down the Mind Trick anchors, on a 60 m rope or preferably a 70 m: 90 ft, 30 ft, then two of about 90 ft.",
+   "descent_text": "Rappel the Mind Trick line from the Party Ledge, stopping at a small chained ledge, the Triangle ledge and a sloping ledge on the way to the ground. Take care when pulling the rope after the third rappel."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105845740"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105845740": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_trundler_s_club.txt"
+   },
+   "changed": "Four listed rappels, longest about 90 ft, within reach of a 60 m rope."
+  }
+ },
+ "bc_carag_dur_microdose": {
+  "area": "bc_carag_dur",
+  "set": {
+   "rappels": "None. Take the summit trail on foot back down to the base.",
+   "descent_text": "Follow the summit trail from the top down to the foot of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124091313"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124091313": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_carag_dur_microdose.txt"
+   },
+   "changed": "Walk-off by the summit trail."
+  }
+ },
+ "bc_galaxy_buttress_indra_s_net": {
+  "area": "bc_galaxy_buttress",
+  "set": {
+   "rappels": "None. Walk out on the north side from the top to the highway, then follow the roadside trail back to the parking.",
+   "descent_text": "From the finishing ledges, take the exit trail on the north side, about 2 minutes to the highway. Then follow the trail beside the highway for about 5 minutes back to the parking."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126210957"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126210957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_galaxy_buttress_indra_s_net.txt"
+   },
+   "changed": "Walk-off as described."
+  }
+ },
+ "bc_lynch_bluffs_millennial_falcon": {
+  "area": "bc_lynch_bluffs",
+  "set": {
+   "descent_text": "To walk off, make your way from the top anchor to the viewpoint with a big bench, then follow the trail down, turning right at each junction to reach the car. Rappelling on a single 60 m rope also works, using the station on the ledge just below the top of pitch 4."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121944928"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121944928": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lynch_bluffs_millennial_falcon.txt"
+   },
+   "changed": "Both described ways down; rappels already stored."
+  }
+ },
+ "bc_north_star_wall_ursa_minor_amazing_grace_chan": {
+  "area": "bc_north_star_wall_ursa_minor",
+  "set": {
+   "rappels": "None. An easy hike on the descent trail for Ursa Minor goes over the true summit and along the ridge to the campground.",
+   "descent_text": "From the top, pick up the descent trail used for Ursa Minor and hike easily to the true summit. Continue on it along the ridge and back down to the campground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201268585"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201268585": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_star_wall_ursa_minor_amazing_grace_chan.txt"
+   },
+   "changed": "Normal walk-off; the emergency rappel is a bail and left out."
+  }
+ },
+ "skip_reasons": {
+  "ab_mount_fay_centre_ice_bulge_direct": "descent stored; no rappel lengths",
+  "ab_saddle_mountain_screams_from_the_balcony": "writer did not descend",
+  "az_be_all_end_all": "points to other climbs' descent",
+  "az_center_lead_wall_dune_messiah": "no rappel count; long rappels at rope ends",
+  "az_east_alcove_the_bottom_line": "rappels stored; full 35 m rappel at rope ends",
+  "az_fay_buttress_say_goodnight_to_the_bad_guy": "rappels stored; descent points to another route",
+  "az_full_circle_2": "needs more than a 70 m rope; 80 m works",
+  "az_left_side_the_up_stream_trout": "only the approach descent is described",
+  "az_middle_earth_2_the_lonely_mountain": "no rappel count; rappels near rope ends",
+  "az_moonshiner": "no rappel count; rappels near rope ends",
+  "az_once_upon_a_time": "descent not described",
+  "az_phony_pony": "rappel exceeds 60 m reach; walk-off points to another route",
+  "az_psychotropic_flautist": "rappels stored; long rappels over rope reach",
+  "az_sedona_s_scenic_cruise": "rappels stored; two-rope descent",
+  "az_shangri_la_2": "no rope length tied to descent",
+  "az_simple_twist_of_fay": "rappels stored; full 35 m rappel, rope length in gear only",
+  "az_the_golden_dog": "rappels stored; no way down described",
+  "az_touched_by_an_angel": "two ropes, or another route with one",
+  "az_wild_wild_west_2": "no count, direction or landmark",
+  "bc_ambrosia_ambrosia": "rappels stored; no rope length",
+  "bc_central_apron_read_between_the_lines": "rope-stretching rappels",
+  "bc_grand_wall_base_area_peasant_s_route": "rappels stored; no direction or landmark",
+  "bc_main_area_frontside_forgive_my_trespasses": "descent not described",
+  "bc_mount_gimli_valhalla_gold": "descent stored; two-rope rappel only optional",
+  "bc_north_apron_rock_on": "no rope length; ends in pointer to another descent",
+  "bc_north_apron_south_arete": "35 m rappel relies on single bolt with 60 m; walk-down undirected",
+  "bc_north_apron_st_vitus_dance": "35 m rappel relies on single bolt with 60 m; walk-down undirected",
+  "bc_laughlan_buttress_kandahar": "35 m pitch on a 60 m rope relies on an anchor on a side variation"
+ }
+}

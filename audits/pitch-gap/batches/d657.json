@@ -1,0 +1,180 @@
+{
+ "nv_no_laughing_matter": {
+  "area": "nv_brass_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105789533"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789533": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_no_laughing_matter.txt"
+   },
+   "changed": "Text says the rappel to the ground takes two ropes."
+  }
+ },
+ "nv_ragged_edges": {
+  "area": "nv_ragged_edges_area",
+  "set": {
+   "rappels": "None. Walk down from the top to the right, heading north.",
+   "descent_text": "From the top, walk down to the right, heading north. The walking is easy."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732437"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732437": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_ragged_edges.txt"
+   },
+   "changed": "Walk-off as the text gives it; the first-pitch rappel is only for stopping early, so left out."
+  }
+ },
+ "nv_return_to_forever": {
+  "area": "nv_north_face_3",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107575625"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107575625": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_return_to_forever.txt"
+   },
+   "changed": "Text says the rappel to the ground takes two ropes."
+  }
+ },
+ "nv_smooth_as_silk": {
+  "area": "nv_black_velvet_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108672691"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108672691": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_smooth_as_silk.txt"
+   },
+   "changed": "Text gives the descent as double-rope rappels."
+  }
+ },
+ "ny_alphonse": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "set": {
+   "rappels": "None. Walk off to climber's right.",
+   "descent_text": "From the top, walk off to climber's right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105815363"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105815363": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_alphonse.txt"
+   },
+   "changed": "Walk-off with its direction."
+  }
+ },
+ "ny_bill_route": {
+  "area": "ny_rogers_slide",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107835748"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107835748": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_bill_route.txt"
+   },
+   "changed": "Text says the descent is by rappel with double ropes."
+  }
+ },
+ "ny_broken_sling": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "set": {
+   "descent_text": "From the top, follow the cliff edge to climber's right, then scramble down to the base before reaching the road."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105803592"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105803592": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_broken_sling.txt"
+   },
+   "changed": "Walk and scramble as given; scramble has no grade, so no None line."
+  }
+ },
+ "ny_cascade_pass_wetfoot": {
+  "area": "ny_cascade_pass",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108300215"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108300215": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_cascade_pass_wetfoot.txt"
+   },
+   "changed": "Text says the single rappel to the bottom takes double ropes."
+  }
+ },
+ "ny_chapel_pond_big_brother": {
+  "area": "ny_chapel_pond",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108044166"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108044166": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_big_brother.txt"
+   },
+   "changed": "Text says to rappel with two ropes from trees."
+  }
+ },
+ "skip_reasons": {
+  "nv_great_red_book_area_the_magical_starborn_princess": "lower or rappel with no descent rope length",
+  "nv_lebanese_jojo": "rappels stored; descent needs two ropes",
+  "nv_matinee": "two rappels, no rope length",
+  "nv_our_father": "rappels stored; rappel the route with no rope length",
+  "nv_parental_guidance": "one rope with watch your ends",
+  "nv_red_zinger": "rappels stored; rope reach hedged",
+  "nv_seraphim_wall_archangel": "single-rope raps have no rope length",
+  "nv_stairway_to_heaven": "no count; pitches average over half the rope",
+  "nv_the_delicate_sound_of_thunder": "points at another route's rappel",
+  "nv_the_next_century": "reached ground only with rope stretch",
+  "nv_the_pike": "normal rappel has no rope length",
+  "nv_the_undertone": "an 80 m rope works; rope ends warning",
+  "nv_the_wasp": "two rappels on another route cannot cover the stated pitch lengths",
+  "nv_tongue_and_groove": "an 80 m rope works; rope ends warning",
+  "nv_twist_of_the_wrist": "30 m rappels, no descent rope length",
+  "nv_village_people": "rope only just long enough",
+  "nv_wilkinson_sword": "walk-off is for a longer finish; rappel needs two ropes",
+  "ny_airy_aria": "new anchors not located; text also has a two-rope tree",
+  "ny_annie_oh": "100 ft rappel on 60 m, watch the ends",
+  "ny_ape_call": "rappel or descents only named",
+  "ny_arrow": "100 ft rappels on a 60 m rope",
+  "ny_baby": "rappel with no rope length",
+  "ny_beatle_brow_bulge": "rappels stored; rappel is from part-way",
+  "ny_betty": "rappel with no rope length; walk-off only named",
+  "ny_birdie_party": "rappels with no rope length",
+  "ny_birdland": "rappels stored; descents only named",
+  "ny_bonnie_s_roof": "rappels stored; alternatives only point elsewhere",
+  "ny_buckwheat": "one-rope rappels with no rope length",
+  "ny_carbs_and_caffeine": "rappels with no rope length",
+  "ny_cck_direct": "rappels with no rope length"
+ }
+}

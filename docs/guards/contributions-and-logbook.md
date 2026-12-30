@@ -5,7 +5,8 @@ The contribute form and the climb log: fields that apply, consensus clustering, 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
 - **`check:contrib-fields`** asserts that every field a climber can submit is a field the
-  merge will actually apply. `var SS={…}` in `ClimbMatch.jsx` is an **allow-list**, consulted
+  merge will actually apply. `MERGED_FIELDS` in `lib/routeEditFields.js` (it was `var SS={…}` in
+  `ClimbMatch.jsx` until 2026-12-26, and these notes still say `SS`) is an **allow-list**, consulted
   by both merge paths (the local `routeEdits` one and the DB one that counts distinct
   contributors). A key offered by `SuggestFix` and absent from `SS` is accepted, toasted as
   recorded, written to the `contributions` table, and then read by nothing — the climber gets
@@ -114,6 +115,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   **Non-finding, measured 2026-11-11:** `route_field_confidence` had no rows, so no manual "high"
   override locks an empty field, even though `_route_field_level_for` reads the override before the
   empty test.
+  Since 2026-12-30 it also holds that each facts card and crag facts section has ONE flag, on its heading, for
+  everything it prints (owner: the flag in TECHNICAL STATS filed *Flag Grade*), and that every fact label pushed in
+  `TechStats.tsx` maps through `factFields()` to a real `contribution_fields` key (read from the migrations; derived
+  tiles are listed as exempt). It cannot see a label built at run time, such as `climbLabel`.
 - **`check:editable-coverage`** asserts that every `routes` column in the schema snapshot either has
   an editor (a `contribution_fields` row names it as a `column_name`) or is declared in the script's
   `NEVER` map with a reason a reviewer can check (identity, derived numbers, owner-curated lists,
@@ -126,7 +131,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   see: whether the editor's VALUE SHAPE matches the reader — that is `check:contrib-shapes`.
 - **`check:contrib-field-columns`** asserts that the database's list of editable route fields
   (`contribution_fields`, migration 0307) is the FORM's list: every `FIELDS` key in
-  `RouteDetail.jsx` and every `SS` key in `ClimbMatch.jsx` has a row, every row names a `routes`
+  `RouteDetail.jsx` and every `MERGED_FIELDS` key has a row, every row names a `routes`
   column the schema snapshot has (or is declared in `NO_COLUMN` with a reason), and every row is
   a key some form offers (or is declared in `EXTRA`). The confidence rule (`route_field_level`,
   0308) reads the row to test whether a field is EMPTY on a route, and the insert guard refuses an

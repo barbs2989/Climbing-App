@@ -1,0 +1,308 @@
+{
+ "bc_snowpatch_spire_sendero_norte": {
+  "area": "bc_snowpatch_spire",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114939842"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114939842": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_snowpatch_spire_sendero_norte.txt"
+   },
+   "changed": "Text states two ropes are needed to rappel. Descent text already stored."
+  }
+ },
+ "bc_the_dihedrals_millenium_falcon": {
+  "area": "bc_the_dihedrals",
+  "set": {
+   "rappels": "None. From the top, cross a slab up and leftward and enter the trees to pick up the walk-off trail.",
+   "descent_text": "Cross the slab above, going up and leftward into the trees, to reach the walk-off trail on the back side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106232615"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106232615": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_millenium_falcon.txt"
+   },
+   "changed": "Plain walk-off from the text."
+  }
+ },
+ "ca_edge_of_time_arete": {
+  "area": "ca_citadel_the_2",
+  "set": {
+   "descent_text": "Scramble about 300 feet to the summit, go down past a little bivy site, then head right and down into a loose gully, trending down and left over a small ridge. Where a rib cliffs out, make one or two rappels into the gully on the left, then work your way down to the river, coming out below the lake."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105842793"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105842793": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_edge_of_time_arete.txt"
+   },
+   "changed": "Descent from text. Rappels already stored."
+  }
+ },
+ "ca_north_face_pegasus_5_12": {
+  "area": "ca_b_quarter_domes",
+  "set": {
+   "rappels": "None. Walk off the back toward the Clouds Rest Trail and follow it to Yosemite Valley.",
+   "descent_text": "Head straight off the back for about half a mile to the Clouds Rest Trail, then take that trail by way of Little Yosemite Valley back down to Yosemite Valley."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112885602"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112885602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_north_face_pegasus_5_12.txt"
+   },
+   "changed": "Plain walk-off from the text. Reviewer reworded the descent note."
+  }
+ },
+ "nm_cat_burglar": {
+  "area": "nm_brazos_cliffs",
+  "set": {
+   "rappels": "None. Walk west from the top and follow a steep gully of scree and talus down.",
+   "descent_text": "Head west down a wide, moderate slope, staying far enough right to reach the descent gully without getting cliffed out, then drop about 2,000 feet on scree and talus. Where the gully flattens into forest, angle right to meet the upper dirt road."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106274181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106274181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_cat_burglar.txt"
+   },
+   "changed": "Walk-off from the text."
+  }
+ },
+ "nv_texanephrine": {
+  "area": "nv_texas_wall_west_velvet_wall_the",
+  "set": {
+   "descent_text": "From the top, follow the long ridge southeast over several summit-like bumps until Whiskey Peak lies due north. There a well-used gully path heads down toward the parking area; later cut back toward Whiskey Peak and take its descent gully down to the main trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107149299"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107149299": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_texanephrine.txt"
+   },
+   "changed": "Walk-off from the text. No rappels line: a rappel option exists with no count or rope length, so it is left out."
+  }
+ },
+ "nv_the_original_route": {
+  "area": "nv_rainbow_wall_the",
+  "set": {
+   "descent_text": "Rappel from the top, mostly down the line of the route, though some rappels swing leftward onto the face. A single 60 m rope reaches, and a 70 m makes it easier."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732410"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732410": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_original_route.txt"
+   },
+   "changed": "Text ties a single 60 m rope to the descent. No rappels line: no rappel count."
+  }
+ },
+ "ca_mirai": {
+  "area": "ca_sheep_tower_south_east_face",
+  "set": {
+   "descent_text": "Rappel with one 70 m rope, mostly down the route. Go over the summit block and scramble about 50 ft down to the first rappel, above the start of pitch 9. Lower down, take the other anchor, left of pitch 6, and head for the top of the big corner to climber's right of pitch 4; the last rappel drops down the gully between pitches 1 and 2."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114023092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114023092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mirai.txt"
+   },
+   "changed": "Rappel line from the text with its 70 m rope. No rappels line: total count not stated. Reviewer reworded the descent note."
+  }
+ },
+ "ca_windchill": {
+  "area": "ca_r_the_widow_s_tears_area",
+  "set": {
+   "rappels": "None. From the top, make your way across to Stanford Point, then hike the trail down to Wawona Tunnel.",
+   "descent_text": "From the top, cross to Stanford Point and follow the class 1 trail down to Wawona Tunnel."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108894393"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108894393": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_windchill.txt"
+   },
+   "changed": "Walk-off from the text."
+  }
+ },
+ "co_dark_star": {
+  "area": "co_south_rim_routes",
+  "set": {
+   "descent_text": "A path to Dragon Point starts about 20 feet from the rim; follow it to the road and return to Cedar Point."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107338772"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107338772": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dark_star.txt"
+   },
+   "changed": "Walk-out from the text. No None line: the route itself has a mid-route rappel."
+  }
+ },
+ "ab_ha_ling_ne_buttress_aka_ne_face": {
+  "area": "ab_ha_ling",
+  "set": {
+   "rappels": "None. Walk down the scree on the back side of the peak.",
+   "descent_text": "From the top, head down the back side of the mountain on scree."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105928964"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105928964": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_ha_ling_ne_buttress_aka_ne_face.txt"
+   },
+   "changed": "Walk-off from the text; the hearsay rappel option is left out."
+  }
+ },
+ "ab_mcgillivray_slabs_creature_from_the_black_lagoon": {
+  "area": "ab_mcgillivray_slabs",
+  "set": {
+   "descent_text": "Rappel back down the route with a 70 m rope. Some anchors sit high above their ledges, so a double-length sling and locking carabiner clipped to the anchor lets you stand comfortably on the ledge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126523064"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126523064": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mcgillivray_slabs_creature_from_the_black_lagoon.txt"
+   },
+   "changed": "Rappel descent from the text. Rappels already stored."
+  }
+ },
+ "bc_the_sheriff_s_badge_ballad_of_rock_ridge": {
+  "area": "bc_the_sheriff_s_badge",
+  "set": {
+   "descent_text": "From the top, carry on up to the summit by one of several lines, then take the regular hiking trail down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203274440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203274440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_sheriff_s_badge_ballad_of_rock_ridge.txt"
+   },
+   "changed": "North Gully rappel list and walk-off from the text. Reviewer reworded the descent note."
+  }
+ },
+ "bc_victor_lake_wall_satisfaction": {
+  "area": "bc_victor_lake_wall",
+  "set": {
+   "rappels": "None. Walk off on the trail that heads up and to climber's left from the top and leads down to your car.",
+   "descent_text": "From the top, take the obvious trail up and to climber's left and follow it around and down to the car in about 50 to 60 minutes. It is steep, with a few handlines, so bring shoes rather than sandals."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200806744"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200806744": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_victor_lake_wall_satisfaction.txt"
+   },
+   "changed": "Walk-off from the text."
+  }
+ },
+ "ca_brutus_of_wyde_memorial_route": {
+  "area": "ca_flatiron_butte_shangri_la",
+  "set": {
+   "rappels": "None. Scramble down 3rd class terrain off the west side of the formation.",
+   "descent_text": "Descend west off the back on slightly loose 3rd class, aiming for the big boulder field and carrying on northwest. Once down, turn east to loop around the formation to Little Walker Canyon."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111063840"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111063840": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_brutus_of_wyde_memorial_route.txt"
+   },
+   "changed": "Graded scramble descent from the text."
+  }
+ },
+ "co_dark_matter_4": {
+  "area": "co_long_draw_area",
+  "set": {
+   "rappels": "None. From the top, work northeast, to the left, for roughly 75 yards until you hit the road.",
+   "descent_text": "From the top, head northeast (left) for roughly 75 yards to reach the road."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111836923"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111836923": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dark_matter_4.txt"
+   },
+   "changed": "Walk to the road from the text."
+  }
+ },
+ "co_the_cruise_2": {
+  "area": "co_north_chasm_view_wall",
+  "set": {
+   "rappels": "None. Follow the terrace leftward, scramble out a 3rd class weakness to the rim and hike the trail back.",
+   "descent_text": "From the finishing terrace, walk left and scramble up a 3rd class weakness to the rim overlook, then take the nature trail to the campground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105760119"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105760119": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_cruise_2.txt"
+   },
+   "changed": "Exit from the text."
+  }
+ },
+ "skip_reasons": {
+  "nv_lone_star": "only points to another route's descent",
+  "nv_resolution_arete": "descent not described",
+  "ut_the_skeleton_key": "rappels tight on one rope",
+  "ca_la_cara_perfecta_ten": "two ropes for some raps only; no single line",
+  "co_event_horizon_3": "no descent from the rim",
+  "co_the_free_nose": "retreat only",
+  "id_manning_crevice_bridge_area_graveyard_shift": "walk off with no direction; rest is bail",
+  "ab_east_end_of_rundle_eeor_freefall_generosity": "silent on descent",
+  "bc_nomash_slab_wapiti_mainline": "silent on descent",
+  "ca_center_of_the_universe": "rappel from part-way only",
+  "ca_mideast_crisis": "descent named, not described",
+  "co_air_voyage": "approach only",
+  "co_stoned_oven": "silent on descent",
+  "co_the_scenic_cruise": "approach only",
+  "ut_sw_face_aka_the_51st": "a full 35 m rappel, rope-end",
+  "ak_goldfinger": "silent on descent",
+  "bc_the_dihedrals_sunset_strip": "bail rappels only",
+  "ca_incredible_hulk_choose_joy": "80 m rope; descent already stored",
+  "ca_scarface_free": "retreat rappels only",
+  "ca_south_arete_direct": "silent on descent",
+  "ca_south_face_14": "scramble with no grade",
+  "co_burl_girl": "approach only",
+  "ut_tricks_of_the_trade": "11 rappels, no rope length given"
+ }
+}

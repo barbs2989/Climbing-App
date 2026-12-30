@@ -1,0 +1,287 @@
+{
+ "ut_pentapitch": {
+  "area": "ut_pentapitch_area",
+  "set": {
+   "descent_text": "Rappel stations lie on the right side of the route, next to Sasquatch, and one 50 m rope is enough for each rappel on them."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105739895"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105739895": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_pentapitch.txt"
+   },
+   "changed": "Rappel line with rope length; no clear count, so no rappels line."
+  }
+ },
+ "ut_phantom_fury": {
+  "area": "ut_armory_the",
+  "set": {
+   "descent_text": "Rappel the route on one 60 m rope, stopping at every belay station on the way down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107767412"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107767412": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_phantom_fury.txt"
+   },
+   "changed": "No count given, so no rappels line."
+  }
+ },
+ "ut_the_silverback": {
+  "area": "ut_temple_of_sinawava",
+  "set": {
+   "descent_text": "Rappel the whole route on one 70 m rope. On the steep upper pitches, stay clipped to the wall on the way down and pull the second person in to each station."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106737328"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106737328": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_silverback.txt"
+   },
+   "changed": "No count given, so no rappels line."
+  }
+ },
+ "ab_david_thompson_highway_good_luck_and_bad_dreams": {
+  "area": "ab_david_thompson_highway",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118587010"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118587010": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_david_thompson_highway_good_luck_and_bad_dreams.txt"
+   },
+   "changed": "Text says the last rappel is 65 m and takes double ropes."
+  }
+ },
+ "ab_east_planters_wall_macadamia": {
+  "area": "ab_east_planters_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107242827"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107242827": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_east_planters_wall_macadamia.txt"
+   },
+   "changed": "Descent is two 50 m rappels."
+  }
+ },
+ "ab_mount_murchison_murchison_falls": {
+  "area": "ab_mount_murchison",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108715729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108715729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_murchison_murchison_falls.txt"
+   },
+   "changed": "Rappels of up to 60 m listed."
+  }
+ },
+ "ab_north_ghost_the_sorcerer": {
+  "area": "ab_north_ghost",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107331485"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107331485": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_the_sorcerer.txt"
+   },
+   "changed": "Three rappels listed with 70 m ropes on a 213 m route."
+  }
+ },
+ "ab_raiders_canyon_raiders_of_the_lost_arch": {
+  "area": "ab_raiders_canyon",
+  "set": {
+   "descent_text": "From the top, walk off to the left and follow the good trail down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203194257"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203194257": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_raiders_canyon_raiders_of_the_lost_arch.txt"
+   },
+   "changed": "Walk-off; rappels already stored."
+  }
+ },
+ "ak_going_commando": {
+  "area": "ak_waterfall_tower",
+  "set": {
+   "descent_text": "Above the last belay you can scramble to the summit of the tower and walk off to the right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117760433"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117760433": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_going_commando.txt"
+   },
+   "changed": "Walk-off option; rappels already stored."
+  }
+ },
+ "ak_sunshine_ridge": {
+  "area": "ak_sunshine_ridge",
+  "set": {
+   "rappels": "None. Follow the trail to the left, which leads down to the car.",
+   "descent_text": "Take the trail leftward from the top and follow it down to the car."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107135728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107135728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_sunshine_ridge.txt"
+   },
+   "changed": "Trail walk-off."
+  }
+ },
+ "az_arribas_ameobas": {
+  "area": "az_south_face_of_out_of_towners_dome",
+  "set": {
+   "rappels": "None. Walk off from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106085763"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106085763": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_arribas_ameobas.txt"
+   },
+   "changed": "Walk-off stated; details point to another page."
+  }
+ },
+ "az_dr_rubo_s_wild_ride": {
+  "area": "az_summit_block_rock",
+  "set": {
+   "rappels": "Two rappels off the east side with a single 70 m rope, using anchors on a ledge 100 ft below the summit.",
+   "descent_text": "From the east side, rappel down to the saddle at the back of the formation and scramble around to the front. With one 70 m rope, do it in two rappels using anchors on a ledge 100 ft below the summit."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105789516"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789516": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_dr_rubo_s_wild_ride.txt"
+   },
+   "changed": "Single 70 m stations given."
+  }
+ },
+ "az_fort_stress": {
+  "area": "az_southeast_face_2",
+  "set": {
+   "descent_text": "The way down is a 5th class scramble along the North Ridge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105738359"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105738359": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_fort_stress.txt"
+   },
+   "changed": "5th class, so no None line; rappelling is discouraged in the text."
+  }
+ },
+ "az_made_in_the_shade_2": {
+  "area": "az_mormon_canyon",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107020434"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107020434": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_made_in_the_shade_2.txt"
+   },
+   "changed": "Text says to rappel the route with two ropes."
+  }
+ },
+ "az_man_on_the_moon": {
+  "area": "az_main_wall_11",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope: 90 ft from the top chain anchor to the Whiplash anchor, then 80 ft to the ground.",
+   "descent_text": "From the two-bolt chain anchor at the very top, rappel 90 ft past the Lunar Ledge to the anchor on Whiplash, then 80 ft to the ground. A 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107387628"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107387628": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_man_on_the_moon.txt"
+   },
+   "changed": "Lengths and rope stated."
+  }
+ },
+ "az_p1_the_tunnel_area_nathan_s_nutcracker": {
+  "area": "az_p1_the_tunnel_area",
+  "set": {
+   "descent_text": "Rappel the route with a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201534178"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201534178": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_p1_the_tunnel_area_nathan_s_nutcracker.txt"
+   },
+   "changed": "No count given, so no rappels line."
+  }
+ },
+ "skip_reasons": {
+  "ut_kingfisher_the_return_of_mudzilla": "two ropes for part; descent stored",
+  "ut_mobius": "no count; 120 ft pitch over 70 m reach",
+  "ut_rim_shot": "pointer to another route",
+  "ut_schoolroom": "rappels called a rope stretcher",
+  "ut_super_natural": "needs two ropes for part",
+  "ut_the_7th_way": "rope length only in gear list",
+  "ut_virgin_wool": "no rope length",
+  "ab_david_thompson_highway_forgotten_land": "only the last pitch described",
+  "ab_goatview_peak_whatever_floats_your_goat": "rope length only in gear note",
+  "ab_goblin_wall_goblin_arete": "35 m rappel at the limit of 70 m",
+  "ab_mount_murchison_virtual_reality": "no rope length",
+  "ab_prospect_area_prospect": "no descent described",
+  "ab_take_it_for_granite_cheese_grater": "no rope length; pointer",
+  "az_bear_mountain_tusken_raiders": "100 ft rappel on 60 m rope",
+  "az_fay_buttress_fay_buttress": "115 ft pitches at 70 m limit; rappels stored",
+  "az_ghosts_of_the_past": "full 70 m with knots warning",
+  "az_hall_of_legends_mid_leap_mangas": "35 m rappels at the rope ends",
+  "az_hall_of_legends_mid_leap_net_positive_impact": "silent",
+  "az_ma_adim": "silent",
+  "az_mcdowell_linkups_hanging_gardens_tom_s_thumb": "way down from final summit not given",
+  "az_mormon_canyon_spirit_compass": "150 ft pitch over 70 m reach",
+  "az_north_face_10": "two ropes for part; single-rope first rappel",
+  "az_reunion_2": "pointer to other rappels",
+  "az_oski": "rappels are the approach from the top; swing warning on ropes"
+ }
+}

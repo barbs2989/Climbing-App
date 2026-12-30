@@ -1,0 +1,44 @@
+{
+ "job": "dt-2026-12-26-fill-005-areas",
+ "table": "areas",
+ "at": "2026-12-26T21:59:04.547Z",
+ "rows": [
+  {
+   "id": "ak_keystone_canyon_2",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "elevation_ft": 307,
+    "parking_name": "Bridal Veil Falls turnout",
+    "parking_note": "Two big pullouts serve the canyon: one below Horsetail Falls, the other facing Bridalveil and Greensteps, with the river between you and the ice.",
+    "approach_min": 5
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "elevation_ft": 505,
+    "parking_name": "Top of Mineral Creek Road",
+    "parking_note": "Don't count on driving into the valley in winter: the road is closed then, and skiers and snowmachines use it."
+   }
+  }
+ ]
+}

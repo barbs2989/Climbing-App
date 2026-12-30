@@ -63,14 +63,15 @@ room for side-panel ads later. The phone app keeps its own look.
     when you are on route pages ... have the name of the route and its area centered ... make the menu icon bigger").
     This REVERSES the 2026-12-16 choice below to keep all five on route pages. `_slim` in `ClimbMatch.jsx`
     (`!wide&&tab!=="today"`): Saved, Notifications, Calendar and Messages are not drawn; the Back arrow sits in a 44px
-    slot at the left (drawn even with no Back) and the Menu, 44px with a 26px icon and no box, at the right, so the
+    slot at the left (drawn even with no Back) and the Menu, 44px with a 32px icon and no box, at the right, so the
     title between them is centred on the screen. On a route or area page the title is the name with its area under it
     (`_rtHead`, fitted as before); every other screen keeps its own name with the knot, reading from the left beside Back (`_pgHead`), and a screen with no name shows the small ClimbMatch mark, centred. The bar is 52px on all of
     them, so it no longer changes shape between screens. The Menu button counts new notifications plus unread
     messages there (`_menuBtn(n)`; its name becomes "Menu, 3 new"), and on a phone the Menu's first group,
     *Inbox & plans*, holds Notifications, Messages, Calendar and Objectives with the counts their icons carry on Home,
-    opened by the same handlers (`openAllNotifs`, `_openMsgs`, `_openCal`, `_openSaved`). Home's bar and the
-    website's header are unchanged. Probe, no database: `node scripts/oneoff/probe-slim-top-bar.mjs`.
+    opened by the same handlers (`openAllNotifs`, `_openMsgs`, `_openCal`, `_openSaved`). The website's header is
+    unchanged. **The Menu icon is the same on Home since 2026-12-26** (owner: "We can make the menu icon bigger on app
+    view"): 32px, no box, a 44px target, beside Home's four 36px squares; its negative margin keeps that row's height. Probe, no database: `node scripts/oneoff/probe-slim-top-bar.mjs`.
   - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
     specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
     right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
@@ -86,7 +87,9 @@ room for side-panel ads later. The phone app keeps its own look.
   - **Every other screen's name is in that bar too, with the orange knot** (owner 2026-12-25: "settings page has the text on
     the top left with the orange dot. Can we add that to every page possible? Put it right of the back button if there is
     a back button. Don't have it on route pages or area pages though since there is already text there"). `_pgHead` in
-    `ClimbMatch.jsx`: the name the open screen states, 16px bold with `knotHead(C.brand)`, right of Back (12px clear) or at
+    `ClimbMatch.jsx`: the name the open screen states, 22px bold with a 12px knot, `knotHead(C.brand,12)` (16px until
+    2026-12-26; owner: "make the top left text bigger ... next to the orange dot"; a long name on a small phone steps
+    down, never under 16px), right of Back (12px clear) or at
     the far left without one; it ends in "…" if a small phone runs out of room, and the icon squares close up to a 4px gap
     beside it. The name comes from the screen, not from a table in App: `findPageTitle` in `lib/pageBack.js` (the same
     observer that finds Back) reads the first `h1[data-cm-quiet-title]` in `#appscroll`, the visually hidden title a
@@ -102,8 +105,7 @@ room for side-panel ads later. The phone app keeps its own look.
     titles (delete account, password reset, onboarding's step label). `check:page-title-dot` holds this.
   - **The phone's top bar: an icon-only ☰ and ONE Back beside it** (owner 2026-11-18: "remove the text, menu from
     the menu box ... persist the back button on the top left so it's always visible even as you scroll ... If there's
-    already a back button on the screen, just have 1 ... app view only"). The Menu is a 44px ☰ square like the bar's
-    other buttons (its name is still "Menu"). When the screen in the main column (a climb, an area, a chat, a crew's
+    already a back button on the screen, just have 1 ... app view only"). The Menu is a 44px ☰ (its name is still "Menu"). When the screen in the main column (a climb, an area, a chat, a crew's
     safety page) has its own ← Back at its top, `usePageBack` in `lib/pageBack.js` finds it (`findPageBacks` in
     `lib/dialogA11y.js`: a BACK, never a ✕, within the top of `#appscroll`), marks it `data-cm-page-back` so a rule in
     App's `<style>` hides it, and the sticky bar draws a `POP_BACK` pill (44px tall, "← Back"; the arrow alone under
@@ -175,7 +177,7 @@ room for side-panel ads later. The phone app keeps its own look.
     collapsed from 2026-10-23, and a bare *ALERTS ›* header on every page read as empty) under its header
     (*Alerts · N new*; an amber dot when something waits on you, blue when only notifications are unread), with
     *See all alerts · N more ›*; the header still folds it. It is the **same list as
-    Home's Alerts button** (`_alerts` in `ClimbMatch.jsx`, built once for both): what waits on you first (requests,
+    Home's Alerts button** (`lib/alertsList.js`, called once in `App` as `_alerts` for both): what waits on you first (requests,
     invites, unread chats, a day or a climb to confirm, amber; *Confirm a day* asks only while one of the
     crew's proposed days is still ahead, `crewsNeedingMyDay`), then unread notifications not already one
     of those, and the SAME count. No row has a dot beside it (owner 2026-11-25); only the header keeps its dot. Every row is the SAME 55px card in the same `SwipeRow` (owner 2026-11-18):
@@ -491,6 +493,7 @@ taken focus from it by the time the hook looks.
 | `lib/pageBack.js` | `usePageBack` |
 | `lib/tapSlop.js` | `installTapSlop`, `slopTarget`, `TAP_MIN` |
 | `ClimbMatch.jsx` | `NAV`, `goTab`, `_inChat`, `_known`, `_openMe`, `_closePages`, `_pageView`, `_isAdPage`, `_avatarItems` |
+| `src/components/AppMenu.tsx` | `AppMenu` — the Menu. What opens it stays in App, so Back closes it |
 | `index.html` | `#cm-boot`, `.b-nav`, `#cm-splash` |
 | `lib/BootSplash.jsx` | `BootSplash` |
 | `lib/ScreenHero.jsx` | `ScreenHero`, `HERO_BG`, `HERO_SHEEN`, `HOME_GLOW` |

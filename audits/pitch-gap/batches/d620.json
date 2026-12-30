@@ -1,0 +1,317 @@
+{
+  "co_the_bastille_crack": {
+    "area": "co_bastille_n_face_the",
+    "set": {
+      "rappels": "None. From the top, take the deep grooves southeast to a dirt trail, go 30 ft west, then follow the marked Bastille trail north and down to the road."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105748490"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105748490": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_bastille_crack.txt"
+      },
+      "changed": "Walk-off written; descent_text already stored."
+    }
+  },
+  "co_the_bishop_losing_my_religion": {
+    "area": "co_the_bishop",
+    "set": {
+      "rappels": "One rappel from the summit to the ground with a single 70 m rope.",
+      "descent_text": "From the summit, a single rappel with a 70 m rope reaches the ground. Do not count on a 60 m rope being long enough."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/201006064"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/201006064": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_bishop_losing_my_religion.txt"
+      },
+      "changed": "One-rope rappel from text; 60 m is unconfirmed there."
+    }
+  },
+  "co_the_maiden_voyage_aka_the_red_dihedral": {
+    "area": "co_checkerboard_wall_the",
+    "set": {
+      "descent_text": "Once back on the walk-off ledge below the summit block, follow it climber's left until you can enter the left-hand one of a pair of wooded gullies, and take that to the rim."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105750415"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105750415": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_maiden_voyage_aka_the_red_dihedral.txt"
+      },
+      "changed": "Ledge walk to the rim; summit rappel already stored."
+    }
+  },
+  "co_the_pocketknife": {
+    "area": "co_saber_the",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105764118"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105764118": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_pocketknife.txt"
+      },
+      "changed": "Text gives 200 ft rappels."
+    }
+  },
+  "id_lion_tamer": {
+    "area": "id_north_face",
+    "set": {
+      "rappels": "2 slabby rappels heading due south with one 60 m rope; the first station is in a clump of trees above the South Face Slab route.",
+      "descent_text": "Rappel twice due south on one 60 m rope, starting from trees above the South Face Slab route and dropping straight down the face to a slung tree, reached by a short scramble up from a small ledge. From the base, an easy ramp leads up to the west shoulder, where another goes down the north face almost to the start of the climb."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107831687"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107831687": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_lion_tamer.txt"
+      },
+      "changed": "Two one-rope rappels and the ramps back."
+    }
+  },
+  "mt_apathy": {
+    "area": "mt_drip_buttress",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/109172499"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109172499": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_apathy.txt"
+      },
+      "changed": "Text calls for two 60 m ropes to get off the top."
+    }
+  },
+  "mt_original_route_aka_javaman": {
+    "area": "mt_beehive_peak",
+    "set": {
+      "descent_text": "Scramble on to the summit, follow the ridge west and downclimb from the top of a gully (high third to low fourth class), then traverse right to a rock rib, go straight down a loose gully and climb a little scree to the saddle beside Beehive Peak. From there take the 4th of July Couloir, which may need an axe and crampons when snowy, or follow the ridge to the right to a moderate scree slope on your left."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/113359551"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/113359551": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_original_route_aka_javaman.txt"
+      },
+      "changed": "Downclimb way; optional rappel with no rope length left out."
+    }
+  },
+  "mt_shoshone_south_face": {
+    "area": "mt_shoshone_spire",
+    "set": {
+      "descent_text": "Leave the summit on foot by its eastern side, taking slabs down into the gully on the north, and follow it beside the spire to a big cliff band. From the two-bolt chain anchor at a bonsai tree, rappel on a single 60 m rope, stopping at the intermediate chain anchor on the way."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106679643"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106679643": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_shoshone_south_face.txt"
+      },
+      "changed": "Single 60 m option only; no rappel count stated, so no rappels line."
+    }
+  },
+  "mt_the_ramp": {
+    "area": "mt_rosina_s_tower",
+    "set": {
+      "descent_text": "The usual way down is on foot, scrambling over ledges and through gullies on the climber's right of the formation. It is serious enough that each party should be sure it is ready for it."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106213727"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106213727": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_the_ramp.txt"
+      },
+      "changed": "Walk-off; rappels already stored."
+    }
+  },
+  "nc_black_mountain_range_alpine_crescent": {
+    "area": "nc_black_mountain_range_alpine",
+    "set": {
+      "rappels": "None. Walk down the Woody Ridge Trail, staying on it across the rock step near the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108530957"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108530957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_black_mountain_range_alpine_crescent.txt"
+      },
+      "changed": "Trail descent; descent_text already stored."
+    }
+  },
+  "nc_the_daddy": {
+    "area": "nc_amphitheater",
+    "set": {
+      "rappels": "None. Walk straight back to a steep climbers' trail that goes up and around to the left to the head of the descent gully, then go down the gully.",
+      "descent_text": "From the top, walk straight back to a small, steep climbers' trail and follow it up and around to the left to the top of the descent gully, then take the gully back down into the amphitheater."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105883690"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105883690": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_daddy.txt"
+      },
+      "changed": "Walking way; the rappel is only for moving to another climb."
+    }
+  },
+  "nc_the_odyssey": {
+    "area": "nc_sun_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106520422"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106520422": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_odyssey.txt"
+      },
+      "changed": "Text says to rappel with two ropes."
+    }
+  },
+  "nc_the_pulpit": {
+    "area": "nc_stone_mountain_south_face",
+    "set": {
+      "descent_text": "You can walk down from the top by way of the summit trail."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105894448"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105894448": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_pulpit.txt"
+      },
+      "changed": "Rappel option has no rope length, so left out."
+    }
+  },
+  "nl_man_in_the_mountain_cliff_fortress_of_solitude": {
+    "area": "nl_man_in_the_mountain_cliff",
+    "set": {
+      "descent_text": "Walking off is much preferred from the top: head into the forest to a well-used game trail, go left (west) to a rocky streambed, and follow it down through a canyon to the original trail by the Humber River."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/122947510"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122947510": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nl_man_in_the_mountain_cliff_fortress_of_solitude.txt"
+      },
+      "changed": "Walk-off; rappels already stored."
+    }
+  },
+  "nm_little_yellow_jacket": {
+    "area": "nm_muralla_grande",
+    "set": {
+      "rappels": "None. Walk off from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106070963"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106070963": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_little_yellow_jacket.txt"
+      },
+      "changed": "Walk-off stated; no direction, so no descent_text."
+    }
+  },
+  "nm_the_great_bowl_ingraham_dihedral": {
+    "area": "nm_east_slabs",
+    "set": {
+      "descent_text": "Scramble and downclimb to the north; it is possible to descend almost straight to the saddle."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106368440"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106368440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_the_great_bowl_ingraham_dihedral.txt"
+      },
+      "changed": "Downclimb has no grade, so no None line."
+    }
+  },
+  "nm_twist_o_flex": {
+    "area": "nm_thumb_the",
+    "set": {
+      "rappels": "None. Walk off from the southern summit."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108382240"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108382240": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_twist_o_flex.txt"
+      },
+      "changed": "Walk-off stated; no direction, so no descent_text."
+    }
+  },
+  "nv_adventure_punks": {
+    "area": "nv_challenger_wall",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106252692"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106252692": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_adventure_punks.txt"
+      },
+      "changed": "Text says one 70 m rope will not work."
+    }
+  },
+  "skip_reasons": {
+    "co_the_black_and_tan_towers": "way back from last tower not given",
+    "co_the_godfather": "South Ramp named, not described",
+    "co_west_gully": "two ropes; rappels stored",
+    "id_manning_crevice_bridge_area_welcome_to_manning_crevice": "no rope or descent described",
+    "id_open_book": "rope length only in gear list",
+    "mt_southwest_face": "70 m barely reaches",
+    "mt_the_mutt_and_jeff": "70 m barely reaches",
+    "mt_winter_dance_area_the_nutcracker": "37 m pitch over 70 m reach; other way is fixed lines",
+    "nh_damnation_buttress": "descent stored; snow, no None",
+    "nh_odyssey_of_an_artichoke": "silent",
+    "nh_pathfinder": "no description from the top",
+    "nh_the_road_north_to_orgasmo_slab": "needs two ropes for part; some single-rope stations",
+    "nh_union_jack": "bail from part-way",
+    "nm_boyer_s_chute": "rappels with no rope length",
+    "nm_king_me": "pointer or bare walk off",
+    "nm_midas_touch": "last anchors 36 m up, at the limit of 70 m rope",
+    "nm_queen_s_gambit": "pointer to another line, no rope",
+    "nm_shillelagh": "no way down described; rappels stored",
+    "nm_tooth_extraction": "pointer to another route; rappels stored",
+    "nv_american_flesh_dance_combination_of_the_flesh_plus_amer": "bare walk off; rappel is two ropes",
+    "nv_beulah_s_book": "pointer to another route",
+    "nv_brass_wall_super_s": "rappels end at rope ends"
+  }
+}

@@ -1,0 +1,158 @@
+{
+ "wy_ice_cream_for_crow": {
+  "area": "wy_aspen_grade_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "ring anchors",
+    "notes": "Begin in the shallow corner. The hardest moves of this lead, 5.8, come at the start, before the angle eases onto an enjoyable slab with good pockets leading to the first ring anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "anchor": "ring anchors",
+    "notes": "Leave the anchor slightly leftward, then head up to a 5.10b finish and the upper ring anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116520961"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116520961": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_ice_cream_for_crow.txt"
+   },
+   "changed": "Two-pitch table and descent lines; total clip count not split between pitches. Review: removed the rappel and descent lines (60 m rope doubled has no spare over the 30 m stored length; number of rappels and lower or rappel not stated); dropped \"about\" from the 5.8.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_eagle_wall_orion_final_2_pitches": {
+  "area": "wa_eagle_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "chain anchor",
+    "notes": "Follow the bolts up the left side of the face, along the arete next to a mid-width crack that runs at a slant, to chains close below the top."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short, easy bolted lead finishes from the chains to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119569334"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119569334": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_eagle_wall_orion_final_2_pitches.txt"
+   },
+   "changed": "Replaced the placeholder with two pitches; no rappel line because no rope length or drop is given.",
+   "pitch_count_found": 2,
+   "unsure": "The text calls the lower part of the parent route inaccessible while saying this upper wall is open on separate property."
+  }
+ },
+ "wa_justified_ancients_of_mu_mu": {
+  "area": "wa_c_king_pins",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "2 bolts with rappel chains",
+    "notes": "Step up about six feet to a ledge, then follow bolts up the first pillar on straightforward incut holds. Belay on the big ledge at half height; this lead can also be linked with the next."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "2 bolts with lowering carabiners",
+    "notes": "From the top of the first column, shift right to the neighbouring one and follow the remaining bolts. The climbing gets harder here, ending at the top anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107105422"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107105422": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_justified_ancients_of_mu_mu.txt"
+   },
+   "changed": "Replaced the placeholder with two pitches; the single-pitch option is noted.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_the_lion_s_mane_surfin_safari": {
+  "area": "wa_the_lion_s_mane",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The line starts up the smoothest, uppermost piece of slab facing northwest. Hold a left-hand line as you follow the bolts to the first belay anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head left and upward from the belay, keeping left along the sandstone ledge that continues for the rest of the climb. Emerge on the slab face below the lone tree and finish at the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203630191"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203630191": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_lion_s_mane_surfin_safari.txt"
+   },
+   "changed": "Replaced the placeholder with two pitches; no descent stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_string_of_obscenities": {
+  "area": "ut_coliseum_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "chain anchor",
+    "notes": "Set off on the right-hand side of the dark water stain and clip bolts up to chains on a comfortable ledge. The two leads link easily into one, which is likely the better choice."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb up and leftward, finishing at the alcove anchors below the cave."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121354084"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121354084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_string_of_obscenities.txt"
+   },
+   "changed": "Two-pitch table; no descent stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "wa_witch_doctor_wall_orange_blossom_special": "no per-pitch text; descent described as confusing",
+  "sd_tooty_fruity": "no per-pitch text; no clear descent",
+  "az_westworld_dome_elver_galarga": "no belays stated, so leads cannot be told apart; descent already filled",
+  "ca_biotech_is_godzilla": "no per-pitch text; no descent",
+  "co_glen_cove_snow_and_mixed_right_couloir_of_three_little_pigs_flying_w": "no per-pitch text; no descent",
+  "ca_king_of_croatia": "no per-pitch text; descent only borrows another route anchor and rope reach is not given",
+  "nh_dome_the_2_zig_zag": "no per-pitch text",
+  "wy_south_buttress_hodini": "no per-pitch text beyond gear for two leads",
+  "ca_the_boob_tube": "no per-pitch text; no belays stated",
+  "ab_proposal_peak_maligne_lake_road_the_arch": "no per-pitch text",
+  "ak_keystone_canyon_2_toolooselautrec": "no per-pitch text; rappel with no rope length",
+  "ab_rundlehorn_area_rundlehorn": "no per-pitch text",
+  "co_southeast_face_7": "no per-pitch text; no descent",
+  "vt_08e_elephant_s_head_area_2_scotch_and_water": "no per-pitch text",
+  "wy_social_distancing": "climbed as one long pitch; no clear descent",
+  "qc_rive_ouest_o_est_osama": "no per-pitch text",
+  "co_on_the_bus": "no per-pitch text",
+  "wy_liberal_dogma": "no per-pitch text; leads not described in order",
+  "id_suncup_slab_aka_outhouse_slab": "no per-pitch text",
+  "az_torreoncito": "no per-pitch text (leads not clearly divided); no rappel drop given and the rope length appears only in the gear list"
+ }
+}

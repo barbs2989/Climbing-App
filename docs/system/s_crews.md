@@ -54,7 +54,7 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - **Empty:** "You have no crews yet." with "Join a crew" and "Find partners". With past crews only, it says no trip is coming up.
 - **The place is gone:** "This crew's climb is no longer available" (or area) with "Remove this crew".
 - **Guest:** a crew is kept on this device only: "Crew saved on this device — sign in to keep it".
-- **Full:** "The crew is full — raise its size to invite more." Invited people and unclaimed email invites each hold a spot. The largest crew is 12. A new crew starts at 4, or 6 for hiking, scrambling and bouldering.
+- **Full:** "The crew is full — raise its size to invite more." Only people who said yes take a spot; invites may outnumber the spots, and the rest close when the crew fills. The largest crew is 12. A new crew starts at 4, or 6 for hiking, scrambling and bouldering.
 - **Reminders:** one a day per person: "Already reminded today — … has it in Notifications".
 - **Passed days** say "This day has passed" and cannot be picked.
 - **Day locked by the trip:** once the day comes, it stays until reports close 14 days later.
@@ -70,7 +70,7 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - Only you can say you are in: "Only the climber themselves can accept a crew invite".
 - If the organizer leaves, the crew is disbanded for everyone; the confirmation suggests "Make organizer" first.
 - A crew whose trip can still be reported on cannot be disbanded: "This crew can be reported on until …".
-- Someone who takes invites only from friends, from nobody, or who has blocked you, cannot be invited.
+- Someone who takes invites only from friends, from nobody, or who has blocked you, cannot be invited. Nor can someone you blocked, until you unblock them.
 - A private crew is never listed and has no working share link. A listed crew's share link stops working after the climb date.
 - Safety answers are private. The crew sees counts only, and in a crew of two not even counts. Counts need at least two other people's answers.
 - Rides ask for "a town or area, not your address", and only confirmed members see them.
@@ -121,4 +121,4 @@ A crew is a climbing party around one place: a climb, or an area for a crag sess
 - Safety and float plans: `src/components/CrewSafetyScreen.tsx`, `lib/SafetyTab.jsx`, `lib/FloatPlans.jsx`.
 - After the trip: `src/components/TripRecapSheet.tsx`, `src/components/TripReplySheet.tsx`, `src/components/PastDateTile.tsx`, `src/components/PastMonthHead.tsx`.
 - Other pages: `src/components/CrewRequestsView.tsx`, `src/components/CrewFriendsView.tsx`.
-- Rules: `ClimbMatchCore.jsx` (`datesAgreed()`, `agreedDate()`, `rankAgreedDays()`, `crewStage()`, `isArchivedCrew()`, `crewMax()`); handlers in `ClimbMatch.jsx` (`formCrew()`, `crewRemoveMember()`, `leaveCrew()`); database calls in `lib/db-crews.js`.
+- Rules: `ClimbMatchCore.jsx` (`datesAgreed()`, `agreedDate()`, `rankAgreedDays()`, `crewStage()`, `isArchivedCrew()`, `crewMax()`); starting one in `lib/useStartCrew.js` (`formCrew()`); who is in it in `lib/useCrewMembers.js` (`crewRemoveMember()`, `leaveCrew()`); database calls in `lib/db-crews.js`.

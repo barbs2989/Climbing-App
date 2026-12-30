@@ -1,0 +1,127 @@
+{
+ "ct_chin_the_lyle_s_rib": {
+  "area": "ct_chin_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on a dirty, lichen-covered ramp leading to a 4 inch crack with some vegetation. Curve leftward along the line of the natural crack system until it reaches an overhang, then set up the belay there, either hanging or after downclimbing to a ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb straight up to a ledge, keeping to the right of a tree, then finish up the stacked boulders at the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122869678"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122869678": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ct_chin_the_lyle_s_rib.txt"
+   },
+   "changed": "Two-pitch table from the start and belay description; no descent given. Review: trimmed pitch 2 wording to the text. Kept the table: the off-route remark is about the writer looking for a neighbouring rib; the line climbed is this route.",
+   "pitch_count_found": 2,
+   "unsure": "The writer mistook this line for a neighbouring rib, so check that the belay description belongs to this route."
+  }
+ },
+ "wy_northwest_buttress": {
+  "area": "wy_elephant_head",
+  "set": {
+   "descent_text": "Come down from the summit by way of the South Gully, which is chiefly steep walking over talus."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106077400"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106077400": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_northwest_buttress.txt"
+   },
+   "changed": "Wrote walk-off descent lines; no pitch table (no per-pitch text). Review: removed the None rappels line (alpine descent gully that may hold snow); descent note kept."
+  }
+ },
+ "vt_williamstown_brookfield_ice_the_commitment_slide": {
+  "area": "vt_williamstown_brookfield_ice",
+  "set": {
+   "rappels": "None. Walk off to the climber's right and down the steep hill.",
+   "descent_text": "Head off to the climber's right on foot and go down the steep hillside."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108010779"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108010779": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_williamstown_brookfield_ice_the_commitment_slide.txt"
+   },
+   "changed": "Wrote walk-off descent lines; no pitch table (no belays described)."
+  }
+ },
+ "wa_the_guillotine": {
+  "area": "wa_trudge_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Choose between two cracks of about equal difficulty, with the hardest moves immediately at the start. The left option is somewhat bold and holds a large loose block that moves; the right option protects well and includes an offwidth traverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "An easier lead continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108321547"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108321547": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_guillotine.txt"
+   },
+   "changed": "Two-pitch table; no rappels line because a rappel is offered without a rope length. Review: dropped the reassurance that the loose block stays put.",
+   "pitch_count_found": 2,
+   "unsure": "The end of pitch 1 is not named; the split rests on the text giving one further 5.7 pitch to the top."
+  }
+ },
+ "wa_east_gibralter_southwest_arete": {
+  "area": "wa_east_gibralter",
+  "set": {
+   "rappels": "None. From the top, head east on foot and take the second big gully system, which comes out beside Toltec Tower."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120765383"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120765383": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_east_gibralter_southwest_arete.txt"
+   },
+   "changed": "Wrote the rappels line for the walk-off; no pitch table (leads not described); stored descent text left as is.",
+   "other_findings": "Stored descent_text is a generic placeholder; the text gives a walk-off."
+  }
+ },
+ "skip_reasons": {
+  "wy_northwest_ridge_of_tower_1": "no per-pitch text; descent only points at another route",
+  "wa_west_peak_southwest_ridge_mongo_ridge": "no per-pitch text; descent lines already filled",
+  "nm_arrow_heads_and_pitons": "no per-pitch text; descent lines already filled",
+  "co_hoosier_pass_lincoln_fall_traffic_avoidance_aka_left_of_scottish_gully": "no per-pitch text; area of varying lines; no rope reach for the rappel",
+  "wy_putter": "writer has not climbed it",
+  "ca_shine_on_you_crazy_diamond": "no per-pitch text; no descent given",
+  "co_tunnel_route": "no per-pitch text; no descent given",
+  "wy_marginal_error": "no per-pitch text; no descent given",
+  "wa_a_love_supreme": "first lead is mostly another route and its belay is not clear",
+  "wa_illusion_wall_the_page": "no per-pitch text; descent lines already filled",
+  "wa_cryptic_crag_cryptic_crack": "only one of two pitches is this text's own; rappel described is the approach",
+  "az_training_day_3": "text reads as a single pitch with a lower-off; stored count is 2",
+  "wa_complete_south_buttress": "no per-pitch text beyond stored table; descent lines already filled",
+  "wa_chimney_rock_east_face_direct": "no per-pitch text; descent lines already filled",
+  "ak_mineral_creek_ice_climbs_2_unknown_route_number_1": "no belays described; no rope reach for the rappel",
+  "wa_daddy_wall_mimi_nashi_yama_the_dilbarian": "two separate climbs, no pitches",
+  "ca_the_gargoyle_route": "no per-pitch text; first rappel has no rope reach",
+  "ca_the_troll": "no belay described; rappel only points at another route",
+  "id_it_takes_two": "no per-pitch text; rappel is down another route with two ropes, need not stated outright",
+  "wa_b_central_area_them_s_a_highness": "leads described are an approach on another route"
+ }
+}

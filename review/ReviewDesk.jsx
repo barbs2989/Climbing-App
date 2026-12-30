@@ -27,6 +27,7 @@ import { supabase } from "../lib/supabase";
 import SafetySection from "./SafetySection";
 import ReportLeadsSection from "./ReportLeadsSection";
 import SystemMapSection from "./SystemMapSection";
+import DataTeamSection from "./DataTeamSection";
 import { HealthStrip, HistorySection, ClimbersSection, AppealsSection, LocksSection, WorklistSection, BasePinsSection, FieldHistory, WordDiff } from "./DeskSections";
 import {
   useCanReview, useFieldContributions, useOpenRouteFlags, useContributionFields, useRouteRowsByIds,
@@ -177,7 +178,7 @@ export default function ReviewDesk() {
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
 // SYSTEM MAP (2026-12-26, review.html#system): every part of the app and how they connect, what is broken and what the agent team is doing about it; admin only (SystemMapSection.jsx).
 const SECTIONS = [["home", "Needs you"], ["system", "System map"], ["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
-  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"]];
+  ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"], ["reportleads", "From trip reports"], ["datateam", "Data team"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : admin ? "home" : "edits"; };
 function Desk({ admin }) {
   const [sec, setSec] = useState(() => fromHash(admin));
@@ -216,7 +217,7 @@ function Desk({ admin }) {
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
     </div> : sec === "system" ? <SystemMapSection /> : sec === "safety" ? <SafetySection /> : sec === "proposals" ? <ProposalsSection /> : sec === "history" ? <HistorySection admin={admin} /> : sec === "climbers" ? <ClimbersSection admin={admin} />
-      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
+      : sec === "appeals" ? <AppealsSection /> : sec === "locks" ? <LocksSection /> : sec === "worklist" ? <WorklistSection /> : sec === "reportleads" ? <ReportLeadsSection /> : sec === "datateam" ? <DataTeamSection /> : sec === "basepins" ? <BasePinsSection notify={notify} /> : sec === "home" ? <DeskHome n={n} countsError={countsQ.error} go={pick} /> : <EditsTable key={start ? start.verdict : "all"} admin={admin} start={start} />}
   </div>;
 }
 
@@ -361,10 +362,11 @@ function EditsTable({ admin, start }) {
       const cf = fields[fl.field];
       const route = routes[fl.route_id];
       out.push({
-        key: "f:" + fl.id, kind: "flag", ids: [fl.id], route_id: fl.route_id, area_id: null, field: fl.field,
-        label: fl.field ? ((cf && cf.label) || fl.field) : "Whole route",
+        key: "f:" + fl.id, kind: "flag", ids: [fl.id], route_id: fl.route_id, area_id: null, field: fl.section ? null : fl.field, // a section has no one value to enter
+        label: fl.section || (fl.field ? ((cf && cf.label) || fl.field) : "Whole route"),
         name: (fl.routes && fl.routes.name) || fl.route_id, state: String(fl.route_id || "").split("_")[0].toUpperCase(),
-        cur: cf && route ? route[cf.column_name] : undefined, said: undefined, note: fl.note, removes: false, climbers: 1,
+        // A section flag shows every detail the section holds, by name (0704).
+        cur: fl.section && (fl.fields || []).length && route ? Object.fromEntries(fl.fields.map((k) => fields[k]).filter((x) => x && x.column_name).map((x) => [x.label, route[x.column_name] ?? null])) : cf && route ? route[cf.column_name] : undefined, said: undefined, note: fl.note, removes: false, climbers: 1,
         created_at: fl.created_at, ai: ai["flag:" + fl.id] || null,
       });
     });
@@ -567,7 +569,7 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   // A flag fixed with a value: file it as the owner's own edit (admins pass the lock, 0308), approve
   // that edit, then close the flag — so the page, the confidence lock and the reporter all update.
   const fixFlagWith = async (value) => {
-    if (!r.field) throw new Error("This flag is about the whole route — open the route and fix it there.");
+    if (!r.field) throw new Error("This flag is about more than one detail — open the route and fix it there.");
     // The reason is what lets a REVIEWER's value for a locked detail be saved at all (0641 refuses one without);
     // the owner passes the lock. A reviewer cannot approve it, so it then waits on the desk as a correction.
     const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value, reason: "Corrected from a climber’s flag on the Review desk." });

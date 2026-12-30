@@ -6,10 +6,11 @@ import { TYPE } from "../../lib/scale.js";
 import ActionIcon from "./ActionIcon.tsx";
 import Chevron from "./Chevron.tsx";
 
-/** What Home knows about the climber's next plan (App's homeNextClimb). */
+/** What Home knows about the climber's next plan (lib/nextClimb.js). */
 export type NextClimb =
   | { state: "loading" }
-  | { state: "unavailable" }
+  /** A read failed: your crews, or (`what`) with no crew to show, your objectives, their target days or their climbs. */
+  | { state: "unavailable"; what?: "objectives" }
   /** `asked`: crews you asked to join that the organizer has not answered (Mine lists them). */
   | { state: "none"; asked?: number }
   /** No crew, but an objective with a target day still ahead: the soonest one. Only the climber sees a target day. */
@@ -19,9 +20,9 @@ export type NextClimb =
     crewId: string | number;
     /** The climb or area the crew is for, or "Your crew" when its place could not be resolved. */
     name: string;
-    /** The agreed day, else the soonest proposed day still ahead (YYYY-MM-DD), else null. */
+    /** The agreed day or the one the organizer locked, else the soonest proposed day still ahead (YYYY-MM-DD), else null. */
     when: string | null;
-    /** True when `when` is the day everyone agreed (Locked in). */
+    /** True when `when` is the day everyone agreed or the organizer locked (Locked in). */
     set: boolean;
     /** How many other active crews there are. */
     more: number;
@@ -98,11 +99,11 @@ function Plan({ day, tone, name, icon, state, rest }: { day: string | null; tone
 /**
  * YOUR NEXT CLIMB (owner 2026-12-02, PR 4 of the Crews redesign: the crew, a plan, is the unit). With a crew: its place
  * and its day (Locked in, or the soonest day proposed), and the row opens it. With none: Start a crew, or find one. A
- * failed crews read says so; it is not "no plan".
+ * failed read of your crews, or with no crew of your objectives and their days, says so; it is not "no plan".
  */
 export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, onStart, onStartForDay, onFindFor }: NextClimbCardProps) {
   if (!next || next.state === "loading") return null;
-  if (next.state === "unavailable") return <Section state="unavailable"><div style={{ ...SUB, color: C.amber }}>Couldn’t load your crews. Check your connection and try again.</div></Section>;
+  if (next.state === "unavailable") return <Section state="unavailable"><div style={{ ...SUB, color: C.amber }}>{next.what === "objectives" ? "Couldn’t load your objectives and target days." : "Couldn’t load your crews."} Check your connection and try again.</div></Section>;
   if (next.state === "none") return <Section state="none">
     <div style={SUB}>{next.asked ? "You’ve asked to join " + (next.asked === 1 ? "a crew" : next.asked + " crews") + " and the organizer hasn’t answered yet. Meanwhile, start your own or find another." : "No climb planned yet. Start a crew and invite climbers into it, or join one."}</div>
     <div style={ROW}>

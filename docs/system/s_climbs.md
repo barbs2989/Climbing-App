@@ -13,11 +13,11 @@ This is the Climbs tab: the way from a country down to one wall, the page each a
 - Name, kind, "In season" or "Off season", number of climbs, height, rock and walk-in time.
 - Buttons: *Save area* (or *Save peak*), *Log*, *Area tree*, *Print guide* (crags and walls) and *Fire map*.
 - Any access or hazard warning on it or a place above it.
-- *Route finder*, *Objectives* and *Map*. Peaks have no *Map* button here.
+- *Route finder*, *Objectives* and *Map*. The *Objectives* button shows how many of your objectives are in this area and below it. Peaks have no *Map* button here.
 - "Climbs to the summit" on the listed peaks whose routes are filed under their faces.
 - The climbs, or the areas inside it.
 - Description, area facts (rock, faces, elevation, walk-in, parking, season), and a chart of climbs by grade and type.
-- Classic climbs, your saved climbs here, and *Suggested climbs*.
+- Classic climbs, your saved climbs here and *Suggested climbs*, right above the list of areas, or after the climbs on a wall.
 - Photos, *Getting there*, "Partners here", "Latest from this area", nearby peaks and top contributors.
 - Links to add a climb or area, suggest an edit, say it is in the wrong place, or raise a warning.
 

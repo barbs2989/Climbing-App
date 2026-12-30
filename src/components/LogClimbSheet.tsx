@@ -136,6 +136,8 @@ export default function LogClimbSheet({logsUnavailable,logsLoading,addGpxTrack,w
       const merged: LogClimbSheetEntry=Object.assign({},e,{_dbId:dbId,_rowId:old&&old._rowId});
       /* undefined: this save says nothing of the track, so the one it had stays. NULL IS "REMOVE TRACK" and must go through: testing for any empty value put the removed track straight back (audit 2026-12-25). */
       if(merged.gpxTrack===undefined&&old&&old.gpxTrack)merged.gpxTrack=old.gpxTrack;
+      /* The form says nothing of the typed partner names when it opened before they were read. The log goes on not knowing them, so App fills them in once they are; without the mark, the NEXT edit took "not known" for "none" and deleted them. */
+      if(merged.typedPartners===undefined)merged._pnPending=true;
       if(srcCond===tgtCond){(tgtCond?setCondReports:setLogs)(function(p){return k>=0&&k<p.length?p.map(function(y,i){return i===k?merged:y;}):p.concat([merged]);});}
       else{(srcCond?setCondReports:setLogs)(function(p){return p.filter(function(_,i){return i!==k;});});(tgtCond?setCondReports:setLogs)(function(p){return p.concat([merged]);});}
       /* THE SUN VOTE FOLLOWS THE EDIT (review 2026-11-23): on a public report it is re-filed, replacing the climber's

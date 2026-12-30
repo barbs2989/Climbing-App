@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { FONT_DISPLAY } from "./fonts.js";
+import { useWideScreen } from "./wideLayout.js";
 // THE HEADLINE BOX at the top of a screen. Every main tab used to hand-inline its own copy, each
 // titled for the TAB ("Logbook") while the sub-view under it changed -- so Logbook › Completed drew
 // a SECOND box ("✓ My Ascents") mid-screen, and Climbs › Florida stacked Florida's box under a
@@ -71,13 +72,15 @@ export const HERO_SHEEN = "inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 26px -14
 // On the desktop website the same <h1> is DRAWN (owner 2026-11-04): lib/wideLayout.js's wideCss
 // un-hides `data-cm-quiet-title`, so a website page opens on its name while the phone is unchanged.
 const SR_ONLY = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 };
-/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean, bleed?: boolean, bar?: string }} props */
+/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean, bleed?: boolean, under?: boolean, bar?: string }} props */
 // `bleed` (owner, 2026-12-02 restyle): the header runs to the screen's edges instead of floating as a
-// bordered card. For a host whose page has the usual 14px side padding; the caller passes it on a phone only.
+// bordered card. For a host whose page has the usual 16px padding; the caller passes it on a phone only. It is pulled
+// up over that padding too, so the contour lines start at the top bar's line (owner, 2026-12-26: "on area pages of
+// climbs it doesn't go to the top"); `under` says something is drawn above it, so it stays below that instead.
 // `bar` (owner, 2026-12-25): the SHORT name the phone's top bar prints beside Back, with the orange knot, when the
 // full title is too long for it ("Find" for "Find a crew or a partner"). Without it the bar prints the title itself.
 // lib/pageBack.js reads it.
-export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false, bleed = false, bar }) {
+export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false, bleed = false, under = false, bar }) {
   if (quiet) return (
     <div style={{ position: "relative", marginBottom: mb }}>
       <h1 data-cm-quiet-title="" data-cm-bar-title={bar || undefined} style={SR_ONLY}>{title}</h1>
@@ -91,13 +94,26 @@ export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = fa
     </div>
   );
   return (
-    <div style={bleed ? { background: HERO_BG, margin: "0 -16px " + mb + "px", padding: "16px 16px", borderBottom: "1px solid " + C.border } : { background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
+    <div style={bleed ? { background: HERO_BG, margin: (under ? "0" : "-16px") + " -16px " + mb + "px", padding: "16px 16px", borderBottom: "1px solid " + C.border } : { background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
         <h1 style={{ flex: 1, minWidth: 0, margin: 0, fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 700, letterSpacing: 0, lineHeight: 1.12, color: C.text, overflowWrap: "anywhere" }}>{title}</h1>
         {right || null}
       </div>
       {sub ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{sub}</div> : null}
       {children || null}
+    </div>
+  );
+}
+
+// THE PATH HEADER over an area's Route finder, Objectives and Map (DbAreaBrowser): a boxed card on the website, and on a
+// phone a band from the top bar's line to both edges, as the area page's own header is (owner, 2026-12-26). It owns the
+// LOOK only: what is inside, the Back above all, is drawn at every width (check:back-button).
+/** @param {{ C: Record<string, string>, under?: boolean, children?: import("react").ReactNode }} props */
+export function HeroPathBar({ C, under = false, children }) {
+  const wide = useWideScreen();
+  return (
+    <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, margin: wide ? "0 0 2px" : (under ? "0" : "-16px") + " -16px 2px" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, padding: "12px 16px", ...(wide ? { boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12 } : { borderBottom: "1px solid " + C.border }) }}>{children}</div>
     </div>
   );
 }

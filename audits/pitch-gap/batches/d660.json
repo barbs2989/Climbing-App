@@ -1,0 +1,273 @@
+{
+ "qc_11_a_ro_tango_a_ro_tango": {
+  "area": "qc_11_a_ro_tango",
+  "set": {
+   "descent_text": "From the top, one 30 m rappel reaches the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109007909"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109007909": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_11_a_ro_tango_a_ro_tango.txt"
+   },
+   "changed": "Stated 30 m rappel; no rope length, so no rappels line."
+  }
+ },
+ "qc_a_main_wall_le_feuillet": {
+  "area": "qc_a_main_wall",
+  "set": {
+   "rappels": "Two rappels from the fixed anchor on top; a 60 m rope is enough for each.",
+   "descent_text": "From the fixed anchor on top, rappel twice; a 60 m rope is enough for both."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112325682"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112325682": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_main_wall_le_feuillet.txt"
+   },
+   "changed": "Count and rope stated."
+  }
+ },
+ "qc_b_secteur_des_folles_donnez_moi_de_l_oxyg_ne": {
+  "area": "qc_b_secteur_des_folles",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109800635"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109800635": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_b_secteur_des_folles_donnez_moi_de_l_oxyg_ne.txt"
+   },
+   "changed": "Two 60 m ropes stated for the rappel to the ground."
+  }
+ },
+ "qc_c_les_arches_les_arches": {
+  "area": "qc_c_les_arches",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121225485"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121225485": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_les_arches_les_arches.txt"
+   },
+   "changed": "Two ropes stated as needed."
+  }
+ },
+ "qc_j_le_grand_di_dre_direct_direct": {
+  "area": "qc_j_le_grand_di_dre",
+  "set": {
+   "descent_text": "To walk off from the top anchor, climb the last overlap up and to the left, then hike down on trail 1."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106906243"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106906243": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_j_le_grand_di_dre_direct_direct.txt"
+   },
+   "changed": "Walk-off written; rappels need two ropes and a walk-off exists, so no rappels line."
+  }
+ },
+ "qc_l_longues_voies_point_de_fuite_orient_express": {
+  "area": "qc_l_longues_voies",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110997470"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110997470": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_l_longues_voies_point_de_fuite_orient_express.txt"
+   },
+   "changed": "Text says 70 m does not reach on the first rappel."
+  }
+ },
+ "sd_american_west": {
+  "area": "sd_primal_wall_area",
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope, using the bolted anchors.",
+   "descent_text": "From the top anchors, two rappels with a single 60 m rope get you down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120455701"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120455701": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_american_west.txt"
+   },
+   "changed": "Count and rope stated; optional walk-off left out."
+  }
+ },
+ "sd_aquarium_rock_squidward_ho": {
+  "area": "sd_aquarium_rock",
+  "set": {
+   "rappels": "One rappel to the ground with a 70 m rope, from an anchor at the east end of the formation.",
+   "descent_text": "Cross the pools to the east end of the formation and rappel once to the ground with a 70 m rope; getting to the anchor is a bit sketchy and may call for a belay. Then pass through the hole under the boulder, climber's left of the rappel, to reach your packs."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122917346"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122917346": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_aquarium_rock_squidward_ho.txt"
+   },
+   "changed": "70 m stated; the unsure 60 m claim left out."
+  }
+ },
+ "sd_east_chimney": {
+  "area": "sd_station_13",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105944462"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105944462": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_east_chimney.txt"
+   },
+   "changed": "Two ropes stated as required."
+  }
+ },
+ "sd_impeachable_offense": {
+  "area": "sd_dire_spire",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715694"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715694": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_impeachable_offense.txt"
+   },
+   "changed": "Two-rope rappel stated as necessary."
+  }
+ },
+ "sd_rogaine_with_minoxidil": {
+  "area": "sd_old_baldy",
+  "set": {
+   "rappels": "None. Walk off the back of the formation.",
+   "descent_text": "From the top, walk off the back."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106476086"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106476086": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_rogaine_with_minoxidil.txt"
+   },
+   "changed": "Walk-off stated."
+  }
+ },
+ "sd_step_of_valor": {
+  "area": "sd_grotto",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope from the bolted anchors.",
+   "descent_text": "From the bolted anchor on top, two rappels with a 60 m rope get you down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113597584"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113597584": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_step_of_valor.txt"
+   },
+   "changed": "Count and rope stated."
+  }
+ },
+ "sd_the_demising_wall_measure_once_drill_twice": {
+  "area": "sd_the_demising_wall",
+  "set": {
+   "descent_text": "From the two-bolt top anchor, two rappels with a 70 m rope reach the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201351216"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201351216": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_the_demising_wall_measure_once_drill_twice.txt"
+   },
+   "changed": "70 m stated; 60 m is unsure; walk-off has no direction."
+  }
+ },
+ "sd_the_horse_girl": {
+  "area": "sd_equine",
+  "set": {
+   "rappels": "None. Walk off from the summit."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116787267"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116787267": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_the_horse_girl.txt"
+   },
+   "changed": "Walk-off stated, no direction."
+  }
+ },
+ "sd_waves": {
+  "area": "sd_shipyard_rock",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105714728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105714728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_waves.txt"
+   },
+   "changed": "Double rope rappel from the summit."
+  }
+ },
+ "skip_reasons": {
+  "qc_2_centre_en_perdre_son_latin": "first pitch 40 m; no descent line safe",
+  "qc_b_secteur_st_phanatique_rogaine": "single rope hedged; way uses another line",
+  "qc_d_le_grand_mur_bmw": "lower-off barely reaches",
+  "qc_montmorency_falls_l_entonoir": "no rope length or rappel length",
+  "sd_breaking_wave": "only a two-rope rappel; rappels stored",
+  "sd_chrome_dome": "no way down",
+  "sd_conn_route_15": "70m rappel unclear: rope or drop",
+  "sd_conn_route_20": "single rope just reaches, no length",
+  "sd_corner_to_the_sky": "another route's rappels",
+  "sd_crack_of_earthly_delights": "walk-off point unclear",
+  "sd_green_grass_grotto_casually_grazing": "no rope length",
+  "sd_humpbacks_in_love": "no rope length",
+  "sd_jan_and_jane_route": "mixed one- and two-rope",
+  "sd_kogia": "mixed one- and two-rope",
+  "sd_needle_s_eye": "no rope length or count",
+  "sd_receding_fall_line": "no way down",
+  "sd_the_naked_rib": "needs 80 m or two ropes",
+  "sd_two_minute_plan": "full 70 m rappel, unclear",
+  "sd_uff_da_hedral": "rappel route, no rope length",
+  "sd_veranda": "no rope length",
+  "sd_vertigo": "no way down",
+  "qc_15_droite_prisonnier_d_azkaban": "rope direction only; way down incomplete",
+  "qc_mont_barri_re_champs_de_choux_fleurs": "single 70m rappel: rope or drop unclear",
+  "sd_silk_and_sangria": "double rope note; which finish unclear"
+ }
+}

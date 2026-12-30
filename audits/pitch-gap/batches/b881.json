@@ -1,0 +1,163 @@
+{
+ "co_west_face_dinosaur_rock": {
+  "area": "co_dinosaur_rock",
+  "set": {
+   "descent_text": "Reverse the climb, downclimbing the top slab as there is no anchor on the summit. Follow the west ridge back to the steep step, then make the exposed traverse down and around its south side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105756133"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756133": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_west_face_dinosaur_rock.txt"
+   },
+   "changed": "Added rappels and descent lines. No pitch table: no belays are given. Review: removed the None rappels line (5th class downclimb)."
+  }
+ },
+ "ut_fun_ramp": {
+  "area": "ut_northside_routes",
+  "set": {
+   "rappels": "None. Walk off downriver along the canyon rim to easy slabs and a break in the lower cliff band.",
+   "descent_text": "Walk downriver, staying near the rim of the canyon, and scramble down easy slabs. Bear away from the river for roughly a couple of hundred yards to a gap in the small cliff, drop through it, and follow the lower level back to the water and the car."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106341728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106341728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_fun_ramp.txt"
+   },
+   "changed": "Added rappels and descent lines. No pitch table: the climb is not divided into pitches."
+  }
+ },
+ "sd_mr_october_also": {
+  "area": "sd_palmer_gulch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Begin as for Mr. November, but where that line breaks left after about 100 feet, carry straight on up the crack. Run the rope out before belaying. About 180 feet in all."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "notes": "Climb roughly 30 feet more of dihedral, then work left around the corner and along a good crack. Head up and left, using small cams in a horizontal roof crack, then continue left to an offwidth roof, pull it and follow the crack above. About 170 feet in all."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Carry on up the face and moderate wide cracks. About 170 feet in all."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "notes": "A hard move comes first, protected by a tightly set #4 cam. Continue past the bouldery section and finish with a leftward traverse of about 30 feet. About 70 feet in all."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109583663"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109583663": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_mr_october_also.txt"
+   },
+   "changed": "Wrote four pitches from the running prose, each ending where a total length and grade are given. No descent lines: the stated drop is 120 ft, over the one-rope limit, and the text does not call for two ropes. Review: lengths are all approximate in the text, moved from fields to notes.",
+   "unsure": "Belays are not named; the leads are divided at each stated total length.",
+   "other_findings": "Text describes a 120 ft rappel off the ridge from a threaded arch, then an easterly walk and a gully with another rappel.",
+   "pitch_count_found": 4
+  }
+ },
+ "wa_ray_auld_memorial_route": {
+  "area": "wa_c_the_headwall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the top of Snag Buttress, take the crack that slants left, starting about 10 feet left of the black water streak of Freedom Fighter. Step right along a ledge to the belay anchors shared with that route."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the slab on the right side of Freedom Fighter, leaving the bolts of Cat's Away to your right, and follow a crack system to the top. Finish by moving left to another anchor shared with Freedom Fighter."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112193154"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112193154": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_ray_auld_memorial_route.txt"
+   },
+   "changed": "Wrote both pitches, replacing the placeholder, and a rappels line. The approach pitch up Snag Buttress is left out of the table. Review: removed the rappels line (no rope length).",
+   "unsure": "The one-rope rappel line rests on the text calling them three single raps, with no rope length given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_flake_out_aka_gill_route": {
+  "area": "co_rightovers",
+  "set": {
+   "descent_text": "From the top, an obvious walk-off goes down to the left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105836094"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105836094": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_flake_out_aka_gill_route.txt"
+   },
+   "changed": "Added descent line only. No pitch table: no belays are given. No rappels line because the text mentions a rappel to the ledge for top-rope setup."
+  }
+ },
+ "co_spice_drops": {
+  "area": "co_equinox_gardens",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Start on the lower of the small summits, about 40 feet high, and move right and up across to the main crack. It is the crux, roughly 30 feet of hard, pure jamming. Above a small ledge, follow more cracks between blocks leftward to a slung rock, where the belay is."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 12,
+    "notes": "Cross the right side of the pyramid-shaped block in a strenuous stretch that finishes at a tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109569221"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109569221": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_spice_drops.txt"
+   },
+   "changed": "Wrote two pitches, divided at the sling the text places at the top of pitch one. No descent lines.",
+   "unsure": "The split relies on the gear note putting the first belay at a sling before the pyramid, and the writer climbed it solo.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "wy_assembly_line": "no per-pitch text: one continuous crack with no division into the two stored pitches",
+  "wa_c_the_country_scientific_americans": "only one pitch described of three; no descent",
+  "co_porcelain_arete": "no per-pitch text; no descent",
+  "co_shangrila": "no per-pitch text; no descent",
+  "ak_pyramid_peak_west_ridge": "writer has not climbed the route; descent not described",
+  "wa_south_face_4_dod_s_dastardly_jam": "link-up of separate climbs; rappel is an optional alternative and the walk down is not clearly described",
+  "wy_cutthroat": "first pitch is only another route; lowering barely reaches on a 60 m rope",
+  "nm_ship_rock_southeast_buttress": "no per-pitch text; no descent",
+  "bc_eastpost_spire_direct_southeast_ridge": "no per-pitch text; descent already stored and only names another route",
+  "ut_the_crying_python": "writer leaves the pitch division to the climber; no descent",
+  "ut_boomer": "only one of three pitches described; rappel barely reaches with a 70 m rope",
+  "ny_minnie_belle": "no per-pitch text; no descent",
+  "ut_technical_knee_highs": "two alternative versions of one lead, not two pitches; no descent",
+  "co_the_calico_sling": "closed: private property",
+  "co_glenwood_canyon_ice_alcatraz": "no per-pitch text; lowering from a placed screw with no rope reach stated",
+  "nv_swine_tasting": "leads not clearly divided; descent includes a rappel with no rope reach stated",
+  "wa_the_goods_the_roof_lizard_butte_y_extension": "pitches numbered 4 and 5 of a longer climb; rappel the route with no number of rappels or stations for them",
+  "or_west_face": "no per-pitch text; rappels go down another route and no anchor is named for them",
+  "sd_pigeon_roof": "no per-pitch text; descent only points at the neighbouring wall, no method or station"
+ }
+}

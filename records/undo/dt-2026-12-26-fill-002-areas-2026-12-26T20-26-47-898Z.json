@@ -1,0 +1,57 @@
+{
+ "job": "dt-2026-12-26-fill-002-areas",
+ "table": "areas",
+ "at": "2026-12-26T20:26:47.898Z",
+ "rows": [
+  {
+   "id": "ca_dilithium_crystal_the",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "elevation_ft": 5528,
+    "parking_note": "Pull fully off the pavement and leave the gates clear.",
+    "approach": "Start in on the Central Gorge approach. From there you have two ways to reach the crag.\n\nOne crosses the river by the bathroom, then hikes along beneath Eldorado Roof. The other stays on the trail until you are opposite the crag, drops down a steep descent and crosses a wooden bridge."
+   }
+  },
+  {
+   "id": "ca_eldorado_roof",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "elevation_ft": 5454,
+    "parking_note": "No overnight parking or camping at the access points. During the day, get your car off the pavement and don't block a gate."
+   }
+  }
+ ]
+}

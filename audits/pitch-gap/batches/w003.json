@@ -1,0 +1,31 @@
+{
+ "ut_triple_overhangs": {
+  "area": "ut_summit_wall",
+  "set": {
+   "rappels": "2 rappels on a 60 m rope, at the foot of Question Mark Wall, put you back in the Cirque.",
+   "descent_text": "From the summit, scramble off to the south and follow the ramp that runs below Question Mark Wall. Two single-rope rappels there drop you into the Cirque."
+  },
+  "review": {
+   "confidence": "medium",
+   "identity": "The page names Triple Overhangs on the Summit Wall of Lone Peak Cirque, with its 1962 Beckey party, and its last pitch is the route's three-roof finish.",
+   "sources": [
+    "https://stephabegg.com/trip-reports/utah/lone-peak-2026/"
+   ],
+   "source_texts": {
+    "https://stephabegg.com/trip-reports/utah/lone-peak-2026/": "/Users/nathanbarber/dev/mp-data/_mp/_pitchweb/ut_triple_overhangs.txt"
+   },
+   "changed": "Descent lines only. No pitch table: the pages give the shared first pitch and the roof pitch, but the route's own second pitch is not described (the parties took Vertical Smile there).",
+   "pitch_count_found": 0,
+   "other_findings": "The same page also mentions a northern scramble down the upper Jacob's Ladder Trail as another way off. The roof pitch is given there as 5.10, 170 ft."
+  }
+ },
+ "skip_reasons": {
+  "ca_hall_of_mirrors": "no per-pitch page found",
+  "ut_the_undone_book": "Only pitch 1 of 5 is described (as the start of another route on the wall); too little for a table.",
+  "az_crows_nest": "no per-pitch page found",
+  "az_power_hungry": "no per-pitch page found",
+  "co_classic_dihedral": "no per-pitch page found",
+  "co_direct_hit": "no per-pitch page found",
+  "ky_party_time": "no per-pitch page found"
+ }
+}

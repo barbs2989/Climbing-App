@@ -1,0 +1,133 @@
+{
+ "nm_whiskey_peak_unknown_a_k_a_la_llorona_the_west_face": {
+  "area": "nm_whiskey_peak",
+  "set": {
+   "descent_text": "Walk off: go north up and over Whiskey Peak, or head south down a prominent ramp that eventually loops round to the foot of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124264589"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124264589": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_whiskey_peak_unknown_a_k_a_la_llorona_the_west_face.txt"
+   },
+   "changed": "Descent lines only; no per-pitch text. Review: dropped the dated anchor sentence (the text speaks only of rappel anchors).",
+   "pitch_count_found": 0,
+   "other_findings": ""
+  }
+ },
+ "ca_west_face_17_the_pirates_code": {
+  "area": "ca_west_face_17",
+  "set": {
+   "descent_text": "Finishing over the top of the dome from the end of the climb is easy, and you can then walk down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200789870"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200789870": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_west_face_17_the_pirates_code.txt"
+   },
+   "changed": "Descent text for the walk-off only; no per-pitch text. No rappels line because a rappel of uncertain reach is also mentioned.",
+   "pitch_count_found": 0,
+   "other_findings": ""
+  }
+ },
+ "ca_grizzly_crack": {
+  "area": "ca_lower_cliffs_lower_tier",
+  "set": {
+   "rappels": "Rappel from the Upper Puppy anchors to the middle tier, then from the Pappy Smear anchors to the lower tier. A 60 m rope is needed.",
+   "descent_text": "Head left from the top to the anchors on Upper Puppy and rappel down to the middle tier. A second rappel from the Pappy Smear anchors reaches the left side of the lower tier, and third class scrambling off its left end finishes the way down. Bring a 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106234378"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106234378": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grizzly_crack.txt"
+   },
+   "changed": "Descent lines only; the text does not say where the pitches divide.",
+   "pitch_count_found": 0,
+   "other_findings": ""
+  }
+ },
+ "wa_northwest_mox_peak_northeast_ridge": {
+  "area": "wa_northwest_mox_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "anchor": "rappel anchor at the top of each",
+    "notes": "From the top of the snow finger, go directly up the rock for two leads of fourth to easy fifth class to reach the saddle. Each lead ends at a rappel anchor. Ledges out left may be easier but seem to be often wet and slippery."
+   },
+   {
+    "pitch": "3",
+    "notes": "Past the saddle, follow the northeast ridge with some exposed third to fourth class, then descend a fourth class chute short of the summit and walk to the foot of this lead. It is about 5.6, on holds more solid than they appear, to a rappel anchor; third to fourth class scrambling continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203504305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203504305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_northwest_mox_peak_northeast_ridge.txt"
+   },
+   "changed": "Table with the lower two pitches grouped as described and the final pitch; no rappel line since no rope length is given. Review: removed the pitch 3 grade field (only an approximate grade, kept in notes); hedged the wet ledges.",
+   "pitch_count_found": 3,
+   "other_findings": "",
+   "unsure": "The two lower pitches sit above a snow finger and the last one comes after a long ridge scramble, so the three-pitch count rests on reading those as the roped leads."
+  }
+ },
+ "wa_west_face_6": {
+  "area": "wa_flagpole_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A wandering but easy lead, about 5.7, that gets you to the bolt ladder."
+   },
+   {
+    "pitch": "2",
+    "notes": "An exposed bolt ladder climbed with basic aid gear; one etrier or standing in slings can be enough with a long reach, though top stepping may be needed. The ladder bolts are old and suspect, and some hangers may not accept ordinary carabiners, so tie-offs help. The anchor at the top is new and solid."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110176773"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110176773": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_west_face_6.txt"
+   },
+   "changed": "Two-lead table from the approach pitch and the bolt ladder; no descent is described.",
+   "pitch_count_found": 2,
+   "other_findings": "",
+   "unsure": "The belay between the approach pitch and the bolt ladder is not described."
+  }
+ },
+ "skip_reasons": {
+  "wa_cro_magnon_caveman": "writer backed off and did not climb it",
+  "or_south_side_flying_buttress_dkh_v3": "no per-pitch text",
+  "wy_north_summit_west_face": "no per-pitch text; descent already stored",
+  "wa_narrow_arrow_direct": "only one pitch described against two stored",
+  "wy_b_central_sector_big_wall_y_gets_the_chop": "no per-pitch text",
+  "ut_the_tunnel_to_mordor": "no per-pitch text",
+  "or_return_of_the_redeye": "no per-pitch text",
+  "wa_plan_9_from_outer_space": "no per-pitch text; descent already stored",
+  "co_north_face_variation": "no per-pitch text",
+  "wa_angel": "no per-pitch text",
+  "wa_witch_doctor_wall_witch_doctor_s_elixir": "no per-pitch text; tree rappels with no clear single-rope reach",
+  "wy_north_gully": "no per-pitch text; descent already stored",
+  "wa_route_2": "only one roped pitch described against two stored; rappels up to 50 m with no rope length",
+  "co_the_rampart_rage": "no per-pitch text",
+  "qc_mont_saint_hilaire_stoss": "no per-pitch text",
+  "wa_mythic_wall_green_creek_arete": "no per-pitch text",
+  "ut_millstone_the_pass_the_suffering": "no per-pitch text; descent only points at another route's",
+  "wv_stabat_mater": "no per-pitch text",
+  "ca_saint_s_way_aka_y_couloir": "no per-pitch text; descent only names several options, too vague for a descent line"
+ }
+}
