@@ -23,6 +23,7 @@ npm run check:drift# does the live site actually serve the current tip of main?
 npm run check:ci-cancel # can a guard running on main be cancelled by the next merge? (in build)
 npm run check:quiet-box-wiring # every BROWSER probe refuses an oversubscribed box BEFORE launching one (in build)
 npm run check:guard-wiring # every guard RUNS, is named here, and this file agrees about its CREDENTIAL (in build)
+node scripts/system-tester.mjs open --guest # the agent team's Tester's browser, for anyone: the LIVE app on a phone's screen, one command at a time (look, shot, tap <n>, back, measure, close); saves climbers could see are held
 npm run check:system-map # is EVERYTHING in the app on a part of the System map (tables, functions, schedules, workflows, hosts, tabs), does every part have a complete How-it-works page (docs/system/), and do the agent team's rules hold on made-up inputs? (in build)
 npm run check:action-versions # no workflow pins an action below the version we moved to (in build)
 npm run check:portable-scripts # no script uses a spelling that breaks on WINDOWS: a URL's .pathname as a path, npx/npm spawned by name, import() of a bare path (in build)

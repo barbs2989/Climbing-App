@@ -58,6 +58,7 @@ The Logbook is your own record: climbs you want to do, climbs you have done, cha
 - **Empty:** "Log your completed climbs here" with "Log your first climb"; "Nothing here yet. Open a climb and tap Save…"; "No saved areas yet."; "Nothing on the calendar yet."
 - **No signal:** the log stays on the device and is marked "Not in your account yet. It's kept on this device and sends itself".
 - **The account refused it:** "Not saved to your account. Open it and check the date and numbers".
+- **Typed partner names not loaded:** the log form says "Names you typed on this climb before haven’t loaded. They’re safe." It takes no new typed name until they have; tagging people works, and saving leaves the stored names alone.
 - **A delete that fails:** the climb comes back: "Couldn't delete that — it's still in your logbook. Try again."
 - **Guest:** climbs can be logged "on this device — sign in to keep it".
 - **Import:** a climb that could not be looked up because of the connection is counted apart from one that is not in the catalog.
