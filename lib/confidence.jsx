@@ -11,7 +11,10 @@
 //                    have an edit waiting on (ctx.waiting, from the route's own _pendingEdits). The page's
 //                    value does not change; the mark opens the edit sheet at that field, where the edit can
 //                    be taken back or replaced (0611).
-//   ConfChip       — the level (High / Med. / Low, no box) and a flag-glyph button. High = "locked": since 0641 the edit pencil for
+//   HeadFlag       — the flag-glyph button of a heading. ONE PLACE on every heading (owner, 2026-12-30: "flag location
+//                    needs to be consistent"): the LAST thing on the heading's row, its glyph flush with the row's right
+//                    edge, after Edit. SL and CardHead put it there themselves; a card's SectionFlag goes last in `action`.
+//   ConfChip       — the level (High / Med. / Low, no box), beside the title. High = "locked": since 0641 the edit pencil for
 //                    that field opens the edit sheet at its row, which takes a correction with a reason;
 //                    only name, discipline and rock style go straight to the flag sheet (openFix).
 //
@@ -89,25 +92,32 @@ export function WaitingMark({ label, onOpen }) {
   return <button data-edit-waiting="" onClick={function (e) { e.stopPropagation(); onOpen(); }} aria-label={"Your edit to " + name + " is waiting for review. Open it"} style={{ flexShrink: 0, marginLeft: 8, background: C.amberBg, border: "1px solid " + C.amber + "66", color: C.text, borderRadius: 8, fontFamily: "inherit", fontSize: 11, fontWeight: 700, lineHeight: 1.4, padding: "1px 8px", minHeight: 24, boxSizing: "border-box", display: "inline-flex", alignItems: "center", cursor: "pointer", whiteSpace: "nowrap", pointerEvents: "auto", textTransform: "none", letterSpacing: 0 }}>{"Your edit is waiting"}</button>;
 }
 
-/** @param {{level?: string, label?: unknown, onFlag?: unknown, compact?: boolean}} props */
-export function ConfChip({ level, label, onFlag, compact }) {
-  if (!level && !onFlag) return null;
-  const [col] = levelColors(level || "low");
+/** @param {{level?: string, label?: unknown, compact?: boolean}} props */
+export function ConfChip({ level, label, compact }) {
+  if (!level) return null;
+  const [col] = levelColors(level);
   const name = (label || "this detail").toString().replace(/\s+/g, " ").trim();
   // Quiet by design (owner, 2026-12-17): the level is a short word in the level's colour with no box
-  // ("High" / "Med." / "Low", never "locked" — the aria-label and the tooltip still say it), and Flag is
-  // just the flag glyph, a 24px target, so the pair is as small as the RACK heading beside it.
-  return <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, marginLeft: compact ? 4 : 8 }}>
-    {level ? <span title={LEVEL_HELP[level]} aria-label={name + ": " + LEVEL_LABEL[level] + " confidence" + (level === "high" ? ", locked" : "")} style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.3, textTransform: "uppercase", color: col, lineHeight: 1.6, whiteSpace: "nowrap", opacity: level === "low" ? 0.85 : 1 }}>{LEVEL_SHORT[level]}</span> : null}
-    {onFlag ? <button onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ background: "transparent", border: "none", color: C.textMuted, padding: 0, minHeight: 34, minWidth: 34, margin: -5, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" /* 34px, drawn where the 24px one was (the margin hands the extra back): it sits inside a section header that is itself a control, so a thumb that missed the 24px flag folded the section instead (mobile audit, 2026-12-23). WCAG 2.5.8 asks 24. */ }}><ActionIcon name="flag" size={12} color={C.textMuted}/></button> : null}
-  </span>;
+  // ("High" / "Med." / "Low", never "locked" — the aria-label and the tooltip still say it).
+  return <span title={LEVEL_HELP[level]} aria-label={name + ": " + LEVEL_LABEL[level] + " confidence" + (level === "high" ? ", locked" : "")} style={{ flexShrink: 0, marginLeft: compact ? 4 : 8, fontSize: 10, fontWeight: 700, letterSpacing: 0.3, textTransform: "uppercase", color: col, lineHeight: 1.6, whiteSpace: "nowrap", opacity: level === "low" ? 0.85 : 1 }}>{LEVEL_SHORT[level]}</span>;
+}
+
+/** A heading's flag button. The LAST child of the heading's row, always (see the top of this file).
+ *  34px, drawn as a 12px glyph flush with the right edge: the negative margins hand the extra back, to the right into the
+ *  card's padding and never to the left over Edit. It sits in section headers that are themselves controls, so a thumb
+ *  that missed a 24px flag folded the section instead (mobile audit, 2026-12-23). WCAG 2.5.8 asks 24.
+ * @param {{label?: unknown, onFlag: () => void}} props */
+export function HeadFlag({ label, onFlag }) {
+  const name = (label || "this detail").toString().replace(/\s+/g, " ").trim();
+  return <button data-head-flag="" onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ flexShrink: 0, background: "transparent", border: "none", color: C.textMuted, padding: 0, minHeight: 34, minWidth: 34, margin: "-5px -11px -5px 0", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" }}><ActionIcon name="flag" size={12} color={C.textMuted}/></button>;
 }
 
 /** The flag on a card of many facts (TECHNICAL STATS, THE CLIMB, GEAR & SAFETY...): no level, because the facts have
- *  their own, and one flag for all of them. `items` are the facts the card shows, as printed.
- * @param {{title: string, items: string[]}} props */
-export function SectionFlag({ title, items }) {
+ *  their own, and one flag for all of them. `items` are the facts the card shows, as printed. A card whose heading does
+ *  not say its detail's name (SEASON, WHAT IT TAKES) gives that detail's key in `k` instead.
+ * @param {{title: string, items?: string[], k?: string}} props */
+export function SectionFlag({ title, items, k }) {
   const cx = useContext(ConfidenceCtx);
   const go = cx && cx.levels && cx.onFlag;
-  return go ? <ConfChip label={title} compact onFlag={function () { go(null, title, { fields: factFields(items), items }); }} /> : null;
+  return go ? <HeadFlag label={title} onFlag={function () { if (k) go(k, title, sectionCovers(k)); else go(null, title, { fields: factFields(items || []), items: items || [] }); }} /> : null;
 }

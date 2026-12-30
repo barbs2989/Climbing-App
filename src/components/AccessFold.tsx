@@ -30,7 +30,7 @@ export interface AccessFoldProps {
  * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
 export default function AccessFold({summary,onEdit,children}: AccessFoldProps){const [open,setOpen]=useState(false);
-  return <div style={{background:C.card,borderRadius:12,padding:"12px 12px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px"}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px"}}>
     {/* TWO LINES, not one row (owner, 2026-11-18: the heading wrapped to three lines, "ACCESS / & /
         REGULATIONS", squeezed to 26px by its confidence chip, the Show details pill and the pencil all
         sharing one line at 390px). Line one is the heading with its chip and the pencil; line two is what
@@ -45,8 +45,7 @@ export default function AccessFold({summary,onEdit,children}: AccessFoldProps){c
     <div style={{position:"relative",minHeight:44}}>
       <button onClick={function(){setOpen(!open);}} aria-expanded={open} aria-label={(open?"Hide":"Show")+" access & regulations"+(!open&&summary?": "+summary:"")} style={{minHeight:44,position:"absolute",left:0,top:0,width:"100%",height:"100%",padding:0,background:"transparent",border:"none",cursor:"pointer"}}/>
       <div style={{display:"flex",alignItems:"center",gap:8}}>
-        <span style={{flex:1,minWidth:0,position:"relative",pointerEvents:"none"}}><CardHead style={{marginBottom:0}}>ACCESS & REGULATIONS</CardHead></span>
-        <span style={{position:"relative",flexShrink:0}}><EditIconButton onClick={onEdit} title="Edit access & permit information"/></span>
+        <span style={{flex:1,minWidth:0,position:"relative",pointerEvents:"none"}}><CardHead style={{marginBottom:0}} action={<EditIconButton onClick={onEdit} title="Edit access & permit information"/>}>ACCESS & REGULATIONS</CardHead></span>
       </div>
       <div style={{display:"flex",alignItems:"center",gap:8,marginTop:4}}>
         <span aria-hidden="true" style={{flex:1,minWidth:0,position:"relative",pointerEvents:"none",fontSize:12,color:C.textMuted,lineHeight:1.4,overflowWrap:"anywhere"}}>{open?null:summary}</span>
