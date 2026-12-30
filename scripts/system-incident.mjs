@@ -8,7 +8,7 @@
 //   fix <id> <pull request url> "<what the fix changes>"     a fix is written and pushed; the Reviewer is next
 //   done <id> "<what was done>"          put right WITHOUT a code change (a job loaded again, an approved repair run)
 //   watch <id> "<why>"                   nothing of ours to change: it ends when the other side recovers
-//   owner <id> "<what the owner must decide, and what you recommend>"     it waits for the owner
+//   owner <id> "<what the owner must decide, and what you recommend>"     it is SET ASIDE: only for what the team never does alone (rules.md)
 //   senior <id> "<why>"                  it is beyond this specialist, or it crosses areas: the owner is asked to hand it to the Senior engineer
 //   review <id> agree|block <token> "<why>"     the Reviewer's verdict; the token is in the Reviewer's brief only (up to 1,200 characters: the author corrects from these words)
 //   found <part id> "<title>" "<what is wrong, where, the case that shows it, what the fix would be>"     the reader's finding; a second reader checks it before the owner sees it
@@ -132,11 +132,11 @@ if (cmd === "show") {
     if (!/^[0-9a-f]{24}$/.test(token || "")) die("while a fix is being reviewed, only its Reviewer can hand it to the owner: owner <id> <token> \"<why>\"");
     inc.evidence = { ...(inc.evidence || {}), review_token: token };
   }
-  await write({ state: "waiting_owner", approved_at: null, review_verdict: null, evidence: inc.evidence || {}, owner_reason: need(rest[0], "what the owner must decide").slice(0, 600) });
+  await write({ state: "waiting_owner", approved_at: null, review_verdict: null, evidence: { ...(inc.evidence || {}), kept: true }, owner_reason: ("Set aside; nothing is asked of you. " + need(rest[0], "why the team must not do this alone")).slice(0, 600) });
 } else if (cmd === "senior") {
   only("assigned", "cause_found");
   if ((inc.evidence || {}).senior) die("the Senior engineer has this problem already; use `owner` for what the owner must decide");
-  await write({ state: "waiting_owner", approved_at: null, evidence: { ...(inc.evidence || {}), senior: new Date().toISOString(), handed: true }, owner_reason: need(rest[0], "why it needs the Senior engineer") + " Approving hands it to the Senior engineer. Nothing goes live unless the Reviewer agrees." });
+  await write({ state: "waiting_owner", approved_at: null, evidence: { ...(inc.evidence || {}), senior: new Date().toISOString(), handed: true }, owner_reason: need(rest[0], "why it needs the Senior engineer") + " It goes to the Senior engineer. Nothing goes live unless the Reviewer agrees." });
 } else if (cmd === "review") {
   only("in_review");
   const [verdict, token, why] = rest;

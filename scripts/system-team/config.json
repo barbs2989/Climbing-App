@@ -1,6 +1,8 @@
 {
   "maxFixesPerDay": 4,
+  "pairAreas": ["screens"],
   "reviewer": true,
+  "autoApprove": true,
   "minPeople": 2,
   "onePersonRepeats": 3,
   "errorWindowMin": 60,

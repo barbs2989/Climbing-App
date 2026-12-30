@@ -70,10 +70,15 @@ reads the round in, checks the evidence, writes the next run file, runs the publ
 more after a clean preview) applies and records. It stops at each round of agents and at the preview, and a
 failed step stops it. The table's commands still work one at a time.
 
+**Two confirmed facts for one part of an object** (`access.closures`, `road.driveNote`, `emergency.notes`): remarks
+add up, so both are kept, joined with a semicolon. Any other part (a phone, a land manager) with two values is left
+out and listed for the owner. Until 2026-12-30 the last one silently replaced the first; 58 climbs were repaired.
+
 **Holding one fact back.** `npm run data-team -- hold <batch> <target | @area> <field or object.part> --why "<reason>"`
 keeps a fact the manager doubts out of the write and lists it for the owner; the rest of the batch goes. Use it
 when a preview shows a safety value that the cited pages do not clearly tie to this place (a sheriff's number
-from the next county). Run the preview again afterwards.
+from the next county). Run the preview again afterwards. Running any earlier step again
+also throws the old preview away, so a re-checked batch is always read again before it goes live.
 
 **A thin batch takes more climbs.** When the climbs picked have little left to find (under about eight open
 fields a climb, as on a return visit to a crag), a crag gives up to twice as many climbs and the batch up to
@@ -167,6 +172,7 @@ were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 
 A re-check also passes over a stored **0 pitches**: it is the catalog's default on about 185,000 climbs and means
 nobody recorded a count, so a publisher saying 1 is not a disagreement for the owner.
+Figures are compared in the field's own unit (115 ft is 35 m), compass words as letters, and PG13 as PG-13.
 
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
@@ -241,6 +247,8 @@ Committed under `data/research/data-team/`, so every session on every machine st
 `next` reads the newest coverage audit (`audits/coverage/`, refreshed by `npm run audit:coverage`): 1,297 regions
 and crags ranked by how much is missing on the climbs people use most. A state's claim on the next batch is what
 it still lacks divided by the turns it has had, so large states get more batches and no province is left out.
+Inside a state the areas take turns too: an area's rank is what it lacks divided by the visits it has had, and an
+area whose fill published fewer than 10 fields rests for 90 days.
 Every fourth batch goes to the mountain disciplines. Within an area the most-used climbs go first, and the area
 itself is a target beside them.
 

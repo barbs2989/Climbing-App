@@ -54,13 +54,17 @@ A walk on a part that changed in the last 3 days goes first; every third goes to
 The second reader: once the first (or the Tester) has ended, a fable session at medium effort traces each of its findings through the code.
 
 1. It answers yes or no for each one, with a token only it was given (`confirm` in `scripts/system-incident.mjs`).
-2. Yes: the finding waits for the owner, with what the second reader saw.
+2. Yes: the manager accepts it, and it goes to its specialist.
 3. No: it is closed with the reason, which stays on the chart for a day.
-4. No answer from two sessions: it goes to the owner, and the card says nobody has confirmed it.
+4. No answer from two sessions: it is accepted too, and the steps say nobody confirmed it.
 
-A finding the owner does not approve in 30 days is closed. One that was settled is not filed again for 30 days.
+A finding set aside is closed after 30 days. One that was settled is not filed again for 30 days.
 
-What Approve does: a finding, or a problem nobody has started on, goes to its specialist. A reviewed fix is merged. A fix the team is stuck on goes to the Senior engineer.
+**The owner approves nothing** (2026-12-30; `autoApprove` in `scripts/system-team/config.json`, off with `false`). Wherever the team used to wait, the manager accepts by itself, three times per problem at most, and the steps say so. It accepts work, never an unread fix: a fix goes live only when the Reviewer agreed with that very commit and every check is green, a change to the live database included.
+
+What the team never does alone is **set aside**, with nothing asked of anyone (`keptBack`): removing anything from the live database, spending money, sign-in and legal text, `.github/`, the team's own rules, a very large change. The card keeps its button for an owner who wants it anyway.
+
+What accepting does: a finding, or a problem nobody has started on, goes to its specialist. A reviewed fix is merged. A fix the team is stuck on goes to the Senior engineer.
 
 The owner can have a live fix taken back: a Release agent opens and merges a revert. Database changes are not reverted this way.
 
@@ -71,23 +75,23 @@ When a problem is opened:
 - A test must be failing for at least 4 minutes (25 for outside services, 34 for background functions).
 - A part broken only because something it needs is broken gets none.
 - Each red workflow is its own problem.
-- Everything the Database agent writes waits for the owner. The card says what approving does: a pull request with a migration changes the live database when it merges; one with no file under `supabase/` changes files only, and the card says that.
-- A device report needs two different climbers on the live build. One climber three times opens it waiting for the owner. A frozen screen from one phone is ignored.
+- What the Database agent writes goes live once reviewed and green. A migration that deletes or drops something is set aside. A repair of rows is a migration too, 50 rows at most, each guarded by its old value.
+- A device report needs two different climbers on the live build. One climber three times opens it as well. A frozen screen from one phone is ignored.
 
 Limits:
 
 | What | Limit |
 |---|---|
-| Problems the team takes up by itself | 4 a day (corrections do not count again; what the owner approved does not count at all) |
-| Problems per specialist | one at a time, approved ones too |
+| Problems the team takes up by itself | 4 a day (corrections do not count again; what the manager accepted counts, what the owner pressed the button for does not) |
+| Problems per specialist | one at a time, approved ones too; in the Screens agent's area two, one correction and one new fix (`pairAreas`) |
 | Readings | 1 a day, 3 findings at most |
 | Walks of the live app | 2 a day, 4 findings a walk |
 | The Tester's browser | one at a time; closes after 12 minutes without a command, 40 in all |
 | Free memory needed to start an agent | 25% |
 | Processor load per core (not for the Reviewer or the second reader) | under 30 |
-| A specialist working | 3 hours, then the owner |
-| Checks on a fix | 3 hours, then the owner |
-| Attempts | 2, then the owner, who can hand it to the Senior engineer |
+| A specialist working | 3 hours, then the Senior engineer |
+| Checks on a fix | 3 hours, then looked at again |
+| Attempts | 2, then the Senior engineer; set aside after 3 more acceptances |
 | Reviewers with no verdict | 2, then the owner |
 
 - No agent starts while the team is paused. Testing continues.
