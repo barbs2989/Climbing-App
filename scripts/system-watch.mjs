@@ -221,7 +221,7 @@ export function nextReading(ids, readAt, changed, before, at) {
 export function walkTimes(walks, done, starts, at) {
   const out = {};
   for (const w of walks) {
-    const d = Math.max(0, ...done.filter((x) => x.walk === w.id).map((x) => Date.parse(x.at) || 0)), since = starts.filter((x) => x.walk === w.id && Date.parse(x.at) > d).map((x) => Date.parse(x.at)), last = Math.max(0, ...since);
+    const d = Math.max(0, ...done.filter((x) => x.walk === w.id && !x.partly).map((x) => Date.parse(x.at) || 0)), since = starts.filter((x) => x.walk === w.id && Date.parse(x.at) > d).map((x) => Date.parse(x.at)), last = Math.max(0, ...since);
     const t = since.length >= 2 || at - last < 20 * 3600000 ? Math.max(d, last) : d;
     if (t) out[w.id] = new Date(t).toISOString();
   }
@@ -301,6 +301,7 @@ if (args.includes("--selftest")) {
       const WK = [{ id: "w1", part: "s_home" }, { id: "w2", part: "s_home" }, { id: "w3", part: "s_ranks" }], T = (h) => new Date(now0 - h * 3600000).toISOString();
       const tm = walkTimes(WK, [{ walk: "w1", at: T(200) }], [{ walk: "w1", at: T(201) }, { walk: "w2", at: T(30) }, { walk: "w3", at: T(2) }], now0);
       must(tm.w1 === T(200) && !tm.w2 && tm.w3 === T(2), "a walk the Tester started and never finished comes round again, but not within 20 hours");
+      must(!walkTimes(WK, [{ walk: "w2", at: T(29), partly: true }], [{ walk: "w2", at: T(30) }], now0).w2, "a walk done in part is not done");
       must(walkTimes(WK, [], [{ walk: "w2", at: T(60) }, { walk: "w2", at: T(30) }], now0).w2 === T(30), "a walk that failed twice waits its turn and does not hold up the others");
       must(nextWalk(WK, tm, { s_home: { n: 3, at: T(1) } }, [], now0).id === "w2" && nextWalk(WK, tm, {}, [], now0).id === "w2" && nextWalk(WK, { w1: T(200), w2: T(100), w3: T(300) }, { s_home: { n: 3, at: T(1) } }, ["changed", "changed"], now0).id === "w3", "a part that changed is walked first, and every third walk is the one not done the longest");
       const screens = MAP.parts.filter((p) => /^s_/.test(p.id) && !["s_desk", "s_site"].includes(p.id)).map((p) => p.id);
@@ -1084,7 +1085,7 @@ if (!HANDOFF && state.summaryDay !== today() && new Date().getHours() >= CFG.sum
   const fixed = incidents.filter((i) => i.state === "fixed" && i.resolved_at && now() - Date.parse(i.resolved_at) < 864e5), waiting = open().filter((i) => i.state === "waiting_owner");
   body.summary = [`${h.working} of ${h.total} parts are working; ${allChecks.length} tests ran and ${failing.length} ${failing.length === 1 ? "is" : "are"} failing.`,
     `In the last day: ${day.length} problem${day.length === 1 ? "" : "s"} opened, ${fixed.length} fixed by the team${fixed.length ? " (" + fixed.map((i) => i.title).slice(0, 3).join("; ") + ")" : ""}.`,
-    (() => { const d = walked.filter((x) => now() - Date.parse(x.at) < 864e5), ever = new Set(walked.map((x) => x.walk)); return (d.length ? "The Tester used the live app: " + d.map((x) => (WALKS.find((w) => w.id === x.walk) || { title: x.walk }).title).slice(0, 4).join("; ") + "." : "The Tester finished no walk of the live app.") + ` ${WALKS.filter((w) => ever.has(w.id)).length} of its ${WALKS.length} walks have been done at least once.`; })(),
+    (() => { const d = walked.filter((x) => now() - Date.parse(x.at) < 864e5), ever = new Set(walked.filter((x) => !x.partly).map((x) => x.walk)); return (d.length ? "The Tester used the live app: " + d.map((x) => (WALKS.find((w) => w.id === x.walk) || { title: x.walk }).title).slice(0, 4).join("; ") + "." : "The Tester finished no walk of the live app.") + ` ${WALKS.filter((w) => ever.has(w.id)).length} of its ${WALKS.length} walks have been done at least once.`; })(),
     waiting.length ? `${waiting.length} wait${waiting.length === 1 ? "s" : ""} for you: ${waiting.map((i) => i.title).slice(0, 3).join("; ")}.` : "Nothing waits for you.",
     `Automatic fixes started yesterday and today: ${new Set(state.launches.filter((l) => !FIXES_NOTHING.includes(l.role) && !l.asked && now() - Date.parse(l.at) < 2 * 864e5).map((l) => l.incident)).size} (limit ${CFG.maxFixesPerDay} a day; what you approve does not count).`].join(" ").slice(0, 2000);
   body.summary_at = iso(); state.summaryDay = today();

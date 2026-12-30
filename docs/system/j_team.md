@@ -49,7 +49,7 @@ The Tester: twice a day, from 1 a.m. and at least 5 hours apart, an opus session
 3. It files at most 4 findings a walk: *broken*, *looks off*, or *better* (one small improvement).
 4. It says what it tested and what it could not. The next Tester on that walk starts from there.
 
-A walk on a part that changed in the last 3 days goes first; every third goes to the walk not done the longest. One that was started and not finished comes round again after 20 hours.
+A walk on a part that changed in the last 3 days goes first; every third goes to the walk not done the longest. One that was started and not finished, or finished only in part, comes round again after 20 hours.
 
 The second reader: once the first (or the Tester) has ended, a fable session at medium effort traces each of its findings through the code.
 

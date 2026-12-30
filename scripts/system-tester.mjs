@@ -6,7 +6,7 @@
 //
 //   open <walk id> [--wide]     start: a guest's or a signed-in climber's app, as the walk says
 //   open --guest | --signed-in [--path "?area=wa_index"] [--wide]     the same without a walk
-//   look                        what is on the screen: its words, and every control with a number
+//   look [words|controls]       what is on the screen: its words, and every control with a number
 //   shot                        a picture of the screen (prints the file; open it with the Read tool)
 //   tap <n | "words">           tap a control, as a finger does. It says what changed, or that nothing did
 //   type <n> "<text>"           replace what is in a field           press <Key>   Enter, Escape, Tab…
@@ -17,7 +17,7 @@
 //   measure                     what a machine can see wrong with the layout: too wide, cut off, too small, over the edge
 //   close                       end, and remove the throwaway accounts
 //   walks                       the list of walks, and when each was last done
-//   walked <walk id> "<what was tested>" "<what could not be, and why>"      the Tester's last act
+//   walked <walk id> "<what was tested>" "<what could not be, and why>" [--partly]     the Tester's last act
 //
 // ONE browser at a time on this Mac. It runs as its own process beside the session and closes itself after 12 minutes
 // without a command, or 40 minutes in all (scripts/lib/ui-fixture.mjs sweeps accounts older than 45).
@@ -63,7 +63,7 @@ function describeInPage(els) {
     return { i: i + 1, inTop: !top || top.contains(e), where, text: "[" + (i + 1) + "] " + (e.getAttribute("role") || (e.tagName === "A" ? "link" : e.tagName === "INPUT" ? "input " + e.type : e.tagName.toLowerCase())) + " " + JSON.stringify(name || "(NO NAME)") + (st ? " (" + st + ")" : "") + (where === "on screen" ? "" : " · " + where) };
   });
   const main = top || document.body, words = (main.innerText || "").split("\n").map((x) => x.trim()).filter(Boolean).join("\n");
-  return { url: location.href, title: document.title, dialogs: dialogs.map((d) => short(d.getAttribute("aria-label") || d.innerText, 60)), scroll: Math.round(scrollY) + " of " + Math.max(0, document.documentElement.scrollHeight - vh), lines, words: words.slice(0, 7000), cut: words.length > 7000 };
+  return { url: location.href, title: document.title, dialogs: dialogs.map((d) => short(d.getAttribute("aria-label") || d.innerText, 60)), scroll: (() => { let e = document.elementFromPoint(vw / 2, vh / 2); while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; const t = e || document.scrollingElement; return Math.round(t.scrollTop) + " of " + Math.max(0, t.scrollHeight - t.clientHeight); })(), lines, words: words.slice(0, 7000), cut: words.length > 7000 };
 }
 /** What a machine can see wrong. Each is a place to LOOK AT, not yet a fault. */
 function measureInPage(els) {
@@ -71,6 +71,8 @@ function measureInPage(els) {
   const scroller = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if ((o === "auto" || o === "scroll" || o === "hidden" || o === "clip") && p !== document.body && p !== document.documentElement) return true; } return false; };
   if (document.documentElement.scrollWidth > vw + 1) out.push("THE PAGE IS WIDER THAN THE SCREEN: " + document.documentElement.scrollWidth + " against " + vw + " px");
   els.forEach((e, i) => { const r = e.getBoundingClientRect(); if (r.width < 24 || r.height < 24) add("small to tap [" + (i + 1) + "]", e, Math.round(r.width) + "×" + Math.round(r.height)); if (!(e.getAttribute("aria-label") || e.textContent.trim() || e.title || e.placeholder || (e.labels && e.labels.length))) add("no name [" + (i + 1) + "]", e, e.outerHTML.slice(0, 80)); });
+  const pen = document.createElement("canvas").getContext("2d");
+  for (const e of document.querySelectorAll("input[placeholder]")) { const s = getComputedStyle(e), room = e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); if (room < 20 || e.value) continue; pen.font = s.font; if (pen.measureText(e.placeholder).width > room + 2) out.push("a hint cut off in its box: " + JSON.stringify(e.placeholder)); }
   for (const e of document.querySelectorAll("body *")) {
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     const s = getComputedStyle(e); if (s.visibility === "hidden" || e.closest('[aria-hidden="true"],svg,.leaflet-container,.maplibregl-map')) continue;
@@ -176,7 +178,7 @@ async function serve(o) {
     };
     const goTo = async (p) => { const u = new URL(p || "", LIVE); if (u.origin !== new URL(LIVE).origin) throw new Error("the Tester stays in the app: " + u.origin); await page.goto(u.href, { waitUntil: "domcontentloaded", timeout: 120000 }); };
     const cmds = {
-      look: async () => { const d = await gather(), top = d.lines.filter((l) => l.inTop), under = d.lines.length - top.length; return ["AT " + d.url.replace(LIVE, "/") + " · scrolled " + d.scroll + (d.dialogs.length ? " · OPEN ON TOP: " + d.dialogs.join(" > ") : ""), "", "WORDS" + (d.cut ? " (the first 7,000 characters)" : "") + ":", d.words, "", "CONTROLS (" + top.length + (under ? "; " + under + " more under what is open" : "") + "):", ...top.slice(0, 140).map((l) => "  " + l.text), top.length > 140 ? "  … and " + (top.length - 140) + " more: tap them by their words" : ""].join("\n") + drain(); },
+      look: async (only) => { const d = await gather(), top = d.lines.filter((l) => l.inTop), under = d.lines.length - top.length; return ["AT " + d.url.replace(LIVE, "/") + " · scrolled " + d.scroll + (d.dialogs.length ? " · OPEN ON TOP: " + d.dialogs.join(" > ") : ""), ...(only === "controls" ? [] : ["", "WORDS" + (d.cut ? " (the first 7,000 characters)" : "") + ":", d.words]), ...(only === "words" ? [] : ["", "CONTROLS (" + top.length + (under ? "; " + under + " more under what is open" : "") + "):", ...top.slice(0, 140).map((l) => "  " + l.text), top.length > 140 ? "  … and " + (top.length - 140) + " more: tap them by their words" : ""])].join("\n") + drain(); },
       shot: async () => { const f = path.join(o.dir, String(Date.now() - began).padStart(7, "0") + ".jpg"); await page.screenshot({ path: f, type: "jpeg", quality: 70, scale: "css", timeout: 90000 }); return "picture: " + f + drain(); },
       tap: async (x) => { const h = await pick(x), name = await h.evaluate((e) => (e.getAttribute("aria-label") || e.textContent || e.tagName).replace(/\s+/g, " ").trim().slice(0, 60)); return act("tapped " + JSON.stringify(name), async () => { await h.scrollIntoViewIfNeeded().catch(() => {}); try { await (page.viewportSize().width < 1000 && !wide ? h.tap({ timeout: 25000 }) : h.click({ timeout: 25000 })); } catch (e) { const cover = /intercepts pointer events/.test(e.message) ? (e.message.match(/<[^>]{1,160}>[^\n]{0,60}intercepts pointer events/) || [""])[0] : ""; throw new Error("could not be tapped in 25 s" + (cover ? ": SOMETHING COVERS IT: " + cover : ": " + e.message.split("\n")[0])); } }); },
       type: async (x, text) => { const h = await pick(x); return act("typed", () => h.fill(String(text ?? "")), { quiet: true }); },
@@ -220,11 +222,11 @@ async function main() {
   const [cmd, ...rest] = process.argv.slice(2), has = (f) => rest.includes(f);
   if (cmd === "__serve") return serve(JSON.parse(rest[0]));
   fs.mkdirSync(DIR, { recursive: true });
-  if (cmd === "walks") { const d = walksDone(); for (const w of WALKS) { const l = d.filter((x) => x.walk === w.id).pop(); console.log((l ? l.at.slice(0, 10) : "never     ") + "  " + w.id.padEnd(24) + (w.as === "guest" ? "guest     " : "signed in ") + w.title); } return; }
+  if (cmd === "walks") { const d = walksDone(); for (const w of WALKS) { const l = d.filter((x) => x.walk === w.id && !x.partly).pop(); console.log((l ? l.at.slice(0, 10) : "never     ") + "  " + w.id.padEnd(24) + (w.as === "guest" ? "guest     " : "signed in ") + w.title); } return; }
   if (cmd === "walked") {
-    const [id, did, not] = rest, w = WALKS.find((x) => x.id === id), cut = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 700);
+    const partly = has("--partly"), [id, did, not] = rest.filter((x) => x !== "--partly"), w = WALKS.find((x) => x.id === id), cut = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 700);
     if (!w) throw new Error("no walk is called " + id); if (cut(did).length < 20) throw new Error("walked needs what you tested, in plain words, and what you could not");
-    fs.appendFileSync(DONE, JSON.stringify({ walk: id, at: new Date().toISOString(), did: cut(did), not: cut(not) }) + "\n"); console.log("recorded: " + w.title + " is walked."); return;
+    fs.appendFileSync(DONE, JSON.stringify({ walk: id, at: new Date().toISOString(), did: cut(did), not: cut(not), ...(partly ? { partly: true } : {}) }) + "\n"); console.log("recorded: " + w.title + (partly ? " is partly walked; it comes round again." : " is walked.")); return;
   }
   if (cmd === "open") {
     const w = rest[0] && !rest[0].startsWith("--") ? WALKS.find((x) => x.id === rest[0]) : null;

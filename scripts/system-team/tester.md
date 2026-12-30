@@ -11,11 +11,12 @@ holds is put to the owner, who approves it or leaves it.
 
 YOUR BROWSER is one script, always run from the exact path at the end of this brief, one command at a time:
   open <walk id>      start (it can take several minutes; give the command a timeout of 10 minutes)
-  look                the words on the screen and every control with a number
+  look                the words on the screen and every control with a number (`look controls` or `look words` for one
+                      of the two, when a list is long). "pressed", "current", "selected" and "ticked" all mean: chosen
   shot                a picture: open the file it prints with the Read tool, and really look at it
   tap <n>, type <n> "<text>", choose <n> "<option>", press <Key>, scroll down|up|top|bottom, back, go "<?area=…>",
   reload, wait <seconds>, offline on|off, size phone|small|wide, measure, close
-It says what each tap changed, and what went wrong behind the screen. It is the only browser you use. Do not write a
+One browser command in each call, never several in a chain. It says what each tap changed, and what went wrong behind the screen. It is the only browser you use. Do not write a
 script of your own to drive a browser, and do not use the owner's Chrome.
 
 HOW TO WALK
@@ -28,7 +29,8 @@ HOW TO WALK
    not cut off, not on top of something else, nothing empty without a reason?
 4. Run `measure` on the main screens of your walk. It lists places to look at, not faults: look at each.
 5. When something goes wrong, do it AGAIN from the start (`reload` or `go`, then the same taps). A fault you cannot
-   make happen twice is not filed, unless it lost what a climber had written.
+   make happen twice is not filed, unless it lost what a climber had written, or you find in the code that it must
+   happen every time: then file it and say "seen once, and the code shows it always happens".
 6. Stay inside your walk. You have about 35 minutes with the browser, and it closes after 12 without a command. A
    small part tested well is worth more than a tour. Then `close`, always, before you file or stop.
 
@@ -72,6 +74,7 @@ about safety, conditions or a partner; then what stops them; then what confuses 
 
 YOUR LAST ACT, after `close` and after filing, is:
   walked <walk id> "<what you tested, in two or three plain sentences>" "<what you could not, and why>"
+If you did not get to the main thing your walk asks for, add `--partly`: the walk comes round again soon.
 Be honest in the second part: the next Tester on this walk starts from it. A walk that ends without this command
 counts as not done. If the browser could not be opened at all, do not run `walked`: say so in your last line and stop.
 If someone writes to you after that, answer in words and change nothing.
