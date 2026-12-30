@@ -1,0 +1,165 @@
+{
+ "ut_2nd_class_physical_therapy": {
+  "area": "ut_2nd_class",
+  "set": {
+   "rappels": "None. Walk off uphill, then northwest along the top of the cliff band to a descent gully.",
+   "descent_text": "Head uphill from the top to stay off the edge, then turn northwest (climber's right) and follow the top of the cliffs for roughly a quarter mile to a clear descent gully. Take whatever trails you find down and hop boulders back to the flume trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126280713"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126280713": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_2nd_class_physical_therapy.txt"
+   },
+   "changed": "Foot descent with direction and landmarks."
+  }
+ },
+ "ut_american_fork_twins_saved_by_the_turf": {
+  "area": "ut_american_fork_twins",
+  "set": {
+   "rappels": "None. Scramble down the East Ridge on 4th class ground back to the top of Hidden Peak."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124995016"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124995016": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_american_fork_twins_saved_by_the_turf.txt"
+   },
+   "changed": "Graded walk-down stated; descent note already stored."
+  }
+ },
+ "ut_butterknife": {
+  "area": "ut_butterface_buttress_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106030600"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106030600": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_butterknife.txt"
+   },
+   "changed": "Text gives one two-rope rappel from the top; no descent note."
+  }
+ },
+ "ut_coalpit_buttress_fist_of_the_north_star": {
+  "area": "ut_coal_pit_buttress",
+  "set": {
+   "rappels": "Three rappels from the top on a single 70 m rope.",
+   "descent_text": "Rappel from the top anchor with a single 70 m rope; three rappels bring you back to the packs at the start."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125341969"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125341969": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_coalpit_buttress_fist_of_the_north_star.txt"
+   },
+   "changed": "Count and rope length stated."
+  }
+ },
+ "ut_cornered": {
+  "area": "ut_matador_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118970178"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118970178": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_cornered.txt"
+   },
+   "changed": "Last rappel is 150 ft; descent note left out."
+  }
+ },
+ "ut_demoisy_peak_2_maxwell_hoff_route": {
+  "area": "ut_demoisy_peak_2",
+  "set": {
+   "rappels": "None. Walk off from the large tree above the third pitch."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126908706"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126908706": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_demoisy_peak_2_maxwell_hoff_route.txt"
+   },
+   "changed": "Walk-off stated; descent note already stored."
+  }
+ },
+ "ut_eagle_plume_tower_conga_line": {
+  "area": "ut_eagle_plume_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202864275"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202864275": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_eagle_plume_tower_conga_line.txt"
+   },
+   "changed": "Two of the rappels need double ropes; descent note left out."
+  }
+ },
+ "ut_lavender_butte_the_happy_submarine_the_vipper_of_vipp": {
+  "area": "ut_lavender_butte_the_happy_submarine",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126958093"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126958093": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lavender_butte_the_happy_submarine_the_vipper_of_vipp.txt"
+   },
+   "changed": "Second rappel is 45 m; descent note left out."
+  }
+ },
+ "skip_reasons": {
+  "ut_padre_canyon_murder_in_heaven": "three 30 m rappels but no rope length",
+  "tn_the_camp_suck_boy": "single-rope alternative has no rope length",
+  "ut_akhenaten": "no rope length; two ropes only in gear list",
+  "ut_allen_s_ridge_area_hanging_slab_gully": "no rope length; old tree slings",
+  "ut_altered_states_gully_cheap_thrills": "points at another route",
+  "ut_altered_states_gully_pearly_gates": "no rope length or direction",
+  "ut_bad_obsession_buttress_bad_obsession": "rap the route, no rope length",
+  "ut_bullion_canyon_ice_cascade_falls": "no descent described",
+  "ut_burgers_and_brews_area_burgers_and_brews": "one-rope option has no rope length",
+  "ut_captain_bird_s_eye_this_is_the_plaice": "counterweight simul-rappel, no anchor described",
+  "ut_castle_arch": "closed to climbing",
+  "ut_chimneys_are_beautiful_chimneys_are_beautiful": "three rappels, no rope length",
+  "ut_cooler_than_jesus": "way down from top not stated",
+  "ut_courthouse_rock_judge_tower_better_judgement": "rap the route, no rope length",
+  "ut_doric_column_off_the_rails": "no descent described",
+  "ut_echo_to_henefer_ice_the_echo_four_step": "sketchy scrub oak anchors",
+  "ut_election_wall_2_crooked_as_they_come": "80 m barely reaches; descent note stored",
+  "ut_gaius_baltower_number_eight": "115 ft pitch uses full half of 70 m rope; no rappel count",
+  "ut_gin_tectonics_triple_abyss": "no rope length",
+  "ut_great_white_icicle_area_a_chorus_line": "rap the route, no rope length",
+  "ut_hilbelink": "no rope length for descent",
+  "ut_jump_off_canyon_2_bodily_autonomy": "points at another route",
+  "ut_left_side_cragging_offwidth_s_greatest_nightmare": "no descent described",
+  "ut_long_dong_silver_area_the_sugar_daddy": "summit anchor is rope around a dirt pile",
+  "ut_love_canal_delicate_flower": "70 m rope cannot cover 55 m first pitch",
+  "ut_low_standard_cave_low_standard_cave": "about 100 ft on a 60 m rope",
+  "ut_lower_bridel_veil_falls_the_easy_way": "rap the route, no rope length",
+  "ut_north_going_zax_praire_of_prax": "rope length only in gear list",
+  "ut_not_notch_canyon_block_tower": "rap the route, no rope length",
+  "ut_not_notch_canyon_mollie_s_bird": "rap the route, no rope length",
+  "ut_fin_descent_gully_cat_scratch_fever": "115 ft pitches use the whole half of a 70 m rope; rappels would end at the rope ends"
+ }
+}

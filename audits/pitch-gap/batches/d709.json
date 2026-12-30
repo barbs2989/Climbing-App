@@ -1,0 +1,228 @@
+{
+  "co_east_face_south_side_front_porch": {
+    "area": "co_front_porch",
+    "set": {
+      "descent_text": "From the summit, the way down is a gully, reached along the northeast ridge."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105756457"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105756457": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_south_side_front_porch.txt"
+      },
+      "changed": "descent note from the ridge and gully directions; no rappel is given"
+    }
+  },
+  "co_east_face_south_side_hillbilly": {
+    "area": "co_hillbilly_rock",
+    "set": {
+      "descent_text": "From the top, a 60 ft rappel to the north reaches the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105756976"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105756976": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_south_side_hillbilly.txt"
+      },
+      "changed": "descent note for the stated 60 ft drop; no rope length, so no rappel line; other downclimbs only point at another route"
+    }
+  },
+  "co_face_aka_spicy_chicken_fajitas": {
+    "area": "co_pierson_point",
+    "set": {
+      "rappels": "None. Walk off to the right.",
+      "descent_text": "From the summit, walk off to the right."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106256914"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106256914": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_face_aka_spicy_chicken_fajitas.txt"
+      },
+      "changed": "walk-off with its direction"
+    }
+  },
+  "co_green_sneak": {
+    "area": "co_green_mountain_pinnacle",
+    "set": {
+      "descent_text": "From the top, either reverse the climb or make an 80 ft rappel northwest to the ground."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105752617"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105752617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_green_sneak.txt"
+      },
+      "changed": "both stated ways down; no rope length, so no rappel line"
+    }
+  },
+  "co_guide_s_route": {
+    "area": "co_turret_dome",
+    "set": {
+      "descent_text": "From the summit, downclimb 5.4 rock to the left until you reach pine forest. Head downhill and to the right across loose ground to reach the picnic area. There is also a bolted rappel anchor close to the downclimb, a safer choice for anyone unsure on that ground."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105755536"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105755536": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_guide_s_route.txt"
+      },
+      "changed": "graded downclimb, so no None line; bolted rappel anchor left out as it has no length"
+    }
+  },
+  "co_i_thought_you_had_it": {
+    "area": "co_fire_tower",
+    "set": {
+      "rappels": "None. Walk off the top to the left, toward the west and southwest, and go down a grassy gully.",
+      "descent_text": "From the top, go walker's left, west to southwest, into a grassy gully. Descend to a small tower near the start of the climb, pass below it and cut back across to your starting point."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106891474"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106891474": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_i_thought_you_had_it.txt"
+      },
+      "changed": "walk-off; the unexplored north option left out"
+    }
+  },
+  "co_immoral_disapproval": {
+    "area": "co_palisade_the",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/107857908"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/107857908": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_immoral_disapproval.txt"
+      },
+      "changed": "the text says the descent is a rappel of the route on two ropes"
+    }
+  },
+  "co_initial_hangover": {
+    "area": "co_west_ridge_part_a_verschneidung_to_base",
+    "set": {
+      "rappels": "One rappel to the ground on a single 60 or 70 m rope, from the anchors above the amphitheater roof.",
+      "descent_text": "Head east by scrambling, then loop south behind the formation to reach the anchors over the amphitheater roof. One rappel with a single 60 or 70 m rope gets you down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105758760"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105758760": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_initial_hangover.txt"
+      },
+      "changed": "the recommended option of several; the untested 50 m claim left out"
+    }
+  },
+  "co_jungle_the_tradventure": {
+    "area": "co_jungle_the",
+    "set": {
+      "descent_text": "From the last long ledge, walk off to the climber's right; this includes about 10 ft of 5.5 downclimbing."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/124574815"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/124574815": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_jungle_the_tradventure.txt"
+      },
+      "changed": "walk-off has a 5th class step, so no None line; rappel off a neighbouring anchor has no count, left out"
+    }
+  },
+  "co_little_eiger_area_ice_coors_lite": {
+    "area": "co_little_eiger",
+    "set": {
+      "rappels": "None. Walk down the clear trails that run along the right side of the ice.",
+      "descent_text": "Clear trails along the right side of the ice lead down from the top of any pitch."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105747143"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105747143": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_little_eiger_area_ice_coors_lite.txt"
+      },
+      "changed": "walking trails beside the climb"
+    }
+  },
+  "co_monument_canyon_rainbow_tower": {
+    "area": "co_monument_canyon",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106058832"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106058832": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_monument_canyon_rainbow_tower.txt"
+      },
+      "changed": "the text says the lower rappel takes two ropes"
+    }
+  },
+  "co_mr_misty": {
+    "area": "co_second_buttress_3",
+    "set": {
+      "descent_text": "From the top, walk off to the left and return to the base."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105755770"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105755770": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_mr_misty.txt"
+      },
+      "changed": "walk-off; rappels are also offered, so no None line, and their lengths need more than one rope"
+    }
+  },
+  "skip_reasons": {
+    "co_east_face_right_der_zerkle": "100 ft rappel with no rope length",
+    "co_fairy_tale_wall_way_down_wall_beanstalk": "vague choice of rappel or hike",
+    "co_fishook": "no descent",
+    "co_for_love_of_mothernot": "two ropes only for one option",
+    "co_forgotten_passage": "rappel off improvised nut anchor",
+    "co_gettin_barreled": "no way down from pitch 3",
+    "co_glenwood_canyon_ice_glenwood_falls_far_right": "no rope length; rappels end short",
+    "co_grand_opening": "descent is from a different finish; no rope length",
+    "co_h_waterfall_overview_shadows_and_dust": "way down from the top unclear",
+    "co_helen_s_dome_big_jar_of_honey": "several part-way options, lengths missing",
+    "co_invisible_crowns": "no descent",
+    "co_j_jabba_buttress_chickens_in_space": "rappels with no rope length",
+    "co_j_jabba_buttress_chickens_in_the_shower": "rappels with no rope length",
+    "co_jack_sally": "points at another route; other option disagrees with stored line",
+    "co_kansas_honey": "two ropes only for pitch 1; no descent from top",
+    "co_kenosha_dome_winter_storm_warning": "rappel with no rope length",
+    "co_koren_s_rain_dance": "only names other routes",
+    "co_loch_vale_uphill_double_tap": "retreat rappel, no lengths",
+    "co_loch_vale_uphill_north_gully": "only a link-up descent",
+    "co_lost_arrowhead": "long rappel off a slung horn",
+    "co_lover_s_leap_2_route_number_9": "improvised anchor; top pitch not climbed",
+    "co_maiden_the_queen_line": "only a part-way rappel",
+    "co_make_arete_s_great_again_aka_maga": "no descent",
+    "co_mentals_with_altitude": "no descent",
+    "co_midnight_eagle": "70 m rappel ambiguous (drop or rope)",
+    "co_moss_and_choss": "no descent from top",
+    "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_black_and_white": "rappels are the approach",
+    "co_mike_s_day_off": "other tree rappels offered, no lengths"
+  }
+}

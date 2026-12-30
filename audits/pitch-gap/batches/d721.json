@@ -1,0 +1,74 @@
+{
+ "ab_north_ghost_albatross": {
+  "area": "ab_north_ghost",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118598618"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118598618": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_albatross.txt"
+   },
+   "changed": "Text says the descent is two rappels on two ropes; descent note left out."
+  }
+ },
+ "ak_19_mile_wall_3_matinee": {
+  "area": "ak_19_mile_wall_2",
+  "set": {
+   "descent_text": "From the top, you can walk off to the right."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108941856"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108941856": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_19_mile_wall_3_matinee.txt"
+   },
+   "changed": "Walk-off direction stated. Rappel option has no rope length, so left out."
+  }
+ },
+ "skip_reasons": {
+  "ab_kid_goat_buttress_hazy_days": "no rope length",
+  "ab_moonlight_snowline_area_chantilly_falls": "no rope length",
+  "ab_mount_wilson_dancing_with_chaos": "no rope length",
+  "ab_panther_falls_bridalveil_falls": "no rope length",
+  "ab_sofa_creek_blue_rodeo": "no rope length",
+  "ab_sofa_creek_racing_with_shadows": "no rope length",
+  "ab_storm_creek_headwall_rectal_squirrels": "no rope length",
+  "ab_waiporous_creek_kemosabe": "no rope length",
+  "ab_weeping_wall_area_upper_weeping_wall_nasty_habits_approach_ice": "no rope length",
+  "ak_bear_creek_2_big_brother": "no rope length",
+  "ak_bear_creek_2_twisted_sister": "no rope length",
+  "ab_loder_peak_a_tango_on_your_tongue": "way down not described",
+  "ab_paddock_wall_steeplechase": "way down not described",
+  "ab_ranger_creek_lone_ranger": "way down not described",
+  "ak_fingers_to_hands": "way down not described",
+  "ab_orient_point_candle_stick_maker": "rope length for the descent not clear",
+  "ak_5390_west_face_all_that_for_a_hand_crack": "walk-off crosses snow; descent note already stored",
+  "ak_5390_west_face_f_tea_parties": "walk-off crosses snow; descent note already stored",
+  "ak_5390_west_face_fossilized_potential": "walk-off crosses snow; descent note already stored",
+  "ak_5390_west_face_four_amigos_aka_5_hours_to_freedom_big_anime_titties_se": "walk-off crosses snow; descent note already stored",
+  "ak_afternoon_shadow_boxing": "rappels stored; no rope length for a descent note",
+  "ak_anchor_man": "rappels stored; no rope length for a descent note",
+  "ak_artic_oven_lovin": "rappels stored; no rope length for a descent note",
+  "ak_balaclava_joy": "rappels stored; no rope length for a descent note",
+  "ak_curry_popcorn": "rappels stored; no rope length for a descent note",
+  "ak_follow_the_medallion": "rappels stored; no rope length for a descent note",
+  "ak_game_on": "rappels stored; no rope length for a descent note",
+  "ak_gingerade": "rappels stored; no rope length for a descent note",
+  "ak_grandma_s_barley_soup": "rappels stored; no rope length for a descent note",
+  "ak_happy_rosh_hashana": "rappels stored; no rope length for a descent note",
+  "ak_hunka_munka": "rappels stored; no rope length for a descent note",
+  "ak_i_got_a_fever_of_5_7": "rappels stored; no rope length for a descent note",
+  "ak_i_love_lamp": "rappels stored; no rope length for a descent note",
+  "ak_echo_bend_hollow_icicle": "rappels stored; no rope length for a descent note",
+  "ak_east_tower_klondyke": "rappels stored; only a retreat from pitch one, on two ropes",
+  "ak_hole_in_the_wall_2_ski_race": "text gives both right and looker's left for the walk-off",
+  "ak_jaw_breaker": "rappels stored; descent points at another route",
+  "ab_multipitch_ground_level_ghosted": "34 m pitch on a 70 m rope uses almost the whole half-rope"
+ }
+}

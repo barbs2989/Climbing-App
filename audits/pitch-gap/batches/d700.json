@@ -1,0 +1,166 @@
+{
+  "wa_big_snow_mountain_sasquatch_s_breath": {
+    "area": "wa_big_snow_mountain",
+    "set": {
+      "rappels": "None. From the summit, walk down on the usual Big Snow Mountain descent trail."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/203821369"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203821369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_big_snow_mountain_sasquatch_s_breath.txt"
+      },
+      "changed": "Walk-off by the standard trail. Alternative scramble to the approach gully left out; descent_text already stored."
+    }
+  },
+  "wa_golden_hour_wall_velvet_elvis": {
+    "area": "wa_golden_hour_wall",
+    "set": {
+      "rappels": "Four rappels from the top on chained anchors with a 70 m rope, trending right after the first one."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/126361978"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/126361978": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_golden_hour_wall_velvet_elvis.txt"
+      },
+      "changed": "Count, anchors and 70 m rope from the text. Untried 60 m remark left out; descent_text already stored."
+    }
+  },
+  "wa_otter_falls_the_otter_corner": {
+    "area": "wa_otter_falls",
+    "set": {
+      "rappels": "Five rappels down the vertically set chain anchors with a 70 m rope, plus a sixth off the starting belay bolts if needed."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/203829735"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/203829735": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_otter_falls_the_otter_corner.txt"
+      },
+      "changed": "Count, anchor line and 70 m rope from the text. 60 m left out (barely reaches)."
+    }
+  },
+  "wa_rainy_creek_wall_pfizer": {
+    "area": "wa_rainy_creek_wall",
+    "set": {
+      "rappels": "None. From the top, head climber's left through the woods to the Stegosaurus Butte trail and follow it back to the parking area."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/120892082"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/120892082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_rainy_creek_wall_pfizer.txt"
+      },
+      "changed": "Walk-off is the recommended way; the 70 m rappel the text advises against is left out. descent_text already stored."
+    }
+  },
+  "wy_north_face": {
+    "area": "wy_haystack_mountain",
+    "set": {
+      "descent_text": "To walk off, unrope and head southeast toward Haystack's north summit until past the east end of a reddish rock rib, then angle southwest to cairns at the top of the Grassy Goat Trail. Turning south too early leads to a steep drop."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106381836"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106381836": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_north_face.txt"
+      },
+      "changed": "On-foot Grassy Goat Trail option. North gully left out: it ends in a 100 ft rappel with no rope length."
+    }
+  },
+  "wy_railroad_tracks": {
+    "area": "wy_haystack_mountain",
+    "set": {
+      "descent_text": "From the top, walk north along the broad ridge to cairns marking the Grassy Goat Trail and go down it. The trail is 4th class and needs steady attention; parties new to this kind of ground may need to make a few short rappels, so keep the rope handy."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105938983"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105938983": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_railroad_tracks.txt"
+      },
+      "changed": "Walk-off direction and landmark from the text. No rappels line: 4th class, and short rappels may be wanted."
+    }
+  },
+  "wy_solar_winds": {
+    "area": "wy_cirque_of_the_sun",
+    "set": {
+      "rappels": "None. On foot: head south from the top to reach Highlands Camp.",
+      "descent_text": "Scramble up from the last belay to flatter ground, then walk off southward to the Highlands Camp."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/119789461"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119789461": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_solar_winds.txt"
+      },
+      "changed": "Plain walk-off with direction and landmark."
+    }
+  },
+  "wy_state_of_mind": {
+    "area": "wy_black_widow_buttress",
+    "set": {
+      "rappels": "None. Walk down the talus on climber's right, aiming for where the creek is crossed beneath the lake.",
+      "descent_text": "For the lower camp or trailhead, head to climber's right from the top and go down talus to where the creek is crossed below the lake."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/119431505"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/119431505": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_state_of_mind.txt"
+      },
+      "changed": "Walk-off to camp or trailhead; the other descent, toward neighbouring buttresses, left out."
+    }
+  },
+  "skip_reasons": {
+    "ut_top_notch_buttress_clip_up_a_notch": "no rappel count",
+    "wa_a_headlight_point_ruby_s_ridge": "rappel length unsure; walk-down is past the stored finish",
+    "wa_block_arrowhead_towers_west_face_direct": "no rappel count",
+    "wa_d_dana_s_arch_area_dana_s_arch_complete_aid": "rappel and walk-off both offered, no lengths",
+    "wa_d_dana_s_arch_area_wildest_dreams": "no rappel count; rappel also offered",
+    "wa_hell_bent_for_glory": "no rappel count",
+    "wa_otter_falls_rusty_button": "knot-the-ends warning; four 30 m rappels short of stored length",
+    "wa_park_ranger": "no rappel count",
+    "wa_rat_creek_spires_the_mole_south_face": "several hedged variants, no lengths",
+    "wa_ride_the_lightning": "lower and rappel stop part-way",
+    "wa_waterfall_ice_and_mixed_routes_in_the_sw_cascades_skookum_falls": "no rope length",
+    "wy_6_broken_hearts_drainage_broken_ribs": "no direction or rope length",
+    "wy_6_broken_hearts_drainage_oh_be_joyful": "no rope length",
+    "wy_7_deer_creek_transient_alterations": "silent on descent",
+    "wy_albatross_roof": "walk-off has no direction",
+    "wy_annals_of_time": "points to another description",
+    "wy_cellular_service_wall_hotline_bling": "points to another route",
+    "wy_cirque_of_the_moon_martian_moonbase": "way down not described",
+    "wy_dihedral_of_horrors": "points to another description",
+    "wy_dike_pinnacle_north_face": "no rappel information for this finish",
+    "wy_durrance_approach_devil_s_delight_direct": "no rope length",
+    "wy_exum_arete": "no rope length",
+    "wy_normal_route_se_face": "no rope length",
+    "wy_northeast_corners_variation": "way down stops part-way",
+    "wy_south_and_east_faces_beelzebub": "points to another route",
+    "wy_south_face_base_south_face": "no way down described",
+    "wy_southeast_ridge_1963_variation": "silent on descent",
+    "wy_stuart_draw_peaches": "gully downclimb with no grade",
+    "wy_the_bees_knees": "full half-rope rappels; a pin anchor wants backing up",
+    "wy_wapiti_wall_2_the_impala": "no rope length or count",
+    "wy_west_face_major_dihedral": "points to another route",
+    "wy_south_gully": "way down from the summit to the gully not stated"
+  }
+}

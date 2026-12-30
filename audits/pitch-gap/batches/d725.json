@@ -1,0 +1,165 @@
+{
+ "az_murray_dome_the_dbr_dave_baker_route": {
+  "area": "az_murray_dome",
+  "set": {
+   "rappels": "None. Walk off from the summit."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111457030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111457030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_murray_dome_the_dbr_dave_baker_route.txt"
+   },
+   "changed": "Walk-off stated; no direction given, so no descent note."
+  }
+ },
+ "az_mush_heads_airy_conditioner": {
+  "area": "az_mush_heads",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123284500"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123284500": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_mush_heads_airy_conditioner.txt"
+   },
+   "changed": "Text says the descent is a two-rope rappel; no single-rope way given."
+  }
+ },
+ "az_raja": {
+  "area": "az_grad_rock",
+  "set": {
+   "rappels": "Two rappels from the bolted anchors with a 60 m rope; you can also walk off.",
+   "descent_text": "Rappel in two stages from the bolted anchors with a 60 m rope, or walk off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108060380"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108060380": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_raja.txt"
+   },
+   "changed": "Both ways down stated."
+  }
+ },
+ "az_rich_and_dave_route": {
+  "area": "az_mean_mistreater_wall",
+  "set": {
+   "rappels": "None. Walk off from the top of the second pitch."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105738758"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105738758": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_rich_and_dave_route.txt"
+   },
+   "changed": "Walk-off stated with no direction, so no descent note."
+  }
+ },
+ "az_roof_wall_window_route": {
+  "area": "az_roof_wall",
+  "set": {
+   "rappels": "Two rappels with a single 70 m rope: a short one back to the ledge, then a long one from the ledge to the ground.",
+   "descent_text": "From the top, make a short rappel back to the belay ledge, then a long one from there to the ground, using a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200475474"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200475474": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_roof_wall_window_route.txt"
+   },
+   "changed": "Count, stations and rope stated."
+  }
+ },
+ "az_sipapu": {
+  "area": "az_t_rex",
+  "set": {
+   "rappels": "Two rappels with a 70 m rope: from the top anchor to the next anchor down, then all the way to the ground.",
+   "descent_text": "Rappel with a 70 m rope from the top anchor to the anchor below it, then rappel again all the way to the ground. An overhang keeps the first-pitch anchor out of reach from above."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105882711"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105882711": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sipapu.txt"
+   },
+   "changed": "Text counts three pitches, stored row says two; anchors named by position."
+  }
+ },
+ "az_sonora_dome_book_of_the_desert": {
+  "area": "az_sonora_dome",
+  "set": {
+   "descent_text": "From the tree ledge, scramble easy 5th and 4th class to the summit. Walk north to the notch, then scramble down the drainage gully to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202125421"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202125421": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sonora_dome_book_of_the_desert.txt"
+   },
+   "changed": "Way down has 5th class and an ungraded gully, so no None line."
+  }
+ },
+ "az_standard_route": {
+  "area": "az_tower_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106389212"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106389212": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_standard_route.txt"
+   },
+   "changed": "Text gives one double-rope rappel from the west side of the summit as the way down."
+  }
+ },
+ "skip_reasons": {
+  "az_manzanita_wall_sartain_deth_the_struggle_is_real": "no rope length",
+  "az_me_and_ewe_crag_heart_on_a_string": "stored length is past what a 70 m rope reaches",
+  "az_mountain_boy": "rappel is on another route, rope in doubt",
+  "az_new_wave_nothingness_the_tale_of_moby_dick": "only a rappel from the first anchor",
+  "az_nobody_f_with_the_jesus": "no way down from the top",
+  "az_nobodys_dirty_business": "rope length only in gear list",
+  "az_north_face_route": "100 ft rappel, no rope length",
+  "az_northeast_face_of_out_of_towners_dome_anchor_of_joy": "no rope length",
+  "az_northwest_corner": "points at another route",
+  "az_old_tunnel_area_princess_crack": "way down not described",
+  "az_palms_down": "ungraded downclimb, no rope length",
+  "az_papago_buttes_flagpole_line": "rope length unclear",
+  "az_papago_buttes_it_is_what_it_is": "no rope length",
+  "az_peak_5634_summit_route": "way down from summit not described",
+  "az_pirate_wall_bobtail_squid": "no rope length; walk-off is another route",
+  "az_polychrome_dome_ramblin_man": "no rope length for the rappels",
+  "az_pontatoc_ridge_the_old_spanish_offwidth": "no rope length, old webbing",
+  "az_r_5": "not about a way down from the top",
+  "az_rappel_route": "toprope on a rappel line",
+  "az_rave_on": "rope claim is hedged",
+  "az_real_rappel_route": "way down not described",
+  "az_rheen_s_arete": "writer unsure, used another route's chains",
+  "az_right_dome_green_manalishi_with_the_two_prong_crown": "rope only in gear list, long pitch",
+  "az_rocky_road": "single-rope option uses one bolt",
+  "az_scarecrow_2": "no rope length",
+  "az_shriveled_penis": "way down not described",
+  "az_simmer_til_done": "no rope length",
+  "az_sisyphus": "no anchors found, party built its own",
+  "az_south_east_face_east_chimney_rock": "no rope length",
+  "az_steel_monkey": "note is the hike out, not the way down from the top"
+ }
+}
