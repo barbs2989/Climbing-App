@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 411 functions, 155 triggers.
+-- Counts: 414 functions, 157 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -70,6 +70,7 @@ CREATE TRIGGER crew_members_answer_accepted AFTER UPDATE OF status ON public.cre
 CREATE TRIGGER crew_members_answer_declined AFTER DELETE ON public.crew_members FOR EACH ROW WHEN ((old.status = ANY (ARRAY['invited'::text, 'pending'::text]))) EXECUTE FUNCTION crew_answer_notice();
 CREATE TRIGGER crew_members_demoted AFTER UPDATE OF status ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_demoted();
 CREATE TRIGGER crew_members_departed AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_departed();
+CREATE TRIGGER crew_members_fill_crew AFTER INSERT OR UPDATE OF status ON public.crew_members FOR EACH ROW WHEN ((new.status = 'confirmed'::text)) EXECUTE FUNCTION crew_member_fills_crew();
 CREATE TRIGGER crew_members_guard_blocked BEFORE INSERT ON public.crew_members FOR EACH ROW EXECUTE FUNCTION guard_crew_invite_not_blocked();
 CREATE TRIGGER crew_members_lock_identity BEFORE UPDATE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_members_lock_identity();
 CREATE TRIGGER crew_members_only_self_confirms BEFORE INSERT OR UPDATE OF status ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_members_only_self_confirms();
@@ -89,6 +90,7 @@ CREATE TRIGGER crews_creator_joins AFTER INSERT OR UPDATE OF created_by ON publi
 CREATE TRIGGER crews_keep_day_while_reportable BEFORE UPDATE OF agreed_date ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_keep_day_while_reportable();
 CREATE TRIGGER crews_keep_while_reportable BEFORE DELETE ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_keep_while_reportable();
 CREATE TRIGGER crews_open_note_floor BEFORE INSERT OR UPDATE OF open_note ON public.crews FOR EACH ROW EXECUTE FUNCTION crews_open_note_floor();
+CREATE TRIGGER crews_size_fills_crew AFTER UPDATE OF cap ON public.crews FOR EACH ROW WHEN ((new.cap IS DISTINCT FROM old.cap)) EXECUTE FUNCTION crew_size_fills_crew();
 CREATE TRIGGER push_on_crew_day AFTER UPDATE OF dates ON public.crews FOR EACH ROW EXECUTE FUNCTION push_on_crew_day();
 CREATE TRIGGER crews_messages_guard_moderation BEFORE INSERT OR UPDATE ON public.crews_messages FOR EACH ROW EXECUTE FUNCTION guard_moderation_column();
 CREATE TRIGGER crews_messages_screen_after AFTER INSERT OR UPDATE ON public.crews_messages FOR EACH ROW EXECUTE FUNCTION screen_after_insert('crew_message', 'user_id');
@@ -3438,7 +3440,7 @@ declare
   v_org   uuid;
   v_place text;
 begin
-  if v_me is null then return null; end if;
+  if v_me is null or coalesce(current_setting('crew.closing_full', true), '') = 'on' then return null; end if;
   select c.created_by into v_org from crews c where c.id = old.crew_id;
   if v_org is null or v_org = old.user_id then return null; end if;
   if not exists (select 1 from profiles p where p.id = old.user_id) then return null; end if;
@@ -3452,7 +3454,7 @@ begin
                     'Your request to join was accepted.', jsonb_build_object('crew', old.crew_id));
   elsif old.status = 'invited' and v_me = old.user_id then
     perform _notify(v_org, 'crew_invite_declined', push_name(old.user_id) || ' can’t join your ' || v_place || ' crew',
-                    'They declined your invite, so their spot is open again.', jsonb_build_object('crew', old.crew_id));
+                    'They declined your invite.', jsonb_build_object('crew', old.crew_id));
   elsif old.status = 'pending' and v_me = v_org then
     perform _notify(old.user_id, 'crew_request_declined', 'You didn’t get a spot on the ' || v_place || ' crew',
                     'Look for another open crew, or start your own.', jsonb_build_object('crew', old.crew_id));
@@ -3461,6 +3463,64 @@ begin
 exception when others then  -- telling somebody must never refuse the answer itself
   raise warning 'crew_answer_notice: %', sqlerrm;
   return null;
+end $function$;
+
+-- crew_at_size(p_crew uuid, p_cap integer, p_except uuid) · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_at_size(p_crew uuid, p_cap integer, p_except uuid DEFAULT NULL::uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select coalesce(p_cap, 0) > 0
+     and (select count(*) from public.crew_members m
+           where m.crew_id = p_crew and m.status = 'confirmed' and m.user_id is distinct from p_except) >= p_cap
+$function$;
+
+-- crew_close_if_full(p_crew uuid, p_tell_organizer boolean) · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_close_if_full(p_crew uuid, p_tell_organizer boolean)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  c crews%rowtype;
+  r record;
+  v_place text;
+  v_over boolean;
+  v_closed int := 0;
+  v_emails int := 0;
+begin
+  select * into c from crews where id = p_crew for update;
+  if not found or not public.crew_at_size(p_crew, c.cap) then return; end if;
+  v_place := push_crew_place(p_crew);
+  v_over := coalesce(c.agreed_date::text, (select max(d) from jsonb_array_elements_text(c.dates) d), '9999') < (current_date - 1)::text;
+
+  -- crew_answer_notice() (0681) would call the organizer's own accept a "no" to everybody else who asked.
+  perform set_config('crew.closing_full', 'on', true);
+  for r in delete from crew_members m where m.crew_id = p_crew and m.status in ('invited', 'pending') returning m.user_id, m.status loop
+    v_closed := v_closed + 1;
+    if not v_over and not exists (select 1 from blocked_users b where (b.blocker = c.created_by and b.blocked = r.user_id)
+                                                                   or (b.blocker = r.user_id and b.blocked = c.created_by)) then
+      perform _notify(r.user_id, 'crew_full', 'The ' || v_place || ' crew is full',
+                      case when r.status = 'invited' then 'The spots went to the first climbers to say yes, so your invite is closed.'
+                           else 'The spots are taken, so your request to join is closed.' end,
+                      jsonb_build_object('crew', p_crew));
+    end if;
+  end loop;
+  perform set_config('crew.closing_full', 'off', true);
+
+  delete from crew_email_invites e where e.crew_id = p_crew and e.claimed_by is null;
+  get diagnostics v_emails = row_count;
+  v_closed := v_closed + v_emails;
+
+  if v_closed > 0 and p_tell_organizer and not v_over then
+    perform _notify(c.created_by, 'crew_filled', 'Your ' || v_place || ' crew is full',
+                    case when v_closed = 1 then '1 invite or request nobody had answered was closed.'
+                         else v_closed || ' invites and requests nobody had answered were closed.' end,
+                    jsonb_build_object('crew', p_crew));
+  end if;
 end $function$;
 
 -- crew_creator_joins() · may call: service_role
@@ -3557,13 +3617,12 @@ declare
   v_cap int;
 begin
   select c.cap into v_cap from public.crews c where c.id = new.crew_id for update;
-  if v_cap is not null and v_cap > 0 and public.crew_spots_held(new.crew_id, null, new.email) >= v_cap then
+  if public.crew_at_size(new.crew_id, v_cap) then
     raise exception 'This crew is full'
       using errcode = 'P0001', hint = 'Raise the crew''s size to add more climbers.';
   end if;
   return new;
-end
-$function$;
+end $function$;
 
 -- crew_float_filings_drop_on_leave() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_float_filings_drop_on_leave()
@@ -3687,6 +3746,20 @@ begin
   return old;
 end $function$;
 
+-- crew_member_fills_crew() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_member_fills_crew()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if tg_op = 'INSERT' or old.status is distinct from 'confirmed' then
+    perform public.crew_close_if_full(new.crew_id, true);
+  end if;
+  return null;
+end $function$;
+
 -- crew_member_gone() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_member_gone()
  RETURNS trigger
@@ -3801,34 +3874,26 @@ CREATE OR REPLACE FUNCTION public.crew_members_respect_cap()
 AS $function$
 declare
   v_cap int;
-  v_email text;
 begin
-  if new.status not in ('confirmed', 'invited') then
-    return new;
-  end if;
-  if tg_op = 'UPDATE' and old.status in ('confirmed', 'invited') then
-    return new;  -- already held a spot
+  if tg_op = 'UPDATE' and (old.status = 'confirmed' or new.status is not distinct from old.status) then
+    return new;  -- already in, or nothing changed
   end if;
   if coalesce(current_setting('crew.creator_joins', true), '') = 'on' then
-    return new;  -- the organiser's own row
+    return new;  -- the organizer's own row
   end if;
   select c.cap into v_cap from public.crews c where c.id = new.crew_id for update;
-  if v_cap is null or v_cap <= 0 then
-    return new;  -- no limit
+  if not public.crew_at_size(new.crew_id, v_cap, new.user_id) then
+    return new;
   end if;
-  select lower(u.email) into v_email from auth.users u where u.id = new.user_id;
-  if v_email is not null and exists (
-       select 1 from public.crew_email_invites e
-        where e.crew_id = new.crew_id and e.claimed_by is null and lower(e.email) = v_email) then
-    return new;  -- claiming a spot an email invite already holds
+  -- Claiming an email invite (0070, 0076) as the crew fills: write nothing, and never raise. At sign-up a raise here
+  -- would refuse the ACCOUNT.
+  if tg_op = 'INSERT' and new.status = 'invited'
+     and (auth.uid() = new.user_id or (auth.uid() is null and pg_trigger_depth() > 1)) then
+    return null;
   end if;
-  if public.crew_spots_held(new.crew_id, new.user_id, null) >= v_cap then
-    raise exception 'This crew is full'
-      using errcode = 'P0001', hint = 'Raise the crew''s size to add more climbers.';
-  end if;
-  return new;
-end
-$function$;
+  raise exception 'This crew is full'
+    using errcode = 'P0001', hint = 'Raise the crew''s size to add more climbers.';
+end $function$;
 
 -- crew_propose_day(p_crew uuid, p_date date) · may call: authenticated, service_role
 CREATE OR REPLACE FUNCTION public.crew_propose_day(p_crew uuid, p_date date)
@@ -4238,20 +4303,17 @@ AS $function$
   end;
 $function$;
 
--- crew_spots_held(p_crew_id uuid, p_except_user uuid, p_except_email text) · may call: service_role
-CREATE OR REPLACE FUNCTION public.crew_spots_held(p_crew_id uuid, p_except_user uuid, p_except_email text)
- RETURNS integer
- LANGUAGE sql
- STABLE SECURITY DEFINER
+-- crew_size_fills_crew() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_size_fills_crew()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-  select (select count(*) from public.crew_members m
-           where m.crew_id = p_crew_id and m.status in ('confirmed', 'invited')
-             and m.user_id is distinct from p_except_user)::int
-       + (select count(*) from public.crew_email_invites e
-           where e.crew_id = p_crew_id and e.claimed_by is null
-             and lower(e.email) is distinct from lower(p_except_email))::int
-$function$;
+begin
+  perform public.crew_close_if_full(new.id, false);
+  return null;
+end $function$;
 
 -- crew_trip_day(p_crew uuid) · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_trip_day(p_crew uuid)
