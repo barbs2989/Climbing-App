@@ -8,7 +8,7 @@
   "turns": {
    "colorado": 5,
    "california": 4,
-   "utah": 2,
+   "utah": 3,
    "alaska": 2,
    "arizona": 1,
    "new_york": 1,
@@ -19,10 +19,10 @@
    "oregon": 1,
    "new_hampshire": 1
   },
-  "n": 21,
+  "n": 22,
   "last": {
-   "area": "co_boulder_canyon",
-   "batch": "dt-2026-12-30-fill-012"
+   "area": "ut_little_cottonwood_canyon",
+   "batch": "dt-2026-12-30-fill-013"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
@@ -42,7 +42,8 @@
    "or_smith_rock": 1,
    "ca_central_gorge": 1,
    "nh_mt_willard": 1,
-   "co_boulder_canyon": 1
+   "co_boulder_canyon": 1,
+   "ut_little_cottonwood_canyon": 1
   }
  },
  "verify": {
