@@ -1,0 +1,149 @@
+{
+ "skip_reasons": {
+  "or_bold_deli_flavor": "no descent given",
+  "or_great_arch_the_steppenwolf": "only names the arete to descend",
+  "or_illumination_rock_2_skylight": "two ropes or other ways down; descent stored",
+  "or_north_face_jam_crack": "another route anchor, access unconfirmed",
+  "or_polallie_creek_falls_white_whale": "tree rappels with no rope length",
+  "or_wombat_the_the_platypus_perspective": "walk-off is another route's; 5th class exit",
+  "pa_d_cat_wall_alley_cat": "bail from part-way",
+  "pa_e_the_grunge_wall_baby_face": "tree rappel with no rope length",
+  "pa_f_land_of_the_giants_crackly_corner": "points at another route",
+  "pa_main_wall_8_45_mph": "two-rope descent; rappels stored",
+  "pa_main_wall_8_banana": "walk-over stops part-way; rappel is two-rope option",
+  "pa_trail_valley_frigid_face_direct": "another route anchor, no rope length",
+  "pa_trail_valley_hugh_s_roof": "rap off with no detail",
+  "qc_04_le_triolet_c_est_pas_la_mer_ciboire": "anchor only, no descent given",
+  "qc_19_le_fou_la_valse_des_retrait_s": "no descent given",
+  "qc_3_droite_tronc": "bail after pitch one; rappels stored",
+  "qc_4_les_dalles_les_jumelles": "35 m rappel with no rope length",
+  "qc_a_main_cliff_castor": "two ropes or trees with no lengths",
+  "qc_a_secteur_d_tach_e_la_d_tach_e": "two rappels on 60 m too short for 61 m",
+  "qc_b_secteur_des_folles_margo_marjo": "sling on tree only",
+  "qc_b_secteur_des_folles_suzie_q_ute": "stated ropes do not cover route height",
+  "qc_d_le_grand_mur_r_f_rendum": "no rope length or walk-off direction",
+  "qc_e_la_grande_face_l_arete_des_comiques": "no single-rope count or length",
+  "qc_f_la_grotte_agr_able_surprise": "rappels use whole half-rope; rappels stored",
+  "qc_f_la_grotte_papillon": "one rappel shorter than stored route length",
+  "qc_g_le_pilier_chemin_double": "no rope length or walk-off direction",
+  "qc_g_le_toit_toit_m_me": "no descent from the top given",
+  "qc_g_les_voies_de_la_vire_octopus": "no descent given",
+  "qc_grand_duc_sector_toile_de_r_ve": "descent unconfirmed beyond pitch one",
+  "qc_h_hyp_rion_le_r_ve_de_pos_idon": "no descent given",
+  "qc_a_secteur_d_tach_e_le_cirque_volant": "rappel uses whole half-rope"
+ },
+ "on_ramparts_marshmallow_man": {
+  "area": "on_ramparts",
+  "set": {
+   "rappels": "None. Walk off from the top; the anchors there have no rings."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123055617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123055617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_ramparts_marshmallow_man.txt"
+   },
+   "changed": "Plain walk-off stated; descent note already stored."
+  }
+ },
+ "or_c_north_wall_north_slab_once_upon_a_time": {
+  "area": "or_c_north_wall_north_slab",
+  "set": {
+   "rappels": "Two rappels using the anchors with rap rings; a single 70 m rope will not reach the ground in one rappel from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123014204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123014204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_c_north_wall_north_slab_once_upon_a_time.txt"
+   },
+   "changed": "Two rappels stated, pitches of 80 ft and 60 ft; the double-rope option is left out."
+  }
+ },
+ "or_hidden_wall_2_hidden_entry": {
+  "area": "or_hidden_wall_2",
+  "set": {
+   "descent_text": "From the chain anchor at the top, rappel back down the route in two rappels on a 70 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124279751"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124279751": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_hidden_wall_2_hidden_entry.txt"
+   },
+   "changed": "Two rappels with a 70 m rope stated; rappel line already stored."
+  }
+ },
+ "or_moondial_the_se_ridge": {
+  "area": "or_moondial_the",
+  "set": {
+   "descent_text": "With one 60 m rope, three rappels get you down, using either the notch and then the cave's left side, or the west ridge, keeping right of the cave."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122049585"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122049585": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_moondial_the_se_ridge.txt"
+   },
+   "changed": "Both stated three-rappel lines on a 60 m rope; rappel line already stored."
+  }
+ },
+ "or_twilight_zone": {
+  "area": "or_fantasy_island",
+  "set": {
+   "descent_text": "From the finish you can walk off onto the Cosmos Ramp."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117728403"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117728403": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_twilight_zone.txt"
+   },
+   "changed": "Walk-off stated; the chain rappel is left out for lack of a rope length."
+  }
+ },
+ "qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle_la_voie_de_paul": {
+  "area": "qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle",
+  "set": {
+   "rappels": "Two rappels on a single 70 m rope.",
+   "descent_text": "From the top, get down in two rappels with a 70 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203346030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203346030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle_la_voie_de_paul.txt"
+   },
+   "changed": "Two rappels with a 70 m rope stated."
+  }
+ },
+ "qc_h_hyp_rion_les_anges_gardiens": {
+  "area": "qc_h_hyp_rion",
+  "set": {
+   "rappels": "Two rappels; a 70 m rope is required.",
+   "descent_text": "From the top, get down in two rappels. A 70 m rope is required."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203862018"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203862018": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_h_hyp_rion_les_anges_gardiens.txt"
+   },
+   "changed": "Two rappels and a required 70 m rope stated."
+  }
+ }
+}
