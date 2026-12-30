@@ -54,7 +54,7 @@ All of it is in `lib/db-crews.js`. A "use…" function reads and keeps a screen 
 
 **Inviting somebody.**
 1. `addCrewMember()` adds a `crew_members` row marked `invited`. A second tap on the same person changes nothing.
-2. The database refuses it if the crew is full, if they blocked the inviter, or if they do not take invites from them.
+2. The database refuses it if the crew is full, if either has blocked the other, or if they do not take invites from them.
 3. Their phone gets "Invited you to the … crew".
 4. They accept (`confirmed`) or decline (the row is deleted). A decline tells the organizer. When the crew fills first, the invite is closed and they are told.
 

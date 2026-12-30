@@ -45,13 +45,13 @@ From top to bottom. A section with nothing to say is left out, unless noted.
 
 **Closing Finish setting up.**
 1. The ✕ hides it and stores that on this device, for this account.
-2. If grades, bio, availability or verification are still missing, the bell then carries "Finish setting up your profile — add grades, a bio and availability."
+2. If grades, bio, availability or verification are still missing, the bell then carries "Finish setting up your profile — add grades, a bio and availability." It waits until the profile has been read, and an email check that has not answered does not count as unverified.
 
 ## States and edge cases
 
 - **Name.** For a signed-in climber the greeting line stays invisible until the profile is read, then shows once with the right name. A name remembered on the device is used meanwhile.
 - **Loading.** Finish setting up waits for the profile, verification, zip, groups, logbook and downloads. First pitches waits for partners, objectives and logs. Get started waits for partners, objectives and crews.
-- **Could not load.** Your next climb says "Couldn't load your crews. Check your connection and try again." or, with no crew to show, "Couldn't load your objectives and target days. Check your connection and try again." The *My objectives* and *My crews* tiles add "couldn't load". Climbing lists says your progress is safe because it comes from your logs. First pitches hides itself. A read that failed never counts as "you have none".
+- **Could not load.** Your next climb says "Couldn't load your crews. Check your connection and try again." or, with no crew to show, "Couldn't load your objectives and target days. Check your connection and try again." The *My objectives* and *My crews* tiles add "couldn't load". Climbing lists says your progress is safe because it comes from your logs. First pitches hides itself. Finish setting up leaves out its grades, bio, availability, home city and photo rows until the profile can be read. A read that failed never counts as "you have none".
 - **Guest.** No name, no next climb, no First pitches, no lists. Notifications says "Sign in to get notifications" with a *Sign in* button. Pinned states explains that downloads live in this browser.
 - **Offline.** Saved states still open.
 - **A section crashes.** Only that section is replaced, with "Something went wrong loading this section" and *Try Again*. The crash is reported.

@@ -107,7 +107,7 @@ On `user_notices` a trigger refuses any change to the owner, kind, title, body, 
 
 Refusal messages include "sign in to report content", "you cannot report your own content", "you have filed a lot of reports today — try again tomorrow", and "only ClimbMatch Safety can take content down".
 
-A block is one-way in the table, but some effects reach both sides: friend requests and vouches are refused either way. Messages and crew invites from the blocked person to the blocker are refused.
+A block is one-way in the table, but some effects reach both sides: friend requests and vouches are refused either way. Messages from the blocked person to the blocker are refused. A crew invite is refused both ways; the organizer is told why only when the block is their own (0706).
 
 ## Reads and writes
 
@@ -128,7 +128,7 @@ The background functions `notify-safety-report` and `screen-content` work with t
 
 - A new row in `user_reports`, `content_reports` or `moderation_appeals` sends a notice to every admin, with a 24-hour target.
 - The email goes only if a mailer is configured, only for your own open report under 30 minutes old, once per report. Limits: 30 per hour per network address and 30 per day per climber. Reasons "A child may be at risk", "Threats or violence" and "Someone is in danger" are marked URGENT.
-- A block ends any friendship or pending request between the two, cancels an unanswered crew invite from one to the other (0705), and silences vouches between them.
+- A block ends any friendship or pending request between the two, cancels a crew invite or a request to join still waiting between them (0705, 0706), and silences vouches between them.
 - Content turned `held` or `removed` is broadcast on the live channel `moderation`, for tables that carry that trigger (comments among them), so open screens drop it.
 - Deleting an account: `blocked_users`, `restricted_users`, `account_standing`, `moderation_appeals` and `user_notices` rows go with it. In `user_reports` and `content_reports` the reporter is emptied and the report stays. Reports about the person stay too. `moderation_actions` keeps the row and empties `actor`. Deleting a report deletes its AI suggestion and leaves the log row. Deleting a photo deletes its `content_reports` rows.
 - Your data export includes your blocks, restrictions, reports, appeals, standing and notices, not the decision log.

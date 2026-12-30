@@ -51,7 +51,7 @@ Also on the first two:
 **Signing out** (Settings or the Menu).
 1. The guest mark is cleared and this device stops getting phone notifications for the account (it waits at most 3 seconds for that).
 2. The session is ended at the service. If that cannot be reached, it is removed from the device anyway.
-3. What the app had loaded is forgotten, except the kinds of data it keeps for offline use.
+3. What the app had loaded is forgotten, except the kinds of data it keeps for offline use. The last climber's profile, objectives, lists and groups go too, so *View as guest* in the same tab starts empty.
 
 ## States and edge cases
 
