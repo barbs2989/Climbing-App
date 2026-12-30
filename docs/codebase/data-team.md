@@ -156,6 +156,18 @@ page, unless that crag has its own confirm. Before 2026-12-30 it did not: 58 fac
 beside a copy the Reviewer had doubted. Read by hand, 34 were right (the doubt was about the other place) and 24
 were taken out and unlocked (`records/undo/dt-doubted-facts-out-*`).
 
+### Values the script turns down by itself
+
+- **An elevation only Mountain Project gives.** The site works it out from its own pin, and its pins are never evidence
+  here. On 2026-12-30, 18 of the 23 crag elevations the team had put live rested on it alone; set against the
+  government ground survey at our own pin, 12 were within 30 ft and stayed, and 6 were 55 to 189 ft off and were
+  blanked (`records/undo/dt-pin-elevations-out-*`).
+- **A remark in place of a value**: "type not stated", or an anchor that is "newly replaced".
+- **A canyon's side given as the `face`**: the east wall of a canyon faces west, so it reads backwards there.
+
+A re-check also passes over a stored **0 pitches**: it is the catalog's default on about 185,000 climbs and means
+nobody recorded a count, so a publisher saying 1 is not a disagreement for the owner.
+
 ## The copy check (`scripts/data-team/copycheck.mjs`)
 
 A text fails when any of these is true:
@@ -342,7 +354,7 @@ About 6,300 tokens a field written. What it taught, all now in the scripts and p
 - The evidence script finds a quote by its words. A page that states a fact only in a table image or a PDF scan
   reads as "not on the page".
 - The copy check sees only pages the batch cited. Text that matches a page nobody cited is caught later by
-  `audit:copied-prose`.
+  `npm run audit:copied-prose -- --live`, run by hand: it fetches every cited page again, so it is not in the rotation.
 
 ## A text that could not be compared is not written (2026-12-27)
 
