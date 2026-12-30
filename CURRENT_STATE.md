@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Putting one trip reminder away no longer silences the later ones (2026-12-30)**: an *Upcoming climb* reminder you archived, cleared or read comes again, as new, when the crew moves to another day, and the reminder to write up a logged climb is kept climb by climb. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **A block covers requests to join a crew, and your own new invites (2026-12-30)** (owner’s decision, 0706): a request still waiting between a crew’s organizer and the climber who asked goes when either blocks the other, and nobody is told. An organizer who tries to invite somebody they blocked is told to unblock them first, and *Climb with them again* leaves them out. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **Signing out clears the last climber's profile, objectives, lists and groups (2026-12-30)**: *View as guest* in the same tab starts empty, as it does after a reload. → [profile-and-settings](docs/features/profile-and-settings.md)
 - **Blocking somebody cancels a crew invite still waiting between you (2026-12-30)** (owner’s decision, 0705): an unanswered invite from a crew’s organizer goes when either of the two blocks the other, and nobody is told. Crews already joined and requests to join stay as they were, and unblocking does not bring the invite back. → [logbook, crews and home](docs/features/logbook-crews-home.md)
