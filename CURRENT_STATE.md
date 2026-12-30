@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **A climber who turned around on your objective is no longer announced as having climbed it (2026-12-30)**: the notification says “tried”, “turned around on” or “worked on”, and “logged” for a fall or a hang; “climbed” is only for a finished climb. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **Signing out clears the last climber's profile, objectives, lists and groups (2026-12-30)**: *View as guest* in the same tab starts empty, as it does after a reload. → [profile-and-settings](docs/features/profile-and-settings.md)
 - **Blocking somebody cancels a crew invite still waiting between you (2026-12-30)** (owner’s decision, 0705): an unanswered invite from a crew’s organizer goes when either of the two blocks the other, and nobody is told. Crews already joined and requests to join stay as they were, and unblocking does not bring the invite back. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **Editing a logged climb no longer risks the partner names typed on it (2026-12-30)**: when those names could not be read, the climb is saved without touching them, the form says they haven’t loaded, and they are asked for again once a minute. → [logbook-crews-home](docs/features/logbook-crews-home.md)
