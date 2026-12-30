@@ -74,7 +74,7 @@ The route page is the page for one climb. This page describes what surrounds the
 - **Area could not load:** Overview says the peak, range and walk-in are missing until the connection returns.
 - **Offline, climb saved:** "No service. This is the copy saved on this device", with its age. **Offline, not saved:** "Showing what is on this device. Anything else needs a connection."
 - **A crash on this page** shows an error card for the climb and leaves the rest of the app working. The crash report names the tab.
-- **Guest, Save:** kept on the device, with "Saved on this device — sign in to save objectives to your account". **Rate:** the sign-in window opens. **Share to a friend:** "Sign in to share climbs with friends". **Edit:** "Log in to suggest an edit — nothing was sent".
+- **Guest, Save:** kept on the device, with "Saved on this device — sign in to save objectives to your account". **Rate**, **Log** and reporting conditions: the sign-in window opens. **Share to a friend:** "Sign in to share climbs with friends". **Edit:** "Log in to suggest an edit — nothing was sent".
 - **Stars:** the average of all votes from `route_star_summary`; without one, the average of the reports' stars; without those, the stored figure.
 - **Limits:** the page reads the 60 newest reports and 30 newest tracks. "Load more" on the tracks page adds the same again.
 - **Reduced motion:** changing tab normally slides the page 40 pixels in a fifth of a second. With reduced motion set on the device it does not.

@@ -912,6 +912,15 @@ try {
     if (!(await tap("Log a past climb"))) throw new Error("the 'Log a past climb' button is not present");
     const after = await page.innerText("body");
     if (after === before) throw new Error("'Log a past climb' changed nothing -- the picker did not open");
+    // SIGNED OUT, with the database on, the picker must NOT open (2026-12-30): nothing keeps a guest's log, so a guest
+    // is asked to sign in first. This walk is always signed out, so with a database that is the pass; without one the
+    // picker opens as before. check:new-climber-journey taps the same picker signed in.
+    if (USE_DB || enteredAsGuest) {
+      const seen = await page.evaluate(() => ({ picker: !!document.querySelector('[role="dialog"][aria-label="Log a climb"]'), signIn: !!document.querySelector('[role="dialog"][aria-label="Welcome back"], [role="dialog"][aria-label="Create your account"]') }));
+      if (seen.picker) throw new Error("'Log a past climb' opened the picker for a guest, whose log nothing keeps");
+      if (!seen.signIn) throw new Error("'Log a past climb' does not ask a guest to sign in");
+      return;
+    }
     if (!/Pick a state|Log a past climb/i.test(after)) throw new Error("the picker opened but offers no way to choose a climb");
   });
 
