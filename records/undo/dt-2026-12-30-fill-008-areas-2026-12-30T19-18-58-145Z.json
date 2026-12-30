@@ -1,0 +1,44 @@
+{
+ "job": "dt-2026-12-30-fill-008-areas",
+ "table": "areas",
+ "at": "2026-12-30T19:18:58.145Z",
+ "rows": [
+  {
+   "id": "ca_faulty_tower",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "Keep gates clear and get your car fully off the pavement. Camping and overnight parking are not allowed at the access points."
+   }
+  },
+  {
+   "id": "ca_social_platform",
+   "before": {
+    "season_months": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "parking_note": "The Central Gorge lot is about 4.8 miles along Gorge Road. Park off the pavement and do not block gates. Overnight parking and camping are not allowed at access points.",
+    "approach": "Allow 15 minutes from Central parking. The way down is a steep gully with 2nd and 3rd class steps, and people climb below the upper trail, so take care not to knock rocks loose. You come out on a dirt road, with a toilet at the base of the trail. Social Platform is straight across the river from here, and a bridge gets you over.",
+    "approach_min": 15
+   }
+  }
+ ]
+}

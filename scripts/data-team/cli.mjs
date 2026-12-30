@@ -24,7 +24,7 @@ import { NPM, NPM_PRE } from "../lib/npx.mjs";
 import { fileURLToPath } from "node:url";
 import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } from "./batch.mjs";
 import { fieldOf, needsWriter } from "./fields.mjs";
-import { planBatch, nextArea, markArea } from "./plan.mjs";
+import { planBatch, nextArea, markArea, cameUpDry } from "./plan.mjs";
 import { checkBatch as checkEvidence, applyVerdicts, reviewList, reviewReps, pageFile, mergeAgreeing, refusal } from "./evidence.mjs";
 import { checkBatch as checkCopy, passagesFor, MAX_ROUNDS, EDITOR_PASS } from "./copycheck.mjs";
 import { logEntries, appendLog, readBoard, writeBoard, scoreBatch, diversity, byPublisher, logTotals, readLessons, adoptLesson, lessonsFor, watched, group3, SAMPLE_WATCH_ONE_IN } from "./learn.mjs";
@@ -526,6 +526,7 @@ async function main() {
       counts: { publishers: div.publishers, confirmed: div.total, top_share: div.top ? Math.round(div.top.share * 100) : 0, ...Object.fromEntries(Object.entries(tot).map(([k, v]) => ["log_" + k, v])) },
       detail: { publishers: pubs, lessons: Object.entries(lessons).flatMap(([role, l]) => l.slice(-3).map((text) => ({ role, text }))).slice(-9) }, note: null }, { online: false });
     b.recorded = new Date().toISOString(); saveBatch(b);
+    if (cameUpDry(b)) for (const id of b.areas) { markArea({ id }, b.line, "nothing open"); out(`${id} came up dry: it rests for 90 days`); }
     const by = entries.reduce((m, e) => ((m[e.outcome] = (m[e.outcome] || 0) + 1), m), {});
     out(`research log: ${entries.length} fields recorded (${Object.entries(by).map(([k, v]) => `${v} ${k}`).join(", ")})`);
     return out(`sources: ${div.publishers} publishers have supplied confirmed facts${div.top ? `; the most used supplies ${Math.round(div.top.share * 100)}%` : ""}`);

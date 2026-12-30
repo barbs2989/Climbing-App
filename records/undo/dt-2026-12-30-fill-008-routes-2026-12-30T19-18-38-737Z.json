@@ -1,0 +1,485 @@
+{
+ "job": "dt-2026-12-30-fill-008-routes",
+ "table": "routes",
+ "at": "2026-12-30T19:18:38.737Z",
+ "rows": [
+  {
+   "id": "ca_from_chocolate_to_morphine",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 13,
+    "location": "At the flake below the tower's main dihedral.",
+    "rock": "Volcanic tuff",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Your phone has no service down in the gorge, and that includes this route."
+   }
+  },
+  {
+   "id": "ca_chocolateland_variation",
+   "before": {
+    "location": null,
+    "rock": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "Shares its start with From Chocolate to Morphine.",
+    "rock": "Volcanic tuff",
+    "rope_note": "Use a 70 m rope and tie a knot in the end before you lower.",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Expect no signal on this climb. The whole gorge is without cell service."
+   }
+  },
+  {
+   "id": "ca_lalaland",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 12,
+    "location": "Finger crack immediately left of the main dihedral.",
+    "crux": "In the steep right-facing dihedral on the upper part of the route.",
+    "rock": "Volcanic tuff",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Cell coverage does not extend down into the gorge."
+   }
+  },
+  {
+   "id": "ca_over_the_top",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 16,
+    "crux": "On the overhanging headwall, about 3 bolts up.",
+    "rock": "Volcanic tuff",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "There is no calling out from here: phones get no service in the gorge."
+   }
+  },
+  {
+   "id": "ca_perched",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "The leftmost route on the tower's farthest north-facing side.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Your phone will not get a signal down in the gorge."
+   }
+  },
+  {
+   "id": "ca_crybaby",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "location": "The next line right of Cottage Cheese.",
+    "crux": "Low on the route, and only a few moves long.",
+    "rock": "Volcanic tuff",
+    "anchor": "Mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Once you are down in the gorge, cell service is gone."
+   }
+  },
+  {
+   "id": "ca_desert_storm",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "rock": "Volcanic tuff",
+    "anchor": "Mussy lower-off",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Do not count on a phone for this route. The gorge has no cell service."
+   }
+  },
+  {
+   "id": "ca_faulty_tower_just_desserts",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "Same start as Lalaland.",
+    "crux": "The steep overhang above the lower section of Lalaland.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "There is no cell service in the gorge."
+   }
+  },
+  {
+   "id": "ca_crash_landing",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 5,
+    "location": "A little uphill from From Chocolate to Morphine, at the point where the trail gets worse.",
+    "crux": "The bouldery moves off the ground.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "You are out of cell range for as long as you are down in the gorge."
+   }
+  },
+  {
+   "id": "ca_faulty_tower_cottage_cheese",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "rock": "Volcanic tuff",
+    "anchor": "Mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    },
+    "comms": "Phones have no service once you are down in the gorge."
+   }
+  },
+  {
+   "id": "ca_santana",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 19,
+    "location": "Far right end of Social Platform, stepping off the retaining wall onto an arete.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_abraxas_finish",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Directly above Santana, on the exposed vertical face. You reach it by climbing Santana first.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_spinal_fracture",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_bone_up",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Right side of Social Platform, on the face immediately right of the corner crack.",
+    "crux": "Two of them: one at the third bolt, another at the eighth.",
+    "rock": "Volcanic tuff",
+    "anchor": "2 half-inch bolts with mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_chillin_at_the_grill",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "rock": "Volcanic tuff",
+    "anchor": "mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_skeletons_in_the_closet_2",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "location": "Lower tier of Social Platform, on the wall that faces south. Look for a seam running through a bulge.",
+    "rock": "Volcanic tuff",
+    "anchor": "mussy hooks, out left at about 75 ft",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_social_platform_ned_guy_s_proud_pearl_necklace",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Getting from the second-to-last bolt to the jug. For shorter climbers, it is from the last bolt to the crack.",
+    "rock": "Volcanic tuff",
+    "anchor": "mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_tumbling_dice",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Immediately past the first bolt on the face pitch.",
+    "rock": "Volcanic tuff",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_social_platform_juice_weasel",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "crux": "The moves leaving the first anchor.",
+    "rock": "Volcanic tuff",
+    "anchor": "hook anchor",
+    "rope_note": "Use an 80 m rope. With less, lower to a lower anchor, pull the rope and lower again.",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  },
+  {
+   "id": "ca_bats_in_the_belfry",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Starts where Skeletons in the Closet leaves off and continues up the wall above it.",
+    "crux": "Close to the top of the route.",
+    "rock": "Volcanic tuff",
+    "anchor": "mussy hooks",
+    "access": {
+     "land_manager": "Los Angeles Department of Water and Power",
+     "closures": "closed to public during LADWP high-flow releases down the gorge; flow releases court-mandated almost annually, 18 of every 20 years"
+    },
+    "emergency": {
+     "county": "Mono"
+    }
+   }
+  }
+ ]
+}

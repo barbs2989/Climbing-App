@@ -27,6 +27,8 @@ import { stampErrors, stamp, dir } from "./batch.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ENRICH = path.join(ROOT, "scripts", "enrich-approach-rappel-bivy.mjs");
 const clip = (s, n = 24) => String(s).split(/\s+/).slice(0, n).join(" ");
+/** Object parts that hold a remark, not a value: two confirmed ones are both true, so both are kept. */
+const ADDS_UP = new Set(["closures", "driveNote", "notes"]);
 const show = (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s.length > 80 ? s.slice(0, 77) + "..." : s; };
 
 /** The ledger entry for one published field, or null when there is nothing the ledger will accept. */
@@ -104,7 +106,16 @@ export function buildPublish(b, { now = new Date() } = {}) {
       if ((t.discipline === "scrambling" || /^class\s*[1-3]\b/i.test(String(t.grade || ""))) && ["what_to_bring", "detailed_rack", "pro_tips", "rope_note"].includes(key) && /\b(rope|rappel|belay|harness)/i.test(JSON.stringify(value))) { out.held.push({ target: t.id, field: key, why: "it tells a scrambler to bring a rope; a scramble is never roped" }); out.counts.held++; continue; }
     } else if (f.shape === "object") {
       value = {};
-      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k)) value[k] = x.value; }
+      // TWO CONFIRMED FACTS FOR ONE PART. The last one used to win unseen: "closed to the public during the releases"
+      // was replaced by "releases are court-mandated", and 20 pages would have lost the closure (dt-2026-12-30-fill-008).
+      // Free-text notes add up, so they are joined; any other part with two values is left out and listed.
+      const parts = {};
+      for (const x of mine) { const k = String(x.field).split(".")[1]; if (k && f.keys.includes(k) && !(parts[k] = parts[k] || []).some((v) => JSON.stringify(v) === JSON.stringify(x.value))) parts[k].push(x.value); }
+      for (const [k, vals] of Object.entries(parts)) {
+        if (vals.length === 1) value[k] = vals[0];
+        else if (ADDS_UP.has(k)) value[k] = vals.join("; ");
+        else { out.parked.push({ target: t.id, field: `${key}.${k}`, why: `${vals.length} different values were confirmed: ${vals.map(show).join(" / ")}` }); out.counts.needs_you++; }
+      }
       if (!Object.keys(value).length) continue;
     } else {
       const vals = [...new Map(mine.map((x) => [JSON.stringify(x.value), x])).values()];
