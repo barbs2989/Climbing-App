@@ -64,6 +64,8 @@ The file also passes on everything in `supabase/functions/_shared/fireData.js`, 
 
 **Alerts for objectives.** Saved objectives are grouped by place, to 0.01°, up to 15 places. A place makes an alert only for a current fire that would be red, or a Red Flag Warning in effect now. One fire or warning gives one alert, naming the nearest objective and counting the rest.
 
+These alerts are asked for again while the app is open: every 10 minutes in front (`lib/alertRefresh.js`), when a notification list opens and the answer is over 5 minutes old, and on coming back to the app or to a signal once it is past its fresh time below. If the app was opened with no signal and stays in front, the next of those asks, not the signal itself, fills them in.
+
 ## States and edge cases
 
 - **Loading.** The panel says "Checking federal fire reports…". The map list says "updating…".

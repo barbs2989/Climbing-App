@@ -57,6 +57,8 @@ The bell's list: everything that waits on your answer or that happened around yo
 3. The highlight stays while you look, and goes when a list is opened again more than 2 minutes later.
 4. After 0.8 seconds without another change, the lists of seen, archived and cleared ids are saved to `notification_state`. The account's copy is read first and merged, so two devices do not undo each other.
 
+**Staying up to date.** While the app is in front, what other climbers do to you is asked again every 2 minutes, and news every 10, fires and red flag warnings at your objectives included. Opening a list asks for whatever is over a minute old (fires and warnings: over 5). Coming back to the app does the same for most rows; there, fires wait until they are 10 minutes old. Crews are also live.
+
 **Archiving, clearing and restoring.**
 1. *Archive* hides the row and puts it under Archived. A notice is also marked read in `user_notices`.
 2. *Clear* hides it for good. A notice is deleted from `user_notices`; if that fails, the row comes back.
@@ -132,6 +134,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 - `src/components/NotifMore.tsx`: an unfolded row. `src/components/NotifWhen.tsx`: "3h". `src/components/PushAskCard.tsx`: the phone card.
 - `lib/LogTagConfirmations.jsx`: climb tags. `src/components/ListPage.tsx`: the Archived page.
 - `lib/push.js`: `usePush()`, `enablePush()`, `disablePush()`, `snoozeAsk()`.
+- `lib/alertRefresh.js`: asking the list's reads again.
 - `lib/alertsList.js`: what waits on you and the rest, for Home and the website's side panel, and the count.
 - `ClimbMatch.jsx`: `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
 - `lib/db-moderation.js`, `lib/db-profile.js`, `lib/db-comments.js`, `lib/db-groups.js`, `lib/db-crews.js`, `lib/db-social.js`, `lib/db-logs.js`, `lib/db-contributions.js`: the reads and writes.
