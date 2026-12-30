@@ -60,7 +60,7 @@ The Logbook is your own record: climbs you want to do, climbs you have done, cha
 - **The account refused it:** "Not saved to your account. Open it and check the date and numbers".
 - **Typed partner names not loaded:** the log form says "Names you typed on this climb before haven’t loaded. They’re safe." It takes no new typed name until they have; tagging people works, and saving leaves the stored names alone.
 - **A delete that fails:** the climb comes back: "Couldn't delete that — it's still in your logbook. Try again."
-- **Guest:** climbs can be logged "on this device — sign in to keep it".
+- **Guest:** nothing keeps a guest's log, so *Log*, *Log a past climb* and *Report conditions* open the sign-in window instead of the form, with "Sign in first — climbs and reports are saved to your account."
 - **Import:** a climb that could not be looked up because of the connection is counted apart from one that is not in the catalog.
 - **Private climb:** its link opens the climb's page, not the report.
 - **Year with no climbs:** "Nothing logged in 2026 yet."
