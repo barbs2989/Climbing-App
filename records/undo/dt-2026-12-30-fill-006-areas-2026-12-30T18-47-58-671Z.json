@@ -1,0 +1,25 @@
+{
+ "job": "dt-2026-12-30-fill-006-areas",
+ "table": "areas",
+ "at": "2026-12-30T18:47:58.671Z",
+ "rows": [
+  {
+   "id": "bc_penny_lane",
+   "before": {
+    "approach_min": null
+   },
+   "wrote": {
+    "approach_min": 10
+   }
+  },
+  {
+   "id": "bc_wall_area",
+   "before": {
+    "approach": null
+   },
+   "wrote": {
+    "approach": "From the lot on Loggers Lane, head to its far right side and look for a wooden map board. The trail begins there."
+   }
+  }
+ ]
+}

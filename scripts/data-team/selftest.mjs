@@ -284,6 +284,11 @@ b7.line = "verify"; b7.targets[0].stored = { pitches: 0 }; b7.targets[0].wanted 
 b7.facts = [{ ...b4.facts[0], field: "pitches", value: 1 }];
 const p7 = pub.buildPublish(b7);
 b7.targets[0].stored = { pitches: 2 };
+const partFact = (id, field, value) => ({ id, target: "rp", field, value, evidence: [{ url: "https://x.gov/a", publisher: "x", group: "x", official: true, found: "exact", quote: String(value) }], final: { usable: true, level: "locked", method: "official-1" } });
+const bp = { id: "dt-part", line: "fill", texts: [], targets: [{ kind: "route", id: "rp", area_id: "a", discipline: "sport", wanted: ["access"], was: { access: null } }], facts: [partFact("a1", "access.closures", "Closed during releases"), partFact("a2", "access.closures", "Releases come most years"), partFact("a3", "access.land_manager", "Agency One"), partFact("a4", "access.land_manager", "Agency Two")] };
+const pp = pub.buildPublish(bp), partSet = (pp.routeJob.find((r) => r.id === "rp") || { set: {} }).set.access || {};
+ok(partSet.closures === "Closed during releases; Releases come most years", "two confirmed closure facts are joined, the last does not replace the first");
+ok(partSet.land_manager === undefined && pp.parked.some((x) => x.field === "access.land_manager"), "any other part with two confirmed values is left out and listed");
 ok(!p7.parked.length && !p7.counts.confirmed_live && pub.buildPublish(b7).parked.length === 1, "0 pitches is nothing recorded, not a figure a publisher disagrees with; 2 against 1 is");
 
 // ── 7. the research log, the scoreboard, the queue ────────────────────────────────────────────────────────────
@@ -317,6 +322,8 @@ ok(plan.pickArea(pri, {}).id === "ut_a", "the queue starts with the area that la
 ok(plan.pickArea(pri, { turns: { utah: 60 }, n: 60 }).state !== "utah", "a state that has had many turns yields to the others");
 ok(plan.pickArea(pri, { n: 3 }).id === "wa_p" && plan.pickArea(pri, { n: 3 }).focus === "mountain", "every fourth batch goes to the mountain disciplines");
 ok(plan.pickArea(pri, { done: { ut_a: { at: new Date().toISOString() } } }).id === "ut_b", "an area with nothing open is left alone");
+ok(plan.pickArea(pri, { visits: { ut_a: 1 } }).id === "ut_b" && plan.pickArea(pri, { visits: { ut_a: 1, ut_b: 1 } }).id === "ut_a", "a visited area lets the state's next one go first, then comes round again");
+ok(plan.cameUpDry({ line: "fill", published: { applied: true, fields: [] } }) && !plan.cameUpDry({ line: "fill", published: { applied: true, fields: Array(40).fill("a/b") } }) && !plan.cameUpDry({ line: "verify", published: { applied: true, fields: [] } }), "a fill that publishes almost nothing rests its area; a re-check does not");
 // A pitch list with no numbers is numbered by its order; a half-numbered one is refused, and so is a row with no notes.
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ notes: "The ramp." }, { notes: "The pillar." }])).length === 0 && numberPitches([{ notes: "a" }, { notes: "b" }])[1].pitch === 2, "an unnumbered pitch list is numbered by its order");
 ok(shapeErrors(F("pitch_detail"), numberPitches([{ pitch: 1, notes: "a" }, { notes: "b" }])).length === 1 && shapeErrors(F("pitch_detail"), [{ pitch: 1 }]).length === 1, "a half-numbered pitch list, or a row with no notes, is refused");

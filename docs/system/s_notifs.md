@@ -63,6 +63,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 3. *Restore* brings an archived row back, and marks a notice unread again.
 4. *Archive all* archives every row and every friend request. Nothing is deleted.
 5. Clearing an archived friend request declines it.
+6. Putting away an *Upcoming climb* reminder is for that crew and that day: if the crew moves to another day, the reminder comes again. Putting away "You logged … but haven’t written it up" is for that one logged climb.
 
 **Accepting a friend request.**
 1. The climber moves to your friends at once and the row leaves.
