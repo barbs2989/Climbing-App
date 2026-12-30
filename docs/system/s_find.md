@@ -68,7 +68,7 @@ Find is one search with two answers: open crews you can ask to join, and climber
 - **Failed:** "Couldn't search climbers right now — check your connection and try again."; "Couldn't load open crews, so this is not every crew out there."; "Part of this search failed, so some climbers may be missing." A failed filter says the list is not narrowed by it; a failed gender check shows nobody.
 - **Empty:** "Ways to find a partner" with "Search anywhere", a wider distance, "Pick an area" or "See everyone". For crews: "No open crews here yet." or "No open crews match your filters."
 - **Limits:** 50 climbers a search and 24 when browsing ("This list stops at …"); the newest 200 crews are read and 10 show before "Show all".
-- **Guest:** crews can be browsed, without who is in them or their note. Climbers are for signed-in climbers. Asking to join opens sign-in.
+- **Guest:** crews can be browsed, without who is in them or their note. Climbers are for signed-in climbers: that list says "Sign in to see climbers" with a Sign in button, and no count. A climber found by name shows "Sign in to see your match" where the match % goes. Asking to join opens sign-in.
 - **No zip code:** a box asks for one. It must be five digits.
 - **Location refused:** "Location permission was denied — allow it in your browser, or search near your zip."
 - **Shared link:** "This crew link has expired or was turned off by its organizer."
