@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **The agent team works on two screen problems at once (2026-12-30)** (owner): one correction of a fix that was sent back and one new fix, so finished work no longer waits behind new work. Every other specialist keeps one at a time. → [system map](docs/codebase/system-map.md)
 - **The log form says which climb you picked (2026-12-30)**: under the name it shows the grade and place, as the search row does, so the wrong one of several climbs with one name is seen before it is saved. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **Putting one trip reminder away no longer silences the later ones (2026-12-30)**: an *Upcoming climb* reminder you archived, cleared or read comes again, as new, when the crew moves to another day, and the reminder to write up a logged climb is kept climb by climb. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **Home does not call an unread profile an empty one (2026-12-26)**: when your profile could not be read (no signal), *Finish setting up* asked a finished climber for grades, a bio and availability, and the bell could say the same. Those three rows and the bell reminder now wait for the profile. `TodayTab.tsx`, `ClimbMatch.jsx` → [logbook-crews-home](docs/features/logbook-crews-home.md)

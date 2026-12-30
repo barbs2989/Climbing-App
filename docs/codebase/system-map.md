@@ -112,7 +112,8 @@ now what happens; `"autoApprove": false` in `config.json` brings the waiting bac
 `scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `senior`, `review`), which refuses a move the
 present state does not allow.
 
-A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist,
+A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist
+(the Screens agent's area takes two, one correction and one new fix: below),
 freshest first (`launchOrder`), four fixes a day, and never while this Mac is short of memory or, for an agent
 that will build, already overloaded (the same limits as the note runner; the Reviewer only reads, so only memory
 holds it back). The chart says
@@ -147,11 +148,16 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
 - **An approved problem still waits for its specialist.** One problem at a time per specialist holds for approvals
   too. (Until 2026-12-27 it did not: eight approvals in a row started five sessions together and took the Mac's load
   to 500.)
+- **The Screens agent's area takes two at once** (owner, 2026-12-30; `pairAreas` in `scripts/system-team/config.json`): one
+  CORRECTION (the problem has a pull request already) and one NEW fix, never two of a kind (`busyFor`). Three finished
+  fixes had waited behind new work until two of them no longer merged. The Senior engineer often makes the correction,
+  and still does one job at a time over all areas. The memory, load and daily limits are the same. Empty the list to go
+  back to one.
 - **When the team is stuck, the Senior engineer takes over** (owner, 2026-12-26: "a senior engineer agent"). `toSenior` marks
   the problem (`evidence.senior`) and asks the owner for another try; `workerOf` then sends it to the Senior engineer
   instead of the agent that failed. A specialist hands on early with `senior <id>`. The problem keeps its area
   (`agent`), so `waitsForOwner` holds the same things for the owner, and `busyFor` keeps it to one job at a time and
-  out of an area where a specialist is at work. (Until then an approved retry went back to the writer.)
+  out of an area where a specialist is at work, a paired area excepted. (Until then an approved retry went back to the writer.)
 - **Approving a fix the Reviewer blocked twice gives it one more try**, with the Reviewer's reason (`blockedAsIs`). Nothing is merged unless the Reviewer then agrees. If the pull request
   has changed since the block, it is read again instead.
 - **A red check goes to whoever can fix what it tests.** `checkAgents` in `scripts/system-team/config.json` sends
@@ -275,7 +281,7 @@ brief gains `confirm-seen.md`), then the owner's to approve. `better` is one sma
   (a read the code declares; for a save, one verb from a fixed list). The Screens agent reads the reports through
   `npm run errors:read -- --places`, which prints the file and line each one points at and none of its words.
   No agent is given, or may look up, who sent a report.
-- **Limits**: one problem at a time per specialist, 4 fixes a day the owner did not ask for, nothing started while the owner has
+- **Limits**: one problem at a time per specialist (Screens: one correction and one new fix), 4 fixes a day the owner did not ask for, nothing started while the owner has
   paused the team (the manager still measures, and the chart still updates).
 - **A job somebody unloaded is not loaded again without the owner.** Jobs do not unload themselves.
 - **A part that is broken only because something it needs is broken gets no problem of its own.**
