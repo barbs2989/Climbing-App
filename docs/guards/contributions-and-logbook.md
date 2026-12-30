@@ -119,6 +119,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   everything it prints (owner: the flag in TECHNICAL STATS filed *Flag Grade*), and that every fact label pushed in
   `TechStats.tsx` maps through `factFields()` to a real `contribution_fields` key (read from the migrations; derived
   tiles are listed as exempt). It cannot see a label built at run time, such as `climbLabel`.
+  Since 2026-12-30 it also holds the flag in one place: last on the heading's row, after Edit, in `SL`, `CardHead` and
+  every `SectionFlag`, and no Edit button beside a flagged `CardHead` (it goes in `action`). It reads source, so it
+  cannot see pixels, and a heading whose text is an expression (CragRack's RACK / PADS) is not matched.
 - **`check:editable-coverage`** asserts that every `routes` column in the schema snapshot either has
   an editor (a `contribution_fields` row names it as a `column_name`) or is declared in the script's
   `NEVER` map with a reason a reviewer can check (identity, derived numbers, owner-curated lists,

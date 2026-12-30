@@ -40,7 +40,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 | How did it go | after a crew trip, until you write it up | 45 days |
 | Who showed up | the database says a trip is open to report | while open |
 | A crewmate's report about you | you were not marked on time | 37 days |
-| Climbed or reported on your objective | another climber's report, or a private one with no name | 30 days |
+| Another climber logged your objective | another climber's report, or a private one with no name. It says "climbed" only for a finished climb; otherwise "tried", "turned around on", "worked on", "reported conditions on", or "logged" for a fall, a hang or a private log with no style | 30 days |
 | Did you climb it? | a target day passed | 30 days |
 | Conditions on a climb you logged | a conditions-only report | 30 days |
 | Fire near an objective, or red flag weather over it | from the fire map's data | while active |
