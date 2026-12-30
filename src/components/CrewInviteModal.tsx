@@ -7,6 +7,7 @@ import { C, FALLBACK_COVER, onImgErr, pubFirst } from "../../ClimbMatchCore.jsx"
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import Av from "./Av.tsx";
 import { withProtection } from "../../lib/grade";
+import { crewSpotsLine } from "../../lib/crewSpots.js";
 import { knotHead } from "../../lib/accents.js";
 
 /** The climber being invited: `pubFirst` names them the way they asked (first name, or @username). */
@@ -18,6 +19,8 @@ export interface InviteRoute {
   cover?: string | null;
 }
 export interface CrewInviteModalProps {
+  /** Spots nobody has taken yet; null when the crew has no size limit. */
+  spots?: number | null;
   climber: InviteeClimber;
   /** Everyone this ONE note goes to, when more than one climber was picked while browsing. */
   climbers?: ReadonlyArray<InviteeClimber> | null;
@@ -28,7 +31,7 @@ export interface CrewInviteModalProps {
 }
 
 /** The INVITE TO CREW sheet: who, for which climb, an optional note (with a suggested one), send. The backdrop is a mouse-only div by design (check:clickable baseline). */
-export default function CrewInviteModal({climber,climbers,route,onClose,onSend}: CrewInviteModalProps){
+export default function CrewInviteModal({climber,climbers,spots=null,route,onClose,onSend}: CrewInviteModalProps){
   const many=climbers&&climbers.length>1?climbers:null;
   const c=climber,first=many?"":pubFirst(c);
   const names=many?many.map(x=>pubFirst(x)):[];
@@ -60,7 +63,7 @@ export default function CrewInviteModal({climber,climbers,route,onClose,onSend}:
         <button onClick={onClose} style={{...BTN_LG,flex:"0 0 auto",padding:"12px 16px",background:C.surface,color:C.textSub,border:"1px solid "+C.border}}>Cancel</button>
         <button onClick={()=>onSend(note.trim())} style={{...BTN_LG,flex:1,...SOLID_FILL(C),color:C.onSolid,border:"none"}}>{many?(note.trim()?"Send "+many.length+" invites":"Send "+many.length+" without note"):note.trim()?"Send invite":"Send without note"}</button>
       </div>
-      <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:12,lineHeight:1.5}}>{many?"Each climber can accept or decline your invite.":first+" can accept or decline your invite."}</div>
+      <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:12,lineHeight:1.5}}>{many?"Each climber can accept or decline your invite.":first+" can accept or decline your invite."}{spots!=null&&spots>0?" "+crewSpotsLine(spots):""}</div>
     </div>
   </PopupFrame>;
 }

@@ -45,8 +45,8 @@ export default function CrewInvitePrompt({climber,route,crews,addToCrew,startCre
   const line=()=>{
     if(!crew)return <div style={plainLine}>{first+" gets an invite and joins the crew when they accept. You stay the organizer — crews for this climb cap at "+most+" climbers."}</div>;
     if(seat)return <div style={plainLine}>{crewAskedToJoin(crew,climber.id)?first+" has asked to join your crew for this climb — accept or decline them there.":seat.status==="invited"?first+" already has your invite to the crew for this climb.":first+" is already in your crew for this climb."}</div>;
-    if(state==="full")return <div style={{fontSize:13,color:C.amber,lineHeight:1.6,marginBottom:16,background:C.amberBg,borderRadius:12,padding:"12px 12px"}}>{"Your crew for this climb is full — "+most+" climbers max. You can still start a separate crew."}</div>;
-    return <div style={plainLine}><span style={{color:C.green,fontWeight:600}}>{"You already have a crew for this climb — "+crewSize(crew)+"/"+most+" climbers. "}</span>{"Add "+first+" to it instead of starting a second one?"}</div>;
+    if(state==="full")return <div style={{fontSize:13,color:C.amber,lineHeight:1.6,marginBottom:16,background:C.amberBg,borderRadius:12,padding:"12px 12px"}}>{"Your crew for this climb is full — "+(crew.cap||most)+" climbers max. You can still start a separate crew."}</div>;
+    return <div style={plainLine}><span style={{color:C.green,fontWeight:600}}>{"You already have a crew for this climb — "+crewSize(crew)+"/"+(crew.cap||most)+" climbers. "}</span>{"Add "+first+" to it instead of starting a second one?"}</div>;
   };
   const mainButton=()=>{
     if(!crew)return <button onClick={start} style={solid}>Send invite</button>;
