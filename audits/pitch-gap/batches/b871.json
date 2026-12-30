@@ -1,0 +1,364 @@
+{
+ "wa_eclipse_route": {
+  "area": "wa_lunar_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A brief face with an awkward reach to clip the first bolt. Moss and dirt gather here, and it can feel like the unpleasant hard part of the climb."
+   },
+   {
+    "pitch": "2",
+    "notes": "A crack that starts at finger size, passes a thin stretch guarded by 2 bolts, then widens to hands. One last bolt takes you left to the belay ledge and anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117337034"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117337034": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_eclipse_route.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: removed praise from pitch 2.",
+   "pitch_count_found": 2
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_116_orc_tower_rd": {
+  "area": "wa_orc_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a crack and flake system. There is a single bolt on this lead.",
+    "grade": "5.10b"
+   },
+   {
+    "pitch": "2",
+    "notes": "Head directly up the east face of Orc Tower, placing your own protection the whole way.",
+    "grade": "5.10c"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108132809"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108132809": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_116_orc_tower_rd.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: removed the small-gear advice from pitch 1; the rack is listed for the whole route.",
+   "pitch_count_found": 2,
+   "unsure": "The text says little about either lead."
+  },
+  "replace_pitch_detail": true
+ },
+ "ca_tricky_goldy": {
+  "area": "ca_mussypotamia_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the first anchor of Lower Echelon, head right up a slab and a short aid ladder of 3 bolts (A0, can be pulled on draws) to the anchor below the hard lead. The pitch is bolt protected."
+   },
+   {
+    "pitch": "2",
+    "notes": "The hard climbing hits as soon as you leave the belay, on small crimps and golden rock, then eases into pleasant terrain. It ends at a bolted anchor.",
+    "bolts": 8
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106012680"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106012680": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tricky_goldy.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: removed the crux flag (the text ties the crux to leaving a station, not to a numbered pitch). Kept pitch 1: the text numbers it as this route's first pitch.",
+   "pitch_count_found": 2,
+   "unsure": "Unclear whether the 9 bolts of pitch 1 include the ladder; pitch 1 is called an approach pitch and starts at another route's anchor; pitch 2 as crux is read from 'leaving the station'."
+  }
+ },
+ "ut_scruffy_band_scruffy_band": {
+  "area": "ut_scruffy_band",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Very easy ice, around WI 2 to 3."
+   },
+   {
+    "pitch": "2",
+    "notes": "The second lead finishes with a pillar about 15 feet high."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105739876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105739876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_scruffy_band_scruffy_band.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given.",
+   "pitch_count_found": 2,
+   "unsure": "Very thin account of both pitches."
+  }
+ },
+ "wa_ms_tremendous": {
+  "area": "wa_eight_mile_buttress_lower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The hardest lead, starting as for Mr. Tremendous and trending left. Added bolts now give it much better protection; supplement with gear.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "This lead goes through an overhang."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118116084"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118116084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_ms_tremendous.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: removed praise and the two rappel anchors and ledge walk, whose pitch is not stated.",
+   "pitch_count_found": 2,
+   "unsure": "Where the two anchors and the ledge walk fall between the pitches is not clear."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_straight_creek_boogie": {
+  "area": "wa_main_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Slab climbing through small roofs and overlaps, 5.8+ to 5.9, for 35 to 40 m."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue on slab with more overlaps. It is dry nearly all the time.",
+    "grade": "5.8",
+    "lengthM": 25
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112551468"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112551468": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_straight_creek_boogie.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given.",
+   "pitch_count_found": 2
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_seven_seconds": {
+  "area": "wa_memorial_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the bolt line immediately right of Loopholes; bolt one sits high on a short lower face. Gear placements are better on this lead than on the next, and a bolted anchor tops it."
+   },
+   {
+    "pitch": "2",
+    "notes": "Well-protected slab. Stay on the face just right of the following left-facing corner and finish at a bolted anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107765732"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107765732": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_seven_seconds.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: reworded pitch 2.",
+   "pitch_count_found": 2,
+   "unsure": "The location of the first bolt is described from the trail and may be read differently."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_7_heaven_s_wall_root_beer_float": {
+  "area": "wa_7_heaven_s_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Work up a corner that trends right, using edges and cracks and placing gear, to a ledge.",
+    "lengthM": 18,
+    "anchor": "intermediate anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up and to the left, clipping bolts, to an anchor.",
+    "lengthM": 12
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124103854"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124103854": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_7_heaven_s_wall_root_beer_float.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: \"upper anchor\" to \"an anchor\".",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length 30 m matches the two leads."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_jesters_of_chaos": {
+  "area": "wa_oz",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Strenuous climbing to a comfortable ledge. Big cams come in handy.",
+    "grade": "5.10d"
+   },
+   {
+    "pitch": "2",
+    "notes": "Plenty of size 1.5 and 2 pieces are used here. The hardest move may be the traverse, which can be aided easily to drop the difficulty to about 11d."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107966393"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107966393": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_jesters_of_chaos.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: reworded the hedge on the crux.",
+   "pitch_count_found": 2,
+   "unsure": "Crux flag left off because the text hedges it; the sizes 1.5 and 2 are read as gear."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_honkey_s_lament": {
+  "area": "wa_clem_s_holler",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A gear lead (up to 2.5 in) following the big crack right of Gun Rack, over a ledge to the belay.",
+    "anchor": "two chain anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Bolt protected, needing 5 draws, with a 5.10a crux.",
+    "grade": "5.10a"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108320561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108320561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_honkey_s_lament.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 grade is above the stored route grade.",
+   "other_findings": "Text gives a 5.10a crux on pitch 2 while the stored route grade is 5.8."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_dixie_crystals": {
+  "area": "wa_west_face_5",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begins on the first bolt line left of the West Face, sharing the start of Beautiful Disaster to the first bolt before splitting up and right. Bolt protected.",
+    "grade": "5.10b"
+   },
+   {
+    "pitch": "2",
+    "notes": "Takes on the roof overhead on bolts.",
+    "grade": "5.11a"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112117662"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112117662": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_dixie_crystals.txt"
+   },
+   "changed": "Two-pitch table. Stored descent lines already exist, so none written.",
+   "pitch_count_found": 2
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_subterfuge_2": {
+  "area": "wa_midlands_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "An odd slab lead on the clean streak left of the mini-meadow."
+   },
+   {
+    "pitch": "2",
+    "notes": "Vertical climbing, very well bolted."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115382705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115382705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_subterfuge_2.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given. Review: removed praise. Settled: the text names both pitches, so no belay reading is needed.",
+   "pitch_count_found": 2,
+   "unsure": "The belay position is not described and the 8 bolts are not split by pitch."
+  },
+  "replace_pitch_detail": true
+ },
+ "wa_goofus_and_gallant": {
+  "area": "wa_balcony_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the corner to the right of Bohemians at the Gym, then move left past a bolt to an anchor halfway up the cliff.",
+    "anchor": "mid-cliff anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left and follow cracks and a corner to the top.",
+    "anchor": "rappel anchor"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118633977"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118633977": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_goofus_and_gallant.txt"
+   },
+   "changed": "Two-pitch table from the per-pitch account. No rappel table or descent line: no way down with a rope reach is given.",
+   "pitch_count_found": 2
+  },
+  "replace_pitch_detail": true
+ },
+ "skip_reasons": {
+  "nh_tar_and_feather": "only gear listed per pitch, no climbing by pitch",
+  "ca_sierra_club_direct": "little beyond bolt counts",
+  "tx_stranger_direct": "little beyond bolt counts",
+  "ak_left_side_walls_resting_belayer_face": "little beyond bolt counts",
+  "ca_dancing_in_the_storm": "no per-pitch text",
+  "mt_leftovers": "no per-pitch text",
+  "on_grey_wolf_new_vision": "no per-pitch text; descent fields already filled",
+  "wa_gryffindor": "pitch 1 is another route with nothing of its own described",
+  "az_at_steps_out": "little beyond bolt counts",
+  "yt_left_of_crevice_cheechako_shuffle": "little beyond bolt counts",
+  "wa_knickerbocker_glory": "only grades and bolt counts per pitch"
+ }
+}

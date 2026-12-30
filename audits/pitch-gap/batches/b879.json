@@ -1,0 +1,212 @@
+{
+  "wa_diagonal_direct": {
+    "area": "wa_martian_slab",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Begin to the left of Martian Diagonal. Pockets and knobs on the east face take you to the first belay."
+      },
+      {
+        "pitch": "2",
+        "notes": "Continue on a wavy crack that finishes at an anchor set up for rappelling."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105876986"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105876986": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_diagonal_direct.txt"
+      },
+      "changed": "Two-pitch table from the prose, replacing the placeholder.",
+      "pitch_count_found": 2
+    }
+  },
+  "nb_moe_wall_little_moe": {
+    "area": "nb_moe_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "lengthM": 24,
+        "anchor": "Bolted rappel station",
+        "notes": "On the far right of the wall, follow good granite next to the big yellow birch. Stop at a stance about half height and belay from the bolts."
+      },
+      {
+        "pitch": "2",
+        "lengthM": 26,
+        "anchor": "Tree",
+        "notes": "Take the cleanest line up the right side of the wall until you top out, and belay from a tree."
+      }
+    ],
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/111915704"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111915704": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nb_moe_wall_little_moe.txt"
+      },
+      "changed": "Two-pitch table. Per-pitch grade left out since both match the route. No descent line: the text only says there are several options.",
+      "pitch_count_found": 2
+    }
+  },
+  "wa_lightning_crack_3": {
+    "area": "wa_southwest_side",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "notes": "Start on the left side of the face. Easy ground leads into a steep finger crack that breaks through a bulge, with a belay above."
+      },
+      {
+        "pitch": "2",
+        "notes": "Follow the zigzagging crack upward to the anchor used for rappelling."
+      }
+    ],
+    "replace_pitch_detail": true,
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105875465"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105875465": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_lightning_crack_3.txt"
+      },
+      "changed": "Two-pitch table from the prose, replacing the placeholder.",
+      "pitch_count_found": 2,
+      "other_findings": "Stored rappels line says a single rope does not reach; the text gives no rope length or drop."
+    }
+  },
+  "qc_topaze_topaze": {
+    "area": "qc_topaze",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/112515563"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/112515563": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_topaze_topaze.txt"
+      },
+      "changed": "Fixed one-rope sentence only; no pitch text. No descent_text because the rappel route uses long drops.",
+      "unsure": "The text gives 50 m drops and two-rope style counts but never says in words that two ropes are required."
+    }
+  },
+  "ca_ummagumma": {
+    "area": "ca_wrinkled_lady_the",
+    "set": {
+      "descent_text": "Go down the steep scree gully on the west side, tending right where it gets awkward. Expect one short, tricky downclimb. Join the Carillon drainage and bushwhack back to the Whitney Trail."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/108996521"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108996521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_ummagumma.txt"
+      },
+      "changed": "Walk-off descent and a None rappel line; no pitch text. Review: removed the None line (ungraded tricky downclimb on the way down).",
+      "unsure": "The descent includes a fixed knotted rope around a short downclimb, whose current state is unknown."
+    }
+  },
+  "ca_el_nino_5": {
+    "area": "ca_el_nino_wall",
+    "pitch_detail": [
+      {
+        "pitch": "1",
+        "anchor": "Open cold shuts",
+        "notes": "From a small dihedral with a thin broken crack on its left, make the crux pull onto the arete. A short stretch of small crimps and textured rock at 5.10 gives way to much easier, well-featured climbing to the anchor on top of the arete, about 27 m up."
+      },
+      {
+        "pitch": "2",
+        "anchor": "Closed shuts",
+        "notes": "Head up and climber's left along the low-angle ledge on very easy, sparsely protected ground to the top of the formation."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/109913215"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/109913215": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_el_nino_5.txt"
+      },
+      "changed": "Two-pitch table split at the anchor on top of the arete. No descent lines: the long rappel needs two ropes but is one option, and the single-rope way uses anchors the text doubts. Review: approximate length moved from the field into the notes.",
+      "pitch_count_found": 2,
+      "unsure": "The upper section is offered as an optional continuation, and the scramble mentioned in the location text may be the approach rather than a descent."
+    }
+  },
+  "ca_moonlight_madness": {
+    "area": "ca_big_sleep",
+    "set": {
+      "descent_text": "Walk off toward skier's right and circle back to the base, about 20 minutes. This is the preferred way down."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/110350452"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/110350452": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_moonlight_madness.txt"
+      },
+      "changed": "Walk-off descent_text only; no pitch text and no rappels line, since a rappel is offered as an alternative."
+    }
+  },
+  "ab_mount_athabasca_regular_north_face": {
+    "area": "ab_mount_athabasca",
+    "pitch_detail": [
+      {
+        "pitch": "1-2",
+        "notes": "Climb the face, around 50 degrees, toward the big yellow rock in its middle, then head directly for the break in a short rock band above it. Expect about two 100 m leads of snow or ice protected with screws."
+      },
+      {
+        "pitch": "3",
+        "crux": true,
+        "notes": "The crux lies just up and right of the gap, roughly 40 m depending on the belay. It is about 5.4 when iced and 5.7 when dry, on loose, fractured rock, with a lower-angle and somewhat runout start and good pin protection higher up. Belay on screws, or without ice from pins on a large block to the right or 5 m higher on the right-hand wall."
+      },
+      {
+        "pitch": "4",
+        "notes": "About 70 m of snow and ice leads over the top."
+      }
+    ],
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111865531"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111865531": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_athabasca_regular_north_face.txt"
+      },
+      "changed": "Pitch table with the two long snow pitches grouped as the text does; None rappel line.",
+      "pitch_count_found": 4,
+      "unsure": "The final snow and ice stretch is counted as pitch 4 from the stored count and order, and the None line rests on a glacier descent with no rappel mentioned.",
+      "approach_figures": [
+        "approx 20mins to the snowcoach staging area",
+        "ice/snow slope approx 200m",
+        "face about 50 degrees"
+      ]
+    }
+  },
+  "skip_reasons": {
+    "ut_indian_cave_spelunkers": "no per-pitch text; rappel with no rope length",
+    "on_diamond_lake_ice_the_diamond_couloir": "no belay points given",
+    "wa_west_face_7_lawyers_guns_and_money": "only one lead described for a two-pitch route",
+    "qc_mont_de_l_equerre_les_clandestins": "no per-pitch text",
+    "mt_green_bay_packers_3": "details withheld by the text",
+    "wa_lake_lenore_and_soap_lake_ice_guiness": "default is one long pitch; rappel with no rope length",
+    "bc_the_beach_2_the_big_stripe": "no per-pitch text",
+    "ca_muir_wall_2": "no per-pitch text",
+    "co_jurassic_park": "link-up of separate climbs",
+    "co_valhalla_3": "start uses other routes; rappel with no rope length",
+    "co_center_shift_on_wham_ridge": "no per-pitch text; no new descent",
+    "nv_ob_button": "no per-pitch text; shared anchor covers only part of the way",
+    "az_show_of_shows": "writer unsure about the upper part and top anchor",
+    "ca_east_face_aka_east_pillar": "no per-pitch text",
+    "ca_3_southeast_face_zenyatta_mondatta": "no per-pitch text",
+    "ca_border_country": "no per-pitch text; rappel with no rope length",
+    "co_southwest_chimney": "no belays given; rappel is optional, with no rope length and anchors that may need replacing"
+  }
+}

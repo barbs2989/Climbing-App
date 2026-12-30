@@ -20,6 +20,7 @@ import FinderTableHead from "./FinderTableHead.tsx";
 import AddHereFooter from "./AddHereFooter.tsx";
 import SearchModeHint, { AREAS_PLACEHOLDER, ROUTES_PLACEHOLDER, ROUTES_PLACEHOLDER_SHORT, RoutesInsteadHint } from "./SearchModeHint.tsx";
 import { createPortal } from "react-dom";
+import { localYmd } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import type { RouteRowRoute, RouteRowProps } from "./RouteRow.tsx";
 import type { AddHereFooterArea, AddHereFooterProps } from "./AddHereFooter.tsx";
@@ -491,7 +492,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       </div>
       {/* Export CSV sits UNDER the pinned bar, not in it (owner, 2026-11-14: "move the export csv lower so that it doesn't
           stick when you scroll"): it scrolls away with the results. */}
-      {mode === "routes" && !needsArea && wide && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={() => downloadCsv("climbmatch-route-finder-" + new Date().toISOString().slice(0, 10), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button></div> : null}
+      {mode === "routes" && !needsArea && wide && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={() => downloadCsv("climbmatch-route-finder-" + localYmd(), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button></div> : null}
       {/* ONE LINE, AND ONLY OVER THE ROUTES (UI audit, 2026-12-25): it was a three-line card, and it stayed up on Areas, whose
           search covers the whole of the place the finder was opened from (scope), not the picked area. The path bar above already names that place. */}
       {mode === "routes" && loc.id !== scope.id ? (

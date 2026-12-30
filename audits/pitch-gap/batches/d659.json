@@ -1,0 +1,213 @@
+{
+ "ny_southeast_slopes_providence": {
+  "area": "ny_southeast_slopes",
+  "set": {
+   "descent_text": "From the top, walk up and south into the col by the Black Arches Wall, cross it and pick up the path for that wall."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106625530"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106625530": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_southeast_slopes_providence.txt"
+   },
+   "changed": "Walking option only; the two-rope rappel and the col rappel with no rope length left out."
+  }
+ },
+ "ny_tombstone": {
+  "area": "ny_main_cliff_3",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope from the top of the route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106831219"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106831219": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_tombstone.txt"
+   },
+   "changed": "Count and rope as given; no direction or landmark for a descent note."
+  }
+ },
+ "ny_walk_the_plank": {
+  "area": "ny_jolly_roger_slab",
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope: about 30 ft almost sideways to the rightmost bolted anchor on the slab, then down to the start.",
+   "descent_text": "From the leftmost of the two bolted anchors on top of the slab, make a short, nearly level rappel right to the other anchor, then rappel to the start with a single 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115194396"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115194396": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_walk_the_plank.txt"
+   },
+   "changed": "Two-step rappel as described; direct line and rappel into the lake left out."
+  }
+ },
+ "on_bon_echo_inferno": {
+  "area": "on_bon_echo",
+  "set": {
+   "descent_text": "From the top, follow small, faint trails to climber's left, keeping to the leftmost one. Past a bluff the path drops and gets clearer, with a steep 10 m slab to scramble down on the way back to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114596137"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114596137": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_bon_echo_inferno.txt"
+   },
+   "changed": "Walk as given; ungraded slab scramble, so no None line."
+  }
+ },
+ "or_21_the_acid_castle_jagged_edge": {
+  "area": "or_21_the_acid_castle",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope from the top of the second pitch, using the two bolted anchors."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122906746"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122906746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_21_the_acid_castle_jagged_edge.txt"
+   },
+   "changed": "60 m option only; the long 70 m rappel needs knotted ends, so left out. Descent note already stored."
+  }
+ },
+ "or_bare_naked_solstice_party": {
+  "area": "or_clock_tower",
+  "set": {
+   "rappels": "One rappel down the north back side with a 60 m rope.",
+   "descent_text": "From the top, make one rappel down the north back side with a 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115574493"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115574493": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_bare_naked_solstice_party.txt"
+   },
+   "changed": "Back side only; front rappels from a 30 m station would end at the rope ends."
+  }
+ },
+ "or_equinox_direct": {
+  "area": "or_clock_tower",
+  "set": {
+   "rappels": "One rappel down the back side with a single 60 m rope.",
+   "descent_text": "From the top, rappel down the back side of the tower with one 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115651900"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115651900": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_equinox_direct.txt"
+   },
+   "changed": "Back side only; front options run near the rope ends."
+  }
+ },
+ "or_gandalf_s_grip": {
+  "area": "or_north_face_3",
+  "set": {
+   "descent_text": "From the top, walk off to the left, heading east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105789504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105789504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_gandalf_s_grip.txt"
+   },
+   "changed": "Walk-off as given; rappel alternatives left out."
+  }
+ },
+ "or_hydrotube": {
+  "area": "or_hydrotube_area",
+  "set": {
+   "descent_text": "From the summit, walk off down the trail to the right."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105796626"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105796626": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_hydrotube.txt"
+   },
+   "changed": "Walk-off only; the two-rope rappel is an alternative, so no None line."
+  }
+ },
+ "pa_boca_roca_grande": {
+  "area": "pa_boca_roca_grande",
+  "set": {
+   "rappels": "None. Walk off up and left, then go down along the power lines.",
+   "descent_text": "From the top, walk off up and to the left, then head down along the power lines."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109298338"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109298338": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_boca_roca_grande.txt"
+   },
+   "changed": "Walk-off; the tree rappel is advised against."
+  }
+ },
+ "pa_dirty_sanchez": {
+  "area": "pa_i_orangutan_buttress",
+  "set": {
+   "rappels": "Two rappels with a 60 m rope: from the top chains to the chains on the big ledge, then on to the ground.",
+   "descent_text": "Rappel the route with a 60 m rope, stopping at the chain anchor on the big ledge high on the face."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107478445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107478445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_dirty_sanchez.txt"
+   },
+   "changed": "60 m two-rappel option; 50 m and the single 70 m rappel left out."
+  }
+ },
+ "skip_reasons": {
+  "ny_son_of_easy_o": "rappels stored; a single 70 cannot reach the ground and the rest is not given",
+  "ny_stony_clove_west_side_the_curtain": "stations only, no rope length",
+  "ny_tears_of_gaia": "100 ft pitch on a 60 m rope",
+  "ny_teeny_face": "no descent described",
+  "ny_the_last_will_be_first": "single-rope option has no rope length",
+  "ny_the_time_eraser": "no descent described",
+  "ny_the_yellow_wall": "35 m rappels, 60 m hedged; chimney only named",
+  "ny_three_doves": "two ropes need stretch; single rap stops part-way",
+  "ny_tilman_s_arete": "no rope length",
+  "ny_ursula": "rappels stored; no rope length",
+  "ny_wald_calder_route": "rappels only named",
+  "ny_yellow_verschneidung": "rappel is from part-way",
+  "on_2_pumping_station_wall_of_doom_gomar_glace_eclatante_gomar_falls": "stations only, no rope length",
+  "on_5_cascade_falls_obsession_area_obsession": "no single-rope way stated; two ropes not stated as required",
+  "on_6_north_end_compulsion_andromeda_weeps_area_tears_of_joy": "rappel the route, no rope length",
+  "on_9b_nimbus_wall_the_roaming_gypsies": "no descent from the top described",
+  "or_big_bird": "70 m only just reaches; walk-off unclear",
+  "or_crown_point_alpenjager_west_face": "rappel runs to the rope ends, no count",
+  "or_dilley_s_delight": "no rope length",
+  "or_edge_of_light": "no rope length",
+  "or_monkey_space": "points at another route",
+  "or_the_dragon_s_spine": "count cannot cover stored length; points at another route",
+  "or_the_off_ramp": "walk-off has no direction; rappel needs two ropes",
+  "pa_pain_builds_character": "rap station only",
+  "pa_pleasure_feeds_addiction": "rappels stored; no rope length",
+  "pa_surprise": "rappels stored; no rope length",
+  "pa_virgin_suicides": "70 m just barely reaches",
+  "or_swine_of_the_times": "rope length to lower from the top is unclear: the writer's party did not all get down that way"
+ }
+}

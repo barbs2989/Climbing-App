@@ -1,0 +1,227 @@
+{
+  "id_the_irreverent_wall_day_of_pentecost": {
+    "area": "id_the_irreverent_wall",
+    "set": {
+      "descent_text": "To walk off, head climber's right for about 200 yards, then scramble down a low 5th class slab to the foot of the cliff."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/121147417"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121147417": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_the_irreverent_wall_day_of_pentecost.txt"
+      },
+      "changed": "Walk-off only; rappel option has no rope length tied to it."
+    }
+  },
+  "ky_hawkwind": {
+    "area": "ky_dismal_rock",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope from the top, using the rappel anchors added about halfway down."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/117052789"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/117052789": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_hawkwind.txt"
+      },
+      "changed": "70 m single rappel left out: stored length does not fit it."
+    }
+  },
+  "ma_disco_pants": {
+    "area": "ma_grotto_the",
+    "set": {
+      "rappels": "Two rappels, or lowers, with a 60 m rope from the top of the second pitch."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/121585900"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/121585900": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ma_disco_pants.txt"
+      },
+      "changed": "70 m lower left out: text says to knot the end."
+    }
+  },
+  "md_cumber_honey": {
+    "area": "md_cumber_honey_wall",
+    "set": {
+      "rappels": "None. Walk off from the top."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106459131"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106459131": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/md_cumber_honey.txt"
+      },
+      "changed": "Plain walk-off; descent text already stored."
+    }
+  },
+  "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_pamola_s_fury_left": {
+    "area": "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas",
+    "set": {
+      "descent_text": "Scramble on to the top of Pamola Peak and go down the Dudley trail to the left."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/111561171"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/111561171": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_pamola_s_fury_left.txt"
+      },
+      "changed": "Normal way down; rappelling the route has no rope length."
+    }
+  },
+  "me_overnite_sensation": {
+    "area": "me_main_face",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope from the two-bolt anchor at the top back to the starting ledge.",
+      "descent_text": "Using a 60 m rope, rappel straight down from the top anchor to the hanging bolted station belonging to What's in a Name, then rappel once more to the ledge where the climb starts."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/106530374"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106530374": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_overnite_sensation.txt"
+      },
+      "changed": "Count, rope and intermediate stance from the text."
+    }
+  },
+  "mn_devil_track_river_nightfall": {
+    "area": "mn_devil_track_river",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/105930229"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105930229": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mn_devil_track_river_nightfall.txt"
+      },
+      "changed": "Text needs a pair of 60 m or longer ropes from the top anchor."
+    }
+  },
+  "mt_annie_s_lament": {
+    "area": "mt_elk_rock",
+    "set": {
+      "descent_text": "Scramble down the gully on the northwestern side of the crag."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/106420219"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/106420219": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_annie_s_lament.txt"
+      },
+      "changed": "Walk-off gully; rappel option has no length, so no None line."
+    }
+  },
+  "mt_lakeside_walls_2_mason_robison_memorial_route": {
+    "area": "mt_lakeside_walls_2",
+    "set": {
+      "descent_text": "Each pitch finishes at mussy hooks, and you can rappel from them with a 60 m rope."
+    },
+    "review": {
+      "confidence": "medium",
+      "sources": [
+        "https://www.mountainproject.com/route/122635360"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/122635360": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_lakeside_walls_2_mason_robison_memorial_route.txt"
+      },
+      "changed": "Rappel count not stated, so no rappels line."
+    }
+  },
+  "mt_owl_dihedral": {
+    "area": "mt_dragon_s_back",
+    "set": {
+      "rappels": "Two rappels with a 60 m rope: from the bolts at the top, then from the second set in the middle of the face between the pitches.",
+      "descent_text": "Rappel from the bolts at the top of the route. With a single 60 m rope, be sure to stop at the second set of bolts, midway down the face between the two pitches."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108122080"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108122080": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_owl_dihedral.txt"
+      },
+      "changed": "Stations and rope stated."
+    }
+  },
+  "mt_servus": {
+    "area": "mt_main_area",
+    "set": {
+      "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/108122765"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/108122765": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_servus.txt"
+      },
+      "changed": "Text calls for two-rope rappels."
+    }
+  },
+  "mt_sparerib": {
+    "area": "mt_sparerib_area",
+    "set": {
+      "rappels": "None. Walk off either side of the buttress.",
+      "descent_text": "Walk off either side of the buttress. The bolts on top are there for belaying, and getting down on foot is required."
+    },
+    "review": {
+      "confidence": "high",
+      "sources": [
+        "https://www.mountainproject.com/route/105961561"
+      ],
+      "source_texts": {
+        "https://www.mountainproject.com/route/105961561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_sparerib.txt"
+      },
+      "changed": "Text says walking off is mandatory."
+    }
+  },
+  "skip_reasons": {
+    "id_spirit_world": "two ropes only in gear list",
+    "id_splitter": "no rappel count",
+    "id_under_my_thumb": "short rappel with no length",
+    "id_where_egos_sore": "ropes barely reach",
+    "ky_minas_tirith": "no way down given",
+    "ky_plenty_of_sun": "rappel count unclear",
+    "ma_papillon": "no rope length",
+    "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_mini_pinnacle_2": "hedged; old gear",
+    "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_pamola_ice_cliffs": "no rope length",
+    "me_super_creeps": "walk-off grade unclear",
+    "me_white_streak": "no rope length",
+    "me_witch_wonder": "points to other routes' rappels",
+    "me_witchy_woman_mid_cliff_start": "no way down given",
+    "mi_27_beyond_hell_above_heaven": "no rope length, no walk-off direction",
+    "mt_aerial_book": "no rope length",
+    "mt_dogleg_crack": "first anchor only",
+    "mt_dos_amigos": "no rope length; walk-off no direction",
+    "mt_fat_man_s_reunion": "walk-off no direction",
+    "mt_genesis_area_whiskey_dick": "80 m rap from first pitch, 60 unsure",
+    "mt_ithaca_connection": "no way down given",
+    "mt_pineapple_thunderpussy": "35 m rappels, no rope length",
+    "mt_rich_man_poor_man": "no direction",
+    "mt_savor_the_flavor": "35 m rappels, no rope length",
+    "mt_south_end_horse_s_nose": "needs two ropes; rappels stored",
+    "mt_sully_s_route": "no rope length",
+    "mt_the_fire_spire": "no rope length",
+    "mt_tigger": "no rope length",
+    "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_waterfall_gully": "way down described is from the optional summit finish, not the stored two pitches"
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "job": "dt-2026-12-27-fill-006-areas",
+ "table": "areas",
+ "at": "2026-12-27T01:32:44.972Z",
+ "rows": [
+  {
+   "id": "co_lower_bridge_to_scottish_gullies",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "elevation_ft": 7900,
+    "parking_name": "Camp Bird Road turn-off",
+    "parking_note": "Just south of town, on the east side of Hwy 550, there is a large lot at the Camp Bird Road turn-off.",
+    "approach": "Go to the Lower Bridge from the parking, then continue downhill. The same way down serves both this area and the Scottish Gullies. Rappelling in is the usual choice, but you can also walk down on the east side."
+   }
+  },
+  {
+   "id": "co_alcove_pic_of_the_vic_area_to_the_upper_bridge",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "elevation_ft": 7900,
+    "parking_name": "county road 361 turn, between rescue barn and upper bridge",
+    "parking_note": "The small lot on Camp Bird Road is the nearer one, and it fills. If it is full, use the lot at the US 550 turn, opposite Five Fingers. Do not drop anyone off outside these two lots.",
+    "approach": "Allow about 15 minutes. You can drive up and park, or leave the car in town and follow the road on foot from the south end. Once at the Upper Bridge, keep going upstream: the climbs are on the uphill side of it. Plan your exit before you drop in, because climbing back out takes ice of WI3+ to WI4 at the least.",
+    "approach_min": 15
+   }
+  }
+ ]
+}

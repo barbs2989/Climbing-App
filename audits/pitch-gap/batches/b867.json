@@ -1,0 +1,673 @@
+{
+ "wa_playing_not_spraying": {
+  "area": "wa_silver_horn_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-4",
+    "notes": "Start at the foot of a big clean flake and layback, then work right on cracks, ramps and corners into a long left-facing corner with finger cracks and some scruffy rock. Exit left into a cleaner corner, and from its top go right under a roof to a splitter crack, flakes and a delicate mantle. There are brief 5.10a sections, but most of it is easier and takes good gear."
+   },
+   {
+    "pitch": "5",
+    "crux": true,
+    "notes": "From the halfway ledge, start at the toe in the middle of the upper face and head for a roof above a small pine, with a long corner that faces right higher up. The crux is the roof; above it a long crack takes hand jams to a belay."
+   },
+   {
+    "pitch": "6",
+    "notes": "Climb up and right to a comfortable ledge with a belay stance."
+   },
+   {
+    "pitch": "7",
+    "notes": "Easy laybacks on poor rock lead to much better stemming in a corner. A hard sequence gets you out of the corner to a good ledge."
+   },
+   {
+    "pitch": "8",
+    "notes": "Follow the deep chimney below the summit, taking care to place good protection once inside. Swinging pull-ups and a mantle put you on top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106255378"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106255378": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_playing_not_spraying.txt"
+   },
+   "changed": "Pitch table: first four leads grouped, then 5 to 8. Rappels and descent already stored.",
+   "pitch_count_found": 5,
+   "unsure": "Pitches 5, 6 and 8 are unnumbered in the text and were counted from where each belay falls around the stated pitch 7."
+  }
+ },
+ "wa_over_orcsposed": {
+  "area": "wa_orc_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "notes": "From the belay ledge, traverse left on steep but mellow ground, then cut sharply back right at a horizontal break. An oddly placed bolt protects the crux and gets you to a short offwidth below the belay. Long draws help with rope drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "crux": true,
+    "notes": "A fierce layback, the crux, reaches a stance under a second one. Carry on over a tricky roof with exposed, desperate moves to an anchor just under the tower's summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116166350"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116166350": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_over_orcsposed.txt"
+   },
+   "changed": "Pitch table only. No rappel line: the text gives no rope reach.",
+   "pitch_count_found": 2,
+   "unsure": "The text mentions a crux on both pitches; only pitch 2, with the route's top grade, is flagged.",
+   "other_findings": "Text says you can walk off using rungs or rappel."
+  }
+ },
+ "wa_turning_point": {
+  "area": "wa_south_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 26,
+    "anchor": "2 ring anchors",
+    "notes": "Climb the stack of big natural rocks behind the larger serviceberry bush, then the face above, trending right toward the corner. A hex and a small cam can supplement the fixed gear where you leave the corner. Belay at two ring anchors at the foot of the upper slab."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 23,
+    "anchor": "2 chain anchors",
+    "notes": "Traverse right from the rings onto the upper slab, where a bolt line runs up its left part. There is a directional bolt at the top, with two chain anchors about 10 feet to its right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109683730"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109683730": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_turning_point.txt"
+   },
+   "changed": "Pitch table only; text gives no way down.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_the_direct_route": {
+  "area": "wa_south_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "lengthM": 24,
+    "anchor": "2 ring anchors",
+    "notes": "Start at the lowest point of the lower buttress. Broken, easy rock leads to interesting face climbing and then the big ledge halfway up, with two ring anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 29,
+    "anchor": "2 chain anchors",
+    "crux": true,
+    "notes": "Follow the corner above the ledge, taking the obvious weaknesses on solid rock to the top. The first part of the corner is the crux and needs at least a #0.5 and a #3 cam. Finish at two chain anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108182244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108182244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_direct_route.txt"
+   },
+   "changed": "Pitch table and rappel line. Review: removed rappel line, no rope length and a 95 ft pitch.",
+   "pitch_count_found": 2,
+   "unsure": "The rappel line rests on the stated pitch lengths (under 30 m each) since no rope length is given."
+  }
+ },
+ "ut_the_jumbletron": {
+  "area": "ut_ice_cream_parlor",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the formation's left side and chimney up its steps until a comfortable ledge offers a belay. Build the belay with #2 and #3 Camalots, or sling a small crumbly boulder."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the chimney and crack to the top, then make a short traverse right to the anchors at the top of the first pitch of T-Rex."
+   }
+  ],
+  "set": {
+   "rappels": "From the anchors at the top of the first pitch of T-Rex, a single 70 m rope reaches the ground.",
+   "descent_text": "From the top, traverse a short way right to the anchors at the top of the first pitch of T-Rex and rappel to the ground with a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108207425"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108207425": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_jumbletron.txt"
+   },
+   "changed": "Pitch table, rappel line and descent.",
+   "pitch_count_found": 2,
+   "unsure": "The text thinks a 60 m rope might reach but is not sure, so only 70 m is stated."
+  }
+ },
+ "wa_more_fun_than_i_thought": {
+  "area": "wa_headlight_playground",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.0",
+    "lengthM": 55,
+    "notes": "Boulder up the short wall onto much easier third and fourth class ground, and run the rope out to a small fern gully right below the prominent central dihedral. Belay on nuts or small cams, possibly with a slung block. Scrambling up the gully from left of the start can likely skip this pitch."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "Take the dihedral's right wall directly, staying central through blocks and by a chockstone. The belay uses cracks on top of the dome, where the rock lays back."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119733815"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119733815": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_more_fun_than_i_thought.txt"
+   },
+   "changed": "Pitch table only; text gives no way down.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_steppin_out": {
+  "area": "wa_morning_rock_east_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 27,
+    "crux": true,
+    "notes": "Start left of Cocody Rock and climb the squeeze chimney behind it to the top of the flake. Moving from the flake's top onto the face is a hard crux if you are short. Then belay at the lower end of Broadway next to the big fir."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 30,
+    "notes": "Climb the slab and pull through the headwall on good holds, passing a serviceberry bush, to a belay at the trees. This pitch can be protected with slings alone."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108210655"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108210655": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_steppin_out.txt"
+   },
+   "changed": "Pitch table and rappel line. Review: fixed a broken sentence.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_when_doves_cry": {
+  "area": "wa_big_butte_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 26,
+    "anchor": "2 ring anchors",
+    "notes": "Begin low and far right on the large west wall, then angle up and left through a crumbling offwidth, corner and roof. The rock is poor, but it leads to a much better pitch. Belay at two ring anchors in mid-face."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 21,
+    "anchor": "2 bolts",
+    "notes": "Climb straight up to a two-bolt anchor at the top of the arete. The climbing is sustained and interesting and takes a wide range of cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108413670"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108413670": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_when_doves_cry.txt"
+   },
+   "changed": "Pitch table only; text gives no way down. Review: removed crux flag, the text does not use the word for that pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_baby_snakes": {
+  "area": "wa_viper_head",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "notes": "Start on the lower ledge over Snake Pit. A steep corner facing left leads to a belay in an alcove. It is possible to walk off east from here and skip the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 15,
+    "crux": true,
+    "notes": "Follow the overhanging corner leftward, placing a #3 Camalot, then pull around the roof and belay above at a huge pine."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108210990"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108210990": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_baby_snakes.txt"
+   },
+   "changed": "Pitch table only; no way down is given from the top of pitch 2.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_ticktock": {
+  "area": "wa_upper_slabs_dodge_dart_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 24,
+    "notes": "Start uphill from Romantica, where a bolt sits at a good stance. Careful footwork up the face leads to a small roof; make an awkward step left and continue onto lower-angled rock. Belay on a large bench."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Stay in the trough past several bolts to a friction crux and a short, wide flake crack. The crack widens; step left at the bulge and take easier terrain to a bolted belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112551772"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112551772": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_ticktock.txt"
+   },
+   "changed": "Pitch table and rappel line. Review: removed rappel line, only an alternative to walking off and no rope length.",
+   "pitch_count_found": 2,
+   "unsure": "The rappel line rests on the stated pitch lengths (100 ft at most) since no rope length is given."
+  }
+ },
+ "wa_talk_louder": {
+  "area": "wa_east_gibralter",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "This begins at the anchors topping the neighbouring route below. A bolt line goes from that shelf to another ledge, where there are two bolts for the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear anchor",
+    "notes": "A wide crack goes from the ledge to the top, where you build a gear anchor. A couple of TCUs up to #3 protect it, with wide gear optional."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108596938"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108596938": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_talk_louder.txt"
+   },
+   "changed": "Pitch table only; text gives no way down. Review: reworded pitch 1.",
+   "pitch_count_found": 2,
+   "unsure": "The descriptions are brief, especially for pitch 1."
+  }
+ },
+ "wa_follow_the_water": {
+  "area": "wa_north_fork_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "bolts": 5,
+    "notes": "An offwidth flake is liebacked first. Easy cracks for fingers and hands then lead rightward; use a detached pillar for a stem and work back leftward. The anchor sits over some hanging blocks. There are five bolts, with optional gear."
+   },
+   {
+    "pitch": "2",
+    "bolts": 10,
+    "crux": true,
+    "notes": "Protect moves up a ramp and corner with gear to reach bolts and the first crux, a swing right around an arete into an exposed finger crack that may feel 5.10 or harder; use the left arete and watch your feet. A bulging scoop feature follows, then an airy stem left to the anchor. Ten bolts plus small gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119705614"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119705614": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_follow_the_water.txt"
+   },
+   "changed": "Pitch table only. No rappel line: a 70 m rope only barely reaches.",
+   "pitch_count_found": 2,
+   "other_findings": "Text also allows climbing it as one long pitch and mentions two rappels to the base."
+  }
+ },
+ "wa_road_to_nowhere": {
+  "area": "wa_three_o_clock_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 37,
+    "anchor": "chains",
+    "notes": "Head straight up past two gray bolts, with a thin crack on the right that takes a half-inch cam, to a ledge with blocks. Continue up slabby, subtle ground to shiny chains below an L-shaped overlap. The climbing is mid fifth class."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 30,
+    "anchor": "rap rings",
+    "notes": "Step right over the low-angle overlap, pass three bolts to a prominent 3-foot overlap, finesse it and pass four more bolts. Belay on a small ledge with rap rings under a big cedar bush."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112067116"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112067116": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_road_to_nowhere.txt"
+   },
+   "changed": "Pitch table only. No rappel line: a single rope barely reaches and a second rope is advised.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_rough_cut_2": {
+  "area": "wa_rough_cut_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Share the first bolt of Bergermaster Baiter, then trend right, keeping right of the darkest rock to get through a big roof on its left. There is an anchor atop the roof; to set up for pitch 2, continue about 30 feet, up and then right, to another anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow bolts through a weakness in the big roof high on the cliff. Above it are a single chain and then two bolts side by side; use the right-hand bolt and follow the corner directly. Expect loose rock, especially near the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113758395"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113758395": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_rough_cut_2.txt"
+   },
+   "changed": "Pitch table only. No rappel line: rope reach is not clear for both rappels.",
+   "pitch_count_found": 2,
+   "unsure": "No per-pitch grade is given because the 5.10/5.11 in the text is not clearly assigned to pitches.",
+   "other_findings": "Text says the descent is two rappels and mentions a 70 m rope for a lower station near the end of pitch 1."
+  }
+ },
+ "wa_touching_the_sky": {
+  "area": "wa_c_the_headwall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8+",
+    "lengthM": 18,
+    "bolts": 6,
+    "anchor": "chain anchor",
+    "notes": "From the top of Snag Buttress, take the right-hand of two bolt lines up the slab on gritty crimps. Pull the roof on jugs to the anchor above."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 15,
+    "bolts": 5,
+    "anchor": "3 bolts with chains",
+    "notes": "Move straight left to the arete and make an airy step around onto its left side. Climb the exposed arete and a few tricky moves to a three-bolt anchor under the headwall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112193217"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112193217": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_touching_the_sky.txt"
+   },
+   "changed": "Pitch table only. No rappel line: the rope reach on a 60 m looks tight and the rappel count is unclear.",
+   "pitch_count_found": 2,
+   "unsure": "The pitch 2 anchor is called both a chain anchor and a three-bolt anchor; both were combined.",
+   "other_findings": "Text says three rappels reach the ground, and also that one rappel on a 60 m reaches the top of Snag Buttress."
+  }
+ },
+ "wa_soulfinger": {
+  "area": "wa_beach_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12b",
+    "notes": "Start up Terry-Micheals to the obvious horizontal leading to a short roof crack. A moderate boulder problem, about V4 or V5, gets you above the roof, followed by a splitter crack from tips to hands."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "notes": "A crack leaves the belay rightward and reaches a corner that faces left. Layback it to an arete-like feature and finish up a finger layback to the anchor. A block about 20 feet higher is likely solid; the rock is a bit grainy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116955246"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116955246": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_soulfinger.txt"
+   },
+   "changed": "Pitch table only. No rappel line: no rope length or drop is given. Review: removed crux flag, the text does not use the word for that pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says to redirect when rappelling from the top of pitch 2 to the top of pitch 1."
+  }
+ },
+ "wa_red_tail": {
+  "area": "wa_mid_west_red_tail_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9-",
+    "lengthM": 29,
+    "anchor": "2 chain anchors and an extra bolt",
+    "notes": "Start 15 feet right of Swiftly and climb directly up with fun, sustained, reachy moves to a mid-face belay with two chain anchors and an extra bolt."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 32,
+    "anchor": "2 chain anchors",
+    "notes": "From the semi-hanging belay, climb an easy stretch over some hollow flakes, then breach the roof at its weak point, trending leftward. Bolts help, but it also takes horizontal cams from tiny to large. Finish at two chain anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113694941"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113694941": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_red_tail.txt"
+   },
+   "changed": "Pitch table only; text gives no way down. Review: removed crux flag, the text does not use the word for that pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says it can be done as one long pitch with a 60 m rope and long draws."
+  }
+ },
+ "wa_east_face_9": {
+  "area": "wa_jabberwocky_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 20,
+    "notes": "From the notch, climb a short ramp of about 15 feet, then a short dihedral to the ledge. Traverse the narrow, exposed ledge and belay under the obvious flaring chimney. The climbing is low fifth class and wanders."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the flaring chimney, about 10 m, and top out by a little tree with a few places for gear. The rock is lichen covered and very slippery when wet."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111867520"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111867520": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_east_face_9.txt"
+   },
+   "changed": "Pitch table only. No rappel line: the text describes a double rope rappel and only suggests an intermediate station.",
+   "pitch_count_found": 2,
+   "other_findings": "Text reports a snag that can catch the rope on the pull."
+  }
+ },
+ "wa_the_opportunity_of_a_lifetime": {
+  "area": "wa_orc_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "anchor": "2 bolts",
+    "notes": "Spectacular stems, with gear in a thin crack in the main wall, take you up to a very large roof. Traverse left (west) and follow a flared, fist-sized crack up into the gap separating the tower from the wall, with a two-bolt belay on the tower side."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Traverse west out of the gap onto the wall and pick up the hand cracks high on what is likely the Orc Wall route, and follow them up."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108132861"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108132861": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_the_opportunity_of_a_lifetime.txt"
+   },
+   "changed": "Pitch table only; text gives no way down. Review: removed crux flag, the text does not use the word for that pitch.",
+   "pitch_count_found": 2
+  }
+ },
+ "wa_black_sea": {
+  "area": "wa_black_sea_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "chain anchor",
+    "notes": "Pre-clipping the first bolt is advised; start from the right at an undercling. Protection is bolts, several small cams and a half-inch rod fixed behind a flake; then go up and right through several small cruxes. A short arete layback with good cams leads to more bolts and a last hard move below the chain anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "chain anchor",
+    "notes": "Climb the corner, then step left past a bolt into another corner and arete. Climb the arete and face past big knobs, head left past two bolts through a steep bulge and go up a corner to the chain anchor. Bring a #2 or #3 Camalot."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel the route from the first or second belay with one 70 m rope. The wall is undercut, so keep swinging to regain the ledge, and tie knots."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108138896"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108138896": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_black_sea.txt"
+   },
+   "changed": "Pitch table and rappel line. The optional short, dirty pitch to the summit is left out.",
+   "pitch_count_found": 2,
+   "other_findings": "Text also mentions a bolted rappel about 5 m right of the top out."
+  }
+ },
+ "wa_dirt_circus": {
+  "area": "wa_three_o_clock_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "chains",
+    "notes": "Cross the overlap, protected by a small cam, to bolts where the crux lies. Gentler climbing on knobs then reaches a sloped ledge, with chains above."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "notes": "Climb straight up past more bolts on thin ground. High up, make a step rightward before heading back left to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113914246"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113914246": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_dirt_circus.txt"
+   },
+   "changed": "Pitch table and rappel line. Review: removed rappel line, no rappel count or stations in the text.",
+   "pitch_count_found": 2,
+   "unsure": "The text puts the crux on pitch 1 while grading pitch 2 higher, so neither is flagged."
+  }
+ },
+ "wa_mountaineer_s_route": {
+  "area": "wa_old_school_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the dihedral for about 20 feet and mantle onto a ledge. Walk 15 feet right and continue up around the trees, slinging gear long to limit drag, to a slab with two bolts just above a tree. The belay bolts are behind the tree in the corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "A very short pitch: take the easiest line, then traverse right along an airy, grassy ledge and belay at the big tree. Protect the traverse for the second."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107530038"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107530038": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_mountaineer_s_route.txt"
+   },
+   "changed": "Pitch table only. No rappel line: rappelling from pitch 1 has no stated rope reach.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says to either rappel from the top of pitch 1 or walk off after pitch 2."
+  }
+ },
+ "skip_reasons": {
+  "wa_monte_cristo_peak_standard_route_variation_2": "only pitch 1 of 3 is described; the rest points to another variation",
+  "wa_ryan_s_corner": "described as an unfinished project with an uncleaned first pitch",
+  "ca_lone_pine_peak_land_of_little_rain": "no clear lead-by-lead breakdown; a None rappels line would be wrong because the route itself has a 60 ft rappel or downclimb at a notch"
+ }
+}

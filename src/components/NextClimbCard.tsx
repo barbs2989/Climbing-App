@@ -6,7 +6,7 @@ import { TYPE } from "../../lib/scale.js";
 import ActionIcon from "./ActionIcon.tsx";
 import Chevron from "./Chevron.tsx";
 
-/** What Home knows about the climber's next plan (App's homeNextClimb). */
+/** What Home knows about the climber's next plan (lib/nextClimb.js). */
 export type NextClimb =
   | { state: "loading" }
   /** A read failed: your crews, or (`what`) with no crew to show, your objectives, their target days or their climbs. */
@@ -20,9 +20,9 @@ export type NextClimb =
     crewId: string | number;
     /** The climb or area the crew is for, or "Your crew" when its place could not be resolved. */
     name: string;
-    /** The agreed day, else the soonest proposed day still ahead (YYYY-MM-DD), else null. */
+    /** The agreed day or the one the organizer locked, else the soonest proposed day still ahead (YYYY-MM-DD), else null. */
     when: string | null;
-    /** True when `when` is the day everyone agreed (Locked in). */
+    /** True when `when` is the day everyone agreed or the organizer locked (Locked in). */
     set: boolean;
     /** How many other active crews there are. */
     more: number;

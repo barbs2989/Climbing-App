@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
-import SkillGuideSheet from "./SkillGuideSheet.tsx";
-import { skillGuide } from "../../lib/skillGuides.js";
+import { SkillGuideSheet } from "../../lib/lazyScreens.js";
+import { hasSkillGuide } from "../../lib/skillGuideKeys.js";
 
 export interface SkillGuideLinkProps {
   /** A SKILLS key. A skill with no guide draws `children` as plain text, with nothing to tap. */
@@ -16,6 +16,7 @@ export interface SkillGuideLinkProps {
    names a skill (a profile, the route's Partners panel) can offer the guide without threading state through App. */
 export default function SkillGuideLink({skillKey, children, label, style}: SkillGuideLinkProps){
   const [open, setOpen] = useState(false);
-  if (!skillGuide(skillKey)) return <span style={style}>{children}</span>;
+  /* Asked of the small key list, not of the cards: their text (lib/skillGuides.js) arrives with the sheet, which loads on the tap. */
+  if (!hasSkillGuide(skillKey)) return <span style={style}>{children}</span>;
   return <><button type="button" aria-label={label} onClick={() => setOpen(true)} style={{background:"none",border:"none",padding:0,font:"inherit",color:"inherit",textDecoration:"underline",textUnderlineOffset:2,cursor:"pointer",...style}}>{children}</button>{open ? <SkillGuideSheet skillKey={skillKey} onClose={() => setOpen(false)}/> : null}</>;
 }

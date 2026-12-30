@@ -29,6 +29,7 @@ npm run check:portable-scripts # no script uses a spelling that breaks on WINDOW
 npm run check:types # every TypeScript file under src/ type-checks, strict — Vite strips types and checks nothing (in build)
 npm run type-check # the same as check:types, under the name the owner asked for
 npm run lint # ESLint, every rule an error: unused variables, `any`, rules-of-hooks + hook dependency arrays; ZERO findings, no baseline file, every disable names its rule and a reason (in build)
+npm run check:same-code -- old.jsx lib/useCrewDays.js meRankDate,meAgreeDates # is each function that moved the same code, formatting and comments aside? (not in the build; run it on every move out of App)
 npm run measure:app-seams -- --where showToast # where one of App's names is declared and read (line:column, render time or later); --seed pushBusy,pushAsk --shared showToast,save,uid measures how cleanly that state could leave App for a hook (ARCHITECTURE.md)
 npm run measure:guard-reach -- --out before.json # ...then --out after.json --compare before.json: did moving code make a guard go BLIND? (hand-run around every extraction)
 
@@ -44,6 +45,7 @@ npm run check:no-nul  # no source file git would treat as BINARY, so diffs stay 
 npm run check:double-submit # a button tapped twice writes ONCE: every non-idempotent insert exported from lib/db.js is wrapped by lib/inflight.js `once` (in build)
 npm run check:save-helper # one way to save (lib/save.js): a failed write undoes the change and says so in one wording; the crew, friend and chat writes in ClimbMatch.jsx go through it; Edit profile says it is saving, then that it saved (in build)
 npm run check:one-home # a rule stated in one place stays there: the distance between two points (lib/geo.js), the unit factors (lib/unitFactors.js), which ticks are a completed climb (lib/ticks.js), month names (lib/months.js), how a day is written (core dayText), who is signed in (lib/sessionUid.js), seasons, scale names (in build)
+npm run check:db-import-cycles # no file of the data layer (lib/db.js, lib/db-*.js) imports another in a circle, and none imports "./db.js"; then its self-test
 npm run check:no-secrets # no Supabase service key, service_role JWT, or literal anon key / project URL in source (in build)
 npm run check:safe-href # no link can run script: every dynamic href goes through safeHref(), and both builds carry the CSP (in build)
 npm run check:script-roots # no script reads the app files of somebody ELSE's worktree (in build)
@@ -322,6 +324,8 @@ npm run check:migration-claims # do two OPEN PRs claim the same migration number
 npm run check:sql -- fix.sql # would this hand-written SQL actually match anything? (run before handing it over)
 npm run check:merge-or-delete # merging or deleting a climb or area never takes a climber's row with it, and no new script does it by hand (in build)
 npm run check:data-job # the shared data-job helper previews by default, saves its undo file first, re-reads and compares; no pin dropped unsaid (in build)
+npm run check:data-team # the data team's rules hold: who may touch what, the thresholds, the evidence and copy checks, fill-only publishing (in build)
+npm run data-team -- status # where each data-team batch is (the commands are in docs/codebase/data-team.md)
 npm run check:merge-survival # did a merge silently DELETE what a parent added?
 npm run audit:silent-reverts # ...and did a SQUASH, which leaves no merge commit?
 npm run check:schema # lib/db.js never reads a table or column the database lacks (in build)
@@ -330,6 +334,7 @@ npm run check:migrations # two migrations must never share a number (in build)
 npm run check:migration-replay # does supabase/migrations rebuild an EMPTY database, as a Supabase preview does? (--compare-live: into the LIVE schema)
 npm run check:profile-privacy # PGlite replay, then profiles read as anon/authenticated: hidden name/photos and private columns refused, every app select list still allowed; and signed out, climb_logs.partners is refused while every other climb_logs column is granted, and every invoker function a guest can call that reads climb_logs still runs (CI on a PR touching a migration or lib/db.js; 0434/0501/0540)
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
+npm run check:private-data # PGlite replay, then: can somebody see, change or take what is not theirs? the journeys of a group, a crew, an email invite and a friendship, with everyone in between (invited, asked, left, blocked), then EVERY table as a stranger and as a guest (read, change, delete, forge). A new table is tested without being listed. Runs in GitHub on every pull request that touches supabase/ (private-data.yml); ~1-2 min
 npm run check:vouch-rules # PGlite replay, then VOUCHES (0640) driven as each climber: a vouch rests on a shared climb (your log naming them, or a crew trip you were both on), says at least one thing, can be hidden by its receiver, is silenced by a block or a ban, is read signed-in only, and the counts count only what shows (hand-run)
 npm run check:crew-trip-day # PGlite replay, then crews driven through ticks, orders, picks and locks: the STORED day (what trip reports read) is the day the card says is Locked in, after every write (hand-run, 0560)
 npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys; a restricted account can write nothing another climber sees, through a table or a function, unless it is listed with a reason (in build)

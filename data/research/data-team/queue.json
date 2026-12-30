@@ -1,0 +1,45 @@
+{
+ "fill": {
+  "done": {},
+  "turns": {
+   "colorado": 4,
+   "california": 2,
+   "utah": 2,
+   "alaska": 1,
+   "arizona": 1,
+   "new_york": 1,
+   "montana": 1,
+   "wyoming": 1
+  },
+  "n": 13,
+  "last": {
+   "area": "ut_indian_creek",
+   "batch": "dt-2026-12-27-fill-011"
+  }
+ },
+ "verify": {
+  "done": {},
+  "turns": {
+   "colorado": 1,
+   "california": 1,
+   "utah": 1,
+   "alaska": 1
+  },
+  "n": 4,
+  "last": {
+   "area": "ak_valdez_2",
+   "batch": "dt-2026-12-27-verify-010"
+  }
+ },
+ "proofread": {
+  "done": {},
+  "turns": {
+   "colorado": 1
+  },
+  "n": 1,
+  "last": {
+   "area": "co_clear_creek_canyon",
+   "batch": "dt-2026-12-27-proofread-012"
+  }
+ }
+}

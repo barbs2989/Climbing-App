@@ -1,0 +1,405 @@
+{
+ "nv_armatron": {
+  "area": "nv_brownstone_wall",
+  "set": {
+   "rappels": "None. Scramble from the final anchor to the true summit of Juniper Peak, then walk down the cairned trail.",
+   "descent_text": "From the final anchor, scramble west to a cairned gully and up it to the true summit of Juniper Peak, taking care on the exposed spots. Facing Las Vegas, go to your left and follow the cairned trail to the base; the well marked trail heading south and southwest into Pine Creek does not lead there."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105809181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105809181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_armatron.txt"
+   },
+   "changed": "Walk-off from the summit, with direction and the wrong trail to avoid."
+  }
+ },
+ "nv_birdland": {
+  "area": "nv_brass_wall",
+  "set": {
+   "descent_text": "Rappel the line of the climb from its bolted anchors with a single 70 m rope. Every station but the first has two sets of anchors."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105733115"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105733115": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_birdland.txt"
+   },
+   "changed": "Rappel with one 70 m rope; no rappels line as no count is given. Loose sixth pitch not mentioned."
+  }
+ },
+ "nv_black_dagger": {
+  "area": "nv_brownstone_wall",
+  "set": {
+   "rappels": "None. Head south and scramble down Gunsight Gully back to where the climb starts.",
+   "descent_text": "Head south into Gunsight Gully and scramble down it, returning to where the climb starts; it is a quick, easy way down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732395"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732395": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_black_dagger.txt"
+   },
+   "changed": "Scramble descent the text calls easy."
+  }
+ },
+ "nv_cat_scratch_fever": {
+  "area": "nv_brownstone_wall",
+  "set": {
+   "descent_text": "Walk south, to the left, from the top and descend the Gunsight Notch by scrambling."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105795247"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105795247": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_cat_scratch_fever.txt"
+   },
+   "changed": "Descent with direction; no None line as the scramble is ungraded."
+  }
+ },
+ "nv_chuckwalla_21": {
+  "area": "nv_global_peak",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105932269"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105932269": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_chuckwalla_21.txt"
+   },
+   "changed": "Text says to rappel with two 55 m ropes."
+  }
+ },
+ "nv_contagion": {
+  "area": "nv_lake_mead_buttress",
+  "set": {
+   "rappels": "None. Walk off the top; going down the route is only for an injury or bad weather."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121833433"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121833433": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_contagion.txt"
+   },
+   "changed": "Walk-off; no direction given, so no descent_text."
+  }
+ },
+ "nv_frogland": {
+  "area": "nv_north_face_3",
+  "set": {
+   "rappels": "None. Walk off over the peak and down a gully, then contour back around to the base.",
+   "descent_text": "Follow cairns across the summit, then turn left into the gully that drops east, staying on the white rock on its left side. Trend down and left, then contour around the mountain to where the route starts."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732398"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732398": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_frogland.txt"
+   },
+   "changed": "Walk-off with direction."
+  }
+ },
+ "nv_jet_stream_2": {
+  "area": "nv_jet_stream_wall",
+  "set": {
+   "descent_text": "Rappel with a single 70 m rope, using two rappel anchors you go by while climbing, one near the end of pitch 2 and one on pitch 5."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106705708"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106705708": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_jet_stream_2.txt"
+   },
+   "changed": "No rappel count given, so no rappels line."
+  }
+ },
+ "nv_lake_mead_buttress_land_before_time": {
+  "area": "nv_lake_mead_buttress",
+  "set": {
+   "rappels": "None. Walk off from the top; do not set up rappels on the route above pitch 3."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125604913"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125604913": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_lake_mead_buttress_land_before_time.txt"
+   },
+   "changed": "Walk-off; no direction given."
+  }
+ },
+ "nv_lake_mead_buttress_tectonic_tango": {
+  "area": "nv_lake_mead_buttress",
+  "set": {
+   "rappels": "None. Walk off from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125604946"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125604946": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_lake_mead_buttress_tectonic_tango.txt"
+   },
+   "changed": "Text gives a walk-off; no direction, so no descent_text."
+  }
+ },
+ "nv_mustang_cracks": {
+  "area": "nv_mustang_wall",
+  "set": {
+   "descent_text": "One 70 m rope is enough to rappel back down the climb."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112101608"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112101608": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_mustang_cracks.txt"
+   },
+   "changed": "Text pitch lengths are 70 to 90 ft. No rappel count, so no rappels line; the unsure 60 m remark is left out. Stored lengthM values look like feet."
+  }
+ },
+ "nv_purblind_pillar": {
+  "area": "nv_angel_food_wall",
+  "set": {
+   "descent_text": "Head south from the top, gaining a little height through pine trees, to the big gully that drops east. It meets the Tunnel Vision descent; follow the cairns from there."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105821892"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105821892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_purblind_pillar.txt"
+   },
+   "changed": "Walk-off. No None line since the shared Tunnel Vision descent has a rappel spot."
+  }
+ },
+ "nv_tunnel_vision": {
+  "area": "nv_angel_food_wall",
+  "set": {
+   "descent_text": "The way down is an easy gully system to the left of the climb."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732509"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732509": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tunnel_vision.txt"
+   },
+   "changed": "No rope length given, so no rappels line."
+  }
+ },
+ "ny_case_route": {
+  "area": "ny_wallface",
+  "set": {
+   "descent_text": "Bushwhacking off is advised over rappelling the old tat: go climber's left over the Wallface summit, then south and southeast to a wide col, and swing east around the south end of the cliff to the Indian Pass trail. Allow about 2 hours; sudden drop-offs make it dangerous in the dark."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109646624"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109646624": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_case_route.txt"
+   },
+   "changed": "Walk-off; rappel stations are poor, so no rappels line either way."
+  }
+ },
+ "ny_southeast_slopes_waterfall_wall": {
+  "area": "ny_southeast_slopes",
+  "set": {
+   "descent_text": "From the top, walk south and cut down ramps to a wooded bench that slopes, then work down through a cliff band. Continue south down a ramp toward the ravine, then loop north again to where the ice starts."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106624555"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106624555": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_southeast_slopes_waterfall_wall.txt"
+   },
+   "changed": "Walk-off chain from the top; no None line on a winter ice route."
+  }
+ },
+ "ny_stage_show": {
+  "area": "ny_pyramid_peak",
+  "set": {
+   "descent_text": "Walk down the steep treed island (2nd class), then cross the bottom of the left slab back to the stage."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112213836"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112213836": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_stage_show.txt"
+   },
+   "changed": "No rope length tied to the rappels, so no rappels line."
+  }
+ },
+ "ny_thanksgiving": {
+  "area": "ny_chapel_pond_slab",
+  "set": {
+   "descent_text": "Descend the gully on the right-hand side of Bob's Knob."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106835022"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106835022": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_thanksgiving.txt"
+   },
+   "changed": "No count or rope length, so no rappels line."
+  }
+ },
+ "qc_3_droite_bruns": {
+  "area": "qc_3_droite",
+  "set": {
+   "descent_text": "From the final anchor, follow the headwall across to rejoin the main trail. Keep your harness on, as the way crosses a gully that has a steel cable."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123369065"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123369065": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_3_droite_bruns.txt"
+   },
+   "changed": "Walking descent; the alternative rappel down another route is left out."
+  }
+ },
+ "qc_le_gros_bras_das_ist_mir_wurst": {
+  "area": "qc_le_gros_bras",
+  "set": {
+   "rappels": "None. Walk down on foot from the summit."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126410884"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126410884": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_das_ist_mir_wurst.txt"
+   },
+   "changed": "Descent on foot; no direction, so no descent_text."
+  }
+ },
+ "ut_30": {
+  "area": "ut_b_52_wall_the",
+  "set": {
+   "descent_text": "Rappel the route with a single 70 m rope; the drop over the roof below the pitch 4 anchor hangs free, so set the rope on the slab before going over the lip. You can instead walk off the top to the Forgotten Trails, about 5 minutes, coming out at the base of Bumblies in the Dark."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118035965"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118035965": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_30.txt"
+   },
+   "changed": "No rappel count, so no rappels line."
+  }
+ },
+ "ut_direct_south_face": {
+  "area": "ut_pawn_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114342745"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114342745": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_direct_south_face.txt"
+   },
+   "changed": "Text lists double rope rappels."
+  }
+ },
+ "ut_the_omen": {
+  "area": "ut_sub_peak_of_meridian_tower",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110378737"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110378737": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_omen.txt"
+   },
+   "changed": "Text says to rappel with two 60 m ropes."
+  }
+ },
+ "ab_cascade_mountain_ice_the_urs_hole": {
+  "area": "ab_cascade_mountain_ice",
+  "set": {
+   "descent_text": "Rappel the route from the fixed anchors; one 70 m rope handles most of the drops. Pitch 2 runs over 35 m, so make a V-thread partway to split it."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113838560"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113838560": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_cascade_mountain_ice_the_urs_hole.txt"
+   },
+   "changed": "Single-rope stations for most of the way, so no fixed sentence. Direct finish not covered."
+  }
+ },
+ "ab_guide_s_rock_the_wanderer": {
+  "area": "ab_guide_s_rock",
+  "set": {
+   "rappels": "6 rappels with one 70 m rope, the first two down and left; 3rd class downclimbing finishes the way to the base.",
+   "descent_text": "Make 6 rappels with a 70 m rope, going down and left on the first two and then down the face. The last, 30 m from the top of pitch 1, is followed by 15 m of 3rd class downclimbing to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121316121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121316121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_guide_s_rock_the_wanderer.txt"
+   },
+   "changed": "70 m rope used so no rappel is a stretcher."
+  }
+ },
+ "skip_reasons": {
+  "nv_beta_blocker_corner": "lower waterfall needs two ropes, upper part one",
+  "nv_first_tier_circus_maximus": "no full descent or rope tied to it",
+  "nv_grab_em": "first rappel is a full half of the rope",
+  "nv_norepinephrine": "rappel the route, pitches average over half rope",
+  "nv_prince_of_darkness": "text single 70 m line conflicts with stored rappels",
+  "nv_rock_warrior": "only points to another route",
+  "nv_sunflower": "only points to another route",
+  "nv_texas_tower_direct": "no descent in text",
+  "ny_mental_blocks": "two-rope descent, walk-off only hearsay",
+  "on_shotgun_riverside_the_stars_at_night": "only rappel rings mentioned",
+  "or_astro_monkey": "rappel with no rope length",
+  "or_birds_in_a_rut": "rappel with no rope length",
+  "ut_the_man_eater": "ropes only in gear list"
+ }
+}

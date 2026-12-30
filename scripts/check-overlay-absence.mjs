@@ -165,6 +165,19 @@ if (!RENDER_SITES.length) {
   process.exit(1);
 }
 
+/* AN OVERLAY BUILT AS `const _vHelp = helpOpen ? <Help/> : null;` ENDS AT ITS OWN SEMICOLON. The next render site can be
+   a long way below, and whatever stands between was credited to it: on 2026-12-26 the notifications list under _vHelp got
+   short enough for `notifStateUnavailable` to fall in the window, and the Help FAQ read as gated. */
+const statementEnd = (at) => {
+  if (!/const _v\w+\s*=\s*$/.test(app.slice(Math.max(0, at - 40), at))) return Infinity;
+  for (let j = at, depth = 0; j < at + 3000 && j < app.length; j++) {
+    if ("([{".includes(app[j])) depth++;
+    else if (")]}".includes(app[j])) depth--;
+    else if (app[j] === ";" && depth === 0) return j;
+  }
+  return Infinity;
+};
+
 const rows = [];
 for (const st of states) {
   const n = st.name.replace(/[$]/g, "\\$");
@@ -196,7 +209,7 @@ for (const st of states) {
   };
   const nb = RENDER_SITES.find((b) => b.at > m.index && b.name !== st.name);
   const wide = gather(m.index + 3000);
-  const own = gather(Math.min(m.index + 3000, nb ? nb.at : Infinity));
+  const own = gather(Math.min(m.index + 3000, nb ? nb.at : Infinity, statementEnd(m.index)));
 
   const claims = [...new Set((wide.text.match(CLAIMS) || []).map((s) => s.trim()))];
   if (!claims.length) continue;
@@ -223,6 +236,14 @@ if (!rows.some((r) => r.name === "inboxOpen")) {
    Each entry is a REASON, verified by reading the component, not a pass. A name here that starts
    naming a flag is stale bookkeeping and is reported as such below. */
 const CHECKED = {
+  recapOpen: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): MutualFriendsSheet\'s "No mutual friends yet", said only after its own `friendsUnavailable` (the friends read or the mutual read failed) is ruled out',
+  groupForm: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): MutualFriendsSheet\'s "No mutual friends yet", said only after its own `friendsUnavailable` (the friends read or the mutual read failed) is ruled out',
+  tripReplyId: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): MutualFriendsSheet\'s "No mutual friends yet", said only after its own `friendsUnavailable` (the friends read or the mutual read failed) is ruled out',
+  memberAction: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): GroupInviteSheet / GroupEventInvite\'s "No friends to invite yet", said only after `friendsUnavailable` is ruled out, and SharedListView\'s line about the list it was handed',
+  groupReport: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): GroupInviteSheet / GroupEventInvite\'s "No friends to invite yet", said only after `friendsUnavailable` is ruled out, and SharedListView\'s line about the list it was handed',
+  openEvent: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): GroupInviteSheet / GroupEventInvite\'s "No friends to invite yet", said only after `friendsUnavailable` is ruled out, and SharedListView\'s line about the list it was handed',
+  eventForm: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): GroupInviteSheet / GroupEventInvite\'s "No friends to invite yet", said only after `friendsUnavailable` is ruled out, and SharedListView\'s line about the list it was handed',
+  menuOpen: 'the copy is a neighbour\'s, inside the 3000 characters after this one\'s render site since the group page and its sheets became one component element each (2026-12-26): "no friend" is SettingsPrivacySheet\'s help for the inbox setting ("no friend request needed"), not a count',
   logModal: 'renders no such copy of its own: "no recent crew report" is FireMap\'s line about the OLDER fires it left off the map, printed only when it has fires in hand (`oldCount`), and FireMap is fireMapOpen\'s, gated by its own error. The 3000-char window reaches it from logModal since the confetti overlay that sat between the two render sites was removed (#4920)',
   dataReq: 'the "No areas" copy is AreaTree\'s in-memory seed search (no DB read); "no route carries one yet" and "no longer message" are static Help / Legal prose, not counts of the reader\'s own data (same components as privacyOpen)',
   feedbackOpen: 'the "No areas" phrases are search-result copy: AreaTree\'s "No areas match" filters the seed MOUNTAINS tree in memory (no DB read to fail); DbAreaTree\'s "No areas." sits beneath its own `if (error)` branch ("Couldn’t load the area tree.")',

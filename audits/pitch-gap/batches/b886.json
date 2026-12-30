@@ -1,0 +1,122 @@
+{
+ "wa_loopholes": {
+  "area": "wa_memorial_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "A slightly nervy slab, about 5.7, climbs to a small roof or block with a tricky sequence. Belay at the first bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Well protected slab climbing carries on to the top, finishing at a bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107765699"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107765699": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_loopholes.txt"
+   },
+   "changed": "Wrote both pitches over the placeholder; no grade per pitch. No descent line: the text does not say how to get down.",
+   "pitch_count_found": 2,
+   "unsure": "The text does not say which pitch holds the 5.9 moves, so neither pitch is graded or flagged as crux."
+  }
+ },
+ "nb_moe_wall_across_the_universe": {
+  "area": "nb_moe_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "From a ledge with three maples and a spruce, make a steep traverse to the middle of Moe Wall, then go straight across the rest of it to the tree ledge on the Main Wall. Belay at the first bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Keep traversing rightward over the Main Wall and step down at its junction with the X Wall. Climb the Dance Platform, then move left to the Magic X bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "anchor": "bolts",
+    "notes": "Down-climb a single move and aim for the corner of 50 Mission, with some bolts on the way. Thin moves on poor footholds by the overlap reach the corner, after which easy ground leads to the last bolt anchor on the Green Zone Wall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116978986"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116978986": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nb_moe_wall_across_the_universe.txt"
+   },
+   "changed": "Wrote three pitches. No descent line: the rappel only reaches with rope stretch.",
+   "pitch_count_found": 3,
+   "unsure": "The single 5.10 section is not assigned to a pitch by the text, so no pitch is graded or flagged as crux."
+  }
+ },
+ "wa_valhalla_space_goat": {
+  "area": "wa_valhalla",
+  "set": {
+   "rappels": "None. Walk off from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124344084"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124344084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_valhalla_space_goat.txt"
+   },
+   "changed": "Wrote the rappel line only; no per-pitch text. Review: removed the mention of rappelling from the None line.",
+   "pitch_count_found": 0,
+   "unsure": "Rappelling is ruled out only above the third pitch, so lower retreats may be possible; the walk-off direction is not given."
+  }
+ },
+ "co_old_dragon_ballz": {
+  "area": "co_between_crackland_and_wizard_rock",
+  "set": {
+   "rappels": "None. Walk off to the east.",
+   "descent_text": "From the top, walk off to the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106843190"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106843190": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_old_dragon_ballz.txt"
+   },
+   "changed": "Wrote the descent lines only; the text does not divide the climb into pitches.",
+   "pitch_count_found": 0,
+   "other_findings": "Stored count is 2 but the text describes a single short crack that can be toproped."
+  }
+ },
+ "skip_reasons": {
+  "ca_hang_em_high_4": "no per-pitch text",
+  "ak_eklutna_canyon_2_boonesfarm": "no per-pitch text; rappel rope reach not stated",
+  "nh_lower_cliff_definitely_burning": "no per-pitch text",
+  "nv_ain_t_no_saint": "no per-pitch text",
+  "ca_west_face_4_aplodontia": "no per-pitch text",
+  "nv_abbey_road": "no per-pitch text; no rope reach for a descent",
+  "or_4_arrington_columns_chimney_sweep": "no per-pitch text; walk-off only as an option from the rim",
+  "wa_urban_bypass": "no per-pitch text",
+  "ab_mcgillivray_slabs_morning_side": "no per-pitch text",
+  "wa_wolf_peak_howling_ridge": "no per-pitch text",
+  "wa_hubba_hubba_2_center_flow": "no per-pitch text",
+  "qc_lonestar_closed_m_canique_non_autoris": "no per-pitch text",
+  "nb_lsr_north_scratch_the_itch": "no per-pitch text",
+  "qc_8_staircase_loved_one": "no per-pitch text",
+  "wa_three_o_clock_rock_big_tree_2000": "no per-pitch text",
+  "id_urban_refugee": "no per-pitch text; descent needs double ropes and rappels already stored",
+  "wy_elephant_head_rock_horton_hears_a_who": "no per-pitch text",
+  "wa_wonderful_world_of_wreckreation": "no per-pitch text",
+  "wa_burgundy_spire_corkscrew_route": "no per-pitch text",
+  "ut_eat_the_meek": "no per-pitch text; 61 m route is more than one 70 m rappel covers, intermediate anchor not confirmed usable (Review: rappel and descent lines removed)",
+  "ak_darling_creek_wedding_cake": "no per-pitch text; no rope length, rappel count or first-tier height (Review: rappel line removed)"
+ }
+}

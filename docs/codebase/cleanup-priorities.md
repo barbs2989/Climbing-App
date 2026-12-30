@@ -64,9 +64,9 @@ What is left is the smaller tidy-ups, and the largest job, breaking up `App`, wh
   their own caching and retry (the forecast and conditions screens mostly).
 - **Timers:** 149 "wait N milliseconds, then…" calls with 37 different waits; they work until a slow phone
   makes the wait too short.
-- **Files that import each other in a circle:** 9 of the 18 database-access files do, and 14 files import the
-  core file that imports them back. That second shape took the live site down on 2026-10-23; a guard has
-  covered the dangerous form of it since.
+- **Files that import each other in a circle:** 14 files import the core file that imports them back. That shape
+  took the live site down on 2026-10-23; a guard has covered the dangerous form of it since. (The 9 database-access
+  files that did the same were untied on 2026-12-26, and `check:db-import-cycles` keeps them so.)
 - **Seven detail columns hold more than one data shape.** `watch_out` is an object on 9,962 climbs, a list on
   2,515 and a plain string on 2,131; `gear`, `what_to_bring` and `pitch_detail` come in two or three shapes
   each. The app copes in one place (`dbRouteToCamel`), which is right. Every audit and job script that reads
@@ -110,13 +110,34 @@ output before and after; and a function handed back for an effect to call needs 
 (`lib/usePushPermission.js`) and the policy notice (`lib/usePolicyPrompt.js`). Moving the trip plans turned up a
 bug: one account's plans stayed on screen after sign-out; they now go with the account.
 
-**What is next** (borders measured 2026-12-26; a border is a handler that reads the slice and other state): the
-three that are not clean yet: groups (37), friends (43), crews (69). For those the first job is to split the
-handlers that reach across areas, one decision each; moving them as they are would only hand a hook forty values.
+**Then the first parts of the tangled areas (same day):** friends and friend requests
+(`lib/useFriends.js`: the lists, their read and the four request handlers, which turned out to be closed once
+measured apart from everything that only READS the friends list) and the read half of groups
+(`lib/useGroupFeeds.js`: rows into the posts and events the screens draw). Then finding a group to join
+(`lib/useGroupDiscover.js`, border 5 once its derived values were counted in) and the first job out of crews, settling on
+a day (`lib/useCrewDays.js`: handlers only, the crews list stays in `App`) who is in the crew (`lib/useCrewMembers.js`) and what it shares
+(`lib/useCrewUpdates.js`), getting into and out of a group (`lib/useGroupMembership.js`), asking
+to join a crew (`lib/useCrewJoinRequest.js`) and sending messages (`lib/useChatSending.js`).
+
+**Then the group page, the event page, the group form, the Menu, the crew invite prompt and sending a list** became
+components, with their handlers (`lib/useGroupPostActions.js`, `lib/useGroupEventActions.js`,
+`lib/useGroupFormActions.js`), and starting a crew became `lib/useStartCrew.js` (same day; `ClimbMatch.jsx` 725 KB to 604 KB).
+
+**Then filling the screens from the reads:** chats (`lib/useChatLoading.js`) and crews (`lib/crewFromRow.js`,
+`lib/mergeStoredCrews.js`), same day; `ClimbMatch.jsx` is about 583 KB. Filling the groups is three short lines and stays.
+
+**Then the open climb's record** (`lib/routeWithEdits.js`, `lib/routeEditFields.js`), same day, about 565 KB. Compared with
+the old code on 20,000 made-up routes and edits.
+
+**Then the last two large calculations** (same day), about 550 KB: the notifications list (`lib/alertsList.js`) and Home's next
+climb (`lib/nextClimb.js`), with what Get started asks (`lib/crewAsk.js`, `lib/partnerAsk.js`). Old and new gave the same answer on
+60,000 made-up accounts, apart from the bugs fixed on the way.
+
+**What is next:** nothing large is left to lift out whole. What remains in `App` is wiring, many short handlers, and the
+builders of the bell's rows (`_kudosNotifs`, `_groupReqNotifs`, `_tripNotifs`…), about fifteen small lists that each read one
+query. Move one when a change to it is wanted.
 **Done looks like:** each area owns its state and handlers in its own file, and `App` wires them together. No
 screen changes. **Size:** one small pull request per clean slice; the last three are a project each.
-**Note item:** Cut down the border of groups, then friends, then crews in `App` (split each handler that reaches
-across areas), then move each into its own hook by the rules in ARCHITECTURE.md, one pull request each.
 
 ### 19. The giant single-screen files
 

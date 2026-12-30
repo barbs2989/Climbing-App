@@ -27,7 +27,7 @@ From top to bottom. A section with nothing to say is left out, unless noted.
 **Choosing "Your next climb".**
 1. Home waits for your crews, and shows nothing here until they answer.
 2. Crews you only asked to join are not plans and are set aside.
-3. For each other crew it takes the agreed day if it is still ahead, else the soonest proposed day still ahead. A crew whose days have all passed is skipped.
+3. For each other crew it takes the day everyone confirmed, or else the day the organizer locked, if that day is still ahead; otherwise the soonest proposed day still ahead. A crew whose days have all passed is skipped.
 4. The soonest wins; a crew with no day comes last. It reads "Locked in" when the day is agreed and the crew has company, or the organizer locked it.
 5. With no crew left, the soonest target day ahead on an unfinished objective is used, unless you already have a crew for that climb or that crag.
 6. With no day to name, it says "No climb planned yet" only when your objectives and target days were read. If either read failed, or a target day is ahead but the climb's details or the list of finished objectives could not be read, it says they could not be loaded.
@@ -97,5 +97,6 @@ Home itself asks the database only which friends you may vouch for; the rest is 
 - `src/components/TrackedLists.tsx`: Climbing lists. `src/components/FirstFew.tsx`: "Show all N". `src/components/SwipeRow.tsx`: swiping.
 - `lib/SectionErrorBoundary.jsx` and `lib/chunkReload.js`: one section failing without taking the screen down, and reloading after an update.
 - `lib/homeDismiss.js`: closed cards. `lib/feedVerb.js`: the words of the friend feed.
-- `ClimbMatch.jsx`: `homeNextClimb`, `homeCrewState`, `homeFriendState`, `_alerts`, `giveKudos()`, `updateAllStates()`, `accountNeedsOnboarding`.
+- `lib/nextClimb.js`: Your next climb. `lib/crewAsk.js`, `lib/partnerAsk.js`: what Get started asks. `lib/alertsList.js`: the notifications list and its count.
+- `ClimbMatch.jsx`: `giveKudos()`, `updateAllStates()`, `accountNeedsOnboarding`.
 - `lib/db-crews.js`, `lib/db-logs.js`, `lib/db-social.js`, `lib/db-profile.js`, `lib/db-contributions.js`: the reads and writes.

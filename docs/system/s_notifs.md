@@ -36,7 +36,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 | Replies, mentions, comments | on your comments, posts, trip reports and threads you joined | 30 days, 30 newest |
 | Crew invite, someone asking to join | a crew | until answered |
 | Someone joined a crew you are on | they joined after you | 30 days |
-| Upcoming climb | an agreed day is 3 days away or less | until the day |
+| Upcoming climb | the day everyone confirmed, or the day the organizer locked in a crew you are in, is 3 days away or less | until the day |
 | How did it go | after a crew trip, until you write it up | 45 days |
 | Who showed up | the database says a trip is open to report | while open |
 | A crewmate's report about you | you were not marked on time | 37 days |
@@ -132,5 +132,6 @@ The bell's list: everything that waits on your answer or that happened around yo
 - `src/components/NotifMore.tsx`: an unfolded row. `src/components/NotifWhen.tsx`: "3h". `src/components/PushAskCard.tsx`: the phone card.
 - `lib/LogTagConfirmations.jsx`: climb tags. `src/components/ListPage.tsx`: the Archived page.
 - `lib/push.js`: `usePush()`, `enablePush()`, `disablePush()`, `snoozeAsk()`.
-- `ClimbMatch.jsx`: `_alerts`, `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
+- `lib/alertsList.js`: what waits on you and the rest, for Home and the website's side panel, and the count.
+- `ClimbMatch.jsx`: `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
 - `lib/db-moderation.js`, `lib/db-profile.js`, `lib/db-comments.js`, `lib/db-groups.js`, `lib/db-crews.js`, `lib/db-social.js`, `lib/db-logs.js`, `lib/db-contributions.js`: the reads and writes.
