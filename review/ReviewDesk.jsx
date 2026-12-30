@@ -361,10 +361,11 @@ function EditsTable({ admin, start }) {
       const cf = fields[fl.field];
       const route = routes[fl.route_id];
       out.push({
-        key: "f:" + fl.id, kind: "flag", ids: [fl.id], route_id: fl.route_id, area_id: null, field: fl.field,
-        label: fl.field ? ((cf && cf.label) || fl.field) : "Whole route",
+        key: "f:" + fl.id, kind: "flag", ids: [fl.id], route_id: fl.route_id, area_id: null, field: fl.section ? null : fl.field, // a section has no one value to enter
+        label: fl.section || (fl.field ? ((cf && cf.label) || fl.field) : "Whole route"),
         name: (fl.routes && fl.routes.name) || fl.route_id, state: String(fl.route_id || "").split("_")[0].toUpperCase(),
-        cur: cf && route ? route[cf.column_name] : undefined, said: undefined, note: fl.note, removes: false, climbers: 1,
+        // A section flag shows every detail the section holds, by name (0704).
+        cur: fl.section && (fl.fields || []).length && route ? Object.fromEntries(fl.fields.map((k) => fields[k]).filter((x) => x && x.column_name).map((x) => [x.label, route[x.column_name] ?? null])) : cf && route ? route[cf.column_name] : undefined, said: undefined, note: fl.note, removes: false, climbers: 1,
         created_at: fl.created_at, ai: ai["flag:" + fl.id] || null,
       });
     });
@@ -567,7 +568,7 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   // A flag fixed with a value: file it as the owner's own edit (admins pass the lock, 0308), approve
   // that edit, then close the flag — so the page, the confidence lock and the reporter all update.
   const fixFlagWith = async (value) => {
-    if (!r.field) throw new Error("This flag is about the whole route — open the route and fix it there.");
+    if (!r.field) throw new Error("This flag is about more than one detail — open the route and fix it there.");
     // The reason is what lets a REVIEWER's value for a locked detail be saved at all (0641 refuses one without);
     // the owner passes the lock. A reviewer cannot approve it, so it then waits on the desk as a correction.
     const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value, reason: "Corrected from a climber’s flag on the Review desk." });

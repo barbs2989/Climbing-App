@@ -41,7 +41,7 @@ A climber's record: `user_id`, `status` (`ok`, `warned`, `restricted`, `banned`)
 
 ### `route_flags`
 
-"Something here looks wrong": `id`, `route_id`, `field` (optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
+"Something here looks wrong": `id`, `route_id`, `field` (optional), `section` and `fields` (the part of the page a flag covers and the details in it, optional), `note` (1 to 1,000), `reporter`, `status` (`open`, `fixed`, `dismissed`), and who resolved it, when and why.
 
 ### `route_field_confidence`
 
@@ -58,6 +58,10 @@ What the AI concluded about one edit or flag: `item_kind` (`contribution` or `fl
 ### `review_worklist`
 
 Findings from data audits for the owner: `audit`, `item_key`, `route_id`, `area_id`, `title` (300), `detail` (4,000), `found_at`, `last_seen`, `status` (`open`, `done`, `ignored`), `resolved_by`, `resolved_at`, `note` (1,000).
+
+### `data_team_activity`
+
+What the data team's agents did, one row per finished step (0695): `at`, `kind` (`stage`, `scoreboard`, `lesson`), `batch`, `line`, `stage`, `status` (`ok`, `preview`, `parked`, `failed`), `state`, `discipline`, `counts`, `detail` and a short `note`. A log: nothing acts on it.
 
 ### `review_bot_accounts`
 
@@ -115,6 +119,7 @@ The history of a climb's Base map pin from check-ins: `route_id`, `action` (`pla
 | `route_field_confidence` | Anyone | Functions only (`set_route_field_confidence()`: admin, not the bot) |
 | `review_ai_verdicts` | Admin, reviewer | Service key |
 | `review_worklist` | Admin | Admin functions, service key |
+| `data_team_activity` | Admin | Service key |
 | `route_base_checkins` | Own | Check-in function; delete your own |
 | `route_base_pin_changes` | Admin | Functions only |
 
