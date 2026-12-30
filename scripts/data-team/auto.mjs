@@ -70,7 +70,8 @@ export const PROMPT = `Run one full rhythm of the data team, then end this sessi
   6. A length that looks disputed but is feet against metres.
   7. Text in the wrong section: descent or driving directions inside the approach or overview, a pitch list in a description.
   8. Wording that names a source or talks about the research ("one source says").
-  9. A preview or reading sheet older than the batch's last step: preview again first.
+  9. A figure that disagrees with what the climb's or area's page already says (a 45 minute walk-in beside an approach that adds up to 65).
+  10. A preview or reading sheet older than the batch's last step: preview again first.
 - If the database gate reports slow reads, or two batches in a row fail, stop and end the session with the reason.
 - End with your five-line report for each batch.`;
 
