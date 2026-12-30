@@ -99,6 +99,9 @@ ok(ev.locate(PAGE, "The route is 95 feet long and bolted", "95 feet") === null, 
 ok(ev.locate(PAGE, "route is 110 ft long, protected with gear to 3 inches", "110 feet long")?.found === "near", "a near quote is found by its fact");
 const F = (k, on = "route") => fieldOf(on, k);
 ok(ev.agree(F("length_m"), 33.5, 34) && !ev.agree(F("length_m"), 33, 60), "lengths agree within tolerance and not beyond it");
+ok(ev.agree(F("length_m"), "115 ft", 35) && ev.agree(F("length_m"), "115 ft (35 m)", 35) && ev.agree(F("length_m"), "35 m", 35) && !ev.agree(F("length_m"), "115 ft", 60) && !ev.agree(F("length_m"), "115 m", 35), "a length given in feet is compared in metres, and a real difference still shows");
+ok(ev.agree(F("aspect"), "west", "W") && ev.agree(F("aspect"), "north-west facing", "NW") && !ev.agree(F("aspect"), "west", "E"), "a compass direction in words agrees with its letters");
+ok(ev.agree(F("prot_rating"), "PG13", "PG-13") && !ev.agree(F("prot_rating"), "PG", "PG-13"), "PG13 and PG-13 are one rating");
 ok(ev.agree(F("grade"), "5.10b", "5.10b/c") && !ev.agree(F("grade"), "5.10b", "5.11a"), "a slash grade agrees with either half");
 ok(ev.agree(F("pitches"), 3, 3) && !ev.agree(F("pitches"), 3, 4), "pitch counts agree only when equal");
 ok(ev.agree(F("fa"), "Don Harder, Donn Heller, 1972", "Don Harder and Don Heller") && !ev.agree(F("fa"), "Lowell Anderson, Dave Page", "Terry Lien, Jon Nelson") && !ev.agree(F("fa"), "Don Harder", "Don Harder, Don Heller"), "first-ascent names agree when the same people are named, however spelled");
@@ -242,6 +245,7 @@ ok(/not asked for/.test(ev.refusal(bs, fact({ field: "grade" })) || "") && ev.re
 bs.facts = [fact({ id: "f1", evidence: [{ url: "https://www.mountainproject.com/route/1/godzilla", quote: "110 ft", as_value: 34 }] })];
 batch.stamp(bs, "plan"); batch.stamp(bs, "research");
 await ev.checkBatch(bs, { fetchText: async () => "Godzilla is 110 ft of crack climbing on the Lower Town Wall." });
+bs.published = { ok: true }; batch.stamp(bs, "publish"); const kept_ = !!bs.published; batch.stamp(bs, "research"); ok(kept_ && !bs.published, "a preview is thrown away once an earlier step runs again");
 batch.stamp(bs, "evidence");
 ok(batch.stampErrors(bs, "evidence").length === 0 && bs.facts.length === 1 && bs.facts[0].pre, "the evidence step judges the facts without changing what the research step signed");
 const p4 = pub.buildPublish(b4);

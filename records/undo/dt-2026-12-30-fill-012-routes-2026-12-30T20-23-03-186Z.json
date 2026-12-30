@@ -1,0 +1,411 @@
+{
+ "job": "dt-2026-12-30-fill-012-routes",
+ "table": "routes",
+ "at": "2026-12-30T20:23:03.186Z",
+ "rows": [
+  {
+   "id": "co_country_club_crack",
+   "before": {
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "anchor": "3 bolts",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_englishman_s_home",
+   "before": {
+    "location": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Look between Athlete's Feat and Country Club Crack for a set of short corners that face right.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_nobody_s_home_2",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 41,
+    "crux": "At the pitch 2 roof, where you undercling out to the right before climbing up and back left.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_athlete_s_feat",
+   "before": {
+    "ffa": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "ffa": "Royal Robbins, Pat Ament",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_the_gill_crack",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_standard_bulge",
+   "before": {
+    "length_m": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 4,
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_acrobatic_overhang",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 6,
+    "location": "Under a small roof, to the right of where Jackson's Wall starts.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_never_a_dull_moment",
+   "before": {
+    "location": null,
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The line starts to the right of the South Face route.",
+    "crux": "Low on the route: the first two pitches, which cover the bolted traverse and the thin crack above it.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_the_acro_aerial",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 5,
+    "location": "On the south face, same wall as Acrobatic Overhang and about 5-10 ft to its left.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_the_sting",
+   "before": {
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The mantel above the gear stance.",
+    "access": {
+     "land_manager": "Boulder County Parks & Open Space"
+    },
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder"
+    }
+   }
+  },
+  {
+   "id": "co_arms_bazaar",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 20,
+    "prot_rating": "R",
+    "crux": "Low on the route, pulling past the small roof to a finger lock.",
+    "anchor": "2 bolts at a belay ledge",
+    "detailed_rack": "Double up on TCUs and bring medium stoppers, with cams up to a #2 Camalot. Keep small TCUs or RPs in reserve for the exit crack.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_beethoven_s_fifth",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "prot_rating": "PG13",
+    "location": "Look for the thin cracks between Cosmosis and West Crack.",
+    "crux": "At the steepening, on the move back to the left crack.",
+    "anchor": "chain anchors on top (as of 09/2012)",
+    "detailed_rack": "The first placements want cams with narrow heads, such as TCUs or Aliens. Beyond those, carry small to medium stoppers, small cams up to a #0.75 Camalot, and a single #2 or #3.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_cosmosis",
+   "before": {
+    "ffa": null,
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "ffa": "Ferguson, Poling",
+    "crux": "The thin section at the bottom, by a small chalked flake.",
+    "anchor": "2 bolts just above the corner",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_hound_dog",
+   "before": {
+    "location": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Left side of Bell Buttress, at the tree pressed flat against the wall.",
+    "crux": "A long reach around the 8th bolt.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_grand_inquisitor",
+   "before": {
+    "bolts": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 2,
+    "prot_rating": "R",
+    "location": "Left side of Bell Buttress, just right of the tree where Hound Dog starts.",
+    "crux": "At the first bolt: a dynamic throw from a sloping bucket to a jug.",
+    "anchor": "2 bolts with hangers and chain",
+    "detailed_rack": "Small gear matters here: RPs, wired nuts, and TCUs or Aliens. Cams go up to 3 inches, and a 3.5 inch piece fits behind the pillar if you want it.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_the_spoils",
+   "before": {
+    "length_m": null,
+    "ffa": null,
+    "location": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "ffa": "Ron Matous",
+    "location": "Starts from the big west-facing ledge, immediately left of Cosmosis.",
+    "anchor": "left to Bell Buster anchor, or right to Cosmosis anchor",
+    "detailed_rack": "Bring four cams in the green Alien size. Add one Camalot in each size from gray up to hands.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_epiphany",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "bolts": 2,
+    "prot_rating": "R",
+    "location": "Begins 10 feet left of Arms Bazaar, on the downhill side.",
+    "crux": "Above a good rest.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_freak_on_a_leash",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 13,
+    "location": "In the mini-alcove on the buttress's left side, where a tree stands against the wall. Same start as Hound Dog.",
+    "anchor": "2 bolts",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_verve",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 4,
+    "crux": "Two cruxes: the first moves off the ground, and a long reach.",
+    "anchor": "anchor set a long way back over the slabby top",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  },
+  {
+   "id": "co_saved_by_the_bell",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "The corner to the left of Epiphany.",
+    "crux": "Close to the ground, beside the first bolt.",
+    "anchor": "2 bolts on top",
+    "fixed_gear": "extra two-bolt anchor partway, below flake and dihedral",
+    "detailed_rack": "One set of cams from 1/2 inch to a #3 Camalot covers it, along with nuts in the medium to large sizes.",
+    "emergency": {
+     "sheriffDispatch": "303-441-4444",
+     "county": "Boulder",
+     "notes": "Bell Buttress is across Boulder Creek from the road"
+    }
+   }
+  }
+ ]
+}
