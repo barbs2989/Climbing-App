@@ -73,7 +73,7 @@ export default function DataTeamSection() {
   for (const r of latest.values()) { const k = r.stage === "publish" ? (r.status === "ok" ? null : "publish") : WAITING[r.stage]; if (k) waiting[k] = (waiting[k] || 0) + 1; }
 
   const bc = (board && board.counts) || {}, pubs = (board && board.detail && board.detail.publishers) || [], lessons = (board && board.detail && board.detail.lessons) || [];
-  const confirmedAll = pubs.reduce((s, p) => s + Number(p.confirmed || 0), 0) || Number(bc.confirmed || 0);
+  const confirmedAll = Number(bc.confirmed || 0) || pubs.reduce((s, p) => s + Number(p.confirmed || 0), 0); // every publisher, not only the ones listed
   const parked = steps.filter((r) => (r.stage === "proofread" || (r.stage === "publish" && r.status === "ok")) && r.detail && Array.isArray(r.detail.parked) && Date.now() - Date.parse(r.at) < 14 * 864e5).flatMap((r) => r.detail.parked.map((p) => ({ ...p, at: r.at, where: place(r.state) })));
   const log = [["Found and published", bc.log_published, C.green], ["Ready, waiting to be written", bc.log_held], ["Looked, nothing published", bc.log_dry, null, "Tried again after 6 months"], ["Found, could not be confirmed", bc.log_unconfirmed, null, "Tried again after 3 months"], ["Site would not load for a script", bc.log_unread, C.amber, "Waiting for a browser pass"], ["Text left blank by the editor", bc.log_blank], ["Publishers disagree", bc.log_disputed, C.amber, "Listed for you"]].filter((l) => Number(l[1] || 0) > 0);
 
