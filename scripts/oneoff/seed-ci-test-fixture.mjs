@@ -107,7 +107,7 @@ async function run() {
   if (!crewId) {
     const { row } = await insertAsEither("crews", {
       created_by: owner.id, route_id: ROUTE_ID, dates: ["2026-09-12", "2026-09-13"],
-      meet_place: CREW_MEET, meet_time: "04:30", cap: 4,
+      meet_place: CREW_MEET, meet_time: "04:30", cap: 4, private: true, // never on the open crews list
     }, owner, mate, "crew");
     crewId = row.id;
     console.log(`  crew ${crewId.slice(0, 8)} created`);

@@ -509,6 +509,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     they cannot appear in partner browse — the objection against a permanent QA account.
     `scripts/lib/durable-fixture.mjs` **re-asserts that on every run**, not just at setup: a later
     migration or column-default change could flip it.
+  - **Every fixture crew is PRIVATE, in both modes** (2026-12-30). `crews` is readable by its members
+    only, but `crew_listings` shows any crew that is not private to everybody, so the durable crew card
+    stood in Crews › Find and on North Ridge's page as a crew to join. The durable fixture also takes any
+    listed crew of its two accounts off the list on every run and reads it back. So no walk on a fixture
+    crew sees the listed state (*Copy share link*, the note for browsers); one that needs it makes its own
+    crew and deletes it, as `check:new-climber-journey` does.
   - **AND THE TWO FIXTURE MODES DESCRIBED DIFFERENT ACCOUNTS, WHICH IS HOW A CI-ONLY RED ARRIVES
     ON A CHANGE THAT IS GREEN LOCALLY.** `ui-fixture.mjs` patches the per-run pair into an
     established shape — a location, `disciplines`, a grade — and the durable pair had **never**
