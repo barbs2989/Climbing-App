@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Your climb anniversaries say the right day, and only for climbs you finished (2026-12-30)**: the notification said *1 year ago today you climbed…* for a few days around the date, and for a climb you turned around on. It says *today* only on the day itself and gives the date on the others, and clearing one no longer hides it the next year. → [logbook, crews and home](docs/features/logbook-crews-home.md)
 - **On a shared phone, the next climber's Settings show their own switches (2026-12-30)**: after a tap on *List me in partner browse*, *Show my photos on my profile* or a group's notification level, signing out kept the tapped answer and showed it to whoever signed in next, until a reload. Any change of account forgets all three now. → [profile and settings](docs/features/profile-and-settings.md)
 - **Both agent teams run more sessions (2026-12-30)**: the data team keeps four sessions going (it was two), up to 40 starts a day, and the agent team may start 30 fixes a day (it was four), with up to 20 readings and 20 browser walks when it is calm. → [system map](docs/codebase/system-map.md)
 - **The agent team looks for more when it is calm (2026-12-30)**: with no problem to work on, its manager starts more readers of the code and more Testers in the browser, up to 10 of each a day at first. It stops while there is something to check or fix. → [system map](docs/codebase/system-map.md)
