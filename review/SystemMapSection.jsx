@@ -84,9 +84,9 @@ function nextOf(inc) {
   const who = agentOf(inc) || "team", back = !!inc.fix_url && (inc.steps || []).some((x) => x && x.step === "sent_back");
   switch (inc.state) {
     case "noticed": return unconfirmed(inc) ? (foundByTesting(inc) ? "Nothing for you to do yet. The Tester saw this in the live app." : "Nothing for you to do yet. One reader claims this.") + " A second reader checks it next, and the team fixes it if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day.";
-    case "assigned": case "cause_found": return "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
+    case "assigned": case "cause_found": return (inc.evidence || {}).usage_limit ? "Nothing for you to do. A usage limit stopped the " + who + ". The manager continues its session when the limit lifts; this is not counted as an attempt." : "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
     case "fix_written": return "Nothing for you to do. The fix is written. Next: the Reviewer reads it.";
-    case "in_review": return "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
+    case "in_review": return (inc.evidence || {}).usage_limit ? "Nothing for you to do. A usage limit stopped the Reviewer. The manager continues its session when the limit lifts; nothing is merged until it has given its verdict." : "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
     case "approved": return "Nothing for you to do. Accepted. The team takes it up on its next run, or as soon as the " + who + " is done with the problem it is on.";
     case "checks": return "Nothing for you to do. Reviewed. Next: the manager merges it once every check is green, then waits for the deploy.";
     case "live": return "Nothing for you to do. The fix is live. Next: what failed is tested again to confirm it.";

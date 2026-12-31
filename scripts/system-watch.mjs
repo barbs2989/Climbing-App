@@ -232,11 +232,14 @@ export function limitReached(launches, id, day, max) { const s = fixesStarted(la
  * only BLOCKED (it waits on a usage limit, on a prompt nobody will answer, or on the question it closed with). A
  * working session is never stopped here, and one that has ended needs nothing. */
 export function blockedToStop(entry, list) { const s = entry ? (list || []).find((x) => x.id === entry.session) : null; return s && s.state === "blocked" ? s.id : null; }
-/** A blocked session's own words say it ran into a USAGE LIMIT, and not a question nobody will answer. */
-export const hitLimit = (detail) => /\bhit your\b.{0,40}\blimit\b|\busage limit\b|\bout of usage\b/i.test(String(detail || ""));
+/** A blocked session's own record says it ran into a USAGE LIMIT, and not a question nobody will answer. `r` is what
+ *  Claude Code keeps beside the session: `needs` ("rate limited — wait and retry · …"), `needsAsk` (set when it asked
+ *  something) and `detail` (its last words). */
+export const hitLimit = (r) => !!r && !r.needsAsk && (/^rate limited\b/i.test(String(r.needs || "")) || /\bhit your\b.{0,40}\blimit\b|\busage limit\b|\bout of usage\b/i.test(String(r.detail || "")));
 /** A session a usage limit held up: "stop" it when that is first seen, "wait" while the limit is likely still there,
- *  "again" when it is time to continue it. `e` is its entry in state.sessions; `e.limit` is when it was stopped or last tried. */
-export const limitStep = (e, nowMs, retryMin) => (!e.limit ? "stop" : nowMs - e.limit < retryMin * 60000 ? "wait" : "again");
+ *  "again" when it is time to continue it. `e` is its entry in state.sessions: `e.limit` is when it was stopped or last
+ *  tried, `e.held.tries` how often it was continued and held up again. The wait doubles each time, up to `maxMin`. */
+export const limitStep = (e, nowMs, retryMin, maxMin) => (!e.limit ? "stop" : nowMs - e.limit < Math.min(retryMin * 2 ** ((e.held || {}).tries || 0), maxMin) * 60000 ? "wait" : "again");
 /** The Reviewer blocked the pull request AS IT IS NOW (a commit since then is a correction, and is read again). */
 export function blockedAsIs(inc, pr, st) { return inc.review_verdict === "block" && verdictFromReviewer(inc, st) && !!pr.head && ((st.reviews || {})[inc.id] || {}).head === pr.head; }
 /** What the second reader said about a finding: "yes", "no", null (nothing yet), or "bad" (not said with its token). */
@@ -412,8 +415,10 @@ if (args.includes("--selftest")) {
   }
   {
     const list = [{ id: "aaaa1111", state: "blocked" }, { id: "bbbb2222", state: "working" }, { id: "cccc3333", state: "done" }];
-    must(hitLimit("You've hit your Fable limit · resets Dec 30, 3am (America/Los_Angeles). Run /usage-credits to continue or switch models with /model.") && hitLimit("You've hit your weekly limit · resets Dec 23, 4am (America/Denver) · out of usage credits") && !hitLimit("Which one should I start: the sport fill or the trad fill?") && !hitLimit("Allow this command? It is over the limit of what auto mode approves.") && !hitLimit(null), "a session that ran out of usage is told apart from one that asked a question");
-    must(limitStep({ session: "a" }, 1e9, 60) === "stop" && limitStep({ session: "a", limit: 1e9 - 59 * 60000 }, 1e9, 60) === "wait" && limitStep({ session: "a", limit: 1e9 - 60 * 60000 }, 1e9, 60) === "again", "a session a usage limit held up is stopped, left for an hour, then continued: it is not an attempt");
+    must(hitLimit({ detail: "You've hit your Fable limit · resets Dec 30, 3am (America/Los_Angeles). Run /usage-credits to continue or switch models with /model." }) && hitLimit({ needs: "rate limited — wait and retry · You've hit your weekly limit · resets Dec 23, 4am", detail: "You've hit your weekly limit · resets Dec 23, 4am (America/Denver) · out of usage credits" }) && hitLimit({ needs: "rate limited — wait and retry", detail: "" }), "a session that ran out of usage is recognised by what Claude Code records about it");
+    must(!hitLimit({ detail: "Which one should I start: the sport fill or the trad fill?", needsAsk: { id: "x" } }) && !hitLimit({ detail: "Should I raise the usage limit for this job?", needsAsk: { id: "x" } }) && !hitLimit({ detail: "Allow this command? It is over the limit of what auto mode approves." }) && !hitLimit({ detail: "stopped" }) && !hitLimit(null), "a session that asked a question, or was stopped, is not taken for one that ran out of usage");
+    must(limitStep({ session: "a" }, 1e9, 60, 360) === "stop" && limitStep({ session: "a", limit: 1e9 - 59 * 60000 }, 1e9, 60, 360) === "wait" && limitStep({ session: "a", limit: 1e9 - 60 * 60000 }, 1e9, 60, 360) === "again", "a session a usage limit held up is stopped, left for an hour, then continued: it is not an attempt");
+    must(limitStep({ session: "a", limit: 1e9 - 119 * 60000, held: { tries: 1 } }, 1e9, 60, 360) === "wait" && limitStep({ session: "a", limit: 1e9 - 120 * 60000, held: { tries: 1 } }, 1e9, 60, 360) === "again" && limitStep({ session: "a", limit: 1e9 - 359 * 60000, held: { tries: 9 } }, 1e9, 60, 360) === "wait" && limitStep({ session: "a", limit: 1e9 - 360 * 60000, held: { tries: 9 } }, 1e9, 60, 360) === "again", "while the limit lasts the wait doubles, up to six hours, so a long limit is not answered with a message an hour");
     must(blockedToStop({ session: "aaaa1111" }, list) === "aaaa1111", "a session held up before it read its brief is stopped when its problem moves on, so the brief is not delivered days later");
     must(blockedToStop({ session: "bbbb2222" }, list) === null && blockedToStop({ session: "cccc3333" }, list) === null && blockedToStop({ session: "dddd4444" }, list) === null, "a session at work is never stopped that way, and a finished or forgotten one needs nothing");
     must(blockedToStop(undefined, list) === null && blockedToStop({ session: "aaaa1111" }, null) === null, "nothing is stopped when no session is on record, or the list of sessions could not be read");
@@ -589,16 +594,17 @@ function sessionState(id) {
   const list = sessions();
   if (!id || !list) return "unknown";
   const s = list.find((x) => x.id === id || String(x.sessionId || "").startsWith(id));
-  // `claude agents --json` says working | blocked | done. A blocked session waits on a prompt nobody will answer,
-  // so it counts as ended: the problem is tried once more and then goes to the owner.
+  // `claude agents --json` says working | blocked | done | stopped. A blocked session waits on a prompt nobody will
+  // answer, so it counts as ended: the problem is tried once more and then leaves the specialist. One blocked by a
+  // usage limit is the exception (outOfUsage): that is waited out.
   // Any state not known to be an end counts as still going (a session that has only just started may say something else).
   return !s || ["done", "exited", "failed", "stopped", "blocked"].includes(s.state) ? "ended" : "busy";
 }
-/** Why a blocked session is blocked, in its own words (Claude Code keeps them beside the session), or null. */
+/** What Claude Code records about a blocked session (why it is blocked), or null. */
 function blockedWhy(id) {
   const s = /^[0-9a-f]{8}$/.test(id || "") ? (sessions() || []).find((x) => x.id === id) : null;
   if (!s || s.state !== "blocked") return null;
-  try { return String(JSON.parse(fs.readFileSync(path.join(os.homedir(), ".claude", "jobs", id, "state.json"), "utf8")).detail || ""); } catch { return null; }
+  try { const r = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".claude", "jobs", id, "state.json"), "utf8")); return { detail: r.detail, needs: r.needs, needsAsk: r.needsAsk }; } catch { return null; }
 }
 const today = () => new Date().toLocaleDateString("en-CA");
 const fixesToday = () => fixesStarted(state.launches, today()).size;
@@ -618,8 +624,20 @@ function continuedPrompt(inc, extra) {
 }
 // What a session is told when it is continued after a USAGE LIMIT held it up. Its brief is above, unread or half done.
 function afterLimit(inc, extra) {
-  return ["THE TEAM'S MANAGER AGAIN. A usage limit stopped you before you could finish, and it may have lifted. The problem is still yours: " + inc.title + ". Everything in your brief still applies. Run `show` first, because things may have moved, then carry on from where you stopped.", extra || "",
+  return ["THE TEAM'S MANAGER AGAIN. A usage limit stopped you before you could finish, and it may have lifted. The problem is still yours: " + inc.title + ". Everything in your brief still applies, your token included if you were given one. If this message reaches you more than once, that is the manager trying again while the limit lasted: act on it once. Run `show` first, because things may have moved, then carry on from where you stopped.", extra || "",
     `Report with: node ${path.join(ROOT, "scripts", "system-incident.mjs")} <command> ${inc.id} …   (run it exactly from that path).`].filter(Boolean).join("\n\n");
+}
+// CONTINUED IN PLACE. With no flags, `claude --bg --resume` wakes the SAME session with the options it was started
+// with (its name, model and effort): no copy is made, so a limit that lasts days leaves one session and not dozens,
+// and a Reviewer keeps the token it has. Tried by hand on 2026-12-30, on a STOPPED session: one still running is
+// copied instead, which is why the caller wakes only a stopped one. `w`: { id, sessionId }. Returns the id of the
+// session that now has the problem (the same one, unless Claude Code made a copy after all), or null.
+function wake(role, inc, extra, w) {
+  const out = sh("claude", ["--bg", "--resume", w.sessionId, "--", afterLimit(inc, extra)], { cwd: REPO, timeout: 120000 });
+  sessionList = undefined;
+  const id = (out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0]) || null;
+  log(id ? "  continued the " + ROLE[role] + " (" + w.id + (id === w.id ? "" : ", as a copy: " + id) + ") after the usage limit:" : "  could not continue the " + ROLE[role] + " (" + w.id + ") after the usage limit, it is tried again later (" + (out || "claude did not answer").trim().slice(0, 120) + "):", inc.title);
+  return id;
 }
 /** The session that last worked on this problem's fix, if `claude agents` still knows it; with `role`, only one of that role's. */
 function writerOf(inc, role) {
@@ -659,7 +677,7 @@ function launch(role, inc, extra, o = {}) {
   const w = o.resume || null;
   const m = w ? { model: w.model, effort: w.effort } : modelFor(role, inc.attempts || 1);
   const common = ["--permission-mode", "auto", "--disallowed-tools", "AskUserQuestion,EnterPlanMode,ExitPlanMode"];
-  const a = w ? ["--bg", "--resume", w.sessionId, ...common, ...(m.model && m.effort ? ["--model", m.model, "--effort", m.effort] : []), "--", o.limit ? afterLimit(inc, extra) : continuedPrompt(inc, extra)] : ["--bg", "-n", name, ...common, "--model", m.model, "--effort", m.effort, "--", promptFor(role, inc, extra)];
+  const a = w ? ["--bg", "--resume", w.sessionId, ...common, ...(m.model && m.effort ? ["--model", m.model, "--effort", m.effort] : []), "--", continuedPrompt(inc, extra)] : ["--bg", "-n", name, ...common, "--model", m.model, "--effort", m.effort, "--", promptFor(role, inc, extra)];
   const out = sh("claude", a, { cwd: REPO, timeout: 120000 });
   const id = out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0];
   if (!id && w) { log("  could not continue session", w.id + "; a fresh one is started instead:", (out || "claude did not answer").trim().slice(0, 160)); return launch(role, inc, extra, { ...o, resume: null }); }
@@ -745,8 +763,12 @@ function prFacts(url) {
 }
 async function advance(inc, paused, open) {
   const mine = state.sessions[inc.id], ss = mine ? sessionState(mine.session) : "unknown", ev = inc.evidence || {};
-  if (mine && mine.limit && ss === "busy") { delete mine.limit; saveState(); }   // it is at work again (the limit lifted, or somebody woke it)
   const limited = !!mine && ss !== "busy" && (!!mine.limit || hitLimit(blockedWhy(mine.session)));
+  // No longer held up (it is at work again, it has ended, or the problem has moved on): the hold and the card's line go.
+  if (!limited && sessions() && ((mine && (mine.limit || mine.held)) || ev.usage_limit)) {
+    if (mine && (mine.limit || mine.held)) { delete mine.limit; delete mine.held; saveState(); }
+    if (ev.usage_limit) return patchIncident(inc, { evidence: { ...ev, usage_limit: undefined } });
+  }
   const watched = (o) => !!(o.evidence && o.evidence.watch);
   const busyArea = busyFor(inc, open, CFG.pairAreas), who = workerOf(inc);
   const NOT_OURS = "The pull request recorded as the fix is not one the team opened (a team/ branch of this repository, against main). Read it yourself before doing anything with it.";
@@ -793,27 +815,47 @@ async function advance(inc, paused, open) {
   };
   // HELD UP BY A USAGE LIMIT IS NOT AN ATTEMPT. A session that ran out of usage is blocked, and blocked counts as ended:
   // every session started while a limit lasted used up an attempt in a quarter of an hour, and after two the problem
-  // left the team. Now such a session is stopped (retire), the problem stays in its hands, and every
-  // CFG.limitRetryMin minutes it is continued. If the limit is still there it is held up again, and that is all.
+  // left the team. Now such a session is stopped (retire), the problem stays in its hands, and it is continued in
+  // place (wake) after CFG.limitRetryMin minutes, then twice as long each time up to CFG.limitRetryMaxMin. If the
+  // limit is still there it is held up again, and that is all. The card says so (evidence.usage_limit). After
+  // CFG.limitGiveUpHours it goes the way of anything the team is stuck on.
   const outOfUsage = async (role, prep) => {
-    const step = limitStep(mine, now(), CFG.limitRetryMin || 60);
+    const retry = CFG.limitRetryMin || 60, giveUp = CFG.limitGiveUpHours || 168;
+    if (mine.held && now() - mine.held.since > giveUp * 3600000) {
+      delete mine.limit; delete mine.held; saveState();
+      return toOwner(inc, "A usage limit has stopped the " + ROLE[role] + " for " + Math.round(giveUp / 24) + " days and has not lifted. Nothing was lost: the problem is as it was, and no attempt was counted.");
+    }
+    const step = limitStep(mine, now(), retry, CFG.limitRetryMaxMin || 360);
     if (step === "stop") {
       retire(inc);
-      if (!NO_AGENTS) { mine.limit = now(); saveState(); }
-      return log("  the", ROLE[role], "ran into a usage limit. That is not an attempt: its session is continued when the limit lifts, tried every", CFG.limitRetryMin || 60, "minutes:", inc.title);
+      if (NO_AGENTS) return;
+      mine.limit = now(); mine.held = mine.held || { since: now(), tries: 0 }; saveState();
+      log("  the", ROLE[role], "ran into a usage limit. That is not an attempt: its session is continued when the limit lifts (first tried in", retry, "minutes):", inc.title);
+      return ev.usage_limit ? null : patchIncident(inc, { evidence: { ...ev, usage_limit: iso() } });
     }
-    if (step === "wait" || paused) return;
+    if (step === "wait") return ev.usage_limit || NO_AGENTS ? null : patchIncident(inc, { evidence: { ...ev, usage_limit: iso() } });   // the card's line, if writing it failed when the session was stopped
+    if (paused) return;
     if (NO_AGENTS) return log("  would continue the", ROLE[role], "after the usage limit:", inc.title);
+    if (role !== "reviewer" && passingNow(inc)) return log("  its tests pass again; the", ROLE[role], "is not continued while that holds:", inc.title);
+    const list = sessions();
+    if (!list) return log("  the list of sessions could not be read; the", ROLE[role], "is continued after the usage limit on a later run:", inc.title);
+    const x = list.find((y) => y.id === mine.session);
+    if (x && x.state === "blocked") return retire(inc);   // the stop did not take, or somebody woke it and it was held up again: stopped first, woken on a later run
+    if (x && x.state !== "stopped") { delete mine.limit; delete mine.held; saveState(); return; }   // it has run since and ended by itself: judged like any other session, from the next run
     const box = boxOk(role);
     if (!box.ok) return log("  this Mac is too busy to continue the", ROLE[role], "after the usage limit (" + box.why + "); it is tried again next run:", inc.title);
     const more = prep ? prep() : {};
     if (!more) return unread();
-    const l = state.launches.filter((x) => x.session === mine.session).pop(), x = (sessions() || []).find((y) => y.id === mine.session);
-    // said once on the card, not every hour of a limit that lasts days; the row is touched each time, so its clocks start again
-    const said = /usage limit/.test(((inc.steps || []).slice(-1)[0] || {}).note || "");
-    await patchIncident(inc, more.patch || {}, said ? null : "retry", "A usage limit stopped the " + ROLE[role] + ". Its session is continued each hour until the limit lifts; this does not count as another attempt.");
-    mine.limit = now(); saveState();   // before the session is started: if that fails, the next try is an hour from now, not five minutes
-    return launch(role, inc, more.extra, { ...(more.o || {}), limit: true, resume: l && x && x.sessionId ? { id: mine.session, sessionId: x.sessionId, model: l.model, effort: l.effort } : null });
+    await patchIncident(inc, more.patch || {});   // no step: the row is touched, so its clocks start again
+    mine.limit = now(); mine.held = { since: (mine.held || {}).since || now(), tries: ((mine.held || {}).tries || 0) + 1 }; saveState();   // before the session is woken: if that fails, the next try waits its turn
+    // The session is gone from the list (somebody removed it): there is nothing to wake, so a new one gets the whole brief.
+    if (!x || !x.sessionId) return launch(role, inc, more.extra, more.o);
+    const id = wake(role, inc, more.extra, { id: mine.session, sessionId: x.sessionId });
+    if (!id) return;
+    if (id !== mine.session) { const l = state.launches.filter((y) => y.session === mine.session).pop(); state.launches.push({ ...(l || { day: today(), role, incident: inc.id }), at: iso(), session: id, continued: true }); mine.session = id; }
+    delete mine.limit; mine.at = now();
+    if (role === "reviewer" && more.o && more.o.head && (state.reviews || {})[inc.id]) state.reviews[inc.id].head = more.o.head;   // the commit it was just told to read
+    saveState();
   };
   const review = (pr, n) => claimAndLaunch("reviewer", { state: "in_review", review_verdict: null, evidence: { ...ev, review_started: iso(), reviewers: n, review_token: undefined, review: undefined, sent_back: undefined } }, null, null, reviewing(pr), { head: pr.head });
   // A FINDING IS CHECKED BEFORE IT IS PUT TO THE OWNER. Yes: it waits for them, with what the second reader saw. No: it

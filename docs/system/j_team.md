@@ -94,7 +94,7 @@ Limits:
 | A specialist working | 3 hours, then the Senior engineer |
 | Checks on a fix | 3 hours, then looked at again |
 | Attempts | 2, then the Senior engineer; set aside after 3 more acceptances |
-| A session stopped by a usage limit | continued every 60 minutes until it gets going; not an attempt |
+| A session stopped by a usage limit | woken after 60 minutes, then twice as long each time up to 6 hours; not an attempt; after 7 days the problem goes to be accepted or set aside like anything stuck |
 | Reviewers with no verdict | 2, then the owner |
 
 - No agent starts while the team is paused. Testing continues.
@@ -106,7 +106,8 @@ Limits:
 - A session that runs out of usage is not counted as an attempt. The manager stops it, leaves the problem with it, and continues it every hour until it gets going. This holds for the session writing a fix and for the Reviewer.
 - A session held up by anything else before it could read its brief (a question nobody answers) counts as ended. When its problem moves on, to the owner, the Senior engineer or a new session, the manager stops it, so the old brief is not picked up days later. Its conversation is kept.
 - An agent whose brief arrived late anyway is told so by the first command it runs. `show` opens with NOT WAITING ON AN AGENT NOW when no report would be accepted, and with NOT IN YOUR HANDS NOW when the manager has another session on the problem. Either way the agent changes nothing and stops.
-- A continued session is a copy of the one that wrote the fix, under a new id, on the same model. The one it was copied from is stopped if it was still waiting on something.
+- A session continued with what a review found is a copy of the one that wrote the fix, under a new id, on the same model. The one it was copied from is stopped if it was still waiting on something.
+- A session continued after a usage limit is the same session, woken where it stopped. A Reviewer keeps the token it was given. While the limit lasts the problem's card says a usage limit stopped it.
 
 ## Rules
 
@@ -139,8 +140,9 @@ The System map on the Review desk colours each part from these rows. A fix merge
 - Crashes from the iPhone app or an old copy of the site are stored but not acted on.
 - A broken manager cannot fix itself; its own problems wait for the owner.
 - A usage limit is waited out only for the session writing a fix and for the Reviewer. A second reader held up by one still counts as having given no answer.
-- The manager learns of a usage limit from the session's own words, which Claude Code keeps on the Mac. If those cannot be read, the session counts as ended, as before.
-- Only a held-up session of a problem is stopped. A reader or a Tester held up the same way is left, and does its reading or walk whenever it wakes. A second reader is stopped only when a fix for its finding starts.
+- The manager learns of a usage limit from what Claude Code records about the session on the Mac. If that cannot be read, or is worded in a way the manager does not know, the session counts as ended, as before.
+- Sessions stopped by the same limit are woken on the same run, one after another; only the check that the Mac is not too busy spaces them.
+- Only a held-up session of a problem is stopped. A reader or a Tester held up the same way is left, and does its reading or walk whenever it wakes. A second reader is stopped only when its finding is taken up, set aside or put to you.
 - The warning about another session rests on the manager's state file on the Mac. Without that file, or for a command run by a person, there is no warning.
 - A session determined to cheat could edit the state file; the rules guard against mistakes.
 

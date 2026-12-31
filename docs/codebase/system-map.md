@@ -149,19 +149,25 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   2026-12-30. `show` opens with NOT WAITING ON AN AGENT NOW when the problem is in a state where no report is
   accepted, and with NOT IN YOUR HANDS NOW when the manager's state file names another session for it (there a
   report WOULD be accepted, and would write over the newer session's work). The brief tells an agent to take
-  either as: change and report nothing, say so, stop.
-- **A continued session is a copy, and is told its model.** `claude --bg --resume` with flags starts a copy under
-  a new id, which is the id the manager records; the session it was copied from is stopped if it is blocked. The
-  copy is given `--model` and `--effort`, or it would run on Claude Code's default whatever its writer was. (On 2026-12-27 a session hit a usage limit four
-  seconds after it started; three days later one word woke it on its old brief, and it corrected a pull request the
-  Senior engineer had been given, could report nothing, and held the Senior engineer back for an hour.)
+  either as: change and report nothing, say so, stop. (On 2026-12-27 a session hit a usage limit four seconds
+  after it started; three days later one word woke it on its old brief, and it corrected a pull request the Senior
+  engineer had been given, could report nothing, and held the Senior engineer back for an hour.)
+- **A session continued with what a review found is a copy, and is told its model.** `claude --bg --resume` with
+  flags starts a copy under a new id, which is the id the manager records; the session it was copied from is
+  stopped if it is blocked. The copy is given `--model` and `--effort`, or it would run on Claude Code's default
+  whatever its writer was. With NO flags the same command wakes a stopped session in place, with the options it
+  was started with; that is how a session is continued after a usage limit (`wake`). Both tried by hand.
 - **Held up by a usage limit is not an attempt.** A session that runs out of usage is blocked, and blocked counts
   as ended, so every session started while a limit lasted used up an attempt within a quarter of an hour; after two
-  the problem left the team, and with `autoApprove` three such rounds set it aside. The manager now reads a blocked
-  session's own words (`blockedWhy`, `hitLimit`). When they name a usage limit it stops the session, leaves the
-  problem in its hands, and continues it every `limitRetryMin` minutes (`limitStep`, `outOfUsage`, `afterLimit`)
-  until it gets going; the card says so once. This holds for the session writing a fix and for the Reviewer. A
-  session blocked by anything else (a question nobody answers) is judged as before.
+  the problem left the team, and with `autoApprove` three such rounds set it aside. The manager now reads what
+  Claude Code records about a blocked session (`blockedWhy`, `hitLimit`: it says "rate limited", and a session
+  that asked a question is never taken for one). Such a session is stopped, the problem stays in its hands, and
+  it is woken IN PLACE (`wake`: the same session, so a Reviewer keeps its token and a long limit leaves no pile of
+  copies) after `limitRetryMin` minutes, then twice as long each time up to `limitRetryMaxMin` (`limitStep`,
+  `outOfUsage`, `afterLimit`). The card says so while it lasts (`evidence.usage_limit`, read by the Review desk's
+  `nextOf`); no step is written, because a step named "retry" starts the card's steps again. After
+  `limitGiveUpHours` (a week) the problem goes the way of anything the team is stuck on. This holds for the
+  session writing a fix and for the Reviewer. A session blocked by anything else is judged as before.
 - **Finishing beats starting.** A fix that was sent back goes before any problem nobody has started on
   (`launchOrder`), and the limit of four a day counts problems the team took up BY ITSELF, not sessions
   (`fixesStarted`, `limitReached`): a correction is the same fix, and what the owner approved neither waits for the
