@@ -96,7 +96,10 @@ const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
   "Crew:Friends": 170, "Profile:Skills": 160,
   // 2026-12-26: Requests with nothing waiting is its title, one line and two short empty boxes, 286 characters.
   // It sat under the 400 default and failed a working screen; the landmark below still proves which screen it is.
-  "Crew:Requests": 200 };
+  "Crew:Requests": 200,
+  // 2026-12-30: this walk is a guest, and since #5040 a guest's Ranks asks them to sign in and draws no board: 201
+  // characters. The landmark below proves it is that screen; the board itself is check:signed-in's to walk.
+  Ranks: 150 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -163,6 +166,7 @@ const LANDMARKS = {
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],
+  Ranks: ["Sign in to see the rankings"],
 };
 
 // Disclosure affordances: controls that reveal more of the screen they are on.
