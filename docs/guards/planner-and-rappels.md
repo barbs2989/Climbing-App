@@ -861,6 +861,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     rewrites `rappels` or `rappel_count_note`) and the prose says what one rope does there: a
     count, the walk-off, or plainly that one rope does not reach and no intermediate station is known.
     Halving a two-rope length into "single-rope stations" was forbidden: that invents anchors.
+  - **The writers refuse it now (2026-12-30).** "Re-run this after ANY rappel import" was not done: the pitch-gap
+    rounds wrote about 400 station lists, 197 routes broke the rule again, and 18 of them (stations of 60 to 72 m)
+    kept `check:rappel-lengths` red from 2026-12-09 to 12-30. This audit's `findings` is now asked before the
+    write, through `scripts/lib/rope-and-rack-rules.mjs`: by `enrich:apply` (of a new or replacing station list
+    and of `set.rappels` / `set.rappel_count_note`; a correction to a stored list through `rappel_add` or
+    `rappel_lengths` is NOT asked, since refusing it would keep a wrong number on the page), by
+    `audits/pitch-gap/validate.mjs`, and by the data team's `shapeErrors`. What it cannot see: a writer that
+    reaches `routes` by another path (a one-off script, `runDataJob`), so the audit is still the measure.
+  - **`check:rappel-lengths` prints "the correct repair is null", and that is wrong for a TRUE long rappel.** It
+    is right when the number was a rope's size written as a distance. Where the number is a published distance
+    (a 200 ft rappel stored as 61 m), blanking it leaves the short stations, `rappelRopeNeed` reads one rope off
+    them, and the page says a single 60 m is enough above a 61 m drop. Read the row's source first; the repair
+    for a real two-rope descent is this pass's: remove the list and write the fixed sentence (#5006).
 - **`check:rappel-single-rope`** keeps the headline count honest for the rope most parties carry,
   and it asks the question two ways. `rappelRopeNeed()` decided which rope a descent
   needs from `rappel_detail[].lengthM` **alone** — deliberately, and the reasoning in its own

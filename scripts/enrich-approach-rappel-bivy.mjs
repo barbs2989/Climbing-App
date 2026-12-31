@@ -29,6 +29,7 @@ import { patchRow, SUPABASE_URL, anonKey, requireServiceKey } from "./lib/supaba
 import { sectionsAsEntries } from "../lib/breakdownRows.js";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
 import { statesNothing } from "./lib/states-nothing.mjs";
+import { oneRopeErrors } from "./lib/rope-and-rack-rules.mjs";
 import { checkEntry, proseStrings } from "./lib/source-overlap.mjs";
 import { validateEntry, lockViolations, ledgerValueMatches, nextLedgerRow } from "./lib/research-ledger.mjs";
 import { hasPitchList } from "../lib/pitchListInProse.js";
@@ -619,6 +620,20 @@ for (const id of ids) {
   const empty = statesNothing(body);
   if (empty.length) {
     for (const f of empty.slice(0, 5)) console.error(`REFUSING ${id} — ${f.path} does not hold its fact: "${f.text}". Leave out what is not known (null), and put any other fact in the field it belongs to`);
+    process.exitCode = 1; continue;
+  }
+
+  // ONE ROPE ONLY (owner, 2026-11-26). A fill run wrote station lists for descents that take two ropes, and the
+  // daily drift check was red for eighteen days on rows this script had just accepted. Asked of what the batch
+  // BRINGS (a new or replacing station list, a new rappels line or count note), with audit:rappel-one-rope's own
+  // test. A correction to a list already stored (rappel_add, rappel_lengths) is not asked: refusing it would keep
+  // a wrong number on the page. A two-rope descent sends no list and the one fixed sentence in set.rappels.
+  const ropeNew = {};
+  if (Array.isArray(spec.rappel_detail) && spec.rappel_detail.length) ropeNew.rappel_detail = spec.rappel_detail;
+  for (const k of ["rappels", "rappel_count_note"]) if (spec.set && k in spec.set) ropeNew[k] = spec.set[k];
+  const twoRope = oneRopeErrors(ropeNew);
+  if (twoRope.length) {
+    for (const m of twoRope.slice(0, 5)) console.error(`REFUSING ${id} — ${m}`);
     process.exitCode = 1; continue;
   }
 

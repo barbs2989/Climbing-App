@@ -395,6 +395,12 @@ More rules from the same day:
 
 - **A scramble is never roped.** A gear line (`what_to_bring`, `detailed_rack`, `pro_tips`, `rope_note`) on a
   scramble or a Class 1-3 route that mentions a rope, rappel, belay or harness is held back at publish.
+- **One rope only, and Rack is the protection only (2026-12-30).** `shapeErrors` refuses a `rappel_detail` with a
+  station past 37 m, two-rope wording in `rappel_detail`, `rappels` or `rappel_count_note`, and a `detailed_rack`
+  sentence that names gear which is not rack (a helmet, tape, the water below). The tests are the audits' own
+  (`scripts/lib/rope-and-rack-rules.mjs`), so what the team may store and what `audit:rappel-one-rope` and
+  `audit:rack-items` fail are one question. A two-rope descent gets no station list; `rappels` takes the fixed
+  sentence *A single rope does not reach the stations on this descent, and no single-rope stations are recorded.*
 - **`start_type` is `Sit` or `Stand`.** The app shows it as a short Start figure and the edit form offers those two.
   The starting holds belong in `beta`. The first bouldering batch returned ten hold descriptions; all were held.
 - **Several small places share a researcher.** A place with fewer than 4 climbs in the batch is bundled with its

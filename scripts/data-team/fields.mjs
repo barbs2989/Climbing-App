@@ -26,6 +26,7 @@
 
 import { NEVER_LOCK } from "../lib/research-ledger.mjs";
 import { fieldScope, scopeCtx } from "../../lib/fieldScope.js";
+import { oneRopeErrors, nonRackSentences } from "../lib/rope-and-rack-rules.mjs";
 
 const F = (key, on, section, shape, lock, write, focus, disc, holds, o = {}) => ({ key, on, section, shape, lock, write, focus, disc, holds, ...o });
 
@@ -245,6 +246,11 @@ export function shapeErrors(f, v) {
       break;
     default: e.push(`${at}: unknown shape ${f.shape}`);
   }
+  // The two rules the daily drift check kept finding broken after a fill run (scripts/lib/rope-and-rack-rules.mjs):
+  // the Rappels section describes one rope only, and Rack holds protection only. Refused here, before a batch is
+  // written, with the audits' own tests, so what the team may store and what the audit fails are one question.
+  if (f.key === "rappel_detail" || f.key === "rappels" || f.key === "rappel_count_note") for (const x of oneRopeErrors({ [f.key]: v })) e.push(`${at}: ${x}`);
+  if (f.key === "detailed_rack") for (const s of nonRackSentences(v)) e.push(`${at}: "${s}" names gear that is not rack; it belongs in what_to_bring or the beta, or is left out`);
   return e;
 }
 
