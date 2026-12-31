@@ -1,0 +1,447 @@
+{
+ "job": "dt-2026-12-31-fill-042-routes",
+ "table": "routes",
+ "at": "2026-12-31T05:19:48.994Z",
+ "rows": [
+  {
+   "id": "co_west_overhang_6",
+   "before": {
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "anchor": "summit rappel bolts with chains",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_hasta_la_hueco",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Look for a juniper beneath a small roof, 20-30 yards uphill from where South Face starts.",
+    "crux": "On pitch 3, a tricky run of crimps, gastons and slopers.",
+    "rock": "sandstone",
+    "anchor": "2-bolt anchors on pitches 2 and 3",
+    "sun": "Sun heats up the belay ledge; pick a winter day or a cool one.",
+    "rope_length_m": 60,
+    "rope_note": "A 60 m rope works with pitches 2 and 3 climbed separately; it is too short to link them.",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_maiden_voyage",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Begins at the Crow's Nest, beneath the West Overhang.",
+    "crux": "Probably the final 35 feet, after sustained climbing all the way up.",
+    "rock": "sandstone",
+    "anchor": "2 bolts at the top",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_maiden_the_perpetual_change",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "fixed_gear": null,
+    "sun": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "15 ft right of Hasta La Hueco and 20 yards uphill of Heart of the Sunrise.",
+    "crux": "Right under the roof on pitch 2, where the moves are both powerful and technical.",
+    "rock": "sandstone",
+    "fixed_gear": "pitch 1 bolts are glue-ins",
+    "sun": "Faces south and takes strong sun. Winter is usually the best season.",
+    "detailed_rack": "Pitch 1 takes some gear as well as its bolts: nuts in small and medium sizes, plus a #0.5 Camalot, a #0.75, or both.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_dream_street_rose",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 61,
+    "location": "Two crack/flakes sit on the north face, uphill of the low point. Take the right one.",
+    "crux": "Getting past the fixed pins on pitch 1.",
+    "rock": "sandstone",
+    "anchor": "summit rappel bolts with chains, after East Ridge finish",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_north_face_10",
+   "before": {
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On a west-facing wall, up from the rock's low point along the base of the south face.",
+    "crux": "On the bulging wall by the obvious tree.",
+    "anchor": "summit rappel bolts with chains",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_east_ridge_6",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Starts at the lowest point of the rock.",
+    "crux": "The steep jam crack on pitch 1, sustained throughout.",
+    "rock": "sandstone",
+    "anchor": "summit rappel bolts with chains",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_south_crack_3",
+   "before": {
+    "length_m": null,
+    "ffa": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 36,
+    "ffa": "Steve Wunsch, John Bragg",
+    "location": "The obvious crack on the south face, a short way up from the low point.",
+    "crux": "At the end, where the crack tilts right and you leave it for the face.",
+    "rock": "sandstone",
+    "detailed_rack": "Bring cams up to #4. Hold back a #3.5 or the #4, which you want for the final placement.",
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_the_gates_of_delirium",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "At the massive block where the Crow's Nest rappel lands, 40 yards uphill of Hasta La Hueco.",
+    "crux": "High on the route, from the 9th bolt to the 10th.",
+    "rock": "sandstone",
+    "anchor": "fixed rappel anchor at the Crow's Nest",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_maiden_the_north_side_of_the_sky",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Middle of the north face. Find the lone Douglas fir; the start is below it and to the left as you look at the wall.",
+    "rock": "sandstone",
+    "anchor": "2 bolts at the summit",
+    "fixed_gear": "stainless half-inch lead bolts",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "City of Boulder Open Space and Mountain Parks",
+     "closures": "falcon closure Feb 1-Jul 31 nearby; The Maiden stays open from east"
+    },
+    "permit": "You pay a fee to park in the South Mesa trailhead lot.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_slab_the_2_00pr_kr33m",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "crux": "Boulder-style moves at bolts eight and nine.",
+    "anchor": "2 bolts at the lip; mussy hooks installed Nov 2025",
+    "rope_length_m": 70,
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_undertow_4",
+   "before": {
+    "fixed_gear": null,
+    "emergency": null
+   },
+   "wrote": {
+    "fixed_gear": "one belay/directional bolt on the ledge",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_just_another_boy_s_climb",
+   "before": {
+    "emergency": null
+   },
+   "wrote": {
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_film_noir",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 13,
+    "location": "Next line right of Just Another Boy's Climb, low on the left side of the NW face.",
+    "crux": "A bouldery reach at the 7th bolt, where the slab gives way to steep rock.",
+    "anchor": "2-bolt anchor",
+    "rope_length_m": 60,
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_slab_the_2_s00kr33m",
+   "before": {
+    "bolts": null,
+    "anchor": null,
+    "sun": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "anchor": "2-bolt anchor",
+    "sun": "Shaded all day, except in summer, when the sun arrives at 3 p.m.",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_whipped_cream",
+   "before": {
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "A big deadpoint to a half-pad edge at the 10th bolt.",
+    "anchor": "2-bolt anchor",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_the_hunger",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "location": "Leaves the ledge beside the Undertow belay; the gear belay is below the start.",
+    "crux": "Two: a long move over a bulge to a hidden crimp, then about four moves to a good left-hand bucket.",
+    "anchor": "chain anchor",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_slab_the_2_pen_15",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 14,
+    "crux": "The boulder problem that opens pitch 2, right off the belay.",
+    "anchor": "2-bolt anchor on each pitch; top one left of the pothole",
+    "rope_length_m": 60,
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_nasty_boys",
+   "before": {
+    "emergency": null
+   },
+   "wrote": {
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  },
+  {
+   "id": "co_anaconda",
+   "before": {
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Begins from the anchor at the top of Pen 15's first pitch.",
+    "crux": "The boulder problem off the start, near bolt two.",
+    "anchor": "2-bolt anchor",
+    "emergency": {
+     "notes": "emergencies: call 911; open space non-emergencies: dispatch 303-441-3333, name the park"
+    }
+   }
+  }
+ ]
+}

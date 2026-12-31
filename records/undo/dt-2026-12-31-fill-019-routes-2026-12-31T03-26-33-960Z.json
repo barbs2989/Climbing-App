@@ -1,0 +1,335 @@
+{
+ "job": "dt-2026-12-31-fill-019-routes",
+ "table": "routes",
+ "at": "2026-12-31T03:26:33.960Z",
+ "rows": [
+  {
+   "id": "ca_it_s_not_the_wheat",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 14,
+    "location": "One tier below the central routes, to the left of Remington Electric.",
+    "crux": "Around the 10th bolt.",
+    "rock": "Granite",
+    "anchor": "2 bolts with mussy hooks",
+    "rope_length_m": 60,
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_aromatic",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "crux": "The last sequence of the route, at the final bolt.",
+    "rock": "Granite",
+    "anchor": "2 bolts with mussy hooks",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_gizzle_bomb",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 33,
+    "crux": "Just above the B-Gizzle anchor, on a short section protected by 2 bolts.",
+    "rock": "Granite",
+    "detailed_rack": "Bring one set of gear up to 3 in as well as quickdraws. The crux is bolted, and the crack above it is protected on trad gear.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_the_toiler",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "P1: a reachy move near the top. P2: straight off the belay. P3: the sequence leaving the hole.",
+    "rock": "Granite",
+    "anchor": "mussy hooks at each belay",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_shattered_glass",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 21,
+    "location": "Starts up Window Shopper, near the right end of the wall and just left of the Supergrinder gully.",
+    "crux": "Immediately above the Window Shopper anchor.",
+    "rock": "Granite",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_supermega",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Low on the second pitch.",
+    "rock": "Granite",
+    "anchor": "bolts with mussy hooks",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_double_d_confusion",
+   "before": {
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Granite",
+    "anchor": "shared Stone Cold Fusion anchor",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_mustache_wall_melodramatic",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "crux": "A hard-to-read section past the small overlaps, then a second crux over the last four bolts.",
+    "rock": "Granite",
+    "anchor": "Aromatic's anchor, 2 bolts with mussy hooks",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_boldly_departed",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 13,
+    "crux": "Getting established on the arete, with a blind reach into a chimney.",
+    "rock": "Granite",
+    "anchor": "2 bolts with mussy hooks",
+    "rope_length_m": 60,
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_coven_seriously_though",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 12,
+    "crux": "The undercling under the roof.",
+    "rock": "Granite",
+    "anchor": "2-bolt anchor",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_wind_in_the_willows",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The last slap to the side pull at the top, on the extension.",
+    "rock": "Granite",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_spaceballs",
+   "before": {
+    "location": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Far left end of Gecko Wall, on the same start as Wind in the Willows.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_dust_in_the_wind",
+   "before": {
+    "location": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Same start as Planetarium.",
+    "crux": "The steep seam between Planetarium's eighth bolt and the first anchor of Wind in the Willows.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_subatomic",
+   "before": {
+    "bolts": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 16,
+    "anchor": "mussy hooks",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_atomic_gecko",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "crux": "At the crimp below the sidepull/pinch.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_planetarium_2",
+   "before": {
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The hard sequence right below the anchor.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_wind_in_the_willows_1st_anchor",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "location": "The bolt line farthest left on the wall.",
+    "crux": "The rightward traverse to the anchors.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_aristotle",
+   "before": {
+    "location": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Shares its start with Biohazard.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_salamander_slayer",
+   "before": {
+    "rope_length_m": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rope_length_m": 70,
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_planet_y",
+   "before": {
+    "emergency": null
+   },
+   "wrote": {
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  }
+ ]
+}

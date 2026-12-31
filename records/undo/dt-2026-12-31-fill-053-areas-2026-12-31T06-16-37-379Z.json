@@ -1,0 +1,25 @@
+{
+ "job": "dt-2026-12-31-fill-053-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:16:37.380Z",
+ "rows": [
+  {
+   "id": "oh_downstream",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "Current park regulations do not allow climbing here. For the Pavilion lot, keep going about 1000 ft beyond the waterfall lot."
+   }
+  },
+  {
+   "id": "oh_midstream",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "Look for a group of four lots with a pavilion and a swing set. Climbing is not allowed here: Whipp's Ledges is the only place the Metroparks permits it."
+   }
+  }
+ ]
+}

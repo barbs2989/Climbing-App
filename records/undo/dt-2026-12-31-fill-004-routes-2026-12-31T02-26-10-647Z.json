@@ -1,0 +1,495 @@
+{
+ "job": "dt-2026-12-31-fill-004-routes",
+ "table": "routes",
+ "at": "2026-12-31T02:26:10.647Z",
+ "rows": [
+  {
+   "id": "tx_malice_in_bucketland",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Just right of the Cakewalk section, on the narrow buttress between two large chimneys. Step off Malice Boulder to start.",
+    "anchor": "2-bolt anchor",
+    "rope_length_m": 70,
+    "rope_note": "Bring a 70 m rope; a single 60 m is not enough.",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_sea_of_holes",
+   "before": {
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "R",
+    "location": "Look for the big corner topped by a tree; the line is on the pocked face just to its left.",
+    "crux": "The steep headwall on pitch 2.",
+    "anchor": "top: 2 bolts, can add mid-size cams",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_window_pain",
+   "before": {
+    "bolts": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "anchor": "2-bolt offset anchor",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_brain_dead",
+   "before": {
+    "prot_rating": null,
+    "location": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "location": "Starts from the bolts on Urinal Ledge. Climb Divine Wind or All the Nasties to get there.",
+    "anchor": "big ledge after main pitch has no easy anchor",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_cowboyography",
+   "before": {
+    "bolts": null,
+    "prot_rating": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "prot_rating": "PG13",
+    "crux": "Two separate cruxes: one a third of the way up, the other at two thirds height.",
+    "anchor": "chains",
+    "detailed_rack": "Leave the wide gear behind. The line now has bolts, eight of them.",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_lunacy",
+   "before": {
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "anchor": "two bolts on ledge above finger crack (end of pitch one)",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_alice_in_banana_land",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "location": "Right of Bitchin Chimney, about 30 ft left of the arete of Malice In Bucketland.",
+    "anchor": "2-bolt anchor",
+    "detailed_rack": "Small cams plus medium to large nuts, all for the crack at the top.",
+    "rope_note": "One rope is not enough for the rappel.",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_all_the_nasties",
+   "before": {
+    "prot_rating": null,
+    "location": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "location": "Just behind the Split boulder.",
+    "detailed_rack": "Pack a few small wires for the shallow crack on pitch 1. Pitch 2 takes wires as well, along with small cams.",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_hueco_syndrome",
+   "before": {
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_uriah_s_heap",
+   "before": {
+    "anchor": null,
+    "fixed_gear": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "anchor": "bolts at the belay stations",
+    "fixed_gear": "rappel rings left of the line",
+    "detailed_rack": "Stoppers and cams, small to medium. Placements are few on pitch 3.",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain"
+    },
+    "permit": "Entry is $7 per person aged 13 and up (January 2027). Book by phone at (512) 389-8911, up to three months ahead; there is no online booking. You must do the orientation before visiting the self-guided area.",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_center_el_murray",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Middle left of the boulder's north face, from a high start. This face is permanently closed to climbing.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "permit": "No permit opens this problem: Mushroom Boulder's north face is permanently closed to climbing. Park entry is $7 per person aged 13 and up (January 2027).",
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_mushroom_roof",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The first crux comes at full extension, when you let go of the right heel-toe cam.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_new_chautauqua",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 4,
+    "location": "On the east side of the Mushroom Boulder, around the back.",
+    "rock": "Syenite",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_left_el_murray",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Second problem from the left on the north face.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_right_el_murray",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "North face, from the same start as Center El Murray. This is the rightmost line out of it.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_local_flakes",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Toward the right side of the north face.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_left_of_les",
+   "before": {
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_left_wannabe",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The start is a hueco that faces left.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_right_wannabe",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The next problem right of Left Wannabe.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  },
+  {
+   "id": "tx_that_s_entertainment",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On jugs at the far side of the small boulder, left of Mushroom Roof.",
+    "crux": "Joining the topout of Mushroom Roof is the hard part.",
+    "rock": "Syenite",
+    "access": {
+     "land_manager": "Texas Parks and Wildlife Department, Hueco Tanks State Park & Historic Site",
+     "permitZone": "North Mountain area",
+     "closures": "climbing closed at least 24 hours after 0.10 in or more of rain; Mushroom Boulder north face permanently closed to climbing since Dec 22, 2007"
+    },
+    "emergency": {
+     "rangerStation": "(915) 857-1135",
+     "notes": "cell phone may not connect in the park"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "job": "dt-2026-12-31-fill-050-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:02:17.647Z",
+ "rows": [
+  {
+   "id": "mi_sand_point_road_to_miners_castle",
+   "before": {
+    "season_months": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "parking_name": "Sand Point Beach parking lot"
+   }
+  },
+  {
+   "id": "mi_miners_beach_to_mosquito_beach",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "parking_name": "End of plowing on Miners Castle Road",
+    "parking_note": "Park where the plowing ends on Miners Castle Road, a point that changes with the season. Drive beyond it and you may get stuck; a tow cost $500-600 in February 2023.",
+    "approach": "Ski, snowshoe or walk along Miners Castle Road to Miners Beach. From there, take the lakeshore trail east to the climbs. It passes Potato Patch Falls."
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "job": "dt-2026-12-31-proofread-030-routes",
+ "table": "routes",
+ "at": "2026-12-31T04:08:46.043Z",
+ "rows": [
+  {
+   "id": "mt_the_unnamed_wall_the_thrill_is_gone",
+   "before": {
+    "hazards": [
+     "The corner is jagged, and leaders have been hurt falling into it.",
+     "Sun can leave the upper ice curtain rotten; small gear in the rock to its right is the other protection there."
+    ]
+   },
+   "wrote": {
+    "hazards": [
+     "The corner is jagged, and leaders have been hurt falling into it.",
+     "Sun can leave the upper ice curtain rotten. Apart from the ice itself, the protection there is small gear in the rock to the right of the curtain."
+    ]
+   }
+  },
+  {
+   "id": "mt_cardiac_arete",
+   "before": {
+    "overview": "Balancy, thin. The bolts follow the arete leftward to the pinnacle's top. Start at its right-hand side with sharp, tiny holds."
+   },
+   "wrote": {
+    "overview": "Thin, balancy climbing on an arete, with sharp, tiny holds at the start on the right-hand side. The bolts follow the arete leftward to the top of the pinnacle."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_the_elevator_shaft",
+   "before": {
+    "descent_text": "Come down from the two-bolt chain anchor on the left rock, 35 m up. A 70 m rope is the length to bring."
+   },
+   "wrote": {
+    "descent_text": "The two-bolt chain anchor is 35 m up, on the rock to the left. Bring a 70 m rope to get down from it."
+   }
+  },
+  {
+   "id": "mt_the_unnamed_wall_panama_canal",
+   "before": {
+    "comms": "Treat this as a no-phone climb, since Hyalite's cell service is limited where it exists."
+   },
+   "wrote": {
+    "comms": "Cell service in Hyalite is limited at best. Plan on having no phone for this climb."
+   }
+  },
+  {
+   "id": "mt_genesis_area_zack_attack",
+   "before": {
+    "pitch_detail": [
+     {
+      "grade": "5.8",
+      "notes": "Past ice blobs into a large corner system. The easier line (5.8, 50 m) climbs the chimney or corner to mid-height, goes right at a ledge with a fixed nut and tat, up a large groove about 20 ft, then back left along a ledgy crack system to the anchor. Do not continue up the groove, which dead-ends. The better line (about 5.9, 45 m) stays in the corner to a hand and fist crack; bring a #3, maybe a #4.",
+      "pitch": "1",
+      "anchor": "pins and a nut on the left wall"
+     },
+     {
+      "crux": true,
+      "grade": "WI5",
+      "notes": "Forms irregularly. Thin ice for 30 ft (WI5 with 5.5 R rock beside it); if poor, bypass right over easy poorly protected dirt and rock. The rock above overhangs slightly, so the ice looks easier than it is. Saving two screws by belaying in ice on pitch 3 is better than using the boulder.",
+      "pitch": "2",
+      "anchor": "slung boulder on the right, or ice belay on pitch 3",
+      "lengthM": 30
+     },
+     {
+      "grade": "WI5-",
+      "notes": "Steep ice, then easy snow to the next pitch.",
+      "pitch": "3",
+      "anchor": "trees",
+      "lengthM": 15
+     },
+     {
+      "grade": "WI5",
+      "notes": "More ice, sometimes very steep.",
+      "pitch": "4",
+      "anchor": "trees",
+      "lengthM": 15
+     }
+    ],
+    "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   "wrote": {
+    "pitch_detail": [
+     {
+      "grade": "5.8",
+      "notes": "Past ice blobs into a large corner system. The easier line (5.8, 50 m) climbs the chimney or corner to mid-height, goes right at a ledge with a fixed nut and tat, up a large groove about 20 ft, then back left along a ledgy crack system to the anchor. Do not continue up the groove, which dead-ends. The better line (about 5.9, 45 m) stays in the corner to a hand and fist crack; bring a #3, maybe a #4.",
+      "pitch": "1",
+      "anchor": "pins and a nut on the left wall"
+     },
+     {
+      "crux": true,
+      "grade": "WI5",
+      "notes": "Forms irregularly. Thin ice for 30 ft (WI5 with 5.5 R rock beside it); if poor, bypass right over easy poorly protected dirt and rock. The rock above overhangs slightly, so the ice looks easier than it is. Save two screws and belay in the ice on pitch 3, which is a better belay than the boulder.",
+      "pitch": "2",
+      "anchor": "slung boulder on the right, or ice belay on pitch 3",
+      "lengthM": 30
+     },
+     {
+      "grade": "WI5-",
+      "notes": "Steep ice, then easy snow to the next pitch.",
+      "pitch": "3",
+      "anchor": "trees",
+      "lengthM": 15
+     },
+     {
+      "grade": "WI5",
+      "notes": "More ice, sometimes very steep.",
+      "pitch": "4",
+      "anchor": "trees",
+      "lengthM": 15
+     }
+    ],
+    "rappels": "None of the known rappel stations on this descent can be reached with a single rope."
+   }
+  }
+ ]
+}

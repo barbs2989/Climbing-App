@@ -1,0 +1,38 @@
+{
+ "job": "dt-2026-12-31-fill-051-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:09:42.722Z",
+ "rows": [
+  {
+   "id": "nc_north_side",
+   "before": {
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_note": "Watch the right side of the road once you pass the Sun Wall parking: red reflectors on metal poles mark the pullout, just under 2 miles beyond the Slick Rock trailhead.",
+    "approach": "Allow 20 minutes for the walk. Drop from the parking into a clearing and turn left onto an old logging grade. Leave the grade where a footpath splits off to the right, and follow that path through the woods to the cliff.",
+    "approach_min": 20
+   }
+  },
+  {
+   "id": "nc_sun_wall",
+   "before": {
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    "parking_note": "The trailhead has its own small lot, almost 2 miles past the one for the Slickrock Falls Trail. Look for the kiosk."
+   }
+  }
+ ]
+}

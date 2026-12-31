@@ -1,0 +1,76 @@
+{
+ "job": "dt-2026-12-31-fill-059-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:44:18.318Z",
+ "rows": [
+  {
+   "id": "ny_avalanche_mountain",
+   "before": {
+    "blurb": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "blurb": "Avalanche Mountain is a small 3809 ft peak with Mt. Colden on one side and Algonquin on the other. Its slopes fall to Avalanche Lake.",
+    "elevation_ft": 3809,
+    "parking_name": "Adirondack Loj",
+    "parking_note": "$25 per day before 1 p.m., or $15 for a half day after 1 p.m. (2026). In summer, parking can fill before 6 a.m. on weekends and 9 a.m. on weekdays."
+   }
+  },
+  {
+   "id": "ny_giant_mountain",
+   "before": {
+    "blurb": null,
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "blurb": "The Eagle and Bottle slides run up the west face of Giant Mountain, and both see plenty of climbers. At 4627 feet, the peak is 12th highest of the 46 High Peaks. It stands in the Giant Mountain Wilderness, and you look west from it to the Great Range.",
+    "elevation_ft": 4627,
+    "parking_note": "You cannot park along Route 73, and the trailhead lots fill fast, above all in summer.",
+    "approach": "For the west slides, hike the Roaring Brook Trail for about 1.75-2 miles from Route 73. At the cairn, leave the trail on the left and walk into the Roaring Brook drainage."
+   }
+  },
+  {
+   "id": "ny_noonmark_mountain",
+   "before": {
+    "elevation_ft": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "elevation_ft": 3556,
+    "parking_note": "From May 1 to October 31 you need a reservation for the AMR lot and trailheads, with no same-day booking or waitlist; November 1 to April 30 you need none. Do not park on the road beyond the parking area."
+   }
+  },
+  {
+   "id": "ny_wright_peak",
+   "before": {
+    "blurb": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "blurb": "Expect sun for most of the day and little shade at this southeast-facing cliff. It is a small one, 150 feet long and about 40 to 50 feet high. Wright Peak itself is the northernmost major summit in the MacIntyre Range.",
+    "parking_name": "Adirondak Loj at Heart Lake",
+    "parking_note": "$25 per day if you arrive before 1 p.m. (2026). The overflow lot is at the end of Meadows Lane.",
+    "approach_min": 120
+   }
+  },
+  {
+   "id": "ny_gothics",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "elevation_ft": 4736,
+    "parking_name": "Garden Parking lot",
+    "parking_note": "$10 per day at a self-service pay point (2026). If the Garden is full, use the Rooster Comb lot."
+   }
+  }
+ ]
+}

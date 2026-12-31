@@ -1,0 +1,439 @@
+{
+ "job": "dt-2026-12-31-fill-013-routes",
+ "table": "routes",
+ "at": "2026-12-31T02:59:44.078Z",
+ "rows": [
+  {
+   "id": "qc_05_l_ar_ne_goliath",
+   "before": {
+    "location": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Look for the hard offwidth: the route begins in it.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_du_pain_et_des_jeux",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "location": "On the higher platform, about 8 m to the left of Gladiateurs.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_la_fosse_aux_lions",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "crux": "On the face between the top of the pillar corner and the roofs.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_apollon",
+   "before": {
+    "location": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Toward the left of the Arène sector, though Gladiateurs is farther left. Start up the diagonal fist crack.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_gladiateurs",
+   "before": {
+    "location": null,
+    "crux": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Far left of the sector, about 15 m left of where Aphrodite starts. Find the glue-in next to a small crack.",
+    "crux": "Getting protection in while you are under tension.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_pegasus",
+   "before": {
+    "location": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Center of the sector, left of Goliath. The big V-shaped crack begins about 2 m above the ground.",
+    "anchor": "bolted anchor with rings",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_get_to_work_motherfuckers",
+   "before": {
+    "location": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "To the left of the Aguirre dihedral.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_maquistador",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 1,
+    "location": "Start in the big corner.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_pirates_de_l_air",
+   "before": {
+    "wet": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "wet": "Often wet early in the season.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_05_l_ar_ne_the_punisher",
+   "before": {
+    "crux": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "At the crack where the leftward arch ends.",
+    "detailed_rack": "Bring stoppers and small cams for the crack. At the crux, a 0.4, 0.5 or 0.75 cam fits.",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "FQME membership is required: 15 $ for a day or 55 $ for a year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_party_de_brosse",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Right of Super Mimi, or from the foot of Intergalactic Love Machine. The dihedral sits above that route and slightly to its left.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_super_mimi",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Big right-facing dihedral around the arete at the end of the trail, past Aéro-Tango. An exposed 5.0 ledge leads to it.",
+    "rock": "Gneiss",
+    "anchor": "Bolted rappel anchor",
+    "fixed_gear": "glue-in for belayer at base, another glue-in partway up",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_m_phisto",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Look straight up from the Saint-Taliban belay: the crack with black streaks is the line.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_piphanie",
+   "before": {
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_au_royaume_des_cieux",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Leaves from the Saint-Taliban belay, as an alternative finish to Méphisto.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_la_crois_e_des_chemins",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Find the two gray glue-ins that mark the start, below twin cracks.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_from_portneuf_with_love",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Directly above the grotto where the emergency equipment is kept.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_super_mimi_direct",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Starts on the left side of the arete.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_une_me_vendre",
+   "before": {
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  },
+  {
+   "id": "qc_12_la_crois_e_des_chemins_a",
+   "before": {
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "anchor": "On the ledge past the small tree",
+    "access": {
+     "land_manager": "Parc naturel régional de Portneuf"
+    },
+    "permit": "You need an FQME membership: 15 $ for a day or 55 $ for the year, before taxes (2026). Keep your proof of park access visible on the dashboard.",
+    "emergency": {
+     "county": "Portneuf",
+     "rangerStation": "Parc naturel régional de Portneuf reception: 418-268-6681"
+    }
+   }
+  }
+ ]
+}

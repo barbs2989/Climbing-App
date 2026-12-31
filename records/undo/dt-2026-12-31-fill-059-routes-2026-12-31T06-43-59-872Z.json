@@ -1,0 +1,402 @@
+{
+ "job": "dt-2026-12-31-fill-059-routes",
+ "table": "routes",
+ "at": "2026-12-31T06:43:59.872Z",
+ "rows": [
+  {
+   "id": "ny_something_wicked",
+   "before": {
+    "face": null,
+    "rock": null,
+    "rope_note": null
+   },
+   "wrote": {
+    "face": "East Face",
+    "rock": "anorthosite",
+    "rope_note": "One 70 m rope works for climbing to the top of pitch 2 and rappelling from there."
+   }
+  },
+  {
+   "id": "ny_sheer_failure",
+   "before": {
+    "rock": null
+   },
+   "wrote": {
+    "rock": "anorthosite"
+   }
+  },
+  {
+   "id": "ny_eagle_slide",
+   "before": {
+    "face": null,
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "high_point_ft": null,
+    "what_to_bring": null,
+    "access": null,
+    "obj_haz": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "face": "West face",
+    "length_m": 394,
+    "crux": "Steep vertical steps in the center of the face, 100-200 feet below the top.",
+    "rock": "anorthosite",
+    "high_point_ft": 4627,
+    "what_to_bring": [
+     "Approach shoes with grippy rubber, which can take the place of rock shoes here.",
+     "Map and compass for finding the way in."
+    ],
+    "access": {
+     "land_manager": "NYS DEC, Giant Mountain Wilderness"
+    },
+    "obj_haz": [
+     "Falling rocks on the scramble through loose colluvium in the stream headwaters."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    },
+    "comms": "In 2022 a phone had no service on the way in until the approach slab."
+   }
+  },
+  {
+   "id": "ny_bottle_slide",
+   "before": {
+    "face": null,
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "max_angle": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "West face",
+    "length_m": 394,
+    "crux": "The headwall, the steepest part of the slide, which has plenty of holds.",
+    "rock": "anorthosite",
+    "max_angle": 45,
+    "access": {
+     "land_manager": "NYS DEC, Giant Mountain Wilderness"
+    },
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_bottleneck",
+   "before": {
+    "face": null,
+    "length_m": null,
+    "crux": null,
+    "detailed_rack": null,
+    "what_to_bring": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Cliff band above Bottle and Diagonal slides",
+    "length_m": 24,
+    "crux": "The change from face to slab, where the angle eases to about 60-70 degrees.",
+    "detailed_rack": "Carry medium to large protection, including large cams.",
+    "what_to_bring": [
+     "Rock shoes, in case the crack is wet."
+    ],
+    "access": {
+     "land_manager": "NYS DEC, Giant Mountain Wilderness"
+    },
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_east_face_cirque_several_routes_for_the_explorer",
+   "before": {
+    "face": null,
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "East Face Cirque",
+    "length_m": 61,
+    "prot_rating": "R",
+    "crux": "On Route 1A, the white slab, where a thin-bladed piton would be useful.",
+    "detailed_rack": "Make sure the alpine rack has a cam the size of a #2 Camalot. A thin-bladed piton would help on the white slab of Route 1A.",
+    "access": {
+     "land_manager": "NYS DEC, Giant Mountain Wilderness"
+    },
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_giant_mountain_ridge_trail",
+   "before": {
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "access": {
+     "land_manager": "NYS DEC, Giant Mountain Wilderness"
+    },
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_wiessner_route",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Summit cliff",
+    "detailed_rack": "Bring nuts, and cams up to 4 inches. Add long webbing and spare mid-size cams if you plan to build a rappel anchor.",
+    "rope_note": "A single rope is all you need.",
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness (Dix Mountain Area)"
+    },
+    "emergency": {
+     "county": "Essex"
+    }
+   }
+  },
+  {
+   "id": "ny_center_climb",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Summit cliff",
+    "detailed_rack": "Rappel anchors here take long webbing and mid-size cams, so pack extras of both beyond what you want for the pitch.",
+    "rope_note": "Climb it on a single rope.",
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness (Dix Mountain Area)"
+    },
+    "emergency": {
+     "county": "Essex"
+    }
+   }
+  },
+  {
+   "id": "ny_chimney_crack",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Summit cliff",
+    "detailed_rack": "If you intend to rappel, take long webbing and a few additional mid-size cams for the anchor.",
+    "rope_note": "Single rope.",
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness (Dix Mountain Area)"
+    },
+    "emergency": {
+     "county": "Essex"
+    }
+   }
+  },
+  {
+   "id": "ny_kerr_route",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Summit cliff",
+    "detailed_rack": "Carry long webbing and extra mid-size cams for the rappel anchors.",
+    "rope_note": "One single rope is what this cliff calls for.",
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness (Dix Mountain Area)"
+    },
+    "emergency": {
+     "county": "Essex"
+    }
+   }
+  },
+  {
+   "id": "ny_old_route",
+   "before": {
+    "face": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "face": "Summit cliff",
+    "rope_note": "Bring a single rope; a belay partway, making two pitches, may help with drag.",
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness (Dix Mountain Area)"
+    },
+    "emergency": {
+     "county": "Essex"
+    }
+   }
+  },
+  {
+   "id": "ny_the_hole_lizard_head_variation",
+   "before": {
+    "what_to_bring": null,
+    "emergency": null
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Enough gear to build your own anchor at the top."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_perilous_journey",
+   "before": {
+    "crux": null,
+    "what_to_bring": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The long reach to a horizontal above a small nut placement.",
+    "what_to_bring": [
+     "Small nuts, including for the placement below the crux move.",
+     "Pieces for a gear anchor at the top."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_ranger_danger",
+   "before": {
+    "crux": null,
+    "what_to_bring": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Committing to the overhang above the shelf.",
+    "what_to_bring": [
+     "Gear to build your own anchor at the top."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_the_wright_crack",
+   "before": {
+    "crux": null,
+    "what_to_bring": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The overhang above the ledge, climbed by its hand crack.",
+    "what_to_bring": [
+     "A #3 Camalot, or a cam of the same size, for the crux.",
+     "Anchor-building gear for the top."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_the_wright_wrong_chimney",
+   "before": {
+    "what_to_bring": null,
+    "emergency": null
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Gear for a belay in the crack at the top-out."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_wright_peak_wright_peak_spur_trail_from_algonquin_trail",
+   "before": {
+    "high_point_ft": null,
+    "what_to_bring": null,
+    "obj_haz": null,
+    "emergency": null
+   },
+   "wrote": {
+    "high_point_ft": 4580,
+    "what_to_bring": [
+     "Snowshoes in winter.",
+     "Spikes or crampons for the upper slopes in winter."
+    ],
+    "obj_haz": [
+     "Strong wind across the exposed rock of the summit."
+    ],
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger dispatch: 1-833-NYS-RANGERS (1-833-697-7264)"
+    }
+   }
+  },
+  {
+   "id": "ny_gothics_2_north_face",
+   "before": {
+    "face": null,
+    "prot_rating": null,
+    "high_point_ft": null,
+    "what_to_bring": null,
+    "access": null,
+    "obj_haz": null
+   },
+   "wrote": {
+    "face": "North Face",
+    "prot_rating": "PG13",
+    "high_point_ft": 4736,
+    "what_to_bring": [
+     "Snowshoes for the walk in and the bushwhack.",
+     "Slings for small trees, alongside your screws."
+    ],
+    "access": {
+     "land_manager": "NYS DEC, High Peaks Wilderness"
+    },
+    "obj_haz": [
+     "The face can avalanche in the right conditions."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "job": "dt-2026-12-31-fill-034-routes",
+ "table": "routes",
+ "at": "2026-12-31T04:41:52.840Z",
+ "rows": [
+  {
+   "id": "vt_boomerang",
+   "before": {
+    "location": null,
+    "rock": null,
+    "wet": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On the steep underside of the Asteroid Boulder, uphill from Impossible Problem. Shares its start with Pulled Pork.",
+    "rock": "Schist",
+    "wet": "Needs drying time after rain.",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_pulled_pork",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Under the steep side of the Asteroid Boulder, uphill from Impossible Problem. Sit down below and left of the obvious crimp rail.",
+    "rock": "Schist",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_growler",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "wet": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Sit start at a block on the right arete of the steep overhang.",
+    "crux": "The mantle at the top.",
+    "rock": "Schist",
+    "wet": "Allow time for the boulder to dry once rain has passed.",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_bill_don_t_dyno",
+   "before": {
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_the_kosher_option",
+   "before": {
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_body_slam",
+   "before": {
+    "location": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Past the graffiti, down and left of Boomerang. The low start is to the right of the stand start.",
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_howler",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "wet": null,
+    "landing": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 6,
+    "location": "Centre of the face immediately right of Pulled Pork and Boomerang.",
+    "crux": "The high rockover.",
+    "rock": "Schist",
+    "wet": "Rain puts it out of action until the rock dries.",
+    "landing": "A hole among rocks at the base.",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_asteroid_the_growling_boomerangs",
+   "before": {
+    "location": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Same start as Growler.",
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_asteroid",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "wet": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 2,
+    "crux": "Pulling onto the slabby wall, then the move up and right.",
+    "rock": "Schist",
+    "wet": "Wet weather means a wait while the problem dries.",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_asteroid_the_aphelia",
+   "before": {
+    "location": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Begins on the vertical to slabby face, then traverses into the overhang.",
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_the_fin",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "landing": null,
+    "pads": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 6,
+    "location": "Right arete of the Fin, on the side that faces the road.",
+    "rock": "Schist",
+    "landing": "Bad landing under a highball; pads slide unless one is jammed under the start.",
+    "pads": 3,
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_touching_the_sky",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Left of the Fin.",
+    "rock": "Schist",
+    "start_type": "Stand",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_blunt",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The road-facing arete of the Big Cottonwood Boulder.",
+    "rock": "Schist",
+    "start_type": "Stand",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_truth_and_lies",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 5,
+    "location": "Big Cottonwood Boulder, on the face right of the Blunt arete. Sit start, low on the right.",
+    "rock": "Schist",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_little_cottonwood",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The last hard move, reaching the jugs at the top.",
+    "rock": "Schist",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_b_f_b_blunt_sit",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Roadside on the BFB, sitting below the stand start of Blunt.",
+    "crux": "The first move off the ground, among the hardest of the added intro.",
+    "rock": "Schist",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_b_f_b_dorsal_fin",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Stand start on two triangular holds, about a foot left of the Fin's sharp arete.",
+    "rock": "Schist",
+    "start_type": "Stand",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_b_f_b_eye_of_providence",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Shares its start with Mr.Nobody and climbs just to the right of it.",
+    "rock": "Schist",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_b_f_b_freshly_squeezed",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Small rock on the north side of the BFB. Stand start on the big orange jug.",
+    "rock": "Schist",
+    "start_type": "Stand",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  },
+  {
+   "id": "vt_b_f_b_mr_nobody",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "start_type": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "The final move, above the hard undercling climbing.",
+    "rock": "Schist",
+    "start_type": "Sit",
+    "emergency": {
+     "notes": "Stowe Mountain Rescue: founded mainly for Smuggler's Notch cliff rescues"
+    }
+   }
+  }
+ ]
+}

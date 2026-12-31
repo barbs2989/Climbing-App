@@ -1,0 +1,27 @@
+{
+ "job": "dt-2026-12-31-fill-056-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:28:00.493Z",
+ "rows": [
+  {
+   "id": "nv_black_velvet_wall",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Black Velvet Trailhead",
+    "parking_note": "Expect rough dirt and rock on the drive in to Black Velvet Trailhead, with several places to park spread along the road. You are outside the fee area here."
+   }
+  },
+  {
+   "id": "nv_north_face_3",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "No fee area at this trailhead. A 2WD car should manage the bumpy dirt road, which reaches the first of six parking areas about 2.5 miles from pavement. Camping is not allowed at the Black Velvet Canyon or Late Night trailheads."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "job": "dt-2026-12-31-fill-043-areas",
+ "table": "areas",
+ "at": "2026-12-31T05:23:46.311Z",
+ "rows": [
+  {
+   "id": "ut_wailing_wall_the",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ],
+    "parking_name": "Water tank and wooden corrals, Lytle Ranch Road",
+    "parking_note": "Park at the water tank and corrals. The road in, Lytle Ranch Road, is gravel.",
+    "approach_min": 45
+   }
+  }
+ ]
+}

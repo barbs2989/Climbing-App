@@ -1,0 +1,489 @@
+{
+ "job": "dt-2026-12-31-fill-012-routes",
+ "table": "routes",
+ "at": "2026-12-31T03:05:32.924Z",
+ "rows": [
+  {
+   "id": "co_crimpfest",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 12,
+    "location": "The first line to the right of Crocodile Rock.",
+    "crux": "Near the top of the route.",
+    "rock": "granite",
+    "sun": "Southwest-facing, and hot when the sun is on it.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_dave_s_dilemma",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "Look for the obvious system of flakes and grooves; the route follows it.",
+    "crux": "The most strenuous climbing is the low layback, between bolts 2 and 3.",
+    "rock": "granite",
+    "anchor": "two anchor sets, at 80 ft and 100 ft",
+    "sun": "Afternoons here can be hot.",
+    "detailed_rack": "Bold leaders can get by on quickdraws alone. To add gear, bring a Friend for low on the route and a few TCUs for the horizontal slots up high.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_season_opener",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Goes through the big flake-roof just left of Dave's Dilemma.",
+    "crux": "Thin, steep climbing above the flakes, once you are past the first bulge.",
+    "rock": "granite",
+    "sun": "The wall looks southwest and gets hot in the sun.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_file_drawer",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "The line immediately right of Dave's Dilemma.",
+    "crux": "The small roof by the third and fourth bolts.",
+    "rock": "granite",
+    "anchor": "2 bolts",
+    "sun": "Faces southwest; sun makes the wall hot.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_fuzzy_wuzzy_was_arete",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Starts from the ledge at the south end of the wall; no bolted line is further right.",
+    "crux": "Right off the start, on the thin traverse left to the arete.",
+    "rock": "granite",
+    "sun": "Hot in the sun, on a wall with a southwest aspect.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_drill_sergeant",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "Find Stooner's Highway; this is just to its right.",
+    "crux": "The last moves below the anchors.",
+    "rock": "granite",
+    "sun": "This southwest-facing wall is hot in direct sun.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_better_rad_than_trad",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "bolts": 13,
+    "location": "Immediately right of File Drawer.",
+    "crux": "Both roofs, each with its own thin moves.",
+    "rock": "granite",
+    "sun": "Southwest aspect. The wall heats up in the sun.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_crocodile_rock",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Near the left edge of the wall. A flake shaped like a crocodile sits left of the third bolt.",
+    "crux": "The upper crux is on a fragile pancake flake; another crux is cryptic.",
+    "rock": "granite",
+    "sun": "When the sun is on this southwest-facing wall, it is hot.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_frank_the_rabbit",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 14,
+    "location": "Of the bolted lines that start on top of the large boulder, take the middle one.",
+    "rock": "granite",
+    "sun": "Hot in sun; the face points southwest.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_the_entourage",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "rock": "granite",
+    "anchor": "2 bolts",
+    "sun": "The route is on a southwest-facing wall that is hot in the sun.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_the_bends",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 61,
+    "crux": "The move left above the seam on pitch 1.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_my_left_foot",
+   "before": {
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "On pitch 2, switching from the left-leaning crack to the parallel cracks and offsets.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_surefire_2",
+   "before": {
+    "location": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Starts at the bolts on the ledge above Giant Dihedral's first pitch; climb that pitch to get there.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_freezer_burn",
+   "before": {
+    "crux": null,
+    "detailed_rack": null,
+    "rope_note": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Short hand crack on pitch 1, protected with gear.",
+    "detailed_rack": "Bring gear to 3 inches for the start and 15 draws. To run all the pitches together, take 19 draws.",
+    "rope_note": "You can link every pitch into one; a 70 m rope barely reaches for the lower.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_giant_dihedral",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 58,
+    "location": "At the foot of the obvious dihedral that faces right.",
+    "crux": "The first 10 ft of pitch 2.",
+    "detailed_rack": "Bring gear from finger to fist size. Pieces up to #4 have been used on pitch 1. Doubles to #3 have also been enough for a party linking the pitches.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_gigantor",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "bolts": 10,
+    "crux": "Leaving the dihedral, on a short section of thin holds.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_heat_stroke",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "crux": "Lieback on fingertips in the crack, halfway up.",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_lady_fingers_3",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "bolts": 8,
+    "location": "Clean slab on the Minion Wall, to the left of the arete.",
+    "detailed_rack": "Take a couple of extra finger-size cams on top of gear to 1.5 inches.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_man_hands",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "bolts": 8,
+    "location": "Slab on the Minion Wall, just to the left of the Main Wall.",
+    "crux": "Two: the face moves by the fifth bolt, then the upper crack.",
+    "anchor": "anchor before upper crack, another at top of crack",
+    "detailed_rack": "Bring doubles of 0.5, 0.75, #2 and #3 Camalots.",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  },
+  {
+   "id": "co_polyethylene_pam",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "crux": "Bouldery moves right at the start.",
+    "anchor": "anchor with chains",
+    "access": {
+     "land_manager": "US Forest Service, Pike National Forest, South Platte Ranger District"
+    },
+    "emergency": {
+     "county": "Douglas County",
+     "sheriffDispatch": "303-660-7505"
+    }
+   }
+  }
+ ]
+}

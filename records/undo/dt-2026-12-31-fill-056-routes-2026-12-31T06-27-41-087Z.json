@@ -1,0 +1,471 @@
+{
+ "job": "dt-2026-12-31-fill-056-routes",
+ "table": "routes",
+ "at": "2026-12-31T06:27:41.087Z",
+ "rows": [
+  {
+   "id": "nv_cutting_edge",
+   "before": {
+    "bolts": null,
+    "prot_rating": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 3,
+    "prot_rating": "PG-13",
+    "rock": "sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_dream_of_wild_turkeys",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 212,
+    "crux": "Near the top of pitch 4, at two bolts set in odd spots. An earlier crux comes on pitch 3.",
+    "sun": "In late April the wall gets morning sun and loses it just before noon.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_sour_mash",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Pitches 5 and 6. The second of the two is thin jamming in a bolted seam.",
+    "rock": "sandstone",
+    "sun": "In late July, shade reaches the route at about 1 pm.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_fiddler_on_the_roof",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 152,
+    "location": "From the start of Prince of Darkness, go 50 ft right to the scooped-out dishes in the rock.",
+    "crux": "Pitch 4, on a varnished wall with 4 bolts.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_rock_warrior",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 250,
+    "rock": "sandstone",
+    "anchor": "2 bolts (top of pitch 6)",
+    "fixed_gear": "aging pitons in places, one just above a bolt",
+    "rope_length_m": 80,
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_yellow_brick_road",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 167,
+    "location": "Start on Dream of Wild Turkeys. Both routes climb the same first 2 pitches.",
+    "crux": "On pitch 3, the pitch where the route leaves Dream of Wild Turkeys.",
+    "rock": "sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_norepinephrine",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 217,
+    "prot_rating": "PG-13",
+    "location": "Same start as Epinephrine: the two routes share pitch 1.",
+    "crux": "Pitch 3, where the route first climbs the arete.",
+    "rock": "sandstone",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_spark_plug",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "At the far left of the wall, about 15 yards before the gully.",
+    "rock": "sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_sandstone_samurai",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 212,
+    "rock": "sandstone",
+    "detailed_rack": "Carry a single set of cams from the smallest sizes up to 0.75, along with brass and wires.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_black_velvet_wall_hybrid_drive",
+   "before": {
+    "rock": null,
+    "fixed_gear": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "sandstone",
+    "fixed_gear": "fixed piton after runout moves on pitch 3",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_the_delicate_sound_of_thunder",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 61,
+    "location": "Thin crack and face on the front of the pinnacle that also holds Our Father and Wholesome Fullback.",
+    "crux": "Pulling the pitch 1 roof, once you have traversed right. An RP protects it.",
+    "rock": "Sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_wholesome_fullback",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 64,
+    "rock": "Sandstone",
+    "anchor": "rap anchor on a ledge past the chimney",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_our_father",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Shallow corner that faces and leans left, just right of Delicate Sound of Thunder.",
+    "rock": "Sandstone",
+    "anchor": "two-bolt anchor at top of the pillar",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_ixtlan",
+   "before": {
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_only_the_good_die_young",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 121,
+    "location": "Look for a 12 ft detached block on the left and a bolt hanger 10-15 ft off the ground.",
+    "crux": "The roof on pitch 2, a step right from the belay.",
+    "rock": "Sandstone",
+    "anchor": "bolted anchors at tops of pitches 1-4",
+    "detailed_rack": "One set of cams is enough, with #2 as the largest.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_mazatlan",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 45,
+    "location": "The right-facing dihedral immediately left of Ixtlan.",
+    "rock": "Sandstone",
+    "anchor": "rap chains on small ledge to the left at top",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_cole_essence",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 35,
+    "crux": "A rib on the left wall of the corner, where you smear with your palms above your gear.",
+    "rock": "Sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_geriatrics_aka_ben_dover_beelzebub",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 97,
+    "crux": "Boulder-problem moves straight off the belay at the start of pitch 2.",
+    "rock": "Sandstone",
+    "detailed_rack": "Bring at least 12 draws, wires and RPs. Cams run from a 00 C3 to a 0.75 Camalot, plus a #4 Camalot for the pitch 3 roof.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_quarantine_crack",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 61,
+    "location": "Right side of a blocky tower, up the gully beyond Only the Good Die Young.",
+    "crux": "The very strenuous roof on pitch 2, which you can avoid by exiting left.",
+    "rock": "Sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  },
+  {
+   "id": "nv_triassic_sands",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 212,
+    "crux": "Where the pitch 2 finger crack goes over a roof.",
+    "rock": "Sandstone",
+    "detailed_rack": "Carry extra hand-size cams: three or four #2 Camalots.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "emergency": {
+     "county": "Clark County",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350"
+    }
+   }
+  }
+ ]
+}

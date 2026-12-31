@@ -1,0 +1,37 @@
+{
+ "job": "dt-2026-12-31-fill-055-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:18:16.157Z",
+ "rows": [
+  {
+   "id": "il_f_the_promised_land",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "East Trigg Trailhead",
+    "parking_note": "Drive just over 2 miles down Trigg Tower Rd and look right for East Trigg Trailhead, a big gravel lot at the River to River trail crossing."
+   }
+  },
+  {
+   "id": "il_e_big_star_wall",
+   "before": {
+    "blurb": null,
+    "season_months": null
+   },
+   "wrote": {
+    "blurb": "Big Star Wall packs 18 routes from 5.6 to 5.12b onto vertical, bulging sandstone, more closely spaced than on any other wall in North Canyon. Bolts protect much of it, and the ICA replaced the hardware on most routes in the summers of 2018 and 2019. Beaver Wall is just around the corner.",
+    "season_months": [
+     3,
+     4,
+     5,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  }
+ ]
+}
