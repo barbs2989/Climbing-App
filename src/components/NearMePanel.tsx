@@ -526,7 +526,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     </>
   );
   const mapBox = (
-    <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: 0 }}>
+    <div style={{ position: "relative", isolation: "isolate", flex: fullscreen ? 1 : "none", minHeight: 0 }}>
       <div ref={mapDiv} style={{ width: "100%", height: fullscreen ? "100%" : 260, borderRadius: 12, overflow: "hidden", background: C.surface, opacity: shown ? 1 : 0 }} />
       {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16, flexDirection: "column", gap: 8 }}>{mapFail && !ready ? <><span>{"Map couldn't load. Check your connection." + (center ? " The areas here are still listed below." : "")}</span><button type="button" onClick={() => { setMapFail(false); setTries(n => n + 1); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.card, color: C.blue, pointerEvents: "auto" }}>Try again</button></> : "Loading map…"}</div> : null}
       {/* No map, no layers to pick and nothing to enlarge: over the message they covered its words. */}
