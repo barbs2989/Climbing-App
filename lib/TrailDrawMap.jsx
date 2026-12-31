@@ -479,7 +479,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const geoErr = me.err ? <div style={{ fontSize: 12, color: me.asking ? C.text70 : C.warning, marginTop: 8, lineHeight: 1.45 }}>{me.err}</div> : null;
   const status = n ? (n < need ? n + " of at least " + need + " points" : n + " points") + " · " + fmtTrailLen(pathLenM(flat)) + (anyPending ? " · following the trail…" : tx(" · tap to keep going")) : start ? tx("Tap the map along the trail, starting at " + mk.start) : tx("Tap where you park, then along the trail to " + mk.endName);
   const mapBox = (
-    <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: fullscreen ? 160 : 0 }}>
+    <div style={{ position: "relative", isolation: "isolate", flex: fullscreen ? 1 : "none", minHeight: fullscreen ? 160 : 0 }}>
       <div ref={mapDiv} role="application" aria-label={tx("Map: tap to add a point to the trail, drag a point to move it")} style={{ height: fullscreen ? "100%" : 300, borderRadius: 8, border: "1px solid " + C.border, overflow: "hidden", background: "#0e0d0b", cursor: "crosshair" }} />
       {!ready ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.text70, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "The map couldn't load. Upload or paste a recorded track instead." : "Loading map…"}</div> : null}
       {layerBtns}
