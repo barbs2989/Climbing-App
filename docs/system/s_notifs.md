@@ -45,7 +45,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 | Conditions on a climb you logged | a conditions-only report | 30 days |
 | Fire near an objective, or red flag weather over it | from the fire map's data | while active |
 | Back in season | an unfinished climb is in its best months | that season |
-| Anniversary | within 2 days of the date | those days |
+| Anniversary | within 2 days of the date you finished a climb in an earlier year. It says "today" only on the day itself; on the others it gives the date | those days |
 | Groups | requests, invites, declines, reports to an admin, new events (14 days), your event today or tomorrow, an opened spot (14 days), messages in an event from the day before | as stated |
 | Notices | from the review team or the database: an edit approved or not, a crew answer, a group approval | your 50 newest |
 
@@ -65,7 +65,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 3. *Restore* brings an archived row back, and marks a notice unread again.
 4. *Archive all* archives every row and every friend request. Nothing is deleted.
 5. Clearing an archived friend request declines it.
-6. Putting away an *Upcoming climb* reminder is for that crew and that day: if the crew moves to another day, the reminder comes again. Putting away "You logged … but haven’t written it up" is for that one logged climb.
+6. Putting away an *Upcoming climb* reminder is for that crew and that day: if the crew moves to another day, the reminder comes again. Putting away "You logged … but haven’t written it up" is for that one logged climb. Putting away an anniversary is for that year: it comes again the next.
 
 **Accepting a friend request.**
 1. The climber moves to your friends at once and the row leaves.

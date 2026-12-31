@@ -95,6 +95,7 @@ import useMyItineraries from "./lib/useMyItineraries.js";
 import { tripRowToActivity, isScoutRow } from "./lib/tripReportRow.js";
 import { climbsByWeekday } from "./lib/crowds.js";
 import { kudosKey, objectiveVerb } from "./lib/feedVerb.js";
+import { isCompletedTick } from "./lib/ticks.js";
 import { CondPrefsControls, useCondPrefsAccount, useCondPrefs, useCondSync } from "./lib/CondPrefs.jsx";
 import { photoThumb, thumbFallback } from "./lib/photoThumb";
 import { useBackButton } from "./lib/backButton.js";
@@ -782,8 +783,11 @@ if(onboarded||uid){if(profile.disciplines.length)ME.disciplines=profile.discipli
 
    Two shapes to know, both load-bearing: a log's `partners` are NAME
    STRINGS, not climber ids, and its routeId can be a DB
-   route, which `ROUTES.find` alone would miss — hence routeById. */
-const _anniv=useMemo(()=>logs.map(function(cl){var d=new Date((cl.date||"")+"T12:00:00");if(isNaN(d.getTime()))return null;var now=new Date();var yrs=now.getFullYear()-d.getFullYear();if(yrs<1)return null;var anchor=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(Math.abs((anchor-now)/86400000)>2)return null;var r=routeById(cl.routeId)||{};var names=(cl.partners||[]).map(function(p){return typeof p==="string"?p.split(" ")[0]:"";}).filter(Boolean);return {id:"anniv_"+cl.routeId+"_"+cl.date,icon:"",due:anchor.getTime(),text:yrs+" year"+(yrs!==1?"s":"")+" ago today you climbed "+(r.name||"a route")+(names.length?" with "+names.join(" & "):"")+". Relive it or log this year’s send.",logfocus:cl.routeId,tab:"logbook",lbtab:"completed",read:false};}).filter(Boolean),[logs,dbRouteById]);/* eslint-disable-line react-hooks/exhaustive-deps -- keyed on logs; routeById is an unmemoized per-render resolver */
+   route, which `ROUTES.find` alone would miss — hence routeById.
+
+   Only a FINISHED climb has an anniversary, and the row says "today" only on the day itself: it is up for a few days
+   around it, and on the others it gives the date. The id carries the year, so putting one away is for that year. */
+const _anniv=useMemo(()=>logs.map(function(cl){if(cl.scoutOnly||!isCompletedTick(cl.tickType,cl.stars))return null;var d=new Date((cl.date||"")+"T12:00:00");if(isNaN(d.getTime()))return null;var now=new Date();var yrs=now.getFullYear()-d.getFullYear();if(yrs<1)return null;var anchor=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(Math.abs((anchor-now)/86400000)>2)return null;var r=routeById(cl.routeId)||{};var names=(cl.partners||[]).map(function(p){return typeof p==="string"?p.split(" ")[0]:"";}).filter(Boolean);var onDay=now.getMonth()===d.getMonth()&&now.getDate()===d.getDate();return {id:"anniv_"+cl.routeId+"_"+cl.date+"_"+now.getFullYear(),icon:"",due:anchor.getTime(),text:(onDay?yrs+" year"+(yrs!==1?"s":"")+" ago today":"On "+shortDate(cl.date))+" you climbed "+(r.name||"a route")+(names.length?" with "+names.join(" & "):"")+". Relive it or log this year’s send.",logfocus:cl.routeId,tab:"logbook",lbtab:"completed",read:false};}).filter(Boolean),[logs,dbRouteById,localYmd()]);/* eslint-disable-line react-hooks/exhaustive-deps -- keyed on logs and the day, so an app left open overnight stops saying "today"; routeById is an unmemoized per-render resolver */
   /* The "People you've climbed with" suggestions, from the user's real logs, shaped
      {routeId, date, partners:[id]}. A log's partners are NAME STRINGS,
      so they are resolved against ALL_CLIMBERS; anything that does not resolve (someone not on
