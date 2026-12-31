@@ -8,11 +8,11 @@
   "turns": {
    "colorado": 6,
    "california": 5,
-   "utah": 3,
+   "utah": 4,
    "alaska": 3,
    "arizona": 2,
    "new_york": 2,
-   "montana": 1,
+   "montana": 2,
    "wyoming": 1,
    "kentucky": 1,
    "bc": 1,
@@ -27,10 +27,10 @@
    "texas": 1,
    "arkansas": 1
   },
-  "n": 35,
+  "n": 37,
   "last": {
-   "area": "ar_east_side",
-   "batch": "dt-2026-12-31-fill-007"
+   "area": "ut_american_fork_canyon",
+   "batch": "dt-2026-12-31-fill-011"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
@@ -39,7 +39,7 @@
    "ak_valdez_2": 2,
    "az_waterfall_the_2": 1,
    "ny_d_keene_valley_and_chapel_pond": 2,
-   "mt_hyalite_canyon": 1,
+   "mt_hyalite_canyon": 2,
    "wy_rock_springs_buttress": 1,
    "co_uncompahgre_gorge_aka_ouray_ice_park": 1,
    "ca_14_whitney_surrounding_peaks": 1,
@@ -63,7 +63,8 @@
    "ak_valdez_area_rock": 1,
    "nm_southern_box_areas": 1,
    "tx_north_mountain": 1,
-   "ar_east_side": 1
+   "ar_east_side": 1,
+   "ut_american_fork_canyon": 1
   }
  },
  "verify": {
