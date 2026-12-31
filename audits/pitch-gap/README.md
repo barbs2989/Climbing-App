@@ -387,3 +387,9 @@ written against their texts; 13 were suspect, two of those right. `fix-feet-as-m
 Each was re-read against the whole text. 23 more were the placeholder "Plan a route-specific multi-pitch descent...", replaced
 by the route's own reviewed walk-off. The saved copies show that placeholder on 392 routes in all; the
 rest had no reviewed walk-off to put there and still carry it.
+
+**51 more stored lines corrected on 49 routes (`fix-descent-conflicts.mjs`, two lists, undo in `records/undo/`).** The first list is the
+leftovers above whose stored way down disagreed with the route's own text. It showed that the stock line "A single rope does not reach
+the stations..." is often wrong, so the 224 saved copies holding it were scanned for a one-rope rappel or a walk-off: 33 to read, 12
+corrected, the rest right, unsettled or already fixed. The scan is by wording, on saved copies only.
+The placeholder "Plan a route-specific multi-pitch descent..." needs no clean-up: `lib/fillerText.js` reads it as blank, so the page asks for the fact.
