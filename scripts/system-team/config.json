@@ -1,5 +1,5 @@
 {
-  "maxFixesPerDay": 12,
+  "maxFixesPerDay": 30,
   "pairAreas": ["screens"],
   "reviewer": true,
   "autoApprove": true,
@@ -89,7 +89,7 @@
     "readsPerDay": 20,
     "walksPerDay": 20,
     "backlog": 24,
-    "why": "The owner, 2026-12-30: when the team is calm, call more agents to read the code and test in the browser; there are always more bugs to find. It stops while a problem is being worked on, and while `backlog` accepted ones already wait for a day's fixes (two days of them), so nothing is found faster than it can be put right. The two numbers a day are what bounds the usage."
+    "why": "The owner, 2026-12-30: when the team is calm, call more agents to read the code and test in the browser; there are always more bugs to find. It stops while a problem is being worked on, and while `backlog` accepted ones already wait for a day's fixes, so nothing is found faster than it can be put right. The two numbers a day are what bounds the usage."
   },
   "dataTeam": {
     "enabled": true,
