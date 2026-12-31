@@ -33,8 +33,9 @@ Changing account:
 
 1. Signing in, signing out or switching account empties everything `App` holds about a climber: profile, photos, availability, résumé, objectives and lists, groups, crews, logs, friends and messages.
 2. On the way out it also closes screens left open on something of that account, such as a chat, a group page or the profile editor.
-3. Signed out, My Objectives shows the lists a guest kept on this device, if there are any.
-4. Signed in, the new account's own rows are then read.
+3. It also forgets a switch just tapped (*List me in partner browse*, *Show my photos on my profile*, a group's notification level), so the next account's Settings show its own stored answer.
+4. Signed out, My Objectives shows the lists a guest kept on this device, if there are any.
+5. Signed in, the new account's own rows are then read.
 
 Saving:
 
