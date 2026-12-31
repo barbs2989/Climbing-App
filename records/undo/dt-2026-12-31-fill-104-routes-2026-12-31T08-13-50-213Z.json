@@ -1,0 +1,333 @@
+{
+ "job": "dt-2026-12-31-fill-104-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:13:50.213Z",
+ "rows": [
+  {
+   "id": "ct_archangel",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "Inside the cave. The big flake in the middle separates this line from Black Dahlia.",
+    "rock": "Gneiss",
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ct_vibeboniks",
+   "before": {
+    "rock": null
+   },
+   "wrote": {
+    "rock": "Gneiss"
+   }
+  },
+  {
+   "id": "ct_black_dahlia",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "In the cave, across the big mid-cave flake from Archangel.",
+    "rock": "Gneiss"
+   }
+  },
+  {
+   "id": "ct_dark_hollow_anomaly",
+   "before": {
+    "location": null,
+    "rock": null,
+    "pads": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "Right next to the trail, before it heads uphill toward Archangel.",
+    "rock": "Gneiss",
+    "pads": 3,
+    "start_type": "Stand"
+   }
+  },
+  {
+   "id": "ct_raining_red_clocks",
+   "before": {
+    "rock": null
+   },
+   "wrote": {
+    "rock": "Gneiss"
+   }
+  },
+  {
+   "id": "ct_black_mamba",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "Starts on the same holds as Black Dahlia.",
+    "rock": "Gneiss"
+   }
+  },
+  {
+   "id": "ct_bleeding_red_clock",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "Shares its start with Raining Red Clocks.",
+    "rock": "Gneiss"
+   }
+  },
+  {
+   "id": "ct_dark_hollow_a_talk_with_god",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "Find the big wall on the left in the valley; there is only one. The problem is toward its right side.",
+    "crux": "The last move, a committing one to the lip.",
+    "rock": "Gneiss",
+    "start_type": "Stand"
+   }
+  },
+  {
+   "id": "ct_dark_hollow_aquemini",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "The mini roof on the talus hill, just below Anomaly.",
+    "rock": "Gneiss",
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ct_dark_hollow_arivle",
+   "before": {
+    "location": null,
+    "rock": null,
+    "landing": null
+   },
+   "wrote": {
+    "location": "South along the trail from Black Dahlia, just before you reach A Talk With God.",
+    "rock": "Gneiss",
+    "landing": "Great landing."
+   }
+  },
+  {
+   "id": "ct_full_circle",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 5,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_hirame",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 4,
+    "location": "Right side of the hill, starting low in a large horizontal break.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_boomerang",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 5,
+    "location": "On the protruding arete below Hamachi. Boomerang is the lowest problem on the hill.",
+    "rock": "Gneiss",
+    "start_type": "Sit",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_hamachi",
+   "before": {
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_awabi",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Look for the obvious crystals: they are the starting holds.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_black_cloud",
+   "before": {
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_poisoned_dragon",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Shares its starting crystals with Awabi.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_power_circle_stand",
+   "before": {
+    "rock": null,
+    "start_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "start_type": "Stand",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_stoddard_hill_state_park_hibachi",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Sit start on the block that sticks out just left of Full Circle.",
+    "rock": "Gneiss",
+    "start_type": "Sit",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  },
+  {
+   "id": "ct_stoddard_hill_state_park_hibachi_direct",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Begins sitting at the protruding block immediately left of Full Circle.",
+    "rock": "Gneiss",
+    "start_type": "Sit",
+    "access": {
+     "land_manager": "Connecticut DEEP, State Parks",
+     "closures": "closed after sunset"
+    },
+    "emergency": {
+     "rangerStation": "DEEP Law Enforcement dispatch, 24 hours: 860-424-3333"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "job": "dt-2026-12-31-fill-120-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:57:19.478Z",
+ "rows": [
+  {
+   "id": "ca_grandma_peabody_boulder",
+   "before": {
+    "season_months": null
+   },
+   "wrote": {
+    "season_months": [
+     11,
+     12,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "ca_stained_glass_flyboy_area",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     11,
+     12,
+     1,
+     2
+    ],
+    "elevation_ft": 6500,
+    "parking_note": "Use the Birthday Boulder lot, which has a pit toilet; camping and fires are not allowed there. Parking is prohibited on the south side of Buttermilk Road. In winter, snow can make the road impassable.",
+    "approach": "The walk is short and climbs the whole way. Leave the Birthday Boulder lot heading north, keeping left of the Birthday Boulders as you go around behind them. The Loaf comes next, and the Stained Glass and Flyboy boulders are uphill beyond it."
+   }
+  }
+ ]
+}

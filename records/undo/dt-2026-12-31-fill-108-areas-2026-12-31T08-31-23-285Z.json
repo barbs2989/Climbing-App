@@ -1,0 +1,41 @@
+{
+ "job": "dt-2026-12-31-fill-108-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:31:23.285Z",
+ "rows": [
+  {
+   "id": "ca_sorcerer_the",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "parking_name": "Needles trailhead, end of Needles Spring Road (FS 21S05)",
+    "parking_note": "Expect dirt for the last 3 miles of FS 21S05, which snow closes early in the season; there is an outhouse at the trailhead.",
+    "approach": "Leave the Needles trailhead at the end of Needles Spring Road and follow the ridge trail for about 3 miles to reach the formations.\n\nYour way down to the wall starts at the notch between the Sorcerer and the Witch. The passage below it is narrow; keep nearer to the Witch side as you descend. A long system of ramps then runs along the foot of the wall."
+   }
+  },
+  {
+   "id": "ca_witch_the",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Needles Lookout trailhead",
+    "parking_note": "Early-season snow closes FS-21S05, the unpaved road you drive for about 3 miles to the trailhead, where you'll find a pit toilet."
+   }
+  }
+ ]
+}

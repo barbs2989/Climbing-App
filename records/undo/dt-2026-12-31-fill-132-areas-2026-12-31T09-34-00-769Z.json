@@ -1,0 +1,29 @@
+{
+ "job": "dt-2026-12-31-fill-132-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:34:00.769Z",
+ "rows": [
+  {
+   "id": "co_trojan_bunny_buttress",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "Roadside pullout with the stream between you and the crag above; as of May 2023 it was still there but much smaller than it used to be."
+   }
+  },
+  {
+   "id": "co_december_wall",
+   "before": {
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_note": "Big lot on CO 7, 4.3 miles up from Lyons; leave the car at its far east end.",
+    "approach": "Allow 15 minutes from the car. Head downstream from the lot for about 100 feet and cross the road. Look for a boulder with a cairn on it about 50 feet up. From there, more cairns mark the trail to the wall, and parts of it are steep with loose footing.",
+    "approach_min": 15
+   }
+  }
+ ]
+}

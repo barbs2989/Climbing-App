@@ -1,0 +1,285 @@
+{
+ "job": "dt-2026-12-31-fill-096-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:02:55.421Z",
+ "rows": [
+  {
+   "id": "az_paradise_lost",
+   "before": {
+    "prot_rating": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "rock": "basalt",
+    "anchor": "tree at the top, long slings",
+    "sun": "In summer, shaded early in the morning and sunny after that."
+   }
+  },
+  {
+   "id": "az_the_equalizer_2",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "rock": null,
+    "sun": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "prot_rating": "R",
+    "crux": "Near the top, where the line goes straight up.",
+    "rock": "basalt",
+    "sun": "Summer shade lasts through the early morning; the sun is on it afterwards."
+   }
+  },
+  {
+   "id": "az_the_flake_3",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "prot_rating": "R",
+    "crux": "The powerful balance moves above the twin aretes.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_torpedo",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "location": "On the left side of the wall, 20 ft left of Loose Lips.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_three_turkeys",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "crux": "Flared hand jams just after the upper flake, with holds out right.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_bladerunner_2",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "location": "Just left of Kingfolia, sharing its start.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_watusi",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "prot_rating": "PG13",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_jane_fonda_workout",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "prot_rating": "PG13",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_bach_s_celebration",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "prot_rating": "PG13",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_australians_at_the_forks",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "Same start as Loose Lips.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_the_prow_3",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "At the foot of the off-width.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_mayflower",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "fixed_gear": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "Right side of the Prow, at the second-to-last of the big right-facing corners.",
+    "rock": "basalt",
+    "fixed_gear": "stuck cam at the step across, wires broken (seen 28 Oct 2026)"
+   }
+  },
+  {
+   "id": "az_jolly_roger",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "prot_rating": "PG-13",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_mutiny_on_the_bounty",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "location": "Thin crack in broken rock, immediately right of the Prow off-width.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_mayflower_direct",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "prot_rating": "PG-13",
+    "location": "Directly below Mayflower's hand crack, just left of the Mayflower start.",
+    "crux": "The lower section: slick stemming and smearing where gear is hard to get.",
+    "rock": "basalt",
+    "detailed_rack": "Bring tiny cams and a few small nuts for the lower section. Ball nuts may also be worth carrying."
+   }
+  },
+  {
+   "id": "az_shotgun_2",
+   "before": {
+    "length_m": null,
+    "ffa": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "ffa": "Darren Singer",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_americans_at_arapiles",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "bolts": 5,
+    "location": "On top of a 30-ft pillar, left of the prow.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_fool_s_game",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "Right side of the Prow, at the last big right-facing corner. The finger-crack pillar at the base is shared with Mayflower.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_lacuna",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 17,
+    "prot_rating": "PG-13",
+    "location": "Small broken ledge beside a big boulder, 20 ft right of Rumbleseat.",
+    "crux": "Bouldery sections in the headwall, on small cams.",
+    "rock": "basalt"
+   }
+  },
+  {
+   "id": "az_rumbleseat",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "prot_rating": "PG-13",
+    "crux": "A single very hard move on thin crimps, out on the face.",
+    "rock": "basalt"
+   }
+  }
+ ]
+}

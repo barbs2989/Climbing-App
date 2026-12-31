@@ -1,0 +1,41 @@
+{
+ "job": "dt-2026-12-31-fill-102-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:15:30.738Z",
+ "rows": [
+  {
+   "id": "ut_ed_and_terry_wall",
+   "before": {
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_note": "On a nice Saturday morning the lot fills, and the fallback is street parking below it."
+   }
+  },
+  {
+   "id": "ut_tatooine",
+   "before": {
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_note": "Free lot with 137 regular stalls, 4 accessible stalls and space for 2 buses. It can be full on nice Saturday mornings; if so, park on the street below."
+   }
+  }
+ ]
+}

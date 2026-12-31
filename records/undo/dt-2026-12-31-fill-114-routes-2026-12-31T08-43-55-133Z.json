@@ -1,0 +1,475 @@
+{
+ "job": "dt-2026-12-31-fill-114-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:43:55.133Z",
+ "rows": [
+  {
+   "id": "qc_d_atlas_montagne_russe_binaire",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "crux": "The moves that take you out of the overhang.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_promenade_dans_l_espace",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Begin on the same ground as Apesanteur, then branch right; the first bolt sits above the small roof.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_apesanteur",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "The first bolt is tucked under the small roof, to the left once you are up the start used by Promenade dans l'espace.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_gravit_lunaire",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Pointed rock marks the start. Of the routes left of the small cave, this is the first.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_safety_dance",
+   "before": {
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_le_poids_du_monde",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_reine_des_ph_aciens",
+   "before": {
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "anchor": "2 lowering rings",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_the_business",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 15,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_croc_challenge",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Go to the left side of the wall and find the crack that cuts across it on a diagonal. It is easy to spot.",
+    "crux": "A short section just past the traverse left, below the good rests.",
+    "rock": "Gneiss",
+    "anchor": "bolted anchor",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_d_atlas_l_ind_cision",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The face to the left of the chimney. Leave the ground a step to the right of the crack of Reine des Phéaciens.",
+    "crux": "The delicate traverse to the right, soon after you leave the ground.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members climb and park for free.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_wallbreaker",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_doux_novembre",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "crux": "High on the route, after a short hard section near the bottom.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_page_blanche",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_tomber_sur_d_dale",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 16,
+    "rock": "Gneiss",
+    "rope_length_m": 70,
+    "rope_note": "Bring a 70 m rope; the route requires it.",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_la_marge",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "crux": "By the 5th bolt, where the line keeps left.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_far_side",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Find the chimney in the dihedral. Brightside and Darkside are to its right, and Oscar is on its left.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_brightside",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "crux": "At the bulge, on a run of powerful moves.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_darkside",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_e_mc2",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "crux": "The hardest moves are above the ledge.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e_flyer",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "Count lines from the left end of the right-wing sector: this is number three.",
+    "crux": "The moves where the route meets the ridge.",
+    "rock": "Gneiss",
+    "access": {
+     "land_manager": "Municipalité de Saint-Alphonse-Rodriguez, with FQME and Club d'Escalade de Lanaudière"
+    },
+    "permit": "FQME members pay nothing to climb or park here.",
+    "emergency": {
+     "county": "Matawinie",
+     "sheriffDispatch": "911"
+    }
+   }
+  }
+ ]
+}

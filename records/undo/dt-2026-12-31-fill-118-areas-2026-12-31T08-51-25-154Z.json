@@ -1,0 +1,31 @@
+{
+ "job": "dt-2026-12-31-fill-118-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:51:25.154Z",
+ "rows": [
+  {
+   "id": "or_main_wall_the",
+   "before": {
+    "parking_name": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_name": "Trout Creek Campground day-use area",
+    "approach_min": 45
+   }
+  },
+  {
+   "id": "or_northern_end_the",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_name": "Trout Creek Campground day-use area",
+    "parking_note": "Day-use parking is available inside the recreation site.",
+    "approach_min": 45
+   }
+  }
+ ]
+}

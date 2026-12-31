@@ -1,0 +1,27 @@
+{
+ "job": "dt-2026-12-31-fill-130-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:29:14.305Z",
+ "rows": [
+  {
+   "id": "az_south_wall_3",
+   "before": {
+    "approach_min": null
+   },
+   "wrote": {
+    "approach_min": 20
+   }
+  },
+  {
+   "id": "az_blue_goodness_sector",
+   "before": {
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_note": "Look for the pull-off on the left where the approach begins. Without a high-clearance vehicle, leave the car about 1 mile short and walk in, as the last mile of dirt road needs the clearance.",
+    "approach_min": 20
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "job": "dt-2026-12-31-fill-116-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:40:44.130Z",
+ "rows": [
+  {
+   "id": "ny_chapel_pond_alpine_dreams_amphitheater_gully_climb",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Mid-December to mid-March regionally; this climb very conditions dependent"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_artificial_gravity",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Mid-December to mid-March regionally; this line rarely forms"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_cold_warrior",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Mid-December to mid-March regionally; does not form every winter"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_jaws",
+   "before": {
+    "rope_type": null
+   },
+   "wrote": {
+    "rope_type": "2 ropes for the rappel"
+   }
+  },
+  {
+   "id": "ny_cascade_pass_killer_whale",
+   "before": {
+    "rope_type": null
+   },
+   "wrote": {
+    "rope_type": "2 ropes for the rappel"
+   }
+  }
+ ]
+}

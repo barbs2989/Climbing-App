@@ -1,0 +1,46 @@
+{
+ "job": "dt-2026-12-31-proofread-106-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:10:04.311Z",
+ "rows": [
+  {
+   "id": "on_5_cascade_falls_obsession_area_tempest",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Highway 11 roadside",
+      "notes": "Parking is beyond the climb. The guard rail across the road is your line to the ice.",
+      "primary": true
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Highway 11 roadside",
+      "notes": "Parking is beyond the climb. Use the guard rail across the road as your guide to the ice.",
+      "primary": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "on_3_ice_palace_funemployed",
+   "before": {
+    "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   "wrote": {
+    "rappels": "A single rope does not reach the stations on this descent."
+   }
+  },
+  {
+   "id": "on_3_ice_palace_professional_business_men",
+   "before": {
+    "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+   },
+   "wrote": {
+    "rappels": "The stations on this descent are out of reach with a single rope."
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "job": "dt-2026-12-31-fill-128-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:20:09.375Z",
+ "rows": [
+  {
+   "id": "nc_screamweaver_area",
+   "before": {
+    "blurb": null,
+    "season_months": null,
+    "approach": null
+   },
+   "wrote": {
+    "blurb": "Screamweaver sits among the lower cliffs at Rumbling Bald. The wall faces south at low elevation, and winter draws plenty of climbers. The season runs from October through April.",
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "approach": "Leaving the lot, go left at the fork and climb a fairly steep trail. Watch for the Trailside Boulder, a large block on your left. The Screamweaver cliffline is about a quarter mile farther on."
+   }
+  },
+  {
+   "id": "nc_cave_boulder",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Boys Camp Road parking lot",
+    "parking_note": "Boys Camp Road lot, with over 100 spaces. Climbing permits are free; fill yours out at the kiosk before you head up. The gate is locked at dusk. If there is no space left, the alternatives are Chimney Rock Village or the Buffalo Creek boulders."
+   }
+  }
+ ]
+}

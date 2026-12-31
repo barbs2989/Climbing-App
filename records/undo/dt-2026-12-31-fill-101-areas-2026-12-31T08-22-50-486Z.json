@@ -1,0 +1,40 @@
+{
+ "job": "dt-2026-12-31-fill-101-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:22:50.486Z",
+ "rows": [
+  {
+   "id": "mt_summer_triangle_aka_upper_replica",
+   "before": {
+    "parking_note": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "parking_note": "Drive 1.7 mi up the dirt road at Bracket Creek and use the first lot on the left. The road beyond the lot's gate goes to Ross Pass, not Wolverine.",
+    "avy_zone": "Bridger Range"
+   }
+  },
+  {
+   "id": "mt_lower_replica",
+   "before": {
+    "avy_zone": null
+   },
+   "wrote": {
+    "avy_zone": "Bridger Range"
+   }
+  },
+  {
+   "id": "mt_tree_house_the",
+   "before": {
+    "blurb": null,
+    "parking_note": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "blurb": "The Tree House is a limestone wall in Wolverine Bowl, in the Bridger Range. As of summer 2020 it was the northernmost climbing in the bowl. Trees stand at the wall, and shade gets here earlier than it does elsewhere in the bowl. The rock is very good, among the best near Bozeman.",
+    "parking_note": "Park 1.7 miles up the dirt road at Bracket Creek, in the first lot on the left.",
+    "avy_zone": "Bridger Range"
+   }
+  }
+ ]
+}

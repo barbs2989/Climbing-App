@@ -1,0 +1,439 @@
+{
+ "job": "dt-2026-12-31-fill-108-routes",
+ "table": "routes",
+ "at": "2026-12-31T08:31:03.885Z",
+ "rows": [
+  {
+   "id": "ca_thin_ice_2",
+   "before": {
+    "length_m": null,
+    "ffa": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 137,
+    "ffa": "Steres, Clark",
+    "location": "Left of two big right-facing flake-corners. The right one of the pair is Atlantis.",
+    "crux": "In the crack on the first pitch, just below the anchor.",
+    "rock": "Granite",
+    "anchor": "summit: chain anchor",
+    "detailed_rack": "Carry two of each cam from 0.1 to #2 Camalot and a single #3. Add offset cams and stoppers.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_atlantis",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "ffa": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 152,
+    "prot_rating": "PG-13",
+    "ffa": "Tony Yaniro, Randy Leavitt",
+    "location": "At the overhanging, right-facing flake immediately right of Thin Ice.",
+    "crux": "Tips laybacks on the third pitch, up to a deep slot.",
+    "rock": "Granite",
+    "anchor": "summit: chain anchor",
+    "detailed_rack": "A single set of cams covers it, from tiny sizes up to a #2 Camalot. Bring wires as well.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_the_don_juan_wall",
+   "before": {
+    "length_m": null,
+    "ffa": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 152,
+    "ffa": "Mike Waugh, Tony Yaniro, Randy Leavitt",
+    "location": "In the right-facing corner where Thin Ice and Ice Pirates also begin.",
+    "rock": "Granite",
+    "anchor": "summit: chain anchor",
+    "detailed_rack": "Double up on cams from micro sizes to 0.5, and have at least one 0.75 and one #1. For a fuller rack, take doubles all the way to #1. Stoppers in small and medium sizes round it out.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_scirocco",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "rope_note": null,
+    "access": null
+   },
+   "wrote": {
+    "crux": "Thin crimps on the slightly overhanging first pitch.",
+    "rock": "Granite",
+    "rope_note": "A single 60 m rope reaches the ground in two rappels.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_davy_jones_locker",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "rock": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "prot_rating": "PG-13",
+    "rock": "Granite",
+    "detailed_rack": "Hand sizes in quantity: four or five #2 Camalots and three or four #1s. One #3, TCUs and stoppers complete the rack.",
+    "rope_length_m": 70,
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_duty_now_for_the_future",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 55,
+    "prot_rating": "PG-13",
+    "location": "Low on the east face, around the corner from the Fire Wall and right of Davy Jones' Locker.",
+    "crux": "Three distinct cruxes, with only poor rests separating them.",
+    "rock": "Granite",
+    "detailed_rack": "Bring wires, one #1 cam, and pairs of everything from the tiny sizes to #0.75.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_tradewinds",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "crux": "At a bulge about halfway up, with a second crux above it.",
+    "rock": "Granite",
+    "anchor": "2 bolts",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_ice_pirates",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "location": "Same start as Thin Ice, in the right-facing corner.",
+    "crux": "Possibly the very last move, right at the anchor.",
+    "rock": "Granite",
+    "detailed_rack": "Two sets of cams and some wires, with small gear included.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_lost_at_sea",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "location": "Left-facing flake off the right end of the ledge on top of Atlantis pitch 3.",
+    "rock": "Granite",
+    "anchor": "2 bolts",
+    "detailed_rack": "One set of cams is enough for this pitch.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_wailing_banshees",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 152,
+    "prot_rating": "R",
+    "location": "Below Scirocco, at the corner just to its left.",
+    "crux": "Possibly on the short first pitch.",
+    "rock": "Granite",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_airy_interlude",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 122,
+    "location": "The first major crack system to the left of where Igor Unchained starts.",
+    "rock": "Granite",
+    "anchor": "Bolted anchor at top of pitch 3",
+    "rope_length_m": 60,
+    "rope_note": "One 60 m rope. Belay between pitches 2 and 3: linking them brings rope drag and leaves you short of gear.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_igor_unchained",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "location": "The first obvious crack that splits the Witch, below and to the right of Airy Interlude's traverse.",
+    "rock": "Granite",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_spook_book",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "fixed_gear": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "location": "Look for a small flake system that faces and leans left. Some of it is loose.",
+    "crux": "The sustained corner on the top pitch. Pitch 1 has its own crux at the second bolt.",
+    "rock": "Granite",
+    "fixed_gear": "piton before pitch 1 runout was missing as of June 2026",
+    "detailed_rack": "The crux corner takes a lot of RPs and TCUs. Carry two of each cam from TCU sizes through #1, plus one #2.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_ankles_away_2",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 70,
+    "prot_rating": "PG-13",
+    "location": "At the left end of the Witch. It shares its start with Pegleg.",
+    "rock": "Granite",
+    "anchor": "chain anchor, shared rappel anchor",
+    "detailed_rack": "Small gear, and plenty of it: two or three sets of BD stoppers in #4-7, offset brass nuts, and TCUs from #00 to 2.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_the_nautilus",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 121,
+    "prot_rating": "PG-13",
+    "location": "High on the east face, roughly across from the Spell and Romantic Warrior.",
+    "crux": "The boulder problem that pulls over a bulge on pitch 3.",
+    "rock": "Granite",
+    "anchor": "bolted anchor on a boulder at the top",
+    "detailed_rack": "Bring three each of the 0.3 and 0.4 Camalots, with doubles in the other sizes from tiny up to 0.75. Pack plenty of slings and draws.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_gorilla_warfare_2",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "crux": "The flaring offwidth section of the left-facing corner.",
+    "rock": "Granite",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_pegleg",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "ffa": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 61,
+    "prot_rating": "PG-13",
+    "ffa": "Yaniro",
+    "crux": "Starts just above the bolted ledge and stays sustained.",
+    "rock": "Granite",
+    "detailed_rack": "Take about two sets of brass nuts in medium and large, a pair of 00 cams, and medium stoppers.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_the_entity",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 136,
+    "prot_rating": "R",
+    "location": "Downhill of the dihedral right of Shazam. Look for a thin seam that begins 40 feet up.",
+    "crux": "Two separate hard sections on pitch 2, both in the thin corner and seam.",
+    "rock": "Granite",
+    "detailed_rack": "Think small: TCUs and small stoppers, and perhaps some tiny brass. The largest piece you need is 3 inches. Add a few long slings to reduce drag at the roofs on pitch 1.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_terrorvision",
+   "before": {
+    "bolts": null,
+    "prot_rating": null,
+    "location": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "prot_rating": "PG-13",
+    "location": "Start from the top of the big pillar on the lower west face and traverse right.",
+    "rock": "Granite",
+    "detailed_rack": "Around twelve quickdraws and some slings cover the climbing. Bring two finger-size cams for the belay.",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  },
+  {
+   "id": "ca_green_tide",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "rock": null,
+    "access": null
+   },
+   "wrote": {
+    "length_m": 45,
+    "prot_rating": "R",
+    "location": "On the lower west face, immediately right of the pillar that Gorilla Warfare is on.",
+    "rock": "Granite",
+    "access": {
+     "land_manager": "US Forest Service, Sequoia National Forest (Giant Sequoia National Monument)"
+    }
+   }
+  }
+ ]
+}

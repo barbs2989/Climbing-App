@@ -1,0 +1,607 @@
+{
+ "job": "dt-2026-12-31-fill-093-routes",
+ "table": "routes",
+ "at": "2026-12-31T07:57:54.847Z",
+ "rows": [
+  {
+   "id": "ok_foolish_fists",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "landing": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 2,
+    "location": "Perched boulder with a short roof, set away from the main cliff on the right as you come from Foolish and Arm Bar.",
+    "crux": "The lip of the roof, where the crack is offwidth.",
+    "rock": "granite",
+    "landing": "Can be poor at the point where you come out from under the roof.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_foolish_behavior",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "bolts": 2,
+    "location": "Look for a short crack 10 feet right of Foolish.",
+    "rock": "granite",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_arc",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The offwidth in a corner immediately left of Frankly Scarlet.",
+    "rock": "granite",
+    "anchor": "tree at the top; slung boulder and two trees",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_foolish",
+   "before": {
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "R",
+    "location": "Hand crack in a corner under a dark water streak. Start on the blocks below The Sleeper's start ledge.",
+    "crux": "The face between the lower hand crack and the thin crack above.",
+    "rock": "granite",
+    "anchor": "trees",
+    "detailed_rack": "Carry small pieces for the crux between the two cracks.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_locomotive_breath",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 12,
+    "bolts": 1,
+    "location": "On the face immediately right of Roof Corner.",
+    "rock": "granite",
+    "anchor": "2 bolts with a rap ring",
+    "detailed_rack": "A single quickdraw covers the one bolt on the route.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_yee_haw",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "A steep section of thin crack, about 10 feet short of the top.",
+    "rock": "granite",
+    "anchor": "trees",
+    "detailed_rack": "Bring a big cam for the wide part of the crack: a #3 Camalot at minimum.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_atomic_knee_drop",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "High in the dihedral, at the move into the crack above it.",
+    "rock": "granite",
+    "detailed_rack": "The lower dihedral takes two large cams. Save hand-sized gear for the crack above.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_down_for_the_count",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "crux": "Right off the ground, on the opening moves.",
+    "rock": "granite",
+    "anchor": "gear anchor, BD 0.5-2; no fixed anchor",
+    "detailed_rack": "Small offset nuts protect the runout, and cams are useful up to #3. There is no fixed anchor, so keep BD 0.5-2 cams for building one at the top.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_arm_bar",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "location": "The crack and corner to the left of Foolish.",
+    "rock": "granite",
+    "detailed_rack": "Your largest cam should be a #3.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_atomic_elbow_drop",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 12,
+    "location": "Same start as Atomic Knee Drop, which you follow as far as the small roof.",
+    "rock": "granite",
+    "anchor": "gear anchor",
+    "detailed_rack": "Take small gear, and hold back a 0.75 cam for the last move. The anchor is on gear too.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee to visit the refuge. Camping is in designated areas only and needs a reservation through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_high_anxiety",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 23,
+    "location": "At the arete below the crack; you can start on either side of it.",
+    "crux": "High in the crack, where you pull around a slight bulge.",
+    "rock": "granite",
+    "anchor": "2 bolts",
+    "detailed_rack": "Carry nuts, plus cams up to a #2 Camalot. The route takes a lot of gear.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Expect a patchy phone signal throughout the refuge."
+   }
+  },
+  {
+   "id": "ok_mr_clean",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "sun": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 20,
+    "location": "On the left side of Lower Scott, with Teacup Arete on one side and Layaway Plan on the other.",
+    "rock": "granite",
+    "sun": "In summer the shade arrives at about 11:30 am.",
+    "detailed_rack": "A wide mix of gear fits here, up to a #2 Camalot.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    }
+   }
+  },
+  {
+   "id": "ok_repeat_after_me",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "bolts": 5,
+    "prot_rating": "PG-13",
+    "location": "Far right end of the crag, on a sloping slab with three roofs above it.",
+    "crux": "The third and last roof.",
+    "rock": "granite",
+    "anchor": "no bolts; natural anchor, sling the big boulder on top",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Do not count on a signal here. Service is spotty all over the refuge."
+   }
+  },
+  {
+   "id": "ok_layaway_plan",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "bolts": 5,
+    "location": "Below the bolted face that climbs toward an arete on its left.",
+    "crux": "Past the last bolt, near the end of the route.",
+    "rock": "granite",
+    "anchor": "2 bolts",
+    "sun": "Shaded from about 11:30 am in summer.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Cell service is uneven across the refuge, so a call may not go through from the crag."
+   }
+  },
+  {
+   "id": "ok_blank_check",
+   "before": {
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "granite",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Phone reception has gaps across the whole refuge."
+   }
+  },
+  {
+   "id": "ok_final_exit",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 5,
+    "location": "On the face with High Anxiety to one side and Repeat After Me to the other.",
+    "rock": "granite",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "You may find a signal in one part of the refuge and lose it in another."
+   }
+  },
+  {
+   "id": "ok_brush_hog",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 21,
+    "location": "At the base of a thin right-facing corner, just left of Mr. Clean.",
+    "crux": "The stemming and liebacking that leads up to the roof at mid-height.",
+    "rock": "granite",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Mobile coverage is hit and miss throughout the refuge."
+   }
+  },
+  {
+   "id": "ok_crack_pot",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "location": "In the dihedral that separates Repeat After Me from High Anxiety.",
+    "rock": "granite",
+    "detailed_rack": "Large cams are the pieces to bring for this crack.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Expect spotty cell service here, as in the rest of the refuge."
+   }
+  },
+  {
+   "id": "ok_full_cavity_search",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "location": "The next dihedral to the right of Repeat After Me.",
+    "rock": "granite",
+    "anchor": "no bolts; sling the large boulder at the top",
+    "detailed_rack": "Small to medium cams and one or two nuts cover the climbing. Add a long cordelette for the boulder you sling at the top.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "Phone signal is spotty throughout the refuge."
+   }
+  },
+  {
+   "id": "ok_homie_climber",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "location": "On the face with Starter Marriage and Homie Don't Play That on either side.",
+    "rock": "granite",
+    "detailed_rack": "To lead it, take wires and small cams.",
+    "access": {
+     "land_manager": "U.S. Fish and Wildlife Service, Wichita Mountains Wildlife Refuge",
+     "closures": "climbing: daylight hours only; parking, pullouts, side roads, trailheads: closed sunset to sunrise"
+    },
+    "permit": "No entry fee for the refuge. Camping is in designated areas only and is reserved through Recreation.gov.",
+    "emergency": {
+     "rangerStation": "Refuge Visitor Center, 580-429-3222",
+     "county": "Comanche",
+     "notes": "emergencies: call 911; cell service: patchy across the refuge; serious injury accidents: also report to refuge staff"
+    },
+    "comms": "The whole refuge has spotty cell coverage, so do not count on a signal."
+   }
+  }
+ ]
+}
