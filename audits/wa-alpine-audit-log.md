@@ -45456,3 +45456,45 @@ Checked `wa_mount_baker_boulder_park_cleaver`, `wa_mount_baker_cockscomb_ridge`,
 0 confirmed errors fixed, 2 flagged for human review, 8 clean.
 
 Next batch continues id-ascending from `wa_mount_barnes_scramble`.
+
+## 2026-12-31 — Pass 10, Batch 692
+
+Checked `wa_mount_berge_east_ridge`, `wa_mount_bigelow_tribute_to_richard`,
+`wa_mount_blum_north_ridge`, `wa_mount_bonaparte_lookout_trail`,
+`wa_mount_buckindy_scramble`, `wa_mount_cameron_standard`,
+`wa_mount_challenger_challenger_glacier`, `wa_mount_chaval_north_ridge`,
+`wa_mount_christie_west`, `wa_mount_claywood_standard`.
+
+- **wa_mount_blum_north_ridge** — `fa` (Dave Hutchinson, Phil Leatherman, Mark Weigelt,
+  September 16, 1972) matches the AAC/American Alpine Journal's 1972 climbing-notes report
+  exactly, including the detail that the party bypassed a moat via a chockstone-filled gully
+  before the ridge's hard pitches — the same detail already on file in this route's approach text.
+- **wa_mount_buckindy_scramble** — `fa` (Don Grimlund, Dave Nicholson, Win Trueblood, August 28,
+  1955) matches Wikipedia's citation of *The Mountaineer* (1955) exactly. The already-logged
+  elevation spread (7,279–7,352 ft across sources) was not narrowed further.
+- **wa_mount_challenger_challenger_glacier** — `fa` (Philip Dickert, Jack Hossack, George
+  MacGowan, September 7, 1936) matches Mountain Project, OpenBeta and SummitPost identically.
+- **wa_mount_bonaparte_lookout_trail** — `high_point_ft` (7257) matches the USFS/map-based
+  figure cited by listsofjohn.com and the Forest Service's own lookout listing (summit elevation
+  varies 7257–7262 ft by survey; 7257 is the most-cited map figure).
+- **wa_mount_bigelow_tribute_to_richard** — `high_point_ft` (8449) is the most commonly cited
+  figure (PeakVisor, a Wikipedia mirror); SummitPost gives 8440 and listsofjohn.com 8460, within
+  the kind of survey spread already tolerated elsewhere on this peak's neighbors — not changed.
+- **wa_mount_berge_east_ridge**, **wa_mount_cameron_standard**, **wa_mount_chaval_north_ridge**
+  — no `fa` on file, and no source found named one; blank reads as correct, not missing.
+- **wa_mount_christie_west** — `high_point_ft` (6181) is 1 ft off its parent area row's
+  `elevation_ft` (6182) — ordinary survey/rounding noise, not a fix.
+- Flagged for human review, not fixed: **wa_mount_claywood_standard** — `fa` date ("August 3,
+  1920") isn't confirmed. A University of Washington photo archive dates the 1920 Mountaineers'
+  Claywood summit photo only to "August, 1920" with no day, and two snippets of the club's own
+  1920 annual give conflicting days for what may or may not be this same ascent (a party reaching
+  the summit rocks after crossing Hayden Pass, versus a separate note that "the sixth and last
+  ascent was made August 13, 1920"). The named climbers (Philip Rogers and Winona Bailey) are
+  independently plausible — the Mountaineers' own retrospective confirms Rogers logged the most
+  summits of the outing (8) and Bailey summited both Claywood and Sentinel — but no source ties
+  them to an exact August 3 date. Needs the full 1920 *Mountaineer* annual (Bailey's trip
+  account), not a guess.
+
+0 confirmed errors fixed, 1 flagged for human review, 9 clean.
+
+Next batch continues id-ascending from `wa_mount_claywood_standard`.
