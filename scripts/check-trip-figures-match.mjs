@@ -42,6 +42,7 @@ import TripProfileCard from ${j("src/components/TripProfileCard.tsx")};
 import CampingPanel from ${j("src/components/CampingPanel.tsx")};
 export { summitLegs } from ${j("src/components/SummitLegsCard.tsx")};
 export { tripProfile, upLegHrs } from ${j("lib/tripProfile.js")};
+export { approachCamp } from ${j("lib/camps.js")};
 export { planTimes } from ${j("lib/planTimes.js")};
 export { tripLegGeometry, fmtLegKm, fmtLegHrs } from ${j("lib/tripLegs.js")};
 export { uElev } from ${j("ClimbMatchCore.jsx")};
@@ -132,7 +133,20 @@ for (const [name, route] of Object.entries(ROUTES)) for (const calc of SETTINGS)
   const plan = { ...base, pitches: 6, timing: { approachTimeHrs: 3, summitTimeHrs: 9, descentTimeHrs: 5, totalHrs: 17 }, itinerary: { days: [day("Hike to High Camp", 3), day("Climb", 12), day("Hike out", 2)] }, bivy: [{ name: "High Camp", elev: 6000, role: "main", nights: [1, 2] }], waypoints: wps.map(w => w.type === "Camp" ? { ...w, type: "Campsite" } : w) };
   const nearer = { ...plan, waypoints: [wps[0], { type: "Water", name: "Creek", elev: 4200, distMi: 1.7 }, ...plan.waypoints.slice(1)] };
   const toHike = { ...plan, distKm: null, gainFt: null, gainM: null, itinerary: { days: plan.itinerary.days.map(d => ({ title: d.title, hours: d.hours })) }, waypoints: plan.waypoints.slice(0, 2) };
-  for (const [name, route, legs] of [["one leg to camp", plan, 1], ["two legs to camp", nearer, 2], ["a partial profile that stops at camp", toHike, 1], ["a loop", { ...plan, outingShape: "loop", distKm: 14 * 1.609344 }, 1]]) for (const calc of SETTINGS) {
+  // Hours that end on a half tenth, over several legs: Liberty Ridge printed 8.2 beside 8.3, Buckner 5.2 beside 5.3 at party 3.
+  // The distances are chosen: whether the old rounding slipped depended on how the shares added up, and on these it did.
+  const several = { ...plan, waypoints: [wps[0], { type: "Water", name: "Creek", elev: 3700, distMi: 0.5 }, { type: "Junction", name: "Fork", elev: 4500, distMi: 1.6 }, { type: "Pass", name: "Gap", elev: 5400, distMi: 3.2 }, ...plan.waypoints.slice(1)] };
+  const hours = h => ({ ...several, timing: { ...plan.timing, approachTimeHrs: h, totalHrs: h + 14 }, itinerary: { days: [day("Hike to High Camp", h), ...plan.itinerary.days.slice(1)] } });
+  // The day names its camp, and that beats the camp marked main (Kautz Glacier: "Paradise to Camp Hazard").
+  const two = { ...plan, bivy: [{ name: "Low Castle", elev: 5000, role: "main", nights: [1] }, { name: "High Camp", elev: 6000, role: "route", nights: [1] }], waypoints: [wps[0], { type: "Campsite", name: "Low Castle", elev: 5000, distMi: 3 }, ...plan.waypoints.slice(1)] };
+  const end = r => { const e = A.approachCamp(r, A.planTimes(r, {})); return e && e.name; };
+  const days1 = d => ({ ...two, itinerary: { days: [{ ...plan.itinerary.days[0], ...d }, ...plan.itinerary.days.slice(1)] } });
+  ok("camp: the approach ends at the camp the day's title names, not the main one", end(two) === "High Camp", end(two));
+  ok("camp: ...at the main one when the day names none", end(days1({ title: "Hike in" })) === "Low Castle", end(days1({ title: "Hike in" })));
+  const apart = { ...days1({ title: "Hike in", objective: "Reach High Camp" }), bivy: [two.bivy[0], { ...two.bivy[1], nights: [] }] };
+  ok("camp: ...and at neither when only the objective names one that the nights do not", end(apart) === null, end(apart));
+  const HALF = [...SETTINGS, ...[3, 4, 5, 6].map(party => ({ party }))];
+  for (const [name, route, legs] of [["8.25 hr over four legs", hours(8.25), 4], ["5 hr over four legs", hours(5), 4], ["two camps, the farther named", two, 2], ["one leg to camp", plan, 1], ["two legs to camp", nearer, 2], ["a partial profile that stops at camp", toHike, 1], ["a loop", { ...plan, outingShape: "loop", distKm: 14 * 1.609344 }, 1]]) for (const calc of HALF) {
     const tag = `camp, ${name} [${JSON.stringify(calc)}]`;
     const P = A.planTimes(route, calc), tp = A.tripProfile(route, P, A.tripLegGeometry(route), calc);
     if (!tp.legs) { ok(`${tag}: draws a trip profile`, false, tp.reason); continue; }
@@ -140,7 +154,7 @@ for (const [name, route] of Object.entries(ROUTES)) for (const calc of SETTINGS)
     ok(`${tag}: the legs to camp ARE the published approach`, near(to(tp.legs.up.map(l => l.timeH)), P.hikeH), `${to(tp.legs.up.map(l => l.timeH))} vs ${P.hikeH}`);
     ok(`${tag}: ...and print the Approach tile's hours`, to(hrs).toFixed(1) === P.hikeH.toFixed(1), `${hrs} vs ${P.hikeH}`);
     ok(`${tag}: the camp card prints them too`, camp.includes("\u2248" + P.hikeH.toFixed(1).replace(/\.0$/, "") + " h walk in"), camp.slice(0, 400));
-    if (!tp.partial) ok(`${tag}: the whole way up is still the time to the summit`, near(tp.legs.up.reduce((s, l) => s + l.timeH, 0), P.totalH) && Math.abs(hrs.reduce((s, h) => s + h, 0) - P.totalH) < 0.051, `${hrs} vs ${P.totalH}`);
+    if (!tp.partial) ok(`${tag}: the whole way up is still the time to the summit`, near(tp.legs.up.reduce((s, l) => s + l.timeH, 0), P.totalH) && hrs.reduce((s, h) => s + h, 0).toFixed(1) === P.totalH.toFixed(1), `${hrs} vs ${P.totalH}`);
   }
 }
 console.log(`\ncheck:trip-figures-match: ${fail ? `${fail} of ${ran} FAILED` : `ok — trip profile, the leg cards and Full trip time print the same time, distance, gain and drop on every profile kind (${ran} assertions).`}`);

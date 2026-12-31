@@ -43,7 +43,7 @@ A climb on a peak shows its sections in this order. A crag climb has a shorter l
 5. `techHrs()` works out the climbing: about 10 minutes for each pitch, plus its length at a speed that falls as the grade rises.
 6. Each person above two adds 5% to the walking and 5 minutes to each roped pitch.
 7. With no pitch count on an alpine, ice, mixed or trad climb, pitches are estimated at 35 m each. With no descent time, rappelling is taken as 70% of the climbing time.
-8. When the published approach ends at a camp (the trip plan's day hours say so), Trip profile gives the walk to that camp exactly those hours, and the camp's card prints the same time.
+8. When the published approach ends at a camp (the trip plan's day hours say so, and the day's title says which camp), Trip profile gives the walk to that camp exactly those hours, and the camp's card prints the same time.
 9. `planTimes()` puts these together and every section prints its figures. "Leave earlier" shows if you would reach the top after 1 PM, "After dark" if you would be back after 6:30 PM, and "Overnight" if it runs past midnight.
 
 **Making your own itinerary**

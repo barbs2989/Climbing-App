@@ -16,7 +16,7 @@ interface TpTotal { km: number; timeH: number | null; gainFt?: number | null; dr
 /** What tripProfile() returns: no legs (and a reason) or the legs with their totals. */
 type TripProfile =
   | { legs: null; totals: null; climbBy: null; measuredBy: null; offTrack: number; unplaced: number; wholeDayH: null; reason: string }
-  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null }; oneWay?: boolean; campLegs?: number | null };
+  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null }; oneWay?: boolean; campLegs?: number | null; campH?: number | null };
 export interface TripProfileCardProps {
   route: Parameters<typeof tripLegGeometry>[0];
   /** The Full trip time settings (pace, pack, party, departure). */
