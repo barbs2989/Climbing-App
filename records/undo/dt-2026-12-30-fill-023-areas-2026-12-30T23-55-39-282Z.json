@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-30-fill-023-areas",
+ "table": "areas",
+ "at": "2026-12-30T23:55:39.282Z",
+ "rows": [
+  {
+   "id": "id_morning_glory_spire",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_name": "Parking Lot Rock parking lot",
+    "parking_note": "Use the Parking Lot Rock lot. Keep to designated parking areas, never the roadside or vegetation; the reserve's lots can be crowded, above all in summer.",
+    "approach": "Allow 5 minutes from the Parking Lot Rock lot. Set out on the trail toward Parking Lot Rock and watch for a fork after about 50 feet. Go right there to reach the rock's south end. The path then contours around and takes you directly to the spire.",
+    "approach_min": 5
+   }
+  },
+  {
+   "id": "id_bath_rock_west",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Bath Rock parking lot",
+    "parking_note": "Bath Rock has its own large lot, next to the bathrooms. You can fill water bottles there in the summer months only."
+   }
+  }
+ ]
+}

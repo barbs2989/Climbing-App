@@ -1,0 +1,569 @@
+{
+ "job": "dt-2026-12-30-fill-023-routes",
+ "table": "routes",
+ "at": "2026-12-30T23:55:19.864Z",
+ "rows": [
+  {
+   "id": "id_crack_of_doom",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "location": "On the western prow of the spire, from the same start as Power Tools.",
+    "rock": "Granite",
+    "anchor": "2 bolt anchor",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Expect basically no cell service here or anywhere else inside City of Rocks."
+   }
+  },
+  {
+   "id": "id_strategic_defense",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 29,
+    "crux": "Two of them: a slabby one low down and a pumpy one higher up.",
+    "rock": "Granite",
+    "anchor": "chain anchors",
+    "detailed_rack": "Bolts cover most of the route. For the rest, bring a small stopper (#4 or #5) and the blue and yellow TCUs.",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Your phone is unlikely to work on this climb: City of Rocks has basically no cell service."
+   }
+  },
+  {
+   "id": "id_brown_flake",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "In the left-facing dihedral just left of Strategic Defense.",
+    "crux": "The lieback up the flake, where you also have to stop and place gear.",
+    "anchor": "shares Strategic Defense anchors",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "There is next to no reception in City of Rocks, this route included. Drive to Almo for coverage from one of the larger providers."
+   }
+  },
+  {
+   "id": "id_power_tools",
+   "before": {
+    "crux": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "crux": "Between the first and second bolts.",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Do not count on a call from the base or the anchor, since cell service in City of Rocks is basically nil. Larger networks reach Almo."
+   }
+  },
+  {
+   "id": "id_skyline",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "crux": "An awkward move onto the ledge where the first crack and flake system ends.",
+    "anchor": "bolted rap station",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Inside City of Rocks a phone gets basically nothing. Service from the larger providers starts in Almo."
+   }
+  },
+  {
+   "id": "id_fall_line_2",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 12,
+    "location": "The bolted line just right of Skyline, starting in a right-facing corner.",
+    "anchor": "stainless glue-in anchor with mussy hooks",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Do not count on a phone at this wall. Cell service inside City of Rocks is close to nonexistent."
+   }
+  },
+  {
+   "id": "id_morning_glory",
+   "before": {
+    "location": null,
+    "crux": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "On the east face, around the corner to the left from Skyline.",
+    "crux": "On the second pitch.",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "There is basically no cell signal inside City of Rocks, so plan the climb as if you will not have a phone."
+   }
+  },
+  {
+   "id": "id_siesta",
+   "before": {
+    "location": null,
+    "crux": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "From Crack of Doom, go right: this is the first sport climb you come to.",
+    "crux": "On the arete, where it is hard to stop yourself barn-dooring.",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Basically no cell signal reaches City of Rocks. If you need to phone someone, larger carriers cover Almo."
+   }
+  },
+  {
+   "id": "id_veal_cage",
+   "before": {
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "Above the Reach for the Sky anchors, between Morning Glory and Skyline.",
+    "crux": "The large roof just above the Reach for the Sky anchors.",
+    "anchor": "two-bolt chain anchor",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "City of Rocks has next to no cell coverage, and that includes this route."
+   }
+  },
+  {
+   "id": "id_book_of_dissent",
+   "before": {
+    "length_m": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "crux": "The first 20 feet of the crack.",
+    "anchor": "Crack of Doom anchors",
+    "detailed_rack": "Load up on small gear, from RPs through small cams.",
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "None needed to climb the established routes. The Reserve has no entrance pass and no entry fee.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    },
+    "comms": "Sort out any calls in Almo, where the larger providers have service. Once you are inside City of Rocks there is basically no signal."
+   }
+  },
+  {
+   "id": "id_colossus",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "location": "First line to the right of Private Idaho.",
+    "rock": "granite",
+    "anchor": "chain anchors",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_gemini",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "On the face with Donini's Crack on one side and Coffee and Cornflakes on the other.",
+    "rock": "granite",
+    "anchor": "chain anchors",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_coffee_and_cornflakes",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "location": "Back side of Bath Rock, at its far right. Take the bolts two feet right of the original 5.11X Coffee and Cornflakes.",
+    "rock": "granite",
+    "anchor": "bolted anchor with mussy hooks",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_donini_s_crack",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "location": "Look for the crack splitting a roof on Bath Rock's back side, and start underneath that roof.",
+    "crux": "At the roof, where the crack is thin hands.",
+    "rock": "granite",
+    "anchor": "bolt anchor of the sport climb to the left",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_loch_ness_monster",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The next line right of Tarantula, following a rib and a roof.",
+    "crux": "Getting over the bulge, straight after a run of hard slaps.",
+    "rock": "granite",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_private_idaho",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "The large open book on the back side of Bath Rock, one line left of Colossus.",
+    "crux": "Roughly 70 ft off the ground.",
+    "rock": "granite",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_rollercoaster",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "location": "Patina face immediately left of the Private Idaho corner.",
+    "rock": "granite",
+    "anchor": "chain anchor",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_wild_country",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "prot_rating": "R",
+    "crux": "At the roof, on a hard move from a pinch to a jug.",
+    "rock": "granite",
+    "anchor": "chain anchor shared with Tarantula",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_tarantula",
+   "before": {
+    "prot_rating": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "crux": "Where the steep scoop begins, on thin crimps in overhanging rock.",
+    "rock": "granite",
+    "anchor": "chain anchors",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  },
+  {
+   "id": "id_bath_rock_west_minimum_impact",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "rope_length_m": null,
+    "access": null,
+    "permit": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Rollercoaster Wall, far right end, from the same start as Coffee and Cornflakes.",
+    "rock": "granite",
+    "anchor": "mussy hooks",
+    "rope_length_m": 60,
+    "access": {
+     "land_manager": "National Park Service and Idaho Department of Parks and Recreation, City of Rocks National Reserve"
+    },
+    "permit": "You need no pass and pay no entry fee for the Reserve, and climbing an established route takes no permit.",
+    "emergency": {
+     "county": "Cassia",
+     "rangerStation": "208-824-5901",
+     "notes": "cell: larger providers have coverage once in Almo; responders: park rangers, Almo QRU, county sheriff"
+    }
+   }
+  }
+ ]
+}

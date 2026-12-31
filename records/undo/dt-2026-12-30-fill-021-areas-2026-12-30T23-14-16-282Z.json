@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-30-fill-021-areas",
+ "table": "areas",
+ "at": "2026-12-30T23:14:16.282Z",
+ "rows": [
+  {
+   "id": "on_3_ice_palace",
+   "before": {
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_note": "Leave the car about a mile north of the Glace Eclatante ice wall.",
+    "approach": "Start on the side of the highway opposite Scenic View Road. Allow 10 minutes on foot for climbs at the north end and 20 for those at the south end."
+   }
+  },
+  {
+   "id": "on_5_cascade_falls_obsession_area",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_name": "Turnout next to Reflection Lake",
+    "parking_note": "The turnout next to Reflection Lake is plowed only some of the time. A blue interpretive sign marks the Cascade Falls lot, but you may have to park on the road.",
+    "approach": "Most routes near the Reflection Lake turnout are 10-20 minutes away on foot. If you are headed for Cascade Falls, follow the highway first, then cut in to reach the access trail.",
+    "approach_min": 20
+   }
+  }
+ ]
+}
