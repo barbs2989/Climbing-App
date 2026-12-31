@@ -112,7 +112,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   // The map's own box is the one the controls are placed in: the key under it is outside, or a control set from the
   // bottom (Me) would sit the key's height too low, over the tile credit.
   return <div>
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", isolation: "isolate" }}>
     {mapDiv}
     {layers}
     {expandable && !fail ? <button type="button" ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{ ...POP_CLOSE_MEDIA, position: "absolute", top: 10, right: 10, zIndex: 1000 }}>⤢</button> : null}
