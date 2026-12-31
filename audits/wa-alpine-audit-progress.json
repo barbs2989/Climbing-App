@@ -2,10 +2,10 @@
  "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
  "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
  "pass": 10,
- "last_processed_id": "wa_mount_baker_boulder_glacier",
+ "last_processed_id": "wa_mount_barnes_scramble",
  "total_in_scope_last_count": 790,
  "total_wa_alpine_or_mountaineering_tagged": 897,
- "pass_note": "Confirmed error: wa_mount_adams_mazama_glacier_headwall's descent_text held generic rappel/lowering boilerplate contradicting its own descent/bail fields (a non-technical glacier walk-down, no rappel on the standard line) -- rewritten to agree with those fields. wa_mount_adams_north_ridge's fa (1854 Aiken/Allen/Burge, first ascent of the mountain) matches troutlake.org's account of a north-side 1854 ascent, corroborating the earlier-pass correction that moved this credit off wa_mount_adams_south_climb (whose own fa, 'Unknown, climbed since at least the 1860s,' also checks out against troutlake.org's circa-1864 south-side first ascent). wa_mount_adams_lyman_glacier and wa_mount_adams_northwest_ridge's FAs (Molenaar-era ascents, 1948 and 1960) were not contradicted. wa_mount_anderson_eel_glacier's fa (1920, Fairman B. Lee) matches Wikipedia's Eel Glacier article (glacier named for Lee, who summited with the first 1920 party); high_point_ft (7330) matches Wikipedia's figure within the already-logged elevation spread. Flagged, not fixed: wa_mount_adams_pinnacle_glacier_headwall carries the same descent_text boilerplate but has no corroborated route-specific fields to replace it with -- needs research, not a guess. Flagged, not fixed: wa_mount_baker_boulder_glacier's fa ('LaConnor Expedition, 1891') -- the 1891 date is corroborated but no source found names that party; the only documented 1891 Baker ascent found (Valentine V. Lowe's party, via Glacier Creek) is a different route.",
+ "pass_note": "Coleman-Deming's fa (Edmund Coleman and party, Aug 17 1868) matches HistoryLink and the USGS Cascades Volcano Observatory account of Mount Baker's first ascent exactly. North Ridge's fa (Fred Beckey, Ralph Widrig, Dick Widrig, Aug 7 1948) matches the American Alpine Journal's 1948 first-ascent report (which frames it as the N face/ridge between the Cockscomb and the Roman Wall). Mount Barnes' high_point_ft (5987) matches Wikipedia and LiDAR-sourced peak data exactly. Boulder-Park Cleaver's fa (Joe Morovits and party, July 2 1894) matches Mountain Project's route page; no independent second source found but nothing contradicts it. Park Glacier Headwall's fa (Norm Bodine, Jim Friar, Tim Keliher, July 4-5 1971) is partly corroborated by an AAJ 1971 report naming Bodine and Friar on that exact date as a new variation of the Cockscomb Route (the third name and 'Keliher' spelling weren't independently confirmed from search snippets alone, but nothing contradicts them). Flagged for human review, not fixed: Cockscomb Ridge's fa (Chuck Murley, John Musser, Klindt Vielbig, July 4 1961) is unsettled -- a SummitPost page citing Beckey's guide dates the ridge's first completion to July 4 1960, and a separate AAJ account describes Beckey/Claunch reaching the same ridge in 1959; no source explains how the stored 1961 credit relates to either earlier climb. Flagged for human review, not fixed: Coleman Headwall's fa (Ed Cooper, Phil Bartow, Donald Grimlund, David Nicholson, August 1957) -- no source found names any of these four in connection with this route; AAC/SummitPost/Alpine Institute pages on the Coleman Headwall discuss its popularity but give no first-ascent date or party, so this needs the AAJ archives or a Beckey-era guidebook to confirm, not a guess.",
  "batches": [
   {
    "batch_number": 1,
@@ -13821,6 +13821,28 @@
    "clean": 7,
    "sql_file": "audits/sql/2026-12-30-batch-690.sql",
    "note": "Confirmed error: wa_mount_adams_mazama_glacier_headwall's descent_text held generic rappel/lowering boilerplate contradicting its own descent/bail fields (a non-technical glacier walk-down, no rappel on the standard line) -- rewritten to agree with those fields. wa_mount_adams_north_ridge's fa (1854 Aiken/Allen/Burge, first ascent of the mountain) matches troutlake.org's account of a north-side 1854 ascent, corroborating the earlier-pass correction that moved this credit off wa_mount_adams_south_climb (whose own fa, 'Unknown, climbed since at least the 1860s,' also checks out against troutlake.org's circa-1864 south-side first ascent). wa_mount_adams_lyman_glacier and wa_mount_adams_northwest_ridge's FAs (Molenaar-era ascents, 1948 and 1960) were not contradicted. wa_mount_anderson_eel_glacier's fa (1920, Fairman B. Lee) matches Wikipedia's Eel Glacier article (glacier named for Lee, who summited with the first 1920 party); high_point_ft (7330) matches Wikipedia's figure within the already-logged elevation spread. Flagged, not fixed: wa_mount_adams_pinnacle_glacier_headwall carries the same descent_text boilerplate but has no corroborated route-specific fields to replace it with -- needs research, not a guess. Flagged, not fixed: wa_mount_baker_boulder_glacier's fa ('LaConnor Expedition, 1891') -- the 1891 date is corroborated but no source found names that party; the only documented 1891 Baker ascent found (Valentine V. Lowe's party, via Glacier Creek) is a different route."
+  },
+  {
+   "batch_number": 691,
+   "date": "2026-12-31",
+   "pass": 10,
+   "route_ids": [
+    "wa_mount_baker_boulder_park_cleaver",
+    "wa_mount_baker_cockscomb_ridge",
+    "wa_mount_baker_coleman_deming",
+    "wa_mount_baker_coleman_headwall",
+    "wa_mount_baker_coleman_ski_descent",
+    "wa_mount_baker_easton_glacier",
+    "wa_mount_baker_north_ridge",
+    "wa_mount_baker_park_glacier_headwall",
+    "wa_mount_baker_squak_glacier",
+    "wa_mount_barnes_scramble"
+   ],
+   "confirmed_errors_fixed": 0,
+   "flagged_for_human_review": 2,
+   "clean": 8,
+   "sql_file": null,
+   "note": "Coleman-Deming's fa (Edmund Coleman and party, Aug 17 1868) matches HistoryLink and the USGS Cascades Volcano Observatory account of Mount Baker's first ascent exactly. North Ridge's fa (Fred Beckey, Ralph Widrig, Dick Widrig, Aug 7 1948) matches the American Alpine Journal's 1948 first-ascent report (which frames it as the N face/ridge between the Cockscomb and the Roman Wall). Mount Barnes' high_point_ft (5987) matches Wikipedia and LiDAR-sourced peak data exactly. Boulder-Park Cleaver's fa (Joe Morovits and party, July 2 1894) matches Mountain Project's route page; no independent second source found but nothing contradicts it. Park Glacier Headwall's fa (Norm Bodine, Jim Friar, Tim Keliher, July 4-5 1971) is partly corroborated by an AAJ 1971 report naming Bodine and Friar on that exact date as a new variation of the Cockscomb Route (the third name and 'Keliher' spelling weren't independently confirmed from search snippets alone, but nothing contradicts them). Flagged for human review, not fixed: Cockscomb Ridge's fa (Chuck Murley, John Musser, Klindt Vielbig, July 4 1961) is unsettled -- a SummitPost page citing Beckey's guide dates the ridge's first completion to July 4 1960, and a separate AAJ account describes Beckey/Claunch reaching the same ridge in 1959; no source explains how the stored 1961 credit relates to either earlier climb. Flagged for human review, not fixed: Coleman Headwall's fa (Ed Cooper, Phil Bartow, Donald Grimlund, David Nicholson, August 1957) -- no source found names any of these four in connection with this route; AAC/SummitPost/Alpine Institute pages on the Coleman Headwall discuss its popularity but give no first-ascent date or party, so this needs the AAJ archives or a Beckey-era guidebook to confirm, not a guess."
   }
  ],
  "outage_runs": [

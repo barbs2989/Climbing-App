@@ -45408,3 +45408,51 @@ Checked `wa_mount_adams_lava_glacier_headwall`, `wa_mount_adams_lyman_glacier`,
 1 confirmed error fixed, 2 flagged for human review, 7 clean.
 
 Next batch continues id-ascending from `wa_mount_baker_boulder_glacier`.
+
+## 2026-12-31 — Pass 10, Batch 691
+
+Checked `wa_mount_baker_boulder_park_cleaver`, `wa_mount_baker_cockscomb_ridge`,
+`wa_mount_baker_coleman_deming`, `wa_mount_baker_coleman_headwall`,
+`wa_mount_baker_coleman_ski_descent`, `wa_mount_baker_easton_glacier`,
+`wa_mount_baker_north_ridge`, `wa_mount_baker_park_glacier_headwall`,
+`wa_mount_baker_squak_glacier`, `wa_mount_barnes_scramble`.
+
+- **wa_mount_baker_coleman_deming** — `fa` (Edmund Coleman and party, August 17, 1868) matches
+  HistoryLink and the USGS Cascades Volcano Observatory accounts of Mount Baker's first ascent
+  exactly.
+- **wa_mount_baker_north_ridge** — `fa` (Fred Beckey, Ralph Widrig, Dick Widrig, August 7, 1948)
+  matches the American Alpine Journal's 1948 first-ascent report, which frames the line as the
+  north face/ridge between the Cockscomb and the Roman Wall — consistent with this route's own
+  overview text.
+- **wa_mount_barnes_scramble** — `high_point_ft` (5987) matches Wikipedia and LiDAR-sourced peak
+  data for Mount Barnes exactly.
+- **wa_mount_baker_boulder_park_cleaver** — `fa` (Joe Morovits and party, July 2, 1894) matches
+  Mountain Project's route page; no independent second source found, but nothing contradicts it.
+- **wa_mount_baker_park_glacier_headwall** — `fa` (Norm Bodine, Jim Friar, Tim Keliher, July 4-5,
+  1971) is partly corroborated: an AAJ 1971 report names Bodine and Friar on that exact date,
+  climbing a new variation of the Cockscomb Route on the northeast face. The third name and the
+  "Keliher" spelling weren't independently confirmed from search snippets alone, but nothing
+  contradicts them either.
+- **wa_mount_baker_coleman_ski_descent** — approach, hazard and gear text is internally
+  consistent and plausible; this row carries much sparser data than its Baker siblings (no
+  `high_point_ft`, `fa`, `season`, or `permit`), but that's a completeness gap, not a confirmed
+  factual error, so nothing was fixed here.
+- **wa_mount_baker_easton_glacier** and **wa_mount_baker_squak_glacier** — approach, season and
+  hazard detail (Roman Wall crux, bergschrund timing, Scott Paul Trail vs. Railroad Grade
+  approaches) is internally consistent with established Baker route beta; nothing found to
+  confirm or contradict independently, and nothing looked suspicious enough to flag.
+- Flagged for human review, not fixed: **wa_mount_baker_cockscomb_ridge** — `fa` (Chuck Murley,
+  John Musser, Klindt Vielbig, July 4, 1961) is unsettled. A SummitPost page citing Beckey's
+  guide dates the ridge's first completion to July 4, 1960, and a separate AAJ account describes
+  Fred Beckey and Don Claunch reaching the same ridge below the summit in 1959. No source found
+  explains how the stored 1961 credit relates to either earlier climb.
+- Flagged for human review, not fixed: **wa_mount_baker_coleman_headwall** — `fa` (Ed Cooper,
+  Phil Bartow, Donald Grimlund, David Nicholson, August 1957). No source found names any of
+  these four in connection with this specific route; AAC, SummitPost and Alpine Institute pages
+  on the Coleman Headwall discuss its popularity and guided history but give no first-ascent
+  date or party. Needs the AAJ archives or a Beckey-era Cascades guidebook to confirm, not a
+  guess.
+
+0 confirmed errors fixed, 2 flagged for human review, 8 clean.
+
+Next batch continues id-ascending from `wa_mount_barnes_scramble`.
