@@ -1,0 +1,62 @@
+{
+ "job": "dt-2026-12-31-fill-002-areas",
+ "table": "areas",
+ "at": "2026-12-31T02:18:51.741Z",
+ "rows": [
+  {
+   "id": "ak_valdez_glacier_campground",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "season_months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Pullout at the campground entrance",
+    "parking_note": "Drive past the airport and use the pullout where you enter the campground.",
+    "approach": "Start where Airport Road meets the campground driveway. The trail goes into the woods, bends gradually left and ends at the base of the walls.",
+    "avy_zone": "Maritime"
+   }
+  },
+  {
+   "id": "ak_lower_wall",
+   "before": {
+    "parking_note": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "parking_note": "Coming out of Valdez, watch the left side for an old drive-through turnout on the Old Richardson Highway. The wall is directly above it.",
+    "avy_zone": "Continental"
+   }
+  },
+  {
+   "id": "ak_blueberry_block",
+   "before": {
+    "blurb": null,
+    "season_months": null,
+    "avy_zone": null
+   },
+   "wrote": {
+    "blurb": "Expect plenty of hard routes on mostly solid rock at this Thompson Pass crag. It ranks with the better climbing around Valdez, but getting to it is difficult.",
+    "season_months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "avy_zone": "Intermountain"
+   }
+  }
+ ]
+}

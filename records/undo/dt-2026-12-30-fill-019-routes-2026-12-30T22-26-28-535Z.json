@@ -1,0 +1,599 @@
+{
+ "job": "dt-2026-12-30-fill-019-routes",
+ "table": "routes",
+ "at": "2026-12-30T22:26:28.535Z",
+ "rows": [
+  {
+   "id": "nv_cactus_massacre",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Middle of the cliff, under the steep gray wall.",
+    "rock": "Sandstone",
+    "anchor": "chain anchor",
+    "sun": "Sun reaches the route by mid-morning and stays on it.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Do not count on a phone here. Mobile coverage is unreliable throughout Red Rock Canyon National Conservation Area."
+   }
+  },
+  {
+   "id": "nv_cactus_killa",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 8,
+    "location": "Look mid-crag for a wide crack at the base that angles left. The route starts there.",
+    "crux": "Technical moves from the first bolt to the second.",
+    "rock": "Sandstone",
+    "anchor": "pigtail lower-offs",
+    "sun": "In the sun from mid-morning.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Phone signal is unreliable across the whole conservation area, this crag included."
+   }
+  },
+  {
+   "id": "nv_cactus_massacre_xmas_cactus",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "rock": "Sandstone",
+    "anchor": "quick-clip anchors",
+    "sun": "In the sun from mid-morning on.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "You may not get a signal: mobile service in Red Rock is unreliable."
+   }
+  },
+  {
+   "id": "nv_cactus_pete",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "crux": "Two cruxes: one early on, the other just below the anchor.",
+    "rock": "Sandstone",
+    "anchor": "lower-off anchors",
+    "sun": "The sun arrives mid-morning.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Plan as if you have no phone. Coverage around Red Rock is unreliable."
+   }
+  },
+  {
+   "id": "nv_cactus_root",
+   "before": {
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "Sandstone",
+    "sun": "Gets sun starting mid-morning.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Mobile coverage comes and goes in Red Rock, so a call from the crag may not connect."
+   }
+  },
+  {
+   "id": "nv_fractured_cactus",
+   "before": {
+    "rock": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "rock": "Sandstone",
+    "sun": "Expect sun on the crack from mid-morning.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Phone coverage is unreliable throughout Red Rock NCA, this route included."
+   }
+  },
+  {
+   "id": "nv_over_a_barrel",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "crux": "The lower crux is on the headwall under the sloping ledge.",
+    "rock": "Sandstone",
+    "anchor": "pigtail lower-offs",
+    "sun": "Sunny once mid-morning comes.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Do not count on a phone signal here. Mobile coverage is unreliable across the whole of Red Rock NCA."
+   }
+  },
+  {
+   "id": "nv_cactus_massacre_prick_a_raw_paw",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "rock": "Sandstone",
+    "anchor": "lower-off anchors",
+    "sun": "Sun reaches this line by mid-morning and stays on it after that.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Cell service at Red Rock is unreliable, and this wall is no exception."
+   }
+  },
+  {
+   "id": "nv_cactus_massacre_ocotillo",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "rock": "Sandstone",
+    "anchor": "lower-off anchors",
+    "sun": "The route is in sun after mid-morning.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Mobile coverage is unreliable in all of Red Rock Canyon, so your phone may not work on the route."
+   }
+  },
+  {
+   "id": "nv_cactus_head",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "sun": null,
+    "detailed_rack": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 27,
+    "location": "Zigzag corner at the cliff's right end, 10 ft left of Over a Barrel.",
+    "rock": "Sandstone",
+    "sun": "Sun hits the corner mid-morning and stays.",
+    "detailed_rack": "Bring wide gear: a single rack that goes up to 6 inches.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Oct 1-May 31, you need a timed entry reservation to enter between 8am and 5pm. Late exit passes do not cover the Calico I lot or single-pitch climbing.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Your phone may not work here: mobile coverage in Red Rock NCA is unreliable."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_another_bolt_in_the_wall",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "location": "Look for the bush or small tree about 8 ft right of Climbing on a Prayer, with big undercling flakes about 10 ft above the start.",
+    "crux": "The steep section just after you leave the undercling flakes.",
+    "rock": "sandstone",
+    "anchor": "pigtail lower-off anchor",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Do not count on a phone here. Cell service around Red Rock Canyon is limited and unreliable."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_bolt_climb_rock_and_fall",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "Start as for Climbing on Broken Choss. The two routes share the first bolt, and this one breaks right.",
+    "crux": "At the second bolt. Clip it before you commit to the moves.",
+    "rock": "sandstone",
+    "anchor": "mussy hooks/permadraws",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Phone signal is patchy throughout the Red Rock Canyon area, and you may have none when you need it."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_climbing_on_a_prayer",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "location": "Right side of the wall, before the gully, on the face toward the parking lot. Right of Oops I Sent It Again; the first bolt is on a ledge.",
+    "rock": "sandstone",
+    "anchor": "lower-off anchors",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Expect weak or no reception. Mobile coverage in this part of Red Rock Canyon cannot be relied on."
+   }
+  },
+  {
+   "id": "nv_climbing_on_broken_choss",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "location": "Down in the gully, the next line left of Unbreak my Hold. A grapefruit-size hueco about two-thirds of the way up confirms it.",
+    "crux": "Low on the route, around the second bolt.",
+    "rock": "sandstone",
+    "anchor": "lower-off anchors",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "A call may not go through from here: service in the Red Rock Canyon area is limited and comes and goes."
+   }
+  },
+  {
+   "id": "nv_hanging_fifty",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 6,
+    "location": "Far left end of the wall. Find the obvious lie-back crack with a start on small holds beneath it.",
+    "rock": "sandstone",
+    "anchor": "chains",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Cell service is limited in the Red Rock Canyon area."
+   }
+  },
+  {
+   "id": "nv_pour_some_beta_on_me",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "location": "On the south side of the gully, left of Don't Stop Believing. The start is in the middle of the brush.",
+    "crux": "The technical face right off the ground, where a hold has broken. A second hard section waits higher, on a blank face with poor feet.",
+    "rock": "sandstone",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Expect limited cell service, as in the rest of the Red Rock Canyon area."
+   }
+  },
+  {
+   "id": "nv_cialis_cleft",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "location": "The wide crack just right of Don't Stop Belaying. Step off the pink boulder to start.",
+    "crux": "The low layback as you leave the pink boulder.",
+    "rock": "sandstone",
+    "anchor": "bolted anchor",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "You may struggle to get a signal: the Red Rock Canyon area has limited cell service."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_apples_and_oranges",
+   "before": {
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "location": "At the base of the ramp, just left of Fight for Your Right.",
+    "rock": "sandstone",
+    "anchor": "anchors of Fight for Your Right (To Onsight)",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Reception is hit and miss. The whole Red Rock Canyon area has limited cell service."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_enter_the_sandstone",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "In the corner between Don't Stop Belaying and Wannabe, with a large rock beside the start. The bolts lead into a corridor.",
+    "rock": "sandstone",
+    "anchor": "mussy hooks",
+    "sun": "Shade all day.",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Plan as if you have no signal. Around Red Rock Canyon, mobile service is limited and not dependable."
+   }
+  },
+  {
+   "id": "nv_classic_rock_right_sw_fight_for_your_right_to_onsight",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "permit": null,
+    "emergency": null,
+    "comms": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "crux": "Between the fourth and fifth bolts.",
+    "rock": "sandstone",
+    "anchor": "lower-offs",
+    "access": {
+     "land_manager": "Bureau of Land Management, Red Rock Canyon National Conservation Area"
+    },
+    "permit": "Timed entry reservation from Oct 1 to May 31, for entry 8am-5pm. Late exit passes do not cover single-pitch climbing or the Calico I lot.",
+    "emergency": {
+     "county": "Clark",
+     "rangerStation": "Red Rock Canyon Main Information Line 702-515-5350",
+     "notes": "emergency, law enforcement or fire: 702-293-8932 or 911; mobile coverage unreliable"
+    },
+    "comms": "Cell service is limited in the Red Rock Canyon area, so a working phone at the base is not a given."
+   }
+  }
+ ]
+}

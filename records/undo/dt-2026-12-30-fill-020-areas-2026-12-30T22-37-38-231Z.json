@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-30-fill-020-areas",
+ "table": "areas",
+ "at": "2026-12-30T22:37:38.231Z",
+ "rows": [
+  {
+   "id": "sd_thunderhead_the",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "parking_name": "Sunshine Wall parking area",
+    "parking_note": "Look for a Saunterer's Solitude sign at the back of a large pullout, on your left as you drive up from Cheyenne Crossing.",
+    "approach": "Allow 5 minutes. Head up the road on foot for about 200 yards until you reach a house. Opposite its driveway, on the other side of the road, pick up a faint trail. It takes you up a steep hill and meets the wall at its center.",
+    "approach_min": 5
+   }
+  },
+  {
+   "id": "sd_euphamiah_beresford_memorial_wall_a_k_a_the_butt_rocks_",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Sunshine parking lot",
+    "parking_note": "The Sunshine lot is a large pullout on the left side of Highway 85, 1.1 miles past Cheyenne Crossing."
+   }
+  }
+ ]
+}

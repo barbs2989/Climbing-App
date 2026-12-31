@@ -1,0 +1,41 @@
+{
+ "job": "dt-2026-12-31-fill-003-areas",
+ "table": "areas",
+ "at": "2026-12-31T02:20:06.449Z",
+ "rows": [
+  {
+   "id": "nm_harmonica_convention_aka_below_edges",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "parking_name": "Southern Box areas parking",
+    "parking_note": "Keep the turnaround spot clear of parked cars. The Southern Box parking is about 1 mile south of the main BLM lot, on the dirt road across the wash. That north lot has a vault toilet; bring your own water, as there is none to drink.",
+    "approach": "Look for the trail just north of the cattle guard; it serves both Unbeatable and Harmonica. Once you reach Unbeatable Boulder, take the lower trail east. A gully then leads you into Black Canyon."
+   }
+  },
+  {
+   "id": "nm_las_hermanas",
+   "before": {
+    "parking_name": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Major Wall",
+    "approach": "Leave Major Wall in the direction of Unbeatable Boulder, then keep going east for about 100 yards. Three large boulders mark the end of the walk. You can also come in on the trail just north of the cattle guard."
+   }
+  }
+ ]
+}
