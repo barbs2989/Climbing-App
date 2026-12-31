@@ -95,6 +95,14 @@ const EXEMPT = [
     why: "the desktop Menu is a full-window sheet by the owner's decision, its content centred at 720px",
     match: (style) => style === 'position:"fixed",inset:0,zIndex:1200,background:C.bg,overflowY:"auto",overscrollBehavior:"contain",boxSizing:"border-box"',
   },
+  {
+    key: "legal-cover",
+    // The bare cover behind the Terms opened from the sign-in form (2026-12-31). It holds nothing: the page itself
+    // is a capped PopupFrame drawn over it. At 520px the sign-in box's backdrop could be clicked beside the page,
+    // which closed the box and lost what was typed. Keyed on the whole style, which has no way to scroll content.
+    why: "an EMPTY cover that keeps clicks off the sign-in box behind the legal page; the page over it is capped",
+    match: (style, file) => /ClimbMatch\.jsx$/.test(file) && style === 'position:"fixed",inset:0,background:C.bg,zIndex:100011',
+  },
 ];
 
 // A style object is an opaque full-screen view when it is fixed, stretched to every edge, and

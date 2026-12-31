@@ -170,6 +170,8 @@ export const OVERLAY_PAYLOADS = {
   // call sites are setLegal("terms") and setLegal("privacy"); "terms" is the one the sign-in
   // gate links to. Lifted from the app, not invented, like every entry here.
   legal: { expr: '"terms"' },
+  // The same page as a layer over the sign-in form, so the form keeps what was typed (2026-12-31).
+  signInLegal: { expr: '"terms"' },
 
   // The profile editor, an App early-return SCREEN whose payload is a 386-character
   // ME-derived object literal. `lift` EXTRACTS that literal from the app's own setter call

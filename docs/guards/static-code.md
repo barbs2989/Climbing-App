@@ -409,6 +409,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     matched the CLOSE glyph only alone (`>✕<`), so a glyph-plus-word close button matched nothing.
     Made symmetric. The widening was verified not to silence the real question: it cleared the map
     and **kept** the other finding until that one was separately shown to be the Suspense fallback.
+  - **A dialog may be only the LAYER round a screen that draws its own Back** (2026-12-31): the Terms over the
+    sign-in form is `LegalView` in a `PopupFrame`, so its button is in another file and the guard reported no way
+    out. It now follows a component handed `onBack` to its declaration, and accepts only a labelled `<button>`
+    there whose `onClick` is `onBack`. Tried against a `LegalView` whose Back lost its label, and one whose Back
+    no longer called `onBack`: both still fail.
 - **`check:popup-chrome`** asserts that **every close and back control in the app looks the same** —
   styled by `POP_CLOSE` / `POP_CLOSE_MEDIA` / `POP_BACK` / `POP_BACK_MEDIA` from `lib/popupChrome.js`. Static, so it
   sits in `npm run build`. Reported 2026-09-24 as *"sloppy"* and *"not consistent with popups"*.
@@ -1021,6 +1026,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     eye, point by point, and the owner asked for the whole screen to do it in. It sits at
     `zIndex: 10000`, not the route map's 9700, because the GPS submission sheet it opens from is a
     9999 overlay; matched by file AND that literal, so a change to either fails as stale.
+    A **legal-cover** (2026-12-31): the EMPTY layer behind the Terms opened from the sign-in form. The page over it
+    is capped; the cover keeps clicks beside the page off the sign-in box, whose backdrop closes it and loses the form.
   - **THE DETECTOR ANCHORED ON `style={{` AND THE ROUTE MAP WAS OUTSIDE ITS CENSUS ENTIRELY.**
     That matches a **literal** style object, and `GPXMap` writes
     `style={fullscreen?{position:"fixed",inset:0,…}:{position:"relative"}}` — a **ternary**. So the
