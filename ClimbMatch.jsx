@@ -1177,6 +1177,8 @@ const _anniv=useMemo(()=>logs.map(function(cl){var d=new Date((cl.date||"")+"T12
    scripts/zero-state.config.mjs finds this effect by it; the `prev!=null` part below does the same on the way out.) */
 if(uid){setLogs([]);}
 setCondReports([]);setCrews([]);setGivenVouches([]);setNotifs([]);setMsgs({});setCrewMsgs({});setCrewUnread({});setDmUnread({});setConnections([]);setBlocked([]);setBookmarks([]);setContribs([]);setReqNotes({});setGroupPosts({});setSunReports({});setJoinedGroups([]);setEvents({});setLocalComments([]);setFriendReqIn([]);setFriendReqOut([]);setVerified(false);setMyAvail([]);setMyWeek([]);setProfilePhotos([]);setProfilePhotoAlts({});setResumeCourses([]);setResumeAdds([]);setResumeHeadline("");
+  /* A switch's tapped value outranks the stored row, so the next account would read this one's. On the way in as well as out: a save answered after the sign-out puts its value back. */
+  setDiscovPending(null);setPhotosPubPending(null);setGroupNotifOverride({});
   /* Signed out, the lists are what a reload would show: the ones a guest kept on this device (never an account's, lib/guestLists.js), else an empty My Objectives. */
   setUserLists(function(ls){return (!uid&&readGuestLists())||ls.filter(function(l){return l.id==="ul_obj";}).map(function(l){return Object.assign({},l,{routeIds:[]});});});
   /* The profile hydrate right below uses `p.name||pp.name`, which can only FILL a field, never
