@@ -83,6 +83,14 @@
     "maxFindings": 4,
     "why": "Looks at pictures of the screen and judges them as a climber would, which needs a strong eye; medium effort, because most of its time is spent tapping, and a second reader on another model checks what it files."
   },
+  "calm": {
+    "enabled": true,
+    "gapMinutes": 20,
+    "readsPerDay": 10,
+    "walksPerDay": 10,
+    "backlog": 8,
+    "why": "The owner, 2026-12-30: when the team is calm, call more agents to read the code and test in the browser; there are always more bugs to find. It stops while a problem is being worked on, and while `backlog` accepted ones already wait for a day's fixes (two days of them), so nothing is found faster than it can be put right. The two numbers a day are what bounds the usage."
+  },
   "dataTeam": {
     "enabled": true,
     "sessions": 2,
