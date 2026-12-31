@@ -1,0 +1,5525 @@
+[
+ {
+  "id": "ab_7_the_bowl_and_red_shirt_blood_meridian",
+  "name": "Blood Meridian",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Blood Meridian",
+   "area_id": "ab_7_the_bowl_and_red_shirt",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Lands at the top-of-3 belay; two 60 m ropes required.",
+     "lengthM": 60,
+     "station": "top of pitch 5"
+    },
+    {
+     "n": 2,
+     "notes": "Lands at the top-of-1 belay.",
+     "lengthM": 60,
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 3,
+     "notes": "Down to the dirt.",
+     "station": "top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ab_7_the_bowl_and_red_shirt_gray_scale",
+  "name": "Gray Scale",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Gray Scale",
+   "area_id": "ab_7_the_bowl_and_red_shirt",
+   "rappels": "Rappel from the ring belays; a 70 m rope gets down the route.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 60 m, to the pitch 4 station (double ropes).",
+     "anchor": "rap rings",
+     "lengthM": 60,
+     "station": "top of pitch 6"
+    },
+    {
+     "n": 2,
+     "notes": "About 60 m, to the pitch 2 station.",
+     "anchor": "rap rings",
+     "lengthM": 60,
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 3,
+     "notes": "About 60 m, to the ground.",
+     "anchor": "rap rings",
+     "lengthM": 60,
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ab_7_the_bowl_and_red_shirt_life_in_colour",
+  "name": "Life in Colour",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Life in Colour",
+   "area_id": "ab_7_the_bowl_and_red_shirt",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Lands at the top-of-8 belay.",
+     "station": "top of pitch 9"
+    },
+    {
+     "n": 2,
+     "notes": "Lands at the top-of-6 belay; double ropes.",
+     "station": "top of pitch 8"
+    },
+    {
+     "n": 3,
+     "notes": "Lands at the top-of-4 belay; double ropes.",
+     "station": "top of pitch 6"
+    },
+    {
+     "n": 4,
+     "notes": "Lands at the top-of-3 belay.",
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 5,
+     "notes": "Down to the ground; double ropes.",
+     "station": "top of pitch 3"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ab_james_pass_nachtmahr",
+  "name": "Nachtmahr",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Nachtmahr",
+   "area_id": "ab_james_pass",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First double-rope rappel from the station at the top of the route.",
+     "anchor": "bolted station",
+     "station": "top station, above pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Second double-rope rappel, from the ring bolts close to the end of pitch 2. A bad bolt sits a short way to the right and should be ignored.",
+     "anchor": "ring bolts",
+     "station": "ring bolts high on pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ab_mount_murchison_murchison_falls",
+  "name": "Murchison Falls",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Murchison Falls",
+   "area_id": "ab_mount_murchison",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Bolted anchors sit around the corner right of the belay. The belay anchor tends to twist the ropes on the pull, and several parties have been stuck under hanging ice.",
+     "anchor": "bolts",
+     "lengthM": 60
+    },
+    {
+     "n": 2,
+     "notes": "Rappel from a v-thread.",
+     "anchor": "v-thread",
+     "lengthM": 50
+    },
+    {
+     "n": 3,
+     "notes": "Bolted anchor.",
+     "anchor": "bolts",
+     "lengthM": 60
+    },
+    {
+     "n": 4,
+     "notes": "V-thread, or downclimb the snow.",
+     "anchor": "v-thread",
+     "lengthM": 30
+    },
+    {
+     "n": 5,
+     "notes": "Final v-thread rappel.",
+     "anchor": "v-thread",
+     "lengthM": 40
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ab_wully_s_wall_consolation",
+  "name": "Consolation",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Consolation",
+   "area_id": "ab_wully_s_wall",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "30 m straight down to ring bolts at the top of pitch 5 of Heavyweight Contender.",
+     "anchor": "ring bolts",
+     "lengthM": 30,
+     "station": "last ring-bolt belay at the top"
+    },
+    {
+     "n": 2,
+     "notes": "57 m, straight down then slightly right, to ring bolts atop its pitch 3.",
+     "anchor": "ring bolts",
+     "lengthM": 57,
+     "station": "top of pitch 5 of Heavyweight Contender"
+    },
+    {
+     "n": 3,
+     "notes": "50 m to the top of its pitch 1.",
+     "anchor": "ring bolts",
+     "lengthM": 50,
+     "station": "top of pitch 3 of Heavyweight Contender"
+    },
+    {
+     "n": 4,
+     "notes": "50 m to the ground.",
+     "lengthM": 50,
+     "station": "top of pitch 1 of Heavyweight Contender"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_7_fiona_s_feelin_groovy",
+  "name": "Fiona's Feelin' Groovy",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Fiona's Feelin' Groovy",
+   "area_id": "az_reef_rock_on_mica_mt",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Descent uses the neighbouring Bombs Away line.",
+     "station": "Two bolts at the top of this route's third pitch"
+    },
+    {
+     "n": 2,
+     "station": "Two bolts beside a large block, about 30 feet left of the pitch 2 tree belay"
+    },
+    {
+     "n": 3,
+     "notes": "About 180 feet.",
+     "lengthM": 55,
+     "station": "Large trees at the top of the first chimney pitch of the neighbouring route"
+    },
+    {
+     "n": 4,
+     "notes": "About 50 feet to the ground.",
+     "lengthM": 15,
+     "station": "Tree"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_coyote_tower",
+  "name": "Coyote Tower",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Coyote Tower",
+   "area_id": "az_courthouse_butte",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single rope.",
+     "anchor": "bolted anchor",
+     "station": "top, to pitch 5 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Single rope.",
+     "anchor": "bolted anchor",
+     "station": "pitch 5 anchor to pitch 4 anchor"
+    },
+    {
+     "n": 3,
+     "notes": "Single rope.",
+     "anchor": "bolted anchor",
+     "station": "pitch 4 anchor to pitch 3 anchor"
+    },
+    {
+     "n": 4,
+     "notes": "Two ropes.",
+     "anchor": "bolted anchor",
+     "station": "pitch 3 anchor to pitch 1 anchor"
+    },
+    {
+     "n": 5,
+     "notes": "Two ropes.",
+     "anchor": "bolted anchor",
+     "station": "pitch 1 anchor to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_diagonemesis",
+  "name": "Diagonemesis",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Diagonemesis",
+   "area_id": "az_elephant_dome",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "100 feet down from the gully bottom. The topo shows 70 feet, but this rap has since been moved.",
+     "anchor": "2 bolts",
+     "lengthM": 30,
+     "station": "Top of the crux pitch, reached from the foot of the gully"
+    },
+    {
+     "n": 2,
+     "notes": "Two ropes. Do not go to the pitch 3 anchor instead.",
+     "station": "Anchor higher and to the left of the big belay ledge over pitch 2"
+    },
+    {
+     "n": 3,
+     "notes": "Two ropes to the base.",
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_duck_for_cover",
+  "name": "Duck for Cover",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Duck for Cover",
+   "area_id": "az_mormon_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two ropes.",
+     "anchor": "summit anchor",
+     "station": "summit to the top of pitch 1"
+    },
+    {
+     "n": 2,
+     "notes": "Two ropes.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 1 to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_endgame",
+  "name": "Endgame",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Endgame",
+   "area_id": "az_end_pinnacle",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "150 ft, two ropes, to a set of bolts.",
+     "anchor": "small pine with rap slings",
+     "lengthM": 46,
+     "station": "summit area, on the east-southeast side"
+    },
+    {
+     "n": 2,
+     "notes": "Two-rope rappel into a dark chimney.",
+     "anchor": "bolts",
+     "station": "bolts at the end of rappel 1"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel to the ground on the northeast side of the pinnacle.",
+     "anchor": "slings around a wedged chockstone",
+     "station": "ledge reached by scrambling along the chimney to a hole near a chockstone and squeezing through"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_full_circle_2",
+  "name": "Full Circle",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Full Circle",
+   "area_id": "az_entrance_dome",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Then a second tree rappel about 20 ft further down.",
+     "anchor": "tree rigged with cord",
+     "lengthM": 20,
+     "station": "gully about 25 ft below the summit"
+    },
+    {
+     "n": 2,
+     "notes": "To the bolted anchor atop pitch 3.",
+     "anchor": "tree",
+     "lengthM": 24,
+     "station": "second tree on the slab"
+    },
+    {
+     "n": 3,
+     "notes": "A 70 m rope reaches only the first bolt on pitch 3, not the pitch 2 anchor; an 80 m rope reaches it.",
+     "anchor": "bolted anchor",
+     "lengthM": 38,
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 4,
+     "notes": "To the anchor on the big ledge atop pitch 1.",
+     "anchor": "bolted anchor",
+     "lengthM": 34,
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 5,
+     "notes": "Reaches the ground; aim for a gap in the brush on the slab's left side.",
+     "anchor": "bolted anchor",
+     "lengthM": 30,
+     "station": "top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "The third rappel is longer than a 70 m rope reaches; an 80 m rope reaches the pitch 2 anchor."
+  }
+ },
+ {
+  "id": "az_goliath",
+  "name": "Goliath",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Goliath",
+   "area_id": "az_mormon_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "The bolts were unusable when last visited; webbing was left but no rings, so bring your own.",
+     "lengthM": 6,
+     "station": "Summit block"
+    },
+    {
+     "n": 2,
+     "notes": "Lands at a two-bolt anchor on top of a chimney.",
+     "anchor": "slung block",
+     "lengthM": 6,
+     "station": "Slung block"
+    },
+    {
+     "n": 3,
+     "notes": "About 150 feet back to your packs.",
+     "anchor": "2 bolts",
+     "lengthM": 46,
+     "station": "Two-bolt anchor at the top of the chimney"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_hanging_gardens",
+  "name": "Hanging Gardens",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Hanging Gardens",
+   "area_id": "az_gardener_s_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel from the bolts to climber's left of the top, down to the first-pitch belay. Requires double ropes.",
+     "station": "top of route"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel from the two-bolt hanging belay down to the base. Requires double ropes.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_mush_heads_mush_heads",
+  "name": "Mush Heads",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Mush Heads",
+   "area_id": "az_mush_heads",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Walk or scramble across to it and rappel onto the top of a neighbouring route.",
+     "anchor": "2 bolts",
+     "station": "slab just left of the top"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel, double rope, to the ground from the top of the neighbouring route."
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_north_face_10",
+  "name": "North Face",
+  "kind": "clear-list",
+  "expect": {
+   "name": "North Face",
+   "area_id": "az_monument_creek_pinnacle",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel to the top of pitch 3.",
+     "anchor": "bolts",
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel to the ground; two ropes are needed.",
+     "anchor": "2 bolts",
+     "station": "Top of pitch 3"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_original_route_6",
+  "name": "Original Route",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Original Route",
+   "area_id": "az_coffeepot_rock",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "From the summit, a rappel of about 50 feet to the ledge where the 4th-class terrain begins. Walk clockwise about 100 feet to reach the next anchor, a two-chain station on a ledge roughly 50 feet below the summit at the west end of the rock.",
+     "lengthM": 15
+    },
+    {
+     "n": 2,
+     "notes": "About 180 feet, so 60 m ropes will not reach the next bolted station. Rappel to a huge ledge 100 feet down, then continue down a blank face to a bush with slings.",
+     "lengthM": 55
+    },
+    {
+     "n": 3,
+     "notes": "A short rappel from the slung bush to a bolted station.",
+     "lengthM": 15
+    },
+    {
+     "n": 4,
+     "notes": "One more rappel of roughly 150 feet reaches the ground.",
+     "lengthM": 46
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_pope_supreme_being",
+  "name": "Pope (Supreme Being)",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Pope (Supreme Being)",
+   "area_id": "az_central_reservation_climbs",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 140 feet. Tie in one end of the rope, as the rappel ends 10 feet out in space.",
+     "lengthM": 43,
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "About 110 feet down to the bird nest ledge.",
+     "lengthM": 34,
+     "station": "bird nest"
+    },
+    {
+     "n": 3,
+     "notes": "About 140 feet to the ground. This does not return you to the starting ramp.",
+     "lengthM": 43,
+     "station": "bird nest"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_rink_kudo",
+  "name": "Rink-Kudo",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Rink-Kudo",
+   "area_id": "az_suction_gully",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap off the single bolt with a quick link to a slung tree.",
+     "station": "1 bolt with quick link"
+    },
+    {
+     "n": 2,
+     "notes": "A two-rope rappel down a chimney to a niche with a slung chockstone.",
+     "station": "slung tree"
+    },
+    {
+     "n": 3,
+     "notes": "Another two-rope rappel down a gully to the ground.",
+     "station": "slung chockstone"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_sedona_s_scenic_cruise",
+  "name": "Sedona's Scenic Cruise",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Sedona's Scenic Cruise",
+   "area_id": "az_gibraltar_rock",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Lands on top of the fourth pitch. A party with 60 m ropes can stash the second rope here instead of hauling it up.",
+     "lengthM": 26,
+     "station": "Last anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Airy, two ropes, to the sloping ledge with chains from pitch 3. Ropes can snag on the blocky ledge.",
+     "anchor": "chains",
+     "station": "Long chains on the ledge near the top of pitch 4"
+    },
+    {
+     "n": 3,
+     "notes": "Two ropes reach a two-bolt anchor where the vertical section of pitch 2 ends.",
+     "station": "Sloping ledge with chains"
+    },
+    {
+     "n": 4,
+     "notes": "Two ropes to the ground, landing a little south of pitch 1, around a corner.",
+     "anchor": "chains",
+     "station": "Chained anchor in a slot below the buttress"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_snort_wall_the_the_snort_wall",
+  "name": "The Snort Wall",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Snort Wall",
+   "area_id": "az_snort_wall_the",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel down to the two-bolt anchor at the top of the second pitch.",
+     "anchor": "ponderosa with webbing and quick link",
+     "lengthM": 35,
+     "station": "Top of P3"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel down to the big ponderosa at the top of the first pitch.",
+     "anchor": "2 bolts",
+     "lengthM": 35,
+     "station": "Top of P2"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel straight down to a two-bolt hanging belay. Length is about 60 m but not exactly known; double 70 m ropes were used without reaching their ends, so allow a margin.",
+     "anchor": "large pine with webbing and carabiners",
+     "station": "Top of P1"
+    },
+    {
+     "n": 4,
+     "notes": "Final rappel to the slot canyon floor.",
+     "anchor": "2 bolts",
+     "lengthM": 25,
+     "station": "Hanging belay"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_technicolor_corner",
+  "name": "Technicolor Corner",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Technicolor Corner",
+   "area_id": "az_flying_buttress",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "The bolts are hard to see. Rappel to the pitch 2 anchors.",
+     "anchor": "bolts next to a big tree",
+     "lengthM": 46,
+     "station": "Top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Down to the ground, landing among agaves.",
+     "lengthM": 37,
+     "station": "Pitch 2 anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_ten_years_after",
+  "name": "Ten Years After",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Ten Years After",
+   "area_id": "az_golder_dome",
+   "rappels": "Rappel off a slung pointed flake where pitch four ends.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel on one rope to a set of bolts.",
+     "station": "bolts below the pointed flake"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel on two ropes to the two-bolt anchor on top of pitch 2.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 3,
+     "notes": "Third rappel on two ropes to the ground.",
+     "station": "ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "Rappel off a slung pointed flake where pitch four ends. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_the_fisher_king_2",
+  "name": "The Fisher King",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Fisher King",
+   "area_id": "az_heart_of_marg_s_draw",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "One rope, to the station above pitch 3.",
+     "anchor": "slung tree",
+     "station": "Top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Two ropes to the top of pitch 1; back-clip on the last steep section.",
+     "station": "Station atop pitch 3"
+    },
+    {
+     "n": 3,
+     "notes": "One more two-rope rappel to the base.",
+     "station": "Top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_the_long_strange_trip",
+  "name": "The Long, Strange Trip",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Long, Strange Trip",
+   "area_id": "az_rockfellow_dome",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the top of pitch 5.",
+     "station": "Top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Directly down, alongside the route, to two anchors to the right of pitch 4.",
+     "lengthM": 46,
+     "station": "Top of pitch 5"
+    },
+    {
+     "n": 3,
+     "notes": "Down and right to anchors near the labyrinth.",
+     "lengthM": 26,
+     "station": "Anchors right of pitch 4"
+    },
+    {
+     "n": 4,
+     "notes": "To the ground.",
+     "lengthM": 40,
+     "station": "Anchors by the labyrinth"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_the_out_of_towners",
+  "name": "The Out-of-Towners",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Out-of-Towners",
+   "area_id": "az_south_face_of_out_of_towners_dome",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two ropes, to the anchor atop pitch 2.",
+     "station": "Top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Moves down and left to an anchor belonging to a neighbouring route.",
+     "station": "Anchor atop pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_the_people_s_republic_of_vermont",
+  "name": "The People's Republic of Vermont",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The People's Republic of Vermont",
+   "area_id": "az_coke_wall_the",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "To the top of P6. Use double 70 m ropes.",
+     "lengthM": 12,
+     "station": "Top of P7"
+    },
+    {
+     "n": 2,
+     "notes": "Down to the top of P4, about 205 feet.",
+     "lengthM": 62,
+     "station": "Top of P6"
+    },
+    {
+     "n": 3,
+     "notes": "Down to the top of P3, about 200 feet.",
+     "lengthM": 61,
+     "station": "Top of P4"
+    },
+    {
+     "n": 4,
+     "notes": "Down to the top of P2, about 115 feet.",
+     "lengthM": 35,
+     "station": "Top of P3"
+    },
+    {
+     "n": 5,
+     "notes": "Down to the top of P1, about 130 feet.",
+     "lengthM": 40,
+     "station": "Top of P2"
+    },
+    {
+     "n": 6,
+     "notes": "To the ground, about 75 feet.",
+     "lengthM": 23,
+     "station": "Top of P1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_the_prosecutor",
+  "name": "The Prosecutor",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Prosecutor",
+   "area_id": "az_courthouse_butte",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel with 60 m ropes, going past the anchors where the traverse ends, down to a comfortable ledge on the face.",
+     "station": "Top of the climb to the face ledge"
+    },
+    {
+     "n": 2,
+     "notes": "Second double-rope rappel, running the full way to the ground.",
+     "station": "Face ledge to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "az_the_shmotem_pole",
+  "name": "The Shmotem Pole",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Shmotem Pole",
+   "area_id": "az_shmotem_pole_the",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap rings sit on the northwest corner of the summit, a short distance from the main anchors. The first rappel is about 100 feet to the pitch 2 anchor.",
+     "station": "Summit rings to top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel, about 160 feet, to the ground.",
+     "station": "Top of pitch 2 to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "bc_mt_stephen_super_bock",
+  "name": "Super Bock",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Super Bock",
+   "area_id": "bc_mt_stephen",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A full 60 m rappel.",
+     "lengthM": 60,
+     "station": "Top of the route down"
+    },
+    {
+     "n": 2,
+     "notes": "A second full 60 m rappel.",
+     "lengthM": 60,
+     "station": "Down to the base of pitch 2"
+    },
+    {
+     "n": 3,
+     "notes": "Scramble down to the arch, then one more rappel to the bottom of the route.",
+     "station": "Rock arch to the base"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "bc_south_gully_the_opal",
+  "name": "The Opal",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Opal",
+   "area_id": "bc_south_gully",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "From the top anchor to the pitch 5 belay.",
+     "lengthM": 38,
+     "station": "P5 belay"
+    },
+    {
+     "n": 2,
+     "notes": "Down to the belay at the base of the 5.13a pitch.",
+     "lengthM": 25,
+     "station": "P4 belay"
+    },
+    {
+     "n": 3,
+     "notes": "Down to the belay at the foot of pitch 4.",
+     "lengthM": 30,
+     "station": "P3 belay"
+    },
+    {
+     "n": 4,
+     "notes": "Straight down to an anchor that tops a neighbouring route.",
+     "lengthM": 20,
+     "station": "off-route anchor with Metolius rap hangers"
+    },
+    {
+     "n": 5,
+     "notes": "About 30 m to the ground. An 80 m rope or two ropes are needed.",
+     "lengthM": 30,
+     "station": "ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "An 80 m rope gets down the route."
+  }
+ },
+ {
+  "id": "ca_arches_terrace_direct",
+  "name": "Arches Terrace Direct",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Arches Terrace Direct",
+   "area_id": "ca_eastern_royal_arches",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Start of the descent to the left of the route; uses two 60 m ropes.",
+     "anchor": "tree left of the topout"
+    },
+    {
+     "n": 2,
+     "notes": "Second station, a small tree on a ledge.",
+     "anchor": "small tree on a ledge"
+    },
+    {
+     "n": 3,
+     "notes": "Large tree visible from the top. Its old tat was in poor shape, so bring fresh cord to replace it.",
+     "anchor": "big tree"
+    },
+    {
+     "n": 4,
+     "notes": "Final rappel to the ground. A bolted intermediate anchor exists between this and the big tree for parties with shorter ropes.",
+     "anchor": "bolted anchor on the face"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_direct_action",
+  "name": "Direct Action",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Direct Action",
+   "area_id": "ca_5_ribbon_falls_amphitheater",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap to that route's next anchor, skipping this route's belay. Double rope.",
+     "station": "Last pitch anchor of the neighbouring route"
+    },
+    {
+     "n": 2,
+     "notes": "Rap to the following anchor of that route. Double rope.",
+     "station": "Next anchor of the neighbouring route"
+    },
+    {
+     "n": 3,
+     "notes": "Double-rope rap.",
+     "station": "Pitch 4 anchors of this route"
+    },
+    {
+     "n": 4,
+     "notes": "Double-rope rap.",
+     "station": "Pitch 3 anchors of this route"
+    },
+    {
+     "n": 5,
+     "notes": "Double-rope rap.",
+     "station": "Pitch 1 anchors of this route"
+    },
+    {
+     "n": 6,
+     "notes": "Last double-rope rap to the ground.",
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ca_east_buttress_super_grey_pinnacle",
+  "name": "East Buttress - Super Grey Pinnacle",
+  "kind": "clear-long",
+  "expect": {
+   "name": "East Buttress - Super Grey Pinnacle",
+   "area_id": "ca_grey_towers",
+   "rappels": "Descend by rappels, the last off a tree above the first pitch.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap to the 2-bolt anchor at the top of pitch 7.",
+     "lengthM": 30,
+     "station": "Block near the summit"
+    },
+    {
+     "n": 2,
+     "notes": "Rap to a tree in the middle of pitch 6.",
+     "lengthM": 60,
+     "station": "Bolts at top of pitch 7"
+    },
+    {
+     "n": 3,
+     "notes": "Rap to the bolted anchor atop pitch 4.",
+     "lengthM": 60,
+     "station": "Tree mid pitch 6"
+    },
+    {
+     "n": 4,
+     "notes": "Rap into the gully between the pinnacle and the neighbouring formation. Scramble and downclimb loose blocks or early season snow.",
+     "lengthM": 60,
+     "station": "Bolted anchor atop pitch 4"
+    },
+    {
+     "n": 5,
+     "notes": "Final rap to the ground.",
+     "lengthM": 50,
+     "station": "Tree atop pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "Descend by rappels, the last off a tree above the first pitch. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_flailsafe",
+  "name": "Flailsafe",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Flailsafe",
+   "area_id": "ca_failsafe_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 90 ft down to the first-pitch anchor.",
+     "lengthM": 27,
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "About 130 ft to the base. Keep the ropes out of the water on this last rappel.",
+     "lengthM": 40,
+     "station": "top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_freestone_geek_towers_left",
+  "name": "Freestone (Geek Towers, Left)",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Freestone (Geek Towers, Left)",
+   "area_id": "ca_yosemite_falls_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single 70 m rope reaches a big ledge.",
+     "anchor": "bolted anchor",
+     "station": "right side of the summit"
+    },
+    {
+     "n": 2,
+     "notes": "Short rappel to the next ledge down.",
+     "anchor": "bolted anchor",
+     "station": "big ledge"
+    },
+    {
+     "n": 3,
+     "notes": "Down the face; a single 70 m rope works.",
+     "anchor": "bolted anchor",
+     "station": "ledge below"
+    },
+    {
+     "n": 4,
+     "notes": "Trend down and right to an alcove, using two ropes.",
+     "anchor": "bolted anchor",
+     "station": "next station down"
+    },
+    {
+     "n": 5,
+     "notes": "Down over some roofs to ramp terrain; two ropes, and an 80 m may suffice.",
+     "anchor": "bolted anchor",
+     "station": "alcove"
+    },
+    {
+     "n": 6,
+     "notes": "To the big ledge system, then scramble down to packs.",
+     "anchor": "bolted anchor",
+     "station": "ramp terrain"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_gemini_cracks",
+  "name": "Gemini Cracks",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Gemini Cracks",
+   "area_id": "ca_hammer_dome",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel past the anchor at the bottom of pitch 3 to a chained anchor about 50 ft lower. Two 60 m ropes.",
+     "anchor": "chains",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel reaches the ground; scramble down left, avoiding the poison oak gully.",
+     "station": "chained anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_h_illilouette_canyon_radical_left",
+  "name": "Radical Left",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Radical Left",
+   "area_id": "ca_h_illilouette_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the pines.",
+     "anchor": "pines",
+     "lengthM": 30,
+     "station": "two small pines, reached by heading climbers right"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel.",
+     "anchor": "pine",
+     "lengthM": 37,
+     "station": "large pine above a big ledge"
+    },
+    {
+     "n": 3,
+     "notes": "Third rappel.",
+     "lengthM": 35,
+     "station": "top of pitch 4, reached heading climbers left"
+    },
+    {
+     "n": 4,
+     "notes": "Fourth rappel.",
+     "lengthM": 50,
+     "station": "top of pitch 2, straight down"
+    },
+    {
+     "n": 5,
+     "notes": "Last rappel; two ropes.",
+     "lengthM": 55,
+     "station": "ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ca_hermaphrodite_flake",
+  "name": "Hermaphrodite Flake",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Hermaphrodite Flake",
+   "area_id": "ca_stately_pleasure_dome",
+   "rappels": "Descend on foot, down and to the left, or rappel to the sandy ledge.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Use the station rather than the tree. Two 60 m ropes; descend beneath the headwall past a short vertical section.",
+     "station": "station a few feet right of a small tree, west of and beneath the headwall"
+    },
+    {
+     "n": 2,
+     "notes": "Hard to find until you are on it. A straight drop leads to the anchor atop a small arch.",
+     "station": "station tucked under the headwall"
+    },
+    {
+     "n": 3,
+     "notes": "Also hard to see. A short rappel to a station.",
+     "station": "anchor atop a small arch"
+    },
+    {
+     "n": 4,
+     "notes": "A 60 m rappel down a neighbouring route reaches the big sandy ledge.",
+     "lengthM": 60,
+     "station": "station below the arch"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "Descend on foot, down and to the left, or rappel to the sandy ledge. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_hershey_s_kiss_wonka_s_way",
+  "name": "Wonka's Way",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Wonka's Way",
+   "area_id": "ca_hershey_s_kiss",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the top of pitch 2.",
+     "anchor": "bolt and fixed nut",
+     "lengthM": 10,
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Down to the top of pitch 1.",
+     "anchor": "2 bolts",
+     "lengthM": 45,
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_low_motivation_dome_fake_hair_plastic_tits_penis_enlargement",
+  "name": "Fake Hair, Plastic Tits, Penis Enlargement",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Fake Hair, Plastic Tits, Penis Enlargement",
+   "area_id": "ca_low_motivation_dome",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single rappel of about 150 ft.",
+     "anchor": "bolts",
+     "lengthM": 46,
+     "station": "bolts atop the summit"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ca_medicine_man",
+  "name": "Medicine Man",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Medicine Man",
+   "area_id": "ca_3_north_face_apron",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two 60 m ropes reach each station.",
+     "lengthM": 47,
+     "station": "Top of P8 to the P7 anchor"
+    },
+    {
+     "n": 2,
+     "lengthM": 47,
+     "station": "P7 anchor to the P5 anchor at Shaman Ledge"
+    },
+    {
+     "n": 3,
+     "lengthM": 47,
+     "station": "P5 anchor to the P2 anchor"
+    },
+    {
+     "n": 4,
+     "lengthM": 47,
+     "station": "P2 anchor to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_resurrection_wall",
+  "name": "Resurrection Wall",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Resurrection Wall",
+   "area_id": "ca_resurrection_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Reached by climbing carefully down (belayed) from the top of the wall to this anchor, roughly 50 feet north of the pitch 4 anchor. About 180 feet down to the top of pitch 2.",
+     "anchor": "2 bolts with rings",
+     "lengthM": 55,
+     "station": "top of the wall, above the pitch 3 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "About 165 feet straight down to the base. Watch for poison oak at the bottom.",
+     "lengthM": 50,
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_solstice_buttress",
+  "name": "Solstice Buttress",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Solstice Buttress",
+   "area_id": "ca_tuttle_slab",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "To the single bolt above pitch 8.",
+     "anchor": "slung chickenhead",
+     "lengthM": 25,
+     "station": "Top of pitch 9"
+    },
+    {
+     "n": 2,
+     "notes": "To the ledge at the base of pitch 8. Reverse the third-class pitch 7 afterward.",
+     "anchor": "single bolt",
+     "lengthM": 55,
+     "station": "Top of pitch 8"
+    },
+    {
+     "n": 3,
+     "notes": "To the two-bolt anchor atop pitch 5.",
+     "anchor": "2 bolts",
+     "lengthM": 60,
+     "station": "Top of pitch 6"
+    },
+    {
+     "n": 4,
+     "notes": "To a two-bolt anchor on a slab about 50 ft left of the pitch 4 corners.",
+     "anchor": "2 bolts",
+     "lengthM": 55,
+     "station": "Top of pitch 5"
+    },
+    {
+     "n": 5,
+     "notes": "To a slung tree about 15 ft right of the pitch 3 corner.",
+     "anchor": "2 bolts",
+     "lengthM": 55,
+     "station": "Slab left of the pitch 4 corners"
+    },
+    {
+     "n": 6,
+     "notes": "Into the big gully.",
+     "anchor": "slung tree",
+     "lengthM": 50,
+     "station": "Right of the pitch 3 corner"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ca_steppin_out_2",
+  "name": "Steppin' Out",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Steppin' Out",
+   "area_id": "ca_reed_s_pinnacle_2",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Needs a fully stretched 70 m rope to reach the tree about 30 feet below and right of the last belay.",
+     "anchor": "slings around the block and rings at the top of pitch 3",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "About 100 feet down to the pitch 1 slings.",
+     "lengthM": 30,
+     "station": "tree below and right of the top belay"
+    },
+    {
+     "n": 3,
+     "notes": "A stretched 70 m rope reaches the ground. A four-rappel descent with a 60 m rope, or a double-rope descent, are alternatives.",
+     "station": "pitch 1 slings"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Needs a fully stretched 70 m rope to reach the tree about 30 feet below and right of the last belay.",
+     "anchor": "slings around the block and rings at the top of pitch 3",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "About 100 feet down to the pitch 1 slings.",
+     "lengthM": 30,
+     "station": "tree below and right of the top belay"
+    },
+    {
+     "n": 3,
+     "notes": "A stretched 70 m rope reaches the ground. A four-rappel descent with a 60 m rope is an alternative.",
+     "station": "pitch 1 slings"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ca_west_country",
+  "name": "West Country",
+  "kind": "clear-long",
+  "expect": {
+   "name": "West Country",
+   "area_id": "ca_stately_pleasure_dome",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two 60 m ropes. Slip beneath the headwall and descend past a brief vertical step.",
+     "station": "station about 4-5 feet right of a small tree, west and beneath the headwall"
+    },
+    {
+     "n": 2,
+     "notes": "Hard to spot until you are on it. Rappel straight down to the next anchor.",
+     "station": "station tucked up under the headwall"
+    },
+    {
+     "n": 3,
+     "notes": "Also hard to see; a short rappel to the next station.",
+     "station": "anchor atop a small arch, a hard-to-see spot"
+    },
+    {
+     "n": 4,
+     "notes": "A 60 m rappel down the neighbouring line reaches the big sandy ledge.",
+     "lengthM": 60,
+     "station": "next station below"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_ames_wall_2_ames_ice_hose",
+  "name": "Ames Ice Hose",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Ames Ice Hose",
+   "area_id": "co_ames_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel.",
+     "anchor": "tree",
+     "station": "Tree at the top, left side of the climb"
+    },
+    {
+     "n": 2,
+     "notes": "Slings on rock or V-threads with 60 m ropes; a two-bolt anchor can be reached with 70 m ropes.",
+     "anchor": "rock slings or V-threads",
+     "station": "Left side of the climb"
+    },
+    {
+     "n": 3,
+     "notes": "Last rappel to the ground.",
+     "anchor": "bolts",
+     "station": "Bolts on top of the first pitch"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_astral_traveller",
+  "name": "Astral Traveller",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Astral Traveller",
+   "area_id": "co_mickey_mouse_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel of about 90 ft to the ledge below.",
+     "anchor": "2 bolts",
+     "lengthM": 27,
+     "station": "Top anchors of the route"
+    },
+    {
+     "n": 2,
+     "notes": "About 180 ft over the large roof to the Captain Beyond ledge; needs a 60 m tag line.",
+     "anchor": "2 bolts",
+     "lengthM": 55,
+     "station": "Space Station ledge, two-bolt anchor"
+    },
+    {
+     "n": 3,
+     "notes": "About 150 ft double-rope rappel to the start.",
+     "anchor": "2 bolts",
+     "lengthM": 46,
+     "station": "Captain Beyond ledge, two-bolt anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_black_canyon_national_park_ice_shadowfax",
+  "name": "Shadowfax",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Shadowfax",
+   "area_id": "co_black_canyon_national_park_ice",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel down the iced chimney and over the steep curtain, close to 200 feet.",
+     "anchor": "webbing around a tree",
+     "station": "Pine tree with webbing, reached by downclimbing or a short rap over 20 feet of WI2"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel about 100 feet to the base.",
+     "anchor": "slings on a tree",
+     "station": "Pine tree with slings below the curtain"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_cloak_of_the_wolf",
+  "name": "Cloak of the Wolf",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Cloak of the Wolf",
+   "area_id": "co_land_that_time_forgot",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Recommended pairing with two 60 m ropes. Two 70 m ropes can stretch it to station 2 instead, at the cost of harder rope pulling.",
+     "station": "Top (station 4) down to station 3"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel of the three-rappel descent.",
+     "station": "Station 3 down to station 1"
+    },
+    {
+     "n": 3,
+     "notes": "Lands on the cozy perch at the start of the route.",
+     "station": "Station 1 down to the perch at the base"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_colonel_rhombus",
+  "name": "Colonel Rhombus",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Colonel Rhombus",
+   "area_id": "co_zone_1",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A single 70 m rope reaches; do not try to double-rope all the way to the top of pitch 1 or the rope will stick.",
+     "station": "Top of pitch 3 down to top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel.",
+     "station": "Top of pitch 2 down to top of pitch 1"
+    },
+    {
+     "n": 3,
+     "notes": "Double-rope rappel; avoid the cactus at the base.",
+     "station": "Top of pitch 1 down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_cottonwood_creek_sherman_to_cuba_gulch_2_sherman_climb",
+  "name": "Sherman Climb",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Sherman Climb",
+   "area_id": "co_cottonwood_creek_sherman_to_cuba_gulch",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Needs double 60 m ropes. After climbing P4, rappel first from the boulder pinch and walk to these bolts.",
+     "station": "Bolts above the crux pillar down to bolts at its base"
+    },
+    {
+     "n": 2,
+     "notes": "Walk down to the boulder.",
+     "station": "Bolts at the pillar base down to just short of the boulder above P1"
+    },
+    {
+     "n": 3,
+     "notes": "Final rappel.",
+     "station": "Boulder above P1 down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_dairygold",
+  "name": "Dairygold",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Dairygold",
+   "area_id": "co_sewemup_mesa",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel.",
+     "station": "Top of pitch 3 down to the pitch 2 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel.",
+     "station": "Pitch 2 anchor down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_defcon_1",
+  "name": "DEFCON 1",
+  "kind": "clear-list",
+  "expect": {
+   "name": "DEFCON 1",
+   "area_id": "co_grizzly_creek_wall_aka_mudwall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel, or lower the leader and bring the second up on top rope.",
+     "station": "Top of pitch 4 down to the top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Two 60 m ropes; the drop from the top of pitch 3 is a full 200 ft.",
+     "station": "Lower anchor of pitch 3 down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_denouement",
+  "name": "Denouement",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Denouement",
+   "area_id": "co_middle_mother_s",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel.",
+     "station": "Top down to the pitch 3 anchors"
+    },
+    {
+     "n": 2,
+     "notes": "Single-rope rappel.",
+     "station": "Pitch 3 anchors down to the pitch 2 anchors"
+    },
+    {
+     "n": 3,
+     "notes": "Double-rope rappel.",
+     "station": "Pitch 2 anchors down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_diagonal_2",
+  "name": "Diagonal",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Diagonal",
+   "area_id": "co_combat_rock",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel (or a single 60 m rope) to the first belay station. Do not aim for the tree that looks reachable; it is not.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel, or a single 60 m rope to downclimbable terrain, to the ground.",
+     "anchor": "3 bolts",
+     "station": "pitch 1 belay"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A single 60 m rope reaches the first belay station. Do not aim for the tree that looks reachable; it is not.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "A single 60 m rope reaches downclimbable terrain above the ground.",
+     "anchor": "3 bolts",
+     "station": "pitch 1 belay"
+    }
+   ]
+  }
+ },
+ {
+  "id": "co_doppelg_nger",
+  "name": "Doppelgänger",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Doppelgänger",
+   "area_id": "co_upper_mother_s_buttress",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Possible with one 70 m rope, or double ropes.",
+     "station": "Top down to the top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel.",
+     "station": "Top of pitch 2 down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_eagle_tower_mother_lover",
+  "name": "Eagle Tower-Mother Lover",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Eagle Tower-Mother Lover",
+   "area_id": "co_tiara_rado",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap off a slung horn to the rap anchor lower down.",
+     "anchor": "slung horn",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "Two-rope rappel to the start of the climb.",
+     "anchor": "rap anchor",
+     "station": "anchor below the summit"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_high_lonesome",
+  "name": "High Lonesome",
+  "kind": "clear-list",
+  "expect": {
+   "name": "High Lonesome",
+   "area_id": "co_umbrella_wall",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel from the top-pitch anchors to the P4 station.",
+     "station": "P5 anchors"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel down and around the corner and roof to the P3 anchors.",
+     "station": "P4 anchors"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel the rest of the way to the ground; two ropes needed, tight for 2x60 m.",
+     "station": "P3 anchors"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_loch_vale_uphill_the_inquisition",
+  "name": "The Inquisition",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Inquisition",
+   "area_id": "co_loch_vale_uphill",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 150 feet; step 10 feet right from the station.",
+     "anchor": "sling and nut",
+     "lengthM": 46,
+     "station": "Top station"
+    },
+    {
+     "n": 2,
+     "notes": "About 135 feet.",
+     "anchor": "nut and sling",
+     "lengthM": 41,
+     "station": "Atop the groove"
+    },
+    {
+     "n": 3,
+     "notes": "Land on a narrow ledge, step 5 feet left to two nuts, then about 135 feet to the ground.",
+     "anchor": "2 nuts",
+     "lengthM": 41,
+     "station": "12-inch ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_mer_dascht_we_thirst",
+  "name": "Mer Dascht (We Thirst)",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Mer Dascht (We Thirst)",
+   "area_id": "co_black_wall_the",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 100 feet, staying roughly 5 feet left of the arete to a clean ledge; a rope stretcher for a single 60 m.",
+     "anchor": "cordalette on a ledge",
+     "lengthM": 30,
+     "station": "Tip of the arete"
+    },
+    {
+     "n": 2,
+     "notes": "About 180 feet, slightly left to a good ledge; a handy spot to stash water.",
+     "anchor": "2 bolts with chains",
+     "lengthM": 55,
+     "station": "Ledge on the arete"
+    },
+    {
+     "n": 3,
+     "notes": "About 180 feet down over a roof, staying left; aim for the anchor about 50 feet left of where you touch ground. Avoid the old orange-cord anchor directly below.",
+     "anchor": "cordalette on 2 bolts",
+     "lengthM": 55,
+     "station": "Ledge with two-bolt chains"
+    },
+    {
+     "n": 4,
+     "notes": "About 180 feet, nearly straight down, slightly left.",
+     "anchor": "2 bolts with carabiners",
+     "lengthM": 55,
+     "station": "Cordalette anchor ledge"
+    },
+    {
+     "n": 5,
+     "notes": "About 140 feet to a notch where a crack begins; build a gear anchor there, or continue to the ground if the snow is fine.",
+     "anchor": "gear in the crack",
+     "lengthM": 43,
+     "station": "Base of the crack"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_monolith_spire_dewar_dihedral",
+  "name": "Monolith Spire - Dewar Dihedral",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Monolith Spire - Dewar Dihedral",
+   "area_id": "co_monument_canyon",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the pitch 2 ledge.",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "Off the back of the tower to the ground, on double ropes.",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_monument_canyon_rainbow_tower",
+  "name": "Rainbow Tower",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Rainbow Tower",
+   "area_id": "co_monument_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the notch above the second pitch.",
+     "anchor": "2 pins",
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "One double-rope rappel to the ground.",
+     "anchor": "anchor in the notch",
+     "station": "Notch above pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_napa_valley",
+  "name": "Napa Valley",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Napa Valley",
+   "area_id": "co_sunday_wall",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Walk east to it; about 160 feet to Sun Deck Ledge.",
+     "lengthM": 49,
+     "station": "Top of the neighbouring route Sun Dancer"
+    },
+    {
+     "n": 2,
+     "notes": "About 150 feet more to the ground.",
+     "lengthM": 46,
+     "station": "Sun Deck Ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_otto_s_route",
+  "name": "Otto's Route",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Otto's Route",
+   "area_id": "co_independence_monument",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel from the top past Lunch Box Ledge down to the large shelf containing the Time Tunnel."
+    },
+    {
+     "n": 2,
+     "notes": "Walk down the small tunnel, then make a short rappel to a large ledge, the top of the second pitch."
+    },
+    {
+     "n": 3,
+     "notes": "A final double-rope rappel from the edge of the ledge (the top of pitch one) reaches the ground."
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_portal",
+  "name": "Portal",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Portal",
+   "area_id": "co_ship_s_prow",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Replaces an older chockstone and two hexes whose webbing is cut. Downclimb to the station at about 5.7 and lower your partner to it.",
+     "anchor": "2 bolts",
+     "lengthM": 20,
+     "station": "In the top of the small right-facing dihedral (Ship of Fools), 30-40 ft north of the summit"
+    },
+    {
+     "n": 2,
+     "notes": "About 70 ft down to a pair of bolts with lap links on the left side of the big arete; the cord there may need replacing.",
+     "anchor": "2 pins, fixed stopper, cable",
+     "station": "Next station down the dihedral"
+    },
+    {
+     "n": 3,
+     "notes": "Needs a 70 m rope or two ropes to reach a big ledge with a fixed rap point on a huge flake.",
+     "lengthM": 35,
+     "station": "Bolts and lap links left of the arete"
+    },
+    {
+     "n": 4,
+     "notes": "Reaches the ground; the sling is worn and should be replaced.",
+     "anchor": "cable and sling with rings",
+     "lengthM": 35,
+     "station": "Big ledge on a huge flake"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Replaces an older chockstone and two hexes whose webbing is cut. Downclimb to the station at about 5.7 and lower your partner to it.",
+     "anchor": "2 bolts",
+     "lengthM": 20,
+     "station": "In the top of the small right-facing dihedral (Ship of Fools), 30-40 ft north of the summit"
+    },
+    {
+     "n": 2,
+     "notes": "About 70 ft down to a pair of bolts with lap links on the left side of the big arete; the cord there may need replacing.",
+     "anchor": "2 pins, fixed stopper, cable",
+     "station": "Next station down the dihedral"
+    },
+    {
+     "n": 3,
+     "notes": "Needs a 70 m rope to reach a big ledge with a fixed rap point on a huge flake.",
+     "lengthM": 35,
+     "station": "Bolts and lap links left of the arete"
+    },
+    {
+     "n": 4,
+     "notes": "Reaches the ground; the sling is worn and should be replaced.",
+     "anchor": "cable and sling with rings",
+     "lengthM": 35,
+     "station": "Big ledge on a huge flake"
+    }
+   ]
+  }
+ },
+ {
+  "id": "co_ship_of_fools",
+  "name": "Ship Of Fools",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Ship Of Fools",
+   "area_id": "co_ship_s_prow",
+   "rappels": "Rappel in 4 raps with a single 70 m rope, using every station.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel 65 feet to another fixed station.",
+     "anchor": "slung chockstone and 2 fixed hexes, steel ring",
+     "lengthM": 20
+    },
+    {
+     "n": 2,
+     "notes": "Rappel about 70 feet to a pair of bolts with lap links on the left side of the arete.",
+     "anchor": "cable on 2 pins and a stopper; 2 fixed carabiners"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel 115 feet to a big ledge; a 70 m rope or two ropes are needed.",
+     "anchor": "fixed rap on a huge flake",
+     "lengthM": 35
+    },
+    {
+     "n": 4,
+     "notes": "Rappel 115 feet to the ground; the sling needed replacing.",
+     "anchor": "fixed cable and sling with links",
+     "lengthM": 35
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel 65 feet to another fixed station.",
+     "anchor": "slung chockstone and 2 fixed hexes, steel ring",
+     "lengthM": 20
+    },
+    {
+     "n": 2,
+     "notes": "Rappel about 70 feet to a pair of bolts with lap links on the left side of the arete.",
+     "anchor": "cable on 2 pins and a stopper; 2 fixed carabiners"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel 115 feet to a big ledge; a 70 m rope is needed.",
+     "anchor": "fixed rap on a huge flake",
+     "lengthM": 35
+    },
+    {
+     "n": 4,
+     "notes": "Rappel 115 feet to the ground; the sling needed replacing.",
+     "anchor": "fixed cable and sling with links",
+     "lengthM": 35
+    }
+   ]
+  }
+ },
+ {
+  "id": "co_south_prow",
+  "name": "South Prow",
+  "kind": "clear-long",
+  "expect": {
+   "name": "South Prow",
+   "area_id": "co_sharkstooth",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap roughly 180 feet down the East Gully to a large flake wearing slings and an old piton; you pass it on the second-to-last pitch of the climb. With 50 m ropes you can rap and downscramble the last bit.",
+     "anchor": "3 pins, one of them blue",
+     "lengthM": 55,
+     "station": "Just below the south end of the summit"
+    },
+    {
+     "n": 2,
+     "notes": "About 195 feet, passing two less-trusted stations. Ends at a station with a piton, a chockstone and a wedge nut on the right. Two ropes, ideally 60 m, are recommended.",
+     "anchor": "piton, chockstone and a nut",
+     "lengthM": 59,
+     "station": "Slung flake with an old piton"
+    },
+    {
+     "n": 3,
+     "notes": "A much shorter rap reaches The Gash; then scramble down to the boulder field.",
+     "anchor": "piton, chockstone and a nut",
+     "station": "Station with a piton, chockstone and a nut"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_the_horse_and_pony_show",
+  "name": "The Horse and Pony Show",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Horse and Pony Show",
+   "area_id": "co_grizzly_creek_wall_aka_mudwall",
+   "rappels": "Two ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap or lower from the top of pitch 5 to the pitch 4 anchor.",
+     "anchor": "3 bolts",
+     "lengthM": 24,
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 2,
+     "notes": "Rap pitch 4 to the top of pitch 2.",
+     "anchor": "2 bolts",
+     "lengthM": 46,
+     "station": "top of pitch 2"
+    },
+    {
+     "n": 3,
+     "notes": "Rap pitch 2 to the ground. Two ropes are needed.",
+     "lengthM": 49,
+     "station": "ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_tiara_rado_south_oompah_tower_ethan_putterman_and_the_chocolate_factory",
+  "name": "Oompah Tower - Ethan Putterman and the Chocolate Factory",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Oompah Tower - Ethan Putterman and the Chocolate Factory",
+   "area_id": "co_tiara_rado_south",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel goes from the summit down to the top of pitch 2.",
+     "anchor": "summit anchor",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel goes from the pitch 2 ledge to the ground; double ropes are needed.",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_us_highway_550_charmin_tube",
+  "name": "Charmin Tube",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Charmin Tube",
+   "area_id": "co_us_highway_550",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel.",
+     "anchor": "tree",
+     "lengthM": 50,
+     "station": "tree above pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Or downclimb pitch 2 to the platform.",
+     "anchor": "2 bolts with rap rings",
+     "lengthM": 20,
+     "station": "rings above pitch 2, descender's right"
+    },
+    {
+     "n": 3,
+     "notes": "Optional: walk around or downclimb the snow and ice below the platform. This rap can usually be skipped with double ropes from the rings above.",
+     "anchor": "tree",
+     "lengthM": 30,
+     "station": "tree on descender's left, look for tat"
+    },
+    {
+     "n": 4,
+     "notes": "Only in low snow; the bolts are usually buried. The low-angle section can almost always be downclimbed. Continue down to the chains above pitch 1.",
+     "anchor": "bolts",
+     "lengthM": 15,
+     "station": "low on descender's left"
+    },
+    {
+     "n": 5,
+     "notes": "Final rappel to the ground.",
+     "anchor": "chains",
+     "lengthM": 60,
+     "station": "chains above pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_us_highway_550_gravity_s_rainbow",
+  "name": "Gravity's Rainbow",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Gravity's Rainbow",
+   "area_id": "co_us_highway_550",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel down to the pitch 2 anchor.",
+     "lengthM": 58,
+     "station": "pitch 3 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "A shorter rappel, perhaps 100 feet though uncertain, to an unappealing anchor made of ancient slings and a fresher rope loop around a big rock horn.",
+     "anchor": "old slings and a rope loop round a large rock horn",
+     "station": "pitch 2 anchor area"
+    },
+    {
+     "n": 3,
+     "notes": "Final rappel to the base.",
+     "lengthM": 58,
+     "station": "horn anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_us_highway_550_pony_up",
+  "name": "Pony Up",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Pony Up",
+   "area_id": "co_us_highway_550",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel.",
+     "anchor": "tree",
+     "lengthM": 50,
+     "station": "tree above pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel to the base.",
+     "anchor": "bolts",
+     "lengthM": 50,
+     "station": "bolted anchor above pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "co_where_eagles_dare",
+  "name": "Where Eagles Dare",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Where Eagles Dare",
+   "area_id": "co_main_wall_4",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A 160-foot rappel; walking off west is the alternative.",
+     "anchor": "bolted anchor with chains",
+     "lengthM": 49,
+     "station": "Just right of the descent point near the summit"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "mt_genesis_area_zack_attack",
+  "name": "Zack Attack",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Zack Attack",
+   "area_id": "mt_genesis_area",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the trees on top of pitch 3. Double ropes are needed for the descent.",
+     "anchor": "trees",
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel on double 60 m ropes to the pitch 1 anchor.",
+     "anchor": "trees",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel to the ground.",
+     "anchor": "3 pins and a nut",
+     "station": "left wall at the top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "mt_the_unnamed_wall_bingo_world",
+  "name": "Bingo World",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Bingo World",
+   "area_id": "mt_the_unnamed_wall",
+   "rappels": "A tree serves as the anchor for a single rappel of 40 m.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "anchor": "tree",
+     "lengthM": 40
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A tree serves as the anchor for a single rappel of 40 m; a 70 m rope does not reach."
+  }
+ },
+ {
+  "id": "nc_groover_variation_fischesser_finish",
+  "name": "Groover Variation (Fischesser Finish)",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Groover Variation (Fischesser Finish)",
+   "area_id": "nc_laurel_knob",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "From the anchors at the tree island, rappel and swing well to the left to the bolted anchors that serve as the seventh belay of Forbidden Fruit and the fifth of this route.",
+     "lengthM": 43
+    },
+    {
+     "n": 2,
+     "notes": "Rappel down the groove to the sixth-pitch anchors of Forbidden Fruit.",
+     "lengthM": 52
+    },
+    {
+     "n": 3,
+     "notes": "Continue down the groove to the fifth-pitch anchors of Forbidden Fruit.",
+     "lengthM": 40
+    },
+    {
+     "n": 4,
+     "notes": "Continue down Forbidden Fruit, passing the fourth-pitch belay bolts (which have no rappel rings) and a prominent roof. The third-pitch anchors sit a short way below and off to the left.",
+     "lengthM": 55
+    },
+    {
+     "n": 5,
+     "notes": "Trend left while descending; the second-pitch anchors are around 60 ft out to the left of the straight line down, so avoid swinging back right.",
+     "lengthM": 37
+    },
+    {
+     "n": 6,
+     "notes": "Rappel straight to the ground.",
+     "lengthM": 43
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nh_2_rainbow_slabs_winter_ice_2_l_anniversaire_true_colors_ice",
+  "name": "L'Anniversaire / True Colors Ice",
+  "kind": "clear-long",
+  "expect": {
+   "name": "L'Anniversaire / True Colors Ice",
+   "area_id": "nh_2_rainbow_slabs_winter_ice",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rope-stretching 140 ft rappel down to the ledge shared with Dead Easy and Livin Easy.",
+     "anchor": "pine tree",
+     "lengthM": 43,
+     "station": "8-inch pine anchor about 25-35 ft right of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel of 100-110 ft reaches the ground.",
+     "anchor": "maple tree",
+     "station": "6-inch maple at the ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nh_cannon_ice_climbs_omega",
+  "name": "Omega",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Omega",
+   "area_id": "nh_cannon_ice_climbs",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A double-rope rappel reaches the cave.",
+     "anchor": "V-threads",
+     "station": "top of the climb, on a snowy ledge about 20 ft right"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the ground.",
+     "anchor": "fixed pins",
+     "station": "in the cave"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nh_inferno",
+  "name": "Inferno",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Inferno",
+   "area_id": "nh_inferno_atlantis_area",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two-rope rappel to the tree ledge.",
+     "station": "cliff top"
+    },
+    {
+     "n": 2,
+     "notes": "Another two-rope rappel to the ground.",
+     "station": "tree ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nh_old_route_direct",
+  "name": "Old Route Direct",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Old Route Direct",
+   "area_id": "nh_11_pine_mountain",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two-rope rappel to the double-bolt anchor on the neighbouring route Contact, off to the right.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the ground.",
+     "anchor": "2 bolts",
+     "station": "Contact anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nm_frontera_2_orion",
+  "name": "Orion",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Orion",
+   "area_id": "nm_frontera",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Full 60 m, ropes knotted.",
+     "lengthM": 60,
+     "station": "last anchor at the top"
+    },
+    {
+     "n": 2,
+     "notes": "Just reaches the ground; knot the ends.",
+     "anchor": "chains",
+     "lengthM": 60,
+     "station": "ledge below a big shrub beside the left-facing wall"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_frontera_2_space_oddity",
+  "name": "Space Oddity",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Space Oddity",
+   "area_id": "nm_frontera",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Full 60 m, ropes knotted.",
+     "lengthM": 60,
+     "station": "last anchor at the top"
+    },
+    {
+     "n": 2,
+     "notes": "Barely reaches the ground; knot the ends.",
+     "anchor": "chains",
+     "lengthM": 60,
+     "station": "ledge below a big shrub beside the left-facing wall"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_frontera_a_star_is_born",
+  "name": "A Star is Born",
+  "kind": "clear-long",
+  "expect": {
+   "name": "A Star is Born",
+   "area_id": "nm_frontera",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Full 60 m, ropes knotted.",
+     "lengthM": 60,
+     "station": "last anchor at the top"
+    },
+    {
+     "n": 2,
+     "notes": "Barely reaches the start; knot the ends.",
+     "lengthM": 60,
+     "station": "ledge below a big shrub beside a left-facing wall"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_frontera_andromeda_pain",
+  "name": "Andromeda Pain",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Andromeda Pain",
+   "area_id": "nm_frontera",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single bolt on a boulder at the start of the downclimb; knot the ropes.",
+     "anchor": "2 bolts",
+     "lengthM": 60,
+     "station": "southwest of the summit, reached by scrambling down boulders west"
+    },
+    {
+     "n": 2,
+     "notes": "Barely reaches the ground.",
+     "anchor": "chains",
+     "lengthM": 60,
+     "station": "ledge below a big shrub beside the left-facing wall"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_frontera_artemis_bliss",
+  "name": "Artemis Bliss",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Artemis Bliss",
+   "area_id": "nm_frontera",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Full 60 m, ropes knotted.",
+     "lengthM": 60,
+     "station": "last anchor at the top"
+    },
+    {
+     "n": 2,
+     "notes": "Barely reaches the ground; knot the ends.",
+     "anchor": "chains",
+     "lengthM": 60,
+     "station": "ledge below a big shrub beside the left-facing wall"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_revenge_of_the_elderly",
+  "name": "Revenge of the Elderly",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Revenge of the Elderly",
+   "area_id": "nm_gemstone_east",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two 60 m ropes; about 150 feet.",
+     "anchor": "2 bolts with chains",
+     "lengthM": 46,
+     "station": "top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Keep the rings facing climber's right (west) or the ropes jam. Lands at the base of the neighbouring route; about 135 feet to the start of this one.",
+     "anchor": "rope in tubular webbing with two rings",
+     "station": "cave and tunnel at the top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nm_west_face_2",
+  "name": "West Face",
+  "kind": "clear-list",
+  "expect": {
+   "name": "West Face",
+   "area_id": "nm_middle_rabbit_ear",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A single 70 m rope reaches the saddle by the neighbouring feature; scramble down the steep west gully and through a hole to a ledge.",
+     "anchor": "sling on a tree",
+     "station": "near the summit"
+    },
+    {
+     "n": 2,
+     "notes": "Two-rope rappel; 60 m ropes are fine. Ropes tend to twist on the pull.",
+     "anchor": "2 bolts",
+     "station": "ledge reached through a hole below the saddle"
+    },
+    {
+     "n": 3,
+     "notes": "A second two-rope rappel reaches the ground; also prone to twisting.",
+     "station": "similar ledge below"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nv_aeolian_wall_2_taco_tuesday",
+  "name": "Taco Tuesday",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Taco Tuesday",
+   "area_id": "nv_aeolian_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "60 m to the head of the garbage chute, the gully of huge chockstones on Jedi Mind Tricks, skier's left.",
+     "lengthM": 60,
+     "station": "Pitch 6 rappel anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Down the garbage chute.",
+     "lengthM": 40,
+     "station": "Top of the garbage chute"
+    },
+    {
+     "n": 3,
+     "notes": "To the start of the route.",
+     "anchor": "bolts",
+     "lengthM": 60,
+     "station": "Bolted anchor reached by scrambling down"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nv_bighorn_buttress",
+  "name": "Bighorn Buttress",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Bighorn Buttress",
+   "area_id": "nv_lost_creek_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Descend to the bolted anchor that ends pitch 3.",
+     "station": "fixed gear in the summit boulder"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to an anchor on a ledge right of the route; two ropes needed, a single 70 m will not work.",
+     "anchor": "bolts",
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel to the ledge near the start.",
+     "station": "ledge right of the route"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "nv_forbidden_fruit",
+  "name": "Forbidden Fruit",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Forbidden Fruit",
+   "area_id": "nv_eden_wall",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two 70 m ropes.",
+     "station": "Slung horn on top"
+    },
+    {
+     "n": 2,
+     "anchor": "bolts",
+     "station": "First bolted station, trending climber's left"
+    },
+    {
+     "n": 3,
+     "anchor": "bolts",
+     "station": "Second bolted station"
+    },
+    {
+     "n": 4,
+     "anchor": "bolts",
+     "station": "Third bolted station"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ny_center_of_progress_whisper_to_jesus",
+  "name": "Whisper to jesus",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Whisper to jesus",
+   "area_id": "ny_center_of_progress",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double ropes down to the fixed anchor at the top of pitch 1.",
+     "station": "Red pine at the top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "Double ropes to the ground.",
+     "station": "Fixed anchor at the top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ny_hard_times_2",
+  "name": "Hard Times",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Hard Times",
+   "area_id": "ny_moss_cliff",
+   "rappels": "Walk down the big depression right of the wall; one 75 ft rappel reaches the base.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel with two ropes to the tree island ledge.",
+     "anchor": "fixed anchor",
+     "station": "top of the route"
+    },
+    {
+     "n": 2,
+     "notes": "A second rappel with two ropes reaches the ground.",
+     "anchor": "fixed anchor",
+     "station": "tree island ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ny_madame_grunnebaum_s_wulst",
+  "name": "Madame Grunnebaum's Wulst",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Madame Grunnebaum's Wulst",
+   "area_id": "ny_f_the_guides_wall",
+   "rappels": "With a single 60 m rope, 2 rappels from bolts on the Northern Pillar side of the buttress.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel down the side of the northern pillar.",
+     "anchor": "bolts",
+     "station": "top bolts, hidden behind a large boulder on climber's right"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel to the ground. One long mostly-free rappel with two 60 m ropes is an alternative.",
+     "anchor": "bolts",
+     "station": "second set of bolts below"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel down the side of the northern pillar.",
+     "anchor": "bolts",
+     "station": "top bolts, hidden behind a large boulder on climber's right"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel to the ground.",
+     "anchor": "bolts",
+     "station": "second set of bolts below"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ny_potter_mountain_cliff_wild_things_wall_link_up",
+  "name": "Wild Things Wall Link-up",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Wild Things Wall Link-up",
+   "area_id": "ny_potter_mountain_cliff",
+   "rappels": "Double ropes required for rappelling.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double ropes down to the belly button ledge.",
+     "station": "Top bolted anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Double ropes to the ground.",
+     "station": "Belly button ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_spirit_of_adventure",
+  "name": "Spirit of Adventure",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Spirit of Adventure",
+   "area_id": "ny_moss_cliff",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel with two 60 m ropes to the ledge at the base of the first pitch.",
+     "anchor": "bolted anchors",
+     "station": "Top of the climb"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel again to the base of the cliff.",
+     "anchor": "",
+     "station": "Tree island ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_the_last_will_be_first",
+  "name": "The Last Will Be First",
+  "kind": "reword-list",
+  "expect": {
+   "name": "The Last Will Be First",
+   "area_id": "ny_h_the_arrow_wall_cck",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the big ledge; the ropes land right at the start of pitch 2, so call out before throwing them.",
+     "anchor": "bolt anchor",
+     "station": "Top of the climb"
+    },
+    {
+     "n": 2,
+     "notes": "Two 60 m ropes reach the ground, or a single rope reaches a third bolted station.",
+     "anchor": "bolt anchor on the left",
+     "station": "Big ledge"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the big ledge; the ropes land right at the start of pitch 2, so call out before throwing them.",
+     "anchor": "bolt anchor",
+     "station": "Top of the climb"
+    },
+    {
+     "n": 2,
+     "notes": "A single rope reaches a third bolted station.",
+     "anchor": "bolt anchor on the left",
+     "station": "Big ledge"
+    }
+   ]
+  }
+ },
+ {
+  "id": "or_illumination_rock_2_skylight",
+  "name": "Skylight",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Skylight",
+   "area_id": "or_illumination_rock",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel tat on the ridge may be buried under rime, so a bollard can be used instead.",
+     "anchor": "bollard",
+     "station": "summit ridge"
+    },
+    {
+     "n": 2,
+     "notes": "Existing station. Double 70 m ropes reach the base from here.",
+     "anchor": "2 pins and cord",
+     "station": "climber's left of the skylight"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "or_k_9_shanghai",
+  "name": "K-9 Shanghai",
+  "kind": "clear-list",
+  "expect": {
+   "name": "K-9 Shanghai",
+   "area_id": "or_5_lost_dog_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel to the top of pitch 2.",
+     "anchor": "bolted anchors",
+     "station": "Top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Two-rope rappel to the ground. The roof overhangs, so the pitch 1 anchors are hard to reach from a hanging rope.",
+     "anchor": "bolted anchors",
+     "station": "Top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "or_ne_face_5_11a_or_5_8_c2",
+  "name": "NE Face (5.11a or 5.8 C2)",
+  "kind": "clear-list",
+  "expect": {
+   "name": "NE Face (5.11a or 5.8 C2)",
+   "area_id": "or_steins_pillar_2",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two-rope rappel to the pitch 3 anchor. Watch for stuck ropes on this first rappel.",
+     "anchor": "bolts",
+     "station": "Pitch 5 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Two-rope rappel to the ground.",
+     "anchor": "bolts",
+     "station": "Pitch 3 anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "qc_1_gauche_la_l_gende_personelle",
+  "name": "La légende personelle",
+  "kind": "clear-long",
+  "expect": {
+   "name": "La légende personelle",
+   "area_id": "qc_1_gauche",
+   "rappels": "Two ropes required for the rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the pitch 2 anchor on the wooded ledge.",
+     "lengthM": 60,
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the ground.",
+     "lengthM": 50,
+     "station": "Top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "qc_cap_trinit_la_vire_du_cur_dallaire",
+  "name": "La Vire du Curé Dallaire",
+  "kind": "clear-long",
+  "expect": {
+   "name": "La Vire du Curé Dallaire",
+   "area_id": "qc_cap_trinit",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Start of the descent.",
+     "station": "P7 anchor down to P6 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Use the directional bolt, which has two carabiners. The P5 belay has no rappel rings.",
+     "station": "P6 anchor down to P4 anchor"
+    },
+    {
+     "n": 3,
+     "notes": "Do not continue to P2: the rope would jam behind a large boulder.",
+     "station": "P4 anchor down to P3 anchor"
+    },
+    {
+     "n": 4,
+     "notes": "Reach the P1 belay.",
+     "station": "P3 anchor down to P1 anchor"
+    },
+    {
+     "n": 5,
+     "notes": "Use the extra rope left at the P1 anchor.",
+     "lengthM": 45,
+     "station": "P1 anchor down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "sd_international_chimney",
+  "name": "International Chimney",
+  "kind": "clear-list",
+  "expect": {
+   "name": "International Chimney",
+   "area_id": "sd_spire_three",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel.",
+     "station": "Summit anchor down to the pitch 2 anchors in the chimney"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel.",
+     "station": "Pitch 2 anchors down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "sd_mark_and_tim_s_excellent_adventure",
+  "name": "Mark and Tim's Excellent Adventure",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Mark and Tim's Excellent Adventure",
+   "area_id": "sd_loebers_leap",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "One-rope rappel; reach the anchor by the traverse ledge.",
+     "station": "Pitch 2 anchor down to the pitch 1 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Two ropes.",
+     "station": "Pitch 1 anchor down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "sd_spire_one_east_chimney",
+  "name": "Spire One East Chimney",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Spire One East Chimney",
+   "area_id": "sd_spire_one",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 40 feet.",
+     "anchor": "bolts",
+     "lengthM": 12,
+     "station": "Upper bolts down to the ledge holding the lower bolts"
+    },
+    {
+     "n": 2,
+     "notes": "About 110 feet. A 70 m rope just reaches with a few feet to spare; with a shorter rope use a double-rope rappel.",
+     "anchor": "bolts",
+     "lengthM": 34,
+     "station": "Pitch 1 bolts on the ledge down to the start of the chimney"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "About 40 feet.",
+     "anchor": "bolts",
+     "lengthM": 12,
+     "station": "Upper bolts down to the ledge holding the lower bolts"
+    },
+    {
+     "n": 2,
+     "notes": "About 110 feet. A 70 m rope just reaches with a few feet to spare; a 60 m rope does not.",
+     "anchor": "bolts",
+     "lengthM": 34,
+     "station": "Pitch 1 bolts on the ledge down to the start of the chimney"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sd_the_buck_stops_here_aka_the_truman_motto",
+  "name": "The Buck Stops Here (AKA \"The Truman Motto\")",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Buck Stops Here (AKA \"The Truman Motto\")",
+   "area_id": "sd_truman_tower",
+   "rappels": "Two 60 m ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two ropes are used for the rappels.",
+     "station": "Summit down to the horn at the belay station on top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel of the route.",
+     "station": "The horn down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "tx_mark_of_the_beast",
+  "name": "Mark of the Beast",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Mark of the Beast",
+   "area_id": "tx_devil_s_slide",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Two ropes needed.",
+     "station": "Pitch 3 rap anchors down to the pitch 1 anchors near the Fatman Flake"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel.",
+     "station": "Pitch 1 anchors down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_adrenaline_circus",
+  "name": "Adrenaline Circus",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Adrenaline Circus",
+   "area_id": "ut_podunk_mesa_tower",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "All stations are bolted.",
+     "station": "Summit down to the top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "About 160 feet.",
+     "lengthM": 49,
+     "station": "Top of pitch 3 down to the base"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_cornered",
+  "name": "Cornered",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Cornered",
+   "area_id": "ut_matador_the",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Downclimb from the summit to the two pins, then drop about 14 m to the fixed anchor on the ledge at the notch.",
+     "anchor": "two-pin summit anchor",
+     "lengthM": 14,
+     "station": "Summit to the belay ledge anchor"
+    },
+    {
+     "n": 2,
+     "notes": "From the ledge's fixed anchor, about 46 m to the ground.",
+     "anchor": "fixed anchor",
+     "lengthM": 46,
+     "station": "Notch ledge to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_direct_south_face",
+  "name": "Direct South Face",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Direct South Face",
+   "area_id": "ut_pawn_the",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Short rappel.",
+     "station": "Summit down to the top of pitch 5"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel.",
+     "station": "Top of pitch 5 down to pitch 4"
+    },
+    {
+     "n": 3,
+     "notes": "Double-rope rappel.",
+     "station": "Pitch 4 down to pitch 2"
+    },
+    {
+     "n": 4,
+     "notes": "Double-rope rappel.",
+     "station": "Pitch 2 down to the ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_in_search_of_suds",
+  "name": "In Search Of Suds",
+  "kind": "clear-list",
+  "expect": {
+   "name": "In Search Of Suds",
+   "area_id": "ut_washer_woman",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "First rappel returns to the ledge beneath the last pitch.",
+     "station": "Ledge under the final headwall"
+    },
+    {
+     "n": 2,
+     "notes": "Carefully thread the anchors just past the south edge, then descend a long free-hanging rappel to a set of rap bolts. Starting over the edge is awkward. Loose rock may come down when the ropes are pulled.",
+     "station": "Anchors just over the south edge, through the arch"
+    },
+    {
+     "n": 3,
+     "notes": "With two 60 m ropes this reaches the ground. Otherwise use the best of several bolt sets and make another rappel.",
+     "station": "Rap bolts below; the ground with two 60 m ropes"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_kachina_tower_south",
+  "name": "Kachina Tower South",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Kachina Tower South",
+   "area_id": "ut_kachina_spires_the",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single rope rap north to the opposite side of the tower.",
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "Single rope rap to the notch between the towers.",
+     "anchor": "slung boulder",
+     "station": "Slung boulder"
+    },
+    {
+     "n": 3,
+     "notes": "Double rope rap from bolts to the ground; extra anchors exist about halfway down.",
+     "anchor": "bolts",
+     "station": "Bolts in the notch"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_kor_route",
+  "name": "Kor Route",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Kor Route",
+   "area_id": "ut_dolomite_spire",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Double-rope rappel from the summit anchors to the notch.",
+     "station": "Notch between the butte and the spire"
+    },
+    {
+     "n": 2,
+     "notes": "Second double-rope rappel, to the ground on the side away from the road.",
+     "station": "Ground on the east side of the tower"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_lavender_butte_the_happy_submarine_the_vipper_of_vipp",
+  "name": "The Vipper of Vipp",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Vipper of Vipp",
+   "area_id": "ut_lavender_butte_the_happy_submarine",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Straight down to the first-pitch belay.",
+     "anchor": "2 bolts",
+     "lengthM": 34,
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "To the ground.",
+     "anchor": "1 bolt and a fixed stopper",
+     "lengthM": 45,
+     "station": "First-pitch belay"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_lonely_vigil",
+  "name": "Lonely Vigil",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Lonely Vigil",
+   "area_id": "ut_lighthouse_tower",
+   "rappels": "Downclimb the summit block to the fixed anchors, then rappel the northeast side on a single 70 m rope: a short rappel to a ledge, then a long one.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A short rappel of about 50 feet from the summit pitch.",
+     "lengthM": 15,
+     "station": "Anchors atop pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "About 75 feet.",
+     "lengthM": 23,
+     "station": "Anchors in the middle of pitch 2"
+    },
+    {
+     "n": 3,
+     "notes": "About 150 feet to the ground. The northeast-side rappels work with a single 70 m rope, and the long one uses nearly all of it. The approach pitch then needs its own short rappel from its top anchors, which brings you to your packs on the southwest face.",
+     "lengthM": 46,
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_long_dong_silver_area_the_sugar_daddy",
+  "name": "The Sugar Daddy",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Sugar Daddy",
+   "area_id": "ut_long_dong_silver_area",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the end of pitch two.",
+     "anchor": "rope wrapped around a pile of dirt",
+     "lengthM": 18,
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "To the ground.",
+     "anchor": "2 bolts",
+     "lengthM": 46,
+     "station": "End of pitch two"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_longbow_chimney",
+  "name": "Longbow Chimney",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Longbow Chimney",
+   "area_id": "ut_parriot_mesa",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel from the top with two 60 m ropes.",
+     "station": "Intermediate belay on pitch 1"
+    },
+    {
+     "n": 2,
+     "notes": "Second rappel to the ground. One rope would not reach down the last pitch.",
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_low_spark",
+  "name": "Low Spark",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Low Spark",
+   "area_id": "ut_sparks_wall",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A single-rope rappel reaches the ledge at the top of pitch 1.",
+     "station": "First belay ledge"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel from the first belay ledge on double ropes, about 155 feet to the ground.",
+     "lengthM": 47,
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_north_face_4",
+  "name": "North Face",
+  "kind": "clear-long",
+  "expect": {
+   "name": "North Face",
+   "area_id": "ut_dreamspeaker",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel about 100 feet from the summit to the pitch 2 anchors.",
+     "lengthM": 30,
+     "station": "Top of pitch 2"
+    },
+    {
+     "n": 2,
+     "notes": "A second rappel of about 180 feet reaches the ground.",
+     "lengthM": 55,
+     "station": "Base"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_not_notch_canyon_punchline",
+  "name": "Punchline",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Punchline",
+   "area_id": "ut_not_notch_canyon",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down to the top of pitch two.",
+     "anchor": "3 bolts with tat",
+     "lengthM": 60,
+     "station": "Summit"
+    },
+    {
+     "n": 2,
+     "notes": "Down to the top of pitch one.",
+     "anchor": "2 bolts with rap rings",
+     "lengthM": 30,
+     "station": "Top of pitch two"
+    },
+    {
+     "n": 3,
+     "notes": "To the ground.",
+     "anchor": "2 bolts with chain",
+     "lengthM": 40,
+     "station": "Top of pitch one"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_santaquin_canyon_ice_angel_of_fear",
+  "name": "Angel of Fear",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Angel of Fear",
+   "area_id": "ut_santaquin_canyon_ice",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "A double-rope rappel with 60 m ropes from the single bolt to the cone at the base of the second pitch.",
+     "anchor": "single bolt",
+     "station": "top-out anchor"
+    },
+    {
+     "n": 2,
+     "notes": "A single-rope rappel with a 60 m rope from a tree on the climber's left of the second pitch, back to the packs.",
+     "anchor": "tree",
+     "station": "tree left of the second pitch"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_south_six_shooter_peak_south_face",
+  "name": "South Face",
+  "kind": "clear-list",
+  "expect": {
+   "name": "South Face",
+   "area_id": "ut_south_six_shooter_peak",
+   "rappels": "Two rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel from the summit back to the top of pitch 2.",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel to the ground. Move the knot over the edge to ease pulling the rope.",
+     "anchor": "slings around a block",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "Two rappels. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_sub_peak_of_meridian_tower_kora",
+  "name": "Kora",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Kora",
+   "area_id": "ut_sub_peak_of_meridian_tower",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "To the top of pitch 6.",
+     "lengthM": 35,
+     "station": "top of pitch 7"
+    },
+    {
+     "n": 2,
+     "notes": "To the bivy ledge.",
+     "lengthM": 35,
+     "station": "top of pitch 6"
+    },
+    {
+     "n": 3,
+     "notes": "To the top of pitch 4. Offset the knots if possible to ease heavy rope drag on the pull.",
+     "lengthM": 50,
+     "station": "top of pitch 5"
+    },
+    {
+     "n": 4,
+     "notes": "To the top of pitch 2.",
+     "lengthM": 40,
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 5,
+     "notes": "To the ground.",
+     "lengthM": 45,
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_the_headache",
+  "name": "The Headache",
+  "kind": "clear-long",
+  "expect": {
+   "name": "The Headache",
+   "area_id": "ut_headache_area",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to a hanging anchor below and left of the pitch 2 belay.",
+     "lengthM": 60,
+     "station": "ledge at the top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Second 60 m rappel reaches the ground.",
+     "lengthM": 60,
+     "station": "hanging anchor below and left of the pitch 2 belay"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_the_kennel_no_bark_all_beak",
+  "name": "No Bark All Beak",
+  "kind": "clear-list",
+  "expect": {
+   "name": "No Bark All Beak",
+   "area_id": "ut_the_kennel",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Single-rope rappel to the top of pitch 2.",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "Double-rope rappel to the ground. The crack on this rappel can eat the rope; the ropes were pulled from the ledge system above the first belay.",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_the_shadow_of_fear",
+  "name": "The Shadow of Fear",
+  "kind": "clear-list",
+  "expect": {
+   "name": "The Shadow of Fear",
+   "area_id": "ut_mysteron_the",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Down-climb from the summit to the topmost bolts, then rappel carefully 40 ft to the top of pitch 2.",
+     "lengthM": 12,
+     "station": "top bolts at the summit"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the ground with two ropes.",
+     "anchor": "2 bolts",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_the_weasel_formation_little_weasel_spire",
+  "name": "Little Weasel Spire",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Little Weasel Spire",
+   "area_id": "ut_the_weasel_formation",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel to the top of pitch 2.",
+     "station": "summit"
+    },
+    {
+     "n": 2,
+     "notes": "A full rappel to the ground, using two 60 m ropes.",
+     "anchor": "double anchors",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_the_weasel_formation_ozymandias",
+  "name": "Ozymandias",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Ozymandias",
+   "area_id": "ut_the_weasel_formation",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Short rap down to the shoulder; scramble down west about 150 ft, then back left along a large lower ledge to its end.",
+     "lengthM": 15,
+     "station": "anchors about 40 ft west of the top"
+    },
+    {
+     "n": 2,
+     "notes": "Lands at the pillar's west foot.",
+     "lengthM": 49,
+     "station": "anchors 10 ft below the end of the big lower ledge, above the light brown summit of the detached pillar"
+    },
+    {
+     "n": 3,
+     "notes": "Second rap to the ground.",
+     "lengthM": 46,
+     "station": "base of the pillar"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "ut_trail_of_the_navajo",
+  "name": "Trail of The Navajo",
+  "kind": "clear-list",
+  "expect": {
+   "name": "Trail of The Navajo",
+   "area_id": "ut_northside_routes",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rappel one rope to the top of pitch 7.",
+     "station": "rim anchors"
+    },
+    {
+     "n": 2,
+     "notes": "Two 60 m ropes to the top of pitch 4; traverse 10 ft left to keep the rope off the crack.",
+     "station": "top of pitch 7"
+    },
+    {
+     "n": 3,
+     "notes": "Two 60 m ropes to the top of pitch 2.",
+     "station": "top of pitch 4"
+    },
+    {
+     "n": 4,
+     "notes": "Two 60 m ropes to the ground.",
+     "station": "top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_trophy_trophy",
+  "name": "Trophy",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Trophy",
+   "area_id": "ut_trophy",
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Rap to the top of pitch 1.",
+     "lengthM": 46,
+     "station": "summit 4-bolt anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Rap to the ground.",
+     "lengthM": 46,
+     "station": "top of pitch 1"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null
+  }
+ },
+ {
+  "id": "vt_lower_ragnarock_rainbow_connection",
+  "name": "Rainbow Connection",
+  "kind": "clear-long",
+  "expect": {
+   "name": "Rainbow Connection",
+   "area_id": "vt_lower_ragnarock",
+   "rappels": "Two 60 m ropes required for descent.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "Full-rope free-hanging rappel with two 60 m ropes to a station level with the pitch 1 anchor.",
+     "lengthM": 60,
+     "station": "top of pitch 3"
+    },
+    {
+     "n": 2,
+     "notes": "Second full-rope rappel to the base. Knot the rope ends.",
+     "lengthM": 60,
+     "station": "station level with pitch 1 anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": null,
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "wa_orange_wall_heart_of_stone",
+  "name": "Heart of Stone",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Heart of Stone",
+   "area_id": "wa_orange_wall",
+   "rappels": "Rappel on one 70 m rope, with an anchor added atop pitch 4.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "With twin 60 m ropes, rappel to the station partway up pitch 4. A 70 m rope can instead use an anchor added at the top of pitch 4.",
+     "station": "Top of pitch 5"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the top of pitch 2.",
+     "station": "Station partway up pitch 4"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel to the ground.",
+     "station": "Top of pitch 2"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "With one 70 m rope, rappel to the anchor added at the top of pitch 4.",
+     "station": "Top of pitch 5"
+    },
+    {
+     "n": 2,
+     "notes": "Rappel to the top of pitch 2.",
+     "station": "Station partway up pitch 4"
+    },
+    {
+     "n": 3,
+     "notes": "Rappel to the ground.",
+     "station": "Top of pitch 2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa_the_bad_and_the_ugly_finished_business",
+  "name": "Finished Business",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Finished Business",
+   "area_id": "wa_the_bad_and_the_ugly",
+   "rappels": "With one 70 m rope, three rappels: to the pitch two anchor, to a bolted anchor by a tree, then to the ground in the gully that has a fixed rope. Walk back up from there to your packs.",
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "To the pitch 2 anchor with a single 60 or 70 m rope.",
+     "station": "Pitch 3 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "To the ground with two 60 m ropes, or on a single 70 m rope to a bolted anchor by a tree and then one more rappel to the gully.",
+     "station": "Pitch 2 anchor"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "To the pitch 2 anchor with a single 60 or 70 m rope.",
+     "station": "Pitch 3 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "On a single 70 m rope, to a bolted anchor by a tree and then one more rappel to the gully.",
+     "station": "Pitch 2 anchor"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wy_the_sphinx_tower_antigone",
+  "name": "Antigone",
+  "kind": "reword-list",
+  "expect": {
+   "name": "Antigone",
+   "area_id": "wy_the_sphinx_tower",
+   "rappels": null,
+   "rappel_count_note": null,
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "From the top, one rappel with a 60 m rope to the P2 anchor.",
+     "station": "P2 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "A second rope-stretching rappel reaches the ground, uphill of the route start.",
+     "station": "Ground"
+    }
+   ]
+  },
+  "set": {
+   "rappel_detail": [
+    {
+     "n": 1,
+     "notes": "From the top, one rappel with a 60 m rope to the P2 anchor.",
+     "station": "P2 anchor"
+    },
+    {
+     "n": 2,
+     "notes": "Another rope-stretching rappel reaches the ground, uphill of the route start.",
+     "station": "Ground"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ab_gobi_buttress_gobi_65",
+  "name": "Gobi 65",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Gobi 65",
+   "area_id": "ab_gobi_buttress",
+   "rappels": "Double ropes required for rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_hall_of_legends_mid_leap_dahteste",
+  "name": "Dahteste",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Dahteste",
+   "area_id": "az_hall_of_legends_mid_leap",
+   "rappels": "Rappel-in access requires an 80 m rope or two ropes; climb out and lower or rappel from top anchor.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel-in access requires an 80 m rope; climb out and lower or rappel from the top anchor."
+  }
+ },
+ {
+  "id": "az_midori_corner",
+  "name": "Midori Corner",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Midori Corner",
+   "area_id": "az_main_wall_north",
+   "rappels": "Double 60 m ropes from the Impaired Rendition anchors to the north; use care reaching them.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from the Impaired Rendition anchors to the north; use care reaching them. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_no_sweat_arete",
+  "name": "No Sweat Arete",
+  "kind": "reword-line",
+  "expect": {
+   "name": "No Sweat Arete",
+   "area_id": "az_hackberry_creek",
+   "rappels": "Two ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_ranger_danger_wall_chinatown",
+  "name": "Chinatown",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Chinatown",
+   "area_id": "az_ranger_danger_wall",
+   "rappels": "Two ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "az_stoner_s_boner",
+  "name": "Stoner's Boner",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Stoner's Boner",
+   "area_id": "az_chimney_rock",
+   "rappels": "Two ropes or one 70 m rope; with a 60 m rope downclimb the final 10–20 ft.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One 70 m rope reaches; with a 60 m rope downclimb the final 10–20 ft."
+  }
+ },
+ {
+  "id": "bc_south_gully_mushy_peas",
+  "name": "Mushy Peas",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Mushy Peas",
+   "area_id": "bc_south_gully",
+   "rappels": "Two 60 m ropes or one 70 m rope required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One 70 m rope is required."
+  }
+ },
+ {
+  "id": "bc_yak_peak_beckey_route_speedway",
+  "name": "Beckey route/Speedway",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Beckey route/Speedway",
+   "area_id": "bc_yak_peak",
+   "rappels": "Two ropes for route rappels; east-side summit walk-off is another option.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded. The east-side summit walk-off is another option."
+  }
+ },
+ {
+  "id": "bc_yak_peak_somwow_seven_one_move_wonders_of_the_world",
+  "name": "SOMWOW - Seven One Move Wonders Of the World",
+  "kind": "reword-line",
+  "expect": {
+   "name": "SOMWOW - Seven One Move Wonders Of the World",
+   "area_id": "bc_yak_peak",
+   "rappels": "Two 60 m ropes from chained stations.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from chained stations. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_alley_wall_intrepid_voyage",
+  "name": "Intrepid Voyage",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Intrepid Voyage",
+   "area_id": "ca_alley_wall",
+   "rappels": "Two 60 m ropes or one 70 m rope required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One 70 m rope is required."
+  }
+ },
+ {
+  "id": "ca_attitude_is_everything",
+  "name": "Attitude is Everything",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Attitude is Everything",
+   "area_id": "ca_left_of_the_regular_route",
+   "rappels": "Two 60 m ropes barely reach.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_bush_the_imbecile_tranquility_wall",
+  "name": "Bush the Imbecile - Tranquility Wall",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Bush the Imbecile - Tranquility Wall",
+   "area_id": "ca_sixth_canyon",
+   "rappels": "Rappelling requires two 60 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_grand_central",
+  "name": "Grand Central",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Grand Central",
+   "area_id": "ca_north_buttress_2",
+   "rappels": "Two 60 m ropes for rappels from pitches 1–5; pitch 6 has no anchor and requires walking off.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded. Pitch 6 has no anchor and requires walking off."
+  }
+ },
+ {
+  "id": "ca_granitology",
+  "name": "Granitology",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Granitology",
+   "area_id": "ca_northeast_face",
+   "rappels": "Rappelling requires two ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_keeler_needle_keelhaul",
+  "name": "Keelhaul",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Keelhaul",
+   "area_id": "ca_keeler_needle",
+   "rappels": "Two 60 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_king_for_a_day",
+  "name": "King for a Day",
+  "kind": "reword-line",
+  "expect": {
+   "name": "King for a Day",
+   "area_id": "ca_mecca",
+   "rappels": "Rappel with two ropes, or use one 60 m rope and swing left to neighboring anchors.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "With one 60 m rope, swing left to the neighboring anchors."
+  }
+ },
+ {
+  "id": "ca_king_wall_big_white_spot",
+  "name": "Big White Spot",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Big White Spot",
+   "area_id": "ca_king_wall",
+   "rappels": "Two 60 m ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_nowhere_man",
+  "name": "Nowhere Man",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Nowhere Man",
+   "area_id": "ca_nowhere_man",
+   "rappels": "A 70 m rope only just reaches the ground; two ropes are an alternative.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A 70 m rope only just reaches the ground."
+  }
+ },
+ {
+  "id": "ca_pennyroyal_arches_disorderly_conduct",
+  "name": "Disorderly Conduct",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Disorderly Conduct",
+   "area_id": "ca_penny_royal_arches",
+   "rappels": "Rappelling requires two 50 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_pinky_paralysis",
+  "name": "Pinky Paralysis",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Pinky Paralysis",
+   "area_id": "ca_af_finger_lickin_area",
+   "rappels": "One two-rope rappel or two single-rope rappels from the chains.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Two single-rope rappels from the chains."
+  }
+ },
+ {
+  "id": "ca_the_regular_route_castle_rock_spire",
+  "name": "The Regular Route (Castle Rock Spire)",
+  "kind": "reword-line",
+  "expect": {
+   "name": "The Regular Route (Castle Rock Spire)",
+   "area_id": "ca_castle_rock_spire",
+   "rappels": "Rappel descent; two ropes reduce the number of rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel descent."
+  }
+ },
+ {
+  "id": "ca_tony_s_pony",
+  "name": "Tony's Pony",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Tony's Pony",
+   "area_id": "ca_north_face_of_the_lamb",
+   "rappels": "Rappelling the route requires two 60 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ca_tree_root",
+  "name": "Tree Root",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Tree Root",
+   "area_id": "ca_sespe_gorge_black_wall",
+   "rappels": "Two rappels with two ropes; use the anchors rather than trees.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded. Use the anchors rather than trees."
+  }
+ },
+ {
+  "id": "ca_upper_poison_dome_south_face_kiss_of_the_spider_woman",
+  "name": "Kiss Of The Spider Woman",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Kiss Of The Spider Woman",
+   "area_id": "ca_upper_poison_dome_south_face",
+   "rappels": "Use a 70 m rope or two ropes for rappelling.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Use a 70 m rope for rappelling."
+  }
+ },
+ {
+  "id": "co_ankar_gate",
+  "name": "Ankar Gate",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Ankar Gate",
+   "area_id": "co_land_that_time_forgot",
+   "rappels": "Two ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_arrowplane",
+  "name": "Arrowplane",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Arrowplane",
+   "area_id": "co_arrowhead",
+   "rappels": "Two 60 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_bihedral_arete",
+  "name": "Bihedral Arete",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Bihedral Arete",
+   "area_id": "co_bihedral_upper_tier_the",
+   "rappels": "Two ropes for one rappel, or one 60 m rope for two rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Two rappels on one 60 m rope."
+  }
+ },
+ {
+  "id": "co_chicken_rock_down_on_my_cluck",
+  "name": "Down on My Cluck",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Down on My Cluck",
+   "area_id": "co_chicken_rock",
+   "rappels": "Two ropes allow one rappel; otherwise make two rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Two rappels."
+  }
+ },
+ {
+  "id": "co_flora_dora",
+  "name": "Flora Dora",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Flora Dora",
+   "area_id": "co_middle_mother_s",
+   "rappels": "Three double-rope rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_holy_cross_notch_mountain_dismas",
+  "name": "Dismas",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Dismas",
+   "area_id": "co_holy_cross_notch_mountain",
+   "rappels": "V-thread rappel; double ropes reach the ground.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "V-thread rappel. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_northwest_rib",
+  "name": "Northwest Rib",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Northwest Rib",
+   "area_id": "co_curecanti_needle",
+   "rappels": "Two ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_silently_indirect",
+  "name": "Silently Indirect",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Silently Indirect",
+   "area_id": "co_sunday_wall",
+   "rappels": "Rappel from the top of Sweet Sunday Serenade using two ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from the top of Sweet Sunday Serenade. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "co_waking_life",
+  "name": "Waking Life",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Waking Life",
+   "area_id": "co_massey_wall",
+   "rappels": "Single-rope rappel to the top of pitch one, or double 70 m ropes to the ground.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope reaches the top of pitch one."
+  }
+ },
+ {
+  "id": "co_warpath",
+  "name": "Warpath",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Warpath",
+   "area_id": "co_wigwam_dome",
+   "rappels": "Two 60 m ropes are required to rappel after topping out.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "id_fjl_aka_standard_route",
+  "name": "FJL aka \"Standard Route\"",
+  "kind": "reword-line",
+  "expect": {
+   "name": "FJL aka \"Standard Route\"",
+   "area_id": "id_myrtle_2_aka_turtle_arches",
+   "rappels": "Rappel from bolt-and-chain anchors with two ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from bolt-and-chain anchors. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "id_red_rib",
+  "name": "Red Rib",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Red Rib",
+   "area_id": "id_hostess_gully_west_corridor",
+   "rappels": "Two 60 m ropes are needed to reach the ground in one rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "id_too_much_fun",
+  "name": "Too Much Fun",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Too Much Fun",
+   "area_id": "id_bumblie_rock",
+   "rappels": "Use two ropes for rappel or lowering; an 80 m rope also works for rappelling.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "An 80 m rope works for rappelling."
+  }
+ },
+ {
+  "id": "mt_leap_of_faith",
+  "name": "Leap of Faith",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Leap of Faith",
+   "area_id": "mt_frazier_lake",
+   "rappels": "Bolted anchors with rappel hardware; use two ropes to descend the route.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Bolted anchors with rappel hardware. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nc_have_and_not_need",
+  "name": "Have and Not Need",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Have and Not Need",
+   "area_id": "nc_laurel_knob",
+   "rappels": "Two 60 m ropes required to rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nc_john_rock_john_s_dirty_secret",
+  "name": "John's Dirty Secret",
+  "kind": "reword-line",
+  "expect": {
+   "name": "John's Dirty Secret",
+   "area_id": "nc_john_rock",
+   "rappels": "Two 60 m ropes required for the descent.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nc_raise_hell",
+  "name": "Raise Hell",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Raise Hell",
+   "area_id": "nc_amphitheater_the",
+   "rappels": "Fixed gear; double ropes required.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Fixed gear. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nh_future_shock",
+  "name": "Future Shock",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Future Shock",
+   "area_id": "nh_6_echo_roof",
+   "rappels": "Two-rope rappel from the ledge.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from the ledge. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "nh_girdle_traverse_of_whitehorse_ledge",
+  "name": "Girdle Traverse of Whitehorse Ledge",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Girdle Traverse of Whitehorse Ledge",
+   "area_id": "nh_7_the_slabs",
+   "rappels": "Two ropes for the 30 m rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One rappel of 30 m."
+  }
+ },
+ {
+  "id": "nv_plein_air",
+  "name": "Plein Air",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Plein Air",
+   "area_id": "nv_texas_wall_west_velvet_wall_the",
+   "rappels": "Rappel the route with two 60 m ropes.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_groovitational_pull",
+  "name": "Groovitational Pull",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Groovitational Pull",
+   "area_id": "ny_potter_mountain_cliff",
+   "rappels": "Double ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_outback_slab_adam_max_link_up",
+  "name": "Adam & Max Link-up",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Adam & Max Link-up",
+   "area_id": "ny_outback_slab",
+   "rappels": "Double ropes required for rappels.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_pegasus",
+  "name": "Pegasus",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Pegasus",
+   "area_id": "ny_lower_beer_wall",
+   "rappels": "Doubles or a tag line are required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ny_tailwinds",
+  "name": "Tailwinds",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Tailwinds",
+   "area_id": "ny_potter_mountain_cliff",
+   "rappels": "Double ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "or_limpy_express_line",
+  "name": "Limpy Express Line",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Limpy Express Line",
+   "area_id": "or_middle_limpy",
+   "rappels": "Two 60 m ropes; some stations have chains and others need added webbing.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded. Some stations have chains and others need added webbing."
+  }
+ },
+ {
+  "id": "qc_c_arabesque_arabesque",
+  "name": "Arabesque",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Arabesque",
+   "area_id": "qc_c_arabesque",
+   "rappels": "Rappels can be made without two ropes; longer ropes are preferable.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope makes the rappels; a longer one is preferable."
+  }
+ },
+ {
+  "id": "sd_barber_dihedral",
+  "name": "Barber Dihedral",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Barber Dihedral",
+   "area_id": "sd_old_people_s_dome",
+   "rappels": "Bolted anchor; double-rope rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Bolted anchor. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "sd_garfield_s_forgiven_affair",
+  "name": "Garfield's Forgiven Affair",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Garfield's Forgiven Affair",
+   "area_id": "sd_white_house_wall",
+   "rappels": "Two ropes, or traverse to Garfield Goes to WA rappel anchors.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "With one rope, traverse to the Garfield Goes to WA rappel anchors."
+  }
+ },
+ {
+  "id": "sd_pack_rat_peak_pack_rat_peak_conn_route_aka_cider_jug",
+  "name": "Pack Rat Peak Conn Route (AKA Cider Jug)",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Pack Rat Peak Conn Route (AKA Cider Jug)",
+   "area_id": "sd_pack_rat_peak",
+   "rappels": "Two ropes; anchor is one modern bolt backed up by a fixed nut.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "The anchor is one modern bolt backed up by a fixed nut. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "sd_political_prowness",
+  "name": "Political Prowness",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Political Prowness",
+   "area_id": "sd_white_house_wall",
+   "rappels": "Two ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "sd_roadside_plum",
+  "name": "Roadside Plum",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Roadside Plum",
+   "area_id": "sd_middle_marker_area",
+   "rappels": "Two ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_1200_of_more_fun",
+  "name": "1200' of more Fun",
+  "kind": "reword-line",
+  "expect": {
+   "name": "1200' of more Fun",
+   "area_id": "ut_o_crags_three_finger_canyon",
+   "rappels": "One 60 m rope for the gully descent; two 60 m ropes to rappel 1000 ft of Fun.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One 60 m rope for the gully descent."
+  }
+ },
+ {
+  "id": "ut_angel_s_ladder",
+  "name": "Angel's Ladder",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Angel's Ladder",
+   "area_id": "ut_altered_states_gully",
+   "rappels": "Two ropes required for the rappel.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_enigma_campground_route",
+  "name": "Enigma Campground Route",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Enigma Campground Route",
+   "area_id": "ut_wall_street",
+   "rappels": "Second rope recommended; alternatively rappel from one bolt.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "With one rope, rappel from a single bolt."
+  }
+ },
+ {
+  "id": "ut_enter_the_dragon_2",
+  "name": "Enter The Dragon",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Enter The Dragon",
+   "area_id": "ut_kung_fu_theater",
+   "rappels": "Two ropes required to descend from pitch two.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_kinabalu",
+  "name": "Kinabalu",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Kinabalu",
+   "area_id": "ut_east_waterfall_dome",
+   "rappels": "A 70 m rope is best; two ropes are an alternative.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A 70 m rope is best."
+  }
+ },
+ {
+  "id": "ut_moab_s_super_crack",
+  "name": "Moab's Super Crack",
+  "kind": "reword-line",
+  "expect": {
+   "name": "Moab's Super Crack",
+   "area_id": "ut_random_unsorted",
+   "rappels": "Two 60 m ropes required to rappel the route.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ {
+  "id": "ut_no_recess",
+  "name": "No Recess",
+  "kind": "reword-line",
+  "expect": {
+   "name": "No Recess",
+   "area_id": "ut_red_rock_wall",
+   "rappels": "Two ropes, or one 70 m rope to the top of Baked Bean Sandwich.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "One 70 m rope reaches the top of Baked Bean Sandwich."
+  }
+ },
+ {
+  "id": "ut_the_bishop_2",
+  "name": "The Bishop",
+  "kind": "reword-line",
+  "expect": {
+   "name": "The Bishop",
+   "area_id": "ut_north_wash",
+   "rappels": "Two 60 m ropes from the two summit rappel bolts.",
+   "rappel_count_note": null,
+   "rappel_detail": null
+  },
+  "set": {
+   "rappels": "Rappel from the two summit rappel bolts. A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ }
+]
