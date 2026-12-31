@@ -105,7 +105,8 @@ Limits:
 - A fix whose checks are red goes back to its writer once; then its branch is brought up to date with main once; then it goes to the owner.
 - A session that runs out of usage is not counted as an attempt. The manager stops it, leaves the problem with it, and continues it every hour until it gets going. This holds for the session writing a fix and for the Reviewer.
 - A session held up by anything else before it could read its brief (a question nobody answers) counts as ended. When its problem moves on, to the owner, the Senior engineer or a new session, the manager stops it, so the old brief is not picked up days later. Its conversation is kept.
-- An agent whose brief arrived late anyway is told so by the first command it runs: `show` opens with NOT WAITING ON AN AGENT NOW when no report would be accepted, and the agent changes nothing and stops.
+- An agent whose brief arrived late anyway is told so by the first command it runs. `show` opens with NOT WAITING ON AN AGENT NOW when no report would be accepted, and with NOT IN YOUR HANDS NOW when the manager has another session on the problem. Either way the agent changes nothing and stops.
+- A continued session is a copy of the one that wrote the fix, under a new id, on the same model. The one it was copied from is stopped if it was still waiting on something.
 
 ## Rules
 
@@ -139,7 +140,8 @@ The System map on the Review desk colours each part from these rows. A fix merge
 - A broken manager cannot fix itself; its own problems wait for the owner.
 - A usage limit is waited out only for the session writing a fix and for the Reviewer. A second reader held up by one still counts as having given no answer.
 - The manager learns of a usage limit from the session's own words, which Claude Code keeps on the Mac. If those cannot be read, the session counts as ended, as before.
-- Only a held-up session of a problem is stopped. A reader, a Tester or a second reader held up the same way is left, and does its reading or walk whenever it wakes.
+- Only a held-up session of a problem is stopped. A reader or a Tester held up the same way is left, and does its reading or walk whenever it wakes. A second reader is stopped only when a fix for its finding starts.
+- The warning about another session rests on the manager's state file on the Mac. Without that file, or for a command run by a person, there is no warning.
 - A session determined to cheat could edit the state file; the rules guard against mistakes.
 
 ## Where the code is

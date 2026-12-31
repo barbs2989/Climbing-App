@@ -229,9 +229,9 @@ export function fixesStarted(launches, day) { return new Set((launches || []).fi
 export const askedFor = (launches, id) => (launches || []).some((l) => l.incident === id && l.asked);
 export function limitReached(launches, id, day, max) { const s = fixesStarted(launches, day); return !askedFor(launches, id) && !s.has(id) && s.size >= max; }
 /** The session to stop when the manager moves a problem on: the one it last started for it, if that is still there and
- * only BLOCKED (it waits on a usage limit, or a prompt nobody will answer). `keep`: the session being continued. A
- * working session is never stopped here, and a finished one needs nothing. */
-export function blockedToStop(entry, list, keep) { const s = entry && entry.session !== keep ? (list || []).find((x) => x.id === entry.session) : null; return s && s.state === "blocked" ? s.id : null; }
+ * only BLOCKED (it waits on a usage limit, on a prompt nobody will answer, or on the question it closed with). A
+ * working session is never stopped here, and one that has ended needs nothing. */
+export function blockedToStop(entry, list) { const s = entry ? (list || []).find((x) => x.id === entry.session) : null; return s && s.state === "blocked" ? s.id : null; }
 /** A blocked session's own words say it ran into a USAGE LIMIT, and not a question nobody will answer. */
 export const hitLimit = (detail) => /\bhit your\b.{0,40}\blimit\b|\busage limit\b|\bout of usage\b/i.test(String(detail || ""));
 /** A session a usage limit held up: "stop" it when that is first seen, "wait" while the limit is likely still there,
@@ -416,7 +416,7 @@ if (args.includes("--selftest")) {
     must(limitStep({ session: "a" }, 1e9, 60) === "stop" && limitStep({ session: "a", limit: 1e9 - 59 * 60000 }, 1e9, 60) === "wait" && limitStep({ session: "a", limit: 1e9 - 60 * 60000 }, 1e9, 60) === "again", "a session a usage limit held up is stopped, left for an hour, then continued: it is not an attempt");
     must(blockedToStop({ session: "aaaa1111" }, list) === "aaaa1111", "a session held up before it read its brief is stopped when its problem moves on, so the brief is not delivered days later");
     must(blockedToStop({ session: "bbbb2222" }, list) === null && blockedToStop({ session: "cccc3333" }, list) === null && blockedToStop({ session: "dddd4444" }, list) === null, "a session at work is never stopped that way, and a finished or forgotten one needs nothing");
-    must(blockedToStop({ session: "aaaa1111" }, list, "aaaa1111") === null && blockedToStop(undefined, list) === null && blockedToStop({ session: "aaaa1111" }, null) === null, "the session being continued is not stopped, nor anything when the list of sessions could not be read");
+    must(blockedToStop(undefined, list) === null && blockedToStop({ session: "aaaa1111" }, null) === null, "nothing is stopped when no session is on record, or the list of sessions could not be read");
   }
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
   must(new Set(MAP.parts.map((p) => p.agent)).size === 5 && MAP.parts.every((p) => roles.includes(p.agent) && p.agent !== "senior"), "every part of the map belongs to one of the five specialists");
@@ -632,28 +632,34 @@ function writerOf(inc, role) {
 // Screens session hit a usage limit four seconds after it was started; the problem went to the owner and on to the
 // Senior engineer, and three days later the session woke on its old brief, corrected a pull request that was no longer
 // its own, could report nothing, and held the Senior engineer back for an hour. Stopped, its conversation is kept:
-// `claude --bg --resume` still continues it, and the owner can still open it.
-function retire(inc, keep) {
-  const id = blockedToStop(state.sessions[inc.id], sessions(), keep);
-  if (!id) return;
-  if (NO_AGENTS) return log("  would stop the blocked session", id, "of", inc.title);
-  const out = sh("claude", ["stop", id], { timeout: 30000 });
-  sessionList = undefined;
-  log(out == null ? "  could not stop the blocked session " + id + "; it still holds an old brief:" : "  stopped the blocked session " + id + ", so its old brief is not picked up later:", inc.title);
+// it stays in `claude agents --all` as "stopped", `claude --bg --resume` still continues it (as a copy under a new
+// id, which is what the manager records), and the owner can still open it. Tried by hand on 2026-12-30.
+// `also`: a second session to stop if it is blocked. A session that is CONTINUED is continued as a copy, so the
+// blocked original would otherwise sit there for good, with the same conversation.
+function retire(inc, also) {
+  for (const id of new Set([blockedToStop(state.sessions[inc.id], sessions()), also ? blockedToStop({ session: also }, sessions()) : null])) {
+    if (!id) continue;
+    if (NO_AGENTS) { log("  would stop the blocked session", id, "of", inc.title); continue; }
+    const out = sh("claude", ["stop", id], { timeout: 30000 });
+    sessionList = undefined;
+    log(out == null ? "  could not stop the blocked session " + id + "; it still holds an old brief:" : "  stopped the blocked session " + id + ", so its old brief is not picked up later:", inc.title);
+  }
 }
 function launch(role, inc, extra, o = {}) {
   const name = "team: " + ROLE[role] + " · " + inc.title.slice(0, 44);
   if (NO_AGENTS) { log("  would start the", ROLE[role], "on", inc.title); return "dry"; }
-  retire(inc, o.resume ? o.resume.id : null);   // the session this one replaces, if it never got going
+  retire(inc, o.resume ? o.resume.id : null);   // the session this one replaces, and the one it is a copy of
   // THE REVIEWER'S VERDICT COUNTS ONLY WITH THIS TOKEN. It is made here, handed to the Reviewer alone, and kept
   // only as a hash: the agent that wrote the fix has the same database key, but cannot record an "agree" of its own.
   let token = null;
   if (role === "reviewer") { token = crypto.randomBytes(12).toString("hex"); extra = (extra ? extra + "\n\n" : "") + "YOUR REVIEW TOKEN: " + token + "  (it goes in the `review` command, and nowhere else: not in a comment, a commit or a file)"; }
   // o.resume: the session that wrote the fix is CONTINUED (claude --bg --resume) with what is new, and keeps its model.
+  // Its model is NAMED: with flags, the continue is a copy, and a copy with no --model runs on Claude Code's default
+  // (the five continued sessions on record before 2026-12-30 all ran on opus, whatever their writer was).
   const w = o.resume || null;
   const m = w ? { model: w.model, effort: w.effort } : modelFor(role, inc.attempts || 1);
   const common = ["--permission-mode", "auto", "--disallowed-tools", "AskUserQuestion,EnterPlanMode,ExitPlanMode"];
-  const a = w ? ["--bg", "--resume", w.sessionId, ...common, "--", o.limit ? afterLimit(inc, extra) : continuedPrompt(inc, extra)] : ["--bg", "-n", name, ...common, "--model", m.model, "--effort", m.effort, "--", promptFor(role, inc, extra)];
+  const a = w ? ["--bg", "--resume", w.sessionId, ...common, ...(m.model && m.effort ? ["--model", m.model, "--effort", m.effort] : []), "--", o.limit ? afterLimit(inc, extra) : continuedPrompt(inc, extra)] : ["--bg", "-n", name, ...common, "--model", m.model, "--effort", m.effort, "--", promptFor(role, inc, extra)];
   const out = sh("claude", a, { cwd: REPO, timeout: 120000 });
   const id = out && (out.match(/\b[0-9a-f]{8}\b/) || [])[0];
   if (!id && w) { log("  could not continue session", w.id + "; a fresh one is started instead:", (out || "claude did not answer").trim().slice(0, 160)); return launch(role, inc, extra, { ...o, resume: null }); }
@@ -1127,7 +1133,7 @@ for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_a
   if (s && s.n >= 2) {
     log("  two attempts to take this fix back ended without a result; the owner is told:", inc.title);
     const r = await db("/rest/v1/system_incidents?id=eq." + inc.id, { method: "PATCH", prefer: "return=minimal", body: { take_back_at: null, take_back_by: null, updated_at: iso(), steps: (inc.steps || []).concat([{ step: "take_back_failed", at: iso(), note: "Two attempts to take this fix back ended without a result. To undo it, revert " + inc.fix_url + " on GitHub." }]) } });
-    if (r.status < 300) { delete state.sessions["back:" + inc.id]; saveState(); }
+    if (r.status < 300) { retire(inc, s.session); delete state.sessions["back:" + inc.id]; saveState(); }   // a take-back's brief says to merge a revert: it is not left to be woken later
     continue;
   }
   if (!boxOk().ok) { log("  this Mac is too busy to start a take-back now; tried again next run:", inc.title); continue; }

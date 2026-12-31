@@ -141,12 +141,18 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   are red, the manager CONTINUES the writer's own session (`claude --bg --resume`) with the Reviewer's words in
   full (up to 1,200 characters), and does not start a cold one. If that session is already at it (the owner wrote to
   it), the problem is simply put in its hands. If it cannot be continued, a fresh session is started as before.
-- **A session the manager gives up on is stopped, and an old brief says so.** A session held up before it read its
-  brief (a usage limit, a prompt nobody answers) counts as ended, but it still holds that brief. When the manager
-  moves its problem on (set aside, to the owner, to the Senior engineer, or to a new session) it stops that session
-  (`blockedToStop`, `retire`: `claude stop`, which keeps the conversation, so it can still be continued). And `show`
-  opens with NOT WAITING ON AN AGENT NOW when the problem is in a state where no report is accepted, which the brief
-  tells an agent to take as: change and report nothing, say so, stop. (On 2026-12-27 a session hit a usage limit four
+- **A session the manager gives up on is stopped, and an old brief says so.** A blocked session (held up by a
+  usage limit or a prompt nobody answers, or waiting on the question it closed with) counts as ended, but it is
+  still there with its brief. When the manager moves its problem on (set aside, to the owner, to the Senior
+  engineer, to a new session, or a take-back given up) it stops that session (`blockedToStop`, `retire`:
+  `claude stop`). A stopped session stays in `claude agents --all` and can still be continued: tried by hand on
+  2026-12-30. `show` opens with NOT WAITING ON AN AGENT NOW when the problem is in a state where no report is
+  accepted, and with NOT IN YOUR HANDS NOW when the manager's state file names another session for it (there a
+  report WOULD be accepted, and would write over the newer session's work). The brief tells an agent to take
+  either as: change and report nothing, say so, stop.
+- **A continued session is a copy, and is told its model.** `claude --bg --resume` with flags starts a copy under
+  a new id, which is the id the manager records; the session it was copied from is stopped if it is blocked. The
+  copy is given `--model` and `--effort`, or it would run on Claude Code's default whatever its writer was. (On 2026-12-27 a session hit a usage limit four
   seconds after it started; three days later one word woke it on its old brief, and it corrected a pull request the
   Senior engineer had been given, could report nothing, and held the Senior engineer back for an hour.)
 - **Held up by a usage limit is not an attempt.** A session that runs out of usage is blocked, and blocked counts
