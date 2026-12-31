@@ -317,12 +317,12 @@ the database gate, so nothing is lost while the table or the database is unavail
 
 - By hand, as the main session: `claude --agent data-manager`, then "run the next batch".
 - **By itself** (owner, 2026-12-30: "figure out a way to set them up automatically", "start them more often"). The agent
-  team's manager keeps two data sessions going (`dataTeamPass()` in `scripts/data-team/auto.mjs`, called by
+  team's manager keeps four data sessions going (`dataTeamPass()` in `scripts/data-team/auto.mjs`, called by
   `scripts/system-watch.mjs` every five minutes): when one ends, the next pass starts another.
   - Each session is a `data-manager` that does one rhythm (three fills, a re-check, a proofread, a rules audit) and
     ends. It runs on Opus, because nobody else reads the previews before they are applied. A preview writes a reading
     sheet (`~/dev/data-team/runs/<batch>-read.txt`): every value to be written, beside the quotes it rests on.
-  - Limits, in `scripts/system-team/config.json` › `dataTeam`: 2 at once, 12 starts in 24 hours, none while memory is
+  - Limits, in `scripts/system-team/config.json` › `dataTeam`: 4 at once, 40 starts in 24 hours, none while memory is
     short. After two sessions in a row that end within 15 minutes (a usage limit, a fault) the next waits 2 hours.
   - They share one checkout, `~/dev/climbmatch-data-team`. `scripts/data-team/lock.mjs` lets one plan or publish at a
     time (so the team holds one place at the database gate, never two), and one write the records at a time. An area or

@@ -114,7 +114,7 @@ present state does not allow.
 
 A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist
 (the Screens agent's area takes two, one correction and one new fix: below),
-freshest first (`launchOrder`), four fixes a day, and never while this Mac is short of memory or, for an agent
+freshest first (`launchOrder`), twelve fixes a day, and never while this Mac is short of memory or, for an agent
 that will build, already overloaded (the same limits as the note runner; the Reviewer only reads, so only memory
 holds it back). The chart says
 "Waiting for an agent" for it, not "The team is fixing this". No agent is started on a problem whose tests pass
@@ -233,10 +233,10 @@ alone for 30 days is closed. The briefs are `scripts/system-team/hunter.md` and 
 
 Owner, 2026-12-30: "when the dashboard team is calm, call more agents to look through the code and actually go through
 the browser to test things", and "we can always find more bugs". `isCalm()` in `scripts/system-watch.mjs` says when
-nobody has a problem to work on; then `pace()` lets the reader and the Tester start 20 minutes apart, up to
+nobody has a problem to work on; then `pace()` lets the reader and the Tester start 10 minutes apart, up to
 `calm.readsPerDay` and `calm.walksPerDay`, one of each at a time. It ends by itself the moment there is something to check
 or fix, or when `calm.backlog` accepted problems already wait for the daily limit of fixes. The limit of fixes is
-unchanged. What to lower first if it uses too much: those two numbers, in `scripts/system-team/config.json`.
+separate (`maxFixesPerDay`). What to lower first if it uses too much: those two numbers, in `scripts/system-team/config.json`.
 
 ### The Tester
 
@@ -298,7 +298,7 @@ brief gains `confirm-seen.md`), then the owner's to approve. `better` is one sma
   (a read the code declares; for a save, one verb from a fixed list). The Screens agent reads the reports through
   `npm run errors:read -- --places`, which prints the file and line each one points at and none of its words.
   No agent is given, or may look up, who sent a report.
-- **Limits**: one problem at a time per specialist (Screens: one correction and one new fix), 4 fixes a day the owner did not ask for, nothing started while the owner has
+- **Limits**: one problem at a time per specialist (Screens: one correction and one new fix), 12 fixes a day the owner did not ask for, nothing started while the owner has
   paused the team (the manager still measures, and the chart still updates).
 - **A job somebody unloaded is not loaded again without the owner.** Jobs do not unload themselves.
 - **A part that is broken only because something it needs is broken gets no problem of its own.**
