@@ -45539,3 +45539,54 @@ wa_mount_deception_standard, wa_mount_degenhardt_southwest_route.
 0 confirmed errors fixed, 1 flagged for human review, 9 clean.
 
 Next batch continues id-ascending from `wa_mount_degenhardt_southwest_route`.
+
+## Batch 694 — 2026-12-31 (pass 10)
+
+Mount Despair (East Route/Standard, Northeast Buttress "Bipolar Buttress"), Mount Dickerman
+(Dickerman Trail), Mount Ellinor (Southeast Chute), Mount Fairchild (Standard Route), Mount
+Fernow (Southeast Face / Leroy Basin), Mount Ferry (South Slopes), Mount Formidable (South Face /
+Southeast Ledges), Mount Fricaba (Standard Scramble), Mount Fury East Peak (Direct East Ridge).
+
+- **wa_mount_despair_east_route** — `fa` (Fred Beckey, Lloyd Anderson, Clint Kelley, July 2,
+  1939) matches HistoryLink's Beckey biography exactly. (A separate NPS North Cascades historic
+  study appears to add a third climber, Jim Crooks, to this ascent, but that source could not be
+  read directly this run to confirm it names Despair specifically rather than a different 1939
+  Beckey climb — not changed on an unconfirmed secondary mention.)
+- **wa_mount_fairchild_standard** — `fa` (Denny Pruitt, Dan Baker, Jack Christiansen, Roy Etten,
+  1963) matches the cited source exactly; `high_point_ft` (6900) is 1 ft off the area row's 6899,
+  within ordinary rounding.
+- **wa_mount_fernow_southeast_face** — `fa` (Oscar Pennington, Hermann Ulrichs, 1932) confirmed
+  by Wikipedia; `high_point_ft` (9249) and the overview's "8th-highest in Washington / 3rd-highest
+  non-volcanic" claim both match Wikipedia exactly (a lone Outdoor Project page calls it 7th —
+  not treated as grounds to change the majority figure).
+- **wa_mount_ferry_standard** — `high_point_ft` (6195) matches Wikipedia's Bailey Range figures
+  exactly (TopoQuest's 6177 is an outlier).
+- **wa_mount_formidable_south_face** — `fa` (Calder Bressler, Ray Clough, Bill Cox, Tom Myers,
+  Ptarmigan Club, July 25, 1938, first ascent on the first Ptarmigan Traverse) matches SummitPost;
+  `high_point_ft` (8325) matches the area row.
+- **wa_mount_fricaba_standard** — `fa` (Don Bechlem & Jack Newman, 1957) and `high_point_ft`
+  (7139) both match sources exactly.
+- **wa_mount_ellinor_southeast_chute** — `high_point_ft` (5944) matches SummitPost/WTA (Wikipedia's
+  5952 is within the kind of survey spread already tolerated elsewhere).
+- Confirmed and fixed: **wa_mount_fury_east_direct_east_ridge**, **wa_mount_fury_east_southeast_glaciers**
+  — both stored `high_point_ft` 8356, an older (2022) theodolite figure for East Fury's summit.
+  Eric Gilbertson's October 2024 resurvey gives 8321.5 ft (±0.1 ft), matching the peak's own area
+  row (8322) and three sibling routes on the same summit already on file at 8322 — these two were
+  the only holdouts among six routes on East/West Fury.
+- Flagged for human review, not fixed: **wa_mount_despair_northeast_buttress** — the stored FA
+  ("Eric Wehrly and Rolf Larson, July 28-29, 2014") is only partly corroborated: a 2014 trip
+  report (cascadeclimbers.com / skisickness.com, dated 7/28/2014 and apparently posted from an
+  "ewehrly" account) confirms Wehrly climbed this buttress on July 28, 2014 and names a partner
+  "Rolf," but neither the surname "Larson" nor a second day (July 29) could be confirmed from the
+  search results, and no source found states this was a first ascent of the buttress. Needs the
+  primary trip report or an AAJ entry read directly, not a guess at which detail (if any) is off.
+- Noted, not a sourced fix: **wa_mount_dickerman_dickerman_trail**'s `gear` field (and the
+  identical boilerplate on `wa_mount_ellinor_southeast_chute`) lists rope/anchor/quickdraw
+  guidance ("Rope long enough for the route and descent...", "Sport draws appropriate to route
+  and anchor layout...") on a route graded Class 1 (a hiking trail) and a snow-chute scramble
+  respectively — reads like leftover sport-climbing template text rather than a fact a source
+  could confirm or deny, so left for a human to decide on rather than SQL'd here.
+
+1 fix (2 rows), 2 flagged for human review, 7 clean.
+
+Next batch continues id-ascending from `wa_mount_fury_east_direct_east_ridge`.
