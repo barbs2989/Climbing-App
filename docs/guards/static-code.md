@@ -1026,6 +1026,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     eye, point by point, and the owner asked for the whole screen to do it in. It sits at
     `zIndex: 10000`, not the route map's 9700, because the GPS submission sheet it opens from is a
     9999 overlay; matched by file AND that literal, so a change to either fails as stale.
+    A **legal-cover** (2026-12-31): the EMPTY layer behind the Terms opened from the sign-in form. The page over it
+    is capped; the cover keeps clicks beside the page off the sign-in box, whose backdrop closes it and loses the form.
   - **THE DETECTOR ANCHORED ON `style={{` AND THE ROUTE MAP WAS OUTSIDE ITS CENSUS ENTIRELY.**
     That matches a **literal** style object, and `GPXMap` writes
     `style={fullscreen?{position:"fixed",inset:0,…}:{position:"relative"}}` — a **ternary**. So the
