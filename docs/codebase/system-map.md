@@ -149,6 +149,13 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
   tells an agent to take as: change and report nothing, say so, stop. (On 2026-12-27 a session hit a usage limit four
   seconds after it started; three days later one word woke it on its old brief, and it corrected a pull request the
   Senior engineer had been given, could report nothing, and held the Senior engineer back for an hour.)
+- **Held up by a usage limit is not an attempt.** A session that runs out of usage is blocked, and blocked counts
+  as ended, so every session started while a limit lasted used up an attempt within a quarter of an hour; after two
+  the problem left the team, and with `autoApprove` three such rounds set it aside. The manager now reads a blocked
+  session's own words (`blockedWhy`, `hitLimit`). When they name a usage limit it stops the session, leaves the
+  problem in its hands, and continues it every `limitRetryMin` minutes (`limitStep`, `outOfUsage`, `afterLimit`)
+  until it gets going; the card says so once. This holds for the session writing a fix and for the Reviewer. A
+  session blocked by anything else (a question nobody answers) is judged as before.
 - **Finishing beats starting.** A fix that was sent back goes before any problem nobody has started on
   (`launchOrder`), and the limit of four a day counts problems the team took up BY ITSELF, not sessions
   (`fixesStarted`, `limitReached`): a correction is the same fix, and what the owner approved neither waits for the
