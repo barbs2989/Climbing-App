@@ -11,6 +11,7 @@ The manager watches the whole app and hands each real problem to a specialist, a
 - Merges a fix when the rules allow, and checks it worked.
 - Once a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
 - Twice a day, has a Tester use one small part of the live app in a real browser, and the second reader check what it saw.
+- When the team is calm, starts more readers and Testers, one of each at a time.
 - Keeps two data team sessions going, which research and fill climbs, and sends their records to main.
 - Writes a heartbeat each pass and a daily summary after 7 a.m.
 
@@ -52,6 +53,8 @@ The Tester: twice a day, from 1 a.m. and at least 5 hours apart, an opus session
 
 A walk on a part that changed in the last 3 days goes first; every third goes to the walk not done the longest. One that was started and not finished, or finished only in part, comes round again after 20 hours.
 
+**Calm** means nobody has a problem to work on. A problem that only waits for tomorrow's limit, is set aside, or is live and being confirmed does not count against it. A finding waiting for the second reader does, so the team checks what it found before it looks again.
+
 The second reader: once the first (or the Tester) has ended, a fable session at medium effort traces each of its findings through the code.
 
 1. It answers yes or no for each one, with a token only it was given (`confirm` in `scripts/system-incident.mjs`).
@@ -85,8 +88,10 @@ Limits:
 |---|---|
 | Problems the team takes up by itself | 4 a day (corrections do not count again; what the manager accepted counts, what the owner pressed the button for does not) |
 | Problems per specialist | one at a time, approved ones too; in the Screens agent's area two, one correction and one new fix (`pairAreas`) |
-| Readings | 1 a day, 3 findings at most |
-| Walks of the live app | 2 a day, 4 findings a walk |
+| Readings | 1 a day, up to 10 while the team is calm; 3 findings at most |
+| Walks of the live app | 2 a day, up to 10 while the team is calm; 4 findings a walk |
+| Time between readings, and between walks, while calm | 20 minutes; one reader and one Tester at a time |
+| Accepted problems waiting for a day's fixes before it stops looking for more | 8 |
 | The Tester's browser | one at a time; closes after 12 minutes without a command, 40 in all |
 | Data team sessions | 2 at once, 12 in 24 hours; 2 hours' rest after two that end within 15 minutes |
 | Free memory needed to start an agent | 25% |

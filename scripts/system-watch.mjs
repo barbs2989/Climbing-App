@@ -268,6 +268,17 @@ export function nextWalk(walks, times, changedPart, before, at) {
   const ch = {}; for (const w of walks) if (changedPart[w.part]) ch[w.id] = changedPart[w.part];
   return nextReading(walks.map((w) => w.id), times, ch, before, at);
 }
+// WHEN THE TEAM IS CALM IT LOOKS FOR MORE (owner, 2026-12-30: "when the dashboard team is calm, call more agents to look
+// through the code and actually go through the browser to test things"; "we can always find more bugs"). Calm: nobody has
+// a problem to work on. One that only waits for tomorrow's limit does not count against it, until `backlog` of them do:
+// then there is enough to put right. What is set aside, or live and being confirmed, needs nobody.
+/** `waits(problem)`: it is accepted or open, and only the daily limit holds it back. */
+export function isCalm(problems, waits, backlog) {
+  const held = problems.filter(waits);
+  return held.length < backlog && problems.every((p) => ["waiting_owner", "live"].includes(p.state) || held.includes(p));
+}
+/** How often a reading or a walk may start now. `own`: the role's own { perDay, gapHours, hour }; `perDay`: the calm one. */
+export const pace = (own, calm, perDay) => (calm ? { perDay: Math.max(own.perDay, perDay), gap: calm.gapMinutes * 60000, hour: 0 } : { perDay: own.perDay, gap: own.gapHours * 3600000, hour: own.hour });
 /** How a finding was made: "tested" by using the live app, or "read" in the code. */
 export const foundHow = (inc) => ((inc.evidence || {}).seen ? "tested" : "read");
 // WHO GETS A RED CHECK ON MAIN. Every check belongs to the part "Checks on main", but what a check TESTS decides who
@@ -346,6 +357,15 @@ if (args.includes("--selftest")) {
       must(screens.every((id) => WALKS.some((w) => w.part === id)), "every screen of the app has a walk" + (screens.every((id) => WALKS.some((w) => w.part === id)) ? "" : " (none for " + screens.filter((id) => !WALKS.some((w) => w.part === id)).join(", ") + ")"));
       must(CFG.tester.model !== CFG.confirmer.model && MODEL_RANK.indexOf(CFG.confirmer.model) >= MODEL_RANK.indexOf(CFG.tester.model) && EFFORT_RANK.includes(CFG.tester.effort) && CFG.tester.why, "what the Tester files is checked by another model, and never a weaker one");
       gateSelftest(must, ROOT);
+    }
+    {
+      const P = (state, id) => ({ id, state }), W = (p) => p.state === "approved";
+      must(isCalm([], W, 2) && isCalm([P("waiting_owner"), P("live"), P("approved")], W, 2), "the team is calm with nothing open, and when what is open is set aside, being confirmed or waiting for tomorrow's limit");
+      must(["noticed", "assigned", "cause_found", "fix_written", "in_review", "checks"].every((s) => !isCalm([P(s)], W, 2)) && !isCalm([P("approved")], () => false, 2), "it is not calm while a problem is with somebody, or about to be");
+      must(!isCalm([P("approved"), P("approved")], W, 2), "it stops looking for more once enough waits to be put right");
+      const own = { perDay: 1, gapHours: 6, hour: 1 }, c = { gapMinutes: 20 };
+      must(pace(own, null, 10).perDay === 1 && pace(own, null, 10).gap === 6 * 3600000 && pace(own, c, 10).perDay === 10 && pace(own, c, 10).gap === 20 * 60000 && pace({ ...own, perDay: 12 }, c, 10).perDay === 12, "calm raises how often it looks and never lowers it");
+      must(CFG.calm.readsPerDay > 0 && CFG.calm.walksPerDay > 0 && CFG.calm.gapMinutes >= 10 && CFG.calm.backlog > 0 && CFG.calm.why, "how often the team looks when calm has a limit");
     }
     const CA = { "render-guards.yml": "screens", "area-count-drift.yml": "database", "odd.yml": "nobody" };
     must(agentForTests("release", ["workflow:render-guards.yml"], CA) === "screens" && agentForTests("release", ["workflow:area-count-drift.yml"], CA) === "database", "a red walk of the screens goes to the Screens agent, a red audit of the catalog to the Database agent");
@@ -1089,7 +1109,7 @@ for (const inc of await mustRead("/rest/v1/system_incidents?select=*&take_back_a
   if (id && id !== "dry") { state.sessions["back:" + inc.id] = { role: "release", session: id, at: now(), n: ((s && s.n) || 0) + 1 }; saveState(); }
 }
 
-// THE READER. Once a day (hunter.perDay; when it is more, hunter.gapHours apart) one part of the map is read against its page
+// THE READER. Once a day (hunter.perDay; when it is more, hunter.gapHours apart; more often while the team is calm) one part of the map is read against its page
 // (docs/system/<id>.md) for faults nobody has measured. It fixes nothing: what it finds is filed with
 // scripts/system-incident.mjs `found`, checked by a second reader, and only then put to the owner.
 /** What changed on main in the last three days, by part: { id: { n: commits, at: the newest, files } }. */
@@ -1110,9 +1130,15 @@ function changedParts() {
   }
   return out;
 }
+const waitsForTomorrow = (i) => (i.state === "approved" ? !i.approved_by : i.state === "noticed" && !unconfirmed(i)) && !i.fix_url && limitReached(state.launches, i.id, today(), CFG.maxFixesPerDay);
+const calm = CFG.calm && CFG.calm.enabled && !teamRow.paused && isCalm(open(), waitsForTomorrow, CFG.calm.backlog) ? CFG.calm : null;
+/** Is a session of this role still at it? One reader and one Tester at a time, however calm it is. */
+const stillAt = (role) => state.launches.filter((l) => l.role === role && now() - Date.parse(l.at) < 3 * 3600000).some((l) => sessionState(l.session) === "busy");
+const readPace = CFG.hunter && pace(CFG.hunter, calm, CFG.calm && CFG.calm.readsPerDay), walkPace = CFG.tester && pace(CFG.tester, calm, CFG.calm && CFG.calm.walksPerDay);
+if (calm && !HANDOFF) log("  the team is calm, so it looks for more: up to", readPace.perDay, "readings and", walkPace.perDay, "walks today");
 const readings = state.launches.filter((l) => l.role === "hunter"), readToday = readings.filter((l) => l.day === today()).length, lastRead = Math.max(0, ...readings.map((l) => Date.parse(l.at)));
 if (!state.readAt) { state.readAt = {}; for (const l of readings) state.readAt[l.incident.replace(/^read:/, "")] = l.at; }
-if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday < CFG.hunter.perDay && new Date().getHours() >= CFG.hunter.hour && now() - lastRead > CFG.hunter.gapHours * 3600000) {
+if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday < readPace.perDay && new Date().getHours() >= readPace.hour && now() - lastRead > readPace.gap && !stillAt("hunter")) {
   const ids = MAP.parts.map((p) => p.id).filter((id) => fs.existsSync(path.join(ROOT, "docs", "system", id + ".md")));
   const changed = changedParts(), pick = nextReading(ids, state.readAt, changed, state.readWhy || [], now()), box = boxOk("hunter");
   if (pick && NO_AGENTS) log("  would start the reader on", G.byId[pick.id].label, "(" + (pick.why === "changed" ? "changed since it was last read" : "unread the longest") + ")");
@@ -1132,18 +1158,18 @@ if (!HANDOFF && !teamRow.paused && CFG.hunter && CFG.hunter.enabled && readToday
     else {
       state.launches.push({ day: today(), at: iso(), role: "hunter", incident: "read:" + part.id, session: id, model: m.model, effort: m.effort });
       state.readAt[part.id] = iso(); state.readWhy = (state.readWhy || []).concat(pick.why).slice(-6); saveState(); sessionList = undefined;
-      log("  started the reader (" + id + ", " + m.model + ", " + m.effort + " effort) on", part.label, "(" + (ch ? "changed since it was last read" : "unread the longest") + "), reading", readToday + 1, "of", m.perDay, "today");
+      log("  started the reader (" + id + ", " + m.model + ", " + m.effort + " effort) on", part.label, "(" + (ch ? "changed since it was last read" : "unread the longest") + "), reading", readToday + 1, "of", readPace.perDay, "today");
     }
   }
 }
 
-// THE TESTER. Twice a day one small WALK of the live app (scripts/system-team/walks.json) is done in a real browser, as
+// THE TESTER. Twice a day, and more often while the team is calm, one small WALK of the live app (scripts/system-team/walks.json) is done in a real browser, as
 // a climber would (scripts/system-tester.mjs). It fixes nothing: what it sees is filed with `found … --seen`, checked by
 // the second reader, and only then put to the owner. Never beside another session that has only just been started here.
 const walked = walksDone(), startsToday = (state.walks || []).filter((w) => new Date(w.at).toLocaleDateString("en-CA") === today()).length, lastWalk = Math.max(0, ...(state.walks || []).map((w) => Date.parse(w.at)));
-if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsToday < CFG.tester.perDay && new Date().getHours() >= CFG.tester.hour && now() - lastWalk > CFG.tester.gapHours * 3600000) {
+if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsToday < walkPace.perDay && new Date().getHours() >= walkPace.hour && now() - lastWalk > walkPace.gap) {
   const pick = nextWalk(WALKS, walkTimes(WALKS, walked, state.walks || [], now()), changedParts(), state.walkWhy || [], now()), w = pick && WALKS.find((x) => x.id === pick.id), box = boxOk("tester");
-  const fresh = state.launches.some((l) => now() - Date.parse(l.at) < 10 * 60000), busy = state.launches.filter((l) => l.role === "tester" && now() - Date.parse(l.at) < 3 * 3600000).some((l) => sessionState(l.session) === "busy");
+  const fresh = state.launches.some((l) => now() - Date.parse(l.at) < 10 * 60000), busy = stillAt("tester");
   if (w && NO_AGENTS) log("  would start the Tester on", w.id, "(" + (pick.why === "changed" ? "its part changed" : "not walked the longest") + ")");
   else if (w && (fresh || busy)) log("  another session has just been started; the Tester waits for the next run");
   else if (w && !box.ok) log("  this Mac is too busy to start the Tester now (" + box.why + "); it is tried again next run");
@@ -1160,7 +1186,7 @@ if (!HANDOFF && !teamRow.paused && CFG.tester && CFG.tester.enabled && startsTod
     else {
       state.launches.push({ day: today(), at: iso(), role: "tester", incident: "walk:" + w.id, session: id, model: m.model, effort: m.effort });
       state.walks = (state.walks || []).concat({ walk: w.id, at: iso() }); state.walkWhy = (state.walkWhy || []).concat(pick.why).slice(-6); saveState(); sessionList = undefined;
-      log("  started the Tester (" + id + ", " + m.model + ", " + m.effort + " effort) on", w.id, "(" + (pick.why === "changed" ? "its part changed" : "not walked the longest") + "), walk", startsToday + 1, "of", m.perDay, "today");
+      log("  started the Tester (" + id + ", " + m.model + ", " + m.effort + " effort) on", w.id, "(" + (pick.why === "changed" ? "its part changed" : "not walked the longest") + "), walk", startsToday + 1, "of", walkPace.perDay, "today");
     }
   }
 }

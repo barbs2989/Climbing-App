@@ -229,6 +229,15 @@ Approving a finding starts the part's specialist, and the fix goes through the R
 alone for 30 days is closed. The briefs are `scripts/system-team/hunter.md` and `scripts/system-team/confirm.md`.
 `node scripts/build-system-map.mjs --part <id>` prints what the map knows about one part.
 
+### More looking while the team is calm
+
+Owner, 2026-12-30: "when the dashboard team is calm, call more agents to look through the code and actually go through
+the browser to test things", and "we can always find more bugs". `isCalm()` in `scripts/system-watch.mjs` says when
+nobody has a problem to work on; then `pace()` lets the reader and the Tester start 20 minutes apart, up to
+`calm.readsPerDay` and `calm.walksPerDay`, one of each at a time. It ends by itself the moment there is something to check
+or fix, or when `calm.backlog` accepted problems already wait for the daily limit of fixes. The limit of fixes is
+unchanged. What to lower first if it uses too much: those two numbers, in `scripts/system-team/config.json`.
+
 ### The Tester
 
 Owner, 2026-12-30: an agent whose job is to "go through the website browser and actually click through things and test
