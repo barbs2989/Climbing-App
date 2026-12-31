@@ -12,7 +12,7 @@ The manager watches the whole app and hands each real problem to a specialist, a
 - Once a day, has a reader look through one part of the app for faults nobody has measured, and a second reader check what it found.
 - Twice a day, has a Tester use one small part of the live app in a real browser, and the second reader check what it saw.
 - When the team is calm, starts more readers and Testers, one of each at a time.
-- Keeps two data team sessions going, which research and fill climbs, and sends their records to main.
+- Keeps four data team sessions going, which research and fill climbs, and sends their records to main.
 - Writes a heartbeat each pass and a daily summary after 7 a.m.
 
 ## Step by step
@@ -86,14 +86,14 @@ Limits:
 
 | What | Limit |
 |---|---|
-| Problems the team takes up by itself | 4 a day (corrections do not count again; what the manager accepted counts, what the owner pressed the button for does not) |
+| Problems the team takes up by itself | 12 a day (corrections do not count again; what the manager accepted counts, what the owner pressed the button for does not) |
 | Problems per specialist | one at a time, approved ones too; in the Screens agent's area two, one correction and one new fix (`pairAreas`) |
-| Readings | 1 a day, up to 10 while the team is calm; 3 findings at most |
-| Walks of the live app | 2 a day, up to 10 while the team is calm; 4 findings a walk |
-| Time between readings, and between walks, while calm | 20 minutes; one reader and one Tester at a time |
-| Accepted problems waiting for a day's fixes before it stops looking for more | 8 |
+| Readings | 1 a day, up to 20 while the team is calm; 3 findings at most |
+| Walks of the live app | 2 a day, up to 20 while the team is calm; 4 findings a walk |
+| Time between readings, and between walks, while calm | 10 minutes; one reader and one Tester at a time |
+| Accepted problems waiting for a day's fixes before it stops looking for more | 24 |
 | The Tester's browser | one at a time; closes after 12 minutes without a command, 40 in all |
-| Data team sessions | 2 at once, 12 in 24 hours; 2 hours' rest after two that end within 15 minutes |
+| Data team sessions | 4 at once, 40 in 24 hours; 2 hours' rest after two that end within 15 minutes |
 | Free memory needed to start an agent | 25% |
 | Processor load per core (not for the Reviewer or the second reader) | under 30 |
 | A specialist working | 3 hours, then the Senior engineer |

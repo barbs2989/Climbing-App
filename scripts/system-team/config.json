@@ -1,5 +1,5 @@
 {
-  "maxFixesPerDay": 4,
+  "maxFixesPerDay": 12,
   "pairAreas": ["screens"],
   "reviewer": true,
   "autoApprove": true,
@@ -85,24 +85,24 @@
   },
   "calm": {
     "enabled": true,
-    "gapMinutes": 20,
-    "readsPerDay": 10,
-    "walksPerDay": 10,
-    "backlog": 8,
+    "gapMinutes": 10,
+    "readsPerDay": 20,
+    "walksPerDay": 20,
+    "backlog": 24,
     "why": "The owner, 2026-12-30: when the team is calm, call more agents to read the code and test in the browser; there are always more bugs to find. It stops while a problem is being worked on, and while `backlog` accepted ones already wait for a day's fixes (two days of them), so nothing is found faster than it can be put right. The two numbers a day are what bounds the usage."
   },
   "dataTeam": {
     "enabled": true,
-    "sessions": 2,
+    "sessions": 4,
     "model": "opus",
     "effort": "medium",
-    "perDay": 12,
-    "gapMinutes": 10,
+    "perDay": 40,
+    "gapMinutes": 5,
     "maxHours": 8,
     "shortMinutes": 15,
     "restMinutes": 120,
     "shipEveryHours": 4,
-    "why": "Two at once: they research and review side by side and take turns publishing, so a third would mostly wait. This Mac has 8 GB. Opus runs the session because nobody else reads the previews, and that reading has caught wrong facts in most rounds; the roles it starts keep their own models. perDay is what bounds the usage; each session is one rhythm of three fills, a re-check, a proofread and an audit."
+    "why": "Four at once (the owner, 2026-12-30: there is room for more; it was two): they research and review side by side and take turns publishing. This Mac has 8 GB, so none starts while memory is short. Opus runs the session because nobody else reads the previews, and that reading has caught wrong facts in most rounds; the roles it starts keep their own models. perDay is what bounds the usage; each session is one rhythm of three fills, a re-check, a proofread and an audit."
   },
   "confirmer": {
     "model": "fable",
