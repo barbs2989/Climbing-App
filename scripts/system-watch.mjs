@@ -228,6 +228,10 @@ const FIXES_NOTHING = ["reviewer", "hunter", "tester", "confirmer"];
 export function fixesStarted(launches, day) { return new Set((launches || []).filter((l) => l.day === day && !FIXES_NOTHING.includes(l.role) && !l.asked).map((l) => l.incident)); }
 export const askedFor = (launches, id) => (launches || []).some((l) => l.incident === id && l.asked);
 export function limitReached(launches, id, day, max) { const s = fixesStarted(launches, day); return !askedFor(launches, id) && !s.has(id) && s.size >= max; }
+/** The session to stop when the manager moves a problem on: the one it last started for it, if that is still there and
+ * only BLOCKED (it waits on a usage limit, or a prompt nobody will answer). `keep`: the session being continued. A
+ * working session is never stopped here, and a finished one needs nothing. */
+export function blockedToStop(entry, list, keep) { const s = entry && entry.session !== keep ? (list || []).find((x) => x.id === entry.session) : null; return s && s.state === "blocked" ? s.id : null; }
 /** The Reviewer blocked the pull request AS IT IS NOW (a commit since then is a correction, and is read again). */
 export function blockedAsIs(inc, pr, st) { return inc.review_verdict === "block" && verdictFromReviewer(inc, st) && !!pr.head && ((st.reviews || {})[inc.id] || {}).head === pr.head; }
 /** What the second reader said about a finding: "yes", "no", null (nothing yet), or "bad" (not said with its token). */
@@ -400,6 +404,12 @@ if (args.includes("--selftest")) {
     must(busyFor(sent("a", "database", "approved"), [at("b", "database", "assigned", {})], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "jobs", "assigned", { senior: "x" })], P) && busyFor(sent("a", "screens", "approved", { senior: "x" }), [at("b", "screens", "assigned", { senior: "x" })], P), "every other area keeps one at a time, and so does the Senior engineer");
     must(Array.isArray(CFG.pairAreas) && CFG.pairAreas.every((a) => CFG.agents[a] && a !== "senior" && a !== "reviewer"), "pairAreas names areas that have a specialist");
     must(waitsForOwner({ id: "s1", agent: "database", evidence: { senior: "x" } }, { head: "c", files: [{ path: "src/a.tsx" }] }, {}) === DB_FILES && !!waitsForOwner({ id: "s2", agent: "screens", evidence: { senior: "x" } }, { head: "c", files: [{ path: "supabase/migrations/0700_x.sql" }] }, {}), "what waits for the owner waits for them when the Senior engineer wrote it too");
+  }
+  {
+    const list = [{ id: "aaaa1111", state: "blocked" }, { id: "bbbb2222", state: "working" }, { id: "cccc3333", state: "done" }];
+    must(blockedToStop({ session: "aaaa1111" }, list) === "aaaa1111", "a session held up before it read its brief is stopped when its problem moves on, so the brief is not delivered days later");
+    must(blockedToStop({ session: "bbbb2222" }, list) === null && blockedToStop({ session: "cccc3333" }, list) === null && blockedToStop({ session: "dddd4444" }, list) === null, "a session at work is never stopped that way, and a finished or forgotten one needs nothing");
+    must(blockedToStop({ session: "aaaa1111" }, list, "aaaa1111") === null && blockedToStop(undefined, list) === null && blockedToStop({ session: "aaaa1111" }, null) === null, "the session being continued is not stopped, nor anything when the list of sessions could not be read");
   }
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
   must(new Set(MAP.parts.map((p) => p.agent)).size === 5 && MAP.parts.every((p) => roles.includes(p.agent) && p.agent !== "senior"), "every part of the map belongs to one of the five specialists");
@@ -599,9 +609,24 @@ function writerOf(inc, role) {
   const x = l && (sessions() || []).find((y) => y.id === l.session);
   return x && x.sessionId ? { id: l.session, sessionId: x.sessionId, model: l.model, effort: l.effort, busy: !["done", "exited", "failed", "stopped", "blocked"].includes(x.state) } : null;
 }
+// A SESSION THE MANAGER HAS GIVEN UP ON IS STOPPED. A blocked session counts as ended (sessionState), but it still
+// holds the brief it never read, and one word typed into it delivers that brief whenever it comes. On 2026-12-27 a
+// Screens session hit a usage limit four seconds after it was started; the problem went to the owner and on to the
+// Senior engineer, and three days later the session woke on its old brief, corrected a pull request that was no longer
+// its own, could report nothing, and held the Senior engineer back for an hour. Stopped, its conversation is kept:
+// `claude --bg --resume` still continues it, and the owner can still open it.
+function retire(inc, keep) {
+  const id = blockedToStop(state.sessions[inc.id], sessions(), keep);
+  if (!id) return;
+  if (NO_AGENTS) return log("  would stop the blocked session", id, "of", inc.title);
+  const out = sh("claude", ["stop", id], { timeout: 30000 });
+  sessionList = undefined;
+  log(out == null ? "  could not stop the blocked session " + id + "; it still holds an old brief:" : "  stopped the blocked session " + id + ", so its old brief is not picked up later:", inc.title);
+}
 function launch(role, inc, extra, o = {}) {
   const name = "team: " + ROLE[role] + " · " + inc.title.slice(0, 44);
   if (NO_AGENTS) { log("  would start the", ROLE[role], "on", inc.title); return "dry"; }
+  retire(inc, o.resume ? o.resume.id : null);   // the session this one replaces, if it never got going
   // THE REVIEWER'S VERDICT COUNTS ONLY WITH THIS TOKEN. It is made here, handed to the Reviewer alone, and kept
   // only as a hash: the agent that wrote the fix has the same database key, but cannot record an "agree" of its own.
   let token = null;
@@ -661,15 +686,15 @@ function boxOk(role) {
 const minutesIn = (inc) => (now() - Date.parse(inc.updated_at)) / 60000;
 // Every ask is a NEW ask: an approval given earlier (to start, or for an older version of the fix) does not carry over.
 // `ask` says what Approve will mean, so the next pass does the right thing with it.
-const toOwner = (inc, reason, ask) => { (state.asks = state.asks || {})[inc.id] = ask || null; saveState(); return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: String(reason).slice(0, 600), ...((inc.evidence || {}).handed ? { evidence: { ...inc.evidence, handed: undefined } } : {}) }); };
+const toOwner = (inc, reason, ask) => { retire(inc); (state.asks = state.asks || {})[inc.id] = ask || null; saveState(); return patchIncident(inc, { state: "waiting_owner", approved_at: null, owner_reason: String(reason).slice(0, 600), ...((inc.evidence || {}).handed ? { evidence: { ...inc.evidence, handed: undefined } } : {}) }); };
 // THE TEAM IS STUCK. The owner still says whether there is another try; what changes is who makes it: the Senior engineer.
-const toSenior = (inc, reason) => { const again = !!(inc.evidence || {}).senior; inc.evidence = { ...(inc.evidence || {}), senior: (inc.evidence || {}).senior || iso(), handed: true }; (state.asks = state.asks || {})[inc.id] = null; saveState();
+const toSenior = (inc, reason) => { retire(inc); const again = !!(inc.evidence || {}).senior; inc.evidence = { ...(inc.evidence || {}), senior: (inc.evidence || {}).senior || iso(), handed: true }; (state.asks = state.asks || {})[inc.id] = null; saveState();
   return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: inc.evidence, owner_reason: (String(reason).slice(0, 380) + (again ? " Approving gives the Senior engineer another try." : " Approving hands it to the Senior engineer.") + " Nothing goes live unless the Reviewer agrees.").slice(0, 600) }); };
 const verdictIsReviewers = (inc) => verdictFromReviewer(inc, state);
 const reviewedOk = (inc, pr) => mayMergeAsReviewed(inc, pr, state, CFG.reviewer);
 const KEPT = "Set aside; nothing is asked of you. ";
 /** Set aside for good: the manager does not accept it, and nobody is waiting for an answer. */
-const setAside = (inc, reason, step, note) => { inc.evidence = { ...(inc.evidence || {}), kept: true, handed: undefined }; return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: inc.evidence, owner_reason: (KEPT + reason).slice(0, 600) }, step, note); };
+const setAside = (inc, reason, step, note) => { retire(inc); inc.evidence = { ...(inc.evidence || {}), kept: true, handed: undefined }; return patchIncident(inc, { state: "waiting_owner", approved_at: null, evidence: inc.evidence, owner_reason: (KEPT + reason).slice(0, 600) }, step, note); };
 /** The gate on a fix about to be merged. With autoApprove, one the Reviewer agreed with stops only for what the team never does alone. */
 const needsOwner = (inc, pr) => {
   const gate = waitsForOwner(inc, pr, state);

@@ -102,6 +102,8 @@ Limits:
 - A fix still not working 45 minutes after going live (150 for a red check) goes to the owner.
 - A merged fix with no successful deploy for 90 minutes goes to the owner.
 - A fix whose checks are red goes back to its writer once; then its branch is brought up to date with main once; then it goes to the owner.
+- A session held up before it could read its brief (a usage limit, a question nobody answers) counts as ended. When its problem moves on, to the owner, the Senior engineer or a new session, the manager stops it, so the old brief is not picked up days later. Its conversation is kept.
+- An agent whose brief arrived late anyway is told so by the first command it runs: `show` opens with NOT WAITING ON AN AGENT NOW when no report would be accepted, and the agent changes nothing and stops.
 
 ## Rules
 
@@ -133,6 +135,8 @@ The System map on the Review desk colours each part from these rows. A fix merge
 - Its pictures stay on the Mac; the card names the file.
 - Crashes from the iPhone app or an old copy of the site are stored but not acted on.
 - A broken manager cannot fix itself; its own problems wait for the owner.
+- A usage limit still uses up attempts: each session started while it lasts is held up at once, and after two the problem goes to the owner.
+- Only a held-up session of a problem is stopped. A reader, a Tester or a second reader held up the same way is left, and does its reading or walk whenever it wakes.
 - A session determined to cheat could edit the state file; the rules guard against mistakes.
 
 ## Where the code is
