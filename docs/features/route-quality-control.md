@@ -217,6 +217,12 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   `section` (the heading) and `fields` (the details); each covered field that is medium reads low while it is open.
   The Review desk and the nightly checker show the section's name and every value in it. A section flag is never
   fixed by the AI alone, because no one value fixes a section: it waits for the owner.
+  **The flag is in ONE PLACE on every heading** (owner note 2026-12-30: "Flag location needs to be consistent"): the
+  last thing on the heading's row, flush with its right edge, after Edit, level with the title. It used to follow the
+  title or the level, so on one page it sat anywhere from 79 to 319 px from the edge, and before Edit on the crag
+  facts sections. `HeadFlag` draws it; `SL` and `CardHead` place it, and take the heading's Edit as `action`. A
+  `SectionFlag` goes last inside `action`. The level stays beside the title. ASPECT & SUN, SEASON and WHAT IT TAKES
+  had an Edit and no flag, because their headings did not match `HEAD_KEYS`; they have one now.
   **Flag is available on EVERY level and on every mapped section** (owner note 2026-12-17: "only a locked
   one can be flagged — is that true?" It was not; the help text implied it). A section with no level yet
   still gets a bare Flag, and the chip tooltips and legend say so.
@@ -442,7 +448,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **The level on the page** (`lib/confidence.jsx`): App provides `ConfidenceCtx` ({levels, routeId,
   onFlag}) around `RouteDetail`; the shared heading components `SL` (core) and `CardHead` (`src/components/CardHead.tsx`) map their
   text to a form key through `headKey` / `HEAD_KEYS` and render `ConfChip` (High / Med. /
-  Low, with a ⚑ Flag button — headings, plus the grade's own chip, level only, beside *Composite Grade* in
+  Low) beside the title and `HeadFlag` (the ⚑ button) at the right end of the row — headings, plus the grade's own chip, level only, beside *Composite Grade* in
   `TechStats`, whose cards carry `SectionFlag` on the heading). No legend line explains the levels (owner removed it 2026-11-11). The
   page carries the chips alone. Every pencil on the page goes through `openFix` in `RouteDetail.jsx`: a HIGH
   field's pencil opens the flag sheet instead of the editor. **A pencil that covers several fields is
@@ -748,6 +754,9 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 app is on the System map; the agent team's rules).
 
 ## 7. Last significant change
+
+2026-12-30 (owner: "figure out a way to set them up automatically"): the data team runs itself. The agent team's manager
+keeps two of its sessions going and merges their records (`scripts/data-team/auto.mjs`); *Pause the team* stops new ones.
 
 2026-12-26 (0695, owner: "setup a team of agents that each has their own purpose ... for researching and filling
 out data in the app automatically", with a manager, a copied-text checker, agents that review live data, and "a

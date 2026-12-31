@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-30-fill-009-areas",
+ "table": "areas",
+ "at": "2026-12-30T20:09:15.895Z",
+ "rows": [
+  {
+   "id": "nh_05_east_face_upper",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "parking_name": "Top-of-Notch plowed lot south of AMC Highland Center",
+    "parking_note": "Park in the plowed lot at the top of the Notch, south of the AMC Highland Center.",
+    "approach": "Do not walk the railroad tracks to the climbs. It is prohibited, and signs are posted. You get to the upper tier by climbing Cinema Gully, Lower Hitchcock or LHMW. To avoid the crowds, climb Right Hand Squirrel Nuts, just right of LHMW.",
+    "parent_peak": "Mount Willard"
+   }
+  },
+  {
+   "id": "nh_03_main_slab",
+   "before": {
+    "parking_name": null,
+    "parent_peak": null
+   },
+   "wrote": {
+    "parking_name": "Hattie's Garden parking",
+    "parent_peak": "Mount Willard"
+   }
+  }
+ ]
+}

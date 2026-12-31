@@ -756,7 +756,17 @@ try {
   await flow("partners-count-self-consistent", async () => {
     await tap("Find");
     const found = await countOf(FOUND);
-    if (found == null) throw new Error("no 'N climbers found' count on Crews › Find");
+    // SIGNED OUT there is no count to agree with (2026-12-30): climbers are read for signed-in people only, and the
+    // "0 climbers found" this flow used to accept from a guest was the fault, not the pass. A guest must be ASKED TO
+    // SIGN IN, with the button, and must not be told nobody is here. No count and no ask is still a failure.
+    const asked = await page.evaluate(() => { const e = document.querySelector("[data-cm-climbers-signin]"); return e ? { button: [...e.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Sign in") } : null; });
+    if (asked) {
+      if (!asked.button) throw new Error("Crews › Find asks a guest to sign in to see climbers, with no Sign in button");
+      if (found != null || /No climbers match these filters/.test(await page.innerText("body"))) throw new Error("Crews › Find asks a guest to sign in AND tells them no climbers were found");
+      return;
+    }
+    if (enteredAsGuest) throw new Error("Crews › Find does not ask a guest to sign in to see climbers");
+    if (found == null) throw new Error("no 'N climbers found' count on Crews › Find, and no line asking a guest to sign in");
     const m = (await page.innerText("body")).match(/Showing\s+([\d,]+)\s+of\s+([\d,]+)/);
     // The app renders that footer only when the match list exceeds PAGED_OVER
     // ("filtered.length>40"), so its absence on a short list is correct, not a bug.
@@ -902,6 +912,15 @@ try {
     if (!(await tap("Log a past climb"))) throw new Error("the 'Log a past climb' button is not present");
     const after = await page.innerText("body");
     if (after === before) throw new Error("'Log a past climb' changed nothing -- the picker did not open");
+    // SIGNED OUT, with the database on, the picker must NOT open (2026-12-30): nothing keeps a guest's log, so a guest
+    // is asked to sign in first. This walk is always signed out, so with a database that is the pass; without one the
+    // picker opens as before. check:new-climber-journey taps the same picker signed in.
+    if (USE_DB || enteredAsGuest) {
+      const seen = await page.evaluate(() => ({ picker: !!document.querySelector('[role="dialog"][aria-label="Log a climb"]'), signIn: !!document.querySelector('[role="dialog"][aria-label="Welcome back"], [role="dialog"][aria-label="Create your account"]') }));
+      if (seen.picker) throw new Error("'Log a past climb' opened the picker for a guest, whose log nothing keeps");
+      if (!seen.signIn) throw new Error("'Log a past climb' does not ask a guest to sign in");
+      return;
+    }
     if (!/Pick a state|Log a past climb/i.test(after)) throw new Error("the picker opened but offers no way to choose a climb");
   });
 

@@ -261,6 +261,7 @@ export async function createFixture(log = () => {}) {
 
     // A crew WITH a second confirmed member -- the state the reverted attempt could not
     // reach, and the only state in which the #569 roster bug renders.
+    // PRIVATE, like every crew here: `crew_listings` shows any other crew to real climbers as one to join.
     const crew = await insert("crews", {
       created_by: owner.id,
       route_id: ROUTE_ID,
@@ -270,6 +271,7 @@ export async function createFixture(log = () => {}) {
       meet_place: "Heliotrope Ridge TH",
       meet_time: "04:30",
       cap: 4,
+      private: true,
     });
     track("crews", `id=eq.${crew.id}`);
     await seatCreator(crew.id, owner.id);
@@ -317,6 +319,7 @@ export async function createFixture(log = () => {}) {
       meet_place: "Coleman Deming TH",
       meet_time: "05:00",
       cap: 3,
+      private: true,
     });
     track("crews", `id=eq.${inviteCrew.id}`);
     await seatCreator(inviteCrew.id, mate.id);
@@ -335,6 +338,7 @@ export async function createFixture(log = () => {}) {
       meet_place: "Lower lot",
       meet_time: "09:00",
       cap: 3,
+      private: true,
     });
     track("crews", `id=eq.${areaCrew.id}`);
     // Both CONFIRMED, so the session renders as a crew CARD on the Crews view — the surface that

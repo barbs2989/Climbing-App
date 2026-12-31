@@ -405,7 +405,7 @@ export async function durableFixture(log) {
     assertHealthy(got, "reading the durable crew card");
     let card = Array.isArray(got.json) ? got.json[0] : null;
     if (!card) {
-      const mkCard = await asUser(session, "crews", { method: "POST", body: JSON.stringify({ created_by: session.user.id, route_id: CREW_ROUTE_ID, dates: fixtureCrewDays(1), meet_place: CARD_MEET, meet_time: "05:00", cap: 4 }) });
+      const mkCard = await asUser(session, "crews", { method: "POST", body: JSON.stringify({ created_by: session.user.id, route_id: CREW_ROUTE_ID, dates: fixtureCrewDays(1), meet_place: CARD_MEET, meet_time: "05:00", cap: 4, private: true }) });
       assertHealthy(mkCard, "creating the durable crew card");
       card = mkCard.json?.[0];
       if (!card?.id) throw new Error(`could not create the durable crew card (HTTP ${mkCard.status}): ${(mkCard.text || "").slice(0, 200)}`);
@@ -440,6 +440,25 @@ export async function durableFixture(log) {
       log(`  rolled the durable crew card's proposed day forward to ${fixtureCrewDays(1)[0]}`);
     }
     crewCardId = card.id;
+  }
+
+  // AND NO CREW OF THESE ACCOUNTS IS LISTED. `crews` itself is read by its organizer and members only,
+  // but `crew_listings` shows every crew that is not PRIVATE (0426) to everybody, signed out included:
+  // the durable crew card above stood in Crews > Find and on North Ridge's own page with a Request join
+  // button nobody would ever answer (2026-12-30). Every crew made here is made private, and this turns
+  // off the ones made before that. Read back: a 200 is not evidence the row changed.
+  for (const s of [session, mateSession]) {
+    const listed = await asUser(s, `crews?created_by=eq.${s.user.id}&private=is.false&select=id`);
+    assertHealthy(listed, "reading which fixture crews are listed");
+    if (!Array.isArray(listed.json)) throw new Error(`could not read which fixture crews are listed (HTTP ${listed.status}): ${(listed.text || "").slice(0, 200)}`);
+    if (!listed.json.length) continue;
+    const these = `crews?id=in.(${listed.json.map((c) => c.id).join(",")})`;
+    const unlist = await asUser(s, these, { method: "PATCH", body: JSON.stringify({ private: true }) });
+    assertHealthy(unlist, "taking the fixture crews off the open crews list");
+    const still = await asUser(s, `${these}&private=is.false&select=id`);
+    assertHealthy(still, "re-reading the fixture crews");
+    if (!Array.isArray(still.json) || still.json.length) throw new Error(`a fixture crew is still on the open crews list (HTTP ${unlist.status}): a climber could ask to join it. Refusing to walk rather than showing it.`);
+    log(`  took ${listed.json.length} fixture crew(s) off the open crews list (private)`);
   }
 
   const mk = await asUser(session, "groups", {
@@ -501,14 +520,13 @@ export async function durableFixture(log) {
   // PER-RUN for the same reason the group is: this is state the walk asserts on, so two
   // concurrent runs sharing one invite would read each other's writes.
   //
-  // Unlike the group, this needs no visibility flip. `crews` RLS is created_by = me OR I am a
-  // member, with no public class at all, so it cannot surface in a real climber's app the way
-  // a public group did.
+  // Made PRIVATE, so it is never on the open crews list. This said a crew "cannot surface in a real
+  // climber's app" because `crews` RLS has no public class; `crew_listings` is a view that reads past it.
   const mkCrew = await asUser(mateSession, "crews", {
     method: "POST",
     body: JSON.stringify({
       created_by: mateSession.user.id, route_id: CREW_ROUTE_ID, dates: fixtureCrewDays(1),
-      meet_place: "Coleman Deming TH", meet_time: "05:00", cap: 3,
+      meet_place: "Coleman Deming TH", meet_time: "05:00", cap: 3, private: true,
     }),
   });
   assertHealthy(mkCrew, "creating this run's invite crew");
@@ -548,7 +566,7 @@ export async function durableFixture(log) {
     method: "POST",
     body: JSON.stringify({
       created_by: mateSession.user.id, route_id: null, area_id: AREA_CREW_AREA_ID, discipline: "sport",
-      dates: fixtureCrewDays(1), meet_place: "Lower lot", meet_time: "09:00", cap: 3,
+      dates: fixtureCrewDays(1), meet_place: "Lower lot", meet_time: "09:00", cap: 3, private: true,
     }),
   });
   assertHealthy(mkArea, "creating this run's area crew");

@@ -7,7 +7,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 ## 1. What it does today
 - **What it is for** (owner grilling, 2026-12-02): a reason to log and get climbs confirmed, a fair standing, and a way to
   find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
-  Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
+  Overall without, the board waiting meanwhile, so no Near-me board of one flashes by). The board state lives in App (`rankBoard`, default `"days"`).
 - **An empty board draws a ridge** (2026-12-16): a board nobody is on (Friends, Near me, or no one scored) draws `EmptyDrawing` *ridge* over its unchanged sentence, and Top climbs with none in scope a *peak*; *This board couldn’t be read* keeps no drawing.
 - **The page top wears Home’s look, with NO figures** (owner picked look B of the Ranks more-branding mock-up, 2026-12-26; the figures came off the same day, owner’s note: “remove the numbers at the top of ranks page ie #1”): on a phone the contour band (`HOME_GLOW`) sits behind the scope switch. The *#4 · of 8 climbers*, your number and the gap to the next place (`PageFigures`) are gone, and so is the *You’re #N of M* row they had replaced: your place is your own row in the table (tinted, pinned under the list when it is further down) and the ridge. Hidden and unranked climbers still get their sentence under the dropdowns. The climbs-to-confirm line is handed in as `notice` and sits under the band.
 - **Scope** switch: Overall · Near me (home zip + radius) · Friends · By area —
@@ -36,7 +36,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   chip row (the climber’s partner listings): the owner had it removed, 2026-11-25. **Back to rankings** leaves it unchanged; on a phone the top bar
   draws that Back (`data-cm-step-back`). Each step starts at the top with the area’s name in focus. *All countries*
   ranks nothing, so it has no See rankings. A failed children read says so rather than drawing an area with nothing
-  inside; a wall with nothing inside says that, and keeps its path. Signed out it walks the seed tree, with no search.
+  inside; a wall with nothing inside says that, and keeps its path. With no database it walks the seed tree, with no search.
   A failed path read names the area *Couldn’t load this area’s name*, not "this area".
   `scripts/oneoff/probe-ranks-area-picker.mjs` drives all of it signed in at 390px and runs axe on the state cards, the
   area rows and the search results, which no browser walk reaches (30/30). The picker keeps one slot in
@@ -47,7 +47,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   found by that probe): the row is a plain container, and rank + avatar + name are ONE real `<button>` that opens the
   profile and carries the row's `lbRowName` name ("#1, …", which probes find rows by). The points button (*How X got
   N pts*, drawn as plain text) sits BESIDE it, so each is reached and announced on its own. Where a row has no points
-  button (signed out, Contributions) the number stays inside the profile button, so the whole row still opens
+  button (no database, Contributions) the number stays inside the profile button, so the whole row still opens
   the profile. `scripts/oneoff/probe-ranks-row-a11y.mjs` drives it signed in and as a guest, with axe (13/13).
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
   and **Ranking**, grouped Performance · Lists · This month · Community (no Reliability group: Belay and Vouched boards are gone). Which boards a type offers is the `ids`
@@ -108,7 +108,10 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   "crag regular" of the whole country). `useCragRegular` → `crag_regular` (0404), signed-in only; nothing is drawn when nobody
   has two days there, and a failed read draws nothing rather than a wrong name. Ranks is the row's only home: it left the
   area page's PARTNERS HERE card on 2026-12-17.
-- Signed out (or `USE_DB` off) the board is the seed example set plus you, never mixed with real climbers.
+- **A guest is asked to sign in** (2026-12-30): every read here waits for a signed-in climber, so signed out the tab is
+  *Sign in to see the rankings* with a Sign in button (`guest` in `Leaderboards`, `onSignIn` from App) in place of the
+  scope switch, the menus and the board, never *Nobody has scored on this board yet*. With `USE_DB` off the board is the
+  seed example set plus you, never mixed with real climbers.
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)
 Every number for a real climber comes from `leaderboard()` on the server; the client only picks a column and sorts.
@@ -134,7 +137,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Vert 1yr**: for SENT logs in the last 365 days, the route's `gain_ft`, else its length (`length_m`).
 - **Days 1yr**: different dates with a counted log. (`logged`, counted logs with attempts, stays in `stats` for the discipline eligibility test; its board is gone.)
 - **This month** (0663, 2026-12-16; theCrag audit item 5, theCrag's monthly competitions): three boards in their own
-  *This month* group of the Ranking menu, signed in only (the signed-out board offers none): **Days this month**
+  *This month* group of the Ranking menu, signed in only (the no-database board offers none): **Days this month**
   (different dates with a counted log), **Sends this month** (different routes sent) and **Vert this month** (the Vert
   height of the climbs sent), each from the 1st of the calendar month at midnight PACIFIC time (0664: `current_date` is UTC, which turned the
   month at 4pm Pacific on the last day and emptied the board for a US evening; Pacific is the last of the lower 48 to

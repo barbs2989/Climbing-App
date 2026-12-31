@@ -1,0 +1,45 @@
+{
+ "job": "rope-claims-2026-12-30",
+ "table": "routes",
+ "at": "2026-12-30T19:50:49.895Z",
+ "rows": [
+  {
+   "id": "ut_excuse_station",
+   "before": {
+    "detailed_rack": "Take many #1 Camalot, a couple of 0.75 and maybe a 0.5. One 60 m rope reaches the ground."
+   },
+   "wrote": {
+    "detailed_rack": "Take many #1 Camalot, a couple of 0.75 and maybe a 0.5."
+   }
+  },
+  {
+   "id": "ut_jolly_rancher",
+   "before": {
+    "detailed_rack": "Take #0.4-#4 Camalots: 3-4 #2, 5+ #3, and save a #0.75 for the finish. Two bolts at the anchor. Lower; an 80 m rope just reaches."
+   },
+   "wrote": {
+    "detailed_rack": "Take #0.4-#4 Camalots: 3-4 #2, 5+ #3, and save a #0.75 for the finish. Two bolts at the anchor."
+   }
+  },
+  {
+   "id": "ut_quarter_of_a_man",
+   "before": {
+    "detailed_rack": "Take many #2 Friends (12 is suggested) or a mix of #0.75 and #1 Camalots; bigger pieces fit in some pods. Use two ropes, or a 70 m rope with knotted ends."
+   },
+   "wrote": {
+    "detailed_rack": "Take many #2 Friends (12 is suggested) or a mix of #0.75 and #1 Camalots; bigger pieces fit in some pods."
+   }
+  },
+  {
+   "id": "ca_santana",
+   "before": {
+    "rope_length_m": null,
+    "rope_note": null
+   },
+   "wrote": {
+    "rope_length_m": 80,
+    "rope_note": "An 80 m rope is required. Tie a knot in the end before you lower."
+   }
+  }
+ ]
+}

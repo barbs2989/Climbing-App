@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { NPM, NPM_PRE } from "../lib/npx.mjs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } from "./batch.mjs";
 import { fieldOf, needsWriter } from "./fields.mjs";
 import { planBatch, nextArea, markArea, cameUpDry } from "./plan.mjs";
@@ -32,6 +32,8 @@ import { publishBatch } from "./publish.mjs";
 import { planProof, readBriefs, polishBriefs, proofTag, takeRead, takePolish, applyProof, logProof, count as proofCount } from "./proofread.mjs";
 import { logActivity, syncActivity, stageRow } from "./activity.mjs";
 import { publisherById, REGISTRY } from "./sources.mjs";
+import { withLock } from "./lock.mjs";
+import { slotName, takePlace } from "./gate.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const argv = process.argv.slice(2), cmd = argv[0];
@@ -41,12 +43,13 @@ const out = (s) => console.log(s);
 
 // ── the database gate ─────────────────────────────────────────────────────────────────────────────────────────
 const SLOT = path.join(os.homedir(), "dev", "db-throttle", "dbslot.mjs");
-async function withSlot(fn) {
-  const held = opt("--slot"), id = held || "data-team-" + process.pid, gate = fs.existsSync(SLOT) && !held;
+// The team's own lock first, so a second data session waits here and not in a place at the gate it cannot use yet.
+const withSlot = (fn) => withLock("database", () => atGate(fn));
+async function atGate(fn) {
+  const held = opt("--slot"), id = held || slotName(), gate = fs.existsSync(SLOT) && !held;
   if (gate) {
     console.error("waiting for a place at the database gate…");
-    const r = spawnSync(process.execPath, [SLOT, "acquire", id], { stdio: ["ignore", "ignore", "inherit"], timeout: 6 * 3600e3 });
-    if (r.status !== 0) throw new Error("the database gate did not grant a place (exit " + r.status + ")");
+    await takePlace(await import(pathToFileURL(SLOT).href), id);
   } else if (fs.existsSync(SLOT) && spawnSync(process.execPath, [SLOT, "check"], { stdio: "ignore" }).status !== 0) throw new Error("the database is answering slowly: stop, release the place, wait ten minutes");
   try { return await fn(); } finally { if (gate) spawnSync(process.execPath, [SLOT, "release", id], { stdio: "ignore" }); }
 }
@@ -314,13 +317,15 @@ function takeTexts(b, src, round) {
 const AUDITS = ["audit:rappel-one-rope", "audit:itinerary-shape", "audit:misplaced-prose", "audit:mountaineering-rule", "audit:rappel-claims", "audit:prose-length", "audit:shouted-prose", "audit:approach-scope", "audit:gear-fit", "audit:hazard-redundancy", "audit:expiring-closures"];
 
 // TWO BATCHES MAY OVERLAP (one researching while the other is reviewed), so a plan must not hand out a climb that
-// a batch still in flight is working: its fields are not in the research log until that batch is recorded.
+// a batch still in flight is working: its fields are not in the research log until that batch is recorded. A batch
+// recorded in ANOTHER checkout counts as in flight until its records reach this one (its id is on the scoreboard).
 function inFlight() {
-  const busy = new Set(), cutoff = Date.now() - 3 * 86400000;
+  const busy = { climbs: new Set(), areas: new Set() }, here = new Set(readBoard().batches), cutoff = Date.now() - 3 * 86400000;
   for (const f of fs.readdirSync(dir("batches")).filter((x) => x.endsWith(".json"))) {
     const o = loadBatch(f.replace(/\.json$/, ""));
-    if (o.recorded || !(new Date(o.created).getTime() > cutoff)) continue;
-    for (const t of o.targets) busy.add(t.id);
+    if ((o.recorded && (o.line === "proofread" || here.has(o.id))) || !(new Date(o.created).getTime() > cutoff)) continue;
+    for (const t of o.targets) busy.climbs.add(t.id);
+    for (const id of o.areas || []) busy.areas.add(id);
   }
   return busy;
 }
@@ -370,7 +375,7 @@ async function advanceProof(b, journal) {
     const c = proofCount(b);
     if (!apply) { b.previewed = new Date().toISOString(); saveBatch(b); return out(`preview clean: ${c.reworded || 0} text(s) would be reworded, ${listed.length} listed for a re-check or the owner. Read it, then advance again to apply.`); }
     b.step = "done"; b.recorded = new Date().toISOString();
-    const n = logProof(b);
+    const n = withLock("files", () => logProof(b));
     saveBatch(b);
     const names = new Map(b.targets.map((t) => [t.id, t.name]));
     await logActivity({ ...stageRow(b, "proofread", listed.length ? "parked" : "ok", c), detail: { parked: listed.slice(0, 20).map((t) => ({ name: names.get(t.target) || t.target, field: t.field, why: String(t.reason).slice(0, 200) })) } });
@@ -386,13 +391,13 @@ async function main() {
       let areas = opt("--area") ? opt("--area").split(",") : null, state = opt("--state"), entry = null, disciplines = opt("--disciplines") ? opt("--disciplines").split(",") : null;
       for (let tries = 0; tries < 5; tries++) {
         if (cmd === "next") {
-          entry = nextArea({ line, focus: opt("--focus"), state: opt("--state") });
+          entry = nextArea({ line, focus: opt("--focus"), state: opt("--state"), busy: inFlight().areas });
           if (!entry) return out("the queue is empty for this line: every listed area has been worked. Run npm run audit:coverage to refresh it.");
           areas = [entry.id]; state = entry.state;
           if (entry.focus === "mountain") disciplines = MOUNTAIN;
         }
         if (line === "proofread" && (!areas || !state)) throw new Error("plan --line proofread needs --area and --state");
-        const { batch, summary } = line === "proofread" ? await planProof({ areas, state, routes }) : await planBatch({ line, areas, routes, state, disciplines, busy: inFlight() });
+        const { batch, summary } = line === "proofread" ? await planProof({ areas, state, routes }) : await planBatch({ line, areas, routes, state, disciplines, busy: inFlight().climbs });
         if (!batch) { out(summary); if (cmd === "next") { markArea(entry, line, "nothing open"); continue; } return; }
         saveBatch(batch);
         if (cmd === "next") markArea(entry, line, batch.id);
@@ -410,7 +415,7 @@ async function main() {
     if (!files.length) out("no batches yet: npm run data-team -- next");
     return;
   }
-  if (cmd === "lesson") { adoptLesson(argv[1], argv[2], opt("--basis")); await logActivity({ kind: "lesson", at: new Date().toISOString(), status: "ok", counts: {}, stage: argv[1], note: String(argv[2]).slice(0, 600) }, { online: false }); return out(`lesson kept for the ${argv[1]} (${lessonsFor(argv[1]).length} in its briefing)`); }
+  if (cmd === "lesson") { withLock("files", () => adoptLesson(argv[1], argv[2], opt("--basis"))); await logActivity({ kind: "lesson", at: new Date().toISOString(), status: "ok", counts: {}, stage: argv[1], note: String(argv[2]).slice(0, 600) }, { online: false }); return out(`lesson kept for the ${argv[1]} (${lessonsFor(argv[1]).length} in its briefing)`); }
   if (cmd === "sync") return withSlot(async () => { const r = await syncActivity(); out(`${r.sent} sent, ${r.waiting} waiting${r.why ? " (" + r.why + ")" : ""}`); });
   if (cmd === "audit") {
     const state = path.join(dir("state"), "audit-rotation.json"), rot = fs.existsSync(state) ? JSON.parse(fs.readFileSync(state, "utf8")) : { i: 0, last: {} };
@@ -517,9 +522,7 @@ async function main() {
   if (cmd === "record") {
     if (!b.published) throw new Error("record: publish (or preview) the batch first");
     const entries = logEntries(b);
-    appendLog(b.state, entries);
-    const sb = scoreBatch(readBoard(), b);
-    writeBoard(sb);
+    const sb = withLock("files", () => { appendLog(b.state, entries); const s = scoreBatch(readBoard(), b); writeBoard(s); return s; });
     const div = diversity(sb), pubs = [...byPublisher(sb).values()].sort((x, y) => y.confirmed - x.confirmed).slice(0, 12).map((p) => ({ name: (REGISTRY.find((r) => r.group === p.group) || publisherById(p.group) || { name: p.group }).name, cited: p.cited, found: p.found, confirmed: p.confirmed, unread: p.unread }));
     const lessons = readLessons(), tot = logTotals();
     await logActivity({ kind: "scoreboard", at: new Date().toISOString(), batch: b.id, line: b.line, stage: "record", status: "ok", state: b.state || null, discipline: null,

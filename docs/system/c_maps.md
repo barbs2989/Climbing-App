@@ -24,7 +24,7 @@ The exported pieces:
 
 - `loadLeaflet()` fetches Leaflet, the library that draws the flat maps, from `cdnjs.cloudflare.com`. `warmLeafletOffline()` fetches it early, for a saved climb.
 - `applyBaseLayer()`, `baseTileLayer()`, `fitZoomToLayer()`, `layerSharpZoom()` and `isSnowLayer()` swap and limit the base layers.
-- `BaseLayerToggle` is the row of layer buttons. `ViewToggle` is the List / Map switch.
+- `BaseLayerToggle` is the row of layer buttons. The one in use has an orange edge and white words, and keeps the same dark fill as the rest so it reads over any map; Slope and Relief look the same when switched on. `ViewToggle` is the List / Map switch.
 - `useOverlays()` holds the Slope and Relief switches. `reliefKind()` and `reliefWords()` word the relief key.
 - `useFollowMe()` follows your position. `LocateButton`, `locateLabel()` and `fmtFixAcc()` draw its button.
 - `addTileCredit()`, `TILE_CREDIT`, `SLOPE_CREDIT` and `useCreditLift()` print the credits the picture licences require, and keep buttons clear of them.

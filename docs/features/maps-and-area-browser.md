@@ -417,7 +417,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
    draws from `OVERLAY_MIN_ZOOM` (11; coarser pixels read every slope gentler than it is) and magnifies the zoom-15 picture beyond 15.
    It carries `SLOPE_CREDIT` while it is on: Canada's and Mexico's elevation licences make a credit a condition of use (the
    credit-only-where-required rule). `on3d` ends the row with a **3D** button (route map and area map); a five-button row says "Sat" below a 285px row and tightens its padding below 215px (`index.html`, `.cm-lyr-3d`).
-   **One map kit** (owner, 2026-12-02): what each map carries, and why. Layer row (`BaseLayerToggle`): every interactive map.
+   **One map kit** (owner, 2026-12-02): what each map carries, and why. Layer row (`BaseLayerToggle`): every interactive map. Its chosen button keeps the dark fill (2026-12-30).
    *Me* (`LocateButton`, the one location button; it reads `useFollowMe` and stands above `.leaflet-control-attribution`
    however tall the credit wraps, through `useCreditLift`, which the route map's *Reset view* and its dot-in-sight
    padding read too): every map a climber stands on (route, area, Fire, Getting there, waypoint picker, trail drawer,

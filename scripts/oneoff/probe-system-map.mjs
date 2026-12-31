@@ -169,13 +169,13 @@ try {
 
     // waiting for the owner
     t = await open("waiting");
-    must(/Waiting for you/.test(t) && /PROBE-OWNER-REASON/.test(t) && /Approve and apply/.test(t) && /Read the fix/.test(t), "waiting: the reason, Approve and Read the fix are shown");
+    must(/Set aside/.test(t) && /PROBE-OWNER-REASON/.test(t) && /Approve and apply/.test(t) && /Read the fix/.test(t), "waiting: the reason, Approve and Read the fix are shown");
     must(/Reviewer agreed/.test(t) && /PROBE-REVIEW-NOTE/.test(t), "the Reviewer's verdict and note are beside it");
     must(/Your approval/.test(t), "the steps show the approval that is waited for");
     must(/needs you$/.test((await partLook("t_logs")) || ""), "the part is marked as needing the owner");
     await tap("Approve and apply"); await sleep(1500); t = await text();
     must(rpcs.some((r) => r.rpc === "approve_system_incident" && r.b.p_id === "dddddddd-0000-4000-8000-000000000002"), "Approve calls the owner's function with that problem's id");
-    must(!/Approve and apply/.test(t) && /You approved/.test(t), "after approving, the button is gone and the step reads You approved");
+    must(!/Approve and apply/.test(t) && /Accepted/.test(t), "after approving, the button is gone and the step reads Accepted");
 
     // a failing test with no problem yet
     t = await open("untracked");

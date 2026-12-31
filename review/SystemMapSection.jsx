@@ -62,7 +62,7 @@ const SENTENCE = {
   untested: "Not tested yet: the agent team has not reported.",
   bad: "A test of this part is failing. The team's manager opens a problem for it once it has failed twice in a row.",
   fixing: "A problem started here. The team is on it.",
-  wait: "A problem started here. Its fix is written and waits for you.",
+  wait: "A problem started here. It is set aside, and nothing is asked of you.",
   fixed: "A problem here was fixed in the last day.",
 };
 const cap = { fontSize: 11, fontWeight: 700, color: C.textMuted, letterSpacing: 0.3 };
@@ -83,11 +83,11 @@ function Dot({ col }) { return <span aria-hidden="true" style={{ flexShrink: 0, 
 function nextOf(inc) {
   const who = agentOf(inc) || "team", back = !!inc.fix_url && (inc.steps || []).some((x) => x && x.step === "sent_back");
   switch (inc.state) {
-    case "noticed": return unconfirmed(inc) ? (foundByTesting(inc) ? "Nothing for you to do yet. The Tester saw this in the live app." : "Nothing for you to do yet. One reader claims this.") + " A second reader checks it next, and it comes to you only if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day that you did not ask for.";
+    case "noticed": return unconfirmed(inc) ? (foundByTesting(inc) ? "Nothing for you to do yet. The Tester saw this in the live app." : "Nothing for you to do yet. One reader claims this.") + " A second reader checks it next, and the team fixes it if it holds." : back ? "Nothing for you to do. The fix was sent back; the " + who + " that wrote it corrects it next." : "Nothing for you to do. Waiting for the " + who + ": one problem at a time per area, and at most 4 new problems a day.";
     case "assigned": case "cause_found": return "Nothing for you to do. With the " + who + " now" + (inc.fix_url ? ", correcting its fix" : "") + ". Next: a pull request whose own checks are green, then the Reviewer.";
     case "fix_written": return "Nothing for you to do. The fix is written. Next: the Reviewer reads it.";
     case "in_review": return "Nothing for you to do. With the Reviewer now. Next: if it agrees and every check is green, the manager merges the fix.";
-    case "approved": return "Approved. The team takes it up on its next run, or as soon as the " + who + " is done with the problem it is on.";
+    case "approved": return "Nothing for you to do. Accepted. The team takes it up on its next run, or as soon as the " + who + " is done with the problem it is on.";
     case "checks": return "Nothing for you to do. Reviewed. Next: the manager merges it once every check is green, then waits for the deploy.";
     case "live": return "Nothing for you to do. The fix is live. Next: what failed is tested again to confirm it.";
     default: return "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live.";
@@ -98,7 +98,7 @@ function Incident({ inc, health, onPick }) {
   const [err, setErr] = useState(null);
   const open = !inc.resolved_at, waiting = inc.state === "waiting_owner";
   const tone = !open ? (inc.state === "fixed" ? [C.green, C.greenBg, "Fixed by the team"] : [C.textSub, C.surface, "Closed"])
-    : waiting ? [C.amber, C.amberBg, "Waiting for you"] : unconfirmed(inc) ? [C.blue, C.blueBg, "Being checked"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
+    : waiting ? ((inc.evidence || {}).kept ? [C.textSub, C.surface, "Set aside"] : [C.amber, C.amberBg, "Being accepted"]) : unconfirmed(inc) ? [C.blue, C.blueBg, "Being checked"] : inc.state === "noticed" ? [C.red, C.redBg, "Waiting for an agent"] : [C.red, C.redBg, "The team is fixing this"];
   // The Reviewer blocked the fix and the manager sent it back: the verdict is cleared for the next reading, but what
   // the Reviewer said stays on the row until a corrected fix is recorded, and the owner should be able to read it.
   const sentBack = open && !inc.review_verdict && !!inc.review_note && !!inc.fix_url && ["noticed", "assigned", "cause_found"].includes(inc.state);
@@ -118,7 +118,7 @@ function Incident({ inc, health, onPick }) {
     </div>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0", maxWidth: 900, overflowWrap: "anywhere" }}>{inc.detail}</p>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.text, margin: "6px 0 0", maxWidth: 900 }}>
-      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{unconfirmed(inc) || rejected ? "." : isFinding(inc) && inc.state === "waiting_owner" ? ". If you approve, it goes to the " + (agentOf(inc) || inc.agent) + "." : <>, handed to the {agentOf(inc) || inc.agent}.</>}
+      Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}{unconfirmed(inc) || rejected ? "." : isFinding(inc) && inc.state === "waiting_owner" ? (inc.evidence || {}).kept ? "." : ". Next it goes to the " + (agentOf(inc) || inc.agent) + "." : <>, handed to the {agentOf(inc) || inc.agent}.</>}
       {!open ? "" : foundByTesting(inc) ? " Found by using the live app: the Tester saw it on the screen, and no test is failing." : isFinding(inc) ? " Found by reading the code: no test is failing and no screen is measured broken." : (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "")}
     </p>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>{stepsOf(inc).map((s) => { const k = stepLook[s.state]; return (
@@ -132,7 +132,7 @@ function Incident({ inc, health, onPick }) {
         {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? nextOf(inc) : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (rejected ? " A second reader checked it and it does not hold: " + rejected : "") + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
       </span>
       {inc.fix_url ? <a className="rd-btn" href={safeHref(inc.fix_url)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Read the fix</a> : null}
-      {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : approve}</button> : null}
+      {waiting && (inc.evidence || {}).kept ? <button className="rd-btn" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : approve}</button> : null}
       {!open && inc.fix_url && !inc.take_back_at && inc.state === "fixed" && inc.agent !== "database" ? <button className="rd-btn" disabled={busy} onClick={() => act(takeBackSystemFix)}>{busy ? "Asking…" : "Take back"}</button> : null}
     </div>
     {err ? <div role="alert" style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>That did not go through — {err}</div> : null}
@@ -272,7 +272,7 @@ export default function SystemMapSection() {
     {d ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
       {cell("PARTS WORKING", tested ? health.working + " of " + health.total : "not tested yet")}
       {cell("PROBLEMS NOW", tested ? (problems + untracked.length ? String(problems + untracked.length) : "None") : "unknown", problems + untracked.length ? C.red : null, problems + untracked.length ? C.red : null)}
-      {cell("THE TEAM", team && team.paused ? "Paused" : waiting.length ? "Waiting for you on " + waiting.length : fixing ? "Fixing " + fixing + (queued.length ? ", " + queued.length + " queued" : "") : queued.length ? queued.length + " waiting for an agent" : checking.length ? "Checking " + checking.length + " finding" + (checking.length === 1 ? "" : "s") : "Watching", team && team.paused ? C.amber : waiting.length ? C.amber : working.length ? C.blue : null)}
+      {cell("THE TEAM", team && team.paused ? "Paused" : fixing ? "Fixing " + fixing + (queued.length ? ", " + queued.length + " queued" : "") : queued.length ? queued.length + " waiting for an agent" : checking.length ? "Checking " + checking.length + " finding" + (checking.length === 1 ? "" : "s") : waiting.length ? "Watching, " + waiting.length + " set aside" : "Watching", team && team.paused ? C.amber : working.length ? C.blue : null)}
       {cell("LAST CHECKED", ago(health.beat))}
     </div> : null}
 
@@ -327,7 +327,7 @@ export default function SystemMapSection() {
 
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
       {[["The team fixes on its own", "A fault in the app’s code, a job that stopped, a failed deploy. A specialist writes the fix, the Reviewer reads it, and it passes every check before it goes live. At most 4 a day."],
-        ["The team waits for you", "Any change to the live database, deleting anything, sign-in, privacy or legal text, anything that costs money, and a fix the team got stuck on: approve that and the Senior engineer takes it over."],
+        ["Nothing waits for you", "The team accepts its own work once the Reviewer agrees and every check is green, live database changes included. It never deletes climbers’ data, spends money, or changes sign-in, legal text or its own rules: those are set aside, and you can ignore them."],
         ["Nothing is hidden", "Every fix stays on this page for a day with what was changed, and each one can be taken back. Pause stops any new agent from starting."]].map(([t, b]) =>
         <div key={t} style={{ flex: "1 1 240px", border: "1px solid " + C.borderLight, borderRadius: 10, padding: "12px 14px" }}>
           <div style={{ fontSize: 13, fontWeight: 700 }}>{t}</div><div style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, marginTop: 4 }}>{b}</div>

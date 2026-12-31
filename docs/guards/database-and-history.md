@@ -1712,6 +1712,8 @@ How to use both tools: [supabase-scripts.md](../codebase/supabase-scripts.md).
 
 How the team works: [data-team.md](../codebase/data-team.md). In build, offline, about a second:
 `scripts/data-team/selftest.mjs` runs the team's own modules on small made-up batches in a temp folder.
+Since 2026-12-30 it also pins `lock.mjs` (two processes, a dead owner) and the rules `auto.mjs` starts sessions and
+merges records by. It cannot see a real `claude` or `gh`: those calls are read from the manager's log.
 
 - **Why it exists.** The team is agents following role files plus scripts holding thresholds. Either can be
   loosened by a well-meant edit, and the team is told to learn from its own results. The owner's rule is that a

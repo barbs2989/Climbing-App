@@ -163,6 +163,21 @@ const runEnrich = (file, apply, print) => {
   return { code: r.status, tail: outText.split("\n").slice(-12).join("\n") };
 };
 
+/** Everything a batch is about to write, each value beside the words it rests on: what the last reader reads. */
+export function readingSheet(b, fields) {
+  const facts = new Map((b.facts || []).map((f) => [f.id, f])), names = new Map((b.targets || []).map((t) => [t.id, `${t.name} [${t.kind}${t.grade ? ", " + t.grade : ""}] ${t.area_name || ""}`.trim()]));
+  const quotes = (f) => (f.evidence || []).filter((e) => e.found !== false).map((e) => `      "${String(e.quote || "").trim()}"  ${e.publisher || e.url}${e.found ? "" : " (page not read by a script)"}`);
+  const out = [];
+  let last = null;
+  for (const key of [...fields].sort()) {
+    const [target, field] = key.split("/"), text = (b.texts || []).find((t) => t.target === target && t.field === field);
+    const under = text ? (text.facts_used || []).map((id) => facts.get(id)).filter(Boolean) : (b.facts || []).filter((f) => f.target === target && String(f.field).split(/[/.]/)[0] === field && f.final && f.final.usable);
+    if (target !== last) { out.push("", `${names.get(target) || target}  (${target})`); last = target; }
+    out.push(`  ${field}: ${text ? text.value : under.map((f) => JSON.stringify(f.value)).join(" + ") || "(see the batch file)"}`, ...under.flatMap(quotes));
+  }
+  return out.join("\n").trim() + "\n";
+}
+
 /**
  * Preview (default) or apply a batch. The caller holds the database slot.
  * @returns the plan, with `results` and whether everything was written
@@ -175,6 +190,11 @@ export async function publishBatch(b, { apply = false, print = console.log, now 
   plan.parked.forEach((p) => print(`  needs you  ${p.target}.${p.field}: ${p.why}`));
   if (plan.held.length) print(`  ${plan.held.length} value(s) held back at the last look (each line says why)`);
   plan.held.forEach((p) => print(`  held back  ${p.target}.${p.field}: ${p.why}`));
+  if (!apply && plan.fields.length) {
+    const sheet = path.join(runs, b.id + "-read.txt");
+    fs.writeFileSync(sheet, readingSheet(b, plan.fields));
+    print(`  READ BEFORE APPLYING: ${sheet}  (every value to be written, beside its quotes)`);
+  }
   let ok = true;
   if (plan.routeJob.length) { results.routes = await runDataJob({ job: b.id + "-routes", plan: plan.routeJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.routes.refused.length && !results.routes.failed.length; }
   if (plan.areaJob.length) { results.areas = await runDataJob({ job: b.id + "-areas", table: "areas", plan: plan.areaJob, apply, print: (l) => print("  " + l) }); ok = ok && !results.areas.refused.length && !results.areas.failed.length; }

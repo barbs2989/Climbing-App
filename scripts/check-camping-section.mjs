@@ -551,7 +551,8 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   }), "planner"));
   if (t.includes("Night 1 of the 3-day trip plan")) ok("the night tag reaches the camp card");
   else fail("the night tag did not reach the screen");
-  if (/\u2248\d+(\.5)? h walk in at your planner pace/.test(t)) ok("the walk-in time reaches the camp card");
+  // To the tenth, as TRIP PROFILE and Full trip time print it (campWalkIn, 2026-12-30); it was the nearest half hour.
+  if (/\u2248\d+(\.\d)? h walk in at your planner pace/.test(t)) ok("the walk-in time reaches the camp card");
   else fail("the walk-in time did not reach the screen");
   if (!t.includes("Choosing a camp:")) ok("no 'Choosing a camp' explainer (removed at the owner's request, 2026-11-14)");
   else fail("the 'Choosing a camp' explainer is back — the owner asked for it removed (2026-11-14)");

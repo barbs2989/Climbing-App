@@ -35,7 +35,8 @@ A fact is `{ target, field, value, evidence, tried }`.
   - `quote`: 5 to 40 words copied EXACTLY from the page, containing the fact. A script opens the URL and looks for
     these words. A quote that is not on the page voids the fact.
   - `fact`: what the page states, in 20 of your own words at most.
-  - `as_value`: for number, grade and window fields, the figure this page gives in the field's unit.
+  - `as_value`: for number, grade and window fields, the figure this page gives in the field's unit (35 for
+    `length_m`, never "115 ft"). Leave it out for every other field.
 - `tried`: the publishers you looked at for this field, including the ones that had nothing.
 
 `dry` lists what you looked for and did not find: `{ target, field, tried }`. Say it plainly. A field you report

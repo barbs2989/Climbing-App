@@ -1,6 +1,6 @@
 import { glowCard, knotMark } from "../../lib/accents.js";
 import { useState } from "react";
-import { campDetail, campFromTrailhead, campNightsLabel, campWalkHrs, campSleptLine, campFromPrev, campRoleLabel } from "../../lib/camps.js";
+import { campDetail, campFromTrailhead, campNightsLabel, campSleptLine, campFromPrev, campRoleLabel } from "../../lib/camps.js";
 import { uElev, C, ROUTE_GAP } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import Chevron from "./Chevron.tsx";
@@ -29,8 +29,8 @@ export interface CampSiteProps {
   b: CampRow;
   /** Index in the list; names an unnamed site "Camp N". */
   i: number;
-  /** The planner's fitness and pack inputs, for the walk-in time. */
-  calc?: { fit?: string | null; pack?: number | null } | null;
+  /** The walk in from the trailhead (campWalkIn): its hours, and whether they are worked out at the planner's pace. */
+  walkIn?: { h: number; atPace: boolean } | null;
   /** Length of the trip plan in days. */
   dayCount: number;
   /** Trip reports that slept here (campReportsOf), if any. */
@@ -53,7 +53,7 @@ export interface CampSiteProps {
    So the summary line carries only what somebody wrote into a field that holds a VALUE, and the
    prose is one tap away rather than one guess away.
    Moved verbatim from RouteDetail.jsx; only the types were added. */
-export default function CampSite({b,i,calc,dayCount,slept,prev,hideWhy}: CampSiteProps){
+export default function CampSite({b,i,walkIn,dayCount,slept,prev,hideWhy}: CampSiteProps){
   /* Every site starts COLLAPSED (owner 2026-12-16: "I don't like how 1 camping spot is open, keep
      all dropped down at start"). It used to open the camp most parties sleep at; NIGHT BY NIGHT above
      already names that camp and why, and each row's name and height say where it is. */
@@ -68,10 +68,9 @@ export default function CampSite({b,i,calc,dayCount,slept,prev,hideWhy}: CampSit
      the accessibility tree, where CSS margins do not exist. An authored name cannot glue. */
   const fromTh=campFromTrailhead(b);
   /* The two numbers a party picks a camp BY: which night the trip plan spends here, and how long the
-     walk in takes at the fitness and pack set in the planner above. */
+     walk in takes: the time TRIP PROFILE and Full trip time print for it (campWalkIn), to the same tenth. */
   const night=campNightsLabel(b&&b.nights,dayCount);
-  const walkH=campWalkHrs(b,calc);
-  const walk=walkH!=null?"\u2248"+(Math.round(walkH*2)/2).toFixed(1).replace(/\.0$/,"")+" h walk in at your planner pace":"";
+  const walk=walkIn?"\u2248"+walkIn.h.toFixed(1).replace(/\.0$/,"")+" h walk in"+(walkIn.atPace?" at your planner pace":""):"";
   /* What climbers who logged this route said: how many trip reports slept HERE (campReportsOf). */
   const sleptLine=campSleptLine(slept);
   /* Its place in the walk in: the stretch from the site above it in the list, and what parties use it for. */

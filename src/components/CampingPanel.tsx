@@ -1,4 +1,7 @@
-import { campSites, campReportsOf, campNightPlan, campPrimaryIndex, campsMainFirst } from "../../lib/camps.js";
+import { campSites, campReportsOf, campNightPlan, campPrimaryIndex, campsMainFirst, campWalkIn } from "../../lib/camps.js";
+import { planTimes } from "../../lib/planTimes.js";
+import { tripProfile } from "../../lib/tripProfile.js";
+import { tripLegGeometry } from "../../lib/tripLegs.js";
 import { C, ROUTE_GAP, shortDate, RSL as SL } from "../../ClimbMatchCore.jsx";
 import EditIconButton from "./EditIconButton.tsx";
 import GapNote from "./GapNote.tsx";
@@ -13,8 +16,8 @@ export interface CampingPanelProps {
   route: Parameters<typeof campSites>[0] & Parameters<typeof OvernightPermit>[0]["route"] & { itinerary?: { days?: unknown } | null };
   /** Opens the camping editor; none means the climber cannot edit. */
   onEdit?: (() => void) | null;
-  /** The planner's fitness and pack inputs, for walk-in times. */
-  calc?: { fit?: string | null; pack?: number | null } | null;
+  /** The Full trip time settings (pace, pack, party), for walk-in times. */
+  calc?: Parameters<typeof planTimes>[1];
   /** The route's trip reports, for "slept here" counts. */
   activity?: { date?: string | null; cond?: { camps?: string[] | null } | null }[] | null;
 }
@@ -33,6 +36,8 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
   const sites=campSites(route);
   const _days=(route&&route.itinerary&&Array.isArray(route.itinerary.days))?route.itinerary.days.length:0;
   const slept=campReportsOf(sites,activity);
+  /* The walk to a camp is the time the other sections print for it, so both are read here (campWalkIn). */
+  const times=planTimes(route,calc),profile=tripProfile(route,times,tripLegGeometry(route),calc);
   /* NIGHT BY NIGHT prints each planned camp's reason; a card whose camp is in it does not print it again. */
   const plan=campNightPlan(sites,_days);
   const inPlan=new Set<CampRow>();plan.forEach(function(r){if(r.main)inPlan.add(r.main);r.alts.forEach(function(a: CampRow){inPlan.add(a);});});
@@ -63,7 +68,7 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
          card starts collapsed (CampSite). The main camp and every site down to it in walking order
          sit outside the cap (owner note 2026-11-26), as before; only the order changed. */
       const top=Math.max(0,campPrimaryIndex(sites,slept.by));
-      const one=function(i: number){const b=sites[i] as CampRow;return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
+      const one=function(i: number){const b=sites[i] as CampRow;return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} walkIn={campWalkIn(route,b,calc,times,profile)} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
       const order=campsMainFirst(sites,slept.by);
       const head=order.filter(function(i: number){return i<=top;}).map(one);
       const rest=order.filter(function(i: number){return i>top;}).map(one);

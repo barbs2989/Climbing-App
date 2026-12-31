@@ -40,7 +40,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 | How did it go | after a crew trip, until you write it up | 45 days |
 | Who showed up | the database says a trip is open to report | while open |
 | A crewmate's report about you | you were not marked on time | 37 days |
-| Climbed or reported on your objective | another climber's report, or a private one with no name | 30 days |
+| Another climber logged your objective | another climber's report, or a private one with no name. It says "climbed" only for a finished climb; otherwise "tried", "turned around on", "worked on", "reported conditions on", or "logged" for a fall, a hang or a private log with no style | 30 days |
 | Did you climb it? | a target day passed | 30 days |
 | Conditions on a climb you logged | a conditions-only report | 30 days |
 | Fire near an objective, or red flag weather over it | from the fire map's data | while active |
@@ -56,6 +56,8 @@ The bell's list: everything that waits on your answer or that happened around yo
 2. Each row drawn is saved as seen, so the count drops at once.
 3. The highlight stays while you look, and goes when a list is opened again more than 2 minutes later.
 4. After 0.8 seconds without another change, the lists of seen, archived and cleared ids are saved to `notification_state`. The account's copy is read first and merged, so two devices do not undo each other.
+
+**Staying up to date.** While the app is in front, what other climbers do to you is asked again every 2 minutes, and news every 10, fires and red flag warnings at your objectives included. Opening a list asks for whatever is over a minute old (fires and warnings: over 5). Coming back to the app does the same for most rows; there, fires wait until they are 10 minutes old. Crews are also live.
 
 **Archiving, clearing and restoring.**
 1. *Archive* hides the row and puts it under Archived. A notice is also marked read in `user_notices`.
@@ -84,7 +86,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 - **Could not load some:** the rows that did load, under "Some notifications couldn't load. They'll show when the connection is back."
 - **Empty:** a green tick and "You're all caught up."
 - **Archived search with no match:** "No archived notifications match “…”."
-- **Guest:** no rows. Home's copy invites you to sign in.
+- **Guest:** nothing is read, so there are no rows. In place of the green tick the list says "Sign in to get notifications — friend requests, crew invites, messages and news on your climbs land here." with a *Sign in* button, which closes the list and opens the sign-in window. Home says the same.
 - **The save fails:** once, "Couldn't save which notifications you've read — they may show as new next time."
 - **A place that is gone:** "That isn't available any more."
 - **Limits.** The account keeps 300 ids in each of the three lists; ids still on screen are kept before old ones. A swipe acts after 170 pixels. Comment alerts look at your last 300 comments, 100 group posts and 200 logs.
@@ -133,6 +135,7 @@ The bell's list: everything that waits on your answer or that happened around yo
 - `src/components/NotifMore.tsx`: an unfolded row. `src/components/NotifWhen.tsx`: "3h". `src/components/PushAskCard.tsx`: the phone card.
 - `lib/LogTagConfirmations.jsx`: climb tags. `src/components/ListPage.tsx`: the Archived page.
 - `lib/push.js`: `usePush()`, `enablePush()`, `disablePush()`, `snoozeAsk()`.
+- `lib/alertRefresh.js`: asking the list's reads again.
 - `lib/alertsList.js`: what waits on you and the rest, for Home and the website's side panel, and the count.
 - `ClimbMatch.jsx`: `mergedNotifs`, `openNotif()`, `archiveNotif()`, `deleteNotif()`, `maybeAskPush()`.
 - `lib/db-moderation.js`, `lib/db-profile.js`, `lib/db-comments.js`, `lib/db-groups.js`, `lib/db-crews.js`, `lib/db-social.js`, `lib/db-logs.js`, `lib/db-contributions.js`: the reads and writes.
