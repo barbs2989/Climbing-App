@@ -45590,3 +45590,59 @@ Southeast Ledges), Mount Fricaba (Standard Scramble), Mount Fury East Peak (Dire
 1 fix (2 rows), 2 flagged for human review, 7 clean.
 
 Next batch continues id-ascending from `wa_mount_fury_east_direct_east_ridge`.
+
+## Batch 695 — 2026-12-31 (pass 10)
+
+Checked (id-ascending from `wa_mount_fury_east_direct_east_ridge`): `wa_mount_fury_east_mongo_ridge`,
+`wa_mount_fury_east_north_buttress`, `wa_mount_fury_east_southeast_glaciers`,
+`wa_mount_fury_west_west_ridge`, `wa_mount_goode_northeast_buttress`, `wa_mount_hardy_snow_scramble`,
+`wa_mount_herman_standard_scramble`, `wa_mount_hinman_east_route`, `wa_mount_hinman_hinman_glacier`,
+`wa_mount_hinman_southeast_route`.
+
+- **wa_mount_fury_east_mongo_ridge** — `fa` (Wayne Wallace, solo, August 24-27, 2006), `grade`
+  (5.10) and the overview's "~4,000 ft, roughly mile-long ridge with half a dozen gendarmes"
+  description all match Mountain Project (VI, 4000 ft, 25 pitches) and Wallace's own account
+  (American Alpine Club / Cascade Climbers trip report) closely; `high_point_ft` (8303) matches
+  this route's own area row (`wa_mount_fury_west` = 8303, the 2022 theodolite figure for West
+  Fury, 8,305 ±10 ft).
+- **wa_mount_fury_east_north_buttress** — `fa` (Fred Beckey and Dan Davis, July 1962) could not
+  be independently corroborated in this run's search results (nothing found names this route's
+  FA party either way), but nothing contradicts it; `high_point_ft` (8322) matches the East Fury
+  area row and Gilbertson's 2024 resurvey already applied to that peak.
+- **wa_mount_fury_east_southeast_glaciers** — already covered by batch 694's fix (same
+  `high_point_ft` 8356→8322 correction); no new finding this batch, not re-flagged.
+- Confirmed and fixed: **wa_mount_fury_west_west_ridge** — stored `high_point_ft` 8322 (East
+  Fury's resurveyed figure), but this route's own `area_id` is `wa_mount_fury_west` (West Peak)
+  and its overview describes the 1958 Josendal/Muzzy/Sharpe/Spickard/Watson first ascent of West
+  Fury's summit. West Fury's own area row (8303) and the only other West Peak route on file,
+  `wa_mount_fury_east_mongo_ridge` (already 8303), agree — this route was the lone holdout still
+  carrying the other peak's elevation. SQL in `audits/sql/2026-12-31-batch-695.sql`.
+- **wa_mount_goode_northeast_buttress** — `fa` (Fred Beckey and Tom Stewart, August 6, 1966;
+  first winter ascent Bill Pilling and Steve Mascioli, March 3-5, 1984) matches Mountain Project
+  and SummitPost exactly; `high_point_ft` (9220) matches Wikipedia and Mountain Project (The
+  Mountaineers' rounder "9,200 ft" and a 14ers.com trip report's 9,227 ft are both within the
+  usual spread, not grounds to change it); the descent's three-rappel sequence to Black Tooth
+  Notch is consistent with the Mountaineers' route page.
+- **wa_mount_hardy_snow_scramble** — the overview already correctly carries the 8,099/8,097 ft
+  survey-variance caveat in its own text; Wikipedia and ListsOfJohn (LiDAR) support 8,099 ft as
+  the better-supported figure, so the area row's 8,097 was left alone per that existing caveat,
+  same as the Bigelow/Bonaparte precedent in batch 692. The stored `fa` (Sidney Schmerling and
+  Hermann Ulrichs, 1933) could not be confirmed or contradicted from the NPS North Cascades
+  historic-resource-study appendix or other sources found this run (the appendix itself was
+  unreachable from this session's network) — not flagged, since nothing contradicts it.
+- **wa_mount_herman_standard_scramble** — no `fa` on file; no source found names one for this
+  obscure off-trail scramble, consistent with blank being correct.
+- **wa_mount_hinman_hinman_glacier** — `high_point_ft` (7492), the 1928 first-ascent year, and
+  the glacier-death narrative (declared gone/non-flowing after the hot, dry summer of 2022, per
+  Mauri Pelto's survey) all match Wikipedia and the 2023 wire coverage (CNN, KUOW, King 5)
+  closely.
+- Flagged for human review, not fixed: **wa_mount_hinman_east_route** and
+  **wa_mount_hinman_southeast_route** both carry the same generic `watch_out` object
+  (`{hazards: [Exposure, Weather changes, Remote route-finding, Variable conditions], seasonal:
+  "Assess conditions and daylight before departure."}`) instead of route-specific hazard text —
+  reads like unfilled template boilerplate rather than a researched fact, so left for a human to
+  judge rather than SQL'd here (not a fact a source can confirm or deny).
+
+1 fix (1 row), 2 flagged for human review, 7 clean.
+
+Next batch continues id-ascending from `wa_mount_hinman_southeast_route`.
