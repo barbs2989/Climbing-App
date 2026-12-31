@@ -1,0 +1,58 @@
+{
+ "job": "dt-2026-12-31-fill-133-routes",
+ "table": "routes",
+ "at": "2026-12-31T09:28:04.661Z",
+ "rows": [
+  {
+   "id": "nh_3_amphitheater_area_bob_s_delight",
+   "before": {
+    "fwa": null
+   },
+   "wrote": {
+    "fwa": "John Drew"
+   }
+  },
+  {
+   "id": "nh_3_amphitheater_area_screaming",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null
+   },
+   "wrote": {
+    "crux": "The lower corner, from the first moves up to its lip.",
+    "rock": "Granite",
+    "detailed_rack": "Bring nuts and small cams for thin placements, plus about 3-4 shorter screws for the top."
+   }
+  },
+  {
+   "id": "nh_6_standard_route_area_standard_route",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Early January to mid-March"
+    }
+   }
+  },
+  {
+   "id": "nh_6_standard_route_area_standard_left_flow",
+   "before": {
+    "fwa": null
+   },
+   "wrote": {
+    "fwa": "Al Long, Al Rubin"
+   }
+  },
+  {
+   "id": "nh_6_standard_route_area_window_route",
+   "before": {
+    "rock": null
+   },
+   "wrote": {
+    "rock": "granite"
+   }
+  }
+ ]
+}

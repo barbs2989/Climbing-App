@@ -1,0 +1,35 @@
+{
+ "job": "dt-2026-12-31-fill-104-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:14:09.583Z",
+ "rows": [
+  {
+   "id": "ct_dark_hollow",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Candlewood Hill Wildlife Management Area Parking",
+    "parking_note": "Tiny, muddy roadside lot for the Candlewood Hill Wildlife Management Area.",
+    "approach": "Mountain bike trails form a maze here, so a trail app helps. Walk south from the parking to the first major intersection, where you reach Anomaly. You should have a boulder on your left and a lake on your right. Turn left there and go uphill, keeping right toward Archangel."
+   }
+  },
+  {
+   "id": "ct_stoddard_hill_state_park",
+   "before": {
+    "blurb": null,
+    "elevation_ft": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "blurb": "Stoddard Hill is a small bouldering area in Ledyard, off Route 12 on the Thames River. The problems are on steep bands of gneiss cliff. Afternoons bring good sun, and the river often keeps the place cooler.",
+    "elevation_ft": 183,
+    "parking_note": "Free paved lot with 20 spaces at the boat launch.",
+    "approach": "From the boat ramp lot, near the water and the train tracks, find the trail across from the ramp. Follow it upstream as far as the Stoddard graveyard. The cliff bands sit just above.\n\nAnother way in is a faint path that runs north to a talus field, then up to the hilltop."
+   }
+  }
+ ]
+}

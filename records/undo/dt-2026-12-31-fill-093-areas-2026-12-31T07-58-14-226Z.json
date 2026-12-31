@@ -1,0 +1,57 @@
+{
+ "job": "dt-2026-12-31-fill-093-areas",
+ "table": "areas",
+ "at": "2026-12-31T07:58:14.226Z",
+ "rows": [
+  {
+   "id": "ok_upper_mount_scott",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "parking_name": "Top of Mount Scott",
+    "parking_note": "Park at the far west end of the lot on top of Mount Scott."
+   }
+  },
+  {
+   "id": "ok_lower_mount_scott",
+   "before": {
+    "season_months": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "approach": "Walk to the lower end of the pullout guardrail and pick up the trail just past it. Stay with the downhill option at each of the many forks until you reach the top of the cliffs. Turn left there and scramble down steep ground to the base, arriving near High Anxiety. You can also skip the scramble and rappel in from the two-bolt anchor."
+   }
+  }
+ ]
+}

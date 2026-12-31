@@ -1,0 +1,33 @@
+{
+ "job": "dt-2026-12-31-fill-138-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:39:35.374Z",
+ "rows": [
+  {
+   "id": "mo_c_legacy_wall",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Robinson Bluff parking lot",
+    "parking_note": "Use the Robinson Bluff lot, where a kiosk takes both your payment and your signed waiver.",
+    "approach": "Sign the waiver and pay at the kiosk in the Robinson Bluff lot before you set off. Legacy Wall is on the south side: stay on the trail there until you are beyond Cryptic Wall."
+   }
+  },
+  {
+   "id": "mo_d_vineyard",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Robinson Bluff parking lot",
+    "parking_note": "Leave your waiver, or else your payment envelope or receipt, visible on the dash. Do not park on the camp road, which is only one car wide.",
+    "approach": "Before leaving the Robinson Bluff lot, pay and fill in a waiver at the kiosk. The big wooden staircase drops you onto the main trail. Face the stairs from the bottom and the south crags are on your left.\n\nHead south along the base. You pass Legacy Wall, then the boulders at Beer Ledge, and Vineyard is about 75 ft beyond those."
+   }
+  }
+ ]
+}

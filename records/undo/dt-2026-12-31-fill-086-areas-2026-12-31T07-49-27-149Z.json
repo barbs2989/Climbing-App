@@ -1,0 +1,55 @@
+{
+ "job": "dt-2026-12-31-fill-086-areas",
+ "table": "areas",
+ "at": "2026-12-31T07:49:27.149Z",
+ "rows": [
+  {
+   "id": "wy_wolfs_head",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "elevation_ft": 12165,
+    "parking_name": "Big Sandy Trailhead",
+    "parking_note": "In summer, the lot at Big Sandy Trailhead can be very full."
+   }
+  },
+  {
+   "id": "wy_pingora",
+   "before": {
+    "blurb": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "blurb": "Pingora is a granite summit that stands among the pinnacles of the Cirque of the Towers. The Northeast Face is its classic route, and there are other moderate lines to choose from. Climbers come to the Cirque for this summit and Wolf's Head more than for any others.",
+    "parking_name": "Big Sandy Trailhead",
+    "parking_note": "Overflow from the Big Sandy lot goes in the meadow just before it. As of July 2021, you cannot park along the road to the trailhead.",
+    "approach": "Plan on walking about 9 miles from Big Sandy to reach Pingora, by way of Arrowhead Lake and Jackass Pass. When you get to Arrowhead Lake, keep near the shore to pick up the trail. Beyond the boulders at the lake, a steep path climbs left to Jackass Pass. Once over the pass, look for a faint trail on the right, which keeps you out of a large boulder field."
+   }
+  },
+  {
+   "id": "wy_warbonnet_peak",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Big Sandy Trailhead",
+    "parking_note": "Expect a crowd at Big Sandy Trailhead in summer: mid-August has brought 100+ cars, and on one Sunday in August 2020 the lot was full with 300+ along the road.",
+    "approach": "A good trail leaves Big Sandy Trailhead and stays nearly flat for the first six miles. The route then passes Arrowhead Lake and crosses Jackass Pass, for a total of about 9 miles."
+   }
+  }
+ ]
+}

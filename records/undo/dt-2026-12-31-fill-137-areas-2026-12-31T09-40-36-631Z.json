@@ -1,0 +1,51 @@
+{
+ "job": "dt-2026-12-31-fill-137-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:40:36.631Z",
+ "rows": [
+  {
+   "id": "wi_15_pseudo_hawk_s_nest",
+   "before": {
+    "season_months": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "parking_note": "Arrive early: the park's lots often fill before 9 a.m., and weekends and holidays are busy from May through October. Your vehicle needs an admission sticker.",
+    "approach": "Park at the CCC lot and cross the road to the CCC trail. The trail is steep, with large, irregular stone steps. Go up around D'Arcy's Buttress, then follow the cliff top west. Descend Leaning Tower Gully and turn right (west) at the bottom."
+   }
+  },
+  {
+   "id": "wi_06_gill_s_buttress",
+   "before": {
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "parking_note": "Use the CCC lot on the south shore, inside the Group Camp loop; the trail starts across the road. Your vehicle needs a paid park admission, and most lots have a self-serve kiosk that sells day passes."
+   }
+  }
+ ]
+}

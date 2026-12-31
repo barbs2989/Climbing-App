@@ -1,0 +1,31 @@
+{
+ "job": "dt-2026-12-31-fill-135-areas",
+ "table": "areas",
+ "at": "2026-12-31T09:36:17.355Z",
+ "rows": [
+  {
+   "id": "va_aid_box",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Climbers Parking lot",
+    "parking_note": "Pay or show your pass at the entrance gate, then turn right at once into the Climbers Parking lot. Spaces are tight on spring, summer and fall weekends; get there before 9 AM to miss the line at the gate."
+   }
+  },
+  {
+   "id": "va_downstream_climbs",
+   "before": {
+    "blurb": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "blurb": "Few climbers visit this large section of cliff, which runs between Sandy Landing and Corkscrew. There is still space here for new routes.",
+    "parking_name": "Climbers Parking lot",
+    "parking_note": "Park in the first lot: turn right immediately after the entrance gate. You have to pay the park entrance fee."
+   }
+  }
+ ]
+}

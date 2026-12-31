@@ -1,0 +1,105 @@
+{
+ "job": "dt-2026-12-31-fill-129-routes",
+ "table": "routes",
+ "at": "2026-12-31T09:22:25.847Z",
+ "rows": [
+  {
+   "id": "ak_keystone_canyon_2_eye_ball",
+   "before": {
+    "access": null
+   },
+   "wrote": {
+    "access": {
+     "permitZone": "Thompson Pass Special Use Area"
+    }
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_fiesta",
+   "before": {
+    "detailed_rack": null,
+    "access": null,
+    "obj_haz": null
+   },
+   "wrote": {
+    "detailed_rack": "Carry slings to tie off the alders on the lower ramp.",
+    "access": {
+     "permitZone": "Thompson Pass Special Use Area"
+    },
+    "obj_haz": [
+     "The whole route sits in the fall line of a huge ice dagger hanging overhead."
+    ]
+   }
+  },
+  {
+   "id": "ak_keystone_canyon_2_foolagain",
+   "before": {
+    "access": null
+   },
+   "wrote": {
+    "access": {
+     "permitZone": "Thompson Pass Special Use Area"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_unknown_route_number_1",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Ice often stays good into late May"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_unknown_route_number_8",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Early to mid season; gets quite a bit of sun"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_victim_of_illusion",
+   "before": {
+    "seasonal_guidance": null
+   },
+   "wrote": {
+    "seasonal_guidance": {
+     "optimalWindow": "Spring; well shaded from afternoon sun"
+    }
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_wowee_zowee_wall_route_10",
+   "before": {
+    "face": null,
+    "obj_haz": null
+   },
+   "wrote": {
+    "face": "Wowee Zowee wall, left side",
+    "obj_haz": [
+     "The avalanche threat in Mineral Creek Canyon is very high."
+    ]
+   }
+  },
+  {
+   "id": "ak_mineral_creek_ice_climbs_2_wowee_zowee_wall_route_11",
+   "before": {
+    "face": null,
+    "obj_haz": null
+   },
+   "wrote": {
+    "face": "Wowee Zowee wall, left side",
+    "obj_haz": [
+     "Mineral Creek Canyon carries a very high avalanche threat."
+    ]
+   }
+  }
+ ]
+}

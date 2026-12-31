@@ -1,0 +1,48 @@
+{
+ "job": "dt-2026-12-31-fill-114-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:44:14.520Z",
+ "rows": [
+  {
+   "id": "qc_d_atlas",
+   "before": {
+    "rock": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "parking_note": "Do not park on Route 343 or Viateur Street. Climbers' vehicles are also banned from the Hydro-Québec access road.",
+    "approach": "Leave from the uppermost parking lot and follow the flagging along the trail. You pass three walls before Atlas, which is the fourth. Allow about 10 minutes.",
+    "approach_min": 10
+   }
+  },
+  {
+   "id": "qc_f_prom_th_e",
+   "before": {
+    "rock": null,
+    "season_months": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "rock": "Gneiss",
+    "season_months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "parking_note": "FQME members park free. There is a first lot and a second one higher up the dirt road. Parking on Route 343 or Viateur Street is not allowed.",
+    "approach": "Prométhée is a 15-minute walk. Pick up the flagged trail at the highest lot and stay on it past five other walls; the sixth is yours.",
+    "approach_min": 15
+   }
+  }
+ ]
+}

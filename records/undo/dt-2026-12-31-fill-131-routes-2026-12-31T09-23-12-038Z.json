@@ -1,0 +1,89 @@
+{
+ "job": "dt-2026-12-31-fill-131-routes",
+ "table": "routes",
+ "at": "2026-12-31T09:23:12.038Z",
+ "rows": [
+  {
+   "id": "ca_flame_thrower",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "Pulling the large roof at the top of the slab.",
+    "rock": "Granite",
+    "anchor": "mussy hooks",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_double_dog_dare",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 14,
+    "location": "Look for the right-leaning flare. The huge gash, or chimney, and The Megaplex are immediately to its left.",
+    "crux": "In the flare, roughly two-thirds of the way up.",
+    "rock": "Granite",
+    "anchor": "2-bolt anchor",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_planet_x",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "wet": null,
+    "rock_quality": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Begin over the creek on Planetarium's direct start, second route from the left. The Wind in the Willows extension is the next line left.",
+    "crux": "A hard boulder problem above the open shut anchor, with a rest after it.",
+    "rock": "Granite",
+    "sun": "Shade for most of the day on a northeast-facing wall.",
+    "wet": "Damp rock can feel slick here.",
+    "rock_quality": "Very good granite.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  },
+  {
+   "id": "ca_dark_matter",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "sun": null,
+    "wet": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Step off the boulder to the right of the mid-wall crack. Rage is the next route to the right.",
+    "crux": "The last hard moves, right below the anchor.",
+    "rock": "Granite",
+    "sun": "Faces northeast and stays mostly shaded through the day.",
+    "wet": "Can feel slick when the rock is damp.",
+    "emergency": {
+     "county": "Inyo"
+    }
+   }
+  }
+ ]
+}

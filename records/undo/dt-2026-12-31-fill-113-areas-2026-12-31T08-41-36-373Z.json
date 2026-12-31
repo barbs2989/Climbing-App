@@ -1,0 +1,47 @@
+{
+ "job": "dt-2026-12-31-fill-113-areas",
+ "table": "areas",
+ "at": "2026-12-31T08:41:36.374Z",
+ "rows": [
+  {
+   "id": "bc_n_easy_chair",
+   "before": {
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_note": "Leave the car in the campground lot or the main Chief pullout lot; anything parked illegally outside the designated lots gets towed. Spaces can be scarce in summer, weekends above all."
+   }
+  },
+  {
+   "id": "bc_g_black_dyke",
+   "before": {
+    "blurb": null,
+    "season_months": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "blurb": "Black Dyke is a sector of the Grand Wall Boulders, in the forest at the foot of the Chief. It takes in the boulder it is named for and the ones immediately to its north.",
+    "season_months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_note": "Designated lots are the only legal parking, and illegally parked cars are towed. Expect a hard search for a space on a summer weekend."
+   }
+  }
+ ]
+}

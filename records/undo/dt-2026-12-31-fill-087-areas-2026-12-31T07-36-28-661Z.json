@@ -1,0 +1,59 @@
+{
+ "job": "dt-2026-12-31-fill-087-areas",
+ "table": "areas",
+ "at": "2026-12-31T07:36:28.661Z",
+ "rows": [
+  {
+   "id": "tx_sex_canyon",
+   "before": {
+    "season_months": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "approach": "Drop into the canyon from the parking. You reach Sex Cave first. Keep heading down the canyon beyond it and look right for a long, overhanging wall."
+   }
+  },
+  {
+   "id": "tx_sex_cave",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "parking_name": "Reimer's parking lot",
+    "approach": "Allow 2 minutes from Reimer's parking lot. Follow the creek down into the ranch by way of Climbers' Canyon, a shallow, narrow ravine. Sex Cave is the first crag you meet.",
+    "approach_min": 2
+   }
+  }
+ ]
+}
