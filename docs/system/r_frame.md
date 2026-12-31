@@ -51,6 +51,7 @@ Saving:
 - **After an update.** A screen whose file is gone reloads the page, once within 30 seconds.
 - **A crash in a section** shows a card for that section; the header and bar stay. A crash above that shows "This screen hit a bug" with a Reload button.
 - **No database settings** (a developer build): the app uses built-in sample route data.
+- **A guest after a sign-out.** What a guest saves is kept on this device again as soon as the account's lists have been emptied, never before. A late answer to one of the account's saves is ignored.
 - **A downloaded state** that is fresh is read from the phone first.
 
 ## Rules
