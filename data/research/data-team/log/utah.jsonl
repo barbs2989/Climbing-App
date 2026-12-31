@@ -2994,3 +2994,315 @@
 {"at":"2026-12-31","batch":"dt-2026-12-31-verify-048","kind":"route","target":"ut_the_whining","field":"fa","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
 {"at":"2026-12-31","batch":"dt-2026-12-31-verify-048","kind":"area","target":"ut_unknown_pleasures","field":"parking_name","outcome":"dry","groups":["Salt Lake Climbers Alliance","Climbing","US Forest Service (search)","OpenStreetMap (search)","Mountain Project (describes only an unnamed small pullout past the Beer Can Alley parking)"],"retry_after":"2027-06-29"}
 {"at":"2026-12-31","batch":"dt-2026-12-31-verify-048","kind":"area","target":"ut_apetizer_wall","field":"rock","outcome":"unconfirmed","groups":["mountainproject","climbing"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"crux","outcome":"dry","groups":["Mountain Project","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"start_type","outcome":"dry","groups":["Mountain Project","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"overview","outcome":"published","groups":["mountainproject","sendage.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"beta","outcome":"blank","groups":["mountainproject","sendage.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"hazards","outcome":"dry","groups":["Mountain Project","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_thor_s_hammer","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"length_m","outcome":"dry","groups":["Mountain Project","KAYA search","theTopo","Sendage","theCrag (403)"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"crux","outcome":"dry","groups":["Mountain Project","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"landing","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"start_type","outcome":"dry","groups":["Mountain Project","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"beta","outcome":"published","groups":["mountainproject","thetopo.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_proppa_dyno","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"crux","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"hazards","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_shindig","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"location","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"start_type","outcome":"dry","groups":["Mountain Project","KAYA","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"overview","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"beta","outcome":"blank","groups":["mountainproject","kayaclimb.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"hazards","outcome":"dry","groups":["Mountain Project","KAYA","theTopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_scream","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"location","outcome":"published","groups":["mountainproject","mattwilderclimbing.blogspot.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"crux","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"overview","outcome":"unread","groups":["thetopo.com"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"hazards","outcome":"dry","groups":["Mountain Project","theTopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_playmate_of_the_year","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"length_m","outcome":"dry","groups":["Mountain Project","theTopo list","theCrag (403)"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"location","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"crux","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"start_type","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"overview","outcome":"unread","groups":["mountainproject"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"hazards","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_loc_nar","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"location","outcome":"blank","groups":["mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"crux","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"landing","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"start_type","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_hand_of_doom","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"location","outcome":"published","groups":["mountainproject","thetopo.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"crux","outcome":"dry","groups":["Mountain Project","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"start_type","outcome":"dry","groups":["Mountain Project","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"beta","outcome":"published","groups":["mountainproject","thetopo.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"hazards","outcome":"dry","groups":["Mountain Project","theTopo","Sendage"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_barely_legal","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"crux","outcome":"dry","groups":["Mountain Project","theTopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"landing","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"beta","outcome":"blank","groups":["mountainproject","thetopo.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"hazards","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_eye_of_the_beholder","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"length_m","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"crux","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"landing","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"start_type","outcome":"dry","groups":["Mountain Project"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_death_proof","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA","27crags/thetopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"start_type","outcome":"dry","groups":["Mountain Project","KAYA","27crags/thetopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"beta","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"hazards","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_lactation_station","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA (503)"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"location","outcome":"blank","groups":["mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA (503)","27crags/thetopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"rock","outcome":"published","groups":["mountainproject","theoutbound.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"landing","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"start_type","outcome":"dry","groups":["Mountain Project","KAYA (503)","27crags/thetopo"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"overview","outcome":"blank","groups":["theoutbound.com","mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"hazards","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_baldwin_bash","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"crux","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"start_type","outcome":"dry","groups":["Mountain Project (low, not quite sitting)","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"overview","outcome":"published","groups":["kayaclimb.com","mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"beta","outcome":"unconfirmed","groups":["mountainproject","kayaclimb.com"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_vertical_ice","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"beta","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cook_the_patty","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"wet","outcome":"blank","groups":["mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"beta","outcome":"blank","groups":["mountainproject","kayaclimb.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"hazards","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_stir_the_pie","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"location","outcome":"blank","groups":["mountainproject","kayaclimb.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"landing","outcome":"blank","groups":["mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"start_type","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"overview","outcome":"blank","groups":["mountainproject"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"beta","outcome":"unconfirmed","groups":["kayaclimb.com","mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"hazards","outcome":"unconfirmed","groups":["mountainproject"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_milkman","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"length_m","outcome":"dry","groups":["Mountain Project (no height)","KAYA area list (not listed)"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"fa","outcome":"published","groups":["mountainproject","Mountain Project","KAYA area list (not listed)"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA area list (not listed)"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"beta","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_change_of_steaks","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"crux","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"landing","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"overview","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"beta","outcome":"published","groups":["kayaclimb.com","mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"hazards","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_cow_bell","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"location","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"crux","outcome":"unread","groups":["kayaclimb.com"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"landing","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"pads","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"overview","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"beta","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"hazards","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_owl_feet","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"length_m","outcome":"published","groups":["mountainproject","Mountain Project","KAYA"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"location","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"crux","outcome":"dry","groups":["Mountain Project","KAYA"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"rock","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"wet","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"landing","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"pads","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"start_type","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"overview","outcome":"published","groups":["kayaclimb.com","mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"beta","outcome":"published","groups":["mountainproject","kayaclimb.com"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"access","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"permit","outcome":"dry","groups":["Bureau of Land Management (only campground nightly fees, no climbing permit or fee statement)","Access Fund","US Forest Service (403)","Recreation.gov"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"hazards","outcome":"unread","groups":["kayaclimb.com"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"watch_out","outcome":"dry","groups":[],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"route","target":"ut_rabbit_fur","field":"emergency","outcome":"published","groups":["blm","emery.utah.gov","Bureau of Land Management","Emery County"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"blurb","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"season_months","outcome":"published","groups":["kayaclimb.com","KAYA","Squamish Climbing Magazine (says spring and fall, no months)","Mountain Project","MadBoulder"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"elevation_ft","outcome":"unconfirmed","groups":["mountainproject","Mountain Project","BLM"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"parking_name","outcome":"published","groups":["mountainproject","Mountain Project","BLM","KAYA","Sendage"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"parking_note","outcome":"blank","groups":["mountainproject","kayaclimb.com"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"approach","outcome":"published","groups":["mountainproject"],"retry_after":null}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_perimeter_the","field":"approach_min","outcome":"unread","groups":["mountainproject"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_dairy_canyon","field":"season_months","outcome":"dry","groups":["Mountain Project area (no months in text)","KAYA area (says summer temps only)","KAYA blog (valley-wide months only)","ClimbingAway (404)","theCrag (403)"],"retry_after":"2027-06-29"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_dairy_canyon","field":"elevation_ft","outcome":"unconfirmed","groups":["mountainproject","Mountain Project","KAYA","theCrag (403)"],"retry_after":"2027-03-31"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_dairy_canyon","field":"parking_name","outcome":"unread","groups":["kayaclimb.com","KAYA","Mountain Project (says only the clearing)","Climbing","OpenStreetMap"],"retry_after":"2027-01-30"}
+{"at":"2026-12-31","batch":"dt-2026-12-31-fill-073","kind":"area","target":"ut_dairy_canyon","field":"approach_min","outcome":"dry","groups":["Mountain Project (5 minutes to Milkman only)","KAYA (extra minute from road only)","theCrag (403)"],"retry_after":"2027-06-29"}

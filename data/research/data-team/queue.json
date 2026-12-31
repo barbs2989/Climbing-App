@@ -6,25 +6,25 @@
    }
   },
   "turns": {
-   "colorado": 11,
-   "california": 9,
-   "utah": 6,
-   "alaska": 5,
+   "colorado": 13,
+   "california": 10,
+   "utah": 7,
+   "alaska": 6,
    "arizona": 4,
    "new_york": 4,
    "montana": 3,
-   "wyoming": 1,
-   "kentucky": 2,
+   "wyoming": 2,
+   "kentucky": 3,
    "bc": 2,
    "oregon": 2,
-   "new_hampshire": 2,
+   "new_hampshire": 3,
    "north_carolina": 2,
    "nevada": 2,
    "south_dakota": 2,
    "on": 2,
-   "idaho": 1,
-   "new_mexico": 1,
-   "texas": 1,
+   "idaho": 2,
+   "new_mexico": 2,
+   "texas": 2,
    "arkansas": 1,
    "qc": 1,
    "tennessee": 1,
@@ -35,18 +35,20 @@
    "ohio": 1,
    "illinois": 1,
    "washington": 1,
-   "massachusetts": 1
+   "massachusetts": 1,
+   "minnesota": 1,
+   "maine": 1
   },
-  "n": 73,
+  "n": 86,
   "last": {
-   "area": "ma_hanging_mountain",
-   "batch": "dt-2026-12-31-fill-071"
+   "area": "co_boulder_canyon",
+   "batch": "dt-2026-12-31-fill-092"
   },
   "visits": {
    "co_clear_creek_canyon": 3,
    "ca_inner_gorge": 3,
    "ut_indian_creek": 2,
-   "ak_valdez_2": 2,
+   "ak_valdez_2": 3,
    "az_waterfall_the_2": 1,
    "ny_d_keene_valley_and_chapel_pond": 3,
    "mt_hyalite_canyon": 3,
@@ -59,8 +61,8 @@
    "bc_the_smoke_bluffs": 1,
    "or_smith_rock": 2,
    "ca_central_gorge": 1,
-   "nh_mt_willard": 1,
-   "co_boulder_canyon": 1,
+   "nh_mt_willard": 2,
+   "co_boulder_canyon": 2,
    "ut_little_cottonwood_canyon": 1,
    "nc_linville_gorge": 1,
    "az_granite_mountain": 1,
@@ -106,7 +108,17 @@
    "ca_stoney_point": 1,
    "wa_icicle_creek": 1,
    "on_east_ontario_ottawa_to_toronto": 1,
-   "ma_hanging_mountain": 1
+   "ma_hanging_mountain": 1,
+   "mn_palisade_head": 1,
+   "ut_right_fork_2": 1,
+   "id_black_cliffs": 1,
+   "co_north": 1,
+   "ca_tuolumne_meadows": 1,
+   "ky_miller_fork_recreational_preserve_mfrp": 1,
+   "nm_capulin_canyon": 1,
+   "me_precipice_aka_the_south_wall_the": 1,
+   "wy_cirque_of_the_towers": 1,
+   "tx_reimers_ranch": 1
   }
  },
  "verify": {
@@ -117,18 +129,21 @@
    "utah": 3,
    "alaska": 2,
    "arizona": 2,
-   "new_york": 1,
+   "new_york": 2,
    "montana": 1,
    "kentucky": 1,
    "bc": 1,
    "new_hampshire": 1,
    "oregon": 1,
-   "north_carolina": 1
+   "north_carolina": 1,
+   "nevada": 1,
+   "south_dakota": 1,
+   "idaho": 1
   },
-  "n": 23,
+  "n": 27,
   "last": {
-   "area": "az_granite_mountain",
-   "batch": "dt-2026-12-31-verify-067"
+   "area": "id_city_of_rocks",
+   "batch": "dt-2026-12-31-verify-090"
   },
   "visits": {
    "co_clear_creek_canyon": 2,
@@ -137,7 +152,7 @@
    "ak_valdez_2": 1,
    "ca_central_gorge": 1,
    "az_waterfall_the_2": 1,
-   "ny_d_keene_valley_and_chapel_pond": 1,
+   "ny_d_keene_valley_and_chapel_pond": 2,
    "co_boulder_canyon": 1,
    "ut_little_cottonwood_canyon": 1,
    "ca_upper_gorge": 1,
@@ -152,7 +167,10 @@
    "nh_mt_willard": 1,
    "or_smith_rock": 1,
    "nc_linville_gorge": 1,
-   "az_granite_mountain": 1
+   "az_granite_mountain": 1,
+   "nv_first_pullout_calico_i": 1,
+   "sd_sunshine": 1,
+   "id_city_of_rocks": 1
   }
  },
  "proofread": {
@@ -160,20 +178,21 @@
   "turns": {
    "colorado": 5,
    "california": 4,
-   "utah": 2,
+   "utah": 3,
    "alaska": 2,
-   "arizona": 1,
-   "new_york": 1,
+   "arizona": 2,
+   "new_york": 2,
    "montana": 1,
    "kentucky": 1,
    "oregon": 1,
    "bc": 1,
-   "new_hampshire": 1
+   "new_hampshire": 1,
+   "north_carolina": 1
   },
-  "n": 20,
+  "n": 24,
   "last": {
-   "area": "nh_mt_willard",
-   "batch": "dt-2026-12-31-proofread-069"
+   "area": "ny_d_keene_valley_and_chapel_pond",
+   "batch": "dt-2026-12-31-proofread-091"
   },
   "visits": {
    "co_clear_creek_canyon": 2,
@@ -183,7 +202,7 @@
    "co_rifle_mountain_park": 1,
    "ca_central_gorge": 1,
    "az_waterfall_the_2": 1,
-   "ny_d_keene_valley_and_chapel_pond": 1,
+   "ny_d_keene_valley_and_chapel_pond": 2,
    "co_boulder_canyon": 1,
    "ut_little_cottonwood_canyon": 1,
    "ca_upper_gorge": 1,
@@ -194,7 +213,10 @@
    "ak_valdez_area_rock": 1,
    "bc_the_smoke_bluffs": 1,
    "ca_scheelite_canyon_pratt_s_crack_gully": 1,
-   "nh_mt_willard": 1
+   "nh_mt_willard": 1,
+   "nc_linville_gorge": 1,
+   "ut_american_fork_canyon": 1,
+   "az_granite_mountain": 1
   }
  }
 }

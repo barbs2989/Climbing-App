@@ -1,0 +1,51 @@
+{
+ "job": "dt-2026-12-31-fill-082-areas",
+ "table": "areas",
+ "at": "2026-12-31T07:31:07.201Z",
+ "rows": [
+  {
+   "id": "nm_upper_wall",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "parking_name": "Trailhead on Dome Road (FS 289)",
+    "parking_note": "Leave the car on Dome Road (FS 289) where a small rise tops out at the road's last tree. The road is usually closed from about January 1 to April 15."
+   }
+  },
+  {
+   "id": "nm_main_cliff",
+   "before": {
+    "season_months": null,
+    "parking_note": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "parking_note": "You need a high-clearance vehicle to get to the trailhead. The spot is on a small rise, beside the last tree along FS 289, and a gate usually shuts that road from Jan 1 to mid-April.",
+    "approach_min": 30
+   }
+  }
+ ]
+}

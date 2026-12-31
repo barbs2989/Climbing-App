@@ -1,0 +1,90 @@
+{
+ "job": "dt-2026-12-31-fill-080-routes",
+ "table": "routes",
+ "at": "2026-12-31T07:25:46.203Z",
+ "rows": [
+  {
+   "id": "nh_05_east_face_upper_2_dial_n_for_nonsense",
+   "before": {
+    "face": null,
+    "detailed_rack": null
+   },
+   "wrote": {
+    "face": "East Face",
+    "detailed_rack": "One set of cams, from micros up to #1, supplements the 8 bolts."
+   }
+  },
+  {
+   "id": "nh_05_east_face_upper_2_east_face_slab",
+   "before": {
+    "face": null,
+    "detailed_rack": null,
+    "rope_note": null
+   },
+   "wrote": {
+    "face": "East Face",
+    "detailed_rack": "Carry a few feet of 7mm cord that you are willing to leave behind on the rappel anchor.",
+    "rope_note": "With a single 60 or 70 m rope, the rappel to the ledge may call for extra cord."
+   }
+  },
+  {
+   "id": "nh_05_east_face_upper_2_just_left_of_rear_window",
+   "before": {
+    "face": null,
+    "rope_length_m": null
+   },
+   "wrote": {
+    "face": "East Face",
+    "rope_length_m": 70
+   }
+  },
+  {
+   "id": "nh_falling_bodies_right_mid_cliff_start",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "rope_length_m": null,
+    "what_to_bring": null
+   },
+   "wrote": {
+    "crux": "At the red-painted first bolt.",
+    "rock": "Granite",
+    "rope_length_m": 70,
+    "what_to_bring": [
+     "A 70 m rope, because a 60 m is too short for the rappels."
+    ]
+   }
+  },
+  {
+   "id": "nh_first_knight_returns_1_pitch",
+   "before": {
+    "length_m": null,
+    "rock": null,
+    "what_to_bring": null
+   },
+   "wrote": {
+    "length_m": 30,
+    "rock": "Granite",
+    "what_to_bring": [
+     "A green 0.75 Camalot, a purple 0.5 Camalot, or both."
+    ]
+   }
+  },
+  {
+   "id": "nh_grey_ghost_1_pitch",
+   "before": {
+    "rock": null,
+    "rope_note": null,
+    "what_to_bring": null
+   },
+   "wrote": {
+    "rock": "Granite",
+    "rope_note": "A single 70 m rope from the tree ledge gets you only as far as the birch. To top-rope the lower two thirds, use the double bolts and put a directional on bolt 5.",
+    "what_to_bring": [
+     "A green 0.75 Camalot, and possibly a purple 0.5.",
+     "6-7 draws."
+    ]
+   }
+  }
+ ]
+}
