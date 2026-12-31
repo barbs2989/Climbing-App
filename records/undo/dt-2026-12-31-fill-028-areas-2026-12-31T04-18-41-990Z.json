@@ -1,0 +1,39 @@
+{
+ "job": "dt-2026-12-31-fill-028-areas",
+ "table": "areas",
+ "at": "2026-12-31T04:18:41.990Z",
+ "rows": [
+  {
+   "id": "nh_3_amphitheater_area",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "approach": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "parking_name": "Arethusa Falls Trailhead",
+    "approach": "From the Arethusa Falls Trailhead, go up the road until it ends, then take the trail on the right. The snow on it is usually packed down. Stay on this hiking trail and keep off the railroad tracks, which are active.\n\nThe big train trestle is your landmark. Shortly before you reach it, leave the trail and climb leftward into the amphitheater."
+   }
+  },
+  {
+   "id": "nh_6_standard_route_area",
+   "before": {
+    "season_months": null
+   },
+   "wrote": {
+    "season_months": [
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ ]
+}

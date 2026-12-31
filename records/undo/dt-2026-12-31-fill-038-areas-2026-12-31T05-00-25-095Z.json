@@ -1,0 +1,29 @@
+{
+ "job": "dt-2026-12-31-fill-038-areas",
+ "table": "areas",
+ "at": "2026-12-31T05:00:25.095Z",
+ "rows": [
+  {
+   "id": "pa_2_5_alpine_wall_aka_tall_wall",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Chestnut Grove Natural Area parking lot",
+    "parking_note": "Chestnut Grove Natural Area has a gravel lot at 43 Chestnut Grove Rd, open dawn to dusk all year. You can also park at the north end of the rail trail.",
+    "approach": "Leave the Chestnut Grove lot on the Turkey Hill trail and take it to the Enola trail beside the river. Turn south there and keep the river alongside you to the wall, about 1 mile in total from the car.\n\nStarting at the north end lot instead means 2.5 miles on the rail trail."
+   }
+  },
+  {
+   "id": "pa_3_0_euro_wall",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Chestnut Grove natural area parking lot"
+   }
+  }
+ ]
+}

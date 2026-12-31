@@ -1,0 +1,363 @@
+{
+ "job": "dt-2026-12-31-fill-043-routes",
+ "table": "routes",
+ "at": "2026-12-31T05:23:26.948Z",
+ "rows": [
+  {
+   "id": "ut_israil",
+   "before": {
+    "location": null,
+    "rock": null,
+    "landing": null
+   },
+   "wrote": {
+    "location": "On the boulder just south of the Device Ignitor boulder. The starting sloper is down and right of the large rail.",
+    "rock": "Sandstone",
+    "landing": "Flat."
+   }
+  },
+  {
+   "id": "ut_booka_booka_booka",
+   "before": {
+    "rock": null,
+    "pads": null
+   },
+   "wrote": {
+    "rock": "Sandstone",
+    "pads": 3
+   }
+  },
+  {
+   "id": "ut_israil_direct",
+   "before": {
+    "location": null,
+    "rock": null,
+    "landing": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "Sit below the left rail of Israil, at the undercling.",
+    "rock": "Sandstone",
+    "landing": "Flat ground.",
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ut_pink_lady",
+   "before": {
+    "location": null,
+    "rock": null,
+    "pads": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "The steep cave left of Spectro. The sit start is on an undercling deep inside.",
+    "rock": "Sandstone",
+    "pads": 3,
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ut_the_drum",
+   "before": {
+    "location": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "North face of the Spider's Drum boulder, at the large tufa flake.",
+    "rock": "Sandstone"
+   }
+  },
+  {
+   "id": "ut_the_spider_2",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null
+   },
+   "wrote": {
+    "location": "North face of the Spider's Drum boulder, from the good pocket that also starts Arachnophobia.",
+    "crux": "Near the top, above the easier pockets.",
+    "rock": "Sandstone"
+   }
+  },
+  {
+   "id": "ut_the_swan",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "On the boulder beside the trail, the next one past Spectro. Look for the horseshoe-shaped hueco.",
+    "rock": "Sandstone",
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ut_spectro",
+   "before": {
+    "location": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "On the boulder just before the Swan boulder, right of Pink Lady. Sit start on a jug.",
+    "rock": "Sandstone",
+    "start_type": "Sit"
+   }
+  },
+  {
+   "id": "ut_whiskey_rail",
+   "before": {
+    "rock": null
+   },
+   "wrote": {
+    "rock": "Sandstone"
+   }
+  },
+  {
+   "id": "ut_fin_arete",
+   "before": {
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "start_type": null
+   },
+   "wrote": {
+    "location": "On the arete of the boulder shaped like a shark fin, left of Boris.",
+    "crux": "The first move off the ground, technical and on crimps.",
+    "rock": "Sandstone",
+    "start_type": "Stand"
+   }
+  },
+  {
+   "id": "ut_bastard_stepchild",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 10,
+    "location": "Left side of the wall, between Pucker on the left and Re-Do on the right. You leave from a good belay ledge off the slab.",
+    "crux": "The last 3 bolts, with no let-up between them.",
+    "rock": "Limestone",
+    "anchor": "chain anchor",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_resurrection_2",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Right of Heretic Wisdom, around the corner from its arete. Look for a blue-grey corner that leans slightly left.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_heretic_wisdom",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "location": "The blunt arete just left of Resurrection, around the corner from it.",
+    "crux": "No one move stands out; the difficulty is the pump, which builds over the whole route.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_pocketline_to_the_moon",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "In the first section, low on the route; the top is much easier.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_re_do",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "A technical drop-knee move on two shallow pockets.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_wandering_wanda",
+   "before": {
+    "bolts": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 11,
+    "crux": "Moving up and right over a right-facing corner, above the big hole.",
+    "rock": "Limestone",
+    "anchor": "chains",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_holbytla",
+   "before": {
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "crux": "In the blue stone, above the resting spot at the end of the first 40 feet.",
+    "rock": "Limestone",
+    "anchor": "2-bolt anchor",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_pussycat",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Third route from the left. Look for the dihedral at the start.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_indulgence",
+   "before": {
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 9,
+    "rock": "Limestone",
+    "anchor": "2-bolt anchor",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  },
+  {
+   "id": "ut_treebeard",
+   "before": {
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "The next route right of The Cross.",
+    "rock": "Limestone",
+    "access": {
+     "land_manager": "Bureau of Land Management, St. George Field Office (Beaver Dam Wash National Conservation Area)"
+    },
+    "emergency": {
+     "county": "Washington County",
+     "sheriffDispatch": "435-634-5730",
+     "rangerStation": "BLM St. George Field Office, (435) 688-3200"
+    }
+   }
+  }
+ ]
+}

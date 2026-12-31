@@ -1,0 +1,95 @@
+{
+ "job": "dt-2026-12-31-fill-014-routes",
+ "table": "routes",
+ "at": "2026-12-31T03:07:15.040Z",
+ "rows": [
+  {
+   "id": "ny_chapel_pond_alpine_dreams_amphitheater_right_wall",
+   "before": {
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Bring rock gear as well: small nuts, tri-cams and cams up to a #2 Camalot.",
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_artificial_gravity",
+   "before": {
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Protection is not all ice screws here: expect to tie off blobs and use thread-throughs as well.",
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  },
+  {
+   "id": "ny_chapel_pond_backseat_driver",
+   "before": {
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Pack your stubbiest ice screws, plus rock gear to 1 inch.",
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_remora",
+   "before": {
+    "prot_rating": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "R",
+    "detailed_rack": "You need both stubby screws and rock gear here.",
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_roadside_gullies",
+   "before": {
+    "emergency": null
+   },
+   "wrote": {
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  },
+  {
+   "id": "ny_cascade_pass_sibling_rivalry",
+   "before": {
+    "emergency": null
+   },
+   "wrote": {
+    "emergency": {
+     "county": "Essex",
+     "rangerStation": "DEC Forest Ranger emergency dispatch: 1-833-697-7264",
+     "sheriffDispatch": "911; Essex County non-emergency 24 hour line (518) 873-2116"
+    }
+   }
+  }
+ ]
+}

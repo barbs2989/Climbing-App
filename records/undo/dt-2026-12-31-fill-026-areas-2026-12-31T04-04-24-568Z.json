@@ -1,0 +1,27 @@
+{
+ "job": "dt-2026-12-31-fill-026-areas",
+ "table": "areas",
+ "at": "2026-12-31T04:04:24.568Z",
+ "rows": [
+  {
+   "id": "ky_gold_coast",
+   "before": {
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_note": "Park in the designated areas only, at the lot with the RRGCC kiosk where the road ends. Keep clear of oil wells and equipment. No overnight parking.",
+    "approach": "Pick up the trail at the back right of the lot. It takes you through a ravine and across marshy ground. Follow the right-hand trail at the Gold Coast sign and you reach the far right end of the wall, near Rebar. Most of the sport climbs are to the left from there."
+   }
+  },
+  {
+   "id": "ky_dark_side_the",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "RRGCC kiosk lot (Coal Bank Hollow)"
+   }
+  }
+ ]
+}

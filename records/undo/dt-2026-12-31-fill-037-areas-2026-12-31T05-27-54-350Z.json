@@ -1,0 +1,29 @@
+{
+ "job": "dt-2026-12-31-fill-037-areas",
+ "table": "areas",
+ "at": "2026-12-31T05:27:54.350Z",
+ "rows": [
+  {
+   "id": "bc_grand_wall_base_area",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Main Chief parking lot",
+    "parking_note": "Use the Main Chief parking lot. Cars left illegally outside the designated lots get towed, and sleeping in a vehicle is banned throughout the District of Squamish.",
+    "approach": "Follow the paved campground road for a short way, then go left on the old highway. Watch for a signed trail on your right, which is well marked all the way to the base of the wall. If you are starting from the campground, you can take the trail along the base of the Chief instead."
+   }
+  },
+  {
+   "id": "bc_north_apron",
+   "before": {
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_note": "Park in the lot where the Mamquam Forest Service Road meets Highway 99."
+   }
+  }
+ ]
+}

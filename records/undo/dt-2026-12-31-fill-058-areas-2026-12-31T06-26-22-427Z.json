@@ -1,0 +1,35 @@
+{
+ "job": "dt-2026-12-31-fill-058-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:26:22.427Z",
+ "rows": [
+  {
+   "id": "co_pages_wall_area_the",
+   "before": {
+    "season_months": null,
+    "parking_name": null
+   },
+   "wrote": {
+    "season_months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "parking_name": "Lumpy Ridge Trailhead"
+   }
+  },
+  {
+   "id": "co_sundance_buttress",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Lumpy Ridge Trailhead"
+   }
+  }
+ ]
+}

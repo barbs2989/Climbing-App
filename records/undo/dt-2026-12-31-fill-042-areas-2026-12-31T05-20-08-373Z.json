@@ -1,0 +1,25 @@
+{
+ "job": "dt-2026-12-31-fill-042-areas",
+ "table": "areas",
+ "at": "2026-12-31T05:20:08.373Z",
+ "rows": [
+  {
+   "id": "co_maiden_the",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "South Mesa Trailhead"
+   }
+  },
+  {
+   "id": "co_slab_the_2",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Cragmoor Road dead end"
+   }
+  }
+ ]
+}

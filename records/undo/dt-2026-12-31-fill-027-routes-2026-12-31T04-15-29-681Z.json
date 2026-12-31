@@ -1,0 +1,505 @@
+{
+ "job": "dt-2026-12-31-fill-027-routes",
+ "table": "routes",
+ "at": "2026-12-31T04:15:29.681Z",
+ "rows": [
+  {
+   "id": "ut_outside_corner",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 136,
+    "location": "On the left (east) side of the arete that divides the East and North faces.",
+    "crux": "The varnished face just right of the belay, at the start of pitch 2.",
+    "rock": "Quartzite",
+    "anchor": "gear anchor in cracks set back from cliff edge",
+    "detailed_rack": "Cams from 0.3 to #4, with doubles from 0.5 to #1.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_crescendo",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 91,
+    "location": "Look for the arete with First East Face on one side and Inside Corner on the other.",
+    "crux": "Last moves of the bolted face on pitch 4.",
+    "rock": "Quartzite",
+    "anchor": "2 bolts with chains at all belays",
+    "detailed_rack": "Micro to medium cams cover the natural gear. Add a few 30 or 60 cm runners. Every belay has two bolts with chains.",
+    "rope_length_m": 60,
+    "rope_note": "A 60 m rope works, and you can run pitches 3 and 4 together.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_weed_b_gone",
+   "before": {
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "anchor": "3 bolts, two of them rappel bolts",
+    "detailed_rack": "Singles are enough in cams, 0.3 through #1.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_jhcob_wall_the_scottish_gully",
+   "before": {
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "detailed_rack": "Bring ice screws and a rock rack: cams from 0.3 to #3, plus TCUs or C3s.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_osiris",
+   "before": {
+    "bolts": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "anchor": "chains, shared with Abydos",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_weed_killer",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 48,
+    "bolts": 6,
+    "location": "Starts right of Straight Up and left of Deep Dark Crack.",
+    "crux": "The roof above a stance, on crimpy slopers.",
+    "anchor": "two chains and a glue-in",
+    "detailed_rack": "Go heavy on nuts and leave the bigger cams behind. Include a small nut or a 0.2 cam for the crux.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_abydos",
+   "before": {
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "emergency": null
+   },
+   "wrote": {
+    "location": "Left of Osiris; the two lines finish at the same chains.",
+    "crux": "The opening moves, straight off the ground.",
+    "anchor": "chains, shared with Osiris",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_deep_dark_crack",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "detailed_rack": null,
+    "rope_length_m": null,
+    "rope_note": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 95,
+    "location": "Find the steep pair of cracks about 30 ft right of Weed Killer.",
+    "anchor": "built: cracks in large overhanging boulder, or sling tree",
+    "fixed_gear": "old angle piton and old webbed chockstone, pitch 1 (undated)",
+    "detailed_rack": "Bring many slings and some micro cams, along with nuts and one or two sets of cams to #3.",
+    "rope_length_m": 70,
+    "rope_note": "Take a 70 m rope. With a 60 m, you may have to split pitch 2.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_dualing_banjos",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "location": "Around to the right of 2nd East Face. Go up dirty ledges to a spike; the route leaves from there.",
+    "crux": "The steep triple flake crack close to the top.",
+    "anchor": "slung mahogany out left",
+    "detailed_rack": "Nothing wider than 3 in is needed.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_dust_to_dust",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 36,
+    "location": "The arete at the right end of the face, 20 ft right of Weed Killer.",
+    "anchor": "bolts shared with Weed Killer",
+    "detailed_rack": "Small wires and a single set of cams up to #2 cover it. Pack long runners too.",
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_better_than_bitter",
+   "before": {
+    "prot_rating": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "prot_rating": "PG-13",
+    "location": "Bolt line above Winky and Waxman Go Bolting.",
+    "crux": "At the last bolt, just before the chains.",
+    "rock": "Quartzite",
+    "anchor": "Bolted anchor with chains",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_ctr",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "fixed_gear": null,
+    "sun": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 13,
+    "location": "West face, about 20 ft left of Falling Apart at the Seams.",
+    "crux": "Near the top, where the wall tilts further past vertical.",
+    "rock": "Quartzite",
+    "anchor": "Two-bolt belay at the top of the cliff",
+    "fixed_gear": "belay bolt on a small ledge to the right",
+    "sun": "In summer, full sun from noon on.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_guilt_trip",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "bolts": 2,
+    "location": "Northwest corner of the buttress, over the big roof just right of Tuff Enough.",
+    "crux": "The big roof, which has two bolts on its lip.",
+    "rock": "Quartzite",
+    "detailed_rack": "Cams from small TCUs up to a #2 Camalot, with most of the rack in the small and middle sizes.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_hollow_man",
+   "before": {
+    "bolts": null,
+    "location": null,
+    "rock": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "bolts": 7,
+    "location": "On the west face, just around the northwest corner.",
+    "rock": "Quartzite",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_split_seam",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 18,
+    "location": "Right of Better than Bitter. Look for a left-facing dihedral that begins 10-15 ft up.",
+    "crux": "Powerful moves high on the route.",
+    "rock": "Quartzite",
+    "anchor": "Gear anchor built above; cordelette useful",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_falling_apart_at_the_seams",
+   "before": {
+    "length_m": null,
+    "prot_rating": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 29,
+    "prot_rating": "R",
+    "location": "Directly right of cTr, about 200 ft up the talus.",
+    "rock": "Quartzite",
+    "anchor": "Two-bolt anchor with chains at the top lip (2026)",
+    "detailed_rack": "Keep the rack small and light, and add one hand-sized piece.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_flamin_freddie",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "rock": null,
+    "anchor": null,
+    "sun": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "location": "Left of Hollow Man, at the left-facing dihedral beneath a bolted roof line.",
+    "rock": "Quartzite",
+    "anchor": "Two-bolt anchor",
+    "sun": "Shaded through the morning and early afternoon.",
+    "detailed_rack": "Small TCUs through mid-sized cams cover it. Leave the big pieces behind.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_pins_and_knickers",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 24,
+    "location": "Above the pillar, between the bolt lines of Hollow Man and Better than Bitter.",
+    "crux": "Where the left-leaning finger crack pinches shut.",
+    "rock": "Quartzite",
+    "anchor": "Gear belay on top",
+    "detailed_rack": "Bring a set of brass nuts along with a single set of cams, micros to 3 in.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_tuff_enough",
+   "before": {
+    "length_m": null,
+    "location": null,
+    "crux": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "location": "North face, below the point where a wide crack splits the roof.",
+    "crux": "Pulling the roof at the wide crack.",
+    "rock": "Quartzite",
+    "anchor": "2 bolts with chains; not visible from the ground",
+    "detailed_rack": "A #4 cam fits the roof, though a #3 will do if you don't own one. For the rest, carry Camalots #1-3 and doubles in TCUs 0-3.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  },
+  {
+   "id": "ut_broken_thumb",
+   "before": {
+    "length_m": null,
+    "bolts": null,
+    "rock": null,
+    "anchor": null,
+    "detailed_rack": null,
+    "access": null,
+    "emergency": null
+   },
+   "wrote": {
+    "length_m": 15,
+    "bolts": 2,
+    "rock": "Quartzite",
+    "anchor": "2 bolts; chains with wired-shut steel carabiners (Sept 2025)",
+    "detailed_rack": "Horizontal cracks below the first bolt take cams, #2 and smaller.",
+    "access": {
+     "closures": "no roadside parking near Challenge Buttress, yearly November 1 through May 15"
+    },
+    "emergency": {
+     "county": "Salt Lake",
+     "sheriffDispatch": "801-840-4000",
+     "rangerStation": "Salt Lake Ranger District, 801-733-2660"
+    }
+   }
+  }
+ ]
+}

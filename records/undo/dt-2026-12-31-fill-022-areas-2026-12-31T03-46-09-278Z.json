@@ -1,0 +1,51 @@
+{
+ "job": "dt-2026-12-31-fill-022-areas",
+ "table": "areas",
+ "at": "2026-12-31T03:46:09.278Z",
+ "rows": [
+  {
+   "id": "ak_throne_the",
+   "before": {
+    "season_months": null,
+    "elevation_ft": null
+   },
+   "wrote": {
+    "season_months": [
+     6,
+     7
+    ],
+    "elevation_ft": 7390
+   }
+  },
+  {
+   "id": "ak_royal_tower_the",
+   "before": {
+    "elevation_ft": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "elevation_ft": 8130,
+    "parking_name": "Pika Glacier basecamp airstrip",
+    "parking_note": "You arrive by air taxi from Talkeetna and land at the Pika Glacier basecamp airstrip.",
+    "approach": "Head west from the airstrip on skis or snowshoes, about 15 minutes to the base. Expect steep snow and then a bergschrund as you get close. How much of either you meet depends on your route and the conditions.",
+    "approach_min": 15
+   }
+  },
+  {
+   "id": "ak_middle_troll",
+   "before": {
+    "blurb": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "blurb": "Middle Troll is a granite spire in Little Switzerland, in the Alaska Range, and the tallest tower of the Troll group. Camp on the Pika Glacier is minutes away, and there are several routes to choose from. Many visitors to the area climb here first.",
+    "approach": "An air taxi out of Talkeetna drops you at Pika base camp. From there, allow about 10 minutes on foot to reach the tower.",
+    "approach_min": 10
+   }
+  }
+ ]
+}

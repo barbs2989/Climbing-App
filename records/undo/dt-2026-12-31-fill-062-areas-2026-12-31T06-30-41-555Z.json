@@ -1,0 +1,67 @@
+{
+ "job": "dt-2026-12-31-fill-062-areas",
+ "table": "areas",
+ "at": "2026-12-31T06:30:41.555Z",
+ "rows": [
+  {
+   "id": "ca_b1_boulder",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "parking_name": "Topanga Canyon Boulevard",
+    "parking_note": "Park free along the northbound side of Topanga Canyon Boulevard, which gets busy on weekends. With a dog, roadside parking here is dangerous; Chatsworth Street, near the rail crossing west of Canoga, is the other option.",
+    "approach": "Allow 4 minutes on foot. Go in at the main entrance and stay straight on the trail until you reach Turlock, a giant boulder. B1 is on the left just after it.",
+    "approach_min": 4
+   }
+  },
+  {
+   "id": "ca_boulder_1_2",
+   "before": {
+    "season_months": null,
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null,
+    "approach_min": null
+   },
+   "wrote": {
+    "season_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "parking_name": "Topanga Canyon Blvd",
+    "parking_note": "Free roadside parking on the northbound side of a busy road.",
+    "approach": "Use the south entrance off the boulevard and head for the big boulder in the middle, a 5-minute walk.",
+    "approach_min": 5
+   }
+  }
+ ]
+}

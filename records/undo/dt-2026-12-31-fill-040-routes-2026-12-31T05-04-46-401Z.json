@@ -1,0 +1,53 @@
+{
+ "job": "dt-2026-12-31-fill-040-routes",
+ "table": "routes",
+ "at": "2026-12-31T05:04:46.402Z",
+ "rows": [
+  {
+   "id": "ak_left_at_albuquerque",
+   "before": {
+    "crux": null
+   },
+   "wrote": {
+    "crux": "Crimp moves below the rest ledge, with a second crux at the final roof move to the anchor."
+   }
+  },
+  {
+   "id": "ak_blueberry_buckets",
+   "before": {
+    "detailed_rack": null
+   },
+   "wrote": {
+    "detailed_rack": "The climb has 6 bolts."
+   }
+  },
+  {
+   "id": "ak_s_k_k",
+   "before": {
+    "prot_rating": null,
+    "what_to_bring": null,
+    "obj_haz": null
+   },
+   "wrote": {
+    "prot_rating": "PG13",
+    "what_to_bring": [
+     "Small wires and TCUs."
+    ],
+    "obj_haz": [
+     "Loose rock on the blocky face at the finish."
+    ]
+   }
+  },
+  {
+   "id": "ak_talons",
+   "before": {
+    "what_to_bring": null
+   },
+   "wrote": {
+    "what_to_bring": [
+     "A stick clip, for reaching the first bolt."
+    ]
+   }
+  }
+ ]
+}

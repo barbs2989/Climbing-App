@@ -1,0 +1,27 @@
+{
+ "job": "dt-2026-12-31-fill-012-areas",
+ "table": "areas",
+ "at": "2026-12-31T03:05:52.300Z",
+ "rows": [
+  {
+   "id": "co_crimpfest_wall_the",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Devil's Head Lookout Trailhead",
+    "parking_note": "Park at Devil's Head Lookout Trailhead. Snow closes Rampart Range Road from about December to April."
+   }
+  },
+  {
+   "id": "co_radio_head",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Large parking area just down the road from the radio towers"
+   }
+  }
+ ]
+}

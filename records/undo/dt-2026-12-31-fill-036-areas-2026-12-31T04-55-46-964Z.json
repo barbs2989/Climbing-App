@@ -1,0 +1,40 @@
+{
+ "job": "dt-2026-12-31-fill-036-areas",
+ "table": "areas",
+ "at": "2026-12-31T04:55:46.964Z",
+ "rows": [
+  {
+   "id": "ab_haffner_creek",
+   "before": {
+    "parking_name": null
+   },
+   "wrote": {
+    "parking_name": "Haffner Creek parking lot"
+   }
+  },
+  {
+   "id": "ab_haffner_upper_aka_the_hoar_cave",
+   "before": {
+    "parking_name": null,
+    "parking_note": null,
+    "approach": null
+   },
+   "wrote": {
+    "parking_name": "Haffner Creek parking lot",
+    "parking_note": "Use the Haffner Creek lot, across Highway 93 from the Marble Canyon parking on the southeast side. Look for solar panel arrays and a small building.",
+    "approach": "The walk is a little longer than the one to lower Haffner, and the ice decides which way you go.\n\nIn a good ice year, head up the canyon and climb a short WI2 step to reach the cave.\n\nWithout ice, turn onto the trail that branches left just before the canyon entrance. Stay on the rim until you are past the cave, then walk down."
+   }
+  },
+  {
+   "id": "ab_storm_creek_headwall",
+   "before": {
+    "parking_name": null,
+    "parking_note": null
+   },
+   "wrote": {
+    "parking_name": "Stanley Glacier parking area",
+    "parking_note": "The Stanley Headwall parking is the best place to leave the car; the highway below the fire break is signed 'no stopping avalanche zone'."
+   }
+  }
+ ]
+}
