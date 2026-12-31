@@ -45498,3 +45498,44 @@ Checked `wa_mount_berge_east_ridge`, `wa_mount_bigelow_tribute_to_richard`,
 0 confirmed errors fixed, 1 flagged for human review, 9 clean.
 
 Next batch continues id-ascending from `wa_mount_claywood_standard`.
+
+## Batch 693 — 2026-12-31 (pass 10)
+
+Routes: wa_mount_constance_west_arete, wa_mount_crowder_northeast_ridge,
+wa_mount_crowder_southwest_route, wa_mount_cruiser_nw_face_corner,
+wa_mount_cruiser_south_corner, wa_mount_custer_standard,
+wa_mount_daniel_daniel_glacier, wa_mount_daniel_lynch_glacier,
+wa_mount_deception_standard, wa_mount_degenhardt_southwest_route.
+
+- **wa_mount_constance_west_arete** — `high_point_ft` (7756) matches Wikipedia and the
+  commonly-cited map value; SummitPost's lower 7743 and ListsOfJohn's LiDAR 7749 are within the
+  usual survey spread, not a fix.
+- **wa_mount_crowder_southwest_route** — `fa` (Cal Magnusson, Jack Ardussi, Don Mech, Don
+  Schmechel, 1962, first ascent of the peak) matches Wikipedia exactly. Its `high_point_ft`
+  (7082) agrees with Wikipedia/Wikiwand; TopoQuest's 7099 is an uncorroborated outlier, not
+  grounds to change the stored value.
+- **wa_mount_cruiser_south_corner**, **wa_mount_cruiser_nw_face_corner** — shared
+  `high_point_ft` (6104) matches Wikipedia, SummitPost, Mountain Project and the Mountaineers
+  identically. NW Face/Corner's `fa` (Wayne Wallace, David Parker, 2004) wasn't independently
+  found in any source searched, but nothing contradicts it either.
+- **wa_mount_custer_standard** — `fa` (Frank Dawe, Roy Mason, Karl Teichman, 1958) and
+  `high_point_ft` (8630) both match SummitPost and a North Cascades first-ascent chronology
+  exactly.
+- **wa_mount_daniel_daniel_glacier**, **wa_mount_daniel_lynch_glacier** — shared `high_point_ft`
+  (7960, the true West Summit) matches Wikipedia and Peakery, including the stored overview's
+  East/Middle/West summit figures (7899/7959/7960). Lynch Glacier's `fa` credit to The
+  Mountaineers' 1925 first ascent of the peak is consistent with Daniel Glacier's own `fa` note.
+- **wa_mount_deception_standard** — `high_point_ft` (7788) matches Wikipedia, SummitPost,
+  Mountain Project and ListsOfJohn's LiDAR figure exactly.
+- Flagged for human review, not fixed: **wa_mount_degenhardt_southwest_route** — `high_point_ft`
+  (8107) isn't corroborated by any source found. Wikipedia/SummitPost/Mountaineers/PeakVisor give
+  ~8,000 ft, TopoQuest gives 8,021 ft, and Mountain Project gives 7,812 ft — none reach 8107, and
+  the cited sources disagree with each other too. Its `fa` (1931, William Degenhardt with Herbert
+  Strandberg) and coordinates (48.771537, -121.2945036) both check out closely against
+  Wikipedia/TopoQuest/AroundUs, so only the elevation is in question. Needs a primary source
+  (e.g. Beckey's guide or a surveyed figure) before changing it, not a guess between the three
+  secondary numbers on file.
+
+0 confirmed errors fixed, 1 flagged for human review, 9 clean.
+
+Next batch continues id-ascending from `wa_mount_degenhardt_southwest_route`.
