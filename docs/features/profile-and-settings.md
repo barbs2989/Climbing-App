@@ -242,6 +242,8 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   (App Store guideline 4.8), and the one still off answers a tap with "coming soon". *Create account* asks for the EMAIL twice
   and refuses a mismatch (a typo makes an unrecoverable account with autoconfirm on), with a "Did you mean …@gmail.com?" hint
   (`emailTypo`); the PASSWORD is asked once with a Show/Hide control, since *Forgot password?* recovers a mistyped one.
+  Its four legal links open their page OVER the form (`signInLegal` in `ClimbMatch.jsx`), so the form keeps what was
+  typed (2026-12-31); a `?legal=` address still opens the page alone.
 
 - **Badges (trophy case)**: the profile's overview opens with *Trophy case · N* -- what that climber earned, standing on a ledge and turned over by a tap (`useBadges` + `trophies` + `TrophyLedge`, see logbook-crews-home.md); nothing for another climber with none, a one-line nudge on your own.
 

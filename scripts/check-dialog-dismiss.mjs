@@ -117,8 +117,25 @@ function buttonsIn(region) {
   return out;
 }
 
+// A dialog may be the LAYER around a screen that draws its own Back: the Terms over the sign-in form
+// (ClimbMatch.jsx) is LegalView, handed `onBack`. Its button is in another file, so the dialog read as
+// having no way out (2026-12-31). Such a component is followed to its own declaration, and what counts
+// there is narrower than above: a labelled <button> that calls onBack itself.
+const texts = files.map(f => fs.readFileSync(f, "utf8"));
+function drawsItsBack(name) {
+  const decl = new RegExp("^(?:export (?:default )?)?function " + name + "\\s*\\(", "m");
+  return texts.some(src => {
+    const m = decl.exec(src);
+    if (!m) return false;
+    const next = src.slice(m.index + 1).search(/^(?:export (?:default )?)?function /m);
+    const body = src.slice(m.index, next < 0 ? src.length : m.index + 1 + next);
+    return buttonsIn(body).some(b => /onClick=\{onBack\}/.test(b) && BUTTON_LABEL.some(re => re.test(b)));
+  });
+}
+
 function hasDismiss(region) {
-  return buttonsIn(region).some(b => BUTTON_LABEL.some(re => re.test(b)));
+  return buttonsIn(region).some(b => BUTTON_LABEL.some(re => re.test(b)))
+    || [...region.matchAll(/<([A-Z]\w*)\s(?:(?!<)[^])*?\bonBack=/g)].some(m => drawsItsBack(m[1]));
 }
 
 // SECTION 2 — every dialog has a NAME. A screen reader announces a dialog by its name when focus

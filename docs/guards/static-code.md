@@ -409,6 +409,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     matched the CLOSE glyph only alone (`>✕<`), so a glyph-plus-word close button matched nothing.
     Made symmetric. The widening was verified not to silence the real question: it cleared the map
     and **kept** the other finding until that one was separately shown to be the Suspense fallback.
+  - **A dialog may be only the LAYER round a screen that draws its own Back** (2026-12-31): the Terms over the
+    sign-in form is `LegalView` in a `PopupFrame`, so its button is in another file and the guard reported no way
+    out. It now follows a component handed `onBack` to its declaration, and accepts only a labelled `<button>`
+    there whose `onClick` is `onBack`. Tried against a `LegalView` whose Back lost its label, and one whose Back
+    no longer called `onBack`: both still fail.
 - **`check:popup-chrome`** asserts that **every close and back control in the app looks the same** —
   styled by `POP_CLOSE` / `POP_CLOSE_MEDIA` / `POP_BACK` / `POP_BACK_MEDIA` from `lib/popupChrome.js`. Static, so it
   sits in `npm run build`. Reported 2026-09-24 as *"sloppy"* and *"not consistent with popups"*.

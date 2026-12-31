@@ -19,7 +19,7 @@ Also on the first two:
 - "Did you mean …?" when an address looks mistyped, such as gmial.com. A tap puts in the corrected one.
 - *Sign in with Apple* and *Continue with Google*, only when at least one of them is switched on at the sign-in service. The one that is off reads "coming soon".
 - *View as guest*, in a build that allows it. The website's update job switches that on.
-- A line about the Terms of Service, Community Guidelines and Privacy Policy, each opening its page, and *Accessibility — report a problem*.
+- A line about the Terms of Service, Community Guidelines and Privacy Policy, and *Accessibility — report a problem*. Each opens its page over the form. The arrow or the phone's Back closes it, and the form is as you left it: what you typed, the ticks, and the face you were on.
 - A notice when you came from a shared link: "A climb was shared with you. Sign in, or View as guest, and it opens." (or "A list").
 
 **The same form as a pop-up.** A guest who taps something that needs an account gets it in a box with a ✕, over the page they were on.
@@ -102,4 +102,4 @@ Also on the first two:
 - `lib/BootSplash.jsx` and `index.html`: the loading screen and the one automatic reload.
 - `lib/auth.js`: `signUp()`, `signIn()`, `signOut()`, `requestPasswordReset()`, `updatePassword()`, `useOAuthProviders()`, `usePasswordRecovery()`.
 - `lib/captcha.jsx`: the optional security check. `lib/supabase.js`: the connection and the session's storage.
-- `ClimbMatch.jsx`: `signedIn`, `sessionRestoring`, `linkArrival`, and which of these to draw.
+- `ClimbMatch.jsx`: `signedIn`, `sessionRestoring`, `linkArrival`, and which of these to draw. `signInLegal` is the legal page open over the form.

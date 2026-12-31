@@ -270,6 +270,7 @@ const CHECKED = {
   aboutOpen: 'renders no such copy of its own -- it sits beside <Help> at the same render site, so the 3000-char window attributes Help\'s FAQ to it; see helpOpen',
 
   legal: "LegalView is static copy",
+  signInLegal: "LegalView again, over the sign-in form: static copy",
 
   /* SharedListView (0199) reads ONE list through useSharedList and branches on the query itself, not
      on a named xUnavailable flag: q.isError renders "Couldn't load this list…", a null result (RLS
