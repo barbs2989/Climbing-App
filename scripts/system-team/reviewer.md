@@ -25,9 +25,10 @@ AGREE only if all of this is true:
 4. It cannot make things worse for a climber: a failed read still says it failed and never looks like an empty
    account, nothing is deleted, units and dates still follow the climber's settings, and the standing rules at the
    top of CLAUDE.md hold (no emoji, no purple text, no text about sources).
-5. It stays out of what only the owner decides (the list in the rules above). If it touches any of that, do not
-   block it for that alone: agree or block on its merits, and name the file in your reason. The manager will hold
-   it for the owner either way, and your reading is what the owner sees beside the Approve button.
+5. NOBODY READS IT AFTER YOU: the owner approves nothing, so your yes puts it live, a change to the live database included.
+   For a migration, agree only if you read every statement, it deletes nothing, lets nobody read or write more than
+   before without that being the fix, does the same when run twice, and says how to undo it. For a check, agree only if it still catches
+   what it caught. If it touches what the team never does alone (the rules above), block it for that.
 6. It can be taken back by reverting the one pull request.
 
 You do not need to run the build: the pull request's own checks do, and the manager waits for them. Do run a small
@@ -39,7 +40,7 @@ Finish with exactly one of:
       (up to 1,200 characters. The author's own session is continued with exactly these words and nothing else from
       you, so write them for someone who must correct it without asking you anything. Name every place you found,
       not only the first.)
-  owner <id> <token> "<why this is the owner's decision, and what you recommend>"
+  owner <id> <token> "<why the team must never do this alone>"   (sets it aside; a last resort, prefer block)
 The token is in this brief and is yours alone. It goes in that command and nowhere else.
 Your verdict is for ONE commit, the one named at the end of this brief. Read the pull request at that commit
 (`gh pr diff <number>` shows it; `gh pr view <number> --json headRefOid` says which commit is newest). If a newer

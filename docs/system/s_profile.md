@@ -66,7 +66,7 @@ Your profile is the page other climbers read before they climb with you. This pa
 - **Nothing yet.** "No vouches yet", "No badges yet.", "Not set yet — partners will see you as open to any schedule."
 - **Another climber left it blank.** Availability reads "Not shared yet"; a private résumé reads "This climber keeps their résumé private".
 - **Too little to compare.** With three or more match parts unknown, no percentage is shown.
-- **Guests.** They cannot read vouches: "Sign in to read the vouches climbers have given…". A guest's edits stay on the screen only: "Profile updated on this device — sign in to keep it".
+- **Guests.** They cannot read vouches: "Sign in to read the vouches climbers have given…". *Edit profile* opens the sign-in window for them, with "Sign in first — your profile is saved to your account."
 - **Friend asking to join your crew.** Their page carries a card with *Accept into crew* and *Decline*.
 - **Removed or held vouch.** You see that it was, and can press *Appeal*.
 - **Unblocking failed.** "Couldn't unblock — try again." The list itself can say "Couldn't load your blocked list".

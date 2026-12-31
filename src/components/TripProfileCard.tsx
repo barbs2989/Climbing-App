@@ -1,7 +1,7 @@
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { C, SUB_LABEL, RSL as SL, uImp, catOf } from "../../ClimbMatchCore.jsx";
 import { planTimes } from "../../lib/planTimes.js";
-import { tripProfile, apportion } from "../../lib/tripProfile.js";
+import { tripProfile, apportion, upLegHrs } from "../../lib/tripProfile.js";
 import { tripLegGeometry } from "../../lib/tripLegs.js";
 import EditIconButton from "./EditIconButton.tsx";
 import EmptySection from "./EmptySection.tsx";
@@ -16,7 +16,7 @@ interface TpTotal { km: number; timeH: number | null; gainFt?: number | null; dr
 /** What tripProfile() returns: no legs (and a reason) or the legs with their totals. */
 type TripProfile =
   | { legs: null; totals: null; climbBy: null; measuredBy: null; offTrack: number; unplaced: number; wholeDayH: null; reason: string }
-  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null }; oneWay?: boolean };
+  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null }; oneWay?: boolean; campLegs?: number | null; campH?: number | null };
 export interface TripProfileCardProps {
   route: Parameters<typeof tripLegGeometry>[0];
   /** The Full trip time settings (pace, pack, party, departure). */
@@ -77,7 +77,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     const gn=hasGain?apportion(legs.map(function(l){return dispFt(gainOf(l)||0);}),1):null;
     /* A car-to-car day has no time per leg (tripProfile: wholeDayH), so the Time column is left out. */
     const timed=legs.every(function(l){return l.timeH!=null;});
-    const tm=timed?apportion(legs.map(function(l){return l.timeH||0;}),0.1):legs.map(function(){return 0;});
+    const tm=timed?(heading==="UP"?upLegHrs(tp):apportion(legs.map(function(l){return l.timeH||0;}),0.1)):legs.map(function(){return 0;});
     const sum=function(a: number[]){return a.reduce(function(s: number,x: number){return s+x;},0);};
     const tKm=sum(km), tT=sum(tm), tG=gn?sum(gn):0;
     const rows=legs.map(function(l,i){return {from:l.from,to:l.to,items:[cell("Distance",fmtD(km[i]))].concat(gn?[cell(gainLabel,(gainLabel==="Drop"?"↓ ":"↑ ")+fmtG(gn[i]))]:[]).concat(timed?[cell("Time",(timeFloor?"≥":"")+tm[i].toFixed(1)+"hr")]:[])};});
@@ -104,7 +104,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",marginBottom:12}}>
       {upLegs}{dnLegs}
       {tp.oneWay?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"This route comes down a different way than it goes up, so only the way up is split into legs; the way down is in DESCENT. The legs share out the time to the summit that Full trip time prints, by the length and climb of each."}</div>:null}
-      {partEnd!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there."+(tp.wholeDayH!=null?"":" Their times are the walk alone, at your pace and pack; the climb is in Full trip time.")}</div>:null}
+      {partEnd!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there."+(tp.wholeDayH!=null?"":" Their times are the walk alone"+(tp.campLegs?"":", at your pace and pack")+"; the climb is in Full trip time.")}</div>:null}
       {tp.unplaced?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
       {tp.wholeDayH!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"This route's time is known only for the whole day"+(tp.wholeDayH>0?", about "+tp.wholeDayH.toFixed(1)+" hr car to car":"")+", so no leg has a time of its own."}</div>:null}
       {tp.offTrack?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{tp.offTrack+(tp.offTrack===1?" waypoint sits":" waypoints sit")+" off the recorded track, so "+(tp.offTrack===1?"it has":"they have")+" no leg of "+(tp.offTrack===1?"its":"their")+" own."}</div>:null}

@@ -49,6 +49,8 @@ export const digest = (b, stage) => sha(PART[stage](b));
 export function stamp(b, stage, extra = {}) {
   b.stages = b.stages || {};
   for (const s of STAGES.slice(STAGES.indexOf(stage) + 1)) delete b.stages[s];
+  // A preview describes the batch as it was: once an earlier step runs again, it has to be made and read again.
+  if (STAGES.indexOf(stage) < STAGES.indexOf("publish")) delete b.published;
   b.stages[stage] = { at: new Date().toISOString(), sha: digest(b, stage), ...extra };
   return b;
 }
@@ -69,6 +71,6 @@ export const nextStage = (b) => STAGES.find((s) => !(b.stages && b.stages[s])) |
 
 export const targetOf = (b, id) => (b.targets || []).find((t) => t.id === id) || null;
 export const newBatchId = (line, now = new Date()) => {
-  const d = now.toISOString().slice(0, 10), have = fs.readdirSync(dir("batches")).filter((f) => f.startsWith(`dt-${d}-`)).length;
+  const d = now.toISOString().slice(0, 10), have = Math.max(0, ...fs.readdirSync(dir("batches")).filter((f) => f.startsWith(`dt-${d}-`)).map((f) => Number((f.match(/-(\d+)\.json$/) || [])[1]) || 0));
   return `dt-${d}-${line}-${String(have + 1).padStart(3, "0")}`;
 };

@@ -10,7 +10,7 @@ Three things, each small on its own:
 1. **The map**: every part of the app and what each part needs. Read off the code; never stored.
 2. **The health**: which parts are broken right now. Measured by the manager every 5 minutes, kept in three tables.
 3. **The team**: a manager (a plain script), five specialists, a Senior engineer for what they are stuck on, and a Reviewer (background Claude sessions) that
-   fix what they safely can and leave the rest for the owner's Approve.
+   fix what they can without asking the owner, and set aside what they must never do alone.
 
 The owner sees all three on the Review desk: `review.html#system` (`review/SystemMapSection.jsx`).
 
@@ -95,7 +95,7 @@ inputs (it is half of `check:system-map`).
 | Jobs | Background functions, database schedules, the autopilot and the note runner | sonnet, medium | Reads a log, loads a job again or corrects a script. |
 | Outside services | Weather, snow, fire, map tiles, lookups | sonnet, medium | Decides whether someone else's service is down or changed; usually ends by watching. |
 | Release | Checks on main, the deploy, the live site | sonnet, high | Long logs, careful reading, then a small fix or a revert. |
-| Senior engineer | What the team is stuck on, or what crosses areas; only after the owner approves another try | fable, high | Every job it gets is one the specialists could not solve. |
+| Senior engineer | What the team is stuck on, or what crosses areas; the manager gives it the next try | fable, high | Every job it gets is one the specialists could not solve. |
 | Reviewer | Reads every fix before it can go live | fable, high | The last read before a fix reaches every climber. Never a weaker model than the agent it reads (the selftest holds this). |
 
 A second attempt at the same problem always runs on the most capable model. The table is
@@ -105,11 +105,15 @@ A second attempt at the same problem always runs on the most capable model. The 
 ### The steps of a problem
 
 `noticed` → `assigned` → `cause_found` → `fix_written` → `in_review` → `checks` → `live` → `fixed`, with
-`waiting_owner` → `approved` wherever the owner has to say yes. Agents move a problem only with
+`waiting_owner` → `approved` where the owner used to say yes. Since 2026-12-30 the manager accepts these itself
+(`autoAccepts`; `approved_by` stays empty, so it never counts as the owner's yes to a commit), or marks them
+`evidence.kept`: set aside, nothing asked (`keptBack`). Where this page says something waits for the owner, that is
+now what happens; `"autoApprove": false` in `config.json` brings the waiting back. Agents move a problem only with
 `scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `senior`, `review`), which refuses a move the
 present state does not allow.
 
-A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist,
+A problem is `noticed` until an agent starts on it, which can be a while: one problem at a time per specialist
+(the Screens agent's area takes two, one correction and one new fix: below),
 freshest first (`launchOrder`), four fixes a day, and never while this Mac is short of memory or, for an agent
 that will build, already overloaded (the same limits as the note runner; the Reviewer only reads, so only memory
 holds it back). The chart says
@@ -144,11 +148,16 @@ What the first real run (2026-12-26) showed was slow or lossy, and what the mana
 - **An approved problem still waits for its specialist.** One problem at a time per specialist holds for approvals
   too. (Until 2026-12-27 it did not: eight approvals in a row started five sessions together and took the Mac's load
   to 500.)
+- **The Screens agent's area takes two at once** (owner, 2026-12-30; `pairAreas` in `scripts/system-team/config.json`): one
+  CORRECTION (the problem has a pull request already) and one NEW fix, never two of a kind (`busyFor`). Three finished
+  fixes had waited behind new work until two of them no longer merged. The Senior engineer often makes the correction,
+  and still does one job at a time over all areas. The memory, load and daily limits are the same. Empty the list to go
+  back to one.
 - **When the team is stuck, the Senior engineer takes over** (owner, 2026-12-26: "a senior engineer agent"). `toSenior` marks
   the problem (`evidence.senior`) and asks the owner for another try; `workerOf` then sends it to the Senior engineer
   instead of the agent that failed. A specialist hands on early with `senior <id>`. The problem keeps its area
   (`agent`), so `waitsForOwner` holds the same things for the owner, and `busyFor` keeps it to one job at a time and
-  out of an area where a specialist is at work. (Until then an approved retry went back to the writer.)
+  out of an area where a specialist is at work, a paired area excepted. (Until then an approved retry went back to the writer.)
 - **Approving a fix the Reviewer blocked twice gives it one more try**, with the Reviewer's reason (`blockedAsIs`). Nothing is merged unless the Reviewer then agrees. If the pull request
   has changed since the block, it is read again instead.
 - **A red check goes to whoever can fix what it tests.** `checkAgents` in `scripts/system-team/config.json` sends
@@ -272,7 +281,7 @@ brief gains `confirm-seen.md`), then the owner's to approve. `better` is one sma
   (a read the code declares; for a save, one verb from a fixed list). The Screens agent reads the reports through
   `npm run errors:read -- --places`, which prints the file and line each one points at and none of its words.
   No agent is given, or may look up, who sent a report.
-- **Limits**: one problem at a time per specialist, 4 fixes a day the owner did not ask for, nothing started while the owner has
+- **Limits**: one problem at a time per specialist (Screens: one correction and one new fix), 4 fixes a day the owner did not ask for, nothing started while the owner has
   paused the team (the manager still measures, and the chart still updates).
 - **A job somebody unloaded is not loaded again without the owner.** Jobs do not unload themselves.
 - **A part that is broken only because something it needs is broken gets no problem of its own.**
