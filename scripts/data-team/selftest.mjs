@@ -374,6 +374,16 @@ ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("p
   throws(() => withLock("files", () => { throw new Error("x"); }), "a failing holder passes its error on");
   ok(!fs.existsSync(path.join(batch.dir("locks"), "files.lock")), "and releases the lock");
 
+  // the database gate: a command that was killed must not keep a place, and nobody else's place is touched
+  const { deadSlots, takePlace } = await import("./gate.mjs");
+  const slots = [{ name: "data-team-11" }, { name: "data-team-22" }, { name: "review-autopilot" }, { name: "data-team-x" }], live = (p) => p === 22;
+  ok(deadSlots(slots, live).join() === "data-team-11", "only the place of a data-team command that died is given back");
+  let taken = [{ name: "note-a" }, { name: "note-b" }], turns = 0;
+  const gate = { slots: () => taken, release: (n) => { taken = taken.filter((s) => s.name !== n); }, tryAcquire: async (n) => (taken.length < 2 ? (taken.push({ name: n }), { granted: true }) : { granted: false, why: "full" }) };
+  // while it waits, one place passes to a data-team command that then dies: it must not wait for the 3-hour expiry
+  await takePlace(gate, "data-team-22", { isAlive: live, say: () => {}, wait: async () => { if (++turns > 3) throw new Error("still waiting"); taken = [{ name: "note-a" }, { name: "data-team-11" }]; } });
+  ok(turns === 1 && taken.map((s) => s.name).join() === "note-a,data-team-22", "a place whose holder dies during the wait is given back and taken");
+
   const cfg = { sessions: 2, perDay: 4, gapMinutes: 10, maxHours: 8, shortMinutes: 15, restMinutes: 120 }, t = Date.parse("2026-12-30T12:00:00Z"), at = (min) => new Date(t - min * 60000).toISOString();
   const run = (m, e) => ({ at: at(m), ...(e == null ? {} : { ended: at(e) }) }), may = (r) => auto.mayStart(r, t, cfg).ok;
   ok(may([]) && may([run(60)]) && !may([run(60), run(30)]), "two sessions are kept going, never three");

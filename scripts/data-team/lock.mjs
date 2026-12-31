@@ -12,7 +12,7 @@ import { dir } from "./batch.mjs";
 
 const held = new Map();   // name -> depth: a process that has a lock may ask for it again
 const file = (name) => path.join(dir("locks"), name + ".lock");
-const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
+export const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const ownerOf = (f) => { try { return fs.readFileSync(f, "utf8"); } catch { return null; } };
 

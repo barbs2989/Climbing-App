@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { NPM, NPM_PRE } from "../lib/npx.mjs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadBatch, saveBatch, stamp, stampErrors, nextStage, dir, targetOf } from "./batch.mjs";
 import { fieldOf, needsWriter } from "./fields.mjs";
 import { planBatch, nextArea, markArea, cameUpDry } from "./plan.mjs";
@@ -33,6 +33,7 @@ import { planProof, readBriefs, polishBriefs, proofTag, takeRead, takePolish, ap
 import { logActivity, syncActivity, stageRow } from "./activity.mjs";
 import { publisherById, REGISTRY } from "./sources.mjs";
 import { withLock } from "./lock.mjs";
+import { slotName, takePlace } from "./gate.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const argv = process.argv.slice(2), cmd = argv[0];
@@ -45,11 +46,10 @@ const SLOT = path.join(os.homedir(), "dev", "db-throttle", "dbslot.mjs");
 // The team's own lock first, so a second data session waits here and not in a place at the gate it cannot use yet.
 const withSlot = (fn) => withLock("database", () => atGate(fn));
 async function atGate(fn) {
-  const held = opt("--slot"), id = held || "data-team-" + process.pid, gate = fs.existsSync(SLOT) && !held;
+  const held = opt("--slot"), id = held || slotName(), gate = fs.existsSync(SLOT) && !held;
   if (gate) {
     console.error("waiting for a place at the database gate…");
-    const r = spawnSync(process.execPath, [SLOT, "acquire", id], { stdio: ["ignore", "ignore", "inherit"], timeout: 6 * 3600e3 });
-    if (r.status !== 0) throw new Error("the database gate did not grant a place (exit " + r.status + ")");
+    await takePlace(await import(pathToFileURL(SLOT).href), id);
   } else if (fs.existsSync(SLOT) && spawnSync(process.execPath, [SLOT, "check"], { stdio: "ignore" }).status !== 0) throw new Error("the database is answering slowly: stop, release the place, wait ten minutes");
   try { return await fn(); } finally { if (gate) spawnSync(process.execPath, [SLOT, "release", id], { stdio: "ignore" }); }
 }

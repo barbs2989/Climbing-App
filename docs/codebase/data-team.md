@@ -90,6 +90,10 @@ than three days no longer holds its climbs). One batch publishes at a time; a se
 
 Commands that touch the database wait for a place at the database gate (`~/dev/db-throttle`). A session that
 already holds one passes `--slot <its name>`.
+The place is taken in the command's own process (`scripts/data-team/gate.mjs`), under `data-team-<process id>`. A
+command that was killed leaves its place behind, so each one that waits first gives back the places of data-team
+processes that no longer run. Before 2026-12-31 a killed command could leave a child waiting that was then given a
+place nobody released: one of the two was held for over two hours that way, with three finished batches behind it.
 
 ### Stage stamps
 
